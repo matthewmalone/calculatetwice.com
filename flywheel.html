@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flywheel Calculator – Calculate Twice</title>
+    <meta name="description" content="Inertia for an allowed speed fluctuation, rim and disc sizes, hoop stress, safe speed, gyroscopic moment and speed through a working cycle.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/flywheel.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Flywheel Calculator – Calculate Twice">
+    <meta property="og:description" content="Inertia for an allowed speed fluctuation, rim and disc sizes, hoop stress, safe speed, gyroscopic moment and speed through a working cycle.">
+    <meta property="og:url" content="https://www.calculatetwice.com/flywheel.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flywheel Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Inertia for an allowed speed fluctuation, rim and disc sizes, hoop stress, safe speed, gyroscopic moment and speed through a working cycle.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/flywheel.html#app", "name": "Flywheel", "url": "https://www.calculatetwice.com/flywheel.html", "description": "Inertia for an allowed speed fluctuation, rim and disc sizes, hoop stress, safe speed, gyroscopic moment and speed through a working cycle.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Flywheel", "item": "https://www.calculatetwice.com/flywheel.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#flywheel">Flywheel</a>
+        <a href="#needed">Inertia Needed</a>
+        <a href="#parts">Rings and Discs</a>
+        <a href="#speedup">Speeding Up</a>
+        <a href="#cycle-in">Working Cycle</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#cycle-tab">Through the Cycle</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="flywheel">
+        <h1 class="mb-3">Flywheel</h1>
+        <p>Size a flywheel that keeps a machine's speed even, from the inertia needed for the speed fluctuation allowed, as a ring or built from rings and discs. Run a working cycle of crank or table torques against a motor or generator, and see the speed through the cycle, the energy exchanged, the time to speed up and the gyroscopic moment.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The flywheel calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Flywheel</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#parts" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="secFig"></figure>
+                <figure class="mb-0" id="speedFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="fwNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="needed">
+        <h2 class="border-top pt-4 mt-5">Inertia Needed</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inMach">Machine<span class="calc-hint">Sets the constant C of the estimate I = C P ÷ ((n ÷ 60)³ δ)</span></label>
+            <select class="form-select" id="inMach"></select>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inC">Constant, C</label>
+            <div class="input-group"><input type="number" class="form-control" id="inC" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Rated power of the machine, P</label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Flywheel speed, n<span class="calc-hint">The mean speed. Also the speed for the stresses and the gyroscopic moment</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDelta">Speed fluctuation allowed, δ = (nmax − nmin) ÷ nmean<span class="calc-hint">0.01 to 0.05 for pumps and presses, 0.003 to 0.01 for engines and generators</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDelta" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Moment of inertia needed</span>
+            <span class="small" id="reqOut"></span>
+        </div>
+        <h3 class="h6 mt-4">A ring flywheel for it</h3>
+        <div class="calc-row">
+            <label for="inRho">Material: density, Poisson's ratio and allowed stress<span class="calc-hint">For the ring and for every part of the flywheel. Steel about 7850 kg/m³ and 0.3, grey cast iron about 7200 kg/m³ and 0.25</span></label>
+            <div class="cm-grid cm-3">
+                <div class="input-group"><input type="number" class="form-control" id="inRho" min="0" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens">kg/m³</span></div>
+                <input type="number" class="form-control" id="inNu" min="0" step="any" inputmode="decimal" aria-label="Poisson's ratio">
+                <div class="input-group"><input type="number" class="form-control" id="inSa" min="0" step="any" inputmode="decimal" aria-label="Allowed stress"><span class="input-group-text" data-unit="stress">MPa</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inRd">Bore of the ring, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRd" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRx">Width to height of the ring, b ÷ h</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRx" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The ring</span>
+            <span class="small" id="ringOut"></span>
+        </div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Use it</span>
+            <div><button type="button" class="btn btn-primary w-100" id="useRing">Make this ring the flywheel</button></div>
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2 class="border-top pt-4 mt-5">Rings and Discs</h2>
+        <p class="small text-body-secondary mb-2">Rings and discs on the flywheel's shaft. A disc has no bore. A part geared to turn faster or slower counts with the square of its speed ratio.</p>
+        <div id="partRows"></div>
+        <div class="calc-row d-print-none">
+            <span></span>
+            <div><button type="button" class="btn btn-outline-primary w-100" id="addPart">Add a part</button></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The flywheel</span>
+            <span class="small" id="partOut"></span>
+        </div>
+    </section>
+
+    <section id="speedup">
+        <h2 class="border-top pt-4 mt-5">Speeding Up and Gyroscopic Moment</h2>
+        <div class="calc-row">
+            <label for="inN1">Speed up from n1 to n2</label>
+            <div class="cm-grid">
+                <div class="input-group"><input type="number" class="form-control" id="inN1" min="0" step="any" inputmode="decimal" aria-label="Speed n1"><span class="input-group-text">rpm</span></div>
+                <div class="input-group"><input type="number" class="form-control" id="inN2" min="0" step="any" inputmode="decimal" aria-label="Speed n2"><span class="input-group-text">rpm</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inTq">Torque that speeds it up</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTq" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment">N·m</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Energy and time</span>
+            <span class="small" id="upOut"></span>
+        </div>
+        <div class="calc-row">
+            <label for="inWv">Turning of the flywheel's axis<span class="calc-hint">The rate the axis swings, as when a vehicle turns</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inWv" min="0" step="any" inputmode="decimal"><span class="input-group-text">rad/s</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inBeta">Angle between the two axes, β<span class="calc-hint">90° when the axis swings at right angles to itself</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inBeta" min="0" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inBL">Distance between the bearings</label>
+            <div class="input-group"><input type="number" class="form-control" id="inBL" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Gyroscopic moment</span>
+            <span class="small" id="gyroOut"></span>
+        </div>
+    </section>
+
+    <section id="cycle-in">
+        <h2 class="border-top pt-4 mt-5">Working Cycle</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="srcLabel">Load torque from<span class="calc-hint">The torque on the flywheel through one cycle. Above zero it drives the flywheel</span></span>
+            <div class="btn-group" role="group" aria-labelledby="srcLabel">
+                <input type="radio" class="btn-check" name="src" id="srcTable" autocomplete="off"><label class="btn btn-outline-secondary" for="srcTable">A table</label>
+                <input type="radio" class="btn-check" name="src" id="srcCrank" autocomplete="off"><label class="btn btn-outline-secondary" for="srcCrank">A crank mechanism</label>
+            </div>
+        </div>
+        <div id="tableIn">
+            <div class="calc-row wd-sub">
+                <label for="inLoad">Angle and torque<span class="calc-hint" data-unit-hint="moment">One row a line: the angle in degrees, then the torque in N·m. Paste from a spreadsheet</span></label>
+                <div><textarea class="form-control font-monospace" id="inLoad" rows="8" spellcheck="false"></textarea><button type="button" class="btn btn-outline-secondary w-100 mt-2 d-print-none" id="loadReset">Use the sample engine table</button></div>
+            </div>
+        </div>
+        <div id="crankIn">
+            <div class="calc-row wd-sub">
+                <label for="inMp">Sliding parts and the whole connecting rod<span class="calc-hint">Mass of the piston and its pin, and of the rod</span></label>
+                <div class="cm-grid">
+                    <div class="input-group"><input type="number" class="form-control" id="inMp" min="0" step="any" inputmode="decimal" aria-label="Mass of the sliding parts"><span class="input-group-text" data-unit="mass">kg</span></div>
+                    <div class="input-group"><input type="number" class="form-control" id="inMr" min="0" step="any" inputmode="decimal" aria-label="Mass of the connecting rod"><span class="input-group-text" data-unit="mass">kg</span></div>
+                </div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inCL">Rod length, and its centre of gravity from the crank pin</label>
+                <div class="cm-grid">
+                    <div class="input-group"><input type="number" class="form-control" id="inCL" min="0" step="any" inputmode="decimal" aria-label="Rod length"><span class="input-group-text" data-unit="len">mm</span></div>
+                    <div class="input-group"><input type="number" class="form-control" id="inCLs" min="0" step="any" inputmode="decimal" aria-label="Centre of gravity from the crank pin"><span class="input-group-text" data-unit="len">mm</span></div>
+                </div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inCR">Crank radius, R</label>
+                <div class="input-group"><input type="number" class="form-control" id="inCR" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inGas">Angle and gas force on the piston<span class="calc-hint" data-unit-hint="force">One row a line: the crank angle in degrees from top dead centre, then the force in N</span></label>
+                <div><textarea class="form-control font-monospace" id="inGas" rows="8" spellcheck="false"></textarea><button type="button" class="btn btn-outline-secondary w-100 mt-2 d-print-none" id="gasReset">Use the sample engine table</button></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The table read</span>
+            <span class="small" id="loadOut"></span>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="drvLabel">Against<span class="calc-hint">What takes the energy from the flywheel, or gives it</span></span>
+            <div class="btn-group" role="group" aria-labelledby="drvLabel">
+                <input type="radio" class="btn-check" name="drv" id="drvConst" autocomplete="off"><label class="btn btn-outline-secondary" for="drvConst">A constant torque</label>
+                <input type="radio" class="btn-check" name="drv" id="drvMotor" autocomplete="off"><label class="btn btn-outline-secondary" for="drvMotor">An induction machine</label>
+            </div>
+        </div>
+        <div id="motorIn">
+            <div class="calc-row wd-sub">
+                <label for="inSync">Synchronous speed</label>
+                <select class="form-select" id="inSync"></select>
+            </div>
+            <div class="calc-row wd-sub">
+                <span class="calc-label" id="modeLabel">Works as</span>
+                <div class="btn-group" role="group" aria-labelledby="modeLabel">
+                    <input type="radio" class="btn-check" name="mmode" id="mmBoth" autocomplete="off"><label class="btn btn-outline-secondary" for="mmBoth">Either</label>
+                    <input type="radio" class="btn-check" name="mmode" id="mmMotor" autocomplete="off"><label class="btn btn-outline-secondary" for="mmMotor">Motor</label>
+                    <input type="radio" class="btn-check" name="mmode" id="mmGen" autocomplete="off"><label class="btn btn-outline-secondary" for="mmGen">Generator</label>
+                </div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inMP">Rated power</label>
+                <div class="input-group"><input type="number" class="form-control" id="inMP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inNr">Rated speed<span class="calc-hint" id="nrHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inNr" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inK">Pull-up torque ÷ rated torque<span class="calc-hint" id="kHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inK" min="0" step="any" inputmode="decimal"></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inI">Gear ratio, machine speed ÷ flywheel speed<span class="calc-hint" id="iHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inI" min="0" step="any" inputmode="decimal"></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inIe">Moment of inertia of the machine's rotor<span class="calc-hint">It turns with the flywheel and counts as Ie i². 0 leaves it out</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inIe" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="inert">kg·m²</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="iSrcLabel">Flywheel inertia in the cycle</span>
+            <div class="btn-group" role="group" aria-labelledby="iSrcLabel">
+                <input type="radio" class="btn-check" name="iSrc" id="iParts" autocomplete="off"><label class="btn btn-outline-secondary" for="iParts">The flywheel above</label>
+                <input type="radio" class="btn-check" name="iSrc" id="iOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="iOwn">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub" id="iOwnRow">
+            <label for="inIown">Moment of inertia</label>
+            <div class="input-group"><input type="number" class="form-control" id="inIown" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="inert">kg·m²</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <p class="small text-body-secondary" id="chartNote"></p>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <section id="cycle-tab">
+        <h2 class="border-top pt-4 mt-5">Through the Cycle</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table pl-along" id="cyTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="crank-tab">
+        <h2 class="border-top pt-4 mt-5">Crank Mechanism</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table pl-along" id="crTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The estimate of the inertia needed, I = C P ÷ ((n ÷ 60)³ δ), uses a constant C for the kind of machine, with P in kW.</li>
+            <li>A ring of bore d, width b and height h has I = ½ ρ π b (ro⁴ − ri⁴). The outer radius is found for the inertia needed with b = x h. The hoop stress of a spinning disc is highest at the bore, σt = ρ ω² ((3 + ν) ro² + (1 − ν) ri²) ÷ 4, which also gives the highest speed for the allowed stress.</li>
+            <li>A flywheel of several rings and discs adds their masses and inertias. A part geared to turn at another speed counts with the square of its speed ratio.</li>
+            <li>Speeding up: the energy ½ I (ω2² − ω1²) and the time I (ω2 − ω1) ÷ T. The gyroscopic moment I ω ωv sin β, carried by the bearings as a couple.</li>
+            <li>Crank mechanism: the rod's mass is split between the piston pin and the crank pin by its centre of gravity, m Ls ÷ L at the piston pin and m (L − Ls) ÷ L at the crank pin, with Ls measured from the crank pin. The piston's acceleration R ω² (cos α + λ cos 2α) gives the inertia force, which adds to the gas force. The torque on the crank is R F sin(α + β) ÷ cos β, with the rod at β = asin(λ sin α) and λ = R ÷ L.</li>
+            <li>The cycle: between rows of the table the torque runs straight from one row to the next, and the speed is followed in steps of at most 2°, with a step ending where a steady drive just balances the load. In each step the energy into the flywheel is the angle times the mean of the net torque, and ω² grows by 2 ΔE ÷ I, so the highest and lowest speeds between the rows are found. A constant torque balances the mean load torque and the cycle is set so the mean of the highest and lowest speed is n. An induction machine follows its torque curve through the gear ratio, and the cycle is run until it repeats itself.</li>
+            <li>The fluctuation δ = (ωmax − ωmin) ÷ ωmean, and the inertia for a fluctuation wanted is ΔE ÷ (δ ωmean²), with ΔE the largest swing of the energy.</li>
+            <li>Each ring or disc is treated as a plain, even disc spinning freely. Spokes, webs, keyways, bolt holes and the hub fit raise the real stresses. The machine estimate of the inertia is a first guess. The working cycle gives the inertia for the torque you enter, and an induction machine follows a typical torque curve rather than the maker's.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The constant C for engines and compressors from the usual machine design handbooks.</li>
+            <li>Typical rated slip and pull-up torque of induction motors by power and number of poles, and their usual torque curve.</li>
+            <li>The load table to start with is a single-cylinder engine's torque through two turns.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in m in the equations, the page shows mm. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Inertia Needed</h3>
+<dl class="eq-list">
+<dt>From the machine</dt><dd><span class="eq"><var>I</var> = <span class="eq-fr"><span><var>C</var> <var>P</var></span><span>(<var>n</var>/60)<sup>3</sup> <var>δ</var></span></span></span><span class="eq-note"><span class="eq"><var>C</var></span> the energy factor of the machine from its table, <span class="eq"><var>δ</var></span> the fluctuation of speed allowed</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Energy factor of the machine</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Fluctuation of speed</td><td>–</td></tr></tbody></table></dd>
+<dt>From a working cycle</dt><dd><span class="eq"><var>I</var> = <span class="eq-fr"><span>Δ<var>E</var><sub>max</sub></span><span><var>δ</var> <var>ω</var><span class="eq-ss"><sup>2</sup><sub>m</sub></span></span></span></span><span class="eq-note">Run again until it settles when a machine&#x27;s torque depends on its speed</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq">Δ<var>E</var><sub>max</sub></span></th><td>Largest swing of energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Fluctuation of speed</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>m</sub></span></th><td>Mean speed</td><td>rad/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Ring Flywheel</h3>
+<dl class="eq-list">
+<dt>Size for the inertia</dt><dd><span class="eq"><var>I</var> = <span class="eq-fr"><span>π <var>ρ</var> <var>x</var></span><span>2</span></span>(<var>r</var><sub>o</sub> − <var>r</var><sub>i</sub>)(<var>r</var><span class="eq-ss"><sup>4</sup><sub>o</sub></span> − <var>r</var><span class="eq-ss"><sup>4</sup><sub>i</sub></span>)</span><span class="eq-note">Width <span class="eq"><var>b</var> = <var>x</var> <var>h</var></span> with <span class="eq"><var>h</var> = <var>r</var><sub>o</sub> − <var>r</var><sub>i</sub></span>, solved for <span class="eq"><var>r</var><sub>o</sub></span> by halving</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Width as a share of the depth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>o</sub></span></th><td>Outer radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>i</sub></span></th><td>Inner radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Width</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Depth of the ring</td><td>m</td></tr></tbody></table></dd>
+<dt>Highest speed</dt><dd><span class="eq"><var>n</var><sub>max</sub> = <span class="eq-fr"><span>60</span><span>2π</span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>σ</var><sub>A</sub></span><span><var>ρ</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3 + <var>ν</var></span><span>8</span></span>(<var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span> + 2<var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span>) − <span class="eq-fr"><span>1 + 3<var>ν</var></span><span>8</span></span><var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span></span></span><span class="eq-note">The hoop stress at the bore reaching the allowed stress. A solid disc <span class="eq"><span class="eq-fr"><span>3 + <var>ν</var></span><span>8</span></span><var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span></span> in the bracket.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>max</sub></span></th><td>Highest speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>A</sub></span></th><td>Allowed stress</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>i</sub></span></th><td>Inner radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>o</sub></span></th><td>Outer radius</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Rings and Discs</h3>
+<dl class="eq-list">
+<dt>Mass and inertia</dt><dd><span class="eq"><span class="eq-one"><var>m</var> = <var>k</var> π <var>ρ</var> <var>b</var>(<var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> − <var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span>)</span><span class="eq-one"><var>I</var> = <span class="eq-fr"><span><var>k</var> π <var>ρ</var> <var>b</var>(<var>r</var><span class="eq-ss"><sup>4</sup><sub>o</sub></span> − <var>r</var><span class="eq-ss"><sup>4</sup><sub>i</sub></span>)</span><span>2</span></span></span><span class="eq-one"><var>r</var><sub>g</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>I</var></span><span><var>m</var></span></span></span></span></span></span><span class="eq-note"><span class="eq"><var>k</var></span> alike parts</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Number of alike parts</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Width</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>o</sub></span></th><td>Outer radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>i</sub></span></th><td>Inner radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>g</sub></span></th><td>Radius of gyration</td><td>m</td></tr></tbody></table></dd>
+<dt>Energy</dt><dd><span class="eq"><span class="eq-one"><var>E</var><sub>k</sub> = <span class="eq-fr"><span><var>I</var> <var>ω</var><sup>2</sup></span><span>2</span></span></span><span class="eq-one"><var>ω</var> = <span class="eq-fr"><span>π <var>n</var></span><span>30</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var><sub>k</sub></span></th><td>Kinetic energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Stresses of a spinning ring</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>t</sub> = <var>c</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span> + <var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> + <span class="eq-fr"><span><var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span> <var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span></span><span><var>r</var><sup>2</sup></span></span> − <span class="eq-fr"><span>1 + 3<var>ν</var></span><span>3 + <var>ν</var></span></span><var>r</var><sup>2</sup><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>σ</var><sub>r</sub> = <var>c</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span> + <var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> − <span class="eq-fr"><span><var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span> <var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span></span><span><var>r</var><sup>2</sup></span></span> − <var>r</var><sup>2</sup><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>c</var> = <span class="eq-fr"><span><var>ρ</var> <var>ω</var><sup>2</sup>(3 + <var>ν</var>)</span><span>8</span></span></span></span><span class="eq-note">A solid disc <span class="eq"><var>σ</var><sub>t</sub> = <var>c</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> − <span class="eq-fr"><span>1 + 3<var>ν</var></span><span>3 + <var>ν</var></span></span><var>r</var><sup>2</sup><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span>, <span class="eq"><var>σ</var><sub>r</sub> = <var>c</var>(<var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> − <var>r</var><sup>2</sup>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>t</sub></span></th><td>Hoop stress</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Factor of the speed</td><td>Pa/m²</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>i</sub></span></th><td>Inner radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>o</sub></span></th><td>Outer radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>r</sub></span></th><td>Radial stress</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Speeding Up and Gyroscopic Moment</h3>
+<dl class="eq-list">
+<dt>Energy and time</dt><dd><span class="eq"><span class="eq-one">Δ<var>E</var> = <span class="eq-fr"><span><var>I</var>(<var>ω</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span> − <var>ω</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span>)</span><span>2</span></span></span><span class="eq-one"><var>t</var> = <span class="eq-fr"><span><var>I</var>(<var>ω</var><sub>2</sub> − <var>ω</var><sub>1</sub>)</span><span><var>T</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>E</var></span></th><td>Change of energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub></span></th><td>End speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>1</sub></span></th><td>Start speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N m</td></tr></tbody></table></dd>
+<dt>Gyroscopic moment</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>g</sub> = <var>I</var> <var>ω</var> <var>ω</var><sub>v</sub> <span class="eq-fn">sin</span> <var>β</var></span><span class="eq-one"><var>F</var><sub>g</sub> = <span class="eq-fr"><span><var>T</var><sub>g</sub></span><span><var>L</var></span></span></span></span><span class="eq-note"><span class="eq"><var>ω</var><sub>v</sub></span> the speed at which the axis turns, <span class="eq"><var>L</var></span> the bearing span</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>g</sub></span></th><td>Gyroscopic moment</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>v</sub></span></th><td>Speed at which the axis turns</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Angle between the axes</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>g</sub></span></th><td>Bearing force from it</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Bearing span</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Crank Mechanism</h3>
+<dl class="eq-list">
+<dt>Rod shares</dt><dd><span class="eq"><span class="eq-one"><var>m</var><sub>s</sub> = <span class="eq-fr"><span><var>m</var><sub>c</sub> <var>L</var><sub>s</sub></span><span><var>L</var></span></span></span><span class="eq-one"><var>m</var><sub>r</sub> = <span class="eq-fr"><span><var>m</var><sub>c</sub>(<var>L</var> − <var>L</var><sub>s</sub>)</span><span><var>L</var></span></span></span><span class="eq-one"><var>λ</var> = <span class="eq-fr"><span><var>R</var></span><span><var>L</var></span></span></span></span><span class="eq-note">The parts that slide with the piston and turn with the crank pin</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>s</sub></span></th><td>Rod mass sliding with the piston</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Mass of the connecting rod</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>s</sub></span></th><td>Rod centre of gravity from the crank pin</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the rod</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>r</sub></span></th><td>Rod mass turning with the crank</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Crank ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Crank radius</td><td>m</td></tr></tbody></table></dd>
+<dt>Piston</dt><dd><span class="eq"><span class="eq-one"><var>x</var> = <var>R</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fn">cos</span> <var>α</var> + <span class="eq-fr"><span><var>λ</var></span><span>2</span></span><span class="eq-fn">sin</span><sup>2</sup> <var>α</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>v</var> = <var>R</var><var>ω</var>(<span class="eq-fn">sin</span> <var>α</var> + <var>λ</var> <span class="eq-fn">sin</span> <var>α</var> <span class="eq-fn">cos</span> <var>α</var>)</span><span class="eq-one"><var>a</var> = <var>R</var><var>ω</var><sup>2</sup>(<span class="eq-fn">cos</span> <var>α</var> + <var>λ</var> <span class="eq-fn">cos</span> 2<var>α</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Piston travel from the top</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Crank radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Crank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Crank ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Piston speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Piston acceleration</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Forces</dt><dd><span class="eq"><span class="eq-one"><var>F</var> = <var>F</var><sub>p</sub> − (<var>m</var><sub>p</sub> + <var>m</var><sub>s</sub>)<var>a</var></span><span class="eq-one"><var>F</var><sub>n</sub> = <var>F</var> <span class="eq-fn">tan</span> <var>β</var></span><span class="eq-one"><var>F</var><sub>o</sub> = <span class="eq-fr"><span><var>F</var></span><span><span class="eq-fn">cos</span> <var>β</var></span></span></span><span class="eq-one"><span class="eq-fn">sin</span> <var>β</var> = <var>λ</var> <span class="eq-fn">sin</span> <var>α</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force on the piston pin</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>p</sub></span></th><td>Gas force on the piston</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>p</sub></span></th><td>Mass of the sliding parts</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>s</sub></span></th><td>Rod mass sliding with the piston</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Piston acceleration</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>n</sub></span></th><td>Force across the cylinder</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Angle of the rod</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>o</sub></span></th><td>Force along the rod</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Crank ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Crank angle</td><td>°</td></tr></tbody></table></dd>
+<dt>On the crank pin</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>t</sub> = <var>F</var><span class="eq-fr"><span><span class="eq-fn">sin</span>(<var>α</var> + <var>β</var>)</span><span><span class="eq-fn">cos</span> <var>β</var></span></span></span><span class="eq-one"><var>F</var><sub>r</sub> = <var>F</var><span class="eq-fr"><span><span class="eq-fn">cos</span>(<var>α</var> + <var>β</var>)</span><span><span class="eq-fn">cos</span> <var>β</var></span></span></span><span class="eq-one"><var>M</var> = <var>R</var> <var>F</var><sub>t</sub></span></span><span class="eq-note">And the turning crank mass <span class="eq"><var>F</var><sub>c</sub> = <var>m</var><sub>r</sub> <var>R</var> <var>ω</var><sup>2</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>t</sub></span></th><td>Force across the crank</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force on the piston pin</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Crank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Angle of the rod</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Force along the crank</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Crank radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Force of the turning crank mass</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>r</sub></span></th><td>Rod mass turning with the crank</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Working Cycle</h3>
+<dl class="eq-list">
+<dt>Energy in each step</dt><dd><span class="eq"><span class="eq-one">Δ<var>E</var> = ∫(<var>T</var><sub>l</sub> + <var>T</var><sub>r</sub>)<span class="eq-fn">d</span><var>α</var></span><span class="eq-one"><var>ω</var><span class="eq-ss"><sup>2</sup><sub>k+1</sub></span> = <var>ω</var><span class="eq-ss"><sup>2</sup><sub>k</sub></span> + <span class="eq-fr"><span>2Δ<var>E</var></span><span><var>I</var></span></span></span></span><span class="eq-note">The trapezoid rule in steps of at most 2°, the drive torque <span class="eq"><var>T</var><sub>r</sub></span> and the load torque <span class="eq"><var>T</var><sub>l</sub></span> with their signs</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>E</var></span></th><td>Change of energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>l</sub></span></th><td>Load torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Drive torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Crank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>k+1</sub></span></th><td>Speed after the step</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>k</sub></span></th><td>Speed before the step</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr></tbody></table></dd>
+<dt>Constant drive</dt><dd><span class="eq"><var>T</var><sub>r</sub> = −<span class="eq-fr"><span>1</span><span><var>α</var><sub>c</sub></span></span>∫<var>T</var><sub>l</sub> <span class="eq-fn">d</span><var>α</var></span><span class="eq-note">Balancing the load over the cycle, and the start speed set so the mean of the highest and lowest speeds is <span class="eq"><var>n</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Drive torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>c</sub></span></th><td>Span of the cycle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>l</sub></span></th><td>Load torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Crank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Induction machine</dt><dd><span class="eq-say">Its torque against speed through the starting, pull-up, breakdown and rated points to nought at the synchronous speed, through the gear ratio. The cycle is run until it repeats itself.</span></dd>
+<dt>Fluctuation</dt><dd><span class="eq"><span class="eq-one">Δ<var>E</var><sub>max</sub> = <span class="eq-fr"><span><var>I</var>(<var>ω</var><span class="eq-ss"><sup>2</sup><sub>max</sub></span> − <var>ω</var><span class="eq-ss"><sup>2</sup><sub>min</sub></span>)</span><span>2</span></span></span><span class="eq-one"><var>δ</var> = <span class="eq-fr"><span><var>ω</var><sub>max</sub> − <var>ω</var><sub>min</sub></span><span><var>ω</var><sub>m</sub></span></span></span><span class="eq-one"><var>ω</var><sub>m</sub> = <span class="eq-fr"><span><var>ω</var><sub>max</sub> + <var>ω</var><sub>min</sub></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>E</var><sub>max</sub></span></th><td>Largest swing of energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Moment of inertia</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>max</sub></span></th><td>Highest speed of the cycle</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>min</sub></span></th><td>Lowest speed of the cycle</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Fluctuation of speed</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>m</sub></span></th><td>Mean speed</td><td>rad/s</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same flywheel and cycle. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">Check the flywheel's shaft for strength, deflection and critical speed.</span></li>
+            <li><a href="shrink-fit.html">Shrink Fit</a><span class="text-body-secondary">Fit the flywheel's hub on its shaft.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#flywheel" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="flywheel.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Flywheel. The calculation is in flywheel.js (mm, kg, N·m, J, rpm), the drawing in the same file, the charts in
+   ballistics-draw.js; this script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.FLYWHEEL, DR = window.FWDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.flywheel.v1', RPM = Math.PI / 30;
+    var DEF = { u: 'si', mach: 0, C: 63, P: 11, n: 4000, delta: 0.01, rho: 7800, nu: 0.3, sa: 100, rd: 200, rx: 1.5,
+        parts: [{ k: 1, D: 283.6, d: 200, b: 62.7, r: 1 }], n1: 0, n2: 4000, tq: 100, wv: 0.5, beta: 90, bl: 200,
+        src: 'table', load: null, mp: 0.4, mr: 1, cl: 100, cls: 70, cr: 31, gas: null,
+        drv: 'motor', sync: 0, mmode: 'both', mP: 15, nr: null, k: null, i: null, ie: 0, iSrc: 'parts', Iown: 0.2 };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    function rowsOk(a) {
+        if (!Array.isArray(a) || a.length < 3 || a.length > 400) { return false; }
+        for (var k = 0; k < a.length; k++) { if (!Array.isArray(a[k]) || !fin(a[k][0]) || !fin(a[k][1]) || Math.abs(a[k][1]) > 1e9 || (k && a[k][0] <= a[k - 1][0])) { return false; } }
+        return a[a.length - 1][0] - a[0][0] > 0 && a[a.length - 1][0] - a[0][0] <= 3600;
+    }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.mach = inR(s.mach, -1, E.MACH.length - 1, 0) | 0; s.C = inR(s.C, 1e-6, 1e4, 63); if (s.mach >= 0) { s.C = E.MACH[s.mach][1]; }
+        s.P = inR(s.P, 1e-6, 1e6, 11); s.n = inR(s.n, 1, 1e6, 4000); s.delta = inR(s.delta, 1e-5, 0.5, 0.01);
+        s.rho = inR(s.rho, 1, 1e5, 7800); s.nu = inR(s.nu, 0, 0.5, 0.3); s.sa = inR(s.sa, 0.01, 1e5, 100); s.rd = inR(s.rd, 0, 1e5, 200); s.rx = inR(s.rx, 0.01, 100, 1.5);
+        s.parts = Array.isArray(s.parts) ? s.parts.slice(0, 12).map(function (p) {
+            p = p && typeof p === 'object' ? p : {};
+            var D = inR(p.D, 0.01, 1e5, 300);
+            return { k: inR(p.k, 1, 100, 1) | 0, D: D, d: inR(p.d, 0, D * 0.999, 0), b: inR(p.b, 0.01, 1e5, 50), r: inR(p.r, 0.001, 1000, 1) };
+        }) : DEF.parts.map(function (p) { return Object.assign({}, p); });
+        s.n1 = inR(s.n1, 0, 1e6, 0); s.n2 = inR(s.n2, 0, 1e6, 4000); s.tq = inR(s.tq, 1e-6, 1e9, 100);
+        s.wv = inR(s.wv, 0, 1e4, 0.5); s.beta = inR(s.beta, 0, 360, 90); s.bl = inR(s.bl, 0.01, 1e6, 200);
+        s.src = s.src === 'crank' ? 'crank' : 'table';
+        s.load = rowsOk(s.load) ? s.load : null; s.gas = rowsOk(s.gas) ? s.gas : null;
+        s.mp = inR(s.mp, 0, 1e5, 0.4); s.mr = inR(s.mr, 0, 1e5, 1); s.cl = inR(s.cl, 0.01, 1e5, 100); s.cls = inR(s.cls, 0, s.cl, Math.min(70, s.cl)); s.cr = inR(s.cr, 0.01, s.cl * 0.99, Math.min(31, s.cl * 0.5));
+        s.drv = s.drv === 'const' ? 'const' : 'motor'; s.sync = inR(s.sync, 0, E.MOTORS.length - 1, 0) | 0;
+        s.mmode = ['both', 'motor', 'gen'].indexOf(s.mmode) >= 0 ? s.mmode : 'both';
+        s.mP = inR(s.mP, 0.01, 1e5, 15); s.nr = opt(s.nr, 1, 1e6); s.k = opt(s.k, 1, 10); s.i = opt(s.i, 1e-4, 1e4); s.ie = inR(s.ie, 0, 1e6, 0);
+        s.iSrc = s.iSrc === 'own' ? 'own' : 'parts'; s.Iown = inR(s.Iown, 1e-9, 1e9, 0.2);
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function sigBare(x, n) { if (!fin(x)) { return ''; } var a = Math.abs(x); if (a === 0) { return '0'; } return String(+x.toPrecision(n)); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + ' ' + C.unit(kind); }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function echo(kind, v) { return nzn(C.fromSI(kind, v), imp() ? 3 : 2) + ' ' + C.unit(kind); }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return nzn(x, imp() ? (a < 10 ? 3 : 2) : (a < 1000 ? 1 : 0)) + ' ' + C.unit('len'); }
+    function lenBare(v) { var x = C.fromSI('len', v), a = Math.abs(x); return trim(x, imp() ? (a < 10 ? 4 : 3) : 2); }
+    function rpm(v) { return fin(v) ? (Math.abs(v - Math.round(v)) < 1e-9 ? num(v, 0) : num(v, v < 100 ? 2 : v < 1000 ? 1 : 0)) + ' rpm' : '–'; }
+    function rpm1(v) { return fin(v) ? num(v, 1) + ' rpm' : '–'; }
+    function inTxt(v) { return show('inert', v, 4); }
+    function stTxt(v) { return C.show('stress', v, imp() ? 2 : 1); }
+    function dTxt(x) { return fin(x) ? String(+x.toPrecision(3)) : '–'; }
+    function mxLabel(m) { return m[0] + ' · C ' + m[2].replace('-', ' to '); }
+    function motorLabel(i) { var m = E.MOTORS[i]; return num(m[1], 0) + ' rpm · ' + (2 * (i % 8 + 1)) + ' poles, ' + (i < 8 ? 50 : 60) + ' Hz'; }
+
+    /* ── Tables in the text boxes: one row a line, the angle then the value; the values in the reader's units ── */
+    function tableText(rows, kind) { return rows.map(function (q) { return trim(q[0], 3) + '\t' + trim(C.fromSI(kind, q[1]), imp() ? 4 : 3); }).join('\n'); }
+    function parseTable(t, kind) {
+        var rows = [];
+        t.split(/\r?\n/).forEach(function (line) {
+            line = line.trim(); if (!line) { return; }
+            var p = line.split(/[\s,;]+/).map(function (x) { return parseFloat(x.replace(/[−–]/g, '-')); });
+            if (p.length >= 2 && fin(p[0]) && fin(p[1])) { rows.push([p[0], C.toSI(kind, p[1])]); } else { rows.push(null); }
+        });
+        if (rows.some(function (r) { return r === null; })) { return null; }
+        rows.sort(function (a, b) { return a[0] - b[0]; });
+        return rowsOk(rows) ? rows : null;
+    }
+
+    /* ── Inputs ── */
+    var queued = false, R = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, nullable) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (t === '' && nullable) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind) { var el = $(id); if (document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(kind ? C.fromSI(kind, v) : v, d); }
+    function partCell(id, val, label) { return '<input type="number" class="form-control" id="' + id + '" min="0" step="any" inputmode="decimal" value="' + esc(val) + '" aria-label="' + esc(label) + '">'; }
+    function buildParts() {
+        var u = C.unit('len');
+        $('partRows').innerHTML = '<div class="calc-row cm-head" aria-hidden="true"><span class="small text-body-secondary">Sizes in ' + esc(u) + '</span><div class="cm-grid cm-5"><span>How many</span><span>Outside Ø, D</span><span>Bore, d</span><span>Width, b</span><span>Speed ratio</span></div></div>'
+            + S.parts.map(function (p, i) {
+                var n = 'Part ' + (i + 1);
+                return '<div class="calc-row"><label for="pk' + i + '"><span class="fw-semibold">' + n + '</span><span class="calc-hint"><span id="pInfo' + i + '"></span>' + (S.parts.length > 1 ? ' · <button type="button" class="btn btn-link btn-sm p-0 align-baseline d-print-none" data-del-p="' + i + '">Remove</button>' : '') + '</span></label><div class="cm-grid cm-5">'
+                    + partCell('pk' + i, p.k, n + ', how many') + partCell('pD' + i, lenBare(p.D), n + ', outside diameter') + partCell('pd' + i, p.d > 0 ? lenBare(p.d) : '0', n + ', bore')
+                    + partCell('pb' + i, lenBare(p.b), n + ', width') + partCell('pr' + i, trim(p.r, 5), n + ', speed ratio') + '</div></div>';
+            }).join('');
+        S.parts.forEach(function (p, i) {
+            bindNum($('pk' + i), 1, 100, function (x) { S.parts[i].k = Math.round(x); });
+            bindNum($('pD' + i), 0.01, 1e5, function (x) { S.parts[i].D = x; }, 'len');
+            bindNum($('pd' + i), 0, 1e5, function (x) { S.parts[i].d = x; }, 'len');
+            bindNum($('pb' + i), 0.01, 1e5, function (x) { S.parts[i].b = x; }, 'len');
+            bindNum($('pr' + i), 0.001, 1000, function (x) { S.parts[i].r = x; });
+        });
+        $('addPart').disabled = S.parts.length >= 12;
+    }
+    function fillMotor() {
+        $('motorIn').hidden = S.drv !== 'motor';
+        $('mmBoth').checked = S.mmode === 'both'; $('mmMotor').checked = S.mmode === 'motor'; $('mmGen').checked = S.mmode === 'gen';
+        $('inSync').value = String(S.sync);
+        setVal('inMP', S.mP, imp() ? 3 : 2, 'pow'); setVal('inNr', S.nr, 0); setVal('inK', S.k, 2); setVal('inI', S.i, 6); setVal('inIe', S.ie, imp() ? 5 : 6, 'inert');
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('inMach').innerHTML = E.MACH.map(function (m, i) { return '<option value="' + i + '">' + esc(mxLabel(m)) + '</option>'; }).join('') + '<option value="-1">Your own C</option>';
+        $('inMach').value = String(S.mach); $('inC').disabled = S.mach >= 0;
+        setVal('inC', S.C, 4); setVal('inP', S.P, imp() ? 3 : 2, 'pow'); setVal('inN', S.n, 1); setVal('inDelta', S.delta, 5);
+        setVal('inRho', S.rho, imp() ? 2 : 0, 'dens'); setVal('inNu', S.nu, 3); setVal('inSa', S.sa, imp() ? 3 : 1, 'stress');
+        setVal('inRd', S.rd, imp() ? 3 : 1, 'len'); setVal('inRx', S.rx, 3);
+        buildParts();
+        setVal('inN1', S.n1, 1); setVal('inN2', S.n2, 1); setVal('inTq', S.tq, imp() ? 2 : 1, 'moment');
+        setVal('inWv', S.wv, 4); setVal('inBeta', S.beta, 2); setVal('inBL', S.bl, imp() ? 3 : 1, 'len');
+        $('srcTable').checked = S.src === 'table'; $('srcCrank').checked = S.src === 'crank';
+        $('tableIn').hidden = S.src !== 'table'; $('crankIn').hidden = S.src !== 'crank';
+        $('inLoad').value = tableText(S.load || E.LOAD, 'moment'); $('inGas').value = tableText(S.gas || E.GAS, 'force');
+        setVal('inMp', S.mp, 3, 'mass'); setVal('inMr', S.mr, 3, 'mass'); setVal('inCL', S.cl, imp() ? 3 : 1, 'len'); setVal('inCLs', S.cls, imp() ? 3 : 1, 'len'); setVal('inCR', S.cr, imp() ? 3 : 1, 'len');
+        $('drvConst').checked = S.drv === 'const'; $('drvMotor').checked = S.drv === 'motor';
+        $('inSync').innerHTML = E.MOTORS.map(function (m, i) { return '<option value="' + i + '">' + esc(motorLabel(i)) + '</option>'; }).join('');
+        fillMotor();
+        $('iParts').checked = S.iSrc === 'parts'; $('iOwn').checked = S.iSrc === 'own'; $('iOwnRow').hidden = S.iSrc !== 'own';
+        setVal('inIown', S.Iown, imp() ? 5 : 6, 'inert');
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['srcTable', 'srcCrank'], function (id) { S.src = id === 'srcCrank' ? 'crank' : 'table'; $('tableIn').hidden = S.src !== 'table'; $('crankIn').hidden = S.src !== 'crank'; });
+    radio(['drvConst', 'drvMotor'], function (id) { S.drv = id === 'drvConst' ? 'const' : 'motor'; fillMotor(); });
+    radio(['mmBoth', 'mmMotor', 'mmGen'], function (id) { S.mmode = id === 'mmMotor' ? 'motor' : id === 'mmGen' ? 'gen' : 'both'; });
+    radio(['iParts', 'iOwn'], function (id) {
+        if (id === 'iOwn' && S.iSrc !== 'own' && R && R.Ifw > 0) { S.Iown = +R.Ifw.toPrecision(6); setVal('inIown', S.Iown, imp() ? 5 : 6, 'inert'); }
+        S.iSrc = id === 'iOwn' ? 'own' : 'parts'; $('iOwnRow').hidden = S.iSrc !== 'own';
+    });
+    $('inMach').addEventListener('change', function () { S.mach = +this.value; if (S.mach >= 0) { S.C = E.MACH[S.mach][1]; } $('inC').disabled = S.mach >= 0; setVal('inC', S.C, 4); changed(); });
+    bindNum($('inC'), 1e-6, 1e4, function (v) { S.C = v; });
+    bindNum($('inP'), 1e-6, 1e6, function (v) { S.P = v; }, 'pow');
+    bindNum($('inN'), 1, 1e6, function (v) { S.n = v; });
+    bindNum($('inDelta'), 1e-5, 0.5, function (v) { S.delta = v; });
+    bindNum($('inRho'), 1, 1e5, function (v) { S.rho = v; }, 'dens');
+    bindNum($('inNu'), 0, 0.5, function (v) { S.nu = v; });
+    bindNum($('inSa'), 0.01, 1e5, function (v) { S.sa = v; }, 'stress');
+    bindNum($('inRd'), 0, 1e5, function (v) { S.rd = v; }, 'len');
+    bindNum($('inRx'), 0.01, 100, function (v) { S.rx = v; });
+    bindNum($('inN1'), 0, 1e6, function (v) { S.n1 = v; });
+    bindNum($('inN2'), 0, 1e6, function (v) { S.n2 = v; });
+    bindNum($('inTq'), 1e-6, 1e9, function (v) { S.tq = v; }, 'moment');
+    bindNum($('inWv'), 0, 1e4, function (v) { S.wv = v; });
+    bindNum($('inBeta'), 0, 360, function (v) { S.beta = v; });
+    bindNum($('inBL'), 0.01, 1e6, function (v) { S.bl = v; }, 'len');
+    bindNum($('inMp'), 0, 1e5, function (v) { S.mp = v; }, 'mass');
+    bindNum($('inMr'), 0, 1e5, function (v) { S.mr = v; }, 'mass');
+    bindNum($('inCL'), 0.01, 1e5, function (v) { S.cl = v; }, 'len');
+    bindNum($('inCLs'), 0, 1e5, function (v) { S.cls = v; }, 'len');
+    bindNum($('inCR'), 0.01, 1e5, function (v) { S.cr = v; }, 'len');
+    $('inSync').addEventListener('change', function () { S.sync = +this.value; S.nr = null; setVal('inNr', null, 0); changed(); });
+    bindNum($('inMP'), 0.01, 1e5, function (v) { S.mP = v; }, 'pow');
+    bindNum($('inNr'), 1, 1e6, function (v) { S.nr = v; }, null, true);
+    bindNum($('inK'), 1, 10, function (v) { S.k = v; }, null, true);
+    bindNum($('inI'), 1e-4, 1e4, function (v) { S.i = v; }, null, true);
+    bindNum($('inIe'), 0, 1e6, function (v) { S.ie = v; }, 'inert');
+    bindNum($('inIown'), 1e-9, 1e9, function (v) { S.Iown = v; }, 'inert');
+    function bindTable(id, key, kind) {
+        $(id).addEventListener('input', function () {
+            var rows = parseTable(this.value, kind);
+            if (!rows) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); S[key] = rows; changed();
+        });
+    }
+    bindTable('inLoad', 'load', 'moment'); bindTable('inGas', 'gas', 'force');
+    $('loadReset').addEventListener('click', function () { S.load = null; $('inLoad').value = tableText(E.LOAD, 'moment'); $('inLoad').classList.remove('is-invalid'); changed(); });
+    $('gasReset').addEventListener('click', function () { S.gas = null; $('inGas').value = tableText(E.GAS, 'force'); $('inGas').classList.remove('is-invalid'); changed(); });
+    $('addPart').addEventListener('click', function () {
+        var big = S.parts.reduce(function (a, p) { return p.D > a.D ? p : a; }, S.parts[0]);
+        S.parts.push({ k: 1, D: big.d > 0 ? big.d : big.D * 0.6, d: big.d > 0 ? big.d * 0.4 : 0, b: big.b * 0.4, r: 1 }); buildParts(); changed();
+    });
+    $('partRows').addEventListener('click', function (e) {
+        var t = e.target.closest('[data-del-p]'); if (!t) { return; }
+        S.parts.splice(+t.getAttribute('data-del-p'), 1); buildParts(); changed();
+    });
+    $('useRing').addEventListener('click', function () {
+        if (!R || !R.ring) { return; }
+        S.parts = [{ k: 1, D: +R.ring.D.toFixed(1), d: S.rd, b: +R.ring.b.toFixed(1), r: 1 }]; S.iSrc = 'parts';
+        $('iParts').checked = true; $('iOwnRow').hidden = true; buildParts(); changed();
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#flywheel'; }
+    C.fold(['inC'], { list: false });
+    C.shareButtons(shareLink);
+
+    /* ── The calculation ── */
+    function solve() {
+        var o = { warn: [] }, w = S.n * RPM;
+        o.Iest = E.required(S.C, S.P, S.n, S.delta);
+        o.ring = S.rd >= 0 ? E.ring({ I: o.Iest, d: S.rd, x: S.rx, rho: S.rho, nu: S.nu, sAllow: S.sa, n: S.n }) : null;
+        /* the parts: the stress of each at the bore (at the centre of a disc), at its own speed */
+        var m = 0, I = 0, Iact = 0, smax = 0;
+        o.parts = S.parts.map(function (p) {
+            var q = E.disc({ D: p.D, d: p.d, b: p.b, rho: S.rho, nu: S.nu, count: p.k, n: S.n * p.r, r: p.d > 0 ? p.d / 2 : 1e-6 });
+            q.Ired = q.I * p.r * p.r; m += q.m; I += q.Ired; Iact += q.I; smax = Math.max(smax, q.st / 1e6);
+            q.nmax = q.st > 0 ? S.n * Math.sqrt(S.sa / (q.st / 1e6)) : Infinity;
+            return q;
+        });
+        o.m = m; o.Iparts = I; o.rg = m > 0 ? Math.sqrt(Iact / m) * 1000 : null; o.smax = smax;
+        o.nSafe = smax > 0 ? Math.min.apply(null, o.parts.map(function (q) { return q.nmax; })) : Infinity;
+        o.Ifw = S.iSrc === 'own' ? S.Iown : I;
+        o.Ek = 0.5 * o.Ifw * w * w;
+        o.up = E.speedUp(o.Ifw, S.n1, S.n2, S.tq);
+        o.gy = E.gyro(o.Ifw, S.n, S.beta, S.wv, S.bl);
+        /* the load through the cycle */
+        if (S.src === 'crank') {
+            if (S.cls > S.cl || S.cr >= S.cl) { o.cycErr = 'The crank radius has to be shorter than the rod, and the rod\'s centre of gravity on the rod.'; return o; }
+            o.crank = E.crank({ mp: S.mp, m: S.mr, L: S.cl, Ls: S.cls, R: S.cr, n: S.n, rows: S.gas || E.GAS });
+            o.rows = o.crank.rows.map(function (q) { return [q.al, q.M]; });
+        } else { o.rows = (S.load || E.LOAD).map(function (q) { return [q[0], q[1]]; }); }
+        if (!(o.Ifw > 0)) { o.cycErr = 'The flywheel has no inertia.'; return o; }
+        var base = E.cycle({ rows: o.rows, I: o.Ifw, drive: { type: 'const', n: S.n } });
+        o.TlMean = base.TlMean;
+        var drive, Ic = o.Ifw;
+        if (S.drv === 'const') { drive = { type: 'const', n: S.n }; }
+        else {
+            var mi = S.sync, ns = E.MOTORS[mi][1], slip = E.slipFor(S.mP, mi % 8);
+            o.nrAuto = Math.round(ns * (1 - slip / 100)); o.kAuto = Math.round(E.pullFor(S.mP) * 100) / 100;
+            var nr = S.nr === null ? o.nrAuto : S.nr, k = S.k === null ? o.kAuto : S.k;
+            if (!(nr > 0 && nr < ns)) { o.cycErr = 'The rated speed has to be below the synchronous speed, ' + num(ns, 0) + ' rpm.'; return o; }
+            var Pl = base.TlMean * S.n * RPM / 1000, frac = Math.abs(Pl) / S.mP;
+            o.iAuto = (base.TlMean > 0 ? ns + frac * (ns - nr) : ns - frac * (ns - nr)) / S.n;
+            var i = S.i === null ? o.iAuto : S.i;
+            if (base.TlMean > 0 && S.mmode === 'motor') { o.cycErr = 'The load gives energy over the cycle (its mean torque drives the flywheel), so the machine has to brake it as a generator. Let it work as either, or as a generator.'; return o; }
+            if (base.TlMean < 0 && S.mmode === 'gen') { o.cycErr = 'The load takes energy over the cycle, so the machine has to drive it as a motor. Let it work as either, or as a motor.'; return o; }
+            o.curve = E.motorCurve(S.mP, ns, nr, k, S.mmode); o.ns = ns; o.nr = nr; o.k = k; o.i = i;
+            o.n12 = nr - (ns - nr) * (k - 1);
+            Ic = o.Ifw + S.ie * i * i;
+            drive = { type: 'motor', curve: o.curve, i: i, ns: ns };
+        }
+        o.Ic = Ic;
+        var c = E.cycle({ rows: o.rows, I: Ic, drive: drive }), N = c.rows.length;
+        if (!fin(c.wm) || !(c.wmin > 0) || (S.drv === 'motor' && Math.abs(c.rows[N - 1].w - c.rows[0].w) > 1e-6 * c.wm)) {
+            o.cycErr = S.drv === 'motor' ? 'The machine cannot hold the flywheel to a steady cycle: it stalls or runs away. Raise its power, check the gear ratio, or add inertia.' : 'The flywheel stops in the cycle: it has too little inertia for this load.';
+            return o;
+        }
+        o.cyc = c;
+        o.IreqC = E.inertiaFor({ rows: o.rows, I: Ic, drive: drive }, S.delta) - (Ic - o.Ifw);
+        if (S.drv === 'motor') {
+            o.neMin = c.nmin * o.i; o.neMax = c.nmax * o.i;
+            o.stable = o.neMin > o.n12 && o.neMax < 2 * o.ns - o.n12;
+            var pw = c.rows.map(function (q) { return q.Tr * q.w / 1000; });
+            o.PdMin = Math.min.apply(null, pw); o.PdMax = Math.max.apply(null, pw);
+        }
+        o.nTop = Math.max(S.n, c.nmax);
+        return o;
+    }
+
+    /* ── Results ── */
+    function checks() {
+        var L = [];
+        if (R.cyc) { L.push({ n: 'Speed fluctuation through the cycle, δ', v: dTxt(R.cyc.delta), l: 'At most ' + dTxt(S.delta) + ' wanted', ok: R.cyc.delta <= S.delta * (1 + 1e-9) }); }
+        if (S.iSrc === 'parts') {
+            var nTop = R.cyc ? R.nTop : S.n, sTop = R.smax * Math.pow(nTop / S.n, 2);
+            L.push({ n: 'Highest hoop stress, at ' + rpm(nTop), v: stTxt(sTop), l: 'At most ' + echo('stress', S.sa), ok: sTop <= S.sa });
+        }
+        if (R.cyc && S.drv === 'motor') {
+            L.push({ n: 'Machine speed, on the steady part of its curve', v: num(R.neMin, 0) + ' to ' + num(R.neMax, 0) + ' rpm', l: 'Between ' + num(R.n12, 0) + ' and ' + num(2 * R.ns - R.n12, 0) + ' rpm', ok: R.stable });
+        }
+        return L;
+    }
+    function plate(list) {
+        var bad = list.filter(function (x) { return !x.ok; }).length, ok = !bad && !R.cycErr;
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        var parts = S.iSrc === 'parts', big = S.parts.reduce(function (a, p) { return p.D > a.D ? p : a; }, S.parts[0]);
+        $('placeName').textContent = parts ? (S.parts.length === 1 && S.parts[0].k === 1 ? (S.parts[0].d > 0 ? 'Ring ' : 'Disc ') + lenTxt(big.D) + ' × ' + lenTxt(big.b) : S.parts.length + ' parts, largest ' + lenTxt(big.D)) : 'Flywheel of your own inertia';
+        $('placeSub').textContent = rpm(S.n) + ' · ' + (S.src === 'crank' ? 'crank mechanism' : 'load table') + ' against ' + (S.drv === 'motor' ? 'an induction machine' : 'a constant torque');
+        var c = R.cyc, F = [
+            ['Moment of inertia', inTxt(R.Ifw), parts ? 'Mass ' + C.show('mass', R.m, 2) : 'As given', null],
+            ['Speed fluctuation, δ', c ? dTxt(c.delta) : '–', 'At most ' + dTxt(S.delta) + ' wanted', c ? c.delta <= S.delta * (1 + 1e-9) : false],
+            ['Speed through the cycle', c ? num(c.nmin, 0) + ' to ' + num(c.nmax, 0) : '–', c ? 'rpm, mean ' + rpm1(c.nm) : 'No steady cycle', null],
+            ['Energy swing, ΔE', c ? show('energy', c.dE, 4) : '–', c ? 'Kinetic energy ' + show('energy', c.Em, 4) : '', null],
+            ['Inertia for δ ' + dTxt(S.delta), c ? inTxt(R.IreqC) : '–', 'Estimate for the machine ' + inTxt(R.Iest), null]];
+        if (parts) { var sTop = R.smax * Math.pow((c ? R.nTop : S.n) / S.n, 2); F.push(['Highest hoop stress', stTxt(sTop), 'Allowed ' + echo('stress', S.sa) + '. Safe to ' + rpm(R.nSafe), sTop <= S.sa]); }
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1].replace(/·/g, '·\u2060')) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note;
+        if (R.cycErr) { note = R.cycErr; }
+        else {
+            note = 'Through the cycle the flywheel turns between ' + rpm(c.nmin) + ' and ' + rpm(c.nmax) + ', a fluctuation of ' + dTxt(c.delta) + (c.delta <= S.delta ? ', within the ' : ', more than the ') + dTxt(S.delta) + ' wanted. '
+                + 'The inertia for ' + dTxt(S.delta) + ' is ' + inTxt(R.IreqC) + (S.drv === 'motor' ? ', with the machine turning at ' + num(R.neMin, 0) + ' to ' + num(R.neMax, 0) + ' rpm.' : '.');
+        }
+        $('fwNote').textContent = note;
+        $('barPlace').textContent = 'Flywheel';
+        $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · I ' + inTxt(R.Ifw) + (c ? ' · δ ' + dTxt(c.delta) + ' · ' + num(c.nmin, 0) + ' to ' + num(c.nmax, 0) + ' rpm' : '');
+        $('calcBar').hidden = false;
+    }
+    function outputs() {
+        var r = R.ring;
+        $('reqOut').textContent = 'I ' + inTxt(R.Iest) + ' · kinetic energy at ' + rpm(S.n) + ' ' + show('energy', 0.5 * R.Iest * Math.pow(S.n * RPM, 2), 4);
+        $('ringOut').textContent = r ? 'D ' + lenTxt(r.D) + ' · b ' + lenTxt(r.b) + ' · h ' + lenTxt(r.h) + ' · mass ' + C.show('mass', r.m, 2) + ' · hoop stress ' + (S.rd > 0 ? 'at the bore ' : 'at the centre ') + stTxt(r.st / 1e6) + ' · safe to ' + rpm(r.nmax) : '';
+        R.parts.forEach(function (q, i) {
+            var el = $('pInfo' + i); if (!el) { return; }
+            el.textContent = 'm ' + C.show('mass', q.m, 2) + ' · I ' + inTxt(q.I) + ' · σt ' + stTxt(q.st / 1e6);
+        });
+        $('partOut').textContent = 'Mass ' + C.show('mass', R.m, 2) + ' · I ' + inTxt(R.Iparts) + ' · kinetic energy at ' + rpm(S.n) + ' ' + show('energy', 0.5 * R.Iparts * Math.pow(S.n * RPM, 2), 4);
+        $('upOut').textContent = 'Energy ' + show('energy', R.up.E, 4) + ' · ' + (R.up.t >= 0 ? 'time ' + sig(R.up.t, 4) + ' s' : 'the torque works against this change of speed');
+        $('gyroOut').textContent = 'Tg ' + show('moment', R.gy.Tg, 4) + ' · bearing force ' + show('force', R.gy.Fg, 4);
+        var rows = R.rows || [], hint = rows.length ? rows.length + ' rows over ' + num(rows[rows.length - 1][0] - rows[0][0], 0) + '°. Mean load torque ' + (fin(R.TlMean) ? show('moment', R.TlMean, 4) : '–') : '';
+        if (R.TlMean !== undefined) { hint += R.TlMean > 0 ? ', so the load drives the flywheel' : R.TlMean < 0 ? ', so the load takes energy' : ''; }
+        $('loadOut').textContent = hint;
+        if (S.drv === 'motor' && R.nrAuto !== undefined) {
+            $('inNr').placeholder = 'Auto ' + num(R.nrAuto, 0); $('inK').placeholder = 'Auto ' + num(R.kAuto, 2);
+            $('nrHint').textContent = 'The usual slip of this size';
+            $('kHint').textContent = 'The usual value';
+        }
+        if (S.drv === 'motor' && R.iAuto !== undefined) {
+            $('inI').placeholder = 'Auto ' + sigBare(R.iAuto, 6);
+            $('iHint').textContent = 'The machine carries the mean load at ' + rpm(S.n);
+        }
+    }
+    function tables(list) {
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + (list.length ? list.map(function (x) {
+            return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') : '<tr><td colspan="4" class="text-body-secondary">' + esc(R.cycErr || 'Nothing to check.') + '</td></tr>') + '</tbody>';
+        var rows = [], c = R.cyc, w = S.n * RPM;
+        function hd(t) { rows.push({ head: t }); }
+        function row(a, b, n) { rows.push([a, b, n || '']); }
+        hd('Inertia needed');
+        row('Machine constant, C', nzn(S.C, 4), S.mach >= 0 ? E.MACH[S.mach][0] : 'Your own');
+        row('Moment of inertia needed', inTxt(R.Iest), 'C P ÷ ((n ÷ 60)³ δ), P ' + echo('pow', S.P));
+        if (R.ring) {
+            row('Ring for it: D × b × h', lenTxt(R.ring.D) + ' × ' + lenTxt(R.ring.b) + ' × ' + lenTxt(R.ring.h), 'Bore ' + lenTxt(S.rd) + ', b ÷ h ' + nzn(S.rx, 3));
+            row('Ring: mass and hoop stress ' + (S.rd > 0 ? 'at the bore' : 'at the centre'), C.show('mass', R.ring.m, 2) + ', ' + stTxt(R.ring.st / 1e6), 'Safe to ' + rpm(R.ring.nmax) + ' at ' + echo('stress', S.sa));
+        }
+        hd('Flywheel');
+        if (S.iSrc === 'parts') {
+            R.parts.forEach(function (q, i) {
+                var p = S.parts[i];
+                row('Part ' + (i + 1) + (p.k > 1 ? ', ' + p.k + ' of them' : ''), 'm ' + C.show('mass', q.m, 2) + ', I ' + inTxt(q.I), (p.d > 0 ? 'Ring ' : 'Disc ') + lenTxt(p.D) + (p.d > 0 ? ' bore ' + lenTxt(p.d) : '') + ' × ' + lenTxt(p.b) + (p.r !== 1 ? '. At ' + num(p.r, 4) + ' × the speed it counts as ' + inTxt(q.Ired) : '') + '. Hoop stress at the ' + (p.d > 0 ? 'bore ' : 'centre ') + stTxt(q.st / 1e6));
+            });
+            row('Mass', C.show('mass', R.m, 2), R.rg ? 'Radius of gyration ' + lenTxt(R.rg) : '');
+        }
+        row('Moment of inertia, I', inTxt(R.Ifw), S.iSrc === 'own' ? 'Your own' : 'Reduced to the flywheel speed');
+        row('Kinetic energy at ' + rpm(S.n), show('energy', R.Ek, 4), 'ω ' + num(w, 2) + ' rad/s');
+        if (S.iSrc === 'parts') { row('Highest hoop stress at a bore', stTxt(R.smax), 'At ' + rpm(S.n) + '. Safe to ' + rpm(R.nSafe) + ' at ' + echo('stress', S.sa)); }
+        hd('Speeding up and gyroscopic moment');
+        row('Energy from ' + rpm(S.n1) + ' to ' + rpm(S.n2), show('energy', R.up.E, 4), '½ I (ω2² − ω1²)');
+        row('Time under ' + echo('moment', S.tq), R.up.t >= 0 ? sig(R.up.t, 4) + ' s' : 'Not reached', R.up.t >= 0 ? 'I (ω2 − ω1) ÷ T' : 'The torque works against this change of speed');
+        row('Gyroscopic moment, Tg', show('moment', R.gy.Tg, 4), 'I ω ωv sin β, at ' + rpm(S.n));
+        row('Force on each bearing, Fg', show('force', R.gy.Fg, 4), 'Tg ÷ ' + lenTxt(S.bl));
+        hd('Working cycle');
+        if (!c) { row('The cycle', '–', R.cycErr); }
+        else {
+            row('Speed, lowest and highest', rpm1(c.nmin) + ', ' + rpm1(c.nmax), 'Mean ' + rpm1(c.nm) + '. At the start ' + rpm1(c.rows[0].n));
+            row('Speed fluctuation, δ', dTxt(c.delta), '(nmax − nmin) ÷ nmean');
+            row('Energy swing, ΔE', show('energy', c.dE, 4), '½ I (ωmax² − ωmin²). Mean kinetic energy ' + show('energy', c.Em, 4));
+            row('Inertia for δ ' + dTxt(S.delta), inTxt(R.IreqC), S.drv === 'motor' && S.ie > 0 ? 'Of the flywheel, besides the rotor\'s ' + inTxt(R.Ic - R.Ifw) : 'ΔE ÷ (δ ωmean²)');
+            row('Mean load torque', show('moment', c.TlMean, 4), 'Energy in ' + show('energy', c.Epos, 4) + ', out ' + show('energy', c.Eneg, 4));
+            row((S.drv === 'motor' ? 'Mean machine torque' : 'Constant torque') + ', on the flywheel', show('moment', c.TrMean, 4), 'Energy in ' + show('energy', c.EposR, 4) + ', out ' + show('energy', c.EnegR, 4));
+            row('Mean power of the load', C.show('pow', c.Pin, 2), c.Pin > 0 ? 'Taken by the ' + (S.drv === 'motor' ? 'generator' : 'constant torque') : 'Given by the ' + (S.drv === 'motor' ? 'motor' : 'constant torque'));
+            if (S.drv === 'motor') {
+                hd('Induction machine');
+                row('Rated torque and pull-up torque', show('moment', R.curve.Tr, 4) + ', ' + show('moment', R.curve.Tz, 4), 'Rated ' + echo('pow', S.mP) + ' at ' + rpm(R.nr) + ', k ' + num(R.k, 2));
+                row('Gear ratio, i', sig(R.i, 6), 'Machine speed ' + num(R.neMin, 0) + ' to ' + num(R.neMax, 0) + ' rpm. Synchronous ' + rpm(R.ns));
+                row('Power of the machine, lowest and highest', C.show('pow', R.PdMin, 2) + ', ' + C.show('pow', R.PdMax, 2), 'Above zero it drives, below it brakes');
+            }
+        }
+        if (R.crank) {
+            hd('Crank mechanism');
+            row('Rod split: sliding and turning parts', C.show('mass', R.crank.ms, 3) + ', ' + C.show('mass', R.crank.mr, 3), 'Sliding with the piston ' + C.show('mass', S.mp + R.crank.ms, 3) + '. λ = R ÷ L ' + num(R.crank.lam, 4));
+            row('Force of the turning part on the crank pin', show('force', R.crank.Fc, 4), 'mr R ω²');
+            row('Mean piston speed', C.show('speed', R.crank.vm, 2), '4 R n ÷ 60');
+        }
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+        function th(t, u) { return '<th>' + esc(t) + (u ? '<span class="d-block small fw-normal text-body-secondary">' + esc(u) + '</span>' : '') + '</th>'; }
+        function td(v, d) { return '<td class="calc-num">' + esc(v === null || v === undefined ? '–' : num(v, d)) + '</td>'; }
+        var mu = C.unit('moment'), eu = C.unit('energy'), md = imp() ? 2 : 2;
+        if (c) {
+            $('cyTable').innerHTML = '<thead><tr>' + th('Angle', '°') + th('Load torque', mu) + th(S.drv === 'motor' ? 'Machine torque' : 'Constant torque', mu) + th('Net torque', mu) + th('Speed', 'rpm') + th('From the mean', 'rpm') + th('Energy in, to the next row', eu) + th('Energy in since the start', eu) + th('Power on the flywheel', C.unit('pow')) + '</tr></thead><tbody>'
+                + c.rows.map(function (q) {
+                    return '<tr>' + td(q.al, 1) + td(C.fromSI('moment', q.Tl), md) + td(C.fromSI('moment', q.Tr), md) + td(C.fromSI('moment', q.Ti), md) + td(q.n, 2) + td(q.dn, 2) + td(q.dE === null ? null : C.fromSI('energy', q.dE), 2) + td(C.fromSI('energy', q.cum), 2) + td(C.fromSI('pow', q.P), 3) + '</tr>';
+                }).join('') + '</tbody>';
+        } else { $('cyTable').innerHTML = '<tbody><tr><td class="text-body-secondary">' + esc(R.cycErr || '') + '</td></tr></tbody>'; }
+        $('crank-tab').hidden = !R.crank;
+        if (R.crank) {
+            var fu = C.unit('force');
+            $('crTable').innerHTML = '<thead><tr>' + th('Crank angle', '°') + th('Rod angle', '°') + th('Piston travel', C.unit('len')) + th('Piston speed', 'm/s') + th('Piston acceleration', 'm/s²') + th('Gas force', fu) + th('Inertia force', fu) + th('Force on the piston', fu) + th('Across the cylinder', fu) + th('Along the rod', fu) + th('On the pin, across the crank', fu) + th('On the pin, along the crank', fu) + th('Torque', mu) + '</tr></thead><tbody>'
+                + R.crank.rows.map(function (q) {
+                    return '<tr>' + td(q.al, 1) + td(q.be, 2) + td(C.fromSI('len', q.x), imp() ? 3 : 2) + td(q.v, 2) + td(q.a, 0) + td(C.fromSI('force', q.Fp), 0) + td(C.fromSI('force', q.Fa), 0) + td(C.fromSI('force', q.F), 0) + td(C.fromSI('force', q.Fn), 0) + td(C.fromSI('force', q.Fo), 0) + td(C.fromSI('force', q.Ft), 0) + td(C.fromSI('force', q.Fr), 0) + td(C.fromSI('moment', q.M), 2) + '</tr>';
+                }).join('') + '</tbody>';
+        }
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function figures() {
+        var box = $('secFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches && S.iSrc === 'parts', Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        if (S.iSrc === 'parts') {
+            var big = S.parts.reduce(function (a, p) { return p.D > a.D ? p : a; }, S.parts[0]);
+            $('secFig').hidden = false;
+            $('secFig').innerHTML = DR.section({ W: Math.min(Wf, 520), H: 280, parts: S.parts, t: { D: 'D ' + lenTxt(big.D), d: 'd ' + lenTxt(big.d), b: 'b ' + lenTxt(big.b) } })
+                + '';
+        } else { $('secFig').innerHTML = ''; $('secFig').hidden = true; }
+        $('speedFig').style.gridColumn = S.iSrc === 'parts' ? '' : '1 / -1';
+        var c = R.cyc;
+        if (!c) { $('speedFig').innerHTML = '<p class="small text-body-secondary mb-0">' + esc(R.cycErr || '') + '</p>'; return; }
+        /* the speed followed in its small steps, so a highest or lowest speed between two rows is drawn and marked where it falls */
+        var pts = c.trace || c.rows.map(function (q) { return [q.al, q.n]; }), a0 = c.rows[0].al, a1 = c.rows[c.rows.length - 1].al;
+        $('speedFig').innerHTML = CH.chart({ W: Wf, H: 260, series: [{ pts: pts, cls: 'pl-curve' }], name: 'Speed of the flywheel', unit: 'rpm', xName: 'Angle (°)', xmin: a0, xmax: a1, vmin0: false,
+            hline: { v: c.nm, label: 'Mean ' + num(c.nm, 0) }, dots: [[c.alHi, c.nmax, 'Highest ' + rpm1(c.nmax)], [c.alLo, c.nmin, 'Lowest ' + rpm1(c.nmin)]] })
+            + '';
+    }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), c = R.cyc;
+        if (!c) { box.innerHTML = ''; $('chartNote').textContent = R.cycErr || ''; return; }
+        $('chartNote').textContent = 'Through one cycle of ' + num(c.rows[c.rows.length - 1].al - c.rows[0].al, 0) + '°. Torques and powers above zero drive the flywheel.';
+        var a0 = c.rows[0].al, a1 = c.rows[c.rows.length - 1].al, mu = C.unit('moment'), list = [];
+        function ser(f) { return c.rows.map(function (q) { return [q.al, f(q)]; }); }
+        list.push([{ series: [{ pts: ser(function (q) { return C.fromSI('moment', q.Tl); }), cls: 'bl-curveB' }, { pts: ser(function (q) { return C.fromSI('moment', q.Tr); }), cls: 'bk-sec' }, { pts: ser(function (q) { return C.fromSI('moment', q.Ti); }), cls: 'pl-curve' }],
+            name: 'Torque on the flywheel', unit: mu, xName: 'Angle (°)', xmin: a0, xmax: a1 }, [['bl-ln-b', 'Load'], ['bk-ln-sec', S.drv === 'motor' ? 'Machine' : 'Constant torque'], ['', 'Net']]]);
+        list.push([{ series: [{ pts: ser(function (q) { return C.fromSI('energy', q.cum); }), cls: 'pl-curve' }], name: 'Energy into the flywheel since the start', unit: C.unit('energy'), xName: 'Angle (°)', xmin: a0, xmax: a1 }, null]);
+        list.push([{ series: [{ pts: ser(function (q) { return C.fromSI('pow', q.Tl * q.w / 1000); }), cls: 'bl-curveB' }, { pts: ser(function (q) { return C.fromSI('pow', q.Tr * q.w / 1000); }), cls: 'bk-sec' }],
+            name: 'Power', unit: C.unit('pow'), xName: 'Angle (°)', xmin: a0, xmax: a1, hline: { v: C.fromSI('pow', c.Pin), label: 'Mean of the load' } }, [['bl-ln-b', 'Load'], ['bk-ln-sec', S.drv === 'motor' ? 'Machine' : 'Constant torque']]]);
+        if (S.drv === 'motor') {
+            var cp = R.curve.pts.map(function (p) { return [p[0], C.fromSI('moment', p[1])]; });
+            list.push([{ series: [{ pts: cp, cls: 'pl-curve' }], name: 'Torque of the machine', unit: mu, xName: 'Machine speed (rpm)', xmin: 0, xmax: cp[cp.length - 1][0],
+                dots: [[R.neMin, C.fromSI('moment', E.interp(R.curve.pts, R.neMin)), 'Lowest in the cycle ' + num(R.neMin, 0) + ' rpm'], [R.neMax, C.fromSI('moment', E.interp(R.curve.pts, R.neMax)), 'Highest in the cycle ' + num(R.neMax, 0) + ' rpm']] }, null]);
+        }
+        if (R.crank) {
+            var cr = R.crank.rows;
+            list.push([{ series: [{ pts: cr.map(function (q) { return [q.al, C.fromSI('moment', q.Mp)]; }), cls: 'bl-curveB' }, { pts: cr.map(function (q) { return [q.al, C.fromSI('moment', q.Ma)]; }), cls: 'bk-sec' }, { pts: cr.map(function (q) { return [q.al, C.fromSI('moment', q.M)]; }), cls: 'pl-curve' }],
+                name: 'Torque of the crank', unit: mu, xName: 'Crank angle (°)', xmin: cr[0].al, xmax: cr[cr.length - 1].al }, [['bl-ln-b', 'From the gas'], ['bk-ln-sec', 'From the inertia'], ['', 'Together']]]);
+        }
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x, k) {
+            var full = n2 === 2 && k === list.length - 1 && list.length % 2 === 1;
+            x[0].W = full ? Wb : W2; x[0].H = 240;
+            return '<figure class="mb-0"' + (full ? ' style="grid-column: 1 / -1"' : '') + '>' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + '</figure>';
+        }).join('');
+    }
+    function render() {
+        R = solve();
+        var list = checks();
+        outputs(); plate(list); tables(list); figures(); charts();
+    }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flow Through an Opening Calculator – Calculate Twice</title>
+    <meta name="description" content="Discharge through small and large openings with Reynolds-dependent coefficients, tank draining time and level after a time.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/flow-through-an-opening.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Flow Through an Opening Calculator – Calculate Twice">
+    <meta property="og:description" content="Discharge through small and large openings with Reynolds-dependent coefficients, tank draining time and level after a time.">
+    <meta property="og:url" content="https://www.calculatetwice.com/flow-through-an-opening.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flow Through an Opening Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Discharge through small and large openings with Reynolds-dependent coefficients, tank draining time and level after a time.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/flow-through-an-opening.html#app", "name": "Flow Through an Opening", "url": "https://www.calculatetwice.com/flow-through-an-opening.html", "description": "Discharge through small and large openings with Reynolds-dependent coefficients, tank draining time and level after a time.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Flow Through an Opening", "item": "https://www.calculatetwice.com/flow-through-an-opening.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#flow-through-openings">Flow Through an Opening</a>
+        <a href="#liquid">Liquid</a>
+        <a href="#small">Small Opening</a>
+        <a href="#large">Large Opening</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="flow-through-openings">
+        <h1 class="mb-3">Flow Through an Opening</h1>
+        <p>Work out the flow of a liquid from a tank through a small sharp-edged hole, the time to drain to a level and the fall of the level in a given time, or the flow through a large opening in a wall. See the speed of the jet, the flow and the draining time for the liquid chosen.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Flow through openings</span>
+                <span class="badge" id="status" hidden></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#small" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="tankFig"></figure>
+                <figure class="mb-0" id="openFig"></figure>
+                <figure class="mb-0 bm-span" id="levelFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="liquid">
+        <h2 class="border-top pt-4 mt-5">Liquid</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inFl">Liquid</label>
+            <select class="form-select" id="inFl" data-k="fl" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="tRow">
+            <label for="inT">Temperature<span class="calc-hint">Sets the density and viscosity</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="T" data-kind="temp" data-min="-30" data-max="150" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow1">
+            <label for="inRho">Density, and kinematic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRho" data-k="rho" data-kind="dens" data-min="1" data-max="30000" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens">kg/m³</span></div><div class="input-group"><input type="number" class="form-control" id="inNu" data-k="nu" data-kind="nu" data-min="1e-9" data-max="1" step="any" inputmode="decimal" aria-label="Kinematic viscosity"><span class="input-group-text" data-unit="nu">mm²/s</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow2">
+            <label for="inK">Bulk modulus<span class="calc-hint">How hard the liquid is to squeeze. Water about 2.2 GPa</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inK" data-k="K" data-kind="gpa" data-min="1e6" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa">GPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inG">Acceleration of gravity<span class="calc-hint">9.807 m/s² standard</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inG" data-k="g" data-kind="accel" data-min="0.1" data-max="100" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="accel">m/s²</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The liquid</span>
+            <span class="small" id="liqOut"></span>
+        </div>
+    </section>
+
+
+    <section id="small">
+        <h2 class="border-top pt-4 mt-5">Small Opening</h2>
+        <div class="calc-row">
+            <label for="inDp">Pressure above the level, less the pressure outside<span class="calc-hint">Zero for an open tank draining to the air</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDp" data-k="dp" data-kind="pa" data-min="-1e8" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa">kPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inH1">Level above the hole, h1, and the diameter of the tank, D</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inH1" data-k="h1" data-kind="m" data-min="0" data-max="1e4" step="any" inputmode="decimal" aria-label="Level above the hole, h1"><span class="input-group-text" data-unit="m">m</span></div><div class="input-group"><input type="number" class="form-control" id="inD1" data-k="d1" data-kind="m" data-min="1e-4" data-max="1e4" step="any" inputmode="decimal" aria-label="Diameter of the tank, D"><span class="input-group-text" data-unit="m">m</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inD2">Diameter of the hole, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="inD2" data-k="d2" data-kind="mmd" data-min="1e-6" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inMuM">Discharge coefficient<span class="calc-hint">The jet narrows just past a sharp edge and loses a little speed to friction. μ = α φ</span></label>
+            <select class="form-select" id="inMuM" data-k="mum"><option value="re">From the Reynolds number, for a sharp-edged hole</option><option value="own">From the contraction and the velocity coefficient</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="coefRow">
+            <label for="inAlpha">Contraction α, and velocity coefficient φ<span class="calc-hint">About 0.64 and 0.97 for a sharp-edged hole. A rounded one about 1 and 0.97</span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="inAlpha" data-k="alpha" data-min="0.01" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Contraction, α"><input type="number" class="form-control" id="inPhi" data-k="phi" data-min="0.01" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Velocity coefficient, φ"></div>
+        </div>
+        <div class="calc-row wd-sub" id="phiRow">
+            <label for="inPhi2">Velocity coefficient, φ<span class="calc-hint">About 0.97 for a sharp-edged hole</span></label>
+            <input type="number" class="form-control" id="inPhi2" data-k="phi" data-min="0.01" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inH2">Drain to the level h2, and the time open, t</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inH2" data-k="h2" data-kind="m" data-min="0" data-max="1e4" step="any" inputmode="decimal" aria-label="Level to drain to, h2"><span class="input-group-text" data-unit="m">m</span></div><div class="input-group"><input type="number" class="form-control" id="inT0" data-k="t0" data-min="0" data-max="1e9" step="any" inputmode="decimal" aria-label="Time open, t"><span class="input-group-text">s</span></div></div>
+        </div>
+    </section>
+
+    <section id="large">
+        <h2 class="border-top pt-4 mt-5">Large Opening</h2>
+        <div class="calc-row">
+            <label for="inShape">Opening in the wall</label>
+            <select class="form-select" id="inShape" data-k="shape"><option value="rect">Rectangle</option><option value="circle">Circle</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="inH">Depth of its top edge, h</label>
+            <div class="input-group"><input type="number" class="form-control" id="inH" data-k="h" data-kind="m" data-min="0" data-max="1e4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inA" id="aLabel">Height a, down the wall, and width b</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inA" data-k="a" data-kind="m" data-min="1e-6" data-max="1e4" step="any" inputmode="decimal" aria-label="Height, a"><span class="input-group-text" data-unit="m">m</span></div><div class="input-group" id="bBox"><input type="number" class="form-control" id="inB" data-k="b" data-kind="m" data-min="1e-6" data-max="1e4" step="any" inputmode="decimal" aria-label="Width, b"><span class="input-group-text" data-unit="m">m</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDelta">Lean of the wall from upright, δ, and the discharge coefficient μ</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inDelta" data-k="delta" data-min="0" data-max="80" data-d="2" step="any" inputmode="decimal" aria-label="Lean of the wall, δ"><span class="input-group-text">°</span></div><input type="number" class="form-control" id="inMu" data-k="mu" data-min="0.01" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Discharge coefficient, μ"></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Bernoulli's equation from the level to the hole gives the ideal speed of the jet, vt = √(2 g H ÷ (1 − (d ÷ D)⁴)), where H is the level above the hole plus the pressure difference as a height, Δp ÷ (ρ g). The second term allows for the level falling as the tank drains.</li>
+            <li>The real jet is slower by the velocity coefficient φ and narrower by the contraction α, so the flow is Q = μ S vt with μ = α φ. For a sharp-edged hole μ depends on the Reynolds number of the jet, from about 0.67 in slow, viscous flow to 0.59 at high speed.</li>
+            <li>As the tank drains the level falls and so does the flow: the time from h1 to h2 is t = 2 A ÷ (μ S √(2 g)) × (√(h1 + hp) − √(h2 + hp)), with A the tank's area and hp the pressure as a height, held steady.</li>
+            <li>A large opening sees a different depth over its height, so the speed is added up strip by strip: for a rectangle Q = ⅔ μ b √(2 g) ((h + a cos δ)^1.5 − h^1.5) ÷ cos δ. For a circle the flow at the centre's depth is corrected by 1 − (r ÷ hG)² ÷ 32 − 5 (r ÷ hG)⁴ ÷ 1024.</li>
+            <li>The results are for a liquid that does not foam, boil or carry solids. The coefficients are typical values for clean, sharp edges. Worn or rounded edges change the flow.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The formulas for flow out of openings and the time to drain a tank from the fluid mechanics textbooks, and the discharge coefficient of a sharp-edged hole against the Reynolds number from published tests.</li>
+            <li>Densities and viscosities of common liquids from the engineering handbooks, with their change with temperature. Viscosity of water from IAPWS and of the engine oils by ASTM D341.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Small Opening</h3>
+<dl class="eq-list">
+<dt>Areas and pressure head</dt><dd><span class="eq"><span class="eq-one"><var>S</var><sub>1</sub> = <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span></span><span>4</span></span></span><span class="eq-one"><var>S</var><sub>2</sub> = <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span></span><span>4</span></span></span><span class="eq-one"><var>h</var><sub>p</sub> = <span class="eq-fr"><span>Δ<var>p</var></span><span><var>ρ</var> <var>g</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Area of the tank</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Diameter of the tank</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Area of the hole</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Diameter of the hole</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>p</sub></span></th><td>Pressure difference as a height of liquid</td><td>m</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure above the level less that outside</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Ideal speed of the jet</dt><dd><span class="eq"><var>v</var><sub>t</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2<var>g</var>(<var>h</var><sub>1</sub> + <var>h</var><sub>p</sub>)</span><span>1 − (<var>S</var><sub>2</sub>/<var>S</var><sub>1</sub>)<sup>2</sup></span></span></span></span></span><span class="eq-note">The level&#x27;s own speed counted</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>t</sub></span></th><td>Ideal speed of the jet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Level above the hole at the start</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>p</sub></span></th><td>Pressure difference as a height of liquid</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Area of the hole</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Area of the tank</td><td>m²</td></tr></tbody></table></dd>
+<dt>Coefficients</dt><dd><span class="eq"><span class="eq-one"><var>μ</var> = <var>α</var> <var>φ</var></span><span class="eq-one"><var>v</var> = <var>φ</var> <var>v</var><sub>t</sub></span></span><span class="eq-note">From the Reynolds number, <span class="eq"><var>α</var> = <var>μ</var><sub>Re</sub>/<var>φ</var></span> held at 1 at most</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Discharge coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Contraction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Velocity coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed of the jet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>t</sub></span></th><td>Ideal speed of the jet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>Re</sub></span></th><td>Discharge coefficient for the Reynolds number</td><td>–</td></tr></tbody></table></dd>
+<dt>Reynolds number and its discharge coefficient</dt><dd><span class="eq"><var>Re</var> = <span class="eq-fr"><span><var>v</var><sub>t</sub> <var>d</var><sub>2</sub></span><span><var>ν</var></span></span></span><span class="eq-note"><span class="eq"><var>μ</var><sub>Re</sub></span> for a sharp-edged hole, from a table by <span class="eq"><span class="eq-fn">ln</span> <var>Re</var></span>: 0.671 up to <span class="eq"><var>Re</var></span> = 100, 0.69 at 300, falling to 0.59</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number of the jet</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>t</sub></span></th><td>Ideal speed of the jet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Diameter of the hole</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>m²/s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>Re</sub></span></th><td>Discharge coefficient for the Reynolds number</td><td>–</td></tr></tbody></table></dd>
+<dt>Flow</dt><dd><span class="eq"><var>Q</var> = <var>μ</var> <var>S</var><sub>2</sub> <var>v</var><sub>t</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Discharge coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Area of the hole</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>t</sub></span></th><td>Ideal speed of the jet</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Draining</dt><dd><span class="eq"><span class="eq-one"><var>t</var> = <span class="eq-fr"><span>2</span><span><var>k</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>h</var><sub>1</sub> + <var>h</var><sub>p</sub></span></span> − <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>h</var> + <var>h</var><sub>p</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>k</var> = <span class="eq-fr"><span><var>μ</var> <var>S</var><sub>2</sub></span><span><var>S</var><sub>1</sub></span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2<var>g</var></span><span>1 − (<var>S</var><sub>2</sub>/<var>S</var><sub>1</sub>)<sup>2</sup></span></span></span></span></span></span><span class="eq-note">The time to fall to the level <span class="eq"><var>h</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time open</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Constant of the draining, or of the circle</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Level above the hole at the start</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>p</sub></span></th><td>Pressure difference as a height of liquid</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Level above the hole, or depth of the top edge</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Discharge coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Area of the hole</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Area of the tank</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Level after a time open</dt><dd><span class="eq"><var>h</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>h</var><sub>1</sub> + <var>h</var><sub>p</sub></span></span> − <span class="eq-fr"><span><var>k</var> <var>t</var></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> − <var>h</var><sub>p</sub></span><span class="eq-note">Never below <span class="eq"><var>h</var><sub>s</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Level above the hole, or depth of the top edge</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Level above the hole at the start</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>p</sub></span></th><td>Pressure difference as a height of liquid</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Constant of the draining, or of the circle</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time open</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>s</sub></span></th><td>Level at which the flow stops</td><td>m</td></tr></tbody></table></dd>
+<dt>Level at which the flow stops</dt><dd><span class="eq"><var>h</var><sub>s</sub> = <span class="eq-fn">min</span>(<var>h</var><sub>1</sub>, <span class="eq-fn">max</span>(0, −<var>h</var><sub>p</sub>))</span><span class="eq-note">At the hole, or where the level balances the pressure outside</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>s</sub></span></th><td>Level at which the flow stops</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Level above the hole at the start</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>p</sub></span></th><td>Pressure difference as a height of liquid</td><td>m</td></tr></tbody></table></dd>
+<dt>Volume let out</dt><dd><span class="eq"><var>V</var> = <var>S</var><sub>1</sub>(<var>h</var><sub>1</sub> − <var>h</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Volume let out</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Area of the tank</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Level above the hole at the start</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Level above the hole, or depth of the top edge</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Large Opening</h3>
+<dl class="eq-list">
+<dt>Rectangle</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span>2</span><span>3</span></span> <var>μ</var> <var>b</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2<var>g</var></span></span><span class="eq-fr"><span>(<var>h</var> + <var>a</var> <span class="eq-fn">cos</span> <var>δ</var>)<sup>1.5</sup> − <var>h</var><sup>1.5</sup></span><span><span class="eq-fn">cos</span> <var>δ</var></span></span></span><span class="eq-note"><span class="eq"><var>S</var> = <var>a</var> <var>b</var></span> and <span class="eq"><var>h</var><sub>G</sub> = <var>h</var> + <var>a</var> <span class="eq-fn">cos</span> <var>δ</var>/2</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Discharge coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Width of the opening</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Level above the hole, or depth of the top edge</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Height of the opening, down the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Lean of the wall from upright</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Area of the opening</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>G</sub></span></th><td>Depth of the centre of the opening</td><td>m</td></tr></tbody></table></dd>
+<dt>Circle</dt><dd><span class="eq"><span class="eq-one"><var>Q</var> = <var>μ</var> <var>S</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2<var>g</var> <var>h</var><sub>G</sub></span></span> <var>k</var></span><span class="eq-one"><var>k</var> = 1 − <span class="eq-fr"><span><var>q</var><sup>2</sup></span><span>32</span></span> − <span class="eq-fr"><span>5<var>q</var><sup>4</sup></span><span>1024</span></span></span><span class="eq-one"><var>q</var> = <span class="eq-fr"><span><var>r</var> <span class="eq-fn">cos</span> <var>δ</var></span><span><var>h</var><sub>G</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>S</var> = π <var>r</var><sup>2</sup></span> and <span class="eq"><var>h</var><sub>G</sub> = <var>h</var> + <var>r</var> <span class="eq-fn">cos</span> <var>δ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Discharge coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Area of the opening</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>G</sub></span></th><td>Depth of the centre of the opening</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Constant of the draining, or of the circle</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Ratio of the radius to the depth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of the opening</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Lean of the wall from upright</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Level above the hole, or depth of the top edge</td><td>m</td></tr></tbody></table></dd>
+<dt>Taken as a small opening at its centre</dt><dd><span class="eq"><var>Q</var><sub>s</sub> = <var>μ</var> <var>S</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2<var>g</var> <var>h</var><sub>G</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>s</sub></span></th><td>Flow taken as a small opening</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Discharge coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Area of the opening</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>G</sub></span></th><td>Depth of the centre of the opening</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Liquid</h3>
+<dl class="eq-list">
+<dt>Density of the liquid</dt><dd><span class="eq"><var>ρ</var> = <span class="eq-fr"><span><var>ρ</var><sub>20</sub></span><span>1 + 10<sup>−3</sup> <var>β</var><sub>v</sub>(<var>T</var> − 20)</span></span></span><span class="eq-note">Water <span class="eq"><var>ρ</var> = 1000 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>, seawater <span class="eq"><var>ρ</var> = 1026.985 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>. Or your own values.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>v</sub></span></th><td>Volume expansion of the liquid</td><td>10⁻³/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr></tbody></table></dd>
+<dt>Viscosity of the liquid</dt><dd><span class="eq"><span class="eq-one"><var>μ</var> = <var>μ</var><sub>20</sub> <span class="eq-fn">e</span><sup><var>b</var>(293/(<var>T</var> + 273) − 1)</sup></span><span class="eq-one"><var>ν</var> = <span class="eq-fr"><span><var>μ</var></span><span><var>ρ</var></span></span></span></span><span class="eq-note">Water, seawater and glycerine from a table by the temperature. The engine oils by <span class="eq"><span class="eq-fn">log</span> <span class="eq-fn">log</span>(<var>ν</var> + 0.7) = <var>A</var><sub>v</sub> − <var>B</var><sub>v</sub> <span class="eq-fn">log</span>(<var>T</var> + 273.15)</span>, with ν in mm²/s and <span class="eq"><var>A</var><sub>v</sub></span> and <span class="eq"><var>B</var><sub>v</sub></span> from the viscosity at 40 and 100 °C (ASTM D341). Or your own value.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>20</sub></span></th><td>Dynamic viscosity at 20 °C</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Exponent of the fall of viscosity with temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>m²/s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>v</sub></span></th><td>Constant of the viscosity line of an oil</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var><sub>v</sub></span></th><td>Slope of the viscosity line of an oil</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same liquid, tank and openings. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="force-on-a-submerged-plate.html">Force on a Submerged Plate</a><span class="text-body-secondary">Force on a plate under a liquid.</span></li>
+            <li><a href="rectangular-weir.html">Rectangular Weir</a><span class="text-body-secondary">Flow over a sharp-crested weir.</span></li>
+            <li><a href="v-notch-weir.html">V-Notch Weir</a><span class="text-body-secondary">Small flows over a V-notch.</span></li>
+            <li><a href="pipe-with-nozzle.html">Pipe With Nozzle</a><span class="text-body-secondary">Flow from a tank through a pipe.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#flow-through-openings" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-engine.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="fluid-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Flow Through an Opening. The calculation is in fluid-engine.js (m, Pa, kg, s), the form handling in fluid-ui.js, the drawing in
+   fluid-draw.js, the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, F = window.FLUID, U = window.FUI, DR = window.FLDRAW, CH = window.BALLDRAW;
+    if (!C || !F || !U || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.orifice.v1', NB = ' ';
+    var DEF = { u: 'si', fl: 0, T: 20, rho: 1000, nu: 1e-6, K: 2.2e9, g: 9.80665,
+        dp: 0, h1: 2, d1: 2, d2: 0.01, mum: 'own', alpha: 0.64, phi: 0.97, h2: 1, t0: 1000, shape: 'circle', h: 2, a: 1, b: 2, delta: 0, mu: 0.62 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    U.fluidOptions($('inFl'));
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+    function sig(x, n) { if (!isFinite(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function len(v) { return show('m', v, 4); }
+    function flow(v) { return show('flow', v, 4); }
+    function tim(t) { if (!isFinite(t)) { return 'never'; } if (t < 120) { return sig(t, 3) + NB + 's'; } if (t < 7200) { return sig(t / 60, 3) + NB + 'min'; } if (t < 172800) { return sig(t / 3600, 3) + NB + 'h'; } return sig(t / 86400, 3) + NB + 'days'; }
+
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); } if (k === 'phi') { U.fill(S); } showRows(); }
+    U.bind(S, changed, after);
+    function showRows() {
+        $('tRow').hidden = S.fl < 0; $('ownRow1').hidden = S.fl >= 0; $('ownRow2').hidden = S.fl >= 0;
+        $('coefRow').hidden = S.mum !== 'own'; $('phiRow').hidden = S.mum === 'own';
+        $('bBox').hidden = S.shape === 'circle'; $('aLabel').firstChild.textContent = S.shape === 'circle' ? 'Diameter, d' : 'Height a, down the wall, and width b';
+    }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#flow-through-openings'; }
+    C.shareButtons(shareLink);
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="' + (x[2] ? 'sm-sw ' : 'sm-ln ') + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+
+    function solveSmall(L, over) {
+        var o = Object.assign({ dp: S.dp, h1: S.h1, d1: S.d1, d2: S.d2, alpha: S.alpha, phi: S.phi, h2: S.h2, t0: S.t0, rho: L.rho, g: S.g, nu: L.nu }, over || {});
+        var r = F.small(o);
+        /* with μ from the Reynolds number the contraction is μ ÷ φ, held at 1 at most: the μ used is then φ, below the one suggested */
+        if (S.mum === 're') { var a = r.muRe / S.phi, muS = r.muRe; o.alpha = Math.min(1, a); r = F.small(o); r.muSug = muS; r.capped = a > 1; }
+        r.alphaUsed = o.alpha;
+        return r;
+    }
+    function render() {
+        var L = U.liquid(S);
+        $('liqOut').textContent = 'Density ' + show('dens', L.rho, 4) + ' · kinematic viscosity ' + show('nu', L.nu, 4);
+        var s = solveSmall(L), lg = F.large({ shape: S.shape, h: S.h, a: S.a, b: S.b, delta: S.delta, mu: S.mu, g: S.g });
+        X = { s: s, lg: lg, L: L };
+        var bad = !s.ok;
+        $('status').hidden = false; $('status').textContent = bad ? 'No flow' : 'Flows'; $('status').className = 'badge ' + (bad ? 'text-bg-danger' : 'text-bg-success');
+        $('placeName').textContent = 'Q ' + flow(s.Q); $('placeSub').textContent = 'Ø' + show('mmd', S.d2, 3) + ' hole, ' + len(S.h1) + ' below the level · ' + U.liquidName(S);
+        var Fct = [['Flow out of the hole, Q', flow(s.Q), 'μ ' + sig(s.mu, 3) + (S.mum === 're' ? ' from Re' : ''), null], ['Speed of the jet, v', show('vel', s.v, 4), 'Ideal ' + show('vel', s.vt, 4), null],
+            ['Reynolds number of the jet', sig(s.Re, 3), 'μ from Re ' + sig(s.muRe, 3), null], ['Time to drain to h2', s.ok && S.h2 < S.h1 ? (isFinite(s.t12) ? tim(s.t12) : 'Not reached') : '–', isFinite(s.t12) ? 'From ' + len(S.h1) + ' to ' + len(S.h2) : 'The flow stops at ' + len(s.hStop), isFinite(s.t12) ? null : false],
+            ['Level after the time open', len(s.hT), tim(S.t0) + '. ' + show('vol', s.Vout, 4) + ' out', null], ['Flow through the large opening', flow(lg.Q), (S.shape === 'circle' ? 'Circle Ø' : 'Rectangle ') + len(S.a) + (S.shape === 'circle' ? '' : ' × ' + len(S.b)), null]];
+        $('facts').innerHTML = Fct.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = (bad ? 'There is no head to drive the flow, so nothing leaves the tank and the level stays at ' + len(S.h1) + '. The level and the pressure difference must give a head above zero, and the hole must be smaller than the tank.'
+            : 'The jet leaves at ' + show('vel', s.v, 4) + (s.stops ? '. The flow stops after ' + tim(s.tFull) + ', with the level at ' + len(s.hStop) + ' where it balances the pressure outside. The rest stays in the tank.' : ' and the tank empties down to the hole in ' + tim(s.tFull) + '.'))
+            + (s.capped ? ' With φ ' + sig(S.phi, 3) + ' the μ of ' + sig(s.muSug, 3) + ' for this Reynolds number would need a contraction above 1, so the contraction is held at 1 and μ = φ = ' + sig(s.mu, 3) + '.' : '');
+        var rows = [];
+        function hd(t) { rows.push({ head: t }); }
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        hd('Small opening');
+        rw('Area of the tank and of the hole', show('m2', s.S1, 4) + ', ' + show('mm2', s.S2, 4), '');
+        rw('Pressure difference as a height, hp', len(s.hp), 'Δp ÷ (ρ g)');
+        rw('Ideal speed of the jet, vt', show('vel', s.vt, 4), '√(2 g (h1 + hp) ÷ (1 − (S ÷ A)²))');
+        rw('Reynolds number, vt d ÷ ν', sig(s.Re, 4), 'μ for a sharp-edged hole at this Re: ' + sig(s.muRe, 3));
+        rw('Contraction, velocity and discharge coefficients', sig(s.alphaUsed, 3) + ', ' + sig(S.phi, 3) + ', ' + sig(s.mu, 3), 'μ = α φ' + (S.mum === 're' ? '. Suggested for this Re ' + sig(s.muSug, 3) + (s.capped ? ', contraction held at 1' : '') : ''));
+        rw('Speed of the jet, v', show('vel', s.v, 4), 'φ vt'); rw('Flow, Q', flow(s.Q), imp() ? sig(s.Q * 264.17205 * 3600, 4) + ' gal/h' : sig(s.Q * 3600, 4) + ' m³/h');
+        rw('Time to drain from h1 to h2', S.h2 < S.h1 ? (isFinite(s.t12) ? tim(s.t12) : 'Not reached') : '–', isFinite(s.t12) ? len(S.h1) + ' to ' + len(S.h2) : 'The flow stops at ' + len(s.hStop));
+        rw(s.stops ? 'Time until the flow stops' : 'Time to empty to the hole', s.ok ? tim(s.tFull) : '–', s.stops ? 'At ' + len(s.hStop) + ', where the level balances the pressure' : s.ok ? '' : 'No flow');
+        rw('Level after ' + tim(S.t0), len(s.hT), 'Volume out ' + show('vol', s.Vout, 4));
+        hd('Large opening');
+        rw('Area, and depth of its centre', show('m2', lg.S, 4) + ', ' + len(lg.hG), S.delta > 0 ? 'Wall leaning ' + sig(S.delta, 3) + '°' : 'Upright wall');
+        rw('Flow, Q', flow(lg.Q), 'μ ' + sig(S.mu, 3));
+        rw('Flow taken as a small opening at its centre', flow(lg.Qsmall), 'μ S √(2 g hG), ' + sig((lg.Qsmall / lg.Q - 1) * 100, 2) + ' % off');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return q.head ? '<tr class="sm-group"><th colspan="3">' + esc(q.head) + '</th></tr>' : '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Flow through openings'; $('barValue').textContent = 'Q ' + flow(s.Q) + ' · v ' + show('vel', s.v, 3) + (isFinite(s.t12) ? ' · drains in ' + tim(s.t12) : ' · stops at ' + len(s.hStop));
+        $('calcBar').hidden = false;
+        figures(); charts();
+    }
+    function figures() {
+        var box = $('tankFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, s = X.s;
+        $('tankFig').innerHTML = DR.tank({ W: Math.min(Wf, 480), H: 270, h1: S.h1, h2: S.h2, d1: S.d1, hT: s.hT, t: { h1: 'h1 ' + len(S.h1), h2: 'h2 ' + len(S.h2), d1: 'D ' + len(S.d1), d2: 'd ' + show('mmd', S.d2, 3) } })
+            + legend([['fl-ln-g', 'Level after the time open'], ['fl-ln-g2', 'Level to drain to, h2']]) + '';
+        var circ = S.shape === 'circle';
+        $('openFig').innerHTML = DR.opening({ W: Math.min(Wf, 480), H: 260, shape: S.shape, h: S.h, a: S.a, b: S.b, delta: S.delta,
+            t: { h: 'h ' + len(S.h), a: 'a ' + len(S.a), b: 'b ' + len(S.b), d: 'Ø' + len(S.a), delta: 'δ ' + num(S.delta, 1) + '°' } })
+            + '';
+        var tEnd = isFinite(s.tFull) && s.tFull > 0 ? s.tFull : 1, pts = [], k;
+        for (k = 0; k <= 60; k++) { var t = tEnd * k / 60; pts.push([t / 60, C.fromSI('m', s.level(t))]); }
+        $('levelFig').innerHTML = CH.chart({ W: Math.min(Wb, 900), H: 260, series: [{ pts: pts, cls: 'pl-curve' }], name: 'Level against time', unit: C.unit('m'), xName: 'Time (min)', xmin: 0, xmax: tEnd / 60,
+            hline: S.h2 < S.h1 ? { v: C.fromSI('m', S.h2), label: 'h2' } : null, dots: [[Math.min(S.t0, tEnd) / 60, C.fromSI('m', s.hT), 'After ' + tim(S.t0) + ': ' + len(s.hT)]] })
+            + '';
+    }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), list = [], k, L = X.L;
+        var hq = [], hmax = Math.max(S.h1 * 2, 0.1);
+        for (k = 0; k <= 50; k++) { var h = hmax * k / 50, r = solveSmall(L, { h1: h }); hq.push([C.fromSI('m', h), C.fromSI('flow', r.Q)]); }
+        list.push({ series: [{ pts: hq, cls: 'pl-curve' }], name: 'Flow against the level', unit: C.unit('flow'), xName: 'Level above the hole (' + C.unit('m') + ')', xmin: 0, xmax: C.fromSI('m', hmax), dots: [[C.fromSI('m', S.h1), C.fromSI('flow', X.s.Q), flow(X.s.Q)]] });
+        var dq = [], d0 = S.d2, da = d0 * 0.2, db = d0 * 3;
+        for (k = 0; k <= 50; k++) { var d = da + (db - da) * k / 50, r2 = solveSmall(L, { d2: d }); if (d < S.d1) { dq.push([C.fromSI('mmd', d), C.fromSI('flow', r2.Q)]); } }
+        list.push({ series: [{ pts: dq, cls: 'pl-curve' }], name: 'Flow against the size of the hole', unit: C.unit('flow'), xName: 'Diameter of the hole (' + C.unit('mmd') + ')', xmin: C.fromSI('mmd', da), xmax: C.fromSI('mmd', db), dots: [[C.fromSI('mmd', d0), C.fromSI('flow', X.s.Q), flow(X.s.Q)]] });
+        var lq = [], ha = 0, hb = Math.max(S.h * 2, S.a);
+        for (k = 0; k <= 50; k++) { var hh = ha + (hb - ha) * k / 50, q = F.large({ shape: S.shape, h: hh, a: S.a, b: S.b, delta: S.delta, mu: S.mu, g: S.g }); lq.push([C.fromSI('m', hh), C.fromSI('flow', q.Q)]); }
+        list.push({ series: [{ pts: lq, cls: 'pl-curve' }], name: 'Flow through the large opening against its depth', unit: C.unit('flow'), xName: 'Depth of its top edge (' + C.unit('m') + ')', xmin: 0, xmax: C.fromSI('m', hb), dots: [[C.fromSI('m', S.h), C.fromSI('flow', X.lg.Q), flow(X.lg.Q)]] });
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x, i) { var full = n2 === 2 && i === list.length - 1 && list.length % 2 === 1; x.W = full ? Wb : W2; x.H = 240; return '<figure class="mb-0"' + (full ? ' style="grid-column: 1 / -1"' : '') + '>' + CH.chart(x) + '</figure>'; }).join('');
+    }
+    U.fill(S); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

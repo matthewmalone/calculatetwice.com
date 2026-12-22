@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ideal Gas Process Calculator – Calculate Twice</title>
+    <meta name="description" content="Up to five isobaric, isothermal, isochoric, isentropic or polytropic changes: work, heat, internal energy, enthalpy, entropy, p–V and T–s diagrams.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/ideal-gas-process.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Ideal Gas Process Calculator – Calculate Twice">
+    <meta property="og:description" content="Up to five isobaric, isothermal, isochoric, isentropic or polytropic changes: work, heat, internal energy, enthalpy, entropy, p–V and T–s diagrams.">
+    <meta property="og:url" content="https://www.calculatetwice.com/ideal-gas-process.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ideal Gas Process Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Up to five isobaric, isothermal, isochoric, isentropic or polytropic changes: work, heat, internal energy, enthalpy, entropy, p–V and T–s diagrams.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/ideal-gas-process.html#app", "name": "Ideal Gas Process", "url": "https://www.calculatetwice.com/ideal-gas-process.html", "description": "Up to five isobaric, isothermal, isochoric, isentropic or polytropic changes: work, heat, internal energy, enthalpy, entropy, p–V and T–s diagrams.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Ideal Gas Process", "item": "https://www.calculatetwice.com/ideal-gas-process.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#ideal-gas">Ideal Gas Process</a>
+        <a href="#gas">Gas</a>
+        <a href="#state">Starting State</a>
+        <a href="#changes">Changes of State</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="ideal-gas">
+        <h1 class="mb-3">Ideal Gas Process</h1>
+        <p>Follow an ideal gas through up to five changes of state: at constant pressure, temperature or volume, isentropic, or polytropic with any exponent. Pick a listed gas, or any compound or mixture by its formula, give the starting state, and see each state, the work, heat and changes of internal energy, enthalpy and entropy, with the path on p–V and T–s diagrams.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The ideal gas calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Ideal gas</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#gas" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="pvFig"></figure>
+                <figure class="mb-0" id="tsFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="gas">
+        <h2 class="border-top pt-4 mt-5">Gas</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inGas">Gas<span class="calc-hint" id="gasHint"></span></label>
+            <select class="form-select" id="inGas" data-k="gas" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="tdRow">
+            <label for="inTd">Temperature for the specific heats<span class="calc-hint">The listed gases' specific heats change with temperature. They are held at this value</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inTd" data-k="Td" data-kind="temp" data-min="-100" data-max="1300" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="fmRow">
+            <label for="inFm">Formulas, joined by +<span class="calc-hint">Such as CH4, C2H5OH or N2+O2+Ar+CO2</span></label>
+            <input type="text" class="form-control" id="inFm" spellcheck="false" autocapitalize="off">
+        </div>
+        <div class="calc-row wd-sub" id="frRow">
+            <label for="inFr">Shares of each, in the same order<span class="calc-hint" id="frHint">Any total. They are scaled to 100 %</span></label>
+            <input type="text" class="form-control" id="inFr" spellcheck="false" inputmode="decimal">
+        </div>
+        <div class="calc-row wd-sub" id="fkRow">
+            <span class="calc-label" id="fkLabel">The shares are</span>
+            <div class="btn-group" role="group" aria-labelledby="fkLabel">
+                <input type="radio" class="btn-check" name="frac" id="frMass" value="mass" data-k="frac" autocomplete="off"><label class="btn btn-outline-secondary" for="frMass">By mass</label>
+                <input type="radio" class="btn-check" name="frac" id="frMole" value="mole" data-k="frac" autocomplete="off"><label class="btn btn-outline-secondary" for="frMole">By volume (moles)</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow">
+            <label for="inOM">Molar mass M, and ratio of specific heats κ</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inOM" data-k="oM" data-min="0.5" data-max="1000" data-d="4" step="any" inputmode="decimal" aria-label="Molar mass"><span class="input-group-text" data-unit="molm">kg/kmol</span></div><input type="number" class="form-control" id="inOK" data-k="oK" data-min="1.001" data-max="1.7" data-d="4" step="any" inputmode="decimal" aria-label="Ratio of specific heats, κ"></div>
+        </div>
+    </section>
+
+    <section id="state">
+        <h2 class="border-top pt-4 mt-5">Starting State</h2>
+        <div class="calc-row">
+            <label for="inP1">Pressure, absolute, p1</label>
+            <div class="input-group"><input type="number" class="form-control" id="inP1" data-k="p1" data-kind="pa" data-min="1" data-max="1e10" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa">kPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inT1">Temperature, T1</label>
+            <div class="input-group"><input type="number" class="form-control" id="inT1" data-k="T1" data-kind="temp" data-min="-273.14" data-max="1e4" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="sizeLabel">Amount given as</span>
+            <div class="btn-group" role="group" aria-labelledby="sizeLabel">
+                <input type="radio" class="btn-check" name="size" id="szV" value="V" data-k="size" autocomplete="off"><label class="btn btn-outline-secondary" for="szV">Volume</label>
+                <input type="radio" class="btn-check" name="size" id="szM" value="m" data-k="size" autocomplete="off"><label class="btn btn-outline-secondary" for="szM">Mass</label>
+            </div>
+        </div>
+        <div class="calc-row" id="vRow">
+            <label for="inV1">Volume, V1</label>
+            <div class="input-group"><input type="number" class="form-control" id="inV1" data-k="V1" data-kind="m3" data-min="1e-15" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m3">m³</span></div>
+        </div>
+        <div class="calc-row" id="mRow">
+            <label for="inM1">Mass, m</label>
+            <div class="input-group"><input type="number" class="form-control" id="inM1" data-k="m1" data-kind="mass" data-min="1e-15" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass">kg</span></div>
+        </div>
+    </section>
+
+    <section id="changes">
+        <h2 class="border-top pt-4 mt-5">Changes of State</h2>
+        <p>Each change starts where the last one ended. The mass of gas stays the same throughout.</p>
+        <div class="calc-row">
+            <label for="inNs">Number of changes</label>
+            <select class="form-select" id="inNs"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 tp-ptable" id="stepTable"></table></div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <h3 class="h6 mt-3">States</h3>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="stateTable"></table></div>
+        <h3 class="h6 mt-4">Changes</h3>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="chgTable"></table></div>
+        <h3 class="h6 mt-4">The gas</h3>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>An ideal gas obeys p V = m R T, with R = R0 ÷ M the specific gas constant, R0 = 8314.46 J/(kmol·K) and M the molar mass. Its specific heats are tied by cp − cv = R and κ = cp ÷ cv.</li>
+            <li>A compound's molar mass is the sum of the atomic masses in its formula. Its ratio κ is estimated from the atoms in a molecule: 5/3 for one, 7/5 for two and 4/3 for more. A mixture's molar mass follows from the mass shares, 1 ÷ M = Σ wi ÷ Mi, and its specific heats are the mass-weighted means, which give κ.</li>
+            <li>Every change here is a polytropic one, p Vⁿ constant: n = 0 at constant pressure, n = 1 at constant temperature, n = κ with no heat exchanged (isentropic), and n → ∞ at constant volume.</li>
+            <li>The work the gas does on its boundary is W = ∫ p dV = (p2 V2 − p1 V1) ÷ (1 − n), or p1 V1 ln(V2 ÷ V1) at constant temperature. The technical (flow) work is n W. The internal energy changes by m cv ΔT, the enthalpy by m cp ΔT, and the heat taken in is Q = ΔU + W. The entropy changes by m [cv ln(T2 ÷ T1) + R ln(V2 ÷ V1)].</li>
+            <li>Work done by the gas and heat taken in are positive. A compression has negative work. Over a closed cycle the net heat taken in equals the net work done.</li>
+            <li>The ideal gas law holds well for gases well above their critical temperature and well below their critical pressure. Near condensation, real gases depart from it.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Atomic masses of the elements from the IUPAC standard atomic weights. Specific heats of gases against temperature from the heat transfer handbooks of Çengel and Ghajar and of Incropera and DeWitt.</li>
+            <li>The relations of the ideal gas and its changes of state from the engineering thermodynamics textbooks of Moran and Shapiro and of Çengel.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Gas</h3>
+<dl class="eq-list">
+<dt>Specific gas constant</dt><dd><span class="eq"><var>R</var> = <span class="eq-fr"><span><var>R</var><sub>0</sub></span><span><var>M</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Specific gas constant</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>0</sub></span></th><td>Universal gas constant, 8314.46</td><td>J/(kmol·K)</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr></tbody></table></dd>
+<dt>Specific heats</dt><dd><span class="eq"><span class="eq-one"><var>c</var><sub>p</sub> = <span class="eq-fr"><span><var>κ</var> <var>R</var></span><span><var>κ</var> − 1</span></span></span><span class="eq-one"><var>c</var><sub>v</sub> = <span class="eq-fr"><span><var>R</var></span><span><var>κ</var> − 1</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat at constant pressure</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Ratio of specific heats</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Specific gas constant</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>v</sub></span></th><td>Specific heat at constant volume</td><td>J/(kg·K)</td></tr></tbody></table></dd>
+<dt>Mixture</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fr"><span>1</span><span><var>M</var></span></span> = Σ<span class="eq-fr"><span><var>w</var><sub>i</sub></span><span><var>M</var><sub>i</sub></span></span></span><span class="eq-one"><var>c</var><sub>p</sub> = Σ<var>w</var><sub>i</sub> <var>c</var><sub>pi</sub></span><span class="eq-one"><var>c</var><sub>v</sub> = Σ<var>w</var><sub>i</sub> <var>c</var><sub>vi</sub></span><span class="eq-one"><var>κ</var> = <span class="eq-fr"><span><var>c</var><sub>p</sub></span><span><var>c</var><sub>v</sub></span></span></span></span><span class="eq-note">Mole shares <span class="eq"><var>x</var><sub>i</sub></span> turn into mass shares <span class="eq"><var>w</var><sub>i</sub> = <var>x</var><sub>i</sub> <var>M</var><sub>i</sub>/Σ<var>x</var><sub>j</sub> <var>M</var><sub>j</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>w</var><sub>i</sub></span></th><td>Mass share of gas <span class="eq"><var>i</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>i</sub></span></th><td>Molar mass of gas <span class="eq"><var>i</var></span></td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat at constant pressure</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>pi</sub></span></th><td>Specific heat <span class="eq"><var>c</var><sub>p</sub></span> of gas <span class="eq"><var>i</var></span></td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>v</sub></span></th><td>Specific heat at constant volume</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>vi</sub></span></th><td>Specific heat <span class="eq"><var>c</var><sub>v</sub></span> of gas <span class="eq"><var>i</var></span></td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Ratio of specific heats</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub></span></th><td>Mole share of gas <span class="eq"><var>i</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>j</sub></span></th><td>Mole share of each gas</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>j</sub></span></th><td>Molar mass of each gas</td><td>kg/kmol</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">States</h3>
+<dl class="eq-list">
+<dt>Starting state</dt><dd><span class="eq"><var>p</var> <var>V</var> = <var>m</var> <var>R</var> <var>T</var></span><span class="eq-note">Gives <span class="eq"><var>m</var></span> from <span class="eq"><var>V</var></span>, or <span class="eq"><var>V</var></span> from <span class="eq"><var>m</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Volume</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of gas</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Specific gas constant</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Density and amount</dt><dd><span class="eq"><span class="eq-one"><var>ρ</var> = <span class="eq-fr"><span><var>m</var></span><span><var>V</var></span></span></span><span class="eq-one"><var>n</var><sub>k</sub> = <span class="eq-fr"><span><var>m</var></span><span><var>M</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of gas</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Volume</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>k</sub></span></th><td>Amount of gas</td><td>kmol</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr></tbody></table></dd>
+<dt>Polytropic exponent of a change</dt><dd><span class="eq-say"><span class="eq"><var>n</var></span> = 0 at constant pressure, 1 at constant temperature, ∞ at constant volume, <span class="eq"><var>κ</var></span> isentropic, or your own</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Polytropic exponent</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Ratio of specific heats</td><td>–</td></tr></tbody></table></dd>
+<dt>End state</dt><dd><span class="eq"><span class="eq-one"><var>p</var><sub>1</sub> <var>V</var><span class="eq-ss"><sup><var>n</var></sup><sub>1</sub></span> = <var>p</var><sub>2</sub> <var>V</var><span class="eq-ss"><sup><var>n</var></sup><sub>2</sub></span></span><span class="eq-one"><var>T</var><sub>2</sub> = <var>T</var><sub>1</sub> <span class="eq-fr"><span><var>p</var><sub>2</sub> <var>V</var><sub>2</sub></span><span><var>p</var><sub>1</sub> <var>V</var><sub>1</sub></span></span></span></span><span class="eq-note">From the end pressure, volume or temperature given. With an end temperature, <span class="eq"><var>p</var><sub>2</sub> = <var>p</var><sub>1</sub>(<var>T</var><sub>2</sub>/<var>T</var><sub>1</sub>)<sup><var>n</var>/(<var>n</var> − 1)</sup></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Pressure at the start of the change</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Volume at the start of the change</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Polytropic exponent</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure at the end of the change</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>2</sub></span></th><td>Volume at the end of the change</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature at the end of the change</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature at the start of the change</td><td>K</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Each Change</h3>
+<dl class="eq-list">
+<dt>Work done by the gas</dt><dd><span class="eq"><var>W</var> = <span class="eq-fr"><span><var>p</var><sub>2</sub> <var>V</var><sub>2</sub> − <var>p</var><sub>1</sub> <var>V</var><sub>1</sub></span><span>1 − <var>n</var></span></span></span><span class="eq-note">At constant pressure <span class="eq"><var>p</var><sub>1</sub>(<var>V</var><sub>2</sub> − <var>V</var><sub>1</sub>)</span>, constant temperature <span class="eq"><var>p</var><sub>1</sub> <var>V</var><sub>1</sub> <span class="eq-fn">ln</span>(<var>V</var><sub>2</sub>/<var>V</var><sub>1</sub>)</span>, constant volume 0</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Work done by the gas</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure at the end of the change</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>2</sub></span></th><td>Volume at the end of the change</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Pressure at the start of the change</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Volume at the start of the change</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Polytropic exponent</td><td>–</td></tr></tbody></table></dd>
+<dt>Technical work</dt><dd><span class="eq"><var>W</var><sub>t</sub> = <var>n</var> <var>W</var></span><span class="eq-note">At constant volume <span class="eq">−<var>V</var><sub>1</sub>(<var>p</var><sub>2</sub> − <var>p</var><sub>1</sub>)</span>, at constant temperature <span class="eq"><var>W</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>W</var><sub>t</sub></span></th><td>Technical work</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Polytropic exponent</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Work done by the gas</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Volume at the start of the change</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure at the end of the change</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Pressure at the start of the change</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Internal energy and enthalpy</dt><dd><span class="eq"><span class="eq-one">Δ<var>U</var> = <var>m</var> <var>c</var><sub>v</sub>(<var>T</var><sub>2</sub> − <var>T</var><sub>1</sub>)</span><span class="eq-one">Δ<var>H</var> = <var>m</var> <var>c</var><sub>p</sub>(<var>T</var><sub>2</sub> − <var>T</var><sub>1</sub>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>U</var></span></th><td>Change of internal energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of gas</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>v</sub></span></th><td>Specific heat at constant volume</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature at the end of the change</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature at the start of the change</td><td>K</td></tr><tr><th scope="row"><span class="eq">Δ<var>H</var></span></th><td>Change of enthalpy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat at constant pressure</td><td>J/(kg·K)</td></tr></tbody></table></dd>
+<dt>Heat taken in</dt><dd><span class="eq"><var>Q</var> = Δ<var>U</var> + <var>W</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat taken in</td><td>J</td></tr><tr><th scope="row"><span class="eq">Δ<var>U</var></span></th><td>Change of internal energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Work done by the gas</td><td>J</td></tr></tbody></table></dd>
+<dt>Entropy change</dt><dd><span class="eq">Δ<var>S</var> = <var>m</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>c</var><sub>v</sub> <span class="eq-fn">ln</span> <span class="eq-fr"><span><var>T</var><sub>2</sub></span><span><var>T</var><sub>1</sub></span></span> + <var>R</var> <span class="eq-fn">ln</span> <span class="eq-fr"><span><var>V</var><sub>2</sub></span><span><var>V</var><sub>1</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>S</var></span></th><td>Change of entropy</td><td>J/K</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of gas</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>v</sub></span></th><td>Specific heat at constant volume</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature at the end of the change</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature at the start of the change</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Specific gas constant</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>2</sub></span></th><td>Volume at the end of the change</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Volume at the start of the change</td><td>m³</td></tr></tbody></table></dd>
+<dt>Polytropic specific heat</dt><dd><span class="eq"><var>c</var><sub>n</sub> = <var>c</var><sub>v</sub> <span class="eq-fr"><span><var>n</var> − <var>κ</var></span><span><var>n</var> − 1</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>n</sub></span></th><td>Polytropic specific heat</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>v</sub></span></th><td>Specific heat at constant volume</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Polytropic exponent</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Ratio of specific heats</td><td>–</td></tr></tbody></table></dd>
+<dt>Over all the changes</dt><dd><span class="eq-say">The work, heat and entropy change shown are the sums of the changes</span></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same gas and changes. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="molar-mass.html">Molar Mass</a><span class="text-body-secondary">Molar mass and the share of each element from a formula.</span></li>
+            <li><a href="heat-and-energy.html">Heat and Energy</a><span class="text-body-secondary">Heat to warm a body, melt or boil it, and fuel to supply it.</span></li>
+            <li><a href="force-on-a-submerged-plate.html">Force on a Submerged Plate</a><span class="text-body-secondary">Pressure and force in a liquid at rest.</span></li>
+            <li><a href="thin-cylinder.html">Thin Cylinder</a><span class="text-body-secondary">Stresses in a vessel under gas pressure.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#ideal-gas" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script src="heat-props.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Ideal Gas. The formulas are in heat-engine.js (Pa, m³, K, kg, J), the gas properties in heat-props.js, the elements in
+   heat-data.js, the form handling in fluid-ui.js and the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !H || !H.change || !H.fluid || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.gas.v1', NB = ' ', MAXS = 5;
+    var TYPES = [['n', 'Polytropic, p Vⁿ constant'], ['s', 'Isentropic, no heat'], ['p', 'Constant pressure'], ['T', 'Constant temperature'], ['v', 'Constant volume']];
+    var ENDS = [['p', 'Pressure'], ['V', 'Volume'], ['T', 'Temperature']], KIND = { p: 'pa', V: 'm3', T: 'temp' };
+    var DEF = { u: 'si', gas: 15, Td: 25, fm: 'N2+O2+Ar+CO2', fr: '75.518, 23.135, 1.288, 0.059', frac: 'mass', oM: 28.9659, oK: 1.4, p1: 100000, T1: 25, size: 'V', V1: 0.001, m1: 0.001,
+        steps: [['n', 'p', 500000, 1.3], ['p', 'T', 25, 1.3], ['T', 'p', 100000, 1.3]] };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var GI = [];
+    H.FLUIDS.forEach(function (f, i) { if (f[1] === 'G') { GI.push(i); } });
+    $('inGas').innerHTML = '<optgroup label="Listed gases">' + GI.map(function (i) { return '<option value="' + i + '">' + esc(H.FLUIDS[i][0]) + '</option>'; }).join('') + '</optgroup>'
+        + '<optgroup label="Others"><option value="-1">A compound or mixture by its formula</option><option value="-2">Your own molar mass and κ</option></optgroup>';
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    if (typeof S.fm !== 'string') { S.fm = DEF.fm; } if (typeof S.fr !== 'string') { S.fr = DEF.fr; }
+    if (!Array.isArray(S.steps) || !S.steps.length || S.steps.length > MAXS) { S.steps = DEF.steps.map(function (x) { return x.slice(); }); }
+    S.steps = S.steps.map(function (q, i) {
+        var d = DEF.steps[Math.min(i, DEF.steps.length - 1)]; q = Array.isArray(q) ? q : d;
+        var t = TYPES.some(function (x) { return x[0] === q[0]; }) ? q[0] : d[0], k = ENDS.some(function (x) { return x[0] === q[1]; }) ? q[1] : d[1];
+        return [t, k, fin(q[2]) ? q[2] : d[2], fin(q[3]) && q[3] > -20 && q[3] < 20 ? q[3] : 1.3];
+    });
+    C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return x === Infinity ? '∞' : '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function tK(T) { return num(C.fromSI('temp', T - 273.15), 1) + NB + C.unit('temp'); }
+    function trim(x) { return fin(x) ? String(+(+x).toPrecision(6)) : ''; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); fillSteps(); } showRows(); }
+    U.bind(S, changed, after);
+    $('inFm').value = S.fm; $('inFr').value = S.fr;
+    $('inFm').addEventListener('input', function () { S.fm = this.value; changed(); });
+    $('inFr').addEventListener('input', function () { S.fr = this.value; changed(); });
+    function showRows() {
+        $('tdRow').hidden = S.gas < 0; $('fmRow').hidden = S.gas !== -1; $('frRow').hidden = S.gas !== -1 || S.fm.indexOf('+') < 0; $('fkRow').hidden = $('frRow').hidden; $('ownRow').hidden = S.gas !== -2;
+        $('vRow').hidden = S.size !== 'V'; $('mRow').hidden = S.size !== 'm';
+    }
+    function fillSteps() {
+        $('inNs').value = String(S.steps.length);
+        $('stepTable').innerHTML = '<thead><tr><th>Change</th><th>Kind</th><th>Exponent n</th><th>End given as</th><th>End value</th></tr></thead><tbody>' + S.steps.map(function (q, i) {
+            var n = 'Change ' + (i + 1) + ' to ' + (i + 2);
+            return '<tr><td>' + (i + 1) + ' → ' + (i + 2) + '</td>'
+                + '<td><select class="form-select form-select-sm tp-c-mat" id="st' + i + '" aria-label="' + n + ', kind">' + TYPES.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></td>'
+                + '<td><input type="number" class="form-control form-control-sm tp-c-num" id="sn' + i + '" step="any" inputmode="decimal" aria-label="' + n + ', polytropic exponent"></td>'
+                + '<td><select class="form-select form-select-sm tp-c-grp" id="sk' + i + '" aria-label="' + n + ', end given as">' + ENDS.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('') + '</select></td>'
+                + '<td><div class="input-group input-group-sm"><input type="number" class="form-control tp-c-num" id="sv' + i + '" step="any" inputmode="decimal" aria-label="' + n + ', end value"><span class="input-group-text" id="su' + i + '"></span></div></td></tr>';
+        }).join('') + '</tbody>';
+        S.steps.forEach(function (q, i) {
+            function sync() {
+                $('st' + i).value = q[0]; $('sk' + i).value = q[1]; $('su' + i).textContent = C.unit(KIND[q[1]]);
+                $('sv' + i).value = trim(C.fromSI(KIND[q[1]], q[2]));
+                var el = $('sn' + i); el.disabled = q[0] !== 'n'; el.value = q[0] === 'n' ? trim(q[3]) : '';
+                el.placeholder = q[0] === 'p' ? '0' : q[0] === 'T' ? '1' : q[0] === 'v' ? '∞' : q[0] === 's' ? 'κ' : '';
+            }
+            sync();
+            $('st' + i).addEventListener('change', function () { q[0] = this.value; if ((q[0] === 'p' && q[1] === 'p') || (q[0] === 'v' && q[1] === 'V') || (q[0] === 'T' && q[1] === 'T')) { q[1] = q[0] === 'p' ? 'T' : 'p'; q[2] = q[1] === 'T' ? 25 : 100000; } sync(); changed(); });
+            $('sk' + i).addEventListener('change', function () { var prev = X && X.states[i + 1]; q[1] = this.value; q[2] = prev ? (q[1] === 'p' ? prev.p : q[1] === 'V' ? prev.V : prev.T - 273.15) : (q[1] === 'T' ? 25 : q[1] === 'p' ? 100000 : 0.001); sync(); changed(); });
+            $('sv' + i).addEventListener('input', function () { var x = parseFloat(this.value), si = C.toSI(KIND[q[1]], x); if (!fin(x) || (q[1] !== 'T' && !(si > 0)) || (q[1] === 'T' && si <= -273.15)) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); q[2] = si; changed(); });
+            $('sn' + i).addEventListener('input', function () { var x = parseFloat(this.value); if (!fin(x) || x <= -20 || x >= 20) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); q[3] = x; changed(); });
+        });
+    }
+    $('inNs').addEventListener('change', function () {
+        var n = +this.value;
+        while (S.steps.length < n) { S.steps.push(['T', 'p', 100000, 1.3]); }
+        S.steps.length = n; fillSteps(); changed();
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#ideal-gas'; }
+    C.shareButtons(shareLink);
+
+    function gasNow() {
+        if (S.gas >= 0) { var f = H.fluid(S.gas, S.Td); return f ? { name: f.name, M: f.M, R: f.R, cp: f.cp, cv: f.cv, kappa: f.kappa, how: 'At ' + num(C.fromSI('temp', S.Td), 0) + ' ' + C.unit('temp') + ', valid ' + f.range } : { err: 'No data for this gas.' }; }
+        if (S.gas === -2) { var g = H.gas(S.oM, S.oK); g.name = 'Your gas'; g.how = 'Your values'; return g; }
+        var fs = S.fm.split('+').map(function (x) { return x.trim(); }).filter(function (x) { return x; });
+        if (!fs.length) { return { err: 'Give a formula.' }; }
+        var parts = [], i;
+        for (i = 0; i < fs.length; i++) { var r = H.formula(fs[i]); if (r.err) { return { err: r.err }; } parts.push({ M: r.M, kappa: H.kappaFromAtoms(r.n), x: 1, f: fs[i], atoms: r.n }); }
+        if (fs.length > 1) {
+            var xs = S.fr.split(/[,;\s]+/).filter(function (x) { return x; }).map(Number);
+            if (xs.length !== fs.length || xs.some(function (x) { return !(x >= 0); })) { return { err: 'Give one share, zero or more, for each of the ' + fs.length + ' formulas.' }; }
+            xs.forEach(function (x, j) { parts[j].x = x; });
+        }
+        var m = H.mixture(parts, S.frac); if (!m) { return { err: 'The shares add up to nothing.' }; }
+        m.name = fs.join(' + '); m.parts = parts; m.how = fs.length > 1 ? 'Mixture by ' + (S.frac === 'mole' ? 'volume' : 'mass') : parts[0].atoms + ' atom' + (parts[0].atoms > 1 ? 's' : '') + ' a molecule';
+        return m;
+    }
+    function render() {
+        var g = gasNow(), rows = [];
+        $('gasHint').textContent = g.err ? g.err : 'M ' + sig(g.M, 5) + ' ' + C.unit('molm') + ', R ' + show('cp', g.R, 5) + ', κ ' + sig(g.kappa, 4) + ' · ' + g.how;
+        if (g.err) { X = null; blank(g.err); return; }
+        var s1 = H.state(g, S.p1, S.T1 + 273.15, S.size === 'V' ? S.V1 : 0, S.m1), states = [s1], chg = [], err = null;
+        S.steps.forEach(function (q, i) {
+            if (err) { return; }
+            var c = H.change(g, states[i], q[0], q[3], { k: q[1], v: q[1] === 'T' ? q[2] + 273.15 : q[2] });
+            if (c.err) { err = 'Change ' + (i + 1) + ': ' + c.err; return; }
+            if (!(c.s2.T > 0 && c.s2.p > 0 && c.s2.V > 0 && isFinite(c.s2.T))) { err = 'Change ' + (i + 1) + ' leads to an impossible state.'; return; }
+            chg.push(c); states.push(c.s2);
+        });
+        X = { g: g, states: states, chg: chg };
+        if (err) { blank(err); return; }
+        var sum = function (k) { return chg.reduce(function (a, c) { return a + c[k]; }, 0); }, W = sum('W'), Q = sum('Q'), dS = sum('dS'), last = states[states.length - 1];
+        var cyc = Math.abs(last.p / s1.p - 1) < 1e-4 && Math.abs(last.V / s1.V - 1) < 1e-4;
+        $('status').className = 'badge ' + (cyc ? 'text-bg-success' : 'text-bg-primary'); $('status').textContent = cyc ? 'Closed cycle' : chg.length + ' change' + (chg.length > 1 ? 's' : '');
+        $('placeName').textContent = (cyc ? 'Net work ' : 'Work ') + show('heat', W, 4);
+        $('placeSub').textContent = g.name + ', ' + show('mass', s1.m, 4);
+        var F = [['Gas', 'M ' + sig(g.M, 5), 'R ' + show('cp', g.R, 4) + ', κ ' + sig(g.kappa, 4)], ['Mass of gas', show('mass', s1.m, 4), show('kmol', s1.N, 4)],
+            ['End state', show('pa', last.p, 4), tK(last.T) + ', ' + show('m3', last.V, 4)], ['Work done by the gas', show('heat', W, 4), cyc ? 'Over the cycle' : 'Sum of the changes'],
+            ['Heat taken in', show('heat', Q, 4), 'Internal energy ' + (show('heat', sum('dU'), 4))], ['Entropy change', show('sent', dS, 4), cyc ? 'Zero over a cycle' : 'From the start']];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var Qin = chg.reduce(function (a, c) { return a + Math.max(0, c.Q); }, 0);
+        $('note').textContent = cyc ? 'Over the cycle the gas does ' + show('heat', W, 4) + ' of work for ' + show('heat', Qin, 4) + ' of heat taken in' + (Qin > 0 && W > 0 ? ', a thermal efficiency of ' + sig(W / Qin * 100, 3) + ' %.' : W < 0 ? '. The cycle takes in work, as a heat pump or refrigerator does.' : '.')
+            : 'From ' + show('pa', s1.p, 4) + ' and ' + tK(s1.T) + ' the gas ends at ' + show('pa', last.p, 4) + ' and ' + tK(last.T) + ', doing ' + show('heat', W, 4) + ' of work and taking in ' + show('heat', Q, 4) + ' of heat.';
+        $('stateTable').innerHTML = '<thead><tr><th>State</th><th>Pressure</th><th>Volume</th><th>Temperature</th><th>Density</th></tr></thead><tbody>' + states.map(function (s, i) {
+            return '<tr><td>' + (i + 1) + '</td><td class="calc-num">' + esc(show('pa', s.p, 5)) + '</td><td class="calc-num">' + esc(show('m3', s.V, 5)) + '</td><td class="calc-num">' + esc(tK(s.T)) + '</td><td class="calc-num">' + esc(show('dens', s.rho, 4)) + '</td></tr>';
+        }).join('') + '</tbody>';
+        $('chgTable').innerHTML = '<thead><tr><th>Change</th><th>n</th><th>Work W</th><th>Technical work</th><th>Heat Q</th><th>ΔU</th><th>ΔH</th><th>ΔS</th></tr></thead><tbody>' + chg.map(function (c, i) {
+            return '<tr><td>' + (i + 1) + ' → ' + (i + 2) + '</td><td class="calc-num">' + esc(sig(c.n, 4)) + '</td><td class="calc-num">' + esc(show('heat', c.W, 4)) + '</td><td class="calc-num">' + esc(show('heat', c.Wt, 4)) + '</td><td class="calc-num">' + esc(show('heat', c.Q, 4)) + '</td><td class="calc-num">' + esc(show('heat', c.dU, 4)) + '</td><td class="calc-num">' + esc(show('heat', c.dH, 4)) + '</td><td class="calc-num">' + esc(show('sent', c.dS, 4)) + '</td></tr>';
+        }).join('') + '<tr class="fw-semibold"><td>Sum</td><td></td><td class="calc-num">' + esc(show('heat', W, 4)) + '</td><td class="calc-num">' + esc(show('heat', sum('Wt'), 4)) + '</td><td class="calc-num">' + esc(show('heat', Q, 4)) + '</td><td class="calc-num">' + esc(show('heat', sum('dU'), 4)) + '</td><td class="calc-num">' + esc(show('heat', sum('dH'), 4)) + '</td><td class="calc-num">' + esc(show('sent', dS, 4)) + '</td></tr></tbody>';
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Molar mass, M', sig(g.M, 6) + NB + C.unit('molm'), g.how);
+        if (g.parts && g.parts.length > 1) { rw('Shares by mass', g.parts.map(function (p, i) { return p.f + ' ' + sig(g.w[i] * 100, 4) + ' %'; }).join(', '), ''); }
+        rw('Specific gas constant, R = R0 ÷ M', show('cp', g.R, 5), 'R0 = 8314.46 J/(kmol·K)');
+        rw('Specific heats cp and cv', show('cp', g.cp, 5) + ', ' + show('cp', g.cv, 5), '');
+        rw('Ratio of specific heats, κ', sig(g.kappa, 5), '');
+        rw('Mass and amount of gas', show('mass', s1.m, 5) + ', ' + show('kmol', s1.N, 4), '');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Ideal gas'; $('barValue').textContent = 'W ' + show('heat', W, 4) + ' · Q ' + show('heat', Q, 4) + ' · end ' + show('pa', last.p, 4) + ', ' + tK(last.T);
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function blank(msg) {
+        $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the inputs';
+        $('facts').innerHTML = ''; $('note').textContent = msg; $('pvFig').innerHTML = ''; $('tsFig').innerHTML = '';
+        ['stateTable', 'chgTable', 'resTable'].forEach(function (id) { $(id).innerHTML = ''; });
+        $('barPlace').textContent = 'Ideal gas'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
+    }
+    function figures() {
+        if (!X || !X.chg.length) { return; }
+        var box = $('pvFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, g = X.g;
+        var pv = [], ts = [], s0 = 0, allV = [], allS = [], dots1 = [], dots2 = [];
+        X.chg.forEach(function (c, i) {
+            var pts = c.path(60, s0), cls = 'tp-s' + (i % 4 + 1);
+            pv.push({ pts: pts.map(function (q) { return [C.fromSI('m3', q.V), C.fromSI('pa', q.p)]; }), cls: cls });
+            ts.push({ pts: pts.map(function (q) { return [C.fromSI('cp', q.s), C.fromSI('temp', q.T - 273.15)]; }), cls: cls });
+            pts.forEach(function (q) { allV.push(C.fromSI('m3', q.V)); allS.push(C.fromSI('cp', q.s)); });
+            s0 = pts[pts.length - 1].s;
+        });
+        var sAt = [0], k; for (k = 0; k < X.chg.length; k++) { sAt.push(sAt[k] + X.chg[k].dS / X.states[0].m); }
+        X.states.forEach(function (s, i) { dots1.push([C.fromSI('m3', s.V), C.fromSI('pa', s.p), 'State ' + (i + 1) + ': ' + show('pa', s.p, 4) + ', ' + show('m3', s.V, 4)]); dots2.push([C.fromSI('cp', sAt[i]), C.fromSI('temp', s.T - 273.15), 'State ' + (i + 1) + ': ' + tK(s.T)]); });
+        var vmin = Math.min.apply(null, allV), vmax = Math.max.apply(null, allV), smin = Math.min.apply(null, allS), smax = Math.max.apply(null, allS), pad = function (a, b) { var d = (b - a) || Math.abs(a) * 0.1 || 1; return [a - d * 0.05, b + d * 0.05]; };
+        var xv = pad(vmin, vmax), xs = pad(smin, smax);
+        var leg = '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + X.chg.map(function (c, i) { return '<span><span class="sm-ln tp-k' + (i % 4 + 1) + '"></span> ' + (i + 1) + ' → ' + (i + 2) + '</span>'; }).join('') + '</figcaption>';
+        $('pvFig').innerHTML = CH.chart({ W: Wf, H: 260, series: pv, name: 'Pressure against volume', unit: C.unit('pa'), xName: 'Volume (' + C.unit('m3') + ')', xmin: xv[0], xmax: xv[1], dots: dots1 }) + leg;
+        $('tsFig').innerHTML = CH.chart({ W: Wf, H: 260, series: ts, name: 'Temperature against entropy', unit: C.unit('temp'), xName: 'Entropy from state 1 (' + C.unit('cp') + ')', xmin: xs[0], xmax: xs[1], dots: dots2, vmin0: false }) + leg;
+    }
+    U.fill(S); showRows(); fillSteps(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

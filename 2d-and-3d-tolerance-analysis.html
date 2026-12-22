@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D and 3D Tolerance Analysis Calculator – Calculate Twice</title>
+    <meta name="description" content="Non-linear 2D and 3D tolerance chains: worst case over all combinations, Monte Carlo yield and sensitivity to each input.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/2d-and-3d-tolerance-analysis.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="2D and 3D Tolerance Analysis Calculator – Calculate Twice">
+    <meta property="og:description" content="Non-linear 2D and 3D tolerance chains: worst case over all combinations, Monte Carlo yield and sensitivity to each input.">
+    <meta property="og:url" content="https://www.calculatetwice.com/2d-and-3d-tolerance-analysis.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="2D and 3D Tolerance Analysis Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Non-linear 2D and 3D tolerance chains: worst case over all combinations, Monte Carlo yield and sensitivity to each input.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/2d-and-3d-tolerance-analysis.html#app", "name": "2D and 3D Tolerance Analysis", "url": "https://www.calculatetwice.com/2d-and-3d-tolerance-analysis.html", "description": "Non-linear 2D and 3D tolerance chains: worst case over all combinations, Monte Carlo yield and sensitivity to each input.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "2D and 3D Tolerance Analysis", "item": "https://www.calculatetwice.com/2d-and-3d-tolerance-analysis.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#tolerance-analysis-2d-3d">2D and 3D Tolerance Analysis</a>
+        <a href="#inputs">Input Dimensions</a>
+        <a href="#results-def">Resulting Dimensions</a>
+        <a href="#analysis">Analysis</a>
+        <a href="#results">Results</a>
+        <a href="#sensitivity">Sensitivity</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="tolerance-analysis-2d-3d">
+        <h1 class="mb-3">2D and 3D Tolerance Analysis</h1>
+        <p>Analyse a dimensional chain that is not a straight line: hole positions given by coordinates, angles and radii, a part located in a V-block or a linkage, where each closed size is a formula of the input dimensions. See each result by the worst case over every combination of sizes, by a Monte Carlo simulation of many products, and the sensitivity of each result to each input.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">2D and 3D Tolerance Analysis</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#inputs" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs"><figure class="mb-0" id="fig1"></figure><figure class="mb-0" id="fig2"></figure></div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="inputs">
+        <h2 class="border-top pt-4 mt-5">Input Dimensions</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inNi">Number of input dimensions<span class="calc-hint" id="inNiHint">Up to twenty</span></label>
+            <select class="form-select" id="inNi"></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 sk-ptable" id="inTable"></table></div>
+        <p class="small text-body-secondary mt-2 mb-0">Angles are in degrees. The distribution is how the made sizes spread across the tolerance, for the Monte Carlo simulation.</p>
+        <div class="calc-row">
+            <label for="stdRow">Set a standard tolerance<span class="calc-hint" id="stdRowHint">ISO 286 grade, for a length</span></label>
+            <div class="sk-std"><select class="form-select" id="stdRow" aria-label="Dimension"></select><select class="form-select" id="stdG" aria-label="Tolerance grade or class"></select><select class="form-select" id="stdP" aria-label="Placing"><option value="s">± half each way</option><option value="p">+ above the nominal</option><option value="m">− below the nominal</option></select><button type="button" class="btn btn-outline-secondary" id="stdBtn">Set</button></div>
+        </div>
+    </section>
+    <section id="results-def">
+        <h2 class="border-top pt-4 mt-5">Resulting Dimensions</h2>
+        <div class="calc-row">
+            <label for="inNr">Number of resulting dimensions<span class="calc-hint" id="inNrHint">Up to twenty</span></label>
+            <select class="form-select" id="inNr"></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 sk-ptable" id="resDefTable"></table></div>
+        <p class="small text-body-secondary mt-2 mb-0" id="fNote">Write each result as a formula of the inputs A, B, C … and of earlier results Z1, Z2 …, with + − * / ^ and brackets, and the functions sin, cos, tan, asin, acos, atan, atan2(y, x), sqrt, abs, hypot, min, max, exp, ln, log and pi. The trigonometric functions work in degrees. Numbers in a formula are in the units shown. The limits may be left blank.</p>
+        <div class="alert alert-warning mt-2 mb-0" id="fErr" hidden></div>
+    </section>
+    <section id="analysis">
+        <h2 class="border-top pt-4 mt-5">Analysis</h2>
+        <div class="calc-row">
+            <label for="inK">Worst case, values tried across each tolerance<span class="calc-hint" id="inKHint">More finds limits inside the tolerance, and takes longer</span></label>
+            <select class="form-select" id="inK" data-k="k" data-num><option value="2">2 (the two limits)</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="7">7</option><option value="10">10</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Monte Carlo, products simulated<span class="calc-hint" id="inNHint">More gives steadier figures</span></label>
+            <select class="form-select" id="inN" data-k="N" data-num><option value="1000">1,000</option><option value="5000">5,000</option><option value="20000">20,000</option><option value="50000">50,000</option><option value="100000">100,000</option><option value="200000">200,000</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="inPick">Result to look at<span class="calc-hint" id="inPickHint">Drawn in the charts</span></label>
+            <select class="form-select" id="inPick" data-k="pick" data-num></select>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="sensitivity">
+        <h2 class="border-top pt-4 mt-5">Sensitivity</h2>
+        <p class="mb-3">How much each result changes per unit change of each input, at the mean sizes, and the share of its variance that comes from each input.</p>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="sensTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>In a 2-D or 3-D chain the closed size is not a plain sum: it is a function of the input dimensions, such as the distance between two holes from their coordinates, √((C − A)² + (D − B)²). Write that function for each result.</li>
+            <li>Worst case: every input is tried at a number of values spread evenly across its tolerance, and every combination of them is worked out. From the highest and lowest combination, from the nominal sizes, from the middle of the tolerances and from the highest and lowest products of the simulation, a search along each input in halving steps, kept within the tolerances, finds an extreme between the values tried. That range is the widest found, an estimate. Interval arithmetic over the whole tolerance zone, cut into smaller boxes where it is loose, then bounds every value the formula can take. Where the bounds meet the range found, the worst case is proven. A pass needs the proven bounds inside the limits. Any combination found outside them fails the worst case, and so does one that gives no result, such as a square root of a negative value. Found inside but not proven, the result passes with a note.</li>
+            <li>Monte Carlo: many products are simulated, each input drawn at random from its distribution, normal with its tolerance at ±3, ±4.5 or ±6 σ, uniform or triangular, and each result worked out. Their mean, standard deviation and the share within the limits estimate the yield of the real process. The estimate steadies as more products are simulated. The run starts from a fixed seed, so it repeats exactly.</li>
+            <li>Sensitivity: the change of each result per unit change of each input at the mean sizes. Summed with the half tolerances it gives a linear worst case, and with the standard deviations a root sum of squares. Where these agree with the full worst case and the simulation, the chain is close to linear over its tolerances.</li>
+            <li>Formulas are read by the page itself and never run as code.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Tolerance analysis of nonlinear dimensional chains by the worst case, Monte Carlo simulation and sensitivity, as in engineering practice. Standard tolerances of ISO 286-1.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm. Inch values are turned into mm first.</p>
+<h3 class="h6 mt-4">Inputs</h3>
+<dl class="eq-list">
+<dt>Limits</dt><dd><span class="eq"><span class="eq-one"><var>x</var><sub>min</sub> = <var>n</var> + <var>d</var><sub>l</sub></span><span class="eq-one"><var>x</var><sub>max</sub> = <var>n</var> + <var>d</var><sub>u</sub></span><span class="eq-one"><var>μ</var> = <span class="eq-fr"><span><var>x</var><sub>min</sub> + <var>x</var><sub>max</sub></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var><sub>min</sub></span></th><td>Least size of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Nominal size of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>l</sub></span></th><td>Lower deviation</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>max</sub></span></th><td>Largest size of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>u</sub></span></th><td>Upper deviation</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Mean of an input</td><td>mm</td></tr></tbody></table></dd>
+<dt>Standard deviation</dt><dd><span class="eq"><var>σ</var> = <span class="eq-fr"><span><var>x</var><sub>max</sub> − <var>x</var><sub>min</sub></span><span>2<var>c</var></span></span></span><span class="eq-note"><span class="eq"><var>c</var></span> = 3, 4.5 or 6 for a normal distribution at ±3σ, ±4.5σ or ±6σ, <span class="eq"><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">3</span></span></span> uniform and <span class="eq"><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">6</span></span></span> triangular</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Standard deviation of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>max</sub></span></th><td>Largest size of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>min</sub></span></th><td>Least size of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Number of σ in half the tolerance</td><td>–</td></tr></tbody></table></dd>
+<dt>Results</dt><dd><span class="eq-say">Each result <span class="eq"><var>Z</var> = <var>f</var>(<var>x</var><sub>1</sub>, <var>x</var><sub>2</sub>, …)</span> is the formula you write, read by the page&#x27;s own parser. Angles in degrees.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>A result</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>The formula of a result</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>1</sub></span></th><td>First input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>2</sub></span></th><td>Second input</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Worst Case</h3>
+<dl class="eq-list">
+<dt>Search</dt><dd><span class="eq-say">The largest and least <span class="eq"><var>Z</var></span> over the tolerance zone, from a grid of values across each tolerance, then refined one input at a time from the best point of the grid, the nominal sizes, the means and the highest and lowest products of the simulation</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>A result</td><td>mm</td></tr></tbody></table></dd>
+<dt>Proven bounds</dt><dd><span class="eq-say">Interval arithmetic gives a range sure to hold every value of <span class="eq"><var>Z</var></span> over a box of inputs. Boxes are split where the range is widest until the bound meets the value found, and then the worst case is proven.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>A result</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Monte Carlo</h3>
+<dl class="eq-list">
+<dt>Each sample</dt><dd><span class="eq-say">Each input drawn from its distribution with a repeatable generator, normal by the Box–Muller method, and <span class="eq"><var>Z</var></span> worked out</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>A result</td><td>mm</td></tr></tbody></table></dd>
+<dt>Yield</dt><dd><span class="eq"><var>y</var> = <span class="eq-fr"><span><var>N</var><sub>in</sub></span><span><var>N</var></span></span></span><span class="eq-note">A sample that gives no result counts as a reject</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>in</sub></span></th><td>Samples within the limits</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Samples</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Sensitivity</h3>
+<dl class="eq-list">
+<dt>Partial derivative</dt><dd><span class="eq"><span class="eq-fr"><span>∂<var>Z</var></span><span>∂<var>x</var><sub>i</sub></span></span> = <span class="eq-fr"><span><var>Z</var>(<var>μ</var><sub>i</sub> + <var>h</var>) − <var>Z</var>(<var>μ</var><sub>i</sub> − <var>h</var>)</span><span>2<var>h</var></span></span></span><span class="eq-note">At the means, with <span class="eq"><var>h</var></span> a hundredth of the tolerance</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>A result</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub></span></th><td>Input <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>i</sub></span></th><td>Mean of input <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Step of the derivative</td><td>mm</td></tr></tbody></table></dd>
+<dt>Linear estimates</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>L</sub> = Σ|<span class="eq-fr"><span>∂<var>Z</var></span><span>∂<var>x</var><sub>i</sub></span></span>|<span class="eq-fr"><span><var>x</var><sub>max</sub> − <var>x</var><sub>min</sub></span><span>2</span></span></span><span class="eq-one"><var>σ</var><sub>L</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">Σ<span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>∂<var>Z</var></span><span>∂<var>x</var><sub>i</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> <var>σ</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span></span></span></span><span class="eq-note">Half the worst case spread, and the standard deviation</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>L</sub></span></th><td>Half the worst case spread, linear</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>A result</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub></span></th><td>Input <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>max</sub></span></th><td>Largest size of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>min</sub></span></th><td>Least size of an input</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>L</sub></span></th><td>Standard deviation of the result, linear</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>i</sub></span></th><td>Standard deviation of input <span class="eq"><var>i</var></span></td><td>mm</td></tr></tbody></table></dd>
+<dt>Share of each input</dt><dd><span class="eq"><var>w</var><sub>i</sub> = <span class="eq-fr"><span>(∂<var>Z</var>/∂<var>x</var><sub>i</sub>)<sup>2</sup> <var>σ</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span><span><var>σ</var><span class="eq-ss"><sup>2</sup><sub>L</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>w</var><sub>i</sub></span></th><td>Share of input <span class="eq"><var>i</var></span> in the variance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>A result</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub></span></th><td>Input <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>i</sub></span></th><td>Standard deviation of input <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>L</sub></span></th><td>Standard deviation of the result, linear</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same values. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="tolerance-stack-up.html">Tolerance Stack-Up</a><span class="text-body-secondary">A straight chain, with a design of its tolerances.</span></li>
+            <li><a href="six-sigma-tolerance-analysis.html">Six Sigma Tolerance Analysis</a><span class="text-body-secondary">Process capability of each dimension.</span></li>
+            <li><a href="general-tolerances.html">General Tolerances</a><span class="text-body-secondary">ISO 2768-1 tolerances of lengths and angles.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#tolerance-analysis-2d-3d" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="fric-engine.js?v=88a6b61527"></script>
+<script src="tol-data.js?v=88a6b61527"></script>
+<script src="tol-engine.js?v=88a6b61527"></script>
+<script src="stack-engine.js?v=88a6b61527"></script>
+<script src="stack-ui.js?v=88a6b61527"></script>
+<script src="stack-draw.js?v=88a6b61527"></script>
+<script src="tol3d-engine.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* 2D and 3D Tolerance Analysis. The formula parser, worst case, Monte Carlo and sensitivity are in tol3d-engine.js; the tables in
+   stack-ui.js; the charts in stack-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, T = window.TOL3D, K = window.STACK, SU = window.SUI, D = window.STACKDRAW, U = window.FUI;
+    if (!C || !T || !K || !SU || !D || !U || !D.hist) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.tol3d.v1', NB = ' ', LET = SU.LET;
+    var INS = [{ nm: 'Hole 1, x', ang: 0, n: 20, up: 0.05, lo: -0.05, dist: 0 }, { nm: 'Hole 1, y', ang: 0, n: 15, up: 0.05, lo: -0.05, dist: 0 },
+        { nm: 'Hole 2, x', ang: 0, n: 80, up: 0.05, lo: -0.05, dist: 0 }, { nm: 'Hole 2, y', ang: 0, n: 55, up: 0.05, lo: -0.05, dist: 0 }, { nm: 'Slide angle', ang: 1, n: 30, up: 0.25, lo: -0.25, dist: 3 }];
+    var RES = [{ nm: 'Hole distance', f: 'sqrt((C - A)^2 + (D - B)^2)', kind: 'len', LL: 72.0, UL: 72.2 }, { nm: 'Angle of the line', f: 'atan2(D - B, C - A)', kind: 'ang', LL: 33.6, UL: 33.8 },
+        { nm: 'Along the slide', f: 'Z1 * cos(Z2 - E)', kind: 'len', LL: null, UL: null }];
+    var DEF = { u: 'si', ins: INS, res: RES, k: 3, N: 20000, pick: 0 };
+    function disp(r, x) { return r.ang ? x : C.fromSI('len', x); }
+    var ICOLS = [{ k: 'nm', type: 'text', head: 'Name' }, { k: 'ang', type: 'select', head: 'Kind', opts: [[0, 'Length'], [1, 'Angle']], w: 'sk-c-kind' },
+        { k: 'n', type: 'num', head: 'Nominal', min: -1e6, max: 1e6, kindOf: function (r) { return r.ang ? null : 'len'; }, decOf: function (r) { return r.ang ? 5 : SU.lenDec() + 1; } },
+        { k: 'up', type: 'num', head: 'Upper deviation', min: -1e4, max: 1e4, kindOf: function (r) { return r.ang ? null : 'len'; }, decOf: function (r) { return r.ang ? 5 : SU.devDec(); } },
+        { k: 'lo', type: 'num', head: 'Lower deviation', min: -1e4, max: 1e4, kindOf: function (r) { return r.ang ? null : 'len'; }, decOf: function (r) { return r.ang ? 5 : SU.devDec(); } },
+        { k: 'u', type: 'label', head: 'Unit', text: function (r) { return r.ang ? '°' : C.unit('len'); } },
+        { k: 'dist', type: 'select', head: 'Distribution', opts: T.DISTS.map(function (d, i) { return [i, d]; }) }];
+    var RCOLS = [{ k: 'nm', type: 'text', head: 'Name' }, { k: 'f', type: 'text', head: 'Formula', max: 200, w: 'sk-c-form' },
+        { k: 'kind', type: 'select', str: true, head: 'Kind', opts: [['len', 'Length'], ['ang', 'Angle'], ['num', 'Number']], w: 'sk-c-kind' },
+        { k: 'LL', type: 'num', head: 'Lower limit', nul: true, min: -1e9, max: 1e9, kindOf: function (r) { return r.kind === 'len' ? 'len' : null; }, decOf: function (r) { return r.kind === 'len' ? SU.devDec() : 5; } },
+        { k: 'UL', type: 'num', head: 'Upper limit', nul: true, min: -1e9, max: 1e9, kindOf: function (r) { return r.kind === 'len' ? 'len' : null; }, decOf: function (r) { return r.kind === 'len' ? SU.devDec() : 5; } },
+        { k: 'u', type: 'label', head: 'Unit', text: function (r) { return r.kind === 'len' ? C.unit('len') : r.kind === 'ang' ? '°' : ''; } }];
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var S = C.load(KEY, DEF, fromQuery);
+    S.ins = SU.validRows(S.ins, ICOLS, INS, 1, 20); S.res = SU.validRows(S.res, RCOLS, RES, 1, 20);
+    function pickOpts() { $('inPick').innerHTML = S.res.map(function (r, j) { return '<option value="' + j + '">Z' + (j + 1) + (r.nm ? ', ' + esc(r.nm) : '') + '</option>'; }).join(''); }
+    pickOpts();
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    C.save(KEY, S);
+    var go = ''; for (var g = 1; g <= 16; g++) { go += '<option value="' + g + '">IT' + g + '</option>'; } $('stdG').innerHTML = go; $('stdG').value = '9';
+    function stdRows() { $('stdRow').innerHTML = S.ins.map(function (r, i) { return r.ang ? '' : '<option value="' + i + '">' + LET[i] + (r.nm ? ', ' + esc(r.nm) : '') + '</option>'; }).join(''); $('stdBtn').disabled = !S.ins.some(function (r) { return !r.ang; }); }
+    function build() {
+        SU.count($('inNi'), 1, 20, S.ins.length); SU.count($('inNr'), 1, 20, S.res.length);
+        SU.table({ el: $('inTable'), rows: S.ins, cols: ICOLS, prefix: 'ti', changed: function (k) { if (k === 'ang') { build(); } else if (k === 'nm') { stdRows(); } changed(); } });
+        SU.table({ el: $('resDefTable'), rows: S.res, cols: RCOLS, prefix: 'tr', rowLabel: function (j) { return 'Z' + (j + 1); }, rowName: function (j) { return 'Result Z' + (j + 1); }, changed: function (k) { if (k === 'kind') { build(); } else if (k === 'nm') { var v = S.pick; pickOpts(); $('inPick').value = String(v); } changed(); } });
+        var v = Math.min(S.pick, S.res.length - 1); S.pick = v; pickOpts(); $('inPick').value = String(v); stdRows();
+    }
+    $('inNi').addEventListener('change', function () { var n = +this.value; while (S.ins.length < n) { S.ins.push({ nm: '', ang: 0, n: 10, up: 0.05, lo: -0.05, dist: 0 }); } S.ins.length = n; build(); changed(); });
+    $('inNr').addEventListener('change', function () { var n = +this.value; while (S.res.length < n) { S.res.push({ nm: '', f: 'A', kind: 'len', LL: null, UL: null }); } S.res.length = n; build(); changed(); });
+    $('stdBtn').addEventListener('click', function () {
+        var i = +$('stdRow').value, r = S.ins[i]; if (!r || r.ang) { return; }
+        var Tt = K.itTol(Math.abs(r.n), +$('stdG').value), p = $('stdP').value; if (!fin(Tt)) { return; }
+        if (p === 's') { r.up = Tt / 2; r.lo = -Tt / 2; } else if (p === 'p') { r.up = Tt; r.lo = 0; } else { r.up = 0; r.lo = -Tt; }
+        build(); changed(); C.toast('Dimension ' + LET[i] + ' set to IT' + $('stdG').value);
+    });
+    var queued = false, timer = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; clearTimeout(timer); timer = setTimeout(render, 120); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); build(); } }
+    U.bind(S, changed, after);
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#tolerance-analysis-2d-3d'; }
+    C.shareButtons(shareLink);
+    /* values of a result in its own units */
+    function rv(r, x, d) {
+        if (!fin(x)) { return '–'; }
+        if (r.kind === 'len') { return num(Math.abs(x) < 0.5 * Math.pow(10, -(d || SU.lenDec() + 1)) ? 0 : x, d || SU.lenDec() + 1); }
+        if (r.kind === 'ang') { return num(x, d || 4); }
+        var a = Math.abs(x); return a === 0 ? '0' : a >= 1e6 || a < 1e-4 ? x.toExponential(4) : num(x, Math.max(0, Math.min(6, 5 - Math.floor(Math.log10(a)))));
+    }
+    function ru(r) { return r.kind === 'len' ? NB + C.unit('len') : r.kind === 'ang' ? '°' : ''; }
+    function lim(r, k) { var v = r[k]; return v === null || v === undefined ? NaN : r.kind === 'len' ? C.fromSI('len', v) : v; }
+    function pct(x) { if (!fin(x)) { return '–'; } if (x >= 100) { return '100 %'; } return num(x, x >= 99.99 ? 4 : x >= 99 ? 3 : 2) + ' %'; }
+    function ppm(x) { return fin(x) ? (x >= 10 ? num(x, 0) : x > 0 ? num(x, 1) : '0') : '–'; }
+    var cache = { key: '', res: null };
+    function render() {
+        var ni = S.ins.length, nr = S.res.length, names = {}, fns = [], errs = [];
+        S.ins.forEach(function (r, i) { names[LET[i]] = i; });
+        S.res.forEach(function (r, j) {
+            var p = T.parse(r.f, names), el = document.getElementById('tr' + j + '_1');
+            if (p.err) { errs.push('Z' + (j + 1) + ': ' + p.err + '.'); fns.push(null); if (el) { el.classList.add('is-invalid'); } }
+            else { fns.push(p.fn); if (el) { el.classList.remove('is-invalid'); } }
+            names['Z' + (j + 1)] = ni + j;
+        });
+        $('fErr').hidden = !errs.length; $('fErr').textContent = errs.join(' ');
+        var ins = S.ins.map(function (r) { return { n: disp(r, r.n), up: disp(r, r.up), lo: disp(r, r.lo), dist: r.dist }; });
+        var key = JSON.stringify([ins, S.res.map(function (r) { return r.f; }), S.k, S.N, C.units]), R = cache.key === key ? cache.res : null;
+        if (!R) {
+            /* the simulation first: its highest and lowest products inside the tolerances are starts for the worst case search */
+            var t0 = Date.now(), mc = T.monte(ins, fns, S.N, 20260101), seeds = [];
+            mc.forEach(function (q) { if (q.seedMax) { seeds.push(q.seedMax); } if (q.seedMin) { seeds.push(q.seedMin); } });
+            var w = T.worst(ins, fns, S.k, 300000, seeds), sn = T.sens(ins, fns), v0 = new Float64Array(ni + nr);
+            ins.forEach(function (x, i) { v0[i] = x.n; }); T.evalAll(fns, ni, v0);
+            R = { w: w, mc: mc, sn: sn, z0: Array.from(v0.slice(ni)), ms: Date.now() - t0 }; cache = { key: key, res: R };
+        }
+        var j = S.pick, r = S.res[j], w0 = R.w, m = R.mc[j], LL = lim(r, 'LL'), UL = lim(r, 'UL'), hasL = fin(LL) || fin(UL), yy = T.within(m, LL, UL);
+        var wmin = w0.min[j], wmax = w0.max[j], ok = !!fns[j] && fin(wmin) && fin(wmax);
+        /* a pass needs proof: the proven bounds inside the limits. Any product found inside the tolerances but outside the limits
+           vetoes it, as does a combination with no result. Neither found nor proven, it passes with a note */
+        var eps = 1e-12 * Math.max(1, Math.abs(wmin), Math.abs(wmax)), bmin = w0.bMin[j], bmax = w0.bMax[j], prov = !!w0.proven[j];
+        var outFound = ok && hasL && ((fin(LL) && wmin < LL - eps) || (fin(UL) && wmax > UL + eps));
+        var wcIn = ok && hasL && !w0.bad[j] && !outFound && (!fin(LL) || bmin >= LL - eps) && (!fin(UL) || bmax <= UL + eps);
+        var unproven = ok && hasL && !w0.bad[j] && !outFound && !wcIn;
+        var cls = !fns[j] ? ['text-bg-danger', 'Formula error'] : !ok ? ['text-bg-warning', 'No result'] : !hasL ? ['text-bg-secondary', 'No limits given'] : wcIn ? ['text-bg-success', 'Passes'] : unproven ? ['text-bg-warning', 'Passes, with notes'] : yy.y >= 99.73 ? ['text-bg-primary', 'Passes statistically'] : ['text-bg-danger', 'Fails'];
+        $('status').className = 'badge ' + cls[0]; $('status').textContent = cls[1];
+        $('placeName').textContent = 'Z' + (j + 1) + (r.nm ? ', ' + r.nm : '') + ' = ' + rv(r, R.z0[j]) + ru(r);
+        $('placeSub').textContent = r.f;
+        var bTxt = prov ? 'Proven over the whole tolerance zone' : fin(bmin) && fin(bmax) ? 'Widest found. Proven within ' + rv(r, bmin) + ' to ' + rv(r, bmax) + ru(r) : 'Widest found. Not proven over the whole zone';
+        var F = [['Worst case', ok ? rv(r, wmin) + ' to ' + rv(r, wmax) + ru(r) : '–', bTxt + (w0.bad[j] ? '. ' + num(w0.bad[j], 0) + ' combinations without a result' : '')],
+            ['Monte Carlo, mean ± 3 σ', m.n ? rv(r, m.mean) + ' ± ' + rv(r, 3 * m.s) + ru(r) : '–', 'σ ' + rv(r, m.s) + ', ' + num(S.N, 0) + ' products'],
+            [hasL ? 'Yield within the limits' : 'Range simulated', hasL ? pct(yy.y) : (m.n ? rv(r, m.min) + ' to ' + rv(r, m.max) + ru(r) : '–'), hasL ? ppm(yy.ppm) + ' rejects per million' : 'Give limits for a yield'],
+            ['Linear estimate', fns[j] ? '± ' + rv(r, R.sn.lin[j].wc) + ru(r) : '–', 'From the sensitivities. σ ' + (fns[j] ? rv(r, R.sn.lin[j].s) : '–')]];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = !fns[j] ? 'Correct the formula of Z' + (j + 1) + ' to see its results.' : !ok ? 'The formula gives no number over the tolerances, for example a square root of a negative value.'
+            : !hasL ? 'Give limits for Z' + (j + 1) + ' to see the yield.' : wcIn ? 'Every product meets the limits, even with every input at its worst. The bounds are proven over the whole tolerance zone.'
+            : unproven ? 'No combination tried leaves the limits, but the worst case could not be proven over the whole tolerance zone' + (fin(bmin) && fin(bmax) ? ', only within ' + rv(r, bmin) + ' to ' + rv(r, bmax) + ru(r) : '') + '. Treat the range found as an estimate. The simulation puts ' + pct(yy.y) + ' of products within the limits.'
+            : w0.bad[j] ? 'Some combinations of the inputs give no result, so the worst case cannot be confirmed. The simulation puts ' + pct(yy.y) + ' of products within the limits.' : 'Inputs inside their tolerances can give a result outside its limits, ' + rv(r, outFound && fin(UL) && wmax > UL ? wmax : wmin) + ru(r) + '. The simulation puts ' + pct(yy.y) + ' of products within them.';
+        $('barPlace').textContent = 'Z' + (j + 1) + ' = ' + rv(r, R.z0[j]) + ru(r); $('barValue').textContent = ok ? 'WC ' + rv(r, wmin) + ' to ' + rv(r, wmax) + (hasL ? ' · yield ' + pct(yy.y) : '') : '–';
+        $('calcBar').hidden = false;
+        $('resTable').innerHTML = '<thead><tr><th></th><th>Name</th><th class="text-end">Nominal</th><th class="text-end">Worst case, least</th><th class="text-end">Worst case, largest</th><th class="text-end">Monte Carlo mean</th><th class="text-end">σ</th><th class="text-end">Simulated least</th><th class="text-end">Simulated largest</th><th class="text-end">Yield</th><th class="text-end">Rejects per million</th></tr></thead><tbody>'
+            + S.res.map(function (q, k) {
+                if (!fns[k]) { return '<tr><th scope="row">Z' + (k + 1) + '</th><td>' + esc(q.nm) + '</td><td colspan="9" class="sm-fail">Formula error</td></tr>'; }
+                var mk = R.mc[k], hk = fin(lim(q, 'LL')) || fin(lim(q, 'UL')), yk = T.within(mk, lim(q, 'LL'), lim(q, 'UL'));
+                return '<tr' + (k === S.pick ? ' class="table-active"' : '') + '><th scope="row">Z' + (k + 1) + '</th><td>' + esc(q.nm) + (ru(q) ? ' <span class="text-body-secondary small">(' + esc(ru(q).trim()) + ')</span>' : '') + '</td><td class="calc-num text-end">' + rv(q, R.z0[k]) + '</td><td class="calc-num text-end">' + rv(q, w0.min[k]) + '</td><td class="calc-num text-end">' + rv(q, w0.max[k]) + '</td><td class="calc-num text-end">' + rv(q, mk.mean) + '</td><td class="calc-num text-end">' + rv(q, mk.s) + '</td><td class="calc-num text-end">' + rv(q, mk.min) + '</td><td class="calc-num text-end">' + rv(q, mk.max) + '</td><td class="calc-num text-end">' + (hk ? pct(yk.y) : '–') + '</td><td class="calc-num text-end">' + (hk ? ppm(yk.ppm) : '–') + '</td></tr>';
+            }).join('') + '</tbody>';
+        $('sensTable').innerHTML = '<thead><tr><th></th><th>Input</th>' + S.res.map(function (q, k) { return '<th class="text-end">∂Z' + (k + 1) + '</th><th class="text-end">Share</th>'; }).join('') + '</tr></thead><tbody>'
+            + S.ins.map(function (x, i) { return '<tr><th scope="row">' + LET[i] + '</th><td>' + esc(x.nm) + ' <span class="text-body-secondary small">(' + (x.ang ? '°' : esc(C.unit('len'))) + ')</span></td>' + S.res.map(function (q, k) { var d = fns[k] ? R.sn.d[i][k] : NaN; return '<td class="calc-num text-end">' + (fin(d) ? (Math.abs(d) < 1e-12 ? '0' : d.toPrecision(4).replace('e', '×10^')) : '–') + '</td><td class="calc-num text-end">' + (fns[k] ? num(R.sn.lin[k].share[i] * 100, 1) + ' %' : '–') + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
+        figures(R, fns, LL, UL);
+    }
+    function figures(R, fns, LL, UL) {
+        var j = S.pick, r = S.res[j], m = R.mc[j], W1 = $('fig1').parentNode.clientWidth || 800, two = window.matchMedia('(min-width: 768px)').matches, W = two ? Math.floor((W1 - 24) / 2) : W1;
+        if (!fns[j] || !m.n || !fin(m.min) || !fin(m.max)) { $('fig1').innerHTML = ''; $('fig2').innerHTML = ''; return; }
+        var h = T.histogram(m, W < 480 ? 30 : 48, m.min, m.max), wc = fin(R.w.min[j]) && fin(R.w.max[j]) ? [R.w.min[j], R.w.max[j]] : null;
+        $('fig1').innerHTML = D.hist({ W: W, h: h, N: m.n, m: m.mean, s: m.s, LL: LL, UL: UL, wc: wc, fmt: function (v) { return rv(r, v, r.kind === 'len' ? SU.lenDec() : 3).replace(/,/g, ''); }, title: 'Z' + (j + 1) + (r.nm ? ', ' + r.nm : '') + (ru(r) ? ' (' + ru(r).trim() + ')' : '') });
+        var items = S.ins.map(function (x, i) { return { name: LET[i] + (x.nm ? ' ' + (x.nm.length > 14 ? x.nm.slice(0, 13) + '…' : x.nm) : ''), v: R.sn.lin[j].share[i] }; });
+        $('fig2').innerHTML = D.bars({ W: W, items: items, title: 'Where the spread of Z' + (j + 1) + ' comes from' });
+    }
+    U.fill(S); build(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; render(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

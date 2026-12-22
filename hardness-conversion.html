@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hardness Conversion – Calculate Twice</title>
+    <meta name="description" content="Convert hardness between Vickers, Brinell, Rockwell C and B and Shore, with the approximate tensile strength of steel, by ISO 18265 and ASTM E140.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hardness-conversion.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hardness Conversion – Calculate Twice">
+    <meta property="og:description" content="Convert hardness between Vickers, Brinell, Rockwell C and B and Shore, with the approximate tensile strength of steel, by ISO 18265 and ASTM E140.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hardness-conversion.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hardness Conversion – Calculate Twice">
+    <meta name="twitter:description" content="Convert hardness between Vickers, Brinell, Rockwell C and B and Shore, with the approximate tensile strength of steel, by ISO 18265 and ASTM E140.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hardness-conversion.html#app", "name": "Hardness Conversion", "url": "https://www.calculatetwice.com/hardness-conversion.html", "description": "Convert hardness between Vickers, Brinell, Rockwell C and B and Shore, with the approximate tensile strength of steel, by ISO 18265 and ASTM E140.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hardness Conversion", "item": "https://www.calculatetwice.com/hardness-conversion.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hardness-conversion">Hardness Conversion</a>
+        <a href="#reading">Reading</a>
+        <a href="#table">Conversion Table</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hardness-conversion">
+        <h1 class="mb-3">Hardness Conversion</h1>
+        <p>Convert a hardness reading between Vickers, Brinell, Rockwell C and B and Shore scleroscope, and to the Brinell impression diameter and an approximate tensile strength, for unalloyed and low-alloy steels. Give a value on any scale and see it on all the others, with the whole table below.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The hardness table did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hardness</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#reading" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <p class="small text-body-secondary mb-1 d-print-none">Click or drag on a chart, or use the arrow keys on it, to set the reading.</p>
+            <div class="bm-figs">
+                <figure class="mb-0" id="fig1"></figure>
+                <figure class="mb-0" id="fig2"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="reading">
+        <h2 class="border-top pt-4 mt-5">Reading</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inSc">Scale<span class="calc-hint" id="scHint"></span></label>
+            <select class="form-select" id="inSc"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inV">Reading<span class="calc-hint" id="vHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inV" step="any" inputmode="decimal"><span class="input-group-text" id="vUnit"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="table">
+        <h2 class="border-top pt-4 mt-5">Conversion Table</h2>
+        <p>The row nearest your reading is marked. Blank cells are outside the range of that scale.</p>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="hTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Each scale presses a different indenter into the metal with a different load, so there is no exact law between them: the conversions are found by testing, and hold for unalloyed and low-alloy steels and cast steel in the annealed, normalised or quenched and tempered state. For stainless, cold-worked or case-hardened steels, cast iron and non-ferrous metals they can be well out. Test on the scale the drawing calls for.</li>
+            <li>A reading on any scale is turned into Vickers by straight-line interpolation in the table, and from Vickers into the others. Readings outside a scale's range are not given: Rockwell C below 20, Rockwell B below 55 or above 100, Shore below 34, as ASTM E140 gives no Shore conversion for steels softer than 20 HRC, or Brinell with a steel ball above about 450.</li>
+            <li>Brinell hardness here is with a 10 mm ball and a load of 3000 kgf. The tungsten carbide ball (HBW) is the standard ball today. The hardened steel ball (HBS) was withdrawn and reads lower on hard steels. The impression diameter d gives HB = 2F ÷ (π D (D − √(D² − d²))).</li>
+            <li>Tensile strength from hardness is an estimate, about 3.3 times the Vickers hardness in MPa, and can be 10 % or more out for a particular steel.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Rockwell C and Shore scleroscope against Vickers from ASTM E140, Standard Hardness Conversion Tables for Metals, Table 1, and Rockwell B against Vickers from its Table 2, both for non-austenitic steels.</li>
+            <li>Vickers, Brinell and impression diameter from the Brinell conversion tables for steels, in agreement with ASTM A370 and SAE J417 to within 2 HV.</li>
+            <li>Tensile strength against Vickers from ISO 18265 (formerly DIN 50150), Table A.1, for unalloyed and low-alloy steels, 100 to 650 HV.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit.</p>
+<h3 class="h6 mt-4">Conversion</h3>
+<dl class="eq-list">
+<dt>Through Vickers</dt><dd><span class="eq-say">Each reading is turned into a Vickers hardness along its column of the tables, with straight lines between the rows, and from it into every other scale. The tables are for non-austenitic steels: the Brinell table with the impression, the tensile strength of ISO 18265, and ASTM E140 tables 1 and 2 for Rockwell C with the scleroscope and Rockwell B.</span></dd>
+<dt>Brinell from the impression</dt><dd><span class="eq"><var>HBW</var> = <span class="eq-fr"><span>0.102 × 2<var>F</var></span><span>π <var>D</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>D</var> − <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>D</var><sup>2</sup> − <var>d</var><sup>2</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span><span class="eq-note">The relation the impression column follows, for a 10 mm ball under 3000 kgf, <span class="eq"><var>F</var></span> = 29,420 N</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>HBW</var></span></th><td>Brinell hardness</td><td>HBW</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Test force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Ball diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Impression diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Tensile strength</dt><dd><span class="eq-say"><span class="eq"><var>R</var><sub>m</sub></span> against Vickers from ISO 18265, an estimate for unalloyed and low-alloy steels only</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same reading. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pressure-and-stress-conversion.html">Pressure and Stress Conversion</a><span class="text-body-secondary">Stress in MPa, ksi and other units.</span></li>
+            <li><a href="surface-roughness.html">Surface Roughness</a><span class="text-body-secondary">The finish each machining method can reach.</span></li>
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">Strength of a shaft from its material.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hardness-conversion" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="units-data.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hardness Conversion. The data is in units-data.js: the Brinell table, rows of HV, impression diameter (mm), HBW, HBS;
+   the tensile strength against HV of ISO 18265; and from ASTM E140 for non-austenitic steels, Rockwell C with Vickers and
+   Scleroscope (Table 1) and Rockwell B with Vickers (Table 2). The charts are drawn by ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, UD = window.UNITS, CH = window.BALLDRAW;
+    if (!C || !UD || !UD.hard || !UD.hrc || !UD.hrb || !UD.rm || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.hard.v1', NB = ' ', H = UD.hard, HRC = UD.hrc, HRB = UD.hrb;
+    /* scales: key, name, column of the table (−1 for Rockwell C), decimals */
+    var SC = [['HV', 'Vickers, HV', 0, 0], ['HBW', 'Brinell, carbide ball, HBW 10/3000', 2, 0], ['HBS', 'Brinell, steel ball, HBS 10/3000', 3, 0], ['d', 'Brinell impression diameter, 10 mm ball, 3000 kgf', 1, 2],
+        ['HRC', 'Rockwell C, HRC', -1, 1], ['HRB', 'Rockwell B, HRB', -1, 1], ['HS', 'Shore scleroscope, HS', -1, 1], ['Rm', 'Tensile strength, Rm', -1, 0]];
+    var DEF = { u: 'si', sc: 'HV', v: 300 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function scOf(k) { for (var i = 0; i < SC.length; i++) { if (SC[i][0] === k) { return SC[i]; } } return null; }
+    /* the pairs (HV, value) of a scale, in order of HV */
+    function pairs(s) {
+        if (s[0] === 'HRC') { return HRC.map(function (r) { return [r[1], r[0]]; }); }
+        if (s[0] === 'HS') { return HRC.map(function (r) { return [r[1], r[2]]; }); }
+        if (s[0] === 'HRB') { return HRB.map(function (r) { return [r[1], r[0]]; }); }
+        if (s[0] === 'Rm') { return UD.rm; }
+        return H.filter(function (r) { return fin(r[s[2]]); }).map(function (r) { return [r[0], r[s[2]]]; });
+    }
+    /* Vickers runs over all the tables: down to the softest Rockwell B and up to the hardest Rockwell C */
+    var HVLO = Math.min(H[0][0], HRB[0][1]), HVHI = Math.max(H[H.length - 1][0], HRC[HRC.length - 1][1]);
+    function interp(P, x, a, b) { /* y at x, with x in column a and y in column b, the x values monotonic */
+        var up = P[P.length - 1][a] > P[0][a], lo = up ? P[0][a] : P[P.length - 1][a], hi = up ? P[P.length - 1][a] : P[0][a];
+        if (!(x >= lo - 1e-9 && x <= hi + 1e-9)) { return NaN; }
+        for (var i = 0; i < P.length - 1; i++) { var p = P[i][a], q = P[i + 1][a]; if ((x - p) * (x - q) <= 0) { return p === q ? P[i][b] : P[i][b] + (P[i + 1][b] - P[i][b]) * (x - p) / (q - p); } }
+        return NaN;
+    }
+    function toHV(s, x) { return s[0] === 'HV' ? (x >= HVLO && x <= HVHI ? x : NaN) : interp(pairs(s), x, 1, 0); }
+    function fromHV(s, hv) { return s[0] === 'HV' ? hv : interp(pairs(s), hv, 0, 1); }
+    function range(s) { if (s[0] === 'HV') { return [HVLO, HVHI]; } var P = pairs(s), v = P.map(function (p) { return p[1]; }); return [Math.min.apply(null, v), Math.max.apply(null, v)]; }
+    var S = C.load(KEY, DEF, fromQuery);
+    if (!scOf(S.sc)) { S.sc = DEF.sc; } if (S.u !== 'imp') { S.u = 'si'; } if (!fin(S.v)) { S.v = DEF.v; }
+    C.units = S.u; C.save(KEY, S);
+    $('inSc').innerHTML = SC.map(function (s) { return '<option value="' + s[0] + '">' + esc(s[1]) + '</option>'; }).join('');
+    function uOf(s) { return s[0] === 'Rm' ? C.unit('stress') : s[0] === 'd' ? 'mm' : s[0]; }
+    function dsp(s, x) { return s[0] === 'Rm' ? C.fromSI('stress', x) : x; }
+    function fmt(s, x) { if (!fin(x)) { return '–'; } return num(dsp(s, x), s[0] === 'Rm' && C.units === 'imp' ? 1 : s[3]) + NB + uOf(s); }
+    function fill() {
+        $('unitSI').checked = S.u === 'si'; $('unitImp').checked = S.u === 'imp'; $('inSc').value = S.sc;
+        var s = scOf(S.sc), r = range(s);
+        $('vUnit').textContent = uOf(s);
+        $('scHint').textContent = 'From ' + num(dsp(s, r[0]), s[3]) + ' to ' + num(dsp(s, r[1]), s[3]) + NB + uOf(s);
+        if (document.activeElement !== $('inV')) { $('inV').value = String(+dsp(s, S.v).toFixed(s[0] === 'Rm' && C.units === 'imp' ? 2 : s[3] + 1)); }
+    }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    [['unitSI', 'si'], ['unitImp', 'imp']].forEach(function (p) { $(p[0]).addEventListener('change', function () { if (this.checked) { S.u = p[1]; C.units = S.u; fill(); changed(); } }); });
+    $('inSc').addEventListener('change', function () { var hv = X ? X.hv : NaN; S.sc = this.value; var s = scOf(S.sc), x = fin(hv) ? fromHV(s, hv) : NaN; if (!fin(x)) { var r = range(s); x = (r[0] + r[1]) / 2; } S.v = +x.toFixed(4); fill(); changed(); });
+    $('inV').addEventListener('input', function () { var s = scOf(S.sc), x = parseFloat(this.value); if (this.value.trim() === '' || !fin(x)) { this.classList.add('is-invalid'); return; } x = s[0] === 'Rm' ? C.toSI('stress', x) : x; this.classList.remove('is-invalid'); S.v = x; changed(); });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#hardness-conversion'; }
+    C.shareButtons(shareLink);
+    function render() {
+        var s = scOf(S.sc), hv = toHV(s, S.v), ok = fin(hv);
+        X = { hv: hv };
+        $('inV').classList.toggle('is-invalid', !ok); $('vHint').textContent = ok ? '' : 'Outside the range of this scale';
+        $('status').className = 'badge ' + (ok ? 'text-bg-primary' : 'text-bg-danger'); $('status').textContent = ok ? 'Approximate' : 'Out of range';
+        $('placeName').textContent = fmt(s, S.v); $('placeSub').textContent = s[1];
+        var F = SC.filter(function (t) { return t[0] !== s[0]; }).map(function (t) { var x = ok ? fromHV(t, hv) : NaN; return [t[1], fin(x) ? fmt(t, x) : 'Out of range']; });
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('');
+        var hrc = ok ? fromHV(scOf('HRC'), hv) : NaN, hrb = ok ? fromHV(scOf('HRB'), hv) : NaN;
+        $('note').textContent = !ok ? 'The reading is outside the table for this scale.' : fin(hrc) ? 'Hard enough for Rockwell C. ' + (hv >= 500 ? 'A hardened steel.' : 'A quenched and tempered or hard-drawn steel.') : fin(hrb) ? 'Soft enough for Rockwell B. An annealed or normalised steel.' : 'Between the Rockwell ranges.';
+        var near = -1, best = Infinity;
+        if (ok) { H.forEach(function (r, i) { var dd = Math.abs(r[0] - hv); if (dd < best) { best = dd; near = i; } }); }
+        $('hTable').innerHTML = '<thead><tr><th class="text-end">HV</th><th class="text-end">HBW</th><th class="text-end">HBS</th><th class="text-end">d (mm)</th><th class="text-end">HRC</th><th class="text-end">HRB</th><th class="text-end">HS</th><th class="text-end">Rm (' + esc(C.unit('stress')) + ')</th></tr></thead><tbody>'
+            + H.map(function (r, i) {
+                var c = fromHV(scOf('HRC'), r[0]), rb = fromHV(scOf('HRB'), r[0]), hs = fromHV(scOf('HS'), r[0]);
+                function td(x, d) { return '<td class="calc-num text-end">' + (fin(x) ? num(x, d) : '') + '</td>'; }
+                return '<tr' + (i === near ? ' class="table-active"' : '') + '>' + td(r[0], 0) + td(r[2], 0) + td(r[3], 0) + td(r[1], 2) + td(c, 1) + td(rb, 1) + td(hs, 1) + td(C.fromSI('stress', fromHV(scOf('Rm'), r[0])), C.units === 'imp' ? 1 : 0) + '</tr>';
+            }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Hardness'; $('barValue').textContent = ok ? fmt(scOf('HV'), hv) + ' · ' + (fin(hrc) ? fmt(scOf('HRC'), hrc) : fin(hrb) ? fmt(scOf('HRB'), hrb) : '') : 'Out of range';
+        $('calcBar').hidden = false;
+        figures();
+    }
+    /* ── Choosing a reading on the charts: a click, a drag or the arrow keys set the Vickers hardness, and the reading
+       follows on the scale chosen, or on Vickers when that scale does not reach so far ── */
+    var pickHV = null, pickFig = null, dragging = false, NS = 'http://www.w3.org/2000/svg';
+    function plotOf(fg) { var svg = fg.querySelector('svg[data-plot]'); if (!svg) { return null; } var p = svg.getAttribute('data-plot').split(',').map(Number); return { svg: svg, L: p[0], R: p[1], x0: p[2], x1: p[3], T: p[4], B: p[5], W: svg.viewBox.baseVal.width }; }
+    function hvAt(fg, e) { var q = plotOf(fg); if (!q) { return NaN; } var r = q.svg.getBoundingClientRect(), x = (e.clientX - r.left) * q.W / r.width; return Math.round(Math.max(HVLO, Math.min(HVHI, q.x0 + (x - q.L) / (q.R - q.L) * (q.x1 - q.x0)))); }
+    function hoverAt(fg, hv) {
+        var q = plotOf(fg); if (!q || !fin(hv)) { return; }
+        var g = q.svg.querySelector('.hd-hover');
+        if (!g) { g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'hd-hover'); g.innerHTML = '<line class="hd-hline"></line><text class="pl-ctxt"></text>'; q.svg.appendChild(g); }
+        var x = q.L + (hv - q.x0) / (q.x1 - q.x0) * (q.R - q.L), ln = g.firstChild, tx = g.lastChild, right = x > (q.L + q.R) / 2;
+        ln.setAttribute('x1', x); ln.setAttribute('x2', x); ln.setAttribute('y1', q.T); ln.setAttribute('y2', q.B);
+        tx.setAttribute('x', right ? x - 5 : x + 5); tx.setAttribute('y', q.T + 12); tx.setAttribute('text-anchor', right ? 'end' : 'start'); tx.textContent = 'HV ' + hv;
+    }
+    function unhover(fg) { var g = fg.querySelector('.hd-hover'); if (g) { g.parentNode.removeChild(g); } }
+    function setHV(hv) {
+        if (!fin(hv)) { return; }
+        var s = scOf(S.sc), x = fromHV(s, hv);
+        if (!fin(x)) { S.sc = 'HV'; s = scOf('HV'); x = hv; }
+        S.v = +x.toFixed(s[0] === 'HV' ? 0 : s[3] + 1); fill(); changed();
+    }
+    [$('fig1'), $('fig2')].forEach(function (fg) {
+        fg.classList.add('hd-pick'); fg.tabIndex = 0; fg.setAttribute('role', 'slider');
+        fg.setAttribute('aria-label', 'Vickers hardness: click or drag on the chart, or use the arrow keys'); fg.setAttribute('aria-valuemin', HVLO); fg.setAttribute('aria-valuemax', HVHI);
+        fg.addEventListener('pointerdown', function (e) { var hv = hvAt(fg, e); if (!fin(hv)) { return; } dragging = true; try { fg.setPointerCapture(e.pointerId); } catch (er) { /* not captured */ } pickHV = hv; pickFig = fg; hoverAt(fg, hv); setHV(hv); });
+        fg.addEventListener('pointermove', function (e) { var hv = hvAt(fg, e); if (!fin(hv)) { return; } pickHV = hv; pickFig = fg; hoverAt(fg, hv); if (dragging) { setHV(hv); } });
+        fg.addEventListener('pointerup', function () { dragging = false; });
+        fg.addEventListener('pointercancel', function () { dragging = false; });
+        fg.addEventListener('pointerleave', function () { if (!dragging) { pickHV = null; unhover(fg); } });
+        fg.addEventListener('keydown', function (e) {
+            var k = e.key, d = k === 'ArrowRight' || k === 'ArrowUp' ? 1 : k === 'ArrowLeft' || k === 'ArrowDown' ? -1 : k === 'PageUp' ? 10 : k === 'PageDown' ? -10 : 0;
+            var hv0 = X && fin(X.hv) ? Math.round(X.hv) : 300, hv = k === 'Home' ? HVLO : k === 'End' ? HVHI : Math.max(HVLO, Math.min(HVHI, hv0 + d * (e.shiftKey ? 10 : 1)));
+            if (!d && k !== 'Home' && k !== 'End') { return; }
+            e.preventDefault(); pickHV = hv; pickFig = fg; setHV(hv);
+        });
+        fg.addEventListener('blur', function () { if (!dragging && pickFig === fg) { pickHV = null; unhover(fg); } });
+    });
+    /* The Brinell table steps in the impression diameter, not in HV, and rounds every value, so a line through its rows
+       zigzags. The charts draw a local weighted quadratic fit through the points instead (4 points each side at most,
+       tricube weights), sampled finely; the readings in the facts above come from the tables themselves. */
+    function smooth(Pts) {
+        var n = Pts.length, out = [], k, j;
+        if (n < 5) { return Pts; }
+        var x0 = Pts[0][0], x1 = Pts[n - 1][0], m = 120, span = Math.min(n, 9);
+        for (k = 0; k <= m; k++) {
+            var x = x0 + (x1 - x0) * k / m, ds = Pts.map(function (p) { return Math.abs(p[0] - x); }).sort(function (a2, b2) { return a2 - b2; }), h = Math.max(ds[span - 1], 1e-9) * 1.0001;
+            var S = [0, 0, 0, 0, 0], T = [0, 0, 0];
+            for (j = 0; j < n; j++) {
+                var u = (Pts[j][0] - x) / h; if (Math.abs(u) >= 1) { continue; }
+                var wgt = Math.pow(1 - Math.pow(Math.abs(u), 3), 3), dx = Pts[j][0] - x, y = Pts[j][1];
+                S[0] += wgt; S[1] += wgt * dx; S[2] += wgt * dx * dx; S[3] += wgt * dx * dx * dx; S[4] += wgt * dx * dx * dx * dx;
+                T[0] += wgt * y; T[1] += wgt * dx * y; T[2] += wgt * dx * dx * y;
+            }
+            /* the value at x is the constant term of the weighted quadratic, by Cramer's rule */
+            var A = [[S[0], S[1], S[2]], [S[1], S[2], S[3]], [S[2], S[3], S[4]]];
+            function det(M) { return M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]); }
+            var dA = det(A), A0 = [[T[0], S[1], S[2]], [T[1], S[2], S[3]], [T[2], S[3], S[4]]];
+            out.push([x, Math.abs(dA) > 1e-12 ? det(A0) / dA : T[0] / S[0]]);
+        }
+        return out;
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function figures() {
+        var box = $('fig1').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, hv = X.hv, ok = fin(hv);
+        var c = pairs(scOf('HRC')), b = pairs(scOf('HRB')), sh = pairs(scOf('HS')), rm = pairs(scOf('Rm'));
+        var dots = [];
+        if (ok) { [['HRC', 'Rockwell C'], ['HRB', 'Rockwell B'], ['HS', 'Shore']].forEach(function (k) { var y = fromHV(scOf(k[0]), hv); if (fin(y)) { dots.push([hv, y, k[1] + ' ' + num(y, 1)]); } }); }
+        $('fig1').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: smooth(c), cls: 'tp-s1' }, { pts: smooth(b), cls: 'tp-s2' }, { pts: smooth(sh), cls: 'tp-s3' }], name: 'Rockwell and Shore against Vickers', unit: '', xName: 'Vickers, HV', xmin: 100, xmax: 950, vmin0: false, dots: dots })
+            + legend([['tp-k1', 'Rockwell C'], ['tp-k2', 'Rockwell B'], ['tp-k3', 'Shore']])
+            + '';
+        var y1 = ok ? fromHV(scOf('Rm'), hv) : NaN;
+        $('fig2').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: smooth(rm).map(function (p) { return [p[0], C.fromSI('stress', p[1])]; }), cls: 'tp-s1' }], name: 'Tensile strength against Vickers (' + C.unit('stress') + ')', unit: '', xName: 'Vickers, HV', xmin: 100, xmax: 950, vmin0: false,
+            dots: fin(y1) ? [[hv, C.fromSI('stress', y1), fmt(scOf('Rm'), y1)]] : [] }) + legend([['tp-k1', 'Estimated tensile strength']])
+            + '';
+        [$('fig1'), $('fig2')].forEach(function (fg) { fg.setAttribute('aria-valuenow', ok ? Math.round(hv) : ''); fg.setAttribute('aria-valuetext', ok ? 'HV ' + Math.round(hv) : 'Out of range'); if (pickHV !== null && fg === pickFig) { hoverAt(fg, pickHV); } });
+    }
+    fill(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

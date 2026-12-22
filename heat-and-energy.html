@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat and Energy Calculator – Calculate Twice</title>
+    <meta name="description" content="Sensible and latent heat, heater time and fuel heating values (HHV and LHV), with data for some two hundred materials and fifty fuels.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/heat-and-energy.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Heat and Energy Calculator – Calculate Twice">
+    <meta property="og:description" content="Sensible and latent heat, heater time and fuel heating values (HHV and LHV), with data for some two hundred materials and fifty fuels.">
+    <meta property="og:url" content="https://www.calculatetwice.com/heat-and-energy.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Heat and Energy Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Sensible and latent heat, heater time and fuel heating values (HHV and LHV), with data for some two hundred materials and fifty fuels.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/heat-and-energy.html#app", "name": "Heat and Energy", "url": "https://www.calculatetwice.com/heat-and-energy.html", "description": "Sensible and latent heat, heater time and fuel heating values (HHV and LHV), with data for some two hundred materials and fifty fuels.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Heat and Energy", "item": "https://www.calculatetwice.com/heat-and-energy.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#heat-and-energy">Heat and Energy</a>
+        <a href="#heating">Heating and Cooling</a>
+        <a href="#phase">Melting and Boiling</a>
+        <a href="#fuel">Burning Fuel</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="heat-and-energy">
+        <h1 class="mb-3">Heat and Energy</h1>
+        <p>Work out the heat it takes to warm or cool a body, to melt or boil a substance, and how much fuel gives that heat. Pick the material, substance and fuel from the lists or give your own values, and see the heat in joules, kilowatt hours or Btu, the time a heater of a given power takes, and the fuel it would burn.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The heat and energy calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Heat and energy</span>
+                <span class="badge text-bg-primary" id="status">Heat</span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#heating" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="qFig"></figure>
+                <figure class="mb-0" id="cmpFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="heating">
+        <h2 class="border-top pt-4 mt-5">Heating and Cooling</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inMat">Material<span class="calc-hint" id="matHint"></span></label>
+            <select class="form-select" id="inMat" data-k="mat" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="inC">Specific heat capacity, c<span class="calc-hint">Set by the material. Change it for your own</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inC" data-k="c" data-kind="cp" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cp">J/(kg·K)</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="solveLabel">Work out</span>
+            <div class="btn-group" role="group" aria-labelledby="solveLabel">
+                <input type="radio" class="btn-check" name="solve" id="solveQ" value="Q" data-k="solve" autocomplete="off"><label class="btn btn-outline-secondary" for="solveQ">Heat</label>
+                <input type="radio" class="btn-check" name="solve" id="solveM" value="m" data-k="solve" autocomplete="off"><label class="btn btn-outline-secondary" for="solveM">Mass</label>
+                <input type="radio" class="btn-check" name="solve" id="solveT" value="dT" data-k="solve" autocomplete="off"><label class="btn btn-outline-secondary" for="solveT">Temperature change</label>
+            </div>
+        </div>
+        <div class="calc-row" id="mRow">
+            <label for="inM">Mass, m</label>
+            <div class="input-group"><input type="number" class="form-control" id="inM" data-k="m" data-kind="mass" data-min="1e-9" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass">kg</span></div>
+        </div>
+        <div class="calc-row" id="tRow">
+            <label for="inDT">Temperature change, ΔT<span class="calc-hint">Negative for cooling</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDT" data-k="dT" data-kind="dtemp" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dtemp">°C</span></div>
+        </div>
+        <div class="calc-row" id="qRow">
+            <label for="inQ">Heat, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="inQ" data-k="Q" data-kind="heat" data-min="-1e18" data-max="1e18" step="any" inputmode="decimal"><span class="input-group-text" data-unit="heat">kJ</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Power of the heater or cooler<span class="calc-hint">For the time it takes, with no losses</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" data-k="P" data-kind="watt" data-min="1e-6" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="watt">kW</span></div>
+        </div>
+    </section>
+
+    <section id="phase">
+        <h2 class="border-top pt-4 mt-5">Melting and Boiling</h2>
+        <div class="calc-row">
+            <label for="inSub">Substance<span class="calc-hint" id="subHint"></span></label>
+            <select class="form-select" id="inSub" data-k="sub" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="inLm">Latent heat of melting and of boiling<span class="calc-hint">Set by the substance. Change them for your own</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inLm" data-k="Lm" data-kind="lh" data-min="0" data-max="1e8" step="any" inputmode="decimal" aria-label="Latent heat of melting"><span class="input-group-text" data-unit="lh">kJ/kg</span></div><div class="input-group"><input type="number" class="form-control" id="inLb" data-k="Lb" data-kind="lh" data-min="0" data-max="1e8" step="any" inputmode="decimal" aria-label="Latent heat of boiling"><span class="input-group-text" data-unit="lh">kJ/kg</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inM2">Mass that melts or boils</label>
+            <div class="input-group"><input type="number" class="form-control" id="inM2" data-k="m2" data-kind="mass" data-min="0" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass">kg</span></div>
+        </div>
+    </section>
+
+    <section id="fuel">
+        <h2 class="border-top pt-4 mt-5">Burning Fuel</h2>
+        <div class="calc-row">
+            <label for="inFuel">Fuel<span class="calc-hint" id="fuelHint"></span></label>
+            <select class="form-select" id="inFuel" data-k="fu" data-num></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="hvLabel">Heating value used</span>
+            <div class="btn-group" role="group" aria-labelledby="hvLabel">
+                <input type="radio" class="btn-check" name="hvb" id="hvH" value="hhv" data-k="hvb" autocomplete="off"><label class="btn btn-outline-secondary" for="hvH">Higher (gross)</label>
+                <input type="radio" class="btn-check" name="hvb" id="hvL" value="lhv" data-k="hvb" autocomplete="off"><label class="btn btn-outline-secondary" for="hvL">Lower (net)</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inHV">Heating value<span class="calc-hint" id="hvHint">Set by the fuel. Change it for your own</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inHV" data-k="hv" data-kind="hv" data-min="1" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="hv">MJ/kg</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inMf">Mass of fuel burned</label>
+            <div class="input-group"><input type="number" class="form-control" id="inMf" data-k="mf" data-kind="mass" data-min="0" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass">kg</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inEta">Efficiency of burning and use, η<span class="calc-hint">The share of the heat that reaches the work</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inEta" data-k="eta" data-min="0.1" data-max="100" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Warming or cooling a body without a change of state takes the sensible heat Q = m c ΔT, with c the specific heat capacity, taken as constant over the range. Any one of Q, m and ΔT follows from the other two. A heater of power P supplies it in the time t = Q ÷ P if nothing is lost.</li>
+            <li>Melting or boiling happens at a steady temperature and takes the latent heat: Q = m L, with L the latent heat of melting (fusion) or of boiling (vaporisation) per unit mass. The same heat comes back out when the substance freezes or condenses.</li>
+            <li>Burning a mass of fuel sets free Q = m HV η. The higher (gross) heating value counts the heat given back when the water formed in burning condenses. The lower (net) value leaves it out, as in most burners, where the water leaves as steam. The efficiency covers what is lost in the flue and on the way to the work.</li>
+            <li>Listed values are typical at room temperature. Specific heats rise somewhat with temperature, and the heating values of natural fuels such as coal and wood vary with their moisture and ash, as the stated tolerance shows.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Specific heats, densities and conductivities of building, insulating and engineering materials from EN ISO 10456 and the heat transfer textbooks of Çengel and Ghajar and of Incropera and DeWitt.</li>
+            <li>Melting and boiling temperatures and latent heats of the elements and common substances from the chemistry handbooks. Latent heats of steel and cast iron from published calorimetry. Heating values of fuels from the engineering handbooks, with the higher and lower values of the coals and tars set apart by their hydrogen and water.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Heating and Cooling</h3>
+<dl class="eq-list">
+<dt>Heat</dt><dd><span class="eq"><var>Q</var> = <var>m</var> <var>c</var> Δ<var>T</var></span><span class="eq-note">Or <span class="eq"><var>m</var> = <var>Q</var>/(<var>c</var> Δ<var>T</var>)</span> and <span class="eq">Δ<var>T</var> = <var>Q</var>/(<var>c</var> <var>m</var>)</span>, whichever you ask for</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass warmed or cooled</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat capacity</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var></span></th><td>Change of temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Time with the heater</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span>|<var>Q</var>|</span><span><var>P</var></span></span></span><span class="eq-note">With no losses</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time with the heater</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power of the heater</td><td>W</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Melting and Boiling</h3>
+<dl class="eq-list">
+<dt>Heat to melt</dt><dd><span class="eq"><var>Q</var><sub>m</sub> = <var>m</var><sub>2</sub> <var>L</var><sub>m</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>m</sub></span></th><td>Heat to melt</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>2</sub></span></th><td>Mass melted or boiled</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>m</sub></span></th><td>Latent heat of melting</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Heat to boil</dt><dd><span class="eq"><var>Q</var><sub>b</sub> = <var>m</var><sub>2</sub> <var>L</var><sub>b</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>b</sub></span></th><td>Heat to boil</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>2</sub></span></th><td>Mass melted or boiled</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>b</sub></span></th><td>Latent heat of boiling</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Heat to melt and boil</dt><dd><span class="eq"><var>Q</var><sub>mb</sub> = <var>m</var><sub>2</sub>(<var>L</var><sub>m</sub> + <var>L</var><sub>b</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>mb</sub></span></th><td>Heat to melt and boil</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>2</sub></span></th><td>Mass melted or boiled</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>m</sub></span></th><td>Latent heat of melting</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>b</sub></span></th><td>Latent heat of boiling</td><td>J/kg</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Burning Fuel</h3>
+<dl class="eq-list">
+<dt>Heat from the fuel</dt><dd><span class="eq"><var>Q</var><sub>f</sub> = <var>m</var><sub>f</sub> <var>H</var> <var>η</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>f</sub></span></th><td>Heat from the fuel</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>f</sub></span></th><td>Mass of fuel burnt</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Heating value of the fuel, higher or lower</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the burning, as a fraction</td><td>–</td></tr></tbody></table></dd>
+<dt>Fuel for the heating</dt><dd><span class="eq"><var>m</var><sub>n</sub> = <span class="eq-fr"><span>|<var>Q</var>|</span><span><var>H</var> <var>η</var></span></span></span><span class="eq-note">The chart repeats this for <span class="eq"><var>η</var></span> from 20% to 100%</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>n</sub></span></th><td>Mass of fuel for the heat <span class="eq"><var>Q</var></span></td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Heating value of the fuel, higher or lower</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the burning, as a fraction</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same values. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="ideal-gas-process.html">Ideal Gas Process</a><span class="text-body-secondary">Heat and work when a gas is compressed or expands.</span></li>
+            <li><a href="thermal-expansion.html">Thermal Expansion</a><span class="text-body-secondary">How much a metal part grows as it warms.</span></li>
+            <li><a href="flywheel.html">Flywheel</a><span class="text-body-secondary">Energy stored in a turning wheel.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#heat-and-energy" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Heat and Energy. The formulas are in heat-engine.js (J, kg, K), the data in heat-data.js, the form handling in fluid-ui.js and
+   the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !H || !H.D || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.energy.v1', NB = ' ', D = H.D;
+    var WATER = 0, iw = D.mats.map(function (m) { return m.n; }).indexOf('Water at 10°C');
+    var DEF = { u: 'si', mat: iw >= 0 ? iw : 0, c: 4190, solve: 'Q', m: 1, dT: 10, Q: 41900, P: 2000, sub: WATER, Lm: 334000, Lb: 2257000, m2: 1, fu: 17, hvb: 'hhv', hv: 29.7e6, mf: 1, eta: 95 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var STATE = { S: 'solid', L: 'liquid', G: 'gas' };
+    $('inMat').innerHTML = D.matGroups.map(function (g) {
+        return '<optgroup label="' + esc(g) + '">' + D.mats.map(function (m, i) { return m.group === g ? '<option value="' + i + '">' + esc(m.n + (m.rho ? ', ' + num(m.rho, 0) + ' kg/m³' : '')) + '</option>' : ''; }).join('') + '</optgroup>';
+    }).join('');
+    $('inSub').innerHTML = D.subs.map(function (s, i) { return '<option value="' + i + '">' + esc(s.n + (s.formula && s.formula !== s.n ? ' (' + s.formula + ')' : '')) + '</option>'; }).join('');
+    $('inFuel').innerHTML = [['S', 'Solid fuels'], ['L', 'Liquid fuels'], ['G', 'Gases']].map(function (g) {
+        return '<optgroup label="' + g[1] + '">' + D.fuels.map(function (f, i) { return f.state === g[0] ? '<option value="' + i + '">' + esc(f.n) + '</option>' : ''; }).join('') + '</optgroup>';
+    }).join('');
+
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function en(v) {
+        if (!fin(v)) { return '–'; }
+        if (C.units === 'imp') { return Math.abs(v) >= 1055.06e6 ? sig(v / 1055.06e6, 4) + NB + 'MMBtu' : show('heat', v, 4); }
+        var a = Math.abs(v);
+        return a >= 1e9 ? sig(v / 1e9, 4) + NB + 'GJ' : a >= 1e6 ? sig(v / 1e6, 4) + NB + 'MJ' : a >= 1e3 ? sig(v / 1e3, 4) + NB + 'kJ' : sig(v, 4) + NB + 'J';
+    }
+    function lc(t) { return /^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+    function kwh(v) { return sig(v / 3.6e6, 4) + NB + 'kWh'; }
+    function dur(s) { if (!fin(s)) { return '–'; } return s < 120 ? sig(s, 3) + ' s' : s < 7200 ? sig(s / 60, 3) + ' min' : s < 172800 ? sig(s / 3600, 3) + ' h' : sig(s / 86400, 3) + ' days'; }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 1) + NB + C.unit('temp') : '–'; }
+    function setVal(id, kind, v) { var el = $(id); if (document.activeElement !== el) { el.value = fin(v) ? String(+(+C.fromSI(kind, v)).toPrecision(6)) : ''; } }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) {
+        if (k === 'mat') { var m = D.mats[S.mat]; if (m && fin(m.c)) { S.c = m.c; } }
+        if (k === 'sub') { var s = D.subs[S.sub]; if (s) { S.Lm = fin(s.Lm) ? s.Lm * 1000 : 0; S.Lb = fin(s.Lb) ? s.Lb * 1000 : 0; } }
+        if (k === 'fu' || k === 'hvb') { var f = D.fuels[S.fu]; if (f) { S.hv = (S.hvb === 'lhv' ? f.lhv : f.hhv) * 1e6; } }
+        if (k === 'u' || k === 'mat' || k === 'sub' || k === 'fu' || k === 'hvb') { C.units = S.u; U.fill(S); }
+        showRows();
+    }
+    U.bind(S, changed, after);
+    function showRows() {
+        [['inM', 'm'], ['inDT', 'dT'], ['inQ', 'Q']].forEach(function (p) { var el = $(p[0]); el.readOnly = S.solve === p[1]; el.tabIndex = S.solve === p[1] ? -1 : 0; });
+    }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#heat-and-energy'; }
+    C.shareButtons(shareLink);
+
+    function render() {
+        var r = H.sensible({ solve: S.solve, m: S.m, dT: S.dT, Q: S.Q, c: S.c, P: S.P }), sub = D.subs[S.sub], fu = D.fuels[S.fu];
+        if (S.solve === 'm') { S.m = r.m; setVal('inM', 'mass', r.m); } else if (S.solve === 'dT') { S.dT = r.dT; setVal('inDT', 'dtemp', r.dT); } else { S.Q = r.Q; setVal('inQ', 'heat', r.Q); }
+        C.save(KEY, S);
+        var L = H.latent(S.m2, S.Lm, S.Lb), eta = S.eta / 100, F = H.fuel(S.mf, S.hv, eta), mNeed = F.mFor(Math.abs(r.Q));
+        X = { r: r, L: L, F: F, mNeed: mNeed };
+        var m = D.mats[S.mat];
+        $('matHint').textContent = m ? 'Density ' + show('dens', m.rho, 4) + ', conductivity ' + show('cond', m.k, 3) : '';
+        $('subHint').textContent = sub ? (STATE[sub.state] ? 'A ' + STATE[sub.state] + ' at room temperature. ' : '') + 'Melts at ' + tmp(sub.Tm) + ', boils at ' + tmp(sub.Tb) : '';
+        $('fuelHint').textContent = fu ? 'Higher ' + show('hv', fu.hhv * 1e6, 4) + ', lower ' + show('hv', fu.lhv * 1e6, 4) + (fu.spread ? ', ±' + fu.spread + ' %' : '') + (fu.rho ? ', density ' + show('dens', fu.rho, 4) : '') : '';
+        $('placeName').textContent = S.solve === 'm' ? 'm ' + show('mass', r.m, 4) : S.solve === 'dT' ? 'ΔT ' + show('dtemp', r.dT, 4) : 'Q ' + en(r.Q);
+        $('placeSub').textContent = (m ? m.n : 'Your material') + ', c ' + show('cp', S.c, 4);
+        var Fa = [[S.solve === 'Q' ? 'Heat for the change' : S.solve === 'm' ? 'Mass that the heat warms' : 'Temperature change', S.solve === 'Q' ? en(r.Q) : S.solve === 'm' ? show('mass', r.m, 4) : show('dtemp', r.dT, 4), S.solve === 'Q' ? kwh(r.Q) : 'Q ' + en(S.Q)],
+            ['Time with the heater', dur(r.t), 'At ' + show('watt', S.P, 4)],
+            ['Heat to melt', en(L.melt), (sub ? sub.n + ', ' : '') + show('mass', S.m2, 4)], ['Heat to boil', en(L.boil), 'Melt and boil ' + en(L.both)],
+            ['Heat from the fuel', en(F.Q), show('mass', S.mf, 4) + ' at η ' + num(S.eta, 0) + ' %'], ['Fuel for the heating', show('mass', mNeed, 4), (fu ? fu.n : 'Your fuel') + (fu && fu.rho ? ', ' + show('vol', mNeed / fu.rho, 4) : '')]];
+        $('facts').innerHTML = Fa.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = 'Warming ' + show('mass', r.m, 4) + ' of ' + (m ? lc(m.n) : 'the material') + ' by ' + show('dtemp', r.dT, 4) + ' takes ' + en(Math.abs(r.Q)) + (fin(r.t) ? ', ' + dur(r.t) + ' with a ' + show('watt', S.P, 3) + ' heater' : '') + ', or ' + show('mass', mNeed, 4) + ' of ' + (fu ? lc(fu.n) : 'fuel') + ' burned at ' + num(S.eta, 0) + ' %.';
+        var rows = [];
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Specific heat capacity, c', show('cp', S.c, 4), m ? m.n : '');
+        rw('Mass, m', show('mass', r.m, 5), S.solve === 'm' ? 'Worked out' : '');
+        rw('Temperature change, ΔT', show('dtemp', r.dT, 5), S.solve === 'dT' ? 'Worked out' : '');
+        rw('Heat, Q = m c ΔT', en(r.Q), kwh(r.Q) + (S.solve === 'Q' ? '' : ', given'));
+        rw('Time with a heater of ' + show('watt', S.P, 4), dur(r.t), 'With no losses');
+        rw('Latent heat of melting and of boiling', show('lh', S.Lm, 4) + ', ' + show('lh', S.Lb, 4), sub ? sub.n : '');
+        rw('Heat to melt and to boil ' + show('mass', S.m2, 4), en(L.melt) + ', ' + en(L.boil), kwh(L.melt) + ', ' + kwh(L.boil));
+        rw('Heating value used', show('hv', S.hv, 4), S.hvb === 'lhv' ? 'Lower (net)' : 'Higher (gross)');
+        rw('Heat from ' + show('mass', S.mf, 4) + ' of fuel', en(F.Q), kwh(F.Q) + ' at η ' + num(S.eta, 1) + ' %');
+        rw('Fuel for the heat Q', show('mass', mNeed, 4), fu && fu.rho ? 'Volume ' + show('vol', mNeed / fu.rho, 4) : '');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Heat and energy'; $('barValue').textContent = 'Q ' + en(r.Q) + ' · melt ' + en(L.melt) + ' · fuel ' + en(F.Q);
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function figures() {
+        var box = $('qFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        var sub = D.subs[S.sub], f = C.units === 'imp' ? 1 / 1055.06 : 0.001, eu = C.units === 'imp' ? 'Btu' : 'kJ';
+        /* the heating curve of the substance: warm to the melting point, melt, warm to the boiling point, boil */
+        if (sub && fin(sub.Tm) && fin(sub.Tb) && fin(sub.c) && S.m2 > 0) {
+            var cS = fin(sub.cSolid) ? sub.cSolid : sub.c, cL = fin(sub.cLiquid) ? sub.cLiquid : sub.c, cG = fin(sub.cGas) ? sub.cGas : sub.c, m2 = S.m2;
+            var t0 = sub.Tm - Math.max(20, (sub.Tb - sub.Tm) * 0.15), t3 = sub.Tb + Math.max(20, (sub.Tb - sub.Tm) * 0.15), q = 0, pts = [[0, C.fromSI('temp', t0)]];
+            q += m2 * cS * (sub.Tm - t0); pts.push([q * f, C.fromSI('temp', sub.Tm)]);
+            q += m2 * S.Lm; pts.push([q * f, C.fromSI('temp', sub.Tm)]);
+            q += m2 * cL * (sub.Tb - sub.Tm); pts.push([q * f, C.fromSI('temp', sub.Tb)]);
+            q += m2 * S.Lb; pts.push([q * f, C.fromSI('temp', sub.Tb)]);
+            q += m2 * cG * (t3 - sub.Tb); pts.push([q * f, C.fromSI('temp', t3)]);
+            $('qFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pts, cls: 'pl-curve' }], name: 'Heating curve of ' + show('mass', m2, 3) + ' of ' + lc(sub.n), unit: C.unit('temp'), xName: 'Heat added (' + eu + ')', xmin: 0, xmax: q * f, vmin0: false })
+                + '';
+        } else { $('qFig').innerHTML = '<p class="small text-body-secondary mb-0">No heating curve: the melting or boiling point of this substance is not listed.</p>'; }
+        var pts2 = [], k, Q = Math.abs(X.r.Q);
+        for (k = 0; k <= 60; k++) { var e = 20 + 80 * k / 60; pts2.push([e, C.fromSI('mass', Q / (S.hv * e / 100))]); }
+        $('cmpFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pts2, cls: 'pl-curve' }], name: 'Fuel for the heat of ' + en(Q), unit: C.unit('mass'), xName: 'Efficiency (%)', xmin: 20, xmax: 100,
+            dots: [[S.eta, C.fromSI('mass', X.mNeed), 'At ' + num(S.eta, 0) + ' %: ' + show('mass', X.mNeed, 4)]] })
+            + '';
+    }
+    U.fill(S); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1182 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolted Joint Calculator – Calculate Twice</title>
+    <meta name="description" content="Preloaded bolted joints to VDI 2230, metric and unified threads: preload, tightening torque, stiffness, load factor, yield, head pressure, slip, fatigue.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/bolted-joint.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Bolted Joint Calculator – Calculate Twice">
+    <meta property="og:description" content="Preloaded bolted joints to VDI 2230, metric and unified threads: preload, tightening torque, stiffness, load factor, yield, head pressure, slip, fatigue.">
+    <meta property="og:url" content="https://www.calculatetwice.com/bolted-joint.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bolted Joint Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Preloaded bolted joints to VDI 2230, metric and unified threads: preload, tightening torque, stiffness, load factor, yield, head pressure, slip, fatigue.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/bolted-joint.html#app", "name": "Bolted Joint", "url": "https://www.calculatetwice.com/bolted-joint.html", "description": "Preloaded bolted joints to VDI 2230, metric and unified threads: preload, tightening torque, stiffness, load factor, yield, head pressure, slip, fatigue.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Bolted Joint", "item": "https://www.calculatetwice.com/bolted-joint.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#bolted-joint">Bolted Joint</a>
+        <a href="#joint">Joint</a>
+        <a href="#loads">Loads and Requirements</a>
+        <a href="#parts">Clamped Parts</a>
+        <a href="#bolt">Bolt</a>
+        <a href="#seat">Hole and Head</a>
+        <a href="#preload">Preload and Tightening</a>
+        <a href="#options">More Options</a>
+        <a href="#checks">Checks</a>
+        <a href="#forces">Stiffness and Forces</a>
+        <a href="#stresses">Bolt Stresses</a>
+        <a href="#tightening">Tightening Range</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="bolted-joint">
+        <h1 class="mb-3">Bolted Joint</h1>
+        <p>Design and check a preloaded bolted joint: the preload and tightening torque it needs, the stiffness of the bolt and the clamped parts, the share of the load each takes, and checks for yield, head pressure, slip and fatigue. For through bolts and bolts in tapped holes, axial, transverse or combined loads, steady or cyclic, with metric and unified threads.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The bolt tables did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#joint" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="cd-figs">
+                <figure class="ev-fig wd-fig mb-0"><div id="jointFig"></div></figure>
+                <figure class="cd-chainfig wd-fig mb-0"><div id="diagFig"></div></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw wd-sw-part"></span>Clamped parts</li>
+                <li><span class="sm-sw pn-sw-pin"></span>Bolt</li>
+                <li><span class="sm-ln wd-ln-load"></span>Loads</li>
+                <li><span class="sm-ln bj-ln-cone"></span>Pressure cones</li>
+            </ul>
+            <p class="mb-0 mt-2" id="boltNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Joint</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="designLabel">Joint<span class="calc-hint">A through bolt clamps the parts between its head and a nut. A bolt in a tapped hole screws into the last part</span></span>
+            <div class="btn-group" role="group" aria-labelledby="designLabel">
+                <input type="radio" class="btn-check" name="design" id="desThrough" autocomplete="off"><label class="btn btn-outline-secondary" for="desThrough">Through bolt</label>
+                <input type="radio" class="btn-check" name="design" id="desTapped" autocomplete="off"><label class="btn btn-outline-secondary" for="desTapped">Tapped hole</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selBtype">Bolt</label>
+            <select class="form-select" id="selBtype"></select>
+        </div>
+        <div class="calc-row">
+            <label for="selDir">Load<span class="calc-hint" id="dirHint"></span></label>
+            <select class="form-select" id="selDir">
+                <option value="1">Along the bolt</option>
+                <option value="2">Across the bolt</option>
+                <option value="3">Along and across</option>
+            </select>
+        </div>
+        <div class="calc-row" id="rowLt">
+            <label for="selLt">How the load varies<span class="calc-hint" id="ltHint"></span></label>
+            <select class="form-select" id="selLt">
+                <option value="1">Steady</option>
+                <option value="2">Between two values, one way</option>
+                <option value="3">From zero to the most, repeated</option>
+                <option value="4">Between two values, both ways</option>
+                <option value="5">Equally both ways</option>
+            </select>
+        </div>
+    </section>
+
+    <section id="loads">
+        <h2 class="border-top pt-4 mt-5">Loads and Requirements</h2>
+        <div class="calc-row" id="rowFa">
+            <label for="inFa">Maximum axial force<span class="calc-hint">Pulling the joint apart, on this one bolt</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inFa" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row" id="rowFamin">
+            <label for="inFamin">Minimum axial force<span class="calc-hint" id="faminHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inFamin" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row" id="rowFr">
+            <label for="inFr">Transverse force<span class="calc-hint">Across the bolt at its greatest, carried by friction between the parts</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inFr" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="f2Label">Clamp force left in the joint<span class="calc-hint" id="f2Hint"></span></span>
+            <div class="btn-group" role="group" aria-labelledby="f2Label">
+                <input type="radio" class="btn-check" name="f2" id="f2Auto" autocomplete="off"><label class="btn btn-outline-secondary" for="f2Auto">From the factors</label>
+                <input type="radio" class="btn-check" name="f2" id="f2Own" autocomplete="off"><label class="btn btn-outline-secondary" for="f2Own">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowF2">
+            <label for="inF2">Clamp force needed<span class="calc-hint">The minimum force between the parts, with the load on</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inF2" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row" id="rowQa">
+            <label for="inQa">Tightness factor, qa<span class="calc-hint">Clamp force left ÷ axial force. 0.2 to 1.5 for a steady load, 0.5 to 2 for a varying one. 1 to 4 for a sealed joint</span></label>
+            <input type="number" class="form-control" id="inQa" min="0" max="10" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="rowQr">
+            <label for="inQr">Safety factor required against slip, qr<span class="calc-hint">Usually 1.5 to 3, higher for a varying load</span></label>
+            <input type="number" class="form-control" id="inQr" min="1" max="10" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inNs">Safety factor required, yield<span class="calc-hint">Usually 1.5 to 3. Higher for important joints, shocks, corrosion or heat</span></label>
+            <input type="number" class="form-control" id="inNs" min="1" max="10" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="rowNf">
+            <label for="inNf">Safety factor required, fatigue<span class="calc-hint">Usually 1.5 to 2.5. 2 to 3 where the bolt may bend</span></label>
+            <input type="number" class="form-control" id="inNf" min="1" max="10" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2 class="border-top pt-4 mt-5">Clamped Parts</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="ptypeLabel">Parts<span class="calc-hint">Wide plates, or narrow parts that cut off the pressure cone</span></span>
+            <div class="btn-group" role="group" aria-labelledby="ptypeLabel">
+                <input type="radio" class="btn-check" name="ptype" id="ptPlate" autocomplete="off"><label class="btn btn-outline-secondary" for="ptPlate">Plates</label>
+                <input type="radio" class="btn-check" name="ptype" id="ptCyl" autocomplete="off"><label class="btn btn-outline-secondary" for="ptCyl">Cylinders</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowDA">
+            <label for="inDA">Outside diameter, DA<span class="calc-hint">Of the clamped cylinders, or twice the distance to the nearest edge</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDA" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selNparts">Number of parts<span class="calc-hint" id="nPartsHint"></span></label>
+            <select class="form-select" id="selNparts"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="selPstd">Material standard<span class="calc-hint">The names the material list uses</span></label>
+            <select class="form-select" id="selPstd">
+                <option value="1">AISI, SAE and ASTM</option><option value="2">ISO</option><option value="3">EN</option><option value="4">DIN</option>
+            </select>
+        </div>
+        <div id="partRows"></div>
+    </section>
+
+    <section id="bolt">
+        <h2 class="border-top pt-4 mt-5">Bolt</h2>
+        <div class="calc-row">
+            <label for="selBstd">Material standard</label>
+            <select class="form-select" id="selBstd"></select>
+        </div>
+        <div class="calc-row">
+            <label for="selBmat">Strength class<span class="calc-hint" id="bmatHint"></span></label>
+            <select class="form-select" id="selBmat"></select>
+        </div>
+        <div class="calc-row">
+            <label for="selTtype">Thread</label>
+            <select class="form-select" id="selTtype">
+                <option value="1">Metric, coarse</option><option value="2">Metric, fine</option><option value="3">Unified, coarse (UNC)</option><option value="4">Unified, fine (UNF)</option><option value="5">Unified, extra fine (UNEF)</option><option value="6">Any thread, your own sizes</option>
+            </select>
+        </div>
+        <div class="calc-row" id="rowTsize">
+            <label for="selTsize">Size<span class="calc-hint" id="tsizeHint"></span></label>
+            <select class="form-select" id="selTsize"></select>
+        </div>
+        <div id="ownThread"></div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Size automatically<span class="calc-hint">The smallest bolt of this grade that passes every check</span></span>
+            <div><button type="button" class="btn btn-primary w-100" id="btnSmallest">Use the smallest bolt that passes</button></div>
+        </div>
+        <div class="calc-row mt-3">
+            <span class="calc-label" id="hollowLabel">Bolt<span class="calc-hint">A hollow bolt is more elastic but weaker</span></span>
+            <div class="btn-group" role="group" aria-labelledby="hollowLabel">
+                <input type="radio" class="btn-check" name="hollow" id="hollowOff" autocomplete="off"><label class="btn btn-outline-secondary" for="hollowOff">Solid</label>
+                <input type="radio" class="btn-check" name="hollow" id="hollowOn" autocomplete="off"><label class="btn btn-outline-secondary" for="hollowOn">Hollow</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowDh">
+            <label for="inDh">Bore of the hollow bolt</label>
+            <div class="input-group"><input type="number" class="form-control" id="inDh" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selNsec">Lengths along the bolt<span class="calc-hint">Within the clamped length, counted from the nut end. The first is threaded</span></label>
+            <select class="form-select" id="selNsec"><option value="1">1: threaded all the way</option><option value="2">2: thread and shank</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+        </div>
+        <div id="secRows"></div>
+    </section>
+
+    <section id="seat">
+        <h2 class="border-top pt-4 mt-5">Hole and Head</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="geoLabel">Sizes<span class="calc-hint">Standard: the hole for the thread and the bearing face of a standard hexagon head</span></span>
+            <div class="btn-group" role="group" aria-labelledby="geoLabel">
+                <input type="radio" class="btn-check" name="geo" id="geoAuto" autocomplete="off"><label class="btn btn-outline-secondary" for="geoAuto">Standard</label>
+                <input type="radio" class="btn-check" name="geo" id="geoOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="geoOwn">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inD">Hole diameter, D</label>
+            <div class="input-group"><input type="number" class="form-control" id="inD" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDe">Bearing face, outside, De<span class="calc-hint">Under the head or nut</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDe" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDi">Bearing face, inside, Di</label>
+            <div class="input-group"><input type="number" class="form-control" id="inDi" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selSeat">Bearing face<span class="calc-hint">Changes only the friction under the head, so the tightening torque</span></label>
+            <select class="form-select" id="selSeat"><option value="1">Flat ring</option><option value="2">Cone</option><option value="3">Sphere</option></select>
+        </div>
+        <div class="calc-row" id="rowPhi">
+            <label for="inPhi">Cone angle</label>
+            <div class="input-group"><input type="number" class="form-control" id="inPhi" min="1" max="89" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="rowRs">
+            <label for="inRs">Sphere radius</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRs" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="rowHead">
+            <label for="selHead">Head<span class="calc-hint">For VDI 2230 (2003) stiffness</span></label>
+            <select class="form-select" id="selHead"><option value="1">Hexagon head</option><option value="2">Socket (cylindrical) head</option></select>
+        </div>
+    </section>
+
+    <section id="preload">
+        <h2 class="border-top pt-4 mt-5">Preload and Tightening</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="f0Label">Preload<span class="calc-hint" id="f0Hint">The minimum that keeps the joint tight and from slipping, after settling</span></span>
+            <div class="btn-group" role="group" aria-labelledby="f0Label">
+                <input type="radio" class="btn-check" name="f0" id="f0Auto" autocomplete="off"><label class="btn btn-outline-secondary" for="f0Auto">Minimum needed</label>
+                <input type="radio" class="btn-check" name="f0" id="f0Own" autocomplete="off"><label class="btn btn-outline-secondary" for="f0Own">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowF0">
+            <label for="inF0">Preload, F0</label>
+            <div class="input-group"><input type="number" class="form-control" id="inF0" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inMt">Friction in the thread<span class="calc-hint">0.12 to 0.18 dry, 0.08 to 0.14 oiled</span></label>
+            <input type="number" class="form-control" id="inMt" min="0.02" max="0.6" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inMc">Friction under the head<span class="calc-hint">0.10 to 0.18 dry, 0.08 to 0.15 oiled</span></label>
+            <input type="number" class="form-control" id="inMc" min="0.02" max="0.6" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="rowMq">
+            <label for="inMq">Friction between the parts<span class="calc-hint">0.12 to 0.18 machined steel, 0.15 to 0.25 as rolled, 0.45 to 0.55 shot blasted</span></label>
+            <input type="number" class="form-control" id="inMq" min="0.02" max="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inAa">Tightening factor, αA<span class="calc-hint">Maximum preload ÷ least: 1.05 to 1.2 by bolt stretch, 1.4 to 1.6 by torque wrench, 1.6 to 2.5 by estimated friction, 2.5 to 4 by impact wrench</span></label>
+            <input type="number" class="form-control" id="inAa" min="1" max="4" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Friction range for the torque<span class="calc-hint">Minimum and maximum, in the thread and under the head</span></span>
+            <div class="d-flex gap-2 bj-pair">
+                <input type="number" class="form-control" id="inMtmin" min="0.02" max="0.6" step="any" inputmode="decimal" aria-label="Thread friction, least">
+                <input type="number" class="form-control" id="inMtmax" min="0.02" max="0.6" step="any" inputmode="decimal" aria-label="Thread friction, most">
+                <input type="number" class="form-control" id="inMcmin" min="0.02" max="0.6" step="any" inputmode="decimal" aria-label="Head friction, least">
+                <input type="number" class="form-control" id="inMcmax" min="0.02" max="0.6" step="any" inputmode="decimal" aria-label="Head friction, most">
+            </div>
+        </div>
+    </section>
+
+    <section id="options">
+        <h2 class="border-top pt-4 mt-5">More Options</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="settleLabel">Settling<span class="calc-hint">Rough faces bed in and the preload drops. About 0.01 to 0.03 mm for 2 to 6 faces</span></span>
+            <div class="btn-group" role="group" aria-labelledby="settleLabel">
+                <input type="radio" class="btn-check" name="settle" id="settleOn" autocomplete="off"><label class="btn btn-outline-secondary" for="settleOn">Allow for it</label>
+                <input type="radio" class="btn-check" name="settle" id="settleOff" autocomplete="off"><label class="btn btn-outline-secondary" for="settleOff">Leave out</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowDL">
+            <label for="inDL">Settling amount</label>
+            <div class="input-group"><input type="number" class="form-control" id="inDL" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="rowNmode">
+            <span class="calc-label" id="nmodeLabel">Where the load enters<span class="calc-hint">The load factor n: 0.5 for most through bolts. 1 at the head and nut, 0 at the joint face</span></span>
+            <div class="btn-group" role="group" aria-labelledby="nmodeLabel">
+                <input type="radio" class="btn-check" name="nmode" id="nmodeN" autocomplete="off"><label class="btn btn-outline-secondary" for="nmodeN">Factor n</label>
+                <input type="radio" class="btn-check" name="nmode" id="nmodeL" autocomplete="off"><label class="btn btn-outline-secondary" for="nmodeL">Distances</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowN">
+            <label for="inN">Load factor, n</label>
+            <input type="number" class="form-control" id="inN" min="0" max="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="rowLF1">
+            <label for="inLF1">From the head to where the load enters<span class="calc-hint">LF1</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLF1" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="rowLF2">
+            <label for="inLF2">From the nut to where the load enters<span class="calc-hint">LF2</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLF2" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="bendLabel">Bending of the bolt<span class="calc-hint">When the bearing faces are not square to the bolt</span></span>
+            <div class="btn-group" role="group" aria-labelledby="bendLabel">
+                <input type="radio" class="btn-check" name="bend" id="bendOn" autocomplete="off"><label class="btn btn-outline-secondary" for="bendOn">Allow for it</label>
+                <input type="radio" class="btn-check" name="bend" id="bendOff" autocomplete="off"><label class="btn btn-outline-secondary" for="bendOff">Leave out</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowDev">
+            <label for="inDev">Out of square<span class="calc-hint">About 0.085° in precise work</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDev" min="0" max="10" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="tempLabel">Working temperature<span class="calc-hint">Different expansion of the bolt and parts changes the preload</span></span>
+            <div class="btn-group" role="group" aria-labelledby="tempLabel">
+                <input type="radio" class="btn-check" name="temp" id="tempOn" autocomplete="off"><label class="btn btn-outline-secondary" for="tempOn">Allow for it</label>
+                <input type="radio" class="btn-check" name="temp" id="tempOff" autocomplete="off"><label class="btn btn-outline-secondary" for="tempOff">Leave out</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowT0">
+            <label for="inT0">Temperature at assembly</label>
+            <div class="input-group"><input type="number" class="form-control" id="inT0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row" id="rowTb">
+            <label for="inTb">Bolt temperature, working</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTb" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row" id="rowTm">
+            <label for="inTm">Parts temperature, working</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTm" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row" id="rowHot">
+            <span class="calc-label" id="hotLabel">Load at<span class="calc-hint">Whether the joint carries its load cold too, or only when hot</span></span>
+            <div class="btn-group" role="group" aria-labelledby="hotLabel">
+                <input type="radio" class="btn-check" name="hot" id="hotOff" autocomplete="off"><label class="btn btn-outline-secondary" for="hotOff">Any temperature</label>
+                <input type="radio" class="btn-check" name="hot" id="hotOn" autocomplete="off"><label class="btn btn-outline-secondary" for="hotOn">Working temperature only</label>
+            </div>
+        </div>
+        <div id="fatigueOpts">
+            <div class="calc-row">
+                <label for="selMod">Joint detail for fatigue</label>
+                <select class="form-select" id="selMod"><option value="1">Standard</option><option value="2">Tension nut</option><option value="3">Nut with a relief groove</option><option value="4">Thread run-out eased into a reduced shank</option></select>
+            </div>
+            <div class="calc-row">
+                <label for="selThr">Thread made by</label>
+                <select class="form-select" id="selThr"><option value="1">Cutting</option><option value="2">Rolling</option><option value="3">Rolling with special treatment</option></select>
+            </div>
+            <div class="calc-row">
+                <label for="selLife">Life wanted<span class="calc-hint">Load cycles</span></label>
+                <select class="form-select" id="selLife"></select>
+            </div>
+            <div class="calc-row">
+                <label for="selRel">Reliability wanted<span class="calc-hint">Usually 95 to 99.5% for joints that matter</span></label>
+                <select class="form-select" id="selRel"></select>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selMethod">Stiffness method<span class="calc-hint" id="methodHint"></span></label>
+            <select class="form-select" id="selMethod">
+                <option value="shigley">Pressure cones (Shigley)</option>
+                <option value="vdi2003">VDI 2230 (2003)</option>
+                <option value="vdi1983">VDI 2230 (1983)</option>
+                <option value="rotscher">Rötscher</option>
+                <option value="fritsche">Fritsche</option>
+            </select>
+        </div>
+        <div class="calc-row" id="rowEn">
+            <label for="inEn">Elastic modulus of the tapped part<span class="calc-hint">For VDI 2230 (2003)</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inEn" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selCrit">Bolt section for stresses<span class="calc-hint">The tensile stress area is the usual choice</span></label>
+            <select class="form-select" id="selCrit"><option value="2">Tensile stress area</option><option value="1">Minor diameter</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="inKt">Torsion factor, kt<span class="calc-hint">How much of the torsion from tightening stays in the bolt in service: about 0.5</span></label>
+            <input type="number" class="form-control" id="inKt" min="0" max="1" step="any" inputmode="decimal">
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <p id="checkNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="forces">
+        <h2 class="border-top pt-4 mt-5">Stiffness and Forces</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="forceTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="stresses">
+        <h2 class="border-top pt-4 mt-5">Bolt Stresses</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="stressTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="tightening">
+        <h2 class="border-top pt-4 mt-5">Tightening Range</h2>
+        <p id="tightNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="tightTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="hot" hidden>
+        <h2 class="border-top pt-4 mt-5">At Working Temperature</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="hotTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The bolt is tightened to a preload F0, which stretches the bolt and squeezes the parts. Their stiffnesses, cb for the bolt and cm for the parts, set how the axial load then shares: the bolt takes a little more, ΔF1, and the clamp between the parts drops by ΔF2. The load factor n moves this split for loads that enter inside the parts.</li>
+            <li>The bolt's stiffness adds up its lengths and sections, with allowances for the head and the nut or thread engagement. The parts' stiffness comes from cones of material spreading from under the head, or from an equivalent tube, by the method chosen.</li>
+            <li>The minimum preload keeps a clamp force left of qa × the axial force, and enough friction to carry the transverse force with safety factor qr. It adds the loss from settling, and the change at working temperature when that is allowed for.</li>
+            <li>The tightening torque is the preload times the lead and the thread friction on the pitch diameter, F·d2/2·tan(φ + ρ′) with tan ρ′ = μ ÷ cos 30° for the 60° thread, plus the friction under the head on its mean diameter.</li>
+            <li>In service the bolt has the tensile stress from its largest force, the torsion left from tightening (kt of it) and any bending, combined as √((σ + σb)² + 3τ²) and compared with the yield strength. During tightening the combined stress should stay under 90% of yield. The pressure under the head is checked against the part's allowed pressure.</li>
+            <li>A varying axial load is checked for fatigue at the first loaded thread: the stress amplitude against the bolt's fatigue limit, cut for the thread's notch, its manufacture, the life and the reliability wanted.</li>
+            <li>Tightening is never exact. The tightening factor αA spreads the preload from the minimum needed to αA times that, and the joint is checked again at the top of the range.</li>
+            <li>The checks are for one bolt. For a bolt pattern, work out the load on the most loaded bolt first. Set the tightening torque from the range shown, and check it on the real joint where it matters.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Method: VDI 2230 and the usual machine design methods for preloaded bolted joints, with the stiffness of the parts by pressure cones (Shigley), VDI 2230, Rötscher or Fritsche.</li>
+            <li>Threads: ISO 261 and ISO 724 metric threads, and ASME B1.1 unified threads, with standard holes and bearing faces.</li>
+            <li>Bolt materials: EN ISO 898, EN ISO 3506, EN 10269, ISO 8839, SAE J429 and ASTM F568M, F593, F2281, A193, A320, A453, A307, A325, A354, A449, A490 and A574.</li>
+            <li>Part materials: AISI, SAE, ASTM, ISO, EN and DIN steels, cast irons and light alloys, with lowest values for each grade. Use the figures from the material's data sheet for final work.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, forces in N, torques in N m and stresses in MPa. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Loads</h3>
+<dl class="eq-list">
+<dt>Clamp force needed</dt><dd><span class="eq"><var>F</var><sub>2,req</sub> = <span class="eq-fn">max</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>q</var><sub>a</sub> <var>F</var><sub>a</sub>, <span class="eq-fr"><span><var>q</var><sub>r</sub> <var>F</var><sub>r</sub></span><span><var>μ</var><sub>q</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Against opening under the axial load and slipping under the shear load, or as given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>2,req</sub></span></th><td>Clamp force needed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>a</sub></span></th><td>Factor against opening</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial working load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>r</sub></span></th><td>Factor against slipping</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Shear load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>q</sub></span></th><td>Friction in the joint</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Bolt Stiffness</h3>
+<dl class="eq-list">
+<dt>Shank</dt><dd><span class="eq"><var>δ</var><sub>s</sub> = Σ<span class="eq-fr"><span>4<var>L</var><sub>k</sub></span><span>π(<var>d</var><span class="eq-ss"><sup>2</sup><sub>k</sub></span> − <var>d</var><span class="eq-ss"><sup>2</sup><sub>h</sub></span>)<var>E</var><sub>b</sub></span></span></span><span class="eq-note">Each length of the shank, the thread on the minor diameter or the mean of pitch and minor, <span class="eq"><var>d</var><sub>h</sub></span> the bore of a hollow bolt</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>s</sub></span></th><td>Flexibility of the shank</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>k</sub></span></th><td>Length of shank <span class="eq"><var>k</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>k</sub></span></th><td>Diameter of shank <span class="eq"><var>k</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>h</sub></span></th><td>Bore of a hollow bolt</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>b</sub></span></th><td>Young&#x27;s modulus of the bolt</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Thread, nut and head, VDI 2230</dt><dd><span class="eq"><span class="eq-one"><var>δ</var><sub>G</sub> = <span class="eq-fr"><span>2<var>d</var></span><span><var>E</var><sub>b</sub> π(<var>d</var><span class="eq-ss"><sup>2</sup><sub>3</sub></span> − <var>d</var><span class="eq-ss"><sup>2</sup><sub>h</sub></span>)</span></span></span><span class="eq-one"><var>δ</var><sub>M</sub> = <span class="eq-fr"><span>1.6</span><span><var>E</var><sub>b</sub> π <var>d</var></span></span></span><span class="eq-one"><var>δ</var><sub>K</sub> = <span class="eq-fr"><span>4 × 0.5<var>d</var></span><span><var>E</var><sub>b</sub> π(<var>d</var><sup>2</sup> − <var>d</var><span class="eq-ss"><sup>2</sup><sub>h</sub></span>)</span></span></span></span><span class="eq-note">0.4<span class="eq"><var>d</var></span> for a hexagon socket head. In a tapped part <span class="eq">1.32/(<var>E</var><sub>n</sub> π <var>d</var>)</span> in place of <span class="eq"><var>δ</var><sub>M</sub></span>. Other methods <span class="eq">1.6<var>d</var></span> for head and nut.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>G</sub></span></th><td>Flexibility of the engaged thread</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Nominal diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>b</sub></span></th><td>Young&#x27;s modulus of the bolt</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>3</sub></span></th><td>Minor diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>h</sub></span></th><td>Bore of a hollow bolt</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>M</sub></span></th><td>Flexibility of the nut</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>K</sub></span></th><td>Flexibility of the head</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>n</sub></span></th><td>Young&#x27;s modulus of the tapped part</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Bolt</dt><dd><span class="eq"><var>c</var><sub>b</sub> = <span class="eq-fr"><span>1</span><span><var>δ</var><sub>s</sub> + <var>δ</var><sub>G</sub> + <var>δ</var><sub>M</sub> + <var>δ</var><sub>K</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>b</sub></span></th><td>Stiffness of the bolt</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>s</sub></span></th><td>Flexibility of the shank</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>G</sub></span></th><td>Flexibility of the engaged thread</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>M</sub></span></th><td>Flexibility of the nut</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>K</sub></span></th><td>Flexibility of the head</td><td>mm/N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Clamped Parts</h3>
+<dl class="eq-list">
+<dt>Cone of pressure</dt><dd><span class="eq"><var>δ</var><sub>c</sub> = <span class="eq-fr"><span>1</span><span>π <var>d</var><sub>hole</sub> <var>E</var> <span class="eq-fn">tan</span> <var>φ</var></span></span><span class="eq-fn">ln</span><span class="eq-fr"><span>(<var>D</var><sub>1</sub> + <var>d</var><sub>hole</sub>)(<var>D</var><sub>2</sub> − <var>d</var><sub>hole</sub>)</span><span>(<var>D</var><sub>1</sub> − <var>d</var><sub>hole</sub>)(<var>D</var><sub>2</sub> + <var>d</var><sub>hole</sub>)</span></span></span><span class="eq-note">For each length of a cone opening from the bearing face, <span class="eq"><var>D</var><sub>1</sub></span> and <span class="eq"><var>D</var><sub>2</sub></span> its diameters at the ends. Where it reaches the outside of the parts it carries on as a sleeve.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>c</sub></span></th><td>Flexibility of a length of cone</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>hole</sub></span></th><td>Hole diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of a part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Cone angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>1</sub></span></th><td>Cone diameter at one end</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>2</sub></span></th><td>Cone diameter at the other end</td><td>mm</td></tr></tbody></table></dd>
+<dt>Cone angle</dt><dd><span class="eq"><span class="eq-fn">tan</span> <var>φ</var> = 0.362 + 0.032 <span class="eq-fn">ln</span><span class="eq-fr"><span><var>β</var><sub>L</sub></span><span>2</span></span> + 0.153 <span class="eq-fn">ln</span> <var>y</var></span><span class="eq-note">VDI 2230 (2003), through bolt, <span class="eq"><var>β</var><sub>L</sub> = <var>l</var><sub>K</sub>/<var>d</var><sub>w</sub></span> and <span class="eq"><var>y</var> = <var>D</var><sub>A</sub>/<var>d</var><sub>w</sub></span>. Tapped: <span class="eq">0.348 + 0.013 <span class="eq-fn">ln</span> <var>β</var><sub>L</sub> + 0.193 <span class="eq-fn">ln</span> <var>y</var></span>. Shigley: 30°.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Cone angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>L</sub></span></th><td>Slenderness of the joint</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Outside diameter ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>K</sub></span></th><td>Clamp length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>w</sub></span></th><td>Bearing face outside</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>A</sub></span></th><td>Outside diameter of the clamped parts</td><td>mm</td></tr></tbody></table></dd>
+<dt>Sleeve</dt><dd><span class="eq"><var>δ</var><sub>p</sub> = <span class="eq-fr"><span><var>l</var></span><span><var>A</var><sub>p</sub> <var>E</var></span></span></span><span class="eq-note">The older methods with the sleeve area of Rötscher, Birger (VDI 2230, 1983) or Fritsche</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>p</sub></span></th><td>Flexibility of a part as a sleeve</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Area of the sleeve</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of a part</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Parts</dt><dd><span class="eq"><var>c</var><sub>m</sub> = <span class="eq-fr"><span>1</span><span>Σ <var>δ</var></span></span></span><span class="eq-note">Each part with its own modulus</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>m</sub></span></th><td>Stiffness of the clamped parts</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Flexibility of a length</td><td>mm/N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Load Sharing</h3>
+<dl class="eq-list">
+<dt>Load introduction</dt><dd><span class="eq"><var>n</var> = <span class="eq-fr"><span><var>l</var><sub>K</sub> − <var>L</var><sub>F1</sub> − <var>L</var><sub>F2</sub></span><span><var>l</var><sub>K</sub></span></span></span><span class="eq-note">From the planes where the load comes in, or given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Load introduction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>K</sub></span></th><td>Clamp length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>F1</sub></span></th><td>Load plane from the head</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>F2</sub></span></th><td>Load plane from the nut</td><td>mm</td></tr></tbody></table></dd>
+<dt>Stiffness of the two groups</dt><dd><span class="eq"><span class="eq-one"><var>c</var><sub>1</sub> = <span class="eq-fr"><span>1</span><span>1/<var>c</var><sub>b</sub> + <var>δ</var><sub>loaded</sub></span></span></span><span class="eq-one"><var>c</var><sub>2</sub> = <span class="eq-fr"><span>1</span><span><var>δ</var><sub>rest</sub></span></span></span></span><span class="eq-note">The bolt with the part of the clamped parts outside the load planes, and the parts between them</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>1</sub></span></th><td>Stiffness of the loaded group</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>b</sub></span></th><td>Stiffness of the bolt</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>loaded</sub></span></th><td>Flexibility of the parts outside the load planes</td><td>mm/N</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>2</sub></span></th><td>Stiffness of the relieved group</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>rest</sub></span></th><td>Flexibility of the parts between the load planes</td><td>mm/N</td></tr></tbody></table></dd>
+<dt>Shares of the working load</dt><dd><span class="eq"><span class="eq-one">Δ<var>F</var><sub>1</sub> = <var>F</var><sub>a</sub><span class="eq-fr"><span><var>c</var><sub>1</sub></span><span><var>c</var><sub>1</sub> + <var>c</var><sub>2</sub></span></span></span><span class="eq-one">Δ<var>F</var><sub>2</sub> = <var>F</var><sub>a</sub><span class="eq-fr"><span><var>c</var><sub>2</sub></span><span><var>c</var><sub>1</sub> + <var>c</var><sub>2</sub></span></span></span></span><span class="eq-note">Into the bolt and off the clamp</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>F</var><sub>1</sub></span></th><td>Extra bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial working load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>1</sub></span></th><td>Stiffness of the loaded group</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>2</sub></span></th><td>Stiffness of the relieved group</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>F</var><sub>2</sub></span></th><td>Loss of clamp force</td><td>N</td></tr></tbody></table></dd>
+<dt>Settling</dt><dd><span class="eq"><var>F</var><sub>Z</sub> = Δ<var>l</var><span class="eq-fr"><span><var>c</var><sub>b</sub> <var>c</var><sub>m</sub></span><span><var>c</var><sub>b</sub> + <var>c</var><sub>m</sub></span></span></span><span class="eq-note">Lost from the preload</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>Z</sub></span></th><td>Loss by settling</td><td>N</td></tr><tr><th scope="row"><span class="eq">Δ<var>l</var></span></th><td>Settling</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>b</sub></span></th><td>Stiffness of the bolt</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>m</sub></span></th><td>Stiffness of the clamped parts</td><td>N/mm</td></tr></tbody></table></dd>
+<dt>Heat</dt><dd><span class="eq"><var>F</var><sub>T</sub> = Δ<span class="eq-fr"><span><var>c</var><sub>b</sub>′ <var>c</var><sub>m</sub>′</span><span><var>c</var><sub>b</sub>′ + <var>c</var><sub>m</sub>′</span></span></span><span class="eq-note"><span class="eq">Δ</span> how much more the parts grow than the bolt, with the moduli and expansions at the working temperatures</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>T</sub></span></th><td>Change of preload from heat</td><td>N</td></tr><tr><th scope="row"><span class="eq">Δ</span></th><td>Extra growth of the parts</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>b</sub>′</span></th><td>Bolt stiffness at temperature</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>m</sub>′</span></th><td>Parts stiffness at temperature</td><td>N/mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Preload and Torque</h3>
+<dl class="eq-list">
+<dt>Preload needed</dt><dd><span class="eq"><var>F</var><sub>0</sub> = <var>F</var><sub>2,req</sub> + Δ<var>F</var><sub>2</sub> + <var>F</var><sub>Z</sub> − <var>F</var><sub>T</sub></span><span class="eq-note">Corrected for the moduli at temperature, unless given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>0</sub></span></th><td>Preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>2,req</sub></span></th><td>Clamp force needed</td><td>N</td></tr><tr><th scope="row"><span class="eq">Δ<var>F</var><sub>2</sub></span></th><td>Loss of clamp force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>Z</sub></span></th><td>Loss by settling</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>T</sub></span></th><td>Change of preload from heat</td><td>N</td></tr></tbody></table></dd>
+<dt>Thread torque</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>G</sub> = <span class="eq-fr"><span><var>F</var><sub>0</sub> <var>d</var><sub>2</sub></span><span>2000</span></span><span class="eq-fr"><span><var>P</var> + π <var>d</var><sub>2</sub> <var>μ</var>′</span><span>π <var>d</var><sub>2</sub> − <var>P</var> <var>μ</var>′</span></span></span><span class="eq-one"><var>μ</var>′ = <span class="eq-fr"><span><var>μ</var><sub>t</sub></span><span><span class="eq-fn">cos</span> 30°</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>G</sub></span></th><td>Thread torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>0</sub></span></th><td>Preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Pitch</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var>′</span></th><td>Friction in the 60° thread</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>t</sub></span></th><td>Friction in the thread</td><td>–</td></tr></tbody></table></dd>
+<dt>Head torque</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>K</sub> = <span class="eq-fr"><span><var>F</var><sub>0</sub> <var>μ</var><sub>c</sub> <var>D</var><sub>m</sub></span><span>2000</span></span></span><span class="eq-one"><var>D</var><sub>m</sub> = <span class="eq-fr"><span><var>d</var><sub>w</sub> + <var>d</var><sub>i</sub></span><span>2</span></span></span></span><span class="eq-note">Divided by sin of the seat half angle for a countersunk head</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>K</sub></span></th><td>Head torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>0</sub></span></th><td>Preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>c</sub></span></th><td>Friction under the head</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>m</sub></span></th><td>Mean bearing diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>w</sub></span></th><td>Bearing face outside</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Bearing face inside</td><td>mm</td></tr></tbody></table></dd>
+<dt>Tightening torque</dt><dd><span class="eq"><var>M</var><sub>A</sub> = <var>M</var><sub>G</sub> + <var>M</var><sub>K</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>A</sub></span></th><td>Tightening torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>G</sub></span></th><td>Thread torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>K</sub></span></th><td>Head torque</td><td>N m</td></tr></tbody></table></dd>
+<dt>Scatter</dt><dd><span class="eq"><var>F</var><sub>0,max</sub> = <var>α</var><sub>A</sub> <var>F</var><sub>0,min</sub></span><span class="eq-note">The torques at the least and largest friction</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>0,max</sub></span></th><td>Largest preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>A</sub></span></th><td>Tightening factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>0,min</sub></span></th><td>Least preload</td><td>N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">In Service</h3>
+<dl class="eq-list">
+<dt>Forces</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>1</sub> = <var>F</var><sub>0</sub>′ + Δ<var>F</var><sub>1</sub></span><span class="eq-one"><var>F</var><sub>2</sub> = <var>F</var><sub>0</sub>′ − Δ<var>F</var><sub>2</sub></span></span><span class="eq-note"><span class="eq"><var>F</var><sub>0</sub>′</span> the preload after settling and heat. When <span class="eq"><var>F</var><sub>2</sub></span> falls below 0 the joint opens and the bolt carries <span class="eq"><var>F</var><sub>a</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>1</sub></span></th><td>Bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>0</sub>′</span></th><td>Preload in service</td><td>N</td></tr><tr><th scope="row"><span class="eq">Δ<var>F</var><sub>1</sub></span></th><td>Extra bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>2</sub></span></th><td>Clamp force</td><td>N</td></tr><tr><th scope="row"><span class="eq">Δ<var>F</var><sub>2</sub></span></th><td>Loss of clamp force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial working load</td><td>N</td></tr></tbody></table></dd>
+<dt>Load that opens the joint</dt><dd><span class="eq"><var>F</var><sub>sep</sub> = <var>F</var><sub>0</sub>′<span class="eq-fr"><span><var>F</var><sub>a</sub></span><span>Δ<var>F</var><sub>2</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>sep</sub></span></th><td>Working load that opens the joint</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>0</sub>′</span></th><td>Preload in service</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial working load</td><td>N</td></tr><tr><th scope="row"><span class="eq">Δ<var>F</var><sub>2</sub></span></th><td>Loss of clamp force</td><td>N</td></tr></tbody></table></dd>
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var> = <span class="eq-fr"><span><var>F</var><sub>1</sub></span><span><var>A</var><sub>s</sub></span></span></span><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span>1000<var>M</var><sub>G</sub></span><span><var>W</var><sub>t</sub></span></span></span><span class="eq-one"><var>σ</var><sub>eq</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>σ</var> + <var>σ</var><sub>b</sub>)<sup>2</sup> + 3(<var>k</var><sub>t</sub> <var>τ</var>)<sup>2</sup></span></span></span></span><span class="eq-note"><span class="eq"><var>A</var><sub>s</sub></span> the smallest section, <span class="eq"><var>W</var><sub>t</sub> = π <var>d</var><span class="eq-ss"><sup>3</sup><sub>s</sub></span>/16</span>, <span class="eq"><var>k</var><sub>t</sub></span> the share of the torsion left in service, <span class="eq"><var>σ</var><sub>b</sub></span> from faces out of square</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Tensile stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>1</sub></span></th><td>Bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>s</sub></span></th><td>Stress section</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Torsional stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>G</sub></span></th><td>Thread torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>t</sub></span></th><td>Torsional section modulus</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>eq</sub></span></th><td>Equivalent stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>b</sub></span></th><td>Bending stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>t</sub></span></th><td>Share of the torsion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>s</sub></span></th><td>Diameter of the stress section</td><td>mm</td></tr></tbody></table></dd>
+<dt>Safety in yield</dt><dd><span class="eq"><var>S</var><sub>y</sub> = <span class="eq-fr"><span><var>R</var><sub>p0.2</sub></span><span><var>σ</var><sub>eq</sub></span></span></span><span class="eq-note">And at tightening against 0.9 <span class="eq"><var>R</var><sub>p0.2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Safety in yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>p0.2</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>eq</sub></span></th><td>Equivalent stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Bearing pressure</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span><var>F</var><sub>1</sub></span><span>π(<var>d</var><span class="eq-ss"><sup>2</sup><sub>w</sub></span> − <var>d</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span>)/4</span></span></span><span class="eq-note">Against the allowed pressure of the part</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Bearing pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>1</sub></span></th><td>Bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>w</sub></span></th><td>Bearing face outside</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Bearing face inside</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Fatigue</h3>
+<dl class="eq-list">
+<dt>Mean and alternating force</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>m</sub> = <var>F</var><sub>0</sub>′ + (<var>F</var><sub>a,min</sub> + <var>F</var><sub>a</sub>)<var>Φ</var></span><span class="eq-one"><var>F</var><sub>alt</sub> = (<var>F</var><sub>a</sub> − <var>F</var><sub>a,min</sub>)<var>Φ</var></span><span class="eq-one"><var>Φ</var> = <span class="eq-fr"><span><var>c</var><sub>1</sub></span><span>2(<var>c</var><sub>1</sub> + <var>c</var><sub>2</sub>)</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>m</sub></span></th><td>Mean bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>0</sub>′</span></th><td>Preload in service</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a,min</sub></span></th><td>Least axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial working load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>Φ</var></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>alt</sub></span></th><td>Alternating bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>1</sub></span></th><td>Stiffness of the loaded group</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>2</sub></span></th><td>Stiffness of the relieved group</td><td>N/mm</td></tr></tbody></table></dd>
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>m</sub> = <span class="eq-fr"><span><var>F</var><sub>m</sub></span><span><var>A</var><sub>3</sub></span></span></span><span class="eq-one"><var>σ</var><sub>a</sub> = <span class="eq-fr"><span><var>F</var><sub>alt</sub></span><span><var>A</var><sub>3</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>m</sub></span></th><td>Mean bolt force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>3</sub></span></th><td>Thread section</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>alt</sub></span></th><td>Alternating bolt force</td><td>N</td></tr></tbody></table></dd>
+<dt>Fatigue limit of the bolt</dt><dd><span class="eq"><var>σ</var><sub>e</sub> = <span class="eq-fr"><span><var>σ</var><sub>e,mat</sub>(1 − 0.08<var>z</var>)</span><span><var>K</var><sub>f</sub></span></span></span><span class="eq-note">The material&#x27;s limit for the life, the reliability factor and the notch factor of the thread by how it is made, unless given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>e</sub></span></th><td>Fatigue limit of the bolt</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>e,mat</sub></span></th><td>Fatigue strength of the material for the life</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Reliability index</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Notch factor of the thread</td><td>–</td></tr></tbody></table></dd>
+<dt>Allowed amplitude</dt><dd><span class="eq"><var>σ</var><sub>a,all</sub> = <span class="eq-fn">min</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>R</var><sub>m</sub> − <var>σ</var><sub>0</sub></span><span><var>R</var><sub>m</sub>/<var>σ</var><sub>e</sub> + (<var>σ</var><sub>m</sub> − <var>σ</var><sub>0</sub>)/<var>σ</var><sub>a</sub></span></span>, <span class="eq-fr"><span>(<var>R</var><sub>p0.2</sub> − <var>σ</var><sub>0</sub>)<var>σ</var><sub>a</sub></span><span><var>σ</var><sub>a</sub> + <var>σ</var><sub>m</sub> − <var>σ</var><sub>0</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">On Goodman&#x27;s line from the preload stress <span class="eq"><var>σ</var><sub>0</sub></span>, held to yield</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>a,all</sub></span></th><td>Allowed amplitude</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>0</sub></span></th><td>Stress from the preload</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>e</sub></span></th><td>Fatigue limit of the bolt</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>p0.2</sub></span></th><td>Yield strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety in fatigue</dt><dd><span class="eq"><var>S</var><sub>f</sub> = <span class="eq-fr"><span><var>σ</var><sub>a,all</sub></span><span><var>σ</var><sub>a</sub></span></span></span><span class="eq-note">And for a reduced shank with its shoulder factor</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>f</sub></span></th><td>Safety in fatigue</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a,all</sub></span></th><td>Allowed amplitude</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same joint. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="clevis-pin.html">Clevis Pin</a><span class="text-body-secondary">Size the pin of a clevis or fork joint: shear, bending and bearing pressure.</span></li>
+            <li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups in lap joints and beams welded to a base.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#bolted-joint" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="bolt.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Bolted Joint. The calculation is in bolt.js, in SI; this script keeps the settings in SI (mm, N, MPa, °C),
+   runs the engine and shows the results in the reader's units. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.BOLT, DR = window.BOLTDRAW;
+    if (!C || !E || !DR) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, show = C.show, DB = E.DATA, KEY = 'ct.bolt.v2';
+    var BSTD = [['iso898', 'EN ISO 898, carbon and alloy steel'], ['sae', 'SAE J429, carbon and alloy steel'], ['astmF568', 'ASTM F568M, carbon and alloy steel'],
+        ['astm', 'ASTM A307, A325, A354, A449, A490, A574'], ['iso3506', 'EN ISO 3506, stainless steel'], ['astmF593', 'ASTM F593, stainless steel'],
+        ['en10269', 'EN 10269, for high or low temperatures'], ['astmF2281', 'ASTM F2281, for high or low temperatures'], ['astmA193', 'ASTM A193, for high temperatures'],
+        ['astmA320', 'ASTM A320, for low temperatures'], ['astmA453', 'ASTM A453, for high temperatures'], ['iso8839', 'ISO 8839, non-ferrous metals']];
+    var THREAD = [null, 'metricCoarse', 'metricFine', 'unc', 'unf', 'unef'];
+    var BTYPE = { 2: ['Bolt with a head and a nut', 'Stud with nuts at both ends'], 1: ['Bolt with a head', 'Stud with a nut'] };
+    var LT_HINT = ['', 'The load stays the same, or changes only now and then', 'Between a minimum and a maximum value, always pulling', 'From zero up to the maximum and back, again and again', 'Between a pull and a smaller push', 'Equal pull and push'];
+    var METHOD_HINT = { shigley: 'Cones of material at 30° from under the head and nut', vdi2003: 'The deformation cone and sleeve of VDI 2230 (2003)', vdi1983: 'The replacement tube of VDI 2230 (1983)', rotscher: 'Rötscher\'s pressure cones', fritsche: 'Fritsche\'s replacement tube' };
+    var DEFP = { h: 15, mat: 1, own: { E: 207000, a: 11.5, pA: 400 } };
+    var DEF = { u: 'si', design: 2, btype: 1, dir: 1, lt: 3, Fa: 10000, Famin: 0, Fr: 2000, autoF2: true, F2min: 5000, qa: 0.5, qr: 1.5, ns: 1.5, mt: 0.15, mc: 0.15, mq: 0.2,
+        bend: false, dev: 0.1, temp: false, T0: 20, Tb: 100, Tm: 100, onlyHot: false, settle: true, DL: 0.011, nmode: 1, n: 0.5, LF1: 0, LF2: 0,
+        mod: 1, thr: 2, life: 10, rel: 15, nf: 2, ptype: 1, DA: 60, DA2: 60, pstd: 3,
+        parts: [{ h: 15, mat: 1, own: { E: 207000, a: 11.5, pA: 400 } }, { h: 15, mat: 1, own: { E: 207000, a: 11.5, pA: 400 } }],
+        bstd: 'iso898', bmat: 7, En: 207000, ttype: 1, tsize: 11, td: 12, tp: 1.75, tdr: 9.853, tdm: 10.863, hollow: false, dh: 4, head: 1,
+        secs: [{ L: 10, d: 0 }, { L: 20, d: 0 }], autoGeo: true, seat: 1, D: 13, De: 18, Di: 13, phi: 30, Rs: 16,
+        autoF0: true, F0: 20000, aA: 1.6, mtmin: 0.12, mtmax: 0.18, mcmin: 0.1, mcmax: 0.2, autoSf: true, sf: 50, autoSf2: true, sf2: 200, method: 'shigley', crit: 2, kt: 0.5 };
+
+    /* ── Settings ── */
+    function num0(x, lo, hi, d) { return typeof x === 'number' && isFinite(x) && x >= lo && x <= hi ? x : d; }
+    function one(x, list, d) { return list.indexOf(x) >= 0 ? x : d; }
+    function validState(s) {
+        var d = DEF;
+        s.u = s.u === 'imp' ? 'imp' : 'si'; s.design = one(s.design, [1, 2], 2); s.btype = one(s.btype, [1, 2], 1); s.dir = one(s.dir, [1, 2, 3], 1); s.lt = one(s.lt, [1, 2, 3, 4, 5], 3);
+        ['Fa', 'Fr', 'F2min', 'F0'].forEach(function (k) { s[k] = num0(s[k], 0, 1e9, d[k]); }); s.Famin = num0(s.Famin, -1e9, 1e9, d.Famin);
+        s.qa = num0(s.qa, 0, 10, d.qa); s.qr = num0(s.qr, 1, 10, d.qr); s.ns = num0(s.ns, 1, 10, d.ns); s.nf = num0(s.nf, 1, 10, d.nf);
+        ['mt', 'mc', 'mtmin', 'mtmax', 'mcmin', 'mcmax'].forEach(function (k) { s[k] = num0(s[k], 0.02, 0.6, d[k]); }); s.mq = num0(s.mq, 0.02, 1, d.mq);
+        ['autoF2', 'bend', 'temp', 'onlyHot', 'settle', 'hollow', 'autoGeo', 'autoF0', 'autoSf', 'autoSf2'].forEach(function (k) { s[k] = typeof s[k] === 'boolean' ? s[k] : d[k]; });
+        s.dev = num0(s.dev, 0, 10, d.dev); ['T0', 'Tb', 'Tm'].forEach(function (k) { s[k] = num0(s[k], -200, 800, d[k]); });
+        s.DL = num0(s.DL, 0, 5, d.DL); s.nmode = one(s.nmode, [1, 2], 1); s.n = num0(s.n, 0, 1, d.n); s.LF1 = num0(s.LF1, 0, 1e4, 0); s.LF2 = num0(s.LF2, 0, 1e4, 0);
+        s.mod = one(s.mod, [1, 2, 3, 4], 1); s.thr = one(s.thr, [1, 2, 3], 2); s.life = num0(s.life, 1, 22, d.life) | 0; s.rel = num0(s.rel, 1, 29, d.rel) | 0;
+        s.ptype = one(s.ptype, [1, 2], 1); s.DA = num0(s.DA, 0.1, 1e5, d.DA); s.DA2 = s.DA; s.pstd = one(s.pstd, [1, 2, 3, 4], 1);
+        if (!Array.isArray(s.parts) || !s.parts.length || s.parts.length > 5) { s.parts = JSON.parse(JSON.stringify(d.parts)); }
+        s.parts = s.parts.map(function (p) {
+            p = p && typeof p === 'object' ? p : {};
+            var o = p.own && typeof p.own === 'object' ? p.own : {};
+            return { h: num0(p.h, 0.01, 1e5, DEFP.h), mat: p.mat === -1 ? -1 : num0(p.mat, 1, 155, 1) | 0, own: { E: num0(o.E, 1000, 1e6, DEFP.own.E), a: num0(o.a, 0, 50, DEFP.own.a), pA: num0(o.pA, 1, 1e4, DEFP.own.pA) } };
+        });
+        if (!BSTD.some(function (b) { return b[0] === s.bstd; })) { s.bstd = d.bstd; s.bmat = d.bmat; }
+        s.bmat = num0(s.bmat, 1, DB.boltMats[s.bstd].grades.length, 1) | 0; s.En = num0(s.En, 1000, 1e6, d.En);
+        s.ttype = one(s.ttype, [1, 2, 3, 4, 5, 6], 1);
+        if (s.ttype < 6) { s.tsize = num0(s.tsize, 1, DB.threads[THREAD[s.ttype]].length, 1) | 0; }
+        ['td', 'tp', 'tdr', 'tdm'].forEach(function (k) { s[k] = num0(s[k], 0.01, 1e4, d[k]); });
+        s.dh = num0(s.dh, 0, 1e4, d.dh); s.head = one(s.head, [1, 2], 1);
+        if (!Array.isArray(s.secs) || !s.secs.length || s.secs.length > 6) { s.secs = JSON.parse(JSON.stringify(d.secs)); }
+        s.secs = s.secs.map(function (x) { x = x || {}; return { L: num0(x.L, 0, 1e5, 10), d: num0(x.d, 0, 1e4, 0) }; });
+        s.seat = one(s.seat, [1, 2, 3], 1); ['D', 'De', 'Di', 'Rs'].forEach(function (k) { s[k] = num0(s[k], 0.01, 1e5, d[k]); }); s.phi = num0(s.phi, 1, 89, 30);
+        s.aA = num0(s.aA, 1, 4, d.aA); s.sf = num0(s.sf, 1, 5000, d.sf); s.sf2 = num0(s.sf2, 1, 5000, d.sf2);
+        s.method = METHOD_HINT[s.method] ? s.method : 'shigley'; s.crit = one(s.crit, [1, 2], 2); s.kt = num0(s.kt, 0, 1, 0.5);
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('j')) { return null; }
+        try { var o = JSON.parse(q.get('j')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = C.load(KEY, DEF, fromQuery);
+    if (S.parts && S.parts.length === 0) { S.parts = DEF.parts; }
+    S = validState(S);
+    C.units = S.u;
+    C.save(KEY, S);
+
+    /* ── Results: the engine's, in SI ── */
+    function imp() { return S.u === 'imp'; }
+    var R = null;
+    function trim(x, d) { return String(+(+x).toFixed(d)); }
+    /* the head and nut to draw, in mm, from the thread table: hexagon heads (ISO 4014, ASME B18.2.1) or socket heads
+       (ISO 4762), nuts (ISO 4032 and DIN 934 above M64; ASME B18.2.2 heavy hex for inch sizes); a thread of the reader's
+       own takes the usual proportions */
+    function headNut(d) {
+        var r = thrRow(), k = thrK();
+        if (!r) { return { k: 0.65 * d, m: 0.8 * d, sH: 1.5 * d, sN: 1.5 * d, socket: S.head === 2 }; }
+        var s = r.s * k, sN = k > 1 && r.d >= 0.25 ? (1.5 * r.d + 0.125) * 25.4 : s;
+        if (S.head === 2 && r.dk > 0 && r.ks > 0) { return { k: r.ks * k, m: r.m * k, sH: r.dk * k, sN: sN, socket: true }; }
+        return { k: r.k * k, m: r.m * k, sH: s, sN: sN, socket: false };
+    }
+    function lenTxt(x) { return trim(C.fromSI('len', x), imp() ? 4 : 2) + ' ' + C.unit('len'); }
+    function lenBare(x) { return trim(C.fromSI('len', x), imp() ? 4 : 2); }
+    function f2(x) { return isFinite(x) ? num(x, 2) : x === Infinity ? '∞' : '–'; }
+    function st(x) { var a = Math.abs(C.fromSI('stress', x)); return show('stress', x, imp() ? (a < 10 ? 2 : 1) : (a < 10 ? 2 : a < 100 ? 1 : 0)); }
+    function thrRow() { return S.ttype < 6 ? DB.threads[THREAD[S.ttype]][S.tsize - 1] : null; }
+    function thrK() { return S.ttype >= 3 && S.ttype <= 5 ? 25.4 : 1; }
+    function dNom() { var r = thrRow(); return r ? r.d * thrK() : S.td; }
+    function thrName() { var r = thrRow(); return r ? (S.ttype <= 2 ? r.n + (S.ttype === 2 ? ' × ' + trim(r.P, 2) : '') : r.n + (S.ttype === 3 ? ' UNC' : S.ttype === 4 ? ' UNF' : ' UNEF')) : 'Thread ' + lenTxt(S.td); }
+    function boltMat() { return DB.boltMats[S.bstd].grades[S.bmat - 1]; }
+    function boltMatName() { return String(boltMat().n).replace(/^Class /, ''); }
+    function partName(p) {
+        if (p.mat < 0) { return 'Your own material'; }
+        var m = DB.partMats[p.mat - 1], des = m.des[S.pstd - 1] || m.des.filter(Boolean)[0] || '';
+        return (m.n + ' ' + des).trim();
+    }
+    function partMat(p) {
+        var o = p.own;
+        if (p.mat < 0) { return { E: o.E, a: o.a, pA: o.pA }; }
+        var m = DB.partMats[p.mat - 1];
+        return { E: m.E, a: m.alpha, pA: m.pA, Su: m.Su, Sy: m.Sy };
+    }
+
+    /* the engine's settings: sections with no diameter of their own take the nominal diameter */
+    function engineState(st) {
+        var s = JSON.parse(JSON.stringify(st)), d = st.ttype < 6 ? DB.threads[THREAD[st.ttype]][st.tsize - 1].d * (st.ttype >= 3 && st.ttype <= 5 ? 25.4 : 1) : st.td;
+        s.btype = st.btype; s.DA2 = s.DA;
+        var L = st.parts.reduce(function (a, p) { return a + p.h; }, 0), used = 0;
+        s.secs = st.secs.map(function (x, i) {
+            var last = i === st.secs.length - 1, len = last ? Math.max(0, L - used) : Math.min(x.L, L);
+            used += len;
+            return { L: len, d: i === 0 ? 0 : (x.d > 0 ? x.d : d) };
+        });
+        if (s.ttype < 6) { s.td = d; }
+        return s;
+    }
+    function runFor(st) { return E.calc(engineState(st)); }
+
+    /* ── Inputs ── */
+    function fillLists() {
+        $('selBstd').innerHTML = BSTD.map(function (b) { return '<option value="' + b[0] + '">' + esc(b[1]) + '</option>'; }).join('');
+        $('selLife').innerHTML = DB.lists.life.map(function (x, i) { return '<option value="' + (i + 1) + '">' + esc(x.toLocaleString('en-AU')) + '</option>'; }).join('');
+        $('selRel').innerHTML = DB.lists.rel.map(function (x, i) { return '<option value="' + (i + 1) + '">' + esc(String(x)) + '%</option>'; }).join('');
+    }
+    function fillBolt() {
+        $('selBstd').value = S.bstd;
+        $('selBmat').innerHTML = DB.boltMats[S.bstd].grades.map(function (g, i) { return '<option value="' + (i + 1) + '">' + esc(g.n) + '</option>'; }).join('');
+        $('selBmat').value = String(S.bmat);
+        $('selTtype').value = String(S.ttype);
+        $('rowTsize').hidden = S.ttype === 6;
+        if (S.ttype < 6) {
+            var t = DB.threads[THREAD[S.ttype]];
+            $('selTsize').innerHTML = t.map(function (r, i) { return '<option value="' + (i + 1) + '">' + esc(S.ttype <= 2 ? r.n + (S.ttype === 2 ? ' × ' + trim(r.P, 2) : '') : r.n + ' – ' + trim(1 / r.P, 0) + ' threads per inch') + '</option>'; }).join('');
+            $('selTsize').value = String(S.tsize);
+            $('ownThread').innerHTML = '';
+        } else {
+            var F = [['td', 'Major diameter, d'], ['tp', 'Pitch, p'], ['tdr', 'Minor diameter, d3'], ['tdm', 'Pitch diameter, d2']];
+            $('ownThread').innerHTML = F.map(function (x) { return '<div class="calc-row"><label for="in_' + x[0] + '">' + esc(x[1]) + '</label><div class="input-group"><input type="number" class="form-control" id="in_' + x[0] + '" min="0" step="any" inputmode="decimal" value="' + esc(lenBare(S[x[0]])) + '"><span class="input-group-text">' + esc(C.unit('len')) + '</span></div></div>'; }).join('');
+            F.forEach(function (x) { numIn('in_' + x[0], 0.01, 1e4, function (y) { S[x[0]] = y; }, 'len'); });
+        }
+        $('hollowOn').checked = S.hollow; $('hollowOff').checked = !S.hollow; $('rowDh').hidden = !S.hollow; $('inDh').value = lenBare(S.dh);
+        $('selNsec').value = String(S.secs.length);
+        buildSecs();
+    }
+    function buildSecs() {
+        var L = S.parts.reduce(function (a, p) { return a + p.h; }, 0), n = S.secs.length, used = 0;
+        $('secRows').innerHTML = S.secs.map(function (x, i) {
+            var last = i === n - 1, len = last ? Math.max(0, L - used) : x.L;
+            used += last ? 0 : x.L;
+            var lab = i === 0 ? 'Threaded length' : 'Length ' + (i + 1);
+            var lenIn = last ? '<input type="text" class="form-control" value="' + esc(lenBare(len)) + '" disabled aria-label="' + esc(lab) + ', the rest of the clamped length">'
+                : '<input type="number" class="form-control" id="secL' + i + '" min="0" step="any" inputmode="decimal" value="' + esc(lenBare(x.L)) + '" aria-label="' + esc(lab) + '">';
+            var dIn = i === 0 ? '<input type="text" class="form-control" value="Thread" disabled aria-label="Diameter of the threaded length">'
+                : '<input type="number" class="form-control" id="secD' + i + '" min="0" step="any" inputmode="decimal" value="' + (x.d > 0 ? esc(lenBare(x.d)) : '') + '" placeholder="Auto ' + esc(lenBare(dNom())) + '" aria-label="Diameter ' + (i + 1) + '">';
+            return '<div class="calc-row wd-sub"><span class="calc-label">' + esc(lab) + '<span class="calc-hint">' + (last ? 'The rest of the clamped length' : i === 0 ? 'Free thread inside the clamped length' : 'The diameter of the full shank, when blank') + '</span></span><div class="d-flex gap-2 bj-pair"><div class="input-group">' + lenIn + '<span class="input-group-text">' + esc(C.unit('len')) + '</span></div><div class="input-group">' + dIn + (i ? '<span class="input-group-text">' + esc(C.unit('len')) + '</span>' : '') + '</div></div></div>';
+        }).join('');
+        S.secs.forEach(function (x, i) {
+            if ($('secL' + i)) { numIn('secL' + i, 0, 1e5, function (y) { S.secs[i].L = y; }, 'len', true); }
+            if ($('secD' + i)) {
+                $('secD' + i).addEventListener('input', function () {
+                    var t = this.value.trim(), y = C.toSI('len', parseFloat(t));
+                    if (t === '') { this.classList.remove('is-invalid'); S.secs[i].d = 0; changed(); return; }
+                    if (!(y > 0 && y < 1e4)) { this.classList.add('is-invalid'); return; }
+                    this.classList.remove('is-invalid'); S.secs[i].d = y; changed();
+                });
+            }
+        });
+    }
+    function partOptions(p) {
+        var list = [], k = S.pstd, i;
+        for (i = 0; i < DB.partMats.length; i++) {
+            var m = DB.partMats[i];
+            if (m.des[k - 1]) { list.push([i + 1, m.n + ' ' + m.des[k - 1]]); }
+        }
+        if (p.mat > 0 && !list.some(function (x) { return x[0] === p.mat; })) { list.unshift([p.mat, partName(p)]); }
+        return list.map(function (x) { return '<option value="' + x[0] + '">' + esc(x[1]) + '</option>'; }).join('') + '<option value="-1">Your own values</option>';
+    }
+    function partHint(p) {
+        var m = partMat(p);
+        return 'E ' + st(m.E) + ', allowed pressure ' + st(m.pA);
+    }
+    function buildParts() {
+        var n = S.parts.length, tapped = S.design === 1;
+        $('selNparts').value = String(n);
+        $('partRows').innerHTML = S.parts.map(function (p, i) {
+            var name = 'Part ' + (i + 1) + (i === 0 ? ', under the head' : i === n - 1 ? (tapped ? ', on the tapped part' : ', under the nut') : '');
+            var own = p.mat < 0 ? [['E', 'Elastic modulus, E', 'stress'], ['a', 'Expansion, α (×10⁻⁶ per °' + (imp() ? 'F' : 'C') + ')', ''], ['pA', 'Allowed pressure', 'stress']].map(function (x) {
+                var val = x[0] === 'a' ? trim(imp() ? p.own.a / 1.8 : p.own.a, 2) : trim(C.fromSI('stress', p.own[x[0]]), imp() ? 2 : 0);
+                return '<div class="calc-row wd-sub"><label for="po' + x[0] + i + '">' + esc(x[1]) + '</label><div class="input-group"><input type="number" class="form-control" id="po' + x[0] + i + '" min="0" step="any" inputmode="decimal" value="' + esc(val) + '">' + (x[2] ? '<span class="input-group-text">' + esc(C.unit('stress')) + '</span>' : '') + '</div></div>';
+            }).join('') : '';
+            return '<div class="calc-row bj-part-row"><label for="ph' + i + '">' + esc(name) + '<span class="calc-hint">Thickness</span></label><div class="input-group"><input type="number" class="form-control" id="ph' + i + '" min="0" step="any" inputmode="decimal" value="' + esc(lenBare(p.h)) + '"><span class="input-group-text">' + esc(C.unit('len')) + '</span></div></div>'
+                + '<div class="calc-row wd-sub"><label for="pm' + i + '">Material<span class="calc-hint" id="pmh' + i + '">' + esc(partHint(p)) + '</span></label><select class="form-select" id="pm' + i + '">' + partOptions(p) + '</select></div>' + own;
+        }).join('');
+        S.parts.forEach(function (p, i) {
+            $('pm' + i).value = String(p.mat);
+            numIn('ph' + i, 0.01, 1e5, function (y) { S.parts[i].h = y; }, 'len', true);
+            $('pm' + i).addEventListener('change', function () { S.parts[i].mat = +this.value; buildParts(); changed(); });
+            if (p.mat < 0) {
+                numIn('poE' + i, 1000, 1e6, function (y) { S.parts[i].own.E = y; $('pmh' + i).textContent = partHint(S.parts[i]); }, 'stress');
+                $('poa' + i).addEventListener('input', function () { var y = parseFloat(this.value); if (!(y >= 0 && y < 50)) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.parts[i].own.a = imp() ? y * 1.8 : y; changed(); });
+                numIn('popA' + i, 1, 1e4, function (y) { S.parts[i].own.pA = y; $('pmh' + i).textContent = partHint(S.parts[i]); }, 'stress');
+            }
+        });
+        var L = S.parts.reduce(function (a, p) { return a + p.h; }, 0);
+        $('nPartsHint').textContent = 'Clamped length ' + lenTxt(L) + (tapped ? ', not counting the tapped part' : '');
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('desThrough').checked = S.design === 2; $('desTapped').checked = S.design === 1;
+        $('selBtype').innerHTML = BTYPE[S.design].map(function (t, i) { return '<option value="' + (i + 1) + '">' + esc(t) + '</option>'; }).join('');
+        $('selBtype').value = String(S.btype);
+        $('selDir').value = String(S.dir); $('selLt').value = String(S.lt);
+        $('inFa').value = trim(C.fromSI('force', S.Fa), imp() ? 1 : 0); $('inFamin').value = trim(C.fromSI('force', S.Famin), imp() ? 1 : 0); $('inFr').value = trim(C.fromSI('force', S.Fr), imp() ? 1 : 0);
+        $('f2Auto').checked = S.autoF2; $('f2Own').checked = !S.autoF2; $('inF2').value = trim(C.fromSI('force', S.F2min), imp() ? 1 : 0);
+        $('inQa').value = trim(S.qa, 3); $('inQr').value = trim(S.qr, 3); $('inNs').value = trim(S.ns, 3); $('inNf').value = trim(S.nf, 3);
+        $('ptPlate').checked = S.ptype === 1; $('ptCyl').checked = S.ptype === 2; $('inDA').value = lenBare(S.DA);
+        $('selPstd').value = String(S.pstd);
+        buildParts(); fillBolt();
+        $('geoAuto').checked = S.autoGeo; $('geoOwn').checked = !S.autoGeo;
+        $('selSeat').value = String(S.seat); $('inPhi').value = trim(S.phi, 2); $('inRs').value = lenBare(S.Rs); $('selHead').value = String(S.head);
+        $('f0Auto').checked = S.autoF0; $('f0Own').checked = !S.autoF0; $('inF0').value = trim(C.fromSI('force', S.F0), imp() ? 1 : 0);
+        ['mt', 'mc', 'mq', 'mtmin', 'mtmax', 'mcmin', 'mcmax'].forEach(function (k) { $('in' + k.charAt(0).toUpperCase() + k.slice(1)).value = trim(S[k], 3); });
+        $('inAa').value = trim(S.aA, 3);
+        $('settleOn').checked = S.settle; $('settleOff').checked = !S.settle; $('inDL').value = trim(C.fromSI('len', S.DL), imp() ? 5 : 3);
+        $('nmodeN').checked = S.nmode === 1; $('nmodeL').checked = S.nmode === 2; $('inN').value = trim(S.n, 3); $('inLF1').value = lenBare(S.LF1); $('inLF2').value = lenBare(S.LF2);
+        $('bendOn').checked = S.bend; $('bendOff').checked = !S.bend; $('inDev').value = trim(S.dev, 3);
+        $('tempOn').checked = S.temp; $('tempOff').checked = !S.temp; $('hotOn').checked = S.onlyHot; $('hotOff').checked = !S.onlyHot;
+        ['T0', 'Tb', 'Tm'].forEach(function (k) { $('in' + k).value = trim(C.fromSI('temp', S[k]), 1); });
+        $('selMod').value = String(S.mod); $('selThr').value = String(S.thr); $('selLife').value = String(S.life); $('selRel').value = String(S.rel);
+        $('selMethod').value = S.method; $('inEn').value = trim(C.fromSI('stress', S.En), 0); $('selCrit').value = String(S.crit); $('inKt').value = trim(S.kt, 3);
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+        showRows();
+    }
+    function showRows() {
+        var ax = S.dir !== 2, tr = S.dir !== 1, cyc = S.lt > 1 && ax;
+        $('rowFa').hidden = !ax; $('rowFr').hidden = !tr; $('rowLt').hidden = !ax;
+        $('rowFamin').hidden = !(ax && (S.lt === 2 || S.lt === 4));
+        $('faminHint').textContent = S.lt === 4 ? 'A push is negative' : 'The minimum pull';
+        $('rowQa').hidden = !ax || !S.autoF2; $('rowQr').hidden = !tr || !S.autoF2; $('rowF2').hidden = S.autoF2;
+        $('f2Hint').textContent = S.autoF2 ? (ax && tr ? 'The larger of qa × Fa and qr × Fr ÷ friction' : ax ? 'qa × the axial force' : 'qr × the transverse force ÷ friction') : 'Your own value';
+        $('rowNf').hidden = !cyc; $('fatigueOpts').hidden = !cyc; $('rowMq').hidden = !tr;
+        $('ltHint').textContent = LT_HINT[S.lt];
+        $('dirHint').textContent = S.dir === 1 ? 'Pulls the joint apart along the bolt' : S.dir === 2 ? 'Slides the parts over each other. Friction from the preload carries it' : 'Both together';
+        $('rowDA').hidden = S.ptype !== 2 && S.method !== 'vdi2003';
+        $('rowF0').hidden = S.autoF0;
+        $('rowDL').hidden = !S.settle; $('rowN').hidden = S.nmode !== 1; $('rowLF1').hidden = $('rowLF2').hidden = S.nmode !== 2; $('rowNmode').hidden = !ax;
+        $('rowDev').hidden = !S.bend; $('rowT0').hidden = $('rowTb').hidden = $('rowTm').hidden = $('rowHot').hidden = !S.temp;
+        $('rowPhi').hidden = S.seat !== 2; $('rowRs').hidden = S.seat !== 3;
+        $('rowHead').hidden = S.method !== 'vdi2003'; $('rowEn').hidden = !(S.method === 'vdi2003' && S.design === 1);
+        $('methodHint').textContent = METHOD_HINT[S.method];
+        ['inD', 'inDe', 'inDi'].forEach(function (id) { $(id).disabled = S.autoGeo; });
+    }
+
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); showRows(); changed(); }); }); }
+    function numIn(id, lo, hi, set, kind, rebuild) {
+        var el = $(id);
+        if (!el) { return; }
+        el.addEventListener('input', function () {
+            var x = parseFloat(this.value), si = kind ? C.toSI(kind, x) : x;
+            if (!isFinite(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+        if (rebuild) { el.addEventListener('change', function () { if (!this.classList.contains('is-invalid')) { buildSecs(); buildParts(); } }); }
+    }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['desThrough', 'desTapped'], function (id) { S.design = id === 'desTapped' ? 1 : 2; S.btype = 1; fillInputs(); });
+    radio(['f2Auto', 'f2Own'], function (id) { S.autoF2 = id === 'f2Auto'; });
+    radio(['ptPlate', 'ptCyl'], function (id) { S.ptype = id === 'ptCyl' ? 2 : 1; });
+    radio(['hollowOn', 'hollowOff'], function (id) { S.hollow = id === 'hollowOn'; $('rowDh').hidden = !S.hollow; });
+    radio(['geoAuto', 'geoOwn'], function (id) {
+        if (id === 'geoOwn' && S.autoGeo && R) { S.D = R.hole; S.De = R.bearing; S.Di = R.bearingIn; }
+        S.autoGeo = id === 'geoAuto';
+    });
+    radio(['f0Auto', 'f0Own'], function (id) { if (id === 'f0Own' && S.autoF0 && R) { S.F0 = R.F0; $('inF0').value = trim(C.fromSI('force', S.F0), imp() ? 1 : 0); } S.autoF0 = id === 'f0Auto'; });
+    radio(['settleOn', 'settleOff'], function (id) { S.settle = id === 'settleOn'; });
+    radio(['nmodeN', 'nmodeL'], function (id) { S.nmode = id === 'nmodeL' ? 2 : 1; });
+    radio(['bendOn', 'bendOff'], function (id) { S.bend = id === 'bendOn'; });
+    radio(['tempOn', 'tempOff'], function (id) { S.temp = id === 'tempOn'; });
+    radio(['hotOn', 'hotOff'], function (id) { S.onlyHot = id === 'hotOn'; });
+    function sel(id, fn) { $(id).addEventListener('change', function () { fn(this.value); showRows(); changed(); }); }
+    sel('selBtype', function (x) { S.btype = +x; });
+    sel('selDir', function (x) { S.dir = +x; });
+    sel('selLt', function (x) { S.lt = +x; });
+    sel('selPstd', function (x) { S.pstd = +x; buildParts(); });
+    sel('selNparts', function (x) {
+        var n = +x;
+        while (S.parts.length < n) { S.parts.push(JSON.parse(JSON.stringify(S.parts[S.parts.length - 1] || DEFP))); }
+        S.parts.length = n; buildParts(); buildSecs();
+    });
+    sel('selBstd', function (x) { S.bstd = x; S.bmat = Math.max(1, Math.min(S.bmat, DB.boltMats[x].grades.length)); fillBolt(); });
+    sel('selBmat', function (x) { S.bmat = +x; });
+    sel('selTtype', function (x) {
+        var d0 = dNom(); S.ttype = +x;
+        if (S.ttype < 6) { var t = DB.threads[THREAD[S.ttype]], k = thrK(), best = 0; t.forEach(function (r, i) { if (Math.abs(r.d * k - d0) < Math.abs(t[best].d * k - d0)) { best = i; } }); S.tsize = best + 1; }
+        fillBolt();
+    });
+    sel('selTsize', function (x) { S.tsize = +x; buildSecs(); });
+    sel('selNsec', function (x) { var n = +x; while (S.secs.length < n) { S.secs.push({ L: 5, d: 0 }); } S.secs.length = n; buildSecs(); });
+    sel('selSeat', function (x) { S.seat = +x; });
+    sel('selHead', function (x) { S.head = +x; });
+    sel('selMod', function (x) { S.mod = +x; }); sel('selThr', function (x) { S.thr = +x; });
+    sel('selLife', function (x) { S.life = +x; }); sel('selRel', function (x) { S.rel = +x; });
+    sel('selMethod', function (x) { S.method = x; }); sel('selCrit', function (x) { S.crit = +x; });
+    numIn('inFa', 0, 1e9, function (x) { S.Fa = x; }, 'force');
+    numIn('inFamin', -1e9, 1e9, function (x) { S.Famin = x; }, 'force');
+    numIn('inFr', 0, 1e9, function (x) { S.Fr = x; }, 'force');
+    numIn('inF2', 0, 1e9, function (x) { S.F2min = x; }, 'force');
+    numIn('inQa', 0, 10, function (x) { S.qa = x; }); numIn('inQr', 1, 10, function (x) { S.qr = x; });
+    numIn('inNs', 1, 10, function (x) { S.ns = x; }); numIn('inNf', 1, 10, function (x) { S.nf = x; });
+    numIn('inDA', 0.1, 1e5, function (x) { S.DA = x; }, 'len');
+    numIn('inDh', 0, 1e4, function (x) { S.dh = x; }, 'len');
+    numIn('inD', 0.1, 1e5, function (x) { S.D = x; }, 'len'); numIn('inDe', 0.1, 1e5, function (x) { S.De = x; }, 'len'); numIn('inDi', 0.1, 1e5, function (x) { S.Di = x; }, 'len');
+    numIn('inPhi', 1, 89, function (x) { S.phi = x; }); numIn('inRs', 0.1, 1e5, function (x) { S.Rs = x; }, 'len');
+    numIn('inF0', 1, 1e9, function (x) { S.F0 = x; }, 'force');
+    ['mt', 'mc', 'mtmin', 'mtmax', 'mcmin', 'mcmax'].forEach(function (k) { numIn('in' + k.charAt(0).toUpperCase() + k.slice(1), 0.02, 0.6, function (x) { S[k] = x; }); });
+    numIn('inMq', 0.02, 1, function (x) { S.mq = x; }); numIn('inAa', 1, 4, function (x) { S.aA = x; });
+    numIn('inDL', 0, 5, function (x) { S.DL = x; }, 'len'); numIn('inN', 0, 1, function (x) { S.n = x; });
+    numIn('inLF1', 0, 1e4, function (x) { S.LF1 = x; }, 'len'); numIn('inLF2', 0, 1e4, function (x) { S.LF2 = x; }, 'len');
+    numIn('inDev', 0, 10, function (x) { S.dev = x; });
+    numIn('inT0', -200, 800, function (x) { S.T0 = x; }, 'temp'); numIn('inTb', -200, 800, function (x) { S.Tb = x; }, 'temp'); numIn('inTm', -200, 800, function (x) { S.Tm = x; }, 'temp');
+    numIn('inEn', 1000, 1e6, function (x) { S.En = x; }, 'stress'); numIn('inKt', 0, 1, function (x) { S.kt = x; });
+    function shareLink() { return C.link({ j: JSON.stringify(S) }) + '#bolted-joint'; }
+    C.fold(['inD', 'inDe', 'inDi'], { to: 'forces', title: 'Sizes used' });
+    C.shareButtons(shareLink);
+
+    /* ── Checks: each [name, value, limit, pass, kind] ── */
+    function checks() {
+        var ax = S.dir !== 2, tr = S.dir !== 1, cyc = S.lt > 1 && ax && S.Fa > 0, out = [], ns = S.ns, nf = S.nf;
+        function add(group, name, val, lim, ok, note) { out.push({ group: group, name: name, val: val, lim: lim, ok: ok, note: note }); }
+        var geo = [];
+        if (S.parts.some(function (p) { return !(p.h > 0); })) { geo.push('Every part needs a thickness'); }
+        if (R.hole < R.dMax - 1e-9) { geo.push('The hole is smaller than the bolt'); }
+        if ((S.ptype === 2 || S.method === 'vdi2003') && R.hole >= S.DA) { geo.push('The hole is as large as the parts'); }
+        if (R.bearing <= R.hole) { geo.push('The bearing face is no larger than the hole'); }
+        if (R.bearingIn < R.hole - 1e-9 || R.bearingIn >= R.bearing) { geo.push('The inside of the bearing face must lie between the hole and its outside'); }
+        if (S.hollow && R.bore >= R.dMin) { geo.push('The bore of the hollow bolt is too large'); }
+        if (S.seat === 3 && S.Rs <= R.bearing / 2) { geo.push('The sphere radius must be more than half the bearing face'); }
+        if (S.secs.length > 1 && S.secs.slice(0, -1).reduce(function (a, x) { return a + x.L; }, 0) >= S.parts.reduce(function (a, p) { return a + p.h; }, 0)) { geo.push('The lengths along the bolt are longer than the clamped length'); }
+        if (ax && S.nmode === 1 && (S.n < 0 || S.n > 1)) { geo.push('The load factor must be 0 to 1'); }
+        geo.forEach(function (g) { add('Sizes', g, '', '', false); });
+        if (ax) { add('In service', 'Tightness factor, qa', f2(R.qaAct), 'At least ' + f2(S.autoF2 ? S.qa : R.qa), R.qaAct > 0 && R.qaAct >= R.qa - 1e-9); }
+        if (tr) { add('In service', 'Safety factor against slip, qr', f2(R.qrAct), 'At least ' + f2(Math.max(1, S.autoF2 ? S.qr : R.qr)), R.qrAct >= 1 && R.qrAct >= R.qr - 1e-9); }
+        add('In service', 'Preload after settling', show('force', R.F0s), 'More than nothing', R.F0s >= 0);
+        add('In service', 'Safety factor at yield', f2(R.safeY), 'At least ' + f2(ns), R.safeY >= ns - 1e-9);
+        add('In service', 'Pressure under the head', st(R.pHead), 'At most ' + st(R.pAllow), R.pHead <= R.pAllow + 1e-9);
+        if (cyc) { add('In service', 'Fatigue safety factor, thread', f2(R.safeF), 'At least ' + f2(nf), R.safeF >= nf - 1e-9); }
+        if (cyc && R.reduced) { add('In service', 'Fatigue safety factor, reduced shank', f2(R.safeF2), 'At least ' + f2(nf), R.safeF2 >= nf - 1e-9); }
+        add('Tightening', 'Stress while tightening', st(R.sigEqT), 'At most 90% of yield, ' + st(R.sigAllowT), R.sigEqT <= R.sigAllowT + 1e-9);
+        add('Tightening', 'Maximum stress, preload raised by heat', st(R.sigEqMax), 'At most yield, ' + st(R.Sy), R.sigEqMax <= R.Sy + 1e-9);
+        add('Tightening', 'Maximum pressure under the head', st(R.pHeadMax), 'At most ' + st(R.pAllow), R.pHeadMax <= R.pAllow + 1e-9);
+        add('Top of the tightening range', 'Stress while tightening', st(R.sigEqT2), 'At most ' + st(R.sigAllowT2), R.sigEqT2 <= R.sigAllowT2 + 1e-9);
+        add('Top of the tightening range', 'Safety factor at yield', f2(R.safeY2), 'At least ' + f2(ns), R.safeY2 >= ns - 1e-9);
+        add('Top of the tightening range', 'Pressure under the head', st(R.pHead2), 'At most ' + st(R.pAllow2), R.pHead2 <= R.pAllow2 + 1e-9);
+        if (cyc) { add('Top of the tightening range', 'Fatigue safety factor, thread', f2(R.safeF3), 'At least ' + f2(nf), R.safeF3 >= nf - 1e-9); }
+        if (S.temp) {
+            if (ax) { add('At working temperature', 'Tightness factor, qa', f2(R.qaHot), 'At least ' + f2(R.qa), R.qaHot >= R.qa - 1e-9); }
+            if (tr) { add('At working temperature', 'Safety factor against slip, qr', f2(R.qrHot), 'At least ' + f2(Math.max(1, R.qr)), R.qrHot >= Math.max(1, R.qr) - 1e-9); }
+            add('At working temperature', 'Safety factor at yield', f2(R.safeYHot), 'At least ' + f2(ns), R.safeYHot >= ns - 1e-9);
+        }
+        return out;
+    }
+
+    /* ── Results ── */
+    function keyRows(rows) {
+        return '<tbody>' + rows.filter(Boolean).map(function (r) {
+            if (r.head) { return '<tr><th colspan="3" class="pt-3 border-0 text-uppercase small text-body-secondary">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num fw-semibold">' + r[1] + '</td><td class="text-body-secondary">' + esc(r[2] || '') + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function boltLabel() { return thrName() + ' · ' + boltMatName(); }
+    function plate(CK) {
+        var bad = CK.filter(function (c) { return !c.ok; }), ok = !bad.length, ax = S.dir !== 2, tr = S.dir !== 1, cyc = S.lt > 1 && ax && S.Fa > 0;
+        $('placeName').textContent = 'Bolt ' + thrName() + ' ' + boltMatName();
+        $('placeSub').textContent = (S.design === 2 ? 'Through bolt' : 'Tapped hole') + ', ' + S.parts.length + (S.parts.length === 1 ? ' part' : ' parts');
+        $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger'); $('status').textContent = ok ? 'Passes' : 'Fails';
+        var facts = [
+            ['Preload', show('force', R.F0), S.autoF0 ? 'The minimum needed' : 'Minimum needed ' + show('force', R.F0min), !S.autoF0 ? R.F0 >= R.F0min - 1e-6 : true],
+            ['Tightening torque', show('moment', R.torque), 'Friction ' + trim(S.mt, 2) + ' and ' + trim(S.mc, 2), true],
+            ['Safety factor at yield', f2(R.safeY), 'At least ' + f2(S.ns), R.safeY >= S.ns - 1e-9],
+            cyc ? ['Fatigue safety factor', f2(R.safeF), 'At least ' + f2(S.nf), R.safeF >= S.nf - 1e-9]
+                : tr ? ['Safety factor against slip', f2(R.qrAct), 'At least ' + f2(Math.max(1, R.qr)), R.qrAct >= Math.max(1, R.qr) - 1e-9]
+                : ['Bolt force in service', show('force', R.F1), 'Preload plus its share of the load', true],
+            ax ? ['Clamp force left', show('force', R.F2), R.separated ? 'The joint opens at ' + show('force', R.Fsep) + ' and the bolt carries the whole load' : 'Tightness factor ' + f2(R.qaAct), R.qaAct >= R.qa - 1e-9] : ['Clamp force left', show('force', R.F2), 'Needs ' + show('force', R.Fslip) + ' for no slip', R.F2 >= R.Fslip],
+            ['Pressure under the head', st(R.pHead), 'Allowed ' + st(R.pAllow), R.pHead <= R.pAllow + 1e-9]
+        ];
+        $('facts').innerHTML = facts.map(function (x) { return '<div class="' + (x[3] ? 'sm-ok' : 'sm-bad') + '"><dt>' + x[0] + '</dt><dd>' + x[1] + '<small>' + x[2] + '</small></dd></div>'; }).join('');
+        var s = (ok ? 'The joint passes every check. ' : 'The joint fails ' + bad.length + (bad.length === 1 ? ' check: ' : ' checks, first: ') + bad[0].name.toLowerCase() + (bad[0].group !== 'Sizes' ? ' (' + bad[0].group.toLowerCase() + ')' : '') + '. ')
+            + 'Tighten to ' + show('force', R.F0) + ' with ' + show('moment', R.torque) + '. ';
+        if (ax && S.Fa > 0) { s += 'Of the axial load, the bolt takes ' + show('force', R.dF1) + ' (' + num(R.dF1 / R.Fa * 100, 0) + '%) and the clamp between the parts drops by the rest.'; }
+        $('boltNote').textContent = s.trim();
+        $('barPlace').textContent = boltLabel();
+        $('barValue').innerHTML = 'Preload ' + esc(show('force', R.F0)) + ' · ' + (ok ? '<span class="sm-pass">passes</span>' : '<span class="sm-fail">fails</span>');
+    }
+    function checkTable(CK) {
+        $('checkNote').textContent = 'Every check must pass. The top of the tightening range is the preload times the tightening factor, ' + trim(S.aA, 2) + '.';
+        var html = '<thead><tr><th scope="col">Check</th><th scope="col">Value</th><th scope="col">Limit</th><th scope="col">Result</th></tr></thead><tbody>', g0 = '';
+        CK.forEach(function (c) {
+            if (c.group !== g0) { g0 = c.group; html += '<tr><th colspan="4" class="pt-3 border-0 text-uppercase small text-body-secondary">' + esc(g0) + '</th></tr>'; }
+            html += '<tr' + (c.ok ? '' : ' class="table-danger"') + '><th scope="row" class="fw-medium">' + esc(c.name) + '</th><td>' + c.val + '</td><td class="text-body-secondary">' + esc(c.lim) + '</td><td>' + (c.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        });
+        $('checkTable').innerHTML = html + '</tbody>';
+    }
+    function tables() {
+        var ax = S.dir !== 2, inf = function (x) { return typeof x === 'number' && isFinite(x); };
+        $('forceTable').innerHTML = keyRows([
+            ['Bolt stiffness, cb', show('stiff', R.cb), METHOD_HINT[S.method]],
+            ['Parts stiffness, cm', show('stiff', R.cm), ''],
+            ax ? ['Loaded group, c1', show('stiff', R.c1), 'With the load factor ' + trim(R.n, 3)] : null,
+            ax ? ['Relieved group, c2', inf(R.c2) ? show('stiff', R.c2) : '∞', ''] : null,
+            { head: 'Preload' },
+            ['Minimum preload needed, F0min', show('force', R.F0min), 'Clamp force, settling' + (S.temp ? ' and heat' : '')],
+            ['Preload, F0', show('force', R.F0), S.autoF0 ? 'The minimum needed' : 'Your own'],
+            ['Tightening torque, M', show('moment', R.torque), 'Of which ' + show('moment', R.torqueHead) + ' under the head'],
+            S.settle ? ['Lost to settling', show('force', -R.Fsettle), 'Settling ' + lenTxt(S.DL)] : null,
+            S.temp ? ['Change with heat', show('force', R.Fheat), 'From assembly to working temperature'] : null,
+            ['Preload in service, F0′', show('force', R.F0s), ''],
+            { head: 'Under load' },
+            ax ? ['Axial load, Fa', show('force', R.Fa), ''] : null,
+            S.dir !== 1 ? ['Transverse load, Fr', show('force', R.Fr), 'Needs a clamp force of ' + show('force', R.Fslip)] : null,
+            ax ? ['Extra force in the bolt, ΔF1', show('force', R.dF1), num(R.dF1 / Math.max(R.Fa, 1e-9) * 100, 1) + '% of the axial load'] : null,
+            ax ? ['Clamp relief, ΔF2', show('force', R.dF2), ''] : null,
+            ['Clamp force left, F2', show('force', R.F2), ''],
+            ['Bolt force, F1', show('force', R.F1), '']]);
+        var cyc = S.lt > 1 && ax && S.Fa > 0;
+        $('stressTable').innerHTML = keyRows([
+            ['Thread', esc(thrName()), 'd ' + lenTxt(R.d) + ', pitch ' + lenTxt(R.P)],
+            ['Minor and pitch diameter', lenTxt(R.d3) + ' · ' + lenTxt(R.d2), ''],
+            ['Stress area', show('area', R.As), S.crit === 2 ? 'Tensile stress area' : 'At the minor diameter'],
+            ['Bolt material', esc(boltMatName()), 'Yield ' + st(R.Sy) + ', tensile ' + st(R.Su) + ', E ' + st(R.Eb)],
+            { head: 'In service' },
+            ['Tension, σ', st(R.sig), 'From the bolt force F1'],
+            ['Torsion, τ', st(R.tau), 'From tightening'],
+            S.bend ? ['Bending, σb', st(R.sigB), 'From the bearing faces out of square'] : null,
+            ['Combined stress', st(R.sigEq), '√((σ + σb)² + 3(kt τ)²), kt ' + trim(S.kt, 2)],
+            ['Safety factor at yield', f2(R.safeY), 'Yield ÷ combined stress'],
+            { head: 'While tightening' },
+            ['Tension from the preload', st(R.sigT), ''],
+            ['Combined stress', st(R.sigEqT), 'Allowed ' + st(R.sigAllowT) + ', 90% of yield'],
+            ['Pressure under the head', st(R.pHead), 'Allowed ' + st(R.pAllow)],
+            cyc ? { head: 'Fatigue' } : null,
+            cyc ? ['Mean and alternating force', show('force', R.Fm) + ' ± ' + show('force', R.Falt), ''] : null,
+            cyc ? ['Mean and alternating stress', st(R.sm) + ' ± ' + st(R.sa), 'In the thread'] : null,
+            cyc ? ['Fatigue limit of the material', st(R.SeMat), 'For ' + DB.lists.life[S.life - 1].toLocaleString('en-AU') + ' cycles'] : null,
+            cyc ? ['Fatigue limit of the bolt', st(R.SeBolt), 'Cut for the thread, its manufacture and ' + DB.lists.rel[S.rel - 1] + '% reliability'] : null,
+            cyc ? ['Alternating stress allowed', st(R.saAllow), 'At this mean stress'] : null,
+            cyc ? ['Fatigue safety factor', f2(R.safeF), 'Allowed ÷ actual alternating stress'] : null]);
+        $('tightNote').textContent = 'Tightening scatters the preload between the least, ' + show('force', R.F0lo) + ', and ' + trim(S.aA, 2) + ' times that. The torque range covers the friction from ' + trim(S.mtmin, 2) + ' to ' + trim(S.mtmax, 2) + ' in the thread and ' + trim(S.mcmin, 2) + ' to ' + trim(S.mcmax, 2) + ' under the head.';
+        $('tightTable').innerHTML = keyRows([
+            ['Preload, minimum to maximum', show('force', R.F0lo) + ' to ' + show('force', R.F0hi), ''],
+            ['Torque for the minimum preload', show('moment', R.MloLo) + ' to ' + show('moment', R.MloHi), 'Low to high friction'],
+            ['Torque for the maximum preload', show('moment', R.MhiLo) + ' to ' + show('moment', R.MhiHi), 'Low to high friction'],
+            ['Stress while tightening, most', st(R.sigEqT2), 'Allowed ' + st(R.sigAllowT2)],
+            ['Bolt force in service, most', show('force', R.F1hi), ''],
+            ['Safety factor at yield, lowest', f2(R.safeY2), ''],
+            ['Pressure under the head, most', st(R.pHead2), 'Allowed ' + st(R.pAllow2)],
+            cyc ? ['Fatigue safety factor, lowest', f2(R.safeF3), ''] : null]);
+        $('hot').hidden = !S.temp;
+        if (S.temp) {
+            $('hotTable').innerHTML = keyRows([
+                ['Bolt material, hot', 'E ' + st(+R.EbHot.toPrecision(4)), 'Yield ' + st(R.SyHot)],
+                ['Preload, cold after settling', show('force', R.F0cold), ''],
+                ['Change from expansion', show('force', R.dFexp), 'Bolt and parts expand differently'],
+                ['Change from softening', show('force', R.dFsoft), 'The elastic moduli drop with heat'],
+                ['Preload, hot', show('force', R.F0hot), ''],
+                ['Clamp force left, hot', show('force', R.F2hot), ''],
+                ['Bolt force, hot', show('force', R.F1hot), ''],
+                ['Combined stress, hot', st(R.sigEqHot), ''],
+                ['Safety factor at yield, hot', f2(R.safeYHot), '']]);
+        }
+    }
+
+    /* ── Drawings ── */
+    function drawFigs() {
+        var d = R.d, parts = S.parts.map(function (p, i) { return { h: p.h, tip: 'Part ' + (i + 1) + ': ' + partName(p) + ', ' + lenTxt(p.h) }; });
+        var es = engineState(S), secs = es.secs.map(function (x, i) { return { L: x.L, d: i === 0 ? d : x.d }; });
+        var hn = headNut(d);
+        var V = { tapped: S.design === 1, nuts: S.btype === 2, parts: parts, d: d, dr: R.d3, D: R.hole, De: R.bearing, k: hn.k, m: hn.m, sHead: hn.sH, sNut: hn.sN, socket: hn.socket,
+            secs: secs, dh: S.hollow ? S.dh : 0, DA: S.ptype === 2 ? S.DA : 0, axial: S.dir !== 2, transverse: S.dir !== 1, cone: S.method === 'shigley' ? 30 : 0,
+            boltTip: boltLabel(), headTip: 'Head', nutTip: 'Nut', baseTip: 'The part with the tapped hole', label: 'Section through the joint: ' + boltLabel(), label2: 'Joint diagram: bolt and part forces against stretch',
+            F0: R.F0, F0op: R.F0s, F1: R.F1, dF1: S.dir !== 2 ? R.dF1 : 0, dF2: S.dir !== 2 ? R.dF2 : 0, Fa: S.dir !== 2 ? R.Fa : 0,
+            c1: R.c1, c2: R.c2 };
+        $('jointFig').innerHTML = DR.joint(V, $('jointFig'));
+        $('diagFig').innerHTML = DR.diagram(V, $('diagFig'));
+    }
+
+    /* ── The smallest standard thread that passes, with the standard hole and bearing face ── */
+    function smallest() {
+        if (S.ttype === 6) { return null; }
+        var n = DB.threads[THREAD[S.ttype]].length;
+        for (var i = 1; i <= n; i++) {
+            var st = JSON.parse(JSON.stringify(S)); st.tsize = i; st.autoGeo = true; st.secs = st.secs.map(function (x) { return { L: x.L, d: 0 }; });
+            var save = R; R = runFor(st);
+            var keep = S; S = st; var ok = checks().every(function (c) { return c.ok; }); S = keep; R = save;
+            if (ok) { return i; }
+        }
+        return 0;
+    }
+    $('btnSmallest').addEventListener('click', function () {
+        var i = smallest();
+        if (i === null) { C.toast('Choose a standard thread first.'); return; }
+        if (!i) { C.toast('No size of this thread passes. Try a stronger bolt or less load.'); return; }
+        S.tsize = i; S.autoGeo = true; S.secs.forEach(function (x) { x.d = 0; });
+        fillInputs(); changed();
+        C.toast('Thread set to ' + thrName() + '.');
+    });
+
+    function render() {
+        R = runFor(S);
+        if (S.autoGeo) { $('inD').value = lenBare(R.hole); $('inDe').value = lenBare(R.bearing); $('inDi').value = lenBare(R.bearingIn); }
+        if (S.autoF0) { $('inF0').value = trim(C.fromSI('force', R.F0), imp() ? 1 : 0); }
+        $('bmatHint').textContent = 'Yield ' + st(R.Sy) + ', tensile ' + st(R.Su) + ' at this size';
+        $('tsizeHint').textContent = thrRow() ? 'Hole ' + lenTxt(R.hole) + ', bearing face ' + lenTxt(R.bearing) : '';
+        var CK = checks();
+        plate(CK); checkTable(CK); tables(); drawFigs();
+        last = true;
+    }
+    var last = null, lastW = '';
+    fillLists();
+    fillInputs();
+    render();
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('jointFig').clientWidth + 'x' + $('diagFig').clientWidth; if (w !== lastW) { lastW = w; if (last) { drawFigs(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

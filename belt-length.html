@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belt Length Calculator – Calculate Twice</title>
+    <meta name="description" content="Belt or chain over many wheels: length from the wheel positions, take-up, wrap, teeth in mesh and shaft loads.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/belt-length.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Belt Length Calculator – Calculate Twice">
+    <meta property="og:description" content="Belt or chain over many wheels: length from the wheel positions, take-up, wrap, teeth in mesh and shaft loads.">
+    <meta property="og:url" content="https://www.calculatetwice.com/belt-length.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Belt Length Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Belt or chain over many wheels: length from the wheel positions, take-up, wrap, teeth in mesh and shaft loads.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/belt-length.html#app", "name": "Belt Length", "url": "https://www.calculatetwice.com/belt-length.html", "description": "Belt or chain over many wheels: length from the wheel positions, take-up, wrap, teeth in mesh and shaft loads.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Belt Length", "item": "https://www.calculatetwice.com/belt-length.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#multiple-pulley-drive">Belt Length</a>
+        <a href="#drive">Drive</a>
+        <a href="#wheels">Wheels</a>
+        <a href="#drawing">Drawing</a>
+        <a href="#length">Tensioner</a>
+        <a href="#results">Results</a>
+        <a href="#tension">Tension</a>
+        <a href="#stock">Stock Length</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="multiple-pulley-drive">
+        <h1 class="mb-3">Belt Length</h1>
+        <p>Lay out a belt or chain over many wheels and find its length from the wheel positions and sizes, and the move of one wheel that gives a whole number of pitches or a wanted length. See the wrap angle, teeth in mesh, speed and shaft load of each wheel, the tensioner travel and the span frequency for setting the tension.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Belt Length</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#drive" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <p class="small text-body-secondary mb-1 d-print-none">Point at a wheel for its details. Drag it to move it.</p>
+            <figure class="mb-0 mp-layout" id="fig1"></figure>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="drive">
+        <h2 class="border-top pt-4 mt-5">Drive</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inKind">Belt or chain<span class="calc-hint" id="inKindHint"></span></label>
+            <select class="form-select" id="inKind" data-k="kind"><option value="tb">Toothed belt</option><option value="ch">Roller chain</option><option value="pl">Flat belt</option><option value="vb">V-belt</option></select>
+        </div>
+        <div class="calc-row" id="szRow">
+            <label for="inSz">Size<span class="calc-hint" id="inSzHint"></span></label>
+            <select class="form-select" id="inSz" data-k="sz"></select>
+        </div>
+        <div class="calc-row wd-sub" id="pitchRow">
+            <label for="inPitch">Pitch<span class="calc-hint" id="inPitchHint">Of the belt teeth or the chain links</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inPitch" data-k="p" data-kind="len" data-min="0.5" data-max="200" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="rdRow">
+            <label for="inRd">Roller diameter<span class="calc-hint" id="inRdHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inRd" data-k="rd" data-kind="len" data-null data-min="0.1" data-max="200" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="tRow">
+            <label for="inT"><span id="inTLabel">Belt thickness</span><span class="calc-hint" id="inTHint">Its pitch line runs at mid thickness</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="t" data-kind="len" data-min="0.1" data-max="100" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="bkRow">
+            <label for="inBk">Back of the belt to its pitch line<span class="calc-hint" id="inBkHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inBk" data-k="bk" data-kind="len" data-null data-min="0" data-max="50" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Power at wheel 1, the driver<span class="calc-hint" id="inPHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" data-k="P" data-kind="pow" data-min="0" data-max="100000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN1">Speed of wheel 1<span class="calc-hint" id="inN1Hint">Wheel 1 turns clockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN1" data-k="n1" data-min="0.01" data-max="100000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSl">Slack side tension, share of the pull<span class="calc-hint" id="inSlHint">Belts 15–50 %, more for shocks. Chains 0</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSl" data-k="slack" data-min="0" data-max="300" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="dmRow">
+            <label for="inDm">Plain wheel sizes given as<span class="calc-hint" id="inDmHint"></span></label>
+            <select class="form-select" id="inDm" data-k="dm"><option value="pd">Pitch diameter, to the belt's pitch line</option><option value="od">Outside diameter of the wheel</option></select>
+        </div>
+    </section>
+    <section id="wheels">
+        <h2 class="border-top pt-4 mt-5">Wheels</h2>
+        <div class="calc-row">
+            <label for="inNw">Number of wheels<span class="calc-hint" id="inNwHint">The belt runs from wheel 1 through each in turn and back</span></label>
+            <select class="form-select" id="inNw"></select>
+        </div>
+        <p class="small text-body-secondary mb-2">Give the centre of each wheel, its size, whether it sits outside the loop on the back of the belt as a back-side idler does (it then turns the other way), and the share of the power it takes off. List the wheels in the order the belt meets them, clockwise round the loop. The size of a toothed pulley or sprocket is its number of teeth. The size of a plain wheel is the diameter chosen under Drive. The drawing shows what each diameter is measured to. You can also drag the wheels on the layout drawing.</p>
+        <figure class="mb-3 mp-sizefig" id="sizeFig"></figure>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 mp-wtable" id="whTable"></table></div>
+    </section>
+    <section id="drawing">
+        <h2 class="border-top pt-4 mt-5">Drawing</h2>
+        <div class="calc-row">
+            <label for="inGrid">Grid<span class="calc-hint">Wheels dragged on the drawing snap to it</span></label>
+            <select class="form-select" id="inGrid" data-k="gi" data-num></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="arwLabel">Shaft loads<span class="calc-hint">Arrows on each wheel, sized against the largest</span></span>
+            <div class="btn-group" role="group" aria-labelledby="arwLabel">
+                <input type="radio" class="btn-check" name="arw" id="arwOn" value="1" data-k="arw" data-num autocomplete="off"><label class="btn btn-outline-secondary" for="arwOn">Show</label>
+                <input type="radio" class="btn-check" name="arw" id="arwOff" value="0" data-k="arw" data-num autocomplete="off"><label class="btn btn-outline-secondary" for="arwOff">Hide</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="dlLabel">Download<span class="calc-hint">The layout at full size as SVG or DXF, and the wheels as CSV</span></span>
+            <div class="d-flex gap-2" role="group" aria-labelledby="dlLabel">
+                <button type="button" class="btn btn-outline-primary flex-fill" id="dlSvg">SVG</button>
+                <button type="button" class="btn btn-outline-primary flex-fill" id="dlDxf">DXF</button>
+                <button type="button" class="btn btn-outline-primary flex-fill" id="dlCsv">CSV</button>
+            </div>
+        </div>
+    </section>
+    <section id="length">
+        <h2 class="border-top pt-4 mt-5">Tensioner</h2>
+        <div class="calc-row">
+            <label for="inMv">Wheel that moves<span class="calc-hint" id="inMvHint">The tensioner or an adjustable wheel. It moves for the length wanted, the stock lengths and the take-up</span></label>
+            <select class="form-select" id="inMv"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inAng">Direction it moves<span class="calc-hint" id="inAngHint">0° along X, 90° along Y</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAng" data-k="ang" data-min="-360" data-max="360" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inLm">Length wanted<span class="calc-hint" id="inLmHint">Found by moving that wheel</span></label>
+            <select class="form-select" id="inLm" data-k="lm"><option value="none">As the wheels give</option><option value="n">A whole number of pitches</option><option value="L">A length</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="npRow">
+            <label for="inNp">Pitches wanted<span class="calc-hint" id="inNpHint">The nearest whole number</span></label>
+            <input type="number" class="form-control" id="inNp" data-null data-k="Np" data-min="2" data-max="100000" data-d="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row wd-sub" id="lwRow">
+            <label for="inLw">Length wanted<span class="calc-hint" id="inLwHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLw" data-k="Lw" data-kind="len" data-min="1" data-max="1000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="totTable"></table></div>
+    </section>
+
+    <section id="tension">
+        <h2 class="border-top pt-4 mt-5">Tension</h2>
+        <p class="mb-3" id="tLead"></p>
+        <form autocomplete="off" novalidate onsubmit="return false" id="tForm">
+            <div class="calc-row" id="bwRow">
+                <label for="inBw">Belt width<span class="calc-hint" id="inBwHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inBw" data-k="bw" data-kind="len" data-min="0.5" data-max="2000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+            </div>
+            <div class="calc-row" id="nbRow">
+                <label for="inNb">Belts side by side<span class="calc-hint">The pull is shared between them</span></label>
+                <input type="number" class="form-control" id="inNb" data-k="nb" data-min="1" data-max="40" data-d="0" step="1" inputmode="numeric">
+            </div>
+            <div class="calc-row">
+                <label for="inQm">Belt mass<span class="calc-hint" id="inQmHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inQm" data-k="qm" data-kind="qm" data-null data-min="0.00001" data-max="1000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="qm">kg/m</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inT0">Tension to set, each belt<span class="calc-hint" id="inT0Hint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inT0" data-k="T0" data-kind="force" data-null data-min="0.001" data-max="10000000" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+            </div>
+        </form>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="spanTable"></table></div>
+    </section>
+
+    <section id="stock">
+        <h2 class="border-top pt-4 mt-5">Stock Length</h2>
+        <p class="mb-3">The layout above is left as it is. Here the belt or chain is rounded to the stock lengths either side of it, with where the tensioner sits for each, and the travel it needs to fit the belt and to take up its stretch.</p>
+        <form autocomplete="off" novalidate onsubmit="return false">
+            <div class="calc-row">
+                <label for="inSrc">Stock lengths<span class="calc-hint" id="inSrcHint"></span></label>
+                <select class="form-select" id="inSrc"></select>
+            </div>
+            <div class="calc-row wd-sub" id="ownRow">
+                <label for="inOwn">Your stock lengths<span class="calc-hint" id="inOwnHint">Separated by commas or spaces</span></label>
+                <input type="text" class="form-control" id="inOwn" spellcheck="false" autocomplete="off" inputmode="decimal">
+            </div>
+            <div class="calc-row">
+                <label for="inSl2">Belt or chain to fit<span class="calc-hint">For the tensioner travel below</span></label>
+                <select class="form-select" id="inSl2"></select>
+            </div>
+            <div class="calc-row">
+                <label for="inFit">Slack needed to fit it, along the belt<span class="calc-hint" id="inFitHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inFit" data-k="fit" data-kind="len" data-null data-min="0" data-max="100000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inSt">Stretch and wear to take up<span class="calc-hint" id="inStHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inSt" data-k="st" data-null data-min="0" data-max="20" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+            </div>
+        </form>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="stockTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="travelTable"></table></div>
+        <p class="small text-body-secondary mt-2 mb-0" id="stockNote"></p>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Every length is measured along the pitch line: the cords of a toothed belt, the middle of a flat belt, the datum line of a V-belt, the roller centres of a chain. So each wheel counts at its pitch diameter. A toothed belt pulley's is z p ÷ π, larger than its outside diameter by twice the pitch line differential. A sprocket's is p ÷ sin(180° ÷ z). A flat pulley's is its outside diameter plus the belt thickness. A V-belt pulley's is its datum diameter. A plain idler on the back of a belt adds twice the distance from the back of the belt to its pitch line.</li>
+            <li>A belt or chain picked by name fills in its pitch, its thickness, the back of the belt to its pitch line and, for a chain, the roller diameter, from the same tables as the Timing Belt Drive, V-Belt Drive and Roller Chain Drive pages. Pick "Other" to give these yourself.</li>
+            <li>The belt leaves each wheel along a line tangent to it and to the next. A wheel inside the loop turns with wheel 1, a wheel outside it, on the back of the belt, turns the other way. The length is the sum of the straight strands and the arcs of wrap.</li>
+            <li>The belt is checked against every wheel it does not run round: the gap is from the wheel's outside diameter to the face of the belt, its teeth side or its back, whichever faces the wheel.</li>
+            <li>The pull of the driver is its torque over its pitch radius. The strand leaving the driver carries the slack side tension. Each driven wheel raises the tension by its share of the pull, so the strand arriving back at the driver carries the slack tension plus the whole pull. The load on each shaft is the vector sum of the two strand tensions, drawn as an arrow on the layout.</li>
+            <li>The tension to set at rest is the mean of the running tensions, each strand weighted by its length, plus the tension from the belt's mass at speed, m v², so that the slack side still has its tension when running. A span of length l with tension T and mass m per metre rings at f = √(T ÷ m) ÷ (2 l). Chains are set by their sag instead: about 4 % of the slack span, 2 % for upright drives, centres over 1 m, heavy loads and reversing.</li>
+            <li>Moving one wheel along a line changes the length. The page finds the move by a search along that line, for the length wanted, for each stock length, for the slack needed to fit the belt and for the stretch to take up. The teeth in mesh are those within the arc of wrap. Toothed belt wheels want six or more, sprockets three or more.</li>
+            <li>The SVG and DXF files are full size, in millimetres or inches as set: wheel centres, pitch and outside circles, and the belt's pitch line as lines and arcs. The CSV file lists each wheel with its position, sizes, speed and shaft load.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Geometry of tangent lines and arcs.</li>
+            <li>Pitch diameters and pitch line differentials of synchronous belt pulleys, from ISO 5294 for trapezoidal teeth and the published tables of the curvilinear profiles. Belt thicknesses, masses and stock lengths from ISO 5296 and the makers' tables.</li>
+            <li>Pitch and tip diameters of roller chain sprockets, roller diameters and plate heights (ISO 606).</li>
+            <li>Datum diameters of V-belt pulleys (ISO 4183), belt sections and datum lengths (ISO 4184, ANSI/RMA IP-20, IP-22 and IP-23).</li>
+            <li>Allowances for fitting and take-up: typical figures from belt makers' installation tables, given for two-wheel drives as a change in centre distance and doubled here for the length of the belt. Chain sag and stretch from chain makers' installation guides.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, forces in N and speeds in rpm. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Wheels</h3>
+<dl class="eq-list">
+<dt>Pitch diameter</dt><dd><span class="eq"><span class="eq-one"><var>d</var> = <span class="eq-fr"><span><var>p</var></span><span><span class="eq-fn">sin</span>(180°/<var>z</var>)</span></span></span><span class="eq-one"><var>d</var> = <span class="eq-fr"><span><var>z</var> <var>p</var></span><span>π</span></span></span></span><span class="eq-note">A chain sprocket, and a toothed belt pulley. A plain wheel or V-belt pulley takes its diameter, a wheel on the back of the belt adds the belt&#x27;s back twice.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth</td><td>–</td></tr></tbody></table></dd>
+<dt>Outside diameter of a sprocket</dt><dd><span class="eq"><var>D</var><sub>o</sub> = <var>d</var> + <var>p</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1.125 − <span class="eq-fr"><span>0.8</span><span><var>z</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> − <var>d</var><sub>r</sub></span><span class="eq-note">The mean tip diameter of ISO 606</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>o</sub></span></th><td>Outside diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>r</sub></span></th><td>Roller diameter</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Path</h3>
+<dl class="eq-list">
+<dt>Each strand</dt><dd><span class="eq"><span class="eq-one"><var>c</var> = <span class="eq-fr"><span><var>ρ</var><sub>a</sub> − <var>ρ</var><sub>b</sub></span><span><var>l</var></span></span></span><span class="eq-one"><var>n</var> = <var>c</var> <var>u</var> ± <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 − <var>c</var><sup>2</sup></span></span><var>u</var><sub>⊥</sub></span></span><span class="eq-note">The unit normal of the tangent between two wheels, <span class="eq"><var>ρ</var></span> the radius signed + inside the loop and − outside, <span class="eq"><var>l</var></span> the distance between the centres and <span class="eq"><var>u</var></span> the unit vector along it, with the sign that keeps the belt running round</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Cosine of the strand</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>a</sub></span></th><td>Signed radius of the first wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>b</sub></span></th><td>Signed radius of the second wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Distance between the centres</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Unit normal of the strand</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Unit vector from the first centre to the second</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>u</var><sub>⊥</sub></span></th><td>Unit vector square to it</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Signed radius of a wheel</td><td>mm</td></tr></tbody></table></dd>
+<dt>Touch points</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>a</sub> = <var>O</var><sub>a</sub> + <var>ρ</var><sub>a</sub> <var>n</var></span><span class="eq-one"><var>Q</var><sub>b</sub> = <var>O</var><sub>b</sub> + <var>ρ</var><sub>b</sub> <var>n</var></span><span class="eq-one"><var>s</var> = |<var>Q</var><sub>b</sub> − <var>Q</var><sub>a</sub>|</span></span><span class="eq-note">As vectors</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>a</sub></span></th><td>Touch point on the first wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>O</var><sub>a</sub></span></th><td>Centre of the first wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>a</sub></span></th><td>Signed radius of the first wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Unit normal of the strand</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>b</sub></span></th><td>Touch point on the second wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>O</var><sub>b</sub></span></th><td>Centre of the second wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>b</sub></span></th><td>Signed radius of the second wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Length of a strand</td><td>mm</td></tr></tbody></table></dd>
+<dt>Wrap</dt><dd><span class="eq-say">The turn of the normal from the strand arriving to the strand leaving each wheel</span></dd>
+<dt>Length</dt><dd><span class="eq"><var>L</var> = Σ <var>s</var><sub>i</sub> + Σ|<var>ρ</var><sub>j</sub>|<var>β</var><sub>j</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Belt length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>i</sub></span></th><td>Length of strand <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>j</sub></span></th><td>Signed radius of wheel <span class="eq"><var>j</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>j</sub></span></th><td>Wrap on wheel <span class="eq"><var>j</var></span></td><td>rad</td></tr></tbody></table></dd>
+<dt>Tensioner</dt><dd><span class="eq-say">The move of one wheel along its line that gives the length wanted, or a whole number of pitches, found by halving</span></dd>
+<dt>Teeth in mesh</dt><dd><span class="eq"><var>z</var><sub>m</sub> = <span class="eq-fr"><span><var>z</var> <var>β</var></span><span>2π</span></span></span><span class="eq-note">Rounded down</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>m</sub></span></th><td>Teeth in mesh</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Wrap</td><td>rad</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Loads</h3>
+<dl class="eq-list">
+<dt>Speed and pull</dt><dd><span class="eq"><span class="eq-one"><var>v</var> = <span class="eq-fr"><span><var>d</var><sub>1</sub> <var>n</var><sub>1</sub> π</span><span>60000</span></span></span><span class="eq-one"><var>F</var><sub>e</sub> = <span class="eq-fr"><span>1000<var>P</var></span><span><var>v</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Belt speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Pitch diameter of the driver</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Speed of the driver</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>e</sub></span></th><td>Effective pull</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr></tbody></table></dd>
+<dt>Strand tensions</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>0</sub> = <span class="eq-fr"><span><var>f</var><sub>s</sub></span><span>100</span></span><var>F</var><sub>e</sub></span><span class="eq-one"><var>T</var><sub>j</sub> = <var>T</var><sub>j-1</sub> + <var>F</var><sub>e</sub><span class="eq-fr"><span><var>x</var><sub>j</sub></span><span>100</span></span></span></span><span class="eq-note">From the slack strand leaving the driver, each driven wheel taking its share <span class="eq"><var>x</var><sub>j</sub></span> of the power</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>0</sub></span></th><td>Slack strand</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>s</sub></span></th><td>Slack strand as a share of the pull</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>e</sub></span></th><td>Effective pull</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>j</sub></span></th><td>Strand leaving wheel <span class="eq"><var>j</var></span></td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>j-1</sub></span></th><td>Strand arriving at wheel <span class="eq"><var>j</var></span></td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>j</sub></span></th><td>Share of the power taken by wheel <span class="eq"><var>j</var></span></td><td>%</td></tr></tbody></table></dd>
+<dt>Shaft load</dt><dd><span class="eq"><var>F</var><sub>j</sub> = |<var>T</var><sub>out</sub><var>t</var><sub>out</sub> − <var>T</var><sub>in</sub><var>t</var><sub>in</sub>|</span><span class="eq-note">Its size, and its direction from the vector sum</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>j</sub></span></th><td>Shaft load on wheel <span class="eq"><var>j</var></span></td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>out</sub></span></th><td>Strand leaving</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>out</sub></span></th><td>Direction of the strand leaving</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>in</sub></span></th><td>Strand arriving</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>in</sub></span></th><td>Direction of the strand arriving</td><td>–</td></tr></tbody></table></dd>
+<dt>Wheel speed</dt><dd><span class="eq"><var>n</var><sub>j</sub> = <var>n</var><sub>1</sub><span class="eq-fr"><span><var>d</var><sub>1</sub></span><span><var>d</var><sub>j</sub></span></span></span><span class="eq-note">Negative for a wheel outside the loop</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>j</sub></span></th><td>Speed of wheel <span class="eq"><var>j</var></span></td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Speed of the driver</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Pitch diameter of the driver</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>j</sub></span></th><td>Pitch diameter of wheel <span class="eq"><var>j</var></span></td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Tension</h3>
+<dl class="eq-list">
+<dt>Tension to set</dt><dd><span class="eq"><var>T</var><sub>s</sub> = <span class="eq-fr"><span>Σ <var>T</var><sub>j</sub> <var>s</var><sub>j</sub></span><span>Σ <var>s</var><sub>j</sub></span></span> + <var>m</var> <var>v</var><sup>2</sup></span><span class="eq-note">The mean running tension plus the pull from the mass at speed, per belt</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Tension to set</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>j</sub></span></th><td>Strand leaving wheel <span class="eq"><var>j</var></span></td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>j</sub></span></th><td>Length of the strand leaving wheel <span class="eq"><var>j</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the belt per metre</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Belt speed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Frequency of a span</dt><dd><span class="eq"><var>f</var> = <span class="eq-fr"><span>1</span><span>2<var>s</var></span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>T</var><sub>s</sub></span><span><var>m</var></span></span></span></span></span><span class="eq-note">With <span class="eq"><var>s</var></span> in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Frequency of the span</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Length of a strand</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Tension to set</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the belt per metre</td><td>kg/m</td></tr></tbody></table></dd>
+<dt>Chain sag</dt><dd><span class="eq"><span class="eq-one"><var>y</var> = 0.02<var>s</var></span><span class="eq-one"><var>y</var> = 0.04<var>s</var></span></span><span class="eq-note">Of the slack span, for upright or heavy drives and for most drives</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Sag</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Length of a strand</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same values. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="roller-chain-drive.html">Roller Chain Drive</a><span class="text-body-secondary">Rate a chain for its load.</span></li>
+            <li><a href="timing-belt-drive.html">Timing Belt Drive</a><span class="text-body-secondary">Rate a toothed belt.</span></li>
+            <li><a href="v-belt-drive.html">V-Belt Drive</a><span class="text-body-secondary">Rate V-belts.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#multiple-pulley-drive" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="stack-ui.js?v=88a6b61527"></script>
+<script src="chain-data.js?v=88a6b61527"></script>
+<script src="tbelt-data.js?v=88a6b61527"></script>
+<script src="vbelt-data.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Belt Length: the path of a belt or chain over many wheels, its length, and the loads; the belt or chain picked by name,
+   the wheels dragged on the drawing, the clearances, the span frequencies, the stock lengths and the tensioner travel, and
+   the layout as SVG, DXF and CSV. The wheel table in stack-ui.js; form handling in fluid-ui.js; the sizes in tbelt-data.js,
+   vbelt-data.js and chain-data.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, U = window.FUI, SU = window.SUI;
+    if (!C || !U || !SU) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.mpul.v2', NB = ' ', T2 = 2 * Math.PI, RAD = Math.PI / 180, TAN20 = Math.tan(20 * RAD);
+    var ROWS = [{ x: 0, y: 0, z: 24, w: 't', out: false, take: 0 }, { x: 420, y: 60, z: 48, w: 't', out: false, take: 60 }, { x: 270, y: -95, z: 60, w: 'p', out: true, take: 0 }, { x: 200, y: -220, z: 30, w: 't', out: false, take: 40 }];
+    var DEF = { u: 'si', kind: 'tb', sz: 'tb-HTD-8M', p: 8, rd: null, P: 5, n1: 1450, slack: 25, dm: 'od', t: 5, bk: null, rows: ROWS, lm: 'none', Np: null, Lw: 1500, mv: 3, ang: -90,
+        gi: 3, arw: 1, bw: 20, nb: 1, qm: null, T0: null, src: 'std', own: '', sl: null, fit: null, st: null };
+    /* toothed belts: the pitch line differential u (pulley outside to the belt's pitch line, ISO 5294 and the curvilinear
+       makers' tables) and, roughly, the back of the belt to its pitch line, by pitch, for a belt given only by its pitch */
+    var PLD = { 2: 0.254, 2.032: 0.254, 3: 0.381, 5: 0.572, 5.08: 0.254, 8: 0.686, 9.525: 0.381, 12.7: 0.686, 14: 1.397, 20: 2.159, 22.225: 1.397, 31.75: 1.524 };
+    var BACK = { 2: 0.38, 2.032: 0.38, 3: 0.85, 5: 1.17, 5.08: 0.78, 8: 1.93, 9.525: 1.31, 12.7: 1.32, 14: 2.58, 20: 2.64, 22.225: 3.45, 31.75: 4.65 };
+    var GRID = { si: [[0, 'Off'], [1, '1 mm'], [5, '5 mm'], [10, '10 mm'], [25, '25 mm'], [50, '50 mm'], [100, '100 mm']],
+        imp: [[0, 'Off'], [1.5875, '1/16 in'], [3.175, '1/8 in'], [6.35, '1/4 in'], [12.7, '1/2 in'], [25.4, '1 in'], [50.8, '2 in']] };
+    function byPitch(T, p) { var v = null; Object.keys(T).forEach(function (k) { if (Math.abs(+k - p) < 0.002) { v = T[k]; } }); return v; }
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+
+    /* ── The belts and chains by name ── */
+    var SIZES = { tb: [], ch: [], vb: [] }, BYID = {}, DEFSZ = { tb: 'tb-HTD-8M', ch: 'ch-08B', vb: 'vb-ISO-SPZ', pl: 'other' };
+    (function () {
+        var TBD = window.TBELT_DATA, VBD = window.VBELT_DATA, CHD = window.CHAIN_DATA;
+        if (TBD) {
+            TBD.types.forEach(function (t) {
+                var fam = /-(S|PG)$/.test(t.id) ? ['Trapezoidal teeth', ''] : /-GT2$/.test(t.id) ? ['GT2 teeth', 'GT2 '] : /HTD-SF$/.test(t.id) ? ['HTD teeth', 'HTD '] : /STD-SF$/.test(t.id) ? ['STD teeth', 'STD '] : null;
+                if (!fam) { return; }
+                var name = fam[1] + t.name.replace(/\s*(HTD|STD|GT2)\s*/g, ' ').trim(), id = 'tb-' + name.replace(/\s+/g, '-'), o = BYID[id];
+                if (!o) { o = BYID[id] = { id: id, kind: 'tb', name: name, group: fam[0], trap: !fam[1], p: t.p, h: t.h, ht: t.gh, q: t.q, widths: [], stock: [] }; SIZES.tb.push(o); }
+                t.widths.forEach(function (w) { if (o.widths.indexOf(w) < 0) { o.widths.push(w); } });
+                t.belts.forEach(function (z) { if (o.stock.indexOf(z) < 0) { o.stock.push(z); } });
+            });
+            SIZES.tb.forEach(function (o) { o.widths.sort(function (a, b) { return a - b; }); o.stock.sort(function (a, b) { return a - b; }); });
+        }
+        if (CHD) {
+            var F = CHD.fields, ix = function (k) { return F.indexOf(k); }, ANSI = { '06C': 35, '08A': 40, '10A': 50, '12A': 60, '16A': 80, '20A': 100, '24A': 120, '28A': 140, '32A': 160, '40A': 200, '48A': 240 };
+            CHD.chains.forEach(function (c) {
+                if (c[ix('n')] !== 1 || 'DE'.indexOf(c[ix('t')]) < 0) { return; }
+                var nm = String(c[ix('no')]).replace(/\s*-\s*1$/, ''), o = { id: 'ch-' + nm, kind: 'ch', name: nm + (ANSI[nm] ? ', ANSI ' + ANSI[nm] : /^08\d$/.test(nm) ? ', light' : ''),
+                    group: c[ix('t')] === 'D' ? 'ISO 606, B series' : 'ISO 606, A series', p: c[ix('p')], rd: c[ix('d3')], g: c[ix('g')], q: c[ix('q')] };
+                if (!BYID[o.id]) { BYID[o.id] = o; SIZES.ch.push(o); }
+            });
+        }
+        if (VBD) {
+            VBD.types.forEach(function (t) {
+                var b = t.belt || {}, narrow = /SP|V/.test(t.sec), bk = b.bw && b.bo ? (b.bo - b.bw) / (2 * TAN20) : (narrow ? 0.22 : 0.35) * (b.h || 8);
+                var o = { id: 'vb-' + t.id, kind: 'vb', name: t.sec, group: t.group, h: b.h || 8, back: bk, top: t.fam === 'iso' && t.groove ? t.groove.b : bk, q: t.q, stock: t.lengths || [] };
+                BYID[o.id] = o; SIZES.vb.push(o);
+            });
+        }
+    })();
+    function szOpts() {
+        var el = $('inSz'), list = SIZES[S.kind] || [], groups = [];
+        list.forEach(function (o) { if (groups.indexOf(o.group) < 0) { groups.push(o.group); } });
+        el.innerHTML = groups.map(function (g) { return '<optgroup label="' + esc(g) + '">' + list.filter(function (o) { return o.group === g; }).map(function (o) { return '<option value="' + esc(o.id) + '">' + esc(o.name) + '</option>'; }).join('') + '</optgroup>'; }).join('')
+            + '<option value="other">Other: give its sizes</option>';
+    }
+    function gridOpts() { $('inGrid').innerHTML = GRID[S.u === 'imp' ? 'imp' : 'si'].map(function (g, i) { return '<option value="' + i + '">' + esc(g[1]) + '</option>'; }).join(''); $('inGrid').value = String(S.gi); }
+    function gridMM() { var g = GRID[S.u === 'imp' ? 'imp' : 'si'][S.gi]; return g ? g[0] : 0; }
+
+    function plainKind() { return S.kind === 'pl' || S.kind === 'vb'; }
+    function isPlain(r) { return plainKind() || (S.kind === 'tb' && r.w === 'p'); }
+    function sizeHead() {
+        var od = S.dm === 'od', anyP = S.rows.some(isPlain), anyOut = S.rows.some(function (r) { return r.out; });
+        if (S.kind === 'ch') { return 'Teeth'; }
+        if (S.kind === 'tb') { return anyP ? 'Teeth, or idler ' + (od ? 'outside' : 'pitch') + ' Ø' : 'Teeth'; }
+        if (S.kind === 'vb') { return anyOut ? 'Datum Ø, or idler ' + (od ? 'outside' : 'pitch') + ' Ø' : 'Datum Ø'; }
+        return od ? 'Outside Ø' : 'Pitch Ø';
+    }
+    function COLS() {
+        var c = [{ k: 'x', type: 'len', head: 'X', min: -1e6, max: 1e6 }, { k: 'y', type: 'len', head: 'Y', min: -1e6, max: 1e6 }];
+        if (S.kind === 'tb') { c.push({ k: 'w', type: 'select', str: true, head: 'Wheel', opts: [['t', 'Toothed pulley'], ['p', 'Plain idler']] }); }
+        c.push({ k: 'z', type: 'num', head: sizeHead, min: 1, max: 1e5, kindOf: function (r) { return isPlain(r) ? 'len' : null; }, decOf: function (r) { return isPlain(r) ? SU.lenDec() + 1 : 0; } });
+        c.push({ k: 'out', type: 'check', head: 'Outside the loop' }, { k: 'take', type: 'num', head: 'Power taken, %', min: 0, max: 100, dec: 2 });
+        return c;
+    }
+    var S = C.load(KEY, DEF, fromQuery);
+    if (['tb', 'ch', 'pl', 'vb'].indexOf(S.kind) < 0) { S.kind = 'tb'; }
+    szOpts(); gridOpts();
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    if (S.kind !== 'pl' && !(BYID[S.sz] && BYID[S.sz].kind === S.kind) && S.sz !== 'other') { S.sz = DEFSZ[S.kind]; }
+    if (S.kind === 'pl') { S.sz = 'other'; }
+    if (!(S.nb >= 1)) { S.nb = 1; } S.nb = Math.round(S.nb);
+    if (typeof S.own !== 'string') { S.own = ''; }
+    if (S.sl !== null && !fin(S.sl)) { S.sl = null; }
+    S.rows = SU.validRows(S.rows, COLS(), ROWS, 2, 12);
+    S.rows.forEach(function (r) { if (r.w !== 'p') { r.w = 't'; } if (!isPlain(r)) { r.z = Math.min(1000, Math.max(6, Math.round(r.z))); } });
+    applySize();
+    C.save(KEY, S);
+
+    /* ── The size picked ── */
+    function SZ() { var z = BYID[S.sz]; return S.kind !== 'pl' && z && z.kind === S.kind ? z : null; }
+    function applySize() { var z = SZ(); if (z && z.p) { S.p = z.p; } }
+    function pitch() { var z = SZ(); return z && z.p ? z.p : S.p; }
+    function pld() { var u = byPitch(PLD, pitch()); return u === null ? NaN : u; }
+    /* the whole thickness of the belt (a V-belt's height, a chain's plate height) */
+    function thick() { var z = SZ(); if (S.kind === 'ch') { return z ? z.g : 0.93 * S.p; } return z && z.h ? z.h : S.t; }
+    /* the back of the belt to its pitch line, from the size, given, or about right for the pitch */
+    function back() {
+        var z = SZ();
+        if (S.kind === 'tb') { if (z) { return Math.max(0.1, z.h - z.ht - (fin(pld()) ? pld() : 0)); } return S.bk !== null && fin(S.bk) ? S.bk : (byPitch(BACK, S.p) || 0.22 * S.p); }
+        if (S.kind === 'vb') { if (z) { return z.back; } return S.bk !== null && fin(S.bk) ? S.bk : 2.5; }
+        return thick() / 2;
+    }
+    /* the faces of the belt from its pitch line: its back (outside the loop) and its teeth or inner face */
+    function envOut() { return S.kind === 'tb' || S.kind === 'vb' ? back() : thick() / 2; }
+    function envIn() { return S.kind === 'tb' || S.kind === 'vb' ? Math.max(0, thick() - back()) : thick() / 2; }
+    function rollerD() {
+        var z = SZ(); if (z && z.rd) { return z.rd; }
+        if (S.rd !== null && fin(S.rd)) { return S.rd; }
+        var CD = window.CHAIN_DATA, best = null;
+        if (CD) { CD.chains.forEach(function (c) { if (best === null && c[3] === 1 && Math.abs(c[2] - S.p) < 0.01 && 'AED'.indexOf(c[0]) >= 0) { best = c[CD.fields.indexOf('d3')]; } }); }
+        return best || 0.62 * S.p;
+    }
+    function toothH() { var z = SZ(); if (z && z.ht) { return z.ht; } var h = thick() - back() - (fin(pld()) ? pld() : 0); return h > 0.1 ? h : 0.45 * pitch(); }
+
+    function L(mm, d) { return SU.len(mm, d); }
+    function lu() { return C.unit('len'); }
+    function q(k, v, d) { return fin(v) ? num(C.fromSI(k, v), d === undefined ? C.dec(k) : d) : '–'; }
+    function n3(v, d) { var dd = d === undefined ? 3 : d; return fin(v) ? num(Math.abs(v) < 0.5 * Math.pow(10, -dd) ? 0 : v, dd) : '–'; }
+    function plainNum(v, d) { return fin(v) ? String(+v.toFixed(d)) : ''; }
+    function mvOpts() { $('inMv').innerHTML = S.rows.map(function (r, i) { return '<option value="' + (i + 1) + '">Wheel ' + (i + 1) + '</option>'; }).join(''); if (S.mv > S.rows.length) { S.mv = S.rows.length; } $('inMv').value = String(S.mv); }
+    function build() {
+        SU.count($('inNw'), 2, 12, S.rows.length);
+        SU.table({ el: $('whTable'), rows: S.rows, cols: COLS(), prefix: 'mw', rowLabel: function (i) { return String(i + 1); }, rowName: function (i) { return 'Wheel ' + (i + 1); },
+            changed: function (k, i) {
+                var r = S.rows[i];
+                if (k === 'w') { r.z = r.w === 'p' ? Math.round(r.z * pitch() / Math.PI) : Math.min(1000, Math.max(6, Math.round(r.z * Math.PI / pitch()))); build(); }   /* teeth to a like diameter and back */
+                else if (k === 'out') { build(); }
+                else if (k === 'z' && !isPlain(r)) { r.z = Math.round(r.z); }
+                changed();
+            } });
+        mvOpts();
+    }
+    $('inNw').addEventListener('change', function () {
+        var n = +this.value, last = S.rows[S.rows.length - 1];
+        while (S.rows.length < n) { S.rows.push({ x: last.x + 150, y: last.y, z: last.z, w: last.w, out: false, take: 0 }); last = S.rows[S.rows.length - 1]; }
+        S.rows.length = n; build(); changed();
+    });
+    $('inMv').addEventListener('change', function () { S.mv = +this.value; changed(); });
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    var lastKind = S.kind;
+    function srcOpts() {
+        var z = SZ(), o = [];
+        if (S.kind === 'ch') { o.push(['e', 'Even numbers of links, no offset link'], ['n', 'Any whole number of links']); }
+        else if (S.kind === 'tb') { if (z) { o.push(['std', 'The standard lengths of ' + z.name + ' belts']); } o.push(['n', 'Any whole number of teeth']); }
+        else if (S.kind === 'vb' && z) { o.push(['std', 'The standard lengths of ' + z.name + ' belts']); }
+        o.push(['own', 'Lengths I give']);
+        return o;
+    }
+    function after(k) {
+        if (k === 'kind') {
+            /* keep the wheels about the same size: teeth to pitch diameters and back */
+            var oldP = pitch(), wasKind = lastKind, was = wasKind === 'pl' || wasKind === 'vb';
+            S.sz = DEFSZ[S.kind]; szOpts(); applySize();
+            var now = plainKind();
+            S.rows.forEach(function (r) {
+                var plainNow = now || r.w === 'p' && S.kind === 'tb', plainWas = was || r.w === 'p' && wasKind === 'tb';
+                if (!plainWas && plainNow) { r.z = Math.round(wasKind === 'ch' ? oldP / Math.sin(Math.PI / r.z) : r.z * oldP / Math.PI); }
+                else if (plainWas && !plainNow) { r.z = Math.min(1000, Math.max(6, Math.round(Math.PI * r.z / pitch()))); }
+            });
+            lastKind = S.kind; S.src = srcOpts()[0][0]; S.sl = null;
+        }
+        if (k === 'sz') { applySize(); S.src = srcOpts()[0][0]; S.sl = null; }
+        if (k === 'u' || k === 'kind' || k === 'dm' || k === 'sz') { C.units = S.u; gridOpts(); U.fill(S); build(); }
+    }
+    U.bind(S, changed, after);
+    $('inSrc').addEventListener('change', function () { S.src = this.value; S.sl = null; changed(); });
+    $('inSl2').addEventListener('change', function () { S.sl = this.value === '' ? null : +this.value; changed(); });
+    $('inOwn').addEventListener('input', function () { S.own = this.value.slice(0, 2000); S.sl = null; changed(); });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#multiple-pulley-drive'; }
+    C.fold(['inPitch', 'inRd', 'inT', 'inBk'], { title: 'Sizes used' });
+    C.shareButtons(shareLink);
+
+    /* ── Geometry ── */
+    /* the pitch diameter of each wheel: the diameter of the belt's pitch line round it */
+    function dia(r) {
+        if (S.kind === 'ch') { return pitch() / Math.sin(Math.PI / r.z); }
+        if (S.kind === 'tb' && r.w !== 'p') { return r.z * pitch() / Math.PI; }
+        if (S.dm !== 'od') { return r.z; }
+        if (S.kind === 'pl') { return r.z + S.t; }                                    /* a flat belt: half its thickness each side */
+        if (S.kind === 'vb' && !r.out) { return r.z; }                                 /* a grooved V-belt pulley: always its datum diameter */
+        return r.z + 2 * back();                                                        /* a plain wheel on the back of the belt */
+    }
+    /* the outside diameter of the wheel itself */
+    function odOf(r, d) {
+        if (S.kind === 'ch') { return d + pitch() * (1.125 - 0.8 / r.z) - rollerD(); }   /* the mean tip diameter of ISO 606 */
+        if (S.kind === 'tb' && r.w !== 'p') { var u = pld(); return fin(u) ? d - 2 * u : NaN; }
+        if (S.dm === 'od') { return S.kind === 'vb' && !r.out ? NaN : r.z; }
+        if (S.kind === 'pl') { return d - S.t; }
+        if (S.kind === 'vb' && !r.out) { return NaN; }
+        return d - 2 * back();
+    }
+    /* the rim of the wheel for the clearances: its outside, or for a grooved V-belt pulley the top of its groove */
+    function rimOf(r, d) {
+        var od = odOf(r, d);
+        if (fin(od)) { return od / 2; }
+        var z = SZ(); return d / 2 + (S.kind === 'vb' ? (z ? z.top : back()) : 0);
+    }
+    /* the path: for each strand from wheel i to the next, the unit normal n with the touch points c + ρ n, ρ the radius signed + inside the
+       loop (turning clockwise with wheel 1) and − outside; the belt leaves along (n_y, −n_x); n points out of the loop */
+    function path(W) {
+        var m = W.length, st = [], ok = true;
+        for (var i = 0; i < m; i++) {
+            var a = W[i], b = W[(i + 1) % m], dx = b.x - a.x, dy = b.y - a.y, Lc = Math.hypot(dx, dy), k = a.rho - b.rho;
+            if (!(Lc > 1e-9) || Math.abs(k) > Lc) { st.push(null); ok = false; continue; }
+            var ux = dx / Lc, uy = dy / Lc, c = k / Lc, sn = Math.sqrt(Math.max(0, 1 - c * c)), best = null;
+            [1, -1].forEach(function (sg) {
+                var nx = c * ux - sg * sn * uy, ny = c * uy + sg * sn * ux, P = [a.x + a.rho * nx, a.y + a.rho * ny], Q = [b.x + b.rho * nx, b.y + b.rho * ny], tx = Q[0] - P[0], ty = Q[1] - P[1];
+                if (tx * ny - ty * nx > 0) { best = { n: [nx, ny], P: P, Q: Q, len: Math.hypot(tx, ty), t: [tx, ty] }; }
+            });
+            if (!best) { ok = false; }
+            st.push(best); if (best) { var tl = best.len || 1; best.t = [best.t[0] / tl, best.t[1] / tl]; best.c = Lc; }
+        }
+        var wraps = [];
+        for (var j = 0; j < m; j++) {
+            var sin = st[(j - 1 + m) % m], sout = st[j];
+            if (!sin || !sout) { wraps.push(NaN); continue; }
+            var ti = Math.atan2(sin.n[1], sin.n[0]), to = Math.atan2(sout.n[1], sout.n[0]), w = W[j].rho > 0 ? ti - to : to - ti;
+            w = ((w % T2) + T2) % T2; wraps.push(w);
+        }
+        var Lt = 0; st.forEach(function (s) { Lt += s ? s.len : NaN; }); wraps.forEach(function (w, j) { Lt += Math.abs(W[j].rho) * w; });
+        return { st: st, wraps: wraps, L: Lt, ok: ok };
+    }
+    function wheels(rows) { return rows.map(function (r) { var d = dia(r); return { x: r.x, y: r.y, d: d, rho: (r.out ? -1 : 1) * d / 2, z: r.z, take: r.take, out: r.out }; }); }
+    /* the points of the arc of wrap on wheel j, from where the belt arrives to where it leaves */
+    function arcPts(W, Pth, j, step) {
+        var m = W.length, sin = Pth.st[(j - 1 + m) % m], w = W[j], wr = Pth.wraps[j], out = [];
+        if (!sin || !fin(wr)) { return out; }
+        var a0 = Math.atan2(sin.n[1], sin.n[0]), sg = w.rho > 0 ? -1 : 1, n = Math.max(2, Math.ceil(wr / (step || 0.1)));
+        for (var k = 0; k <= n; k++) { var a = a0 + sg * wr * k / n; out.push([w.x + w.rho * Math.cos(a), w.y + w.rho * Math.sin(a), Math.cos(a), Math.sin(a)]); }
+        return out;
+    }
+    /* the strands cross: the belt runs over itself. Neighbouring strands are checked too: round a wheel on the wrong side they
+       cross beyond it, as a figure of eight. Returns the two strands, or null */
+    function crosses(st) {
+        function ccw(A, B, Cc) { return (Cc[1] - A[1]) * (B[0] - A[0]) - (B[1] - A[1]) * (Cc[0] - A[0]); }
+        for (var i = 0; i < st.length; i++) { for (var j = i + 1; j < st.length; j++) {
+            var a = st[i], b = st[j]; if (!a || !b) { continue; }
+            var d1 = ccw(a.P, a.Q, b.P), d2 = ccw(a.P, a.Q, b.Q), d3 = ccw(b.P, b.Q, a.P), d4 = ccw(b.P, b.Q, a.Q), tol = 1e-9 * (a.len * a.len + b.len * b.len + 1);
+            if (d1 * d2 < -tol && d3 * d4 < -tol) { return [i, j]; }
+        } }
+        return null;
+    }
+    /* the gap from each wheel's rim to the nearest face of the belt where the belt does not run round that wheel */
+    function clearances(W, Pth, rims) {
+        var m = W.length, eo = envOut(), ei = envIn(), segs = [];
+        Pth.st.forEach(function (st, i) { if (st) { segs.push({ a: st.P, b: st.Q, n: st.n, own: [i, (i + 1) % m], what: 'the strand from wheel ' + (i + 1) + ' to wheel ' + ((i + 1) % m + 1) }); } });
+        for (var j = 0; j < m; j++) {
+            var pts = arcPts(W, Pth, j, 0.08);
+            for (var k = 1; k < pts.length; k++) { segs.push({ a: pts[k - 1], b: pts[k], n: [pts[k][2], pts[k][3]], own: [j], what: 'the belt round wheel ' + (j + 1) }); }
+        }
+        return W.map(function (w, k) {
+            var best = null;
+            segs.forEach(function (sg) {
+                if (sg.own.indexOf(k) >= 0) { return; }
+                var dx = sg.b[0] - sg.a[0], dy = sg.b[1] - sg.a[1], l2 = dx * dx + dy * dy, t = l2 > 0 ? Math.max(0, Math.min(1, ((w.x - sg.a[0]) * dx + (w.y - sg.a[1]) * dy) / l2)) : 0;
+                var px = sg.a[0] + t * dx, py = sg.a[1] + t * dy, d = Math.hypot(w.x - px, w.y - py), side = (w.x - px) * sg.n[0] + (w.y - py) * sg.n[1];
+                var gap = d - rims[k] - (side > 0 ? eo : ei);
+                if (!best || gap < best.gap) { best = { gap: gap, what: sg.what, at: [px, py] }; }
+            });
+            return best || { gap: NaN, what: '', at: null };
+        });
+    }
+    /* the move of the tensioner along its line that gives a length wanted: the nearest one to where it is */
+    function solveMove(want, Lcur) {
+        var k = S.mv - 1, ar = S.ang * RAD, ux = Math.cos(ar), uy = Math.sin(ar), r0 = S.rows[k];
+        if (!r0 || !fin(want)) { return null; }
+        function f(t) { var R = S.rows.map(function (r, j) { return j === k ? { x: r.x + t * ux, y: r.y + t * uy, z: r.z, w: r.w, out: r.out, take: r.take } : r; }), p2 = path(wheels(R)); return p2.ok ? p2.L - want : NaN; }
+        var f0 = f(0);
+        if (fin(f0) && Math.abs(f0) < 1e-9) { return { t: 0, x: r0.x, y: r0.y }; }
+        var step = Math.max(100, Lcur) / 200, lo = null, hi = null, flo = NaN, prev = [f0, f0];
+        for (var s = 1; s <= 400 && lo === null; s++) {
+            for (var di = 0; di < 2 && lo === null; di++) {
+                var dir = di ? -1 : 1, t = dir * s * step, ft = f(t), fp = prev[di];
+                if (fin(ft) && fin(fp) && ft * fp <= 0) { lo = dir * (s - 1) * step; hi = t; flo = fp; }
+                prev[di] = ft;
+            }
+        }
+        if (lo === null) { return null; }
+        for (var it = 0; it < 60; it++) { var mid = (lo + hi) / 2, fm = f(mid); if (!fin(fm)) { break; } if (fm * flo <= 0) { hi = mid; } else { lo = mid; flo = fm; } }
+        var tt = (lo + hi) / 2; return { t: tt, x: r0.x + tt * ux, y: r0.y + tt * uy };
+    }
+
+    /* ── Stock lengths ── */
+    function desig(z, n) { return z.trap ? Math.round(n * z.p / 2.54) + z.name : z.name + '-' + Math.round(n * z.p); }
+    function ownList() { return (S.own || '').split(/[\s,;]+/).map(function (t) { return C.toSI('len', parseFloat(t)); }).filter(function (v) { return fin(v) && v > 0; }); }
+    function stockAround(Lc) {
+        var p = pitch(), z = SZ(), list = [];
+        if ((S.src === 'n' || S.src === 'e') && S.kind !== 'pl') {
+            var stp = S.src === 'e' ? 2 : 1, lo = Math.floor(Lc / p / stp + 1e-9) * stp;
+            [lo - stp, lo, lo + stp, lo + 2 * stp].forEach(function (n) { if (n >= 4) { list.push({ L: n * p, n: n, name: n + (S.kind === 'ch' ? ' links' : ' teeth') }); } });
+        } else if (S.src === 'std' && z && z.stock) {
+            if (S.kind === 'tb') { z.stock.forEach(function (n) { list.push({ L: n * p, n: n, name: desig(z, n) }); }); }
+            else { z.stock.forEach(function (s) { list.push({ L: s[1], n: null, name: z.name + ' ' + s[0] }); }); }
+        } else {
+            ownList().forEach(function (v) { var n = S.kind === 'pl' ? null : v / p; list.push({ L: v, n: n !== null && Math.abs(n - Math.round(n)) < 1e-6 ? Math.round(n) : n, name: L(v) + NB + lu() }); });
+        }
+        list.sort(function (a, b) { return a.L - b.L; });
+        list = list.filter(function (x, i) { return i === 0 || Math.abs(x.L - list[i - 1].L) > 1e-6; });
+        var below = list.filter(function (x) { return x.L <= Lc + 1e-6; }).slice(-2), above = list.filter(function (x) { return x.L > Lc + 1e-6; }).slice(0, 2);
+        return below.concat(above);
+    }
+    function fitDef(Ls) { return S.kind === 'tb' ? 2 * Math.ceil(4.5 * toothH()) : S.kind === 'ch' ? pitch() : S.kind === 'vb' ? 0.03 * Ls : 0.01 * Ls; }
+    function stDef() { return { tb: 1, ch: 2, vb: 4, pl: 3 }[S.kind]; }
+
+    var X = null, VIEW = null, DRAG = null, FOCUSW = null, HOVERW = null;
+    function render() {
+        var pl = plainKind(), anyP = S.rows.some(isPlain), anyOut = S.rows.some(function (r) { return r.out; }), z = SZ();
+        /* the rows that apply to this belt or chain, filled from its size when it has one */
+        $('szRow').hidden = S.kind === 'pl';
+        $('pitchRow').hidden = pl;
+        $('rdRow').hidden = S.kind !== 'ch';
+        $('tRow').hidden = S.kind === 'ch';
+        $('dmRow').hidden = !(S.kind === 'pl' || (S.kind === 'vb' && anyOut) || (S.kind === 'tb' && anyP));
+        $('bkRow').hidden = !((S.kind === 'tb' && anyP) || (S.kind === 'vb' && anyOut));
+        sizeFields(z);
+        $('inKindHint').textContent = { tb: 'Toothed pulleys are sized by their teeth. Plain idlers can run on the back of the belt', ch: 'Sprockets are sized by their teeth', pl: 'Plain pulleys, by pitch or outside diameter', vb: 'Grooved pulleys by their datum diameter. Flat idlers can run on the back of the belt' }[S.kind];
+        $('inSzHint').textContent = z ? { tb: 'Sets its pitch, thickness and back of the belt', ch: 'Sets its pitch and roller', vb: 'Sets its height and the back of the belt' }[S.kind] : 'Give the sizes below';
+        $('inDmHint').textContent = S.kind === 'pl' ? 'The pitch diameter is the outside diameter plus the belt thickness' : S.kind === 'vb' ? 'For the flat idlers on the back of the belt. Grooved pulleys are always by their datum diameter' : 'For the plain idlers on the back of the belt';
+        $('inTLabel').textContent = S.kind === 'vb' ? 'Belt height' : 'Belt thickness';
+        $('inTHint').textContent = S.kind === 'pl' ? (S.dm === 'od' ? 'Its pitch line runs at mid thickness, so it adds to the outside diameter' : 'Its pitch line runs at mid thickness. Used for the outside diameters in the results')
+            : z ? (S.kind === 'vb' ? 'From the section' : 'From the belt, over its teeth') : (S.kind === 'vb' ? 'For the clearances and the mass' : 'Over its teeth. For the clearances and the mass');
+        $('inBkHint').textContent = z ? 'From the ' + (S.kind === 'vb' ? 'section' : 'belt') : S.kind === 'tb' ? 'About this at this pitch' : 'About 1.7 mm for SPZ, 2.3 SPA, 3.2 SPB, 4.1 SPC sections';
+        if (!z) { $('inBk').placeholder = 'Auto ' + (S.kind === 'tb' ? L(byPitch(BACK, S.p) || 0.22 * S.p, S.u === 'imp' ? 3 : 1) : L(2.5, S.u === 'imp' ? 3 : 1)); }
+        $('inRdHint').textContent = z ? 'From the chain' : 'About this at this pitch'; if (!z) { $('inRd').placeholder = 'Auto ' + L(rollerD(), S.u === 'imp' ? 3 : 2); }
+        $('npRow').hidden = S.lm !== 'n' || pl; $('lwRow').hidden = S.lm !== 'L' && !(S.lm === 'n' && pl);
+        if (pl && S.lm === 'n') { S.lm = 'L'; U.fill(S); }
+        var err = [], warn = [], W = wheels(S.rows), Pth = path(W);
+        for (var i = 0; i < W.length; i++) { for (var j = i + 1; j < W.length; j++) { if (Math.hypot(W[i].x - W[j].x, W[i].y - W[j].y) < (W[i].d + W[j].d) / 2) { err.push('Wheels ' + (i + 1) + ' and ' + (j + 1) + ' overlap.'); } } }
+        if (S.kind === 'tb' && S.rows[0].w === 'p') { err.push('Wheel 1, the driver, must be a toothed pulley.'); }
+        S.rows.forEach(function (r, i) { if (S.kind === 'tb' && r.w === 'p' && !r.out) { err.push('Wheel ' + (i + 1) + ' is a plain idler inside the loop, where it would run on the teeth: tick Outside the loop, or make it a toothed pulley.'); } });
+        if (!Pth.ok && !err.length) { err.push('The belt cannot pass between two neighbouring wheels as set: check the order and the sides.'); }
+        var cx = err.length ? null : crosses(Pth.st), n = W.length;
+        if (cx) {
+            var sn = function (k) { return 'wheel ' + (k + 1) + ' to wheel ' + ((k + 1) % n + 1); };
+            err.push('The belt crosses itself: the strand from ' + sn(cx[0]) + ' runs over the strand from ' + sn(cx[1]) + '. List the wheels in order round the loop, check which sit outside it, or move them so the belt runs clear.');
+        }
+        S.rows.forEach(function (r, i) { if (!err.length && S.kind === 'tb' && r.w !== 'p' && r.out) { warn.push('Wheel ' + (i + 1) + ' is a toothed pulley on the back of the belt: it needs a belt with teeth on both sides.'); } });
+        /* the move of one wheel for the length wanted */
+        var mv = null;
+        if (!err.length && S.lm !== 'none') {
+            var want = S.lm === 'L' || pl ? S.Lw : (fin(S.Np) ? S.Np : Math.round(Pth.L / pitch())) * pitch(), sm = solveMove(want, Pth.L);
+            if (sm) { mv = { t: sm.t, x: sm.x, y: sm.y, want: want }; } else { warn.push('No move of wheel ' + S.mv + ' along ' + n3(S.ang, 1) + '° gives the length wanted.'); }
+        }
+        /* speeds and loads */
+        var d1 = W[0].d, v = d1 / 2000 * S.n1 * Math.PI / 30, Fe = v > 0 ? S.P * 1000 / v : NaN, tsum = S.rows.slice(1).reduce(function (a, r) { return a + r.take; }, 0);
+        if (Math.abs(tsum - 100) > 0.01 && S.P > 0) { warn.push('The power taken by the driven wheels adds to ' + n3(tsum, 1) + ' % of the power, not 100 %. The tensions follow the shares as given.'); }
+        if (W[0].out) { warn.push('Wheel 1, the driver, is set outside the loop. It then turns the other way.'); }
+        var Tn = [], Tcur = S.slack / 100 * Fe;
+        for (var j2 = 0; j2 < W.length; j2++) { if (j2 > 0) { Tcur += Fe * S.rows[j2].take / 100; } Tn.push(Tcur); }        /* the strand leaving wheel j */
+        var res = W.map(function (w, j) {
+            var sin = Pth.st[(j - 1 + W.length) % W.length], sout = Pth.st[j], Tin = Tn[(j - 1 + W.length) % W.length], Tout = Tn[j], F = NaN, ang = NaN;
+            if (sin && sout && fin(Tin)) { var fx = -sin.t[0] * Tin + sout.t[0] * Tout, fy = -sin.t[1] * Tin + sout.t[1] * Tout; F = Math.hypot(fx, fy); ang = Math.atan2(fy, fx) * 180 / Math.PI; }
+            var wr = Pth.wraps[j];
+            return { d: w.d, od: odOf(S.rows[j], w.d), n: S.n1 * d1 / w.d * (w.out ? -1 : 1), wrap: wr, mesh: isPlain(S.rows[j]) ? NaN : Math.floor(w.z * wr / T2 + 1e-9), F: F, ang: ang, c: sout ? sout.c : NaN, s: sout ? sout.len : NaN };
+        });
+        var rims = S.rows.map(function (r, j) { return rimOf(r, W[j].d); }), clr = err.length ? [] : clearances(W, Pth, rims);
+        if (!err.length) {
+            res.forEach(function (r, j) {
+                if (fin(r.wrap) && r.wrap < 20 * Math.PI / 180) { warn.push('The belt barely touches wheel ' + (j + 1) + ' (' + n3(r.wrap * 180 / Math.PI, 1) + '°).'); }
+                if (!pl && fin(r.mesh) && r.mesh < (S.kind === 'ch' ? 3 : 6) && j === 0) { warn.push('The driver has only ' + r.mesh + ' teeth in mesh. ' + (S.kind === 'ch' ? 'Three' : 'Six') + ' or more are wanted.'); }
+            });
+            clr.forEach(function (c, j) {
+                if (!fin(c.gap)) { return; }
+                if (c.gap < 0) { warn.push('The belt runs into wheel ' + (j + 1) + ': ' + c.what + ' overlaps its rim by ' + L(-c.gap, S.u === 'imp' ? 3 : 1) + NB + lu() + '.'); }
+                else if (c.gap < 2) { warn.push('The belt clears wheel ' + (j + 1) + ' by only ' + L(c.gap, S.u === 'imp' ? 3 : 1) + NB + lu() + ' (' + c.what + ').'); }
+            });
+        }
+        X = { W: W, P: Pth, res: res, Fe: Fe, v: v, T: Tn, mv: mv, err: err.length > 0, clr: clr, rims: rims, tr: null };
+        $('status').className = 'badge ' + (err.length ? 'text-bg-danger' : warn.length ? 'text-bg-warning' : 'text-bg-success');
+        $('status').textContent = err.length ? 'Check the layout' : warn.length ? 'Passes, with notes' : 'Passes';
+        var Np = pl ? NaN : Pth.L / pitch();
+        $('placeName').textContent = W.length + ' wheels, ' + (z ? z.name.replace(/,.*$/, '') + ' ' : '') + { tb: 'toothed belt', ch: 'roller chain', pl: 'flat belt', vb: 'V-belt' }[S.kind];
+        $('placeSub').textContent = pl ? '' : 'Pitch ' + L(pitch()) + NB + lu();
+        var F = err.length ? [] : [['Length', L(Pth.L) + NB + lu(), pl ? 'Along the pitch line' : n3(Np, 2) + ' pitches'],
+            ['Belt speed', q('speed', v) + NB + C.unit('speed'), 'Pull ' + q('force', Fe) + NB + C.unit('force')],
+            ['Wrap on the driver', n3(res[0].wrap * 180 / Math.PI, 1) + '°', pl ? '' : res[0].mesh + ' teeth in mesh'],
+            mv ? ['Move wheel ' + S.mv + ' by', L(mv.t) + NB + lu(), 'To ' + L(mv.x) + ', ' + L(mv.y) + ' for ' + (pl || S.lm === 'L' ? L(mv.want) + NB + lu() : n3(mv.want / pitch(), 0) + ' pitches')]
+                : ['Most heavily loaded shaft', q('force', Math.max.apply(null, res.map(function (r) { return fin(r.F) ? r.F : 0; }))) + NB + C.unit('force'), 'Wheel ' + (1 + res.reduce(function (a, r, j) { return fin(r.F) && r.F > res[a].F ? j : a; }, 0))]];
+        $('facts').className = 'sm-facts sm-4';
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = err.concat(warn).join(' ');
+        $('barPlace').textContent = W.length + ' wheels'; $('barValue').textContent = err.length ? 'Check the layout' : 'L ' + L(Pth.L) + NB + lu() + (pl ? '' : ' · ' + n3(Np, 1) + ' pitches');
+        $('calcBar').hidden = false;
+        tables(err); tension(err); stock(err); figure(); sizeFigure();
+    }
+    /* the size fields: filled from the size and locked, or the reader's own */
+    function sizeFields(z) {
+        var imp = S.u === 'imp';
+        function put(id, k, mm, lock) {
+            var el = $(id);
+            if (lock) { el.disabled = true; el.value = plainNum(C.fromSI('len', mm), imp ? 4 : 3); el.classList.remove('is-invalid'); }
+            else if (el.disabled) { el.disabled = false; el.value = S[k] === null || S[k] === undefined ? '' : plainNum(C.fromSI('len', S[k]), imp ? 4 : 3); }
+        }
+        put('inPitch', 'p', z && z.p, !!(z && z.p));
+        put('inRd', 'rd', z && z.rd, !!(z && z.rd));
+        put('inT', 't', z && (S.kind === 'ch' ? z.g : z.h), !!(z && S.kind !== 'ch'));
+        put('inBk', 'bk', back(), !!z);
+    }
+    function tables(err) {
+        var res = X.res, u = lu(), pl = plainKind();
+        if (err.length) { $('resTable').innerHTML = ''; $('totTable').innerHTML = ''; return; }
+        $('resTable').innerHTML = '<thead><tr><th>Wheel</th><th class="text-end">Pitch Ø, ' + esc(u) + '</th><th class="text-end">Outside Ø, ' + esc(u) + '</th><th class="text-end">Speed, rpm</th><th class="text-end">Wrap</th>' + (pl ? '' : '<th class="text-end">Teeth in mesh</th>')
+            + '<th class="text-end">Shaft load, ' + esc(C.unit('force')) + '</th><th class="text-end">Its direction</th><th class="text-end">Centres to the next, ' + esc(u) + '</th><th class="text-end">Strand to the next, ' + esc(u) + '</th><th class="text-end">Belt clearance, ' + esc(u) + '</th></tr></thead><tbody>'
+            + res.map(function (r, j) {
+                var c = X.clr[j], cg = c && fin(c.gap) ? '<span' + (c.gap < 0 ? ' class="sm-fail"' : '') + ' title="' + esc('To ' + c.what) + '">' + L(c.gap, S.u === 'imp' ? 3 : 1) + '</span>' : '–';
+                return '<tr><th scope="row">' + (j + 1) + (j === 0 ? ', driver' : S.rows[j].out ? ', outside' : '') + '</th><td class="calc-num text-end">' + L(r.d) + '</td><td class="calc-num text-end">' + (fin(r.od) ? L(r.od) : '–') + '</td><td class="calc-num text-end">' + num(r.n, 1) + '</td><td class="calc-num text-end">' + n3(r.wrap * 180 / Math.PI, 1) + '°</td>'
+                    + (pl ? '' : '<td class="calc-num text-end">' + (fin(r.mesh) ? r.mesh : '–') + '</td>') + '<td class="calc-num text-end">' + q('force', r.F) + '</td><td class="calc-num text-end">' + n3(r.ang, 1) + '°</td><td class="calc-num text-end">' + L(r.c) + '</td><td class="calc-num text-end">' + L(r.s) + '</td><td class="calc-num text-end">' + cg + '</td></tr>';
+            }).join('') + '</tbody><caption class="small">The pitch diameter is to the belt\'s pitch line (the chain\'s roller centres). The outside diameter is of the wheel itself: '
+            + { tb: 'a toothed pulley is smaller than its pitch diameter by twice the pitch line differential' + (!fin(pld()) ? ' (not known for this pitch)' : ', ' + L(pld()) + NB + u + ' at this pitch'), ch: 'for a sprocket, the mean tip diameter of ISO 606', pl: 'a flat pulley is smaller by the belt thickness', vb: 'a grooved pulley is given by its datum diameter, so its outside is not shown' }[S.kind]
+            + '. Speeds are negative for wheels turning the other way to wheel 1. Shaft load directions are measured from X, anticlockwise. The belt clearance is from the wheel\'s rim to the nearest face of the belt where the belt does not run round it.</caption>';
+        var T = X.T, n = X.W.length;
+        $('totTable').innerHTML = '<tbody>' + [['Length along the pitch line', L(X.P.L) + NB + u], pl ? null : ['Number of pitches', n3(X.P.L / pitch(), 3) + (Math.abs(X.P.L / pitch() - Math.round(X.P.L / pitch())) > 0.01 ? ', not whole' : '')],
+            ['Belt or chain speed', q('speed', X.v) + NB + C.unit('speed')], ['Pull of the driver', q('force', X.Fe) + NB + C.unit('force')],
+            ['Tension leaving the driver, slack side', q('force', T[0]) + NB + C.unit('force')], ['Tension arriving at the driver, tight side', q('force', T[n - 1]) + NB + C.unit('force')]]
+            .filter(function (r) { return r; }).map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="calc-num text-end">' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody>';
+    }
+    /* ── The tension to set, and the frequency of each span; a chain's sag ── */
+    function tension(err) {
+        var ch = S.kind === 'ch', z = SZ();
+        $('tForm').hidden = ch; $('bwRow').hidden = !(S.kind === 'tb' || S.kind === 'pl'); $('nbRow').hidden = S.kind !== 'vb';
+        if (err.length) { $('tLead').textContent = 'Fix the layout first.'; $('spanTable').innerHTML = ''; return; }
+        var W = X.W, res = X.res, n = W.length, fu = C.unit('force');
+        if (ch) {
+            var s0 = res[0].s;
+            $('tLead').textContent = 'A chain is set by the sag of its slack span, the strand leaving the driver, wheel 1 to wheel 2, ' + L(s0, S.u === 'imp' ? 2 : 0) + NB + lu() + ' long.';
+            $('spanTable').innerHTML = '<thead><tr><th>Drive</th><th class="text-end">Sag, share of the span</th><th class="text-end">Sag, ' + esc(lu()) + '</th></tr></thead><tbody>'
+                + [['Most drives', 4], ['Upright drives, centres over 1 m, heavy loads, frequent starts or reversing', 2]].map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td class="calc-num text-end">' + r[1] + ' %</td><td class="calc-num text-end">' + L(s0 * r[1] / 100, S.u === 'imp' ? 2 : 1) + '</td></tr>'; }).join('') + '</tbody>'
+                + '<caption class="small">Measured at the middle of the slack span, square to it, with the chain pushed lightly to one side.</caption>';
+            return;
+        }
+        var nb = S.kind === 'vb' ? Math.max(1, Math.round(S.nb)) : 1;
+        var qAuto = S.kind === 'tb' ? (z ? z.q : 1e-3 * thick()) * S.bw : S.kind === 'pl' ? 1.2e-3 * S.t * S.bw : (z ? z.q : 0.0012 * thick() * thick());
+        var m = S.qm !== null && fin(S.qm) ? S.qm : qAuto, Tc = m * X.v * X.v;
+        var sTL = 0, sL = 0; res.forEach(function (r, j) { if (fin(r.s) && fin(X.T[j])) { sTL += X.T[j] / nb * r.s; sL += r.s; } });
+        var T0a = (sL > 0 ? sTL / sL : 0) + Tc, T0 = S.T0 !== null && fin(S.T0) ? S.T0 : T0a;
+        $('inBwHint').textContent = S.kind === 'tb' && z ? 'Stock widths ' + z.widths.map(function (w) { return L(w, S.u === 'imp' ? 3 : 0); }).join(', ') + NB + lu() + '. For its mass' : 'For its mass';
+        $('inQmHint').textContent = z ? (S.kind === 'vb' ? 'For each belt, from the section' : 'From the belt') : S.kind === 'pl' ? 'At 1.2 g/cm³' : S.kind === 'vb' ? 'For each belt, estimated from its size' : 'Estimated from its size'; $('inQm').placeholder = 'Auto ' + q('qm', qAuto, 4);
+        $('inT0Hint').textContent = 'The mean running tension plus the pull from the belt\'s mass at speed'; $('inT0').placeholder = 'Auto ' + q('force', T0a);
+        $('tLead').textContent = 'Set each belt to ' + q('force', T0) + NB + fu + ' at rest' + (nb > 1 ? ', ' + nb + ' belts side by side' : '') + '. Pluck the middle of a span and measure how fast it rings: the frequencies below are for that tension.';
+        $('spanTable').innerHTML = '<thead><tr><th>Span</th><th class="text-end">Length, ' + esc(lu()) + '</th><th class="text-end">Tension running, ' + esc(fu) + '</th><th class="text-end">Frequency at the tension to set, Hz</th></tr></thead><tbody>'
+            + res.map(function (r, j) {
+                var len = r.s / 1000, f = T0 > 0 && m > 0 && len > 0 ? Math.sqrt(T0 / m) / (2 * len) : NaN;
+                return '<tr><th scope="row">Wheel ' + (j + 1) + ' to ' + ((j + 1) % n + 1) + (j === 0 ? ', slack side' : j === n - 1 ? ', tight side' : '') + '</th><td class="calc-num text-end">' + L(r.s, S.u === 'imp' ? 2 : 1) + '</td><td class="calc-num text-end">' + q('force', X.T[j] / nb + Tc) + '</td><td class="calc-num text-end">' + n3(f, f >= 100 ? 0 : 1) + '</td></tr>';
+            }).join('') + '</tbody><caption class="small">Belt mass ' + q('qm', m, 4) + NB + C.unit('qm') + (nb > 1 ? ' a belt' : '') + '. The pull from the mass at speed, m v², is ' + q('force', Tc) + NB + fu + '. A span that is very short rings too fast to read. Use a longer one.</caption>';
+    }
+    /* ── Stock lengths either side, with the tensioner for each, and its travel for the one picked ── */
+    function Lr(v) { return L(v, S.u === 'imp' ? 3 : 1); }                    /* a length rounded for the stock tables */
+    function stock(err) {
+        var opts = srcOpts();
+        if (!opts.some(function (o) { return o[0] === S.src; })) { S.src = opts[0][0]; }
+        $('inSrc').innerHTML = opts.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[1]) + '</option>'; }).join(''); $('inSrc').value = S.src;
+        $('ownRow').hidden = S.src !== 'own';
+        if (document.activeElement !== $('inOwn')) { $('inOwn').value = S.own || ''; }
+        $('inOwnHint').textContent = 'In ' + lu() + ', separated by commas or spaces';
+        $('inSrcHint').textContent = S.kind === 'ch' ? 'A chain is cut to any number of links. An odd number needs an offset link' : S.kind === 'pl' ? 'Flat belts are joined to any length: give the ones you can get' : '';
+        var Lc = X.P.L, pl = plainKind();
+        if (err.length) { $('stockTable').innerHTML = ''; $('travelTable').innerHTML = ''; $('stockNote').textContent = ''; $('inSl2').innerHTML = ''; return; }
+        var list = stockAround(Lc), wn = 'wheel ' + S.mv, dirT = n3(S.ang, 1) + '°';
+        if (!list.length) {
+            $('stockTable').innerHTML = ''; $('travelTable').innerHTML = ''; $('inSl2').innerHTML = '';
+            $('stockNote').textContent = S.src === 'own' ? 'Give the stock lengths you can get.' : 'No stock lengths near ' + L(Lc) + NB + lu() + ' in the list.';
+            return;
+        }
+        var near = list.reduce(function (a, b) { return Math.abs(b.L - Lc) < Math.abs(a.L - Lc) ? b : a; }, list[0]);
+        list.forEach(function (s) { s.pos = solveMove(s.L, Lc); });
+        var pick = list.filter(function (s) { return S.sl !== null && Math.abs(s.L - S.sl) < 1e-6; })[0] || near;
+        $('inSl2').innerHTML = list.map(function (s) { return '<option value="' + s.L + '">' + esc(s.name + (s.n !== null && fin(s.n) && S.src === 'std' && S.kind === 'tb' ? ', ' + s.n + ' teeth' : '') + ', ' + (s.L >= Lc ? Lr(s.L - Lc) + NB + lu() + ' longer' : Lr(Lc - s.L) + NB + lu() + ' shorter') + (s === near ? ' (nearest)' : '')) + '</option>'; }).join('');
+        $('inSl2').value = String(pick.L);
+        $('stockTable').innerHTML = '<thead><tr><th>Stock</th><th class="text-end">Length, ' + esc(lu()) + '</th>' + (pl ? '' : '<th class="text-end">Pitches</th>') + '<th class="text-end">Against the layout, ' + esc(lu()) + '</th><th class="text-end">Move ' + esc(wn) + ' by, ' + esc(lu()) + '</th><th class="text-end">It then sits at X, Y</th></tr></thead><tbody>'
+            + list.map(function (s) {
+                return '<tr' + (s === pick ? ' class="table-active"' : '') + '><th scope="row">' + esc(s.name) + (s === near ? ' <span class="badge text-bg-primary">Nearest</span>' : '') + '</th><td class="calc-num text-end">' + Lr(s.L) + '</td>' + (pl ? '' : '<td class="calc-num text-end">' + n3(s.L / pitch(), Math.abs(s.L / pitch() - Math.round(s.L / pitch())) < 1e-6 ? 0 : 2) + '</td>')
+                    + '<td class="calc-num text-end">' + (s.L >= Lc ? '+' : '−') + Lr(Math.abs(s.L - Lc)) + '</td><td class="calc-num text-end">' + (s.pos ? Lr(s.pos.t) : 'No fit') + '</td><td class="calc-num text-end">' + (s.pos ? Lr(s.pos.x) + ', ' + Lr(s.pos.y) : '–') + '</td></tr>';
+            }).join('') + '</tbody><caption class="small">' + esc(wn[0].toUpperCase() + wn.slice(1)) + ' moves along ' + esc(dirT) + ' from where it is now. A negative move is the other way. Its position is for the belt as new, before it stretches.</caption>';
+        /* the travel for the one picked: from where the belt goes on, through where it runs new, to where it is fully stretched */
+        var fit = S.fit !== null && fin(S.fit) ? S.fit : fitDef(pick.L), st = S.st !== null && fin(S.st) ? S.st : stDef();
+        $('inFitHint').textContent = { tb: 'About 4.5 tooth heights on the centre distance, from makers\' tables, so twice that along the belt', ch: 'One pitch, to join the ends', vb: '3 % of the length: makers\' tables give about 1.5 % on the centre distance', pl: '1 % of the length' }[S.kind]; $('inFit').placeholder = 'Auto ' + L(fitDef(pick.L), S.u === 'imp' ? 3 : 1);
+        $('inStHint').textContent = 'Of the length. ' + { tb: 'Toothed belts barely stretch, this covers tensioning', ch: 'Chains are worn out at 1.5 to 3 % stretch', vb: 'V-belts stretch and wear down into the grooves', pl: 'Flat belts are tensioned by stretching them' }[S.kind]; $('inSt').placeholder = 'Auto ' + stDef();
+        var pRun = pick.pos, pFit = solveMove(pick.L - fit, Lc), pStr = solveMove(pick.L * (1 + st / 100), Lc);
+        if (!pRun) { $('travelTable').innerHTML = ''; $('stockNote').textContent = 'No move of ' + wn + ' along ' + dirT + ' fits ' + pick.name + '.'; return; }
+        var rows = [['To fit the belt or chain', pFit, 'Slack of ' + L(fit, S.u === 'imp' ? 3 : 1) + NB + lu() + ' along it'], ['Running, as new', pRun, 'Length ' + Lr(pick.L) + NB + lu()], ['Fully stretched', pStr, st + ' % longer']];
+        $('travelTable').innerHTML = '<thead><tr><th>Tensioner, ' + esc(wn) + '</th><th class="text-end">At X, Y</th><th class="text-end">From the running place, ' + esc(lu()) + '</th><th>For</th></tr></thead><tbody>'
+            + rows.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num text-end">' + (r[1] ? Lr(r[1].x) + ', ' + Lr(r[1].y) : 'No fit') + '</td><td class="calc-num text-end">' + (r[1] ? Lr(r[1].t - pRun.t) : '–') + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('')
+            + (pFit && pStr ? '<tr class="table-active"><th scope="row">Travel needed</th><td></td><td class="calc-num text-end fw-semibold">' + Lr(Math.abs(pStr.t - pFit.t)) + '</td><td>A slot at least this long, plus the shaft</td></tr>' : '') + '</tbody>';
+        $('stockNote').textContent = 'The travel is drawn on the layout as a line through the tensioner, its ends where the belt goes on and where it is fully stretched, the dot where it runs new.';
+        if (pFit && pStr) { var ar = S.ang * RAD; X.tr = { k: S.mv - 1, pts: [pFit, pRun, pStr].map(function (p) { return [p.x, p.y]; }), u: [Math.cos(ar), Math.sin(ar)] }; }
+    }
+
+    /* ── The layout drawing: grid, wheels, belt, clearances, shaft loads and tensioner travel; the wheels can be dragged ── */
+    /* ── Rulers: the x and y of each wheel from the origin, as ordinate dimensions below and left of the drawing ── */
+    function rtw(t) { return t.length * 6.3 + 6; }
+    /* a length without trailing zeros, and a true minus sign */
+    function LT(mm) { var s = L(mm); if (s.indexOf('.') >= 0) { s = s.replace(/0+$/, '').replace(/\.$/, ''); } return s.replace(/^-/, '−'); }
+    function rulerItems(axis) {
+        /* wheels in line share one mark and one value */
+        var out = [];
+        X.W.forEach(function (w, j) { var val = axis ? w.y : w.x, t = LT(val), same = out.filter(function (o) { return o.t === t; })[0]; if (same) { same.js.push(j); } else { out.push({ j: j, js: [j], v: val, t: t }); } });
+        if (!X.W.some(function (w) { return Math.abs(axis ? w.y : w.x) < 1e-6; })) { out.push({ j: -1, v: 0, t: '0' }); }   /* the origin, the datum */
+        return out;
+    }
+    /* labels along a ruler, in as few rows (or columns) as keep them apart, with no leader crossing a label nearer the drawing */
+    function stack(items, lo, hi, ext) {
+        var placed = [];
+        items.slice().sort(function (a, b) { return a.p - b.p; }).forEach(function (o) {
+            var w = ext(o), a = Math.max(lo, Math.min(hi - w, o.p - w / 2));
+            o.lo = a; o.hi = a + w;
+            for (var r = 0; r < 40; r++) {
+                var ok = placed.every(function (q) {
+                    if (q.r === r) { return o.lo > q.hi + 4 || o.hi < q.lo - 4; }
+                    if (q.r < r) { return o.p < q.lo - 2 || o.p > q.hi + 2; }
+                    return q.p < o.lo - 2 || q.p > o.hi + 2;
+                });
+                if (ok) { o.r = r; break; }
+            }
+            if (o.r === undefined) { o.r = 0; o.skip = true; } else { placed.push(o); }   /* no room at all: the mark alone */
+        });
+        return placed;
+    }
+    function layoutRulers(v) {
+        var xs = rulerItems(0), ys = rulerItems(1), Hp = v.H - v.RB;
+        xs.forEach(function (o) { o.p = v.ox + o.v * v.sc; }); ys.forEach(function (o) { o.p = v.oy - o.v * v.sc; });
+        xs = xs.filter(function (o) { return o.p >= v.RL - 0.5 && o.p <= v.Wd + 0.5; }); ys = ys.filter(function (o) { return o.p >= -0.5 && o.p <= Hp + 0.5; });
+        stack(xs, v.RL - 4, v.Wd - 2, function (o) { return rtw(o.t); }); stack(ys, 2, Hp + 4, function () { return 13; });
+        return { xs: xs, ys: ys, rows: 1 + Math.max.apply(null, [0].concat(xs.map(function (o) { return o.r; }))), cols: Math.min(4, 1 + Math.max.apply(null, [0].concat(ys.map(function (o) { return o.r; })))) };
+    }
+    function viewFor(Wd, RL, RB, mg) {
+        var W = X.W, xs = [], ys = [], eo = envOut();
+        W.forEach(function (w, j) { var r = Math.max(w.d / 2 + eo, X.rims[j] || 0); xs.push(w.x - r, w.x + r); ys.push(w.y - r, w.y + r); });
+        if (X.tr && !X.err) { X.tr.pts.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); }
+        xs = xs.filter(fin); ys = ys.filter(fin); if (!xs.length) { xs = [0, 1]; ys = [0, 1]; }   /* a layout that does not work may leave a point undefined */
+        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), sx = Math.max(x1 - x0, 1), sy = Math.max(y1 - y0, 1), Wp = Wd - RL;
+        var Hp = Math.round(Math.min(Wd < 576 ? 380 : 480, Math.max(220, (Wp - 2 * mg) * sy / sx + 2 * mg))), sc = Math.min((Wp - 2 * mg) / sx, (Hp - 2 * mg) / sy);
+        return { Wd: Wd, H: Hp + RB, RL: RL, RB: RB, sc: sc, ox: RL + (Wp - sx * sc) / 2 - x0 * sc, oy: (Hp + sy * sc) / 2 + y0 * sc };
+    }
+    /* what a reader sees on pointing at a wheel */
+    function tipOf(j) {
+        var r = S.rows[j], w = X.W[j], R = X.res && X.res[j], cl = X.clr && X.clr[j], u = lu(), out = [];
+        out.push('Wheel ' + (j + 1) + (j === 0 ? ', the driver, turning clockwise' : r.out ? ', outside the loop' : ', inside the loop'));
+        out.push('x ' + LT(r.x) + ' ' + u + ', y ' + LT(r.y) + ' ' + u);
+        if (isPlain(r)) { out.push((S.kind === 'vb' && !r.out ? 'Datum' : 'Pitch') + ' Ø ' + LT(w.d) + ' ' + u + (S.kind === 'tb' ? ', a plain idler' : '')); }
+        else { out.push(r.z + ' teeth, pitch Ø ' + LT(w.d) + ' ' + u); }
+        if (R && fin(R.od) && R.od > 0) { out.push('Outside Ø ' + LT(R.od) + ' ' + u); }
+        if (R && fin(R.n)) { out.push('Speed ' + n3(Math.abs(R.n), 1) + ' rpm' + (R.n < 0 ? ', turning the other way' : '')); }
+        if (R && fin(R.wrap)) { out.push('Wrap ' + n3(R.wrap * 180 / Math.PI, 1) + '°' + (fin(R.mesh) ? ', ' + R.mesh + ' teeth in mesh' : '')); }
+        if (R && fin(R.F)) { out.push('Shaft load ' + q('force', R.F) + ' ' + C.unit('force') + ' at ' + n3(R.ang, 0).replace(/^-/, '−') + '° from the x axis'); }
+        if (j > 0 && r.take > 0) { out.push('Takes ' + n3(r.take, 1).replace(/\.0$/, '') + ' % of the power'); }
+        if (cl && fin(cl.gap)) { out.push(cl.gap < 0 ? 'The belt runs into it' : 'Belt clears it by ' + LT(cl.gap) + ' ' + u); }
+        out.push('Drag it, or use the arrow keys, to move it');
+        return out.join('\n');
+    }
+    function figure() {
+        var box = $('fig1'), Wd = Math.max(280, box.clientWidth || 800), W = X.W, P = X.P, arw = S.arw === 1 && !X.err, mg = arw ? 50 : 18;
+        var v = DRAG && VIEW && VIEW.Wd === Wd ? VIEW : null, RU;
+        if (!v) {
+            /* room for one row and one column of ruler labels first, then as many as they need */
+            var cw = Math.max.apply(null, rulerItems(1).map(function (o) { return rtw(o.t); })), RL = 12 + cw, RB = 34;
+            for (var it = 0; it < 4; it++) {
+                v = viewFor(Wd, RL, RB, mg); RU = layoutRulers(v);
+                var RL2 = 12 + RU.cols * (cw + 6), RB2 = 20 + RU.rows * 14;
+                if (RL2 === RL && RB2 === RB) { break; }
+                RL = RL2; RB = RB2;
+            }
+            v.cw = cw;
+        }
+        RU = layoutRulers(v);
+        VIEW = v;
+        function Xp(x) { return (v.ox + x * v.sc).toFixed(1); } function Yp(y) { return (v.oy - y * v.sc).toFixed(1); }
+        var s = '', g = gridMM(), Hp = v.H - v.RB;
+        /* the grid: lines at the snap step, or at a multiple of it when they would crowd */
+        if (g > 0) {
+            var mult = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].filter(function (k) { return g * k * v.sc >= 9; })[0] || 1000, gs = g * mult, dg = '', da = '';
+            var gx0 = Math.ceil((v.RL - v.ox) / v.sc / gs), gx1 = Math.floor((v.Wd - v.ox) / v.sc / gs), gy0 = Math.ceil((v.oy - Hp) / v.sc / gs), gy1 = Math.floor(v.oy / v.sc / gs), i;
+            for (i = gx0; i <= gx1; i++) { if (i === 0) { da += 'M' + Xp(0) + ' 0V' + Hp; } else { dg += 'M' + Xp(i * gs) + ' 0V' + Hp; } }
+            for (i = gy0; i <= gy1; i++) { if (i === 0) { da += 'M' + v.RL + ' ' + Yp(0) + 'H' + v.Wd; } else { dg += 'M' + v.RL + ' ' + Yp(i * gs) + 'H' + v.Wd; } }
+            s += '<path d="' + dg + '" class="mp-grid"></path><path d="' + da + '" class="mp-gaxis"></path>';
+        }
+        /* the tensioner's travel for the stock belt picked */
+        if (X.tr && !X.err) {
+            var tp = X.tr.pts, nx = -X.tr.u[1], ny = X.tr.u[0], tk = 6 / v.sc;
+            s += '<line x1="' + Xp(tp[0][0]) + '" y1="' + Yp(tp[0][1]) + '" x2="' + Xp(tp[2][0]) + '" y2="' + Yp(tp[2][1]) + '" class="mp-travel"></line>';
+            [tp[0], tp[2]].forEach(function (p) { s += '<line x1="' + Xp(p[0] - nx * tk) + '" y1="' + Yp(p[1] - ny * tk) + '" x2="' + Xp(p[0] + nx * tk) + '" y2="' + Yp(p[1] + ny * tk) + '" class="mp-travel"></line>'; });
+            s += '<circle cx="' + Xp(tp[1][0]) + '" cy="' + Yp(tp[1][1]) + '" r="3.2" class="mp-travelrun"></circle>';
+        }
+        W.forEach(function (w, j) {
+            s += '<circle cx="' + Xp(w.x) + '" cy="' + Yp(w.y) + '" r="' + Math.max(1.5, w.d / 2 * v.sc).toFixed(1) + '" class="' + (j === 0 ? 'gd-pin' : w.out ? 'gd-sun' : 'gd-gear') + '"></circle>';
+        });
+        /* the belt: strands, and the arcs of wrap sampled */
+        var d = '', BP = [];   /* the belt's pitch line in drawing units, for keeping the load values off it */
+        P.st.forEach(function (st, i) {
+            if (!st) { return; }
+            d += 'M' + Xp(st.P[0]) + ' ' + Yp(st.P[1]) + 'L' + Xp(st.Q[0]) + ' ' + Yp(st.Q[1]);
+            var pl = [[+Xp(st.P[0]), +Yp(st.P[1])], [+Xp(st.Q[0]), +Yp(st.Q[1])]];
+            arcPts(W, P, (i + 1) % W.length, 0.1).forEach(function (p) { d += 'L' + Xp(p[0]) + ' ' + Yp(p[1]); pl.push([+Xp(p[0]), +Yp(p[1])]); });
+            for (var k = 1; k < pl.length; k++) { BP.push({ xa: pl[k - 1][0], ya: pl[k - 1][1], xb: pl[k][0], yb: pl[k][1] }); }
+        });
+        s += '<path d="' + d + '" class="mp-belt"></path>';
+        /* where the belt runs into a wheel */
+        X.clr.forEach(function (c, j) {
+            if (!(c.gap < 0) || !c.at) { return; }
+            s += '<circle cx="' + Xp(W[j].x) + '" cy="' + Yp(W[j].y) + '" r="' + (X.rims[j] * v.sc).toFixed(1) + '" class="mp-clash"></circle><circle cx="' + Xp(c.at[0]) + '" cy="' + Yp(c.at[1]) + '" r="3.5" class="mp-clashdot"></circle>';
+        });
+        /* the shaft loads, as arrows from the centres, to scale with the largest */
+        if (arw) {
+            var Fm = Math.max.apply(null, X.res.map(function (r) { return fin(r.F) ? r.F : 0; }));
+            /* the arrows first, then their values: each value moves on along its own arrow until it is clear of the other
+               values and arrows, and of the wheels' numbers */
+            var AR = [], LBX = W.map(function (w) { var x = +Xp(w.x), y = +Yp(w.y); return [x - 7, y - 8, x + 7, y + 6]; });
+            X.res.forEach(function (r, j) {
+                if (!(Fm > 0) || !fin(r.F) || r.F < 1e-9 * Fm) { return; }
+                var len = 14 + 30 * r.F / Fm, a = r.ang * RAD, ca = Math.cos(a), sa = -Math.sin(a), cx = +Xp(W[j].x), cy = +Yp(W[j].y), r0 = 10;
+                var xa = cx + r0 * ca, ya = cy + r0 * sa, xb = cx + (r0 + len) * ca, yb = cy + (r0 + len) * sa;
+                s += '<line x1="' + xa.toFixed(1) + '" y1="' + ya.toFixed(1) + '" x2="' + (xb - 6 * ca).toFixed(1) + '" y2="' + (yb - 6 * sa).toFixed(1) + '" class="mp-load"></line>';
+                s += '<path d="M' + xb.toFixed(1) + ' ' + yb.toFixed(1) + 'L' + (xb - 8 * ca + 3.5 * sa).toFixed(1) + ' ' + (yb - 8 * sa - 3.5 * ca).toFixed(1) + 'L' + (xb - 8 * ca - 3.5 * sa).toFixed(1) + ' ' + (yb - 8 * sa + 3.5 * ca).toFixed(1) + 'Z" class="mp-loadhead"></path>';
+                AR.push({ j: j, r: r, ca: ca, sa: sa, xa: xa, ya: ya, xb: xb, yb: yb });
+            });
+            function hitsSeg(b, o) { var n = Math.max(2, Math.ceil(Math.hypot(o.xb - o.xa, o.yb - o.ya) / 3)); for (var k = 0; k <= n; k++) { var x = o.xa + (o.xb - o.xa) * k / n, y = o.ya + (o.yb - o.ya) * k / n; if (x > b[0] && x < b[2] && y > b[1] && y < b[3]) { return true; } } return false; }
+            AR.forEach(function (o) {
+                var ca = o.ca, sa = o.sa, lt = q('force', o.r.F) + NB + C.unit('force'), lw = lt.length * 6.6, an0 = ca > 0.35 ? 'start' : ca < -0.35 ? 'end' : 'middle';
+                function boxAt(x, y, an) { var l = an === 'start' ? x : an === 'end' ? x - lw : x - lw / 2; return [l - 2, y - 11, l + lw + 2, y + 3]; }
+                function cost(x, y, an) {                  /* 0 when clear. Otherwise text on text counts most, then a line through the text */
+                    var b = boxAt(x, y, an), c = 0;
+                    if (b[0] < 1 || b[2] > v.Wd - 1 || b[1] < 1 || b[3] > Hp - 1) { c += 100; }
+                    LBX.forEach(function (q2) { if (b[0] < q2[2] + 8 && b[2] > q2[0] - 8 && b[1] < q2[3] + 6 && b[3] > q2[1] - 6) { c += b[0] < q2[2] && b[2] > q2[0] && b[1] < q2[3] && b[3] > q2[1] ? 50 : 5; } });
+                    AR.forEach(function (p2) { if (p2 !== o && hitsSeg(b, p2)) { c += 10; } });
+                    BP.forEach(function (sg) { if (hitsSeg(b, sg)) { c += 3; } });
+                    if (hitsSeg(b, { xa: o.xa, ya: o.ya, xb: o.xb - 3 * ca, yb: o.yb - 3 * sa })) { c += 10; }
+                    return c;
+                }
+                /* round the arrow's tip: beyond it first, then beside it, above or below it, then a little further on */
+                var cand = [], best = null;
+                for (var k2 = 0; k2 < 8; k2++) {
+                    var px = o.xb + (5 + 9 * k2) * ca, py = o.yb + (5 + 9 * k2) * sa;
+                    cand.push([px, py + 4 + (an0 === 'middle' ? (sa > 0 ? 8 : -4) : 0), an0], [px + 4, py + 4, 'start'], [px - 4, py + 4, 'end'], [px, py - 6, 'middle'], [px, py + 15, 'middle'], [px + 4, py - 6, 'start'], [px - 4, py - 6, 'end'], [px + 4, py + 14, 'start'], [px - 4, py + 14, 'end']);
+                }
+                var bestC = Infinity;                      /* the first clear place, or failing that the least crowded */
+                for (var c2 = 0; c2 < cand.length && bestC > 0; c2++) { var cc = cost(cand[c2][0], cand[c2][1], cand[c2][2]); if (cc < bestC) { bestC = cc; best = cand[c2]; } }
+                LBX.push(boxAt(best[0], best[1], best[2]));
+                s += '<text x="' + best[0].toFixed(1) + '" y="' + best[1].toFixed(1) + '" class="mp-loadtxt" text-anchor="' + best[2] + '">' + esc(lt) + '</text>';
+            });
+        }
+        W.forEach(function (w, j) { s += '<text x="' + Xp(w.x) + '" y="' + (+Yp(w.y) + 4).toFixed(1) + '" class="gd-txt" text-anchor="middle">' + (j + 1) + '</text>'; });
+        /* the rulers: x below the drawing, y to its left, each wheel's centre marked and its value given; labels the drag has
+           no room for wait until it ends */
+        var yb = Hp + 4, xb = v.RL - 4, rs = '';
+        rs += '<line x1="' + v.RL + '" y1="' + yb + '" x2="' + v.Wd + '" y2="' + yb + '" class="mp-ruler"></line><line x1="' + xb + '" y1="0" x2="' + xb + '" y2="' + Hp + '" class="mp-ruler"></line>';
+        RU.xs.forEach(function (o) {
+            var p = o.p.toFixed(1), ty = yb + 13 + o.r * 14, room = !o.skip && ty <= v.H - 2;
+            rs += '<line x1="' + p + '" y1="' + (yb - 4) + '" x2="' + p + '" y2="' + (yb + (room && o.r ? 3 + o.r * 14 : 3)) + '" class="mp-ruler"></line>';
+            if (room) { rs += '<text x="' + ((o.lo + o.hi) / 2).toFixed(1) + '" y="' + ty + '" class="mp-rtxt' + (o.j < 0 ? ' mp-r0' : '') + '" text-anchor="middle"' + (o.j >= 0 ? ' data-rx=" ' + o.js.join(' ') + ' "' : '') + '>' + esc(o.t) + '</text>'; }
+        });
+        RU.ys.forEach(function (o) {
+            var p = o.p, xr = xb - 4 - o.r * (v.cw + 6), room = !o.skip && xr - rtw(o.t) >= 0;
+            rs += '<line x1="' + (xb + 4) + '" y1="' + p.toFixed(1) + '" x2="' + (room && o.r ? xr + 2 : xb - 3).toFixed(1) + '" y2="' + p.toFixed(1) + '" class="mp-ruler"></line>';
+            if (room) { rs += '<text x="' + xr.toFixed(1) + '" y="' + (Math.max(9, Math.min(Hp, (o.lo + o.hi) / 2 + 4))).toFixed(1) + '" class="mp-rtxt' + (o.j < 0 ? ' mp-r0' : '') + '" text-anchor="end"' + (o.j >= 0 ? ' data-ry=" ' + o.js.join(' ') + ' "' : '') + '>' + esc(o.t) + '</text>'; }
+        });
+        s += rs;
+        /* the handles: each wheel, at least finger sized, to drag or to move with the arrow keys */
+        W.forEach(function (w, j) {
+            s += '<circle cx="' + Xp(w.x) + '" cy="' + Yp(w.y) + '" r="' + Math.max(14, w.d / 2 * v.sc).toFixed(1) + '" class="mp-grab" data-w="' + j + '" tabindex="0" role="button" data-tip="' + esc(tipOf(j)) + '" aria-label="' + esc(tipOf(j).replace(/\n/g, '. ')) + '"></circle>';
+        });
+        var gl = g > 0 ? GRID[S.u === 'imp' ? 'imp' : 'si'][S.gi][1] : '';
+        box.innerHTML = '<svg viewBox="0 0 ' + v.Wd + ' ' + v.H + '" width="' + v.Wd + '" height="' + v.H + '" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="The wheels and the path of the belt. Drag a wheel to move it">' + s + '</svg>'
+            + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3"><span><span class="sm-sw gd-sw-pin"></span> Wheel 1, the driver, turning clockwise</span><span><span class="sm-sw gd-sw-gear"></span> Inside the loop</span><span><span class="sm-sw gd-sw-sun"></span> Outside the loop</span><span><span class="sm-ln mp-l-belt"></span> Belt or chain on the pitch line</span>'
+            + (arw ? '<span><span class="sm-ln mp-l-load"></span> Shaft load</span>' : '') + (X.tr && !X.err ? '<span><span class="sm-ln mp-l-travel"></span> Tensioner travel</span>' : '') + (X.clr.some(function (c) { return c.gap < 0; }) ? '<span><span class="sm-ln mp-l-clash"></span> Belt runs into a wheel</span>' : '')
+            + (gl ? '<span>Grid ' + esc(gl) + '</span>' : '') + '</figcaption>';
+        if (FOCUSW !== null) { var hf = box.querySelector('[data-w="' + FOCUSW + '"]'); if (hf) { hf.focus({ preventScroll: true }); } FOCUSW = null; }
+        if (HOVERW !== null) { project(HOVERW); }
+    }
+    /* dragging: the view is held still while a wheel moves, so it stays under the pointer */
+    var fig = $('fig1');
+    /* pointing at a wheel: dashed lines from its centre to its marks on the rulers, and its values picked out */
+    function project(j) {
+        var svg = fig.querySelector('svg'), w = X && X.W[j], v = VIEW; if (!svg || !w || !v) { return; }
+        unproject();
+        var cx = v.ox + w.x * v.sc, cy = v.oy - w.y * v.sc, Hp = v.H - v.RB, g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+        g.setAttribute('class', 'mp-proj');
+        g.innerHTML = '<path d="M' + cx.toFixed(1) + ' ' + cy.toFixed(1) + 'V' + (Hp + 4) + 'M' + cx.toFixed(1) + ' ' + cy.toFixed(1) + 'H' + (v.RL - 4) + '"></path>';
+        svg.insertBefore(g, svg.querySelector('.mp-grab'));
+        svg.querySelectorAll('[data-rx~="' + j + '"],[data-ry~="' + j + '"]').forEach(function (e) { e.classList.add('mp-rhl'); });
+    }
+    function unproject() {
+        var svg = fig.querySelector('svg'); if (!svg) { return; }
+        svg.querySelectorAll('.mp-proj').forEach(function (e) { e.remove(); });
+        svg.querySelectorAll('.mp-rhl').forEach(function (e) { e.classList.remove('mp-rhl'); });
+    }
+    fig.addEventListener('pointerover', function (e) { var h = e.target.closest && e.target.closest('.mp-grab'); if (h) { HOVERW = +h.getAttribute('data-w'); project(HOVERW); } });
+    fig.addEventListener('pointerout', function (e) { var h = e.target.closest && e.target.closest('.mp-grab'); if (h && !DRAG && !(e.relatedTarget && e.relatedTarget === h)) { HOVERW = null; unproject(); } });
+    fig.addEventListener('focusin', function (e) { var h = e.target.closest && e.target.closest('.mp-grab'); if (h) { HOVERW = +h.getAttribute('data-w'); project(HOVERW); } });
+    fig.addEventListener('focusout', function (e) { var h = e.target.closest && e.target.closest('.mp-grab'); if (h && !DRAG && FOCUSW === null) { HOVERW = null; unproject(); } });
+    function toWorld(e) {
+        var svg = fig.querySelector('svg'); if (!svg || !VIEW) { return null; }
+        var r = svg.getBoundingClientRect(); if (!r.width) { return null; }
+        var px = (e.clientX - r.left) * VIEW.Wd / r.width, py = (e.clientY - r.top) * VIEW.H / r.height;   /* VIEW.H takes in the ruler below */
+        return [(px - VIEW.ox) / VIEW.sc, (VIEW.oy - py) / VIEW.sc];
+    }
+    function moveWheel(j, x, y) {
+        var g = gridMM(), r = S.rows[j]; if (!r) { return; }
+        if (g > 0) { x = Math.round(x / g) * g; y = Math.round(y / g) * g; }
+        x = +x.toFixed(4); y = +y.toFixed(4);
+        if (Math.abs(x - r.x) < 1e-9 && Math.abs(y - r.y) < 1e-9) { return; }
+        r.x = x; r.y = y;
+        var ex = $('mw' + j + '_0'), ey = $('mw' + j + '_1'), dd = SU.lenDec() + 1;
+        if (ex) { ex.value = plainNum(C.fromSI('len', x), dd); ex.classList.remove('is-invalid'); }
+        if (ey) { ey.value = plainNum(C.fromSI('len', y), dd); ey.classList.remove('is-invalid'); }
+        changed();
+    }
+    fig.addEventListener('pointerdown', function (e) {
+        var h = e.target.closest && e.target.closest('.mp-grab'); if (!h || e.button > 0) { return; }
+        var j = +h.getAttribute('data-w'), pt = toWorld(e); if (!pt || !S.rows[j]) { return; }
+        DRAG = { j: j, id: e.pointerId, dx: S.rows[j].x - pt[0], dy: S.rows[j].y - pt[1] };
+        try { fig.setPointerCapture(e.pointerId); } catch (err) { /* capture unavailable */ }
+        fig.classList.add('mp-dragging'); e.preventDefault();
+    });
+    fig.addEventListener('pointermove', function (e) { if (!DRAG || e.pointerId !== DRAG.id) { return; } var pt = toWorld(e); if (pt) { moveWheel(DRAG.j, pt[0] + DRAG.dx, pt[1] + DRAG.dy); } e.preventDefault(); });
+    function endDrag(e) { if (!DRAG || (e && e.pointerId !== DRAG.id)) { return; } DRAG = null; fig.classList.remove('mp-dragging'); try { fig.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ } changed(); }
+    fig.addEventListener('pointerup', endDrag); fig.addEventListener('pointercancel', endDrag);
+    fig.addEventListener('keydown', function (e) {
+        var h = e.target.closest && e.target.closest('.mp-grab'); if (!h) { return; }
+        var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key]; if (!k) { return; }
+        var j = +h.getAttribute('data-w'), st = (gridMM() || (S.u === 'imp' ? 1.27 : 1)) * (e.shiftKey ? 10 : 1), r = S.rows[j];
+        FOCUSW = j; moveWheel(j, r.x + k[0] * st, r.y + k[1] * st); e.preventDefault();
+    });
+
+    /* ── Downloads: the layout to scale as SVG and DXF, the wheels as CSV ── */
+    function save(name, type, text) {
+        var blob = new Blob([text], { type: type }), url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+    }
+    /* the belt's pitch line as lines and arcs: [{line: [P, Q]}, {arc: c, r, a0, a1 (CCW, radians), sweep cw?}] */
+    function beltParts() {
+        var W = X.W, P = X.P, m = W.length, out = [];
+        for (var i = 0; i < m; i++) {
+            var st = P.st[i]; if (!st) { continue; }
+            out.push({ line: [st.P, st.Q] });
+            var j = (i + 1) % m, nx = P.st[j], w = W[j], wr = P.wraps[j];
+            if (!nx || !fin(wr) || wr < 1e-6) { continue; }
+            var aIn = Math.atan2(st.Q[1] - w.y, st.Q[0] - w.x), aOut = Math.atan2(nx.P[1] - w.y, nx.P[0] - w.x);
+            out.push({ arc: [w.x, w.y], r: Math.abs(w.rho), from: st.Q, to: nx.P, cw: w.rho > 0, wr: wr, a0: w.rho > 0 ? aOut : aIn, a1: w.rho > 0 ? aIn : aOut });
+        }
+        return out;
+    }
+    function bounds(pad) {
+        var xs = [], ys = [];
+        X.W.forEach(function (w, j) { var r = Math.max(w.d / 2 + envOut(), X.rims[j]); xs.push(w.x - r, w.x + r); ys.push(w.y - r, w.y + r); });
+        return [Math.min.apply(null, xs) - pad, Math.min.apply(null, ys) - pad, Math.max.apply(null, xs) + pad, Math.max.apply(null, ys) + pad];
+    }
+    function title() { var z = SZ(); return (z ? z.name.replace(/,.*$/, '') + ' ' : '') + { tb: 'toothed belt', ch: 'roller chain', pl: 'flat belt', vb: 'V-belt' }[S.kind] + ', ' + L(X.P.L) + ' ' + lu() + ' on the pitch line' + (plainKind() ? '' : ', ' + n3(X.P.L / pitch(), 2) + ' pitches'); }
+    $('dlSvg').addEventListener('click', function () {
+        if (!X || X.err) { return; }
+        var b = bounds(10), w = b[2] - b[0], h = b[3] - b[1], th = Math.max(3, Math.max(w, h) / 90), s = '';
+        function F(v) { return (+v.toFixed(3)).toString(); }
+        X.W.forEach(function (wh, j) {
+            var rp = wh.d / 2, ro = X.res[j].od / 2;
+            s += '<circle cx="' + F(wh.x) + '" cy="' + F(-wh.y) + '" r="' + F(rp) + '" fill="none" stroke="#888" stroke-width="0.25" stroke-dasharray="3 1 0.6 1"/>';
+            if (fin(ro) && ro > 0) { s += '<circle cx="' + F(wh.x) + '" cy="' + F(-wh.y) + '" r="' + F(ro) + '" fill="none" stroke="#222" stroke-width="0.35"/>'; }
+            var c = Math.min(rp * 0.3, 6);
+            s += '<path d="M' + F(wh.x - c) + ' ' + F(-wh.y) + 'H' + F(wh.x + c) + 'M' + F(wh.x) + ' ' + F(-wh.y - c) + 'V' + F(-wh.y + c) + '" stroke="#222" stroke-width="0.25"/>';
+            s += '<text x="' + F(wh.x + c + 1) + '" y="' + F(-wh.y - 1) + '" font-family="Arial, sans-serif" font-size="' + F(th) + '" fill="#222">' + (j + 1) + '</text>';
+        });
+        var d = '', first = true;
+        beltParts().forEach(function (p) {
+            if (p.line) { d += (first ? 'M' + F(p.line[0][0]) + ' ' + F(-p.line[0][1]) : 'L' + F(p.line[0][0]) + ' ' + F(-p.line[0][1])) + 'L' + F(p.line[1][0]) + ' ' + F(-p.line[1][1]); first = false; }
+            else { d += 'A' + F(p.r) + ' ' + F(p.r) + ' 0 ' + (p.wr > Math.PI ? 1 : 0) + ' ' + (p.cw ? 0 : 1) + ' ' + F(p.to[0]) + ' ' + F(-p.to[1]); }
+        });
+        s += '<path d="' + d + 'Z" fill="none" stroke="#c0392b" stroke-width="0.5"/>';
+        s += '<text x="' + F(b[0]) + '" y="' + F(-b[1] + th * 1.6) + '" font-family="Arial, sans-serif" font-size="' + F(th) + '" fill="#222">' + esc(title()) + '. Sizes in mm</text>';
+        var vb = [b[0], -b[3], w, h + th * 2.4];
+        save('belt-layout.svg', 'image/svg+xml', '<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="' + F(vb[2]) + 'mm" height="' + F(vb[3]) + 'mm" viewBox="' + vb.map(F).join(' ') + '">\n<title>' + esc(title()) + '</title>\n' + s + '\n</svg>\n');
+    });
+    $('dlDxf').addEventListener('click', function () {
+        if (!X || X.err) { return; }
+        var k = S.u === 'imp' ? 1 / 25.4 : 1, o = [], b = bounds(10), th = Math.max(3, Math.max(b[2] - b[0], b[3] - b[1]) / 90) * k;
+        function g(c, v) { o.push(String(c), String(v)); }
+        function N(v) { return (+(v * k).toFixed(6)).toString(); }
+        function D(a) { var dg = a * 180 / Math.PI; dg = ((dg % 360) + 360) % 360; return (+dg.toFixed(6)).toString(); }
+        g(0, 'SECTION'); g(2, 'HEADER'); g(9, '$ACADVER'); g(1, 'AC1009'); g(9, '$INSUNITS'); g(70, S.u === 'imp' ? 1 : 4);
+        g(9, '$EXTMIN'); g(10, N(b[0])); g(20, N(b[1])); g(30, 0); g(9, '$EXTMAX'); g(10, N(b[2])); g(20, N(b[3])); g(30, 0); g(0, 'ENDSEC');
+        g(0, 'SECTION'); g(2, 'TABLES');
+        g(0, 'TABLE'); g(2, 'LTYPE'); g(70, 2);
+        g(0, 'LTYPE'); g(2, 'CONTINUOUS'); g(70, 0); g(3, 'Solid line'); g(72, 65); g(73, 0); g(40, 0);
+        g(0, 'LTYPE'); g(2, 'CENTER'); g(70, 0); g(3, 'Center ____ _ ____ _'); g(72, 65); g(73, 4); g(40, N(16)); g(49, N(10)); g(49, N(-2)); g(49, N(2)); g(49, N(-2));
+        g(0, 'ENDTAB');
+        var lay = [['BELT', 1, 'CONTINUOUS'], ['PITCH', 8, 'CENTER'], ['WHEELS', 7, 'CONTINUOUS'], ['CENTRES', 8, 'CONTINUOUS'], ['TEXT', 7, 'CONTINUOUS']];
+        g(0, 'TABLE'); g(2, 'LAYER'); g(70, lay.length);
+        lay.forEach(function (l) { g(0, 'LAYER'); g(2, l[0]); g(70, 0); g(62, l[1]); g(6, l[2]); });
+        g(0, 'ENDTAB'); g(0, 'ENDSEC');
+        g(0, 'SECTION'); g(2, 'ENTITIES');
+        function line(a, b2, layer) { g(0, 'LINE'); g(8, layer); g(10, N(a[0])); g(20, N(a[1])); g(30, 0); g(11, N(b2[0])); g(21, N(b2[1])); g(31, 0); }
+        function circle(c, r, layer) { g(0, 'CIRCLE'); g(8, layer); g(10, N(c[0])); g(20, N(c[1])); g(30, 0); g(40, N(r)); }
+        X.W.forEach(function (w, j) {
+            var rp = w.d / 2, ro = X.res[j].od / 2, c = Math.min(rp * 0.3, 6);
+            circle([w.x, w.y], rp, 'PITCH');
+            if (fin(ro) && ro > 0) { circle([w.x, w.y], ro, 'WHEELS'); }
+            line([w.x - c, w.y], [w.x + c, w.y], 'CENTRES'); line([w.x, w.y - c], [w.x, w.y + c], 'CENTRES');
+            g(0, 'TEXT'); g(8, 'TEXT'); g(10, N(w.x + c + 1)); g(20, N(w.y + 1)); g(30, 0); g(40, (+th.toFixed(6)).toString()); g(1, String(j + 1));
+        });
+        beltParts().forEach(function (p) {
+            if (p.line) { line(p.line[0], p.line[1], 'BELT'); }
+            else { g(0, 'ARC'); g(8, 'BELT'); g(10, N(p.arc[0])); g(20, N(p.arc[1])); g(30, 0); g(40, N(p.r)); g(50, D(p.a0)); g(51, D(p.a1)); }
+        });
+        var tt = title().replace(/[^\x20-\x7e]/g, function (ch) { return ch === 'Ø' ? 'D' : ' '; });
+        g(0, 'TEXT'); g(8, 'TEXT'); g(10, N(b[0])); g(20, N(b[1] - th / k * 1.8)); g(30, 0); g(40, (+th.toFixed(6)).toString()); g(1, tt + (S.u === 'imp' ? ', inches' : ', mm'));
+        g(0, 'ENDSEC'); g(0, 'EOF');
+        save('belt-layout-' + (S.u === 'imp' ? 'in' : 'mm') + '.dxf', 'application/dxf', o.join('\r\n') + '\r\n');
+    });
+    $('dlCsv').addEventListener('click', function () {
+        if (!X || X.err) { return; }
+        var u = lu(), fu = C.unit('force'), dd = SU.lenDec(), sz = sizeHead();
+        function c(t) { t = String(t); return /[",\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; }
+        function nn(kind, v, d) { return fin(v) ? plainNum(C.fromSI(kind, v), d) : ''; }
+        var head = ['Wheel', 'X (' + u + ')', 'Y (' + u + ')', sz.replace('Ø', 'diameter') + (isPlain(S.rows[0]) ? ' (' + u + ')' : ''), 'Outside the loop', 'Pitch diameter (' + u + ')', 'Outside diameter (' + u + ')', 'Speed (rpm)', 'Wrap (deg)', 'Shaft load (' + fu + ')', 'Load direction (deg)', 'Belt clearance (' + u + ')', 'Power taken (%)'];
+        var rows = X.W.map(function (w, j) {
+            var r = S.rows[j], R = X.res[j], cl = X.clr[j];
+            return [j + 1, nn('len', r.x, dd), nn('len', r.y, dd), isPlain(r) ? nn('len', r.z, dd) : r.z, r.out ? 'yes' : 'no', nn('len', R.d, dd), nn('len', R.od, dd), plainNum(R.n, 2), plainNum(R.wrap * 180 / Math.PI, 2), nn('force', R.F, 1), plainNum(R.ang, 2), cl && fin(cl.gap) ? nn('len', cl.gap, dd) : '', r.take];
+        });
+        save('belt-wheels.csv', 'text/csv', '﻿' + [head].concat(rows).map(function (r) { return r.map(c).join(','); }).join('\r\n') + '\r\n');
+    });
+
+    /* what each size is measured to, for the kind of belt or chain: wheels in side view, not to scale */
+    function sizeFigure() {
+        var PI = Math.PI, A0 = 15 * PI / 180, A1 = 165 * PI / 180;
+        function panel(o) {
+            var W = 270, cx = 135, cy = 112, s = '';
+            function pt(r, th) { return [cx + r * Math.cos(th), cy - r * Math.sin(th)]; }
+            function arc(r, a0, a1, n) { var out = []; for (var k = 0; k <= n; k++) { out.push(pt(r, a0 + (a1 - a0) * k / n)); } return out; }
+            function pd(pts, close) { return pts.map(function (q, i) { return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join('') + (close ? 'Z' : ''); }
+            function band(r0, r1, cls) { return '<path d="' + pd(arc(r1, A0, A1, 40).concat(arc(r0, A1, A0, 40)), true) + '" class="' + cls + '"/>'; }
+            var Rw = o.Rw, N = 20, step = 2 * PI / N, rmax = Rw;
+            /* the wheel */
+            if (o.wheel === 'pulley') {
+                var gw = step * 0.22, gd = 7, pts = [];
+                for (var k = 0; k < N; k++) { var c = k * step; pts.push(pt(Rw, c - step / 2 + gw * 0.2), pt(Rw, c - gw), pt(Rw - gd, c - gw * 0.6), pt(Rw - gd, c + gw * 0.6), pt(Rw, c + gw)); }
+                s += '<path d="' + pd(pts, true) + '" class="mp-wheel"/>';
+            } else if (o.wheel === 'sprocket') {
+                var Nz = 14, st = 2 * PI / Nz, Rp = o.pitch, rs = o.rr * 1.05, Ra = o.tip, sp = [];
+                for (var k2 = 0; k2 < Nz; k2++) {
+                    var c2 = k2 * st + st / 2, Q = pt(Rp, c2);
+                    for (var j = 0; j <= 8; j++) { var ph = c2 + PI + (75 - 150 * j / 8) * PI / 180; sp.push([Q[0] + rs * Math.cos(ph), Q[1] - rs * Math.sin(ph)]); }
+                    sp.push(pt(Ra, c2 + st / 2));
+                }
+                s += '<path d="' + pd(sp, true) + '" class="mp-wheel"/>';
+            } else {
+                s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + Rw + '" class="mp-wheel"/>';
+            }
+            s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (Rw * 0.18).toFixed(1) + '" class="mp-bore"/>';
+            /* the belt or chain over the top */
+            if (o.belt === 'in' || o.belt === 'out' || o.belt === 'flat') {
+                var r0 = Rw, r1 = Rw + o.bt; s += band(r0, r1, 'mp-band'); rmax = r1;
+                if (o.belt === 'in') { for (var q2 = 1; q2 < N / 2; q2++) { var cc = q2 * step; if (cc < A0 || cc > A1) { continue; } var g2 = step * 0.22; s += '<path d="' + pd([pt(Rw, cc - g2), pt(Rw - 6.3, cc - g2 * 0.6), pt(Rw - 6.3, cc + g2 * 0.6), pt(Rw, cc + g2)], true) + '" class="mp-band"/>'; } }
+                if (o.belt === 'out') { for (var q3 = 0; q3 < 40; q3++) { var c3 = A0 + 0.06 + q3 * 0.19; if (c3 > A1 - 0.05) { break; } s += '<path d="' + pd([pt(r1, c3 - 0.045), pt(r1 + 6, c3 - 0.03), pt(r1 + 6, c3 + 0.03), pt(r1, c3 + 0.045)], true) + '" class="mp-band"/>'; } rmax = r1 + 6; }
+            } else if (o.belt === 'v') {
+                var v0 = Rw - 0.65 * o.bt, v1 = Rw + 0.35 * o.bt;
+                s += band(v0, v1, 'mp-band mp-hide'); s += band(Rw, v1, 'mp-band'); rmax = v1;
+                s += '<path d="' + pd(arc(v0, A0, A1, 40)) + '" class="mp-hidden"/>';
+            } else if (o.belt === 'chain') {
+                var Nz2 = 14, st2 = 2 * PI / Nz2, cs = [];
+                for (var k3 = 0; k3 < Nz2; k3++) { var c4 = k3 * st2 + st2 / 2; if (c4 >= A0 - 0.01 && c4 <= A1 + 0.01) { cs.push(pt(o.pitch, c4)); } }
+                s += '<path d="' + pd(cs) + '" class="mp-plate"/>';
+                cs.forEach(function (q4) { s += '<circle cx="' + q4[0].toFixed(1) + '" cy="' + q4[1].toFixed(1) + '" r="' + o.rr + '" class="mp-roller"/>'; });
+                rmax = o.tip;
+            }
+            /* the pitch line, dashed, named by a leader */
+            s += '<path d="' + pd(arc(o.pitch, 6 * PI / 180, 174 * PI / 180, 50)) + '" class="mp-pitchl"/>';
+            var lp = pt(o.pitch, 62 * PI / 180), lt = [cx + rmax * 0.95, cy - rmax - 16];
+            s += '<line x1="' + lp[0].toFixed(1) + '" y1="' + lp[1].toFixed(1) + '" x2="' + lt[0].toFixed(1) + '" y2="' + lt[1].toFixed(1) + '" class="wd-ext"/><text x="' + (lt[0] + 3).toFixed(1) + '" y="' + (lt[1] + 3).toFixed(1) + '" class="mp-ptxt">pitch line</text>';
+            if (o.belt !== 'chain') { var lb = pt(rmax - 2, 118 * PI / 180), lb2 = [cx - rmax * 0.95, cy - rmax - 16]; s += '<line x1="' + lb[0].toFixed(1) + '" y1="' + lb[1].toFixed(1) + '" x2="' + lb2[0].toFixed(1) + '" y2="' + lb2[1].toFixed(1) + '" class="wd-ext"/><text x="' + (lb2[0] - 3).toFixed(1) + '" y="' + (lb2[1] + 3).toFixed(1) + '" class="wd-small" text-anchor="end">' + o.beltName + '</text>'; }
+            s += '<line x1="' + (cx - rmax - 8) + '" y1="' + cy + '" x2="' + (cx + rmax + 8) + '" y2="' + cy + '" class="wd-axis"/>';
+            /* the diameters below, the smallest nearest the wheel */
+            var yb = cy + rmax + 18;
+            o.dims.slice().sort(function (a, b) { return a[0] - b[0]; }).forEach(function (d) {
+                var xa = cx - d[0], xb = cx + d[0];
+                s += '<line x1="' + xa + '" y1="' + (cy + 2) + '" x2="' + xa + '" y2="' + (yb + 4) + '" class="wd-ext"/><line x1="' + xb + '" y1="' + (cy + 2) + '" x2="' + xb + '" y2="' + (yb + 4) + '" class="wd-ext"/>';
+                s += '<line x1="' + xa + '" y1="' + yb + '" x2="' + xb + '" y2="' + yb + '" class="' + (d[2] ? 'mp-pdim' : 'wd-dim') + '"/>';
+                [xa, xb].forEach(function (x) { s += '<line x1="' + (x - 3.5) + '" y1="' + (yb + 3.5) + '" x2="' + (x + 3.5) + '" y2="' + (yb - 3.5) + '" class="wd-dim"/>'; });
+                s += '<text x="' + cx + '" y="' + (yb - 4) + '" class="' + (d[2] ? 'mp-ptxt' : 'wd-dtxt') + '" text-anchor="middle">' + esc(d[1]) + '</text>';
+                yb += 20;
+            });
+            /* wide enough for the notes on the leaders */
+            var H = yb + 2, top = cy - rmax - 30, vx = Math.min(0, cx - rmax * 0.95 - 6 - (o.belt === 'chain' ? 0 : o.beltName.length * 6.4)), vr = Math.max(W, cx + rmax * 0.95 + 8 + 'pitch line'.length * 7.2), VW = vr - vx;
+            return '<div><p class="small text-body-secondary mb-1"><strong class="text-body">' + esc(o.title) + '.</strong> ' + esc(o.cap) + '</p><svg viewBox="' + vx.toFixed(1) + ' ' + top + ' ' + VW.toFixed(1) + ' ' + (H - top) + '" width="' + VW.toFixed(1) + '" height="' + (H - top) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(o.title) + '">' + s + '</svg></div>';
+        }
+        var out = [];
+        if (S.kind === 'tb') {
+            out.push(panel({ title: 'Toothed pulley', wheel: 'pulley', Rw: 78, belt: 'in', bt: 11, pitch: 81.5, beltName: 'belt', dims: [[78, 'Outside Ø'], [81.5, 'Pitch Ø', true]],
+                cap: 'Its size is its teeth. The pitch line runs through the belt\'s cords, just outside the pulley: pitch Ø = teeth × pitch ÷ π, and the outside Ø is less by twice the pitch line differential.' }));
+            out.push(panel({ title: 'Plain idler on the back of the belt', wheel: 'plain', Rw: 70, belt: 'out', bt: 11, pitch: 77.5, beltName: 'back of the belt', dims: [[70, 'Outside Ø'], [77.5, 'Pitch Ø', true]],
+                cap: 'Give its outside or pitch Ø, as chosen under Drive. Pitch Ø = outside Ø + 2 × the back of the belt to its pitch line.' }));
+        } else if (S.kind === 'ch') {
+            out.push(panel({ title: 'Sprocket', wheel: 'sprocket', Rw: 80, belt: 'chain', pitch: 80, rr: 9, tip: 88, dims: [[71, 'Root Ø'], [80, 'Pitch Ø', true], [88, 'Outside Ø']],
+                cap: 'Its size is its teeth. The pitch line runs through the roller centres: pitch Ø = pitch ÷ sin(180° ÷ teeth). The root Ø is less by a roller diameter. The outside Ø is the tip of the teeth. The same holds for a sprocket on the outside of the chain.' }));
+        } else if (S.kind === 'pl') {
+            out.push(panel({ title: 'Flat pulley', wheel: 'plain', Rw: 78, belt: 'flat', bt: 12, pitch: 84, beltName: 'belt', dims: [[78, 'Outside Ø'], [84, 'Pitch Ø', true]],
+                cap: 'Give its outside or pitch Ø, as chosen under Drive. The pitch line runs at mid thickness, so pitch Ø = outside Ø + the belt thickness, for a pulley in the loop or a wheel on the back of the belt.' }));
+        } else {
+            out.push(panel({ title: 'Grooved pulley', wheel: 'plain', Rw: 84, belt: 'v', bt: 14, pitch: 80, beltName: 'belt in the groove', dims: [[80, 'Datum Ø', true], [84, 'Outside Ø']],
+                cap: 'Give its datum Ø, the diameter marked on V-belt pulleys: the belt\'s pitch line runs at the datum width, inside the groove, so the datum Ø is less than the outside Ø.' }));
+            out.push(panel({ title: 'Flat idler on the back of the belt', wheel: 'plain', Rw: 70, belt: 'flat', bt: 12, pitch: 73, beltName: 'back of the belt', dims: [[70, 'Outside Ø'], [73, 'Pitch Ø', true]],
+                cap: 'Give its outside or pitch Ø, as chosen under Drive. Pitch Ø = outside Ø + 2 × the back of the belt to its pitch line.' }));
+        }
+        $('sizeFig').innerHTML = out.join('');
+    }
+    U.fill(S); build(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X && !DRAG) { figure(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

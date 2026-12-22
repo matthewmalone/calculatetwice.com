@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drum Brake Calculator – Calculate Twice</title>
+    <meta name="description" content="Internal and external long-shoe drum brakes: torque, shoe forces and pressure, self-locking, sliding speed and drum heating.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/drum-brake.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Drum Brake Calculator – Calculate Twice">
+    <meta property="og:description" content="Internal and external long-shoe drum brakes: torque, shoe forces and pressure, self-locking, sliding speed and drum heating.">
+    <meta property="og:url" content="https://www.calculatetwice.com/drum-brake.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Drum Brake Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Internal and external long-shoe drum brakes: torque, shoe forces and pressure, self-locking, sliding speed and drum heating.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/drum-brake.html#app", "name": "Drum Brake", "url": "https://www.calculatetwice.com/drum-brake.html", "description": "Internal and external long-shoe drum brakes: torque, shoe forces and pressure, self-locking, sliding speed and drum heating.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Drum Brake", "item": "https://www.calculatetwice.com/drum-brake.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#drum-brake">Drum Brake</a>
+        <a href="#duty">Duty</a>
+        <a href="#parts">Moving Parts and Load</a>
+        <a href="#material">Friction Material</a>
+        <a href="#type">Drum and Shoes</a>
+        <a href="#heating">Heating</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1" data-bc="drum">
+
+    <section id="drum-brake">
+        <h1 class="mb-3">Drum Brake</h1>
+        <p>Design or check a drum brake or clutch with long shoes, inside or outside the drum, leading and trailing or pivoted at the middle as on crane brakes, to stop moving parts, bring them up to speed or carry a steady drive. See the torque, the shoe pressure and forces, self-locking, the sliding speed and the drum temperature.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The brake and clutch calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Drum brake</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#type" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="drawFig"></figure>
+                <figure class="mb-0" id="tempFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="bcNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="duty">
+        <h2 class="border-top pt-4 mt-5">Duty</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="dutyLabel">What it does</span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="dutyLabel">
+                <input type="radio" class="btn-check" name="duty" id="dutyB" autocomplete="off"><label class="btn btn-outline-secondary" for="dutyB">Stops the parts</label>
+                <input type="radio" class="btn-check" name="duty" id="dutyS" autocomplete="off"><label class="btn btn-outline-secondary" for="dutyS">Starts the parts</label>
+                <input type="radio" class="btn-check" name="duty" id="dutyR" autocomplete="off"><label class="btn btn-outline-secondary" for="dutyR">Steady drive</label>
+            </div>
+        </div>
+        <div id="brakeIn">
+            <div class="calc-row">
+                <label for="inEkB">Kinetic energy of the parts, Ek<span class="calc-hint">At the speed n1. Work it out under Moving Parts and Load</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inEkB" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="energy">J</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inMLB">Load torque on the brake shaft, ML<span class="calc-hint">Above zero when the load resists the motion and helps the brake (friction, climbing). Below zero when it drives the motion (downhill, lowering a load)</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inMLB" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment">N·m</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inN1B">Speed of the brake, from n1 to n2<span class="calc-hint">n2 = 0 for a full stop</span></label>
+                <div class="cm-grid">
+                    <div class="input-group"><input type="number" class="form-control" id="inN1B" min="0" step="any" inputmode="decimal" aria-label="Speed at the start, n1"><span class="input-group-text">rpm</span></div>
+                    <div class="input-group"><input type="number" class="form-control" id="inN2B" min="0" step="any" inputmode="decimal" aria-label="Speed at the end, n2"><span class="input-group-text">rpm</span></div>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="inTB">Braking time, t</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTB" min="0" step="any" inputmode="decimal"><span class="input-group-text">s</span></div>
+            </div>
+        </div>
+        <div id="startIn">
+            <div class="calc-row">
+                <label for="inEkS">Kinetic energy of the parts at full speed, Ek<span class="calc-hint">At the speed of the drive n1. Work it out under Moving Parts and Load</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inEkS" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="energy">J</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inMLS">Load torque on the clutch shaft, ML<span class="calc-hint">Above zero when the load resists starting (friction, climbing, lifting). Below zero when it helps</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inMLS" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment">N·m</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inPwS">Power of the drive, P<span class="calc-hint">The motor or engine, at its speed n1</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inPwS" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inN1S">Speed of the drive n1, and of the parts at the start n2<span class="calc-hint">The drive keeps its speed while the clutch slips. n2 = 0 from rest</span></label>
+                <div class="cm-grid">
+                    <div class="input-group"><input type="number" class="form-control" id="inN1S" min="0" step="any" inputmode="decimal" aria-label="Speed of the drive, n1"><span class="input-group-text">rpm</span></div>
+                    <div class="input-group"><input type="number" class="form-control" id="inN2S" min="0" step="any" inputmode="decimal" aria-label="Speed of the parts at the start, n2"><span class="input-group-text">rpm</span></div>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="inEta">Efficiency to the clutch, η</label>
+                <div class="input-group"><input type="number" class="form-control" id="inEta" min="0" max="1" step="any" inputmode="decimal"></div>
+            </div>
+        </div>
+        <div id="runIn">
+            <div class="calc-row">
+                <label for="inPwR">Power through the clutch, P</label>
+                <div class="input-group"><input type="number" class="form-control" id="inPwR" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inNR">Speed, n</label>
+                <div class="input-group"><input type="number" class="form-control" id="inNR" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inKA">Service factor, KA<span class="calc-hint" id="kaHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inKA" min="1" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row wd-sub" id="machRow">
+            <label for="inMach">Driving machine</label>
+            <select class="form-select" id="inMach"></select>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inApp">Load</label>
+            <select class="form-select" id="inApp"></select>
+        </div>
+        <div class="calc-row wd-sub" id="dailyRow">
+            <label for="inDaily">Hours of work a day</label>
+            <select class="form-select" id="inDaily"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Torque</span>
+            <span class="small" id="dutyOut"></span>
+        </div>
+        <div class="calc-row">
+            <label for="inShm">First shaft size<span class="calc-hint" id="shaftOut"></span></label>
+            <select class="form-select" id="inShm"></select>
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2 class="border-top pt-4 mt-5">Moving Parts and Load</h2>
+        <p class="small text-body-secondary">Work out the kinetic energy of the parts and the load torque, then use them for the duty. Give each part at its own speed. A part that turns with the brake has the speed of the brake.</p>
+        <h3 class="h6 mt-3">Turning discs and rings</h3>
+        <div id="rotRows"></div>
+        <div class="calc-row d-print-none"><span class="calc-label"></span><div><button type="button" class="btn btn-outline-primary w-100" id="addRot">Add a disc or ring</button></div></div>
+        <h3 class="h6 mt-3">Turning parts of known inertia</h3>
+        <div id="inrRows"></div>
+        <div class="calc-row d-print-none"><span class="calc-label"></span><div><button type="button" class="btn btn-outline-primary w-100" id="addInr">Add a part</button></div></div>
+        <h3 class="h6 mt-3">Masses moving in a line</h3>
+        <div id="linRows"></div>
+        <div class="calc-row d-print-none"><span class="calc-label"></span><div><button type="button" class="btn btn-outline-primary w-100" id="addLin">Add a mass</button></div></div>
+        <div class="calc-row">
+            <span class="calc-label">Kinetic energy of the parts</span>
+            <div><div class="small mb-2" id="ekOut"></div><button type="button" class="btn btn-primary w-100 d-print-none" id="useEk">Use for the duty</button></div>
+        </div>
+        <h3 class="h6 mt-4">Load torque from a mass on a slope</h3>
+        <p class="small text-body-secondary mb-2">A vehicle against its rolling resistance, a load sliding on an incline against its friction, or a hoist: a slope of 90° lifts the load and −90° lowers it.</p>
+        <div class="calc-row">
+            <label for="inSlM">Mass, m</label>
+            <div class="input-group"><input type="number" class="form-control" id="inSlM" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass">kg</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSlA">Slope, climbing above zero<span class="calc-hint" id="slopeHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSlA" min="-90" max="90" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSlC">Rolling or sliding resistance<span class="calc-hint">About 0.01 to 0.02 for a car tyre on a road, 0.002 for a steel wheel on rail. The friction coefficient for a sliding load</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSlC" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSlD">Diameter of the wheel or drum, D</label>
+            <div class="input-group"><input type="number" class="form-control" id="inSlD" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSlNw">Speed of the wheel and of the brake shaft<span class="calc-hint">For the gear ratio between them</span></label>
+            <div class="cm-grid">
+                <div class="input-group"><input type="number" class="form-control" id="inSlNw" min="0" step="any" inputmode="decimal" aria-label="Speed of the wheel or drum"><span class="input-group-text">rpm</span></div>
+                <div class="input-group"><input type="number" class="form-control" id="inSlNe" min="0" step="any" inputmode="decimal" aria-label="Speed of the brake shaft"><span class="input-group-text">rpm</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Load torque on the brake shaft</span>
+            <div><div class="small mb-2" id="slOut"></div><button type="button" class="btn btn-primary w-100 d-print-none" id="useML">Use for the duty</button></div>
+        </div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Friction Material</h2>
+        <div class="calc-row">
+            <label for="inMat">Lining and the face it rubs on<span class="calc-hint" id="matHint"></span></label>
+            <select class="form-select" id="inMat"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inF">Friction coefficient, μ<span class="calc-hint" id="fHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inF" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inPa">Allowed pressure on the lining<span class="calc-hint" id="paHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inPa" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inVa">Allowed sliding speed<span class="calc-hint" id="vaHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inVa" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inTa">Allowed temperature in steady work<span class="calc-hint" id="taHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inTa" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The lining</span>
+            <span class="small" id="matOut"></span>
+        </div>
+    </section>
+
+    <section id="type">
+        <h2 class="border-top pt-4 mt-5">Drum and Shoes</h2>
+
+
+
+        <div id="drumIn">
+            <div class="calc-row">
+                <label for="inKind">Shoes<span class="calc-hint">Each shoe pivots on a pin and is pushed on at its other end. Pivoted outer shoes turn on a pivot at their middle, as in a crane or lift brake</span></label>
+                <select class="form-select" id="inKind"><option value="int">Inside the drum, on pins</option><option value="ext">Outside the drum, on pins</option><option value="sym">Outside the drum, pivoted at the middle</option></select>
+            </div>
+            <div class="calc-row">
+                <label for="inNL" id="nlLabel">Leading and trailing shoes<span class="calc-hint" id="nlHint">The drum's friction pulls a leading shoe on and pushes a trailing shoe off. With both, give as many of each</span></label>
+                <div class="cm-grid">
+                    <input type="number" class="form-control" id="inNL" min="0" step="1" inputmode="numeric" aria-label="Leading shoes">
+                    <input type="number" class="form-control" id="inNT" min="0" step="1" inputmode="numeric" aria-label="Trailing shoes">
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="inDD">Drum diameter D, and lining width b</label>
+                <div class="cm-grid">
+                    <div class="input-group"><input type="number" class="form-control" id="inDD" min="0" step="any" inputmode="decimal" aria-label="Drum diameter, D"><span class="input-group-text" data-unit="len">mm</span></div>
+                    <div class="input-group"><input type="number" class="form-control" id="inDb" min="0" step="any" inputmode="decimal" aria-label="Lining width, b"><span class="input-group-text" data-unit="len">mm</span></div>
+                </div>
+            </div>
+            <div class="calc-row">
+                <label for="inTh1">Lining from θ1 to θ2<span class="calc-hint">Angles from straight down, rising round the right-hand side</span></label>
+                <div class="cm-grid">
+                    <div class="input-group"><input type="number" class="form-control" id="inTh1" min="0" max="180" step="any" inputmode="decimal" aria-label="Lining starts at θ1"><span class="input-group-text">°</span></div>
+                    <div class="input-group"><input type="number" class="form-control" id="inTh2" min="0" max="180" step="any" inputmode="decimal" aria-label="Lining ends at θ2"><span class="input-group-text">°</span></div>
+                </div>
+            </div>
+            <div id="pinRows">
+                <div class="calc-row">
+                    <label for="inPinR">Pin: distance from the drum centre and angle</label>
+                    <div class="cm-grid">
+                        <div class="input-group"><input type="number" class="form-control" id="inPinR" min="0" step="any" inputmode="decimal" aria-label="Pin distance from the centre, a"><span class="input-group-text" data-unit="len">mm</span></div>
+                        <div class="input-group"><input type="number" class="form-control" id="inPinA" min="0" max="180" step="any" inputmode="decimal" aria-label="Pin angle"><span class="input-group-text">°</span></div>
+                    </div>
+                </div>
+                <div class="calc-row">
+                    <label for="inFR">Force on the shoe: distance from the centre and angle<span class="calc-hint">The force pushes across, level, toward the drum</span></label>
+                    <div class="cm-grid">
+                        <div class="input-group"><input type="number" class="form-control" id="inFR" min="0" step="any" inputmode="decimal" aria-label="Force distance from the centre"><span class="input-group-text" data-unit="len">mm</span></div>
+                        <div class="input-group"><input type="number" class="form-control" id="inFA" min="0" max="180" step="any" inputmode="decimal" aria-label="Force angle"><span class="input-group-text">°</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="calc-row" id="cfRow">
+            <label for="inCF">Share of the face covered by lining, cF<span class="calc-hint">1 for a plain lining. Less for grooves or gaps, about 0.95 for a grooved clutch ring</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inCF" min="0" max="1" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row d-print-none">
+            <label for="inSize">Size automatically<span class="calc-hint">For the allowed pressure: choose the size to set</span></label>
+            <div class="d-grid gap-2"><select class="form-select" id="inSize"></select><button type="button" class="btn btn-primary w-100" id="sizeBtn">Use the smallest size that passes</button><div class="small text-body-secondary" id="sizeMsg" aria-live="polite"></div></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The brake</span>
+            <span class="small" id="typeOut"></span>
+        </div>
+    </section>
+
+    <section id="heating">
+        <h2 class="border-top pt-4 mt-5">Heating</h2>
+        <p class="small text-body-secondary mb-0" id="heatOff" hidden>A clutch carrying a steady drive does not slip, so it makes no heat. Choose a stop or a start to see the heating.</p>
+        <div id="heatIn">
+            <div class="calc-row">
+                <label for="inDm" id="dmLabel">Material of the part that takes the heat</label>
+                <select class="form-select" id="inDm"></select>
+            </div>
+            <div class="calc-row" id="bodyRow">
+                <label for="inB1"><span id="bodyLabel">Size of the part</span><span class="calc-hint">From the usual proportions</span></label>
+                <div class="cm-grid cm-3" id="bodyGrid">
+                    <div class="input-group"><input type="number" class="form-control" id="inB1" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+                    <div class="input-group"><input type="number" class="form-control" id="inB2" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+                    <div class="input-group" id="b3Box"><input type="number" class="form-control" id="inB3" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+                </div>
+            </div>
+            <div class="calc-row">
+                <span class="calc-label">The part</span>
+                <span class="small" id="bodyOut"></span>
+            </div>
+            <h3 class="h6 mt-4">Repeated use</h3>
+            <div class="calc-row">
+                <label for="inTA">Air temperature</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTA" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inVA">Speed of the cooling air<span class="calc-hint">0 in still air. For a vehicle, about half its speed at the start of braking</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inVA" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inT1">Time between applications</label>
+                <div class="input-group"><input type="number" class="form-control" id="inT1" min="0" step="any" inputmode="decimal"><span class="input-group-text">s</span></div>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The kinetic energy Ek of the parts at the speed n1 gives their inertia on the brake shaft, I = 2 Ek ÷ ω1². A brake that slows them from n1 to n2 in the time t gives the torque M = I (ω1 − ω2) ÷ t − ML, where a load torque ML above zero resists the motion and helps the brake. It turns the energy Eh = M (ω1 + ω2) ÷ 2 × t into heat: the kinetic energy given up and the work of a load that drives the motion.</li>
+            <li>A starting clutch slips at the torque of the drive, M = η P ÷ ω1, while the drive keeps its speed. The parts gather speed at (M − ML) ÷ I, so the start takes t = I (ω1 − ω2) ÷ (M − ML), and the clutch turns Eh = M (ω1 − ω2) t ÷ 2 into heat, about as much as the parts gain. A clutch that carries a steady drive passes the torque P ÷ ω without slipping.</li>
+            <li>The brake or clutch is sized for the torque Mk = KA M, with the service factor KA for the driving machine, the load and the hours of work a day.</li>
+            <li>On a long shoe pivoted at a pin, the pressure grows with sin θ, θ measured from the line through the pin, and is highest where θ is nearest 90°. The friction and the pressure along the shoe are summed into their moments about the pin, which set the force F that holds the shoe on. The drum's friction pulls a leading shoe on, so it needs less force than a trailing shoe. With one force on both, the trailing shoe carries less pressure and less torque. A shoe locks itself when the friction alone would hold it on. A shoe pivoted at its middle, at a = 4 r sin θ ÷ (2 θ + sin 2 θ), gives the torque 2 μ p b r² sin θ.</li>
+            <li>All the heat goes into the metal part. The whole part warms by Eh ÷ (c m). Its rubbing face warms more for a short time: under a heat flux that falls in a straight line over the application, a part thick enough for the time warms at its face by 2 ÷ √(π ρ c λ) × (q1 √τ − (q1 − q2) ⅔ τ^1.5 ÷ t) at the time τ into the application, highest part way through. The heat reaches the far side of the part after about Th² ρ c ÷ (5 λ).</li>
+            <li>With repeated use the part cools between applications by Newton's law, with a heat transfer coefficient α = αR + αC fv from radiation and from convection, both growing with its temperature, and the convection raised by the speed of the air. The temperature settles where each application adds what the pause takes away: Tmax − TA = ΔT ÷ (1 − e^(−α S t1 ÷ (m c))).</li>
+            <li>The first shaft size uses the allowed shear stress Rm^0.8 ÷ (5 max(KA^0.6, 1.25)^1.7) for the torque alone, and 1.8 times the torque with room for bending.</li>
+            <li>The results use the usual textbook pressure distributions and a lumped heat balance. Friction changes with temperature, speed, wear and wetness, so allow a margin on the coefficient, and check a brake that matters for safety by test and against its standards.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Friction coefficients, allowed pressure, sliding speed, temperature and energy of friction materials from VDI 2241, from Shigley's Mechanical Engineering Design, and from the published data of the lining makers Tarox and Ferodo.</li>
+            <li>The usual machine design method for drum brakes with long shoes, as in Shigley's Mechanical Engineering Design and Orthwein's Clutches and Brakes.</li>
+            <li>The heating of a brake and the heat transfer coefficients for still air with the ventilation factors after Limpert's Brake Design and Safety and Shigley. Service factors from the usual coupling tables.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, forces in N, torques in N m, pressures in MPa, energy in J and speeds ω in rad/s. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Torque and Heat of the Duty</h3>
+<dl class="eq-list">
+<dt>Inertia from the kinetic energy</dt><dd><span class="eq"><span class="eq-one"><var>I</var> = <span class="eq-fr"><span>2<var>E</var><sub>k</sub></span><span><var>ω</var><span class="eq-ss"><sup>2</sup><sub>max</sub></span></span></span></span><span class="eq-one"><var>ω</var> = <span class="eq-fr"><span>π <var>n</var></span><span>30</span></span></span></span><span class="eq-note"><span class="eq"><var>ω</var><sub>max</sub></span> the higher of <span class="eq"><var>ω</var><sub>1</sub></span> and <span class="eq"><var>ω</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Inertia on the brake or clutch shaft</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>k</sub></span></th><td>Kinetic energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>max</sub></span></th><td>Higher speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>1</sub></span></th><td>Speed at the start, or of the drive</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub></span></th><td>Speed at the end, or of the parts at the start</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Stopping: braking torque</dt><dd><span class="eq"><var>M</var> = <span class="eq-fr"><span><var>I</var>(<var>ω</var><sub>1</sub> − <var>ω</var><sub>2</sub>)</span><span><var>t</var></span></span> − <var>M</var><sub>L</sub></span><span class="eq-note"><span class="eq"><var>M</var><sub>L</sub></span> above 0 resists the motion, below 0 drives it</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Inertia on the brake or clutch shaft</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>1</sub></span></th><td>Speed at the start, or of the drive</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub></span></th><td>Speed at the end, or of the parts at the start</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time of one application</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>L</sub></span></th><td>Load torque on the shaft</td><td>N m</td></tr></tbody></table></dd>
+<dt>Stopping: heat and work</dt><dd><span class="eq"><span class="eq-one"><var>E</var><sub>h</sub> = <var>M</var><span class="eq-fr"><span><var>ω</var><sub>1</sub> + <var>ω</var><sub>2</sub></span><span>2</span></span><var>t</var></span><span class="eq-one"><var>E</var><sub>L</sub> = −<var>M</var><sub>L</sub><span class="eq-fr"><span><var>ω</var><sub>1</sub> + <var>ω</var><sub>2</sub></span><span>2</span></span><var>t</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Heat in one application</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>1</sub></span></th><td>Speed at the start, or of the drive</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub></span></th><td>Speed at the end, or of the parts at the start</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time of one application</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>L</sub></span></th><td>Work of or against the load</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>L</sub></span></th><td>Load torque on the shaft</td><td>N m</td></tr></tbody></table></dd>
+<dt>Starting: torques</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>e</sub> = <span class="eq-fr"><span>1000<var>P</var></span><span><var>ω</var><sub>1</sub></span></span></span><span class="eq-one"><var>M</var> = <var>M</var><sub>e</sub> <var>η</var></span><span class="eq-one"><var>M</var><sub>u</sub> = <var>M</var> − <var>M</var><sub>L</sub></span></span><span class="eq-note"><span class="eq"><var>M</var></span> the torque through the clutch, <span class="eq"><var>M</var><sub>u</sub></span> what is left to speed the parts up</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>e</sub></span></th><td>Torque of the drive</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>1</sub></span></th><td>Speed at the start, or of the drive</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency to the clutch</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>u</sub></span></th><td>Torque left to speed the parts up</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>L</sub></span></th><td>Load torque on the shaft</td><td>N m</td></tr></tbody></table></dd>
+<dt>Starting: time and heat</dt><dd><span class="eq"><span class="eq-one"><var>t</var> = <span class="eq-fr"><span><var>I</var>(<var>ω</var><sub>1</sub> − <var>ω</var><sub>2</sub>)</span><span><var>M</var><sub>u</sub></span></span></span><span class="eq-one"><var>E</var><sub>h</sub> = <span class="eq-fr"><span><var>M</var>(<var>ω</var><sub>1</sub> − <var>ω</var><sub>2</sub>)<var>t</var></span><span>2</span></span></span><span class="eq-one"><var>E</var><sub>L</sub> = <var>M</var><sub>L</sub><span class="eq-fr"><span><var>ω</var><sub>1</sub> + <var>ω</var><sub>2</sub></span><span>2</span></span><var>t</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time of one application</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Inertia on the brake or clutch shaft</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>1</sub></span></th><td>Speed at the start, or of the drive</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub></span></th><td>Speed at the end, or of the parts at the start</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>u</sub></span></th><td>Torque left to speed the parts up</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Heat in one application</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>L</sub></span></th><td>Work of or against the load</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>L</sub></span></th><td>Load torque on the shaft</td><td>N m</td></tr></tbody></table></dd>
+<dt>Steady drive</dt><dd><span class="eq"><var>M</var> = <span class="eq-fr"><span>1000<var>P</var></span><span><var>ω</var></span></span></span><span class="eq-note">No heat from slipping</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Kinetic energy</dt><dd><span class="eq">Δ<var>E</var><sub>k</sub> = <span class="eq-fr"><span><var>I</var>(<var>ω</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span> − <var>ω</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span>)</span><span>2</span></span></span><span class="eq-note">Given up by a stop, gained by a start</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>E</var><sub>k</sub></span></th><td>Kinetic energy given up or gained</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Inertia on the brake or clutch shaft</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>1</sub></span></th><td>Speed at the start, or of the drive</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub></span></th><td>Speed at the end, or of the parts at the start</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Torque to carry</dt><dd><span class="eq"><var>M</var><sub>k</sub> = <var>K</var><sub>A</sub> <var>M</var></span><span class="eq-note"><span class="eq"><var>K</var><sub>A</sub></span> for a brake by the load, for a clutch by the driving machine, the load and the hours a day</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>k</sub></span></th><td>Torque to carry</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>A</sub></span></th><td>Service factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr></tbody></table></dd>
+<dt>Friction power</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>0</sub> = <span class="eq-fr"><span><var>M</var> <var>ω</var><sub>s0</sub></span><span>1000</span></span></span><span class="eq-one"><var>P</var><sub>m</sub> = <span class="eq-fr"><span><var>E</var><sub>h</sub></span><span>1000<var>t</var></span></span></span></span><span class="eq-note">At the start and on average, <span class="eq"><var>ω</var><sub>s0</sub></span> the slip speed at the start</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Friction power at the start</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>s0</sub></span></th><td>Slip speed at the start</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>m</sub></span></th><td>Mean friction power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Heat in one application</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time of one application</td><td>s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Drum</h3>
+<dl class="eq-list">
+<dt>Pressure on a shoe</dt><dd><span class="eq"><var>p</var> = <var>p</var><sub>a</sub><span class="eq-fr"><span><span class="eq-fn">sin</span> <var>θ</var></span><span><span class="eq-fn">sin</span> <var>θ</var><sub>a</sub></span></span></span><span class="eq-note"><span class="eq"><var>θ</var></span> from the line through the pin, <span class="eq"><var>θ</var><sub>a</sub></span> where the pressure is highest, 90° when the lining reaches it, else its nearer end</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure on the lining</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Highest pressure on the shoe</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle from the line through the pin, or half the lining angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>a</sub></span></th><td>Angle of the highest pressure</td><td>°</td></tr></tbody></table></dd>
+<dt>Moments about the pin</dt><dd><span class="eq"><span class="eq-one"><var>F</var> <var>c</var> = <var>M</var><sub>N</sub> ∓ <var>M</var><sub>f</sub></span><span class="eq-one"><var>M</var><sub>N</sub> = <span class="eq-fr"><span><var>p</var><sub>a</sub> <var>b</var> <var>R</var> <var>a</var></span><span><span class="eq-fn">sin</span> <var>θ</var><sub>a</sub></span></span>∫<span class="eq-fn">sin</span><sup>2</sup> <var>θ</var> <var>d</var><var>θ</var></span></span><span class="eq-note">Worked by summing over the lining, the friction moment <span class="eq"><var>M</var><sub>f</sub></span> helping a leading shoe and opposing a trailing one</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force on a shoe</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Arm of the force about the pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>N</sub></span></th><td>Moment of the normal force about the pin</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>f</sub></span></th><td>Moment of the friction about the pin</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Highest pressure on the shoe</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Lining width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Drum radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Pin or pivot distance from the centre</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>a</sub></span></th><td>Angle of the highest pressure</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle from the line through the pin, or half the lining angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore</td><td>mm</td></tr></tbody></table></dd>
+<dt>Torque of a shoe</dt><dd><span class="eq"><var>T</var> = <span class="eq-fr"><span><var>μ</var> <var>p</var><sub>a</sub> <var>b</var> <var>R</var><sup>2</sup>(<span class="eq-fn">cos</span> <var>θ</var><sub>1</sub> − <span class="eq-fn">cos</span> <var>θ</var><sub>2</sub>)</span><span><span class="eq-fn">sin</span> <var>θ</var><sub>a</sub></span></span></span><span class="eq-note">With <span class="eq"><var>θ</var><sub>1</sub></span> and <span class="eq"><var>θ</var><sub>2</sub></span> the ends of the lining from the pin line</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque of a shoe</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Highest pressure on the shoe</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Lining width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Drum radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>1</sub></span></th><td>Start of the lining</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub></span></th><td>End of the lining</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>a</sub></span></th><td>Angle of the highest pressure</td><td>°</td></tr></tbody></table></dd>
+<dt>Sharing the torque</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>k</sub> = <var>T</var><sub>L</sub>(<var>n</var><sub>L</sub> + <var>n</var><sub>T</sub> <var>k</var><sub>s</sub>)</span><span class="eq-one"><var>k</var><sub>s</sub> = <span class="eq-fr"><span><var>F</var><sub>L</sub></span><span><var>F</var><sub>T</sub></span></span></span></span><span class="eq-note">The same force on leading and trailing shoes, so the trailing shoe carries less. A leading shoe locks when <span class="eq"><var>F</var></span> ≤ 0.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>k</sub></span></th><td>Torque to carry</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>L</sub></span></th><td>Torque of the leading shoe</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>L</sub></span></th><td>Leading shoes</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>T</sub></span></th><td>Trailing shoes</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>s</sub></span></th><td>Ratio of shoe pressures</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>L</sub></span></th><td>Force for a leading shoe at unit pressure</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>T</sub></span></th><td>Force for a trailing shoe at unit pressure</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force on a shoe</td><td>N</td></tr></tbody></table></dd>
+<dt>Pin reactions</dt><dd><span class="eq-say">From the sums of the normal and friction forces on the lining and the applied force</span></dd>
+<dt>Shoe pivoted at the middle</dt><dd><span class="eq"><span class="eq-one"><var>a</var> = <span class="eq-fr"><span>4<var>R</var> <span class="eq-fn">sin</span> <var>θ</var></span><span>2<var>θ</var> + <span class="eq-fn">sin</span> 2<var>θ</var></span></span></span><span class="eq-one"><var>p</var><sub>a</sub> = <span class="eq-fr"><span><var>M</var><sub>p</sub></span><span>2<var>μ</var> <var>b</var> <var>R</var><sup>2</sup> <span class="eq-fn">sin</span> <var>θ</var></span></span></span></span><span class="eq-note">Placed so the friction has no moment about the pivot, <span class="eq"><var>θ</var></span> half the lining angle, <span class="eq"><var>M</var><sub>p</sub> = <var>M</var><sub>k</sub>/<var>n</var></span>. Pivot force <span class="eq"><var>F</var><sub>N</sub> = <var>M</var><sub>p</sub>/(<var>μ</var><var>a</var>)</span> and <span class="eq"><var>μ</var> <var>F</var><sub>N</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Pin or pivot distance from the centre</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Drum radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle from the line through the pin, or half the lining angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Highest pressure on the shoe</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>p</sub></span></th><td>Torque of each shoe</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Lining width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>k</sub></span></th><td>Torque to carry</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Shoes</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>N</sub></span></th><td>Normal force on the pivot</td><td>N</td></tr></tbody></table></dd>
+<dt>Highest pressure</dt><dd><span class="eq"><var>p</var><sub>max</sub> = <span class="eq-fr"><span><var>p</var><sub>a</sub></span><span><var>c</var><sub>F</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>max</sub></span></th><td>Highest pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Highest pressure on the shoe</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>F</sub></span></th><td>Share of the face covered by lining</td><td>–</td></tr></tbody></table></dd>
+<dt>Areas and speed</dt><dd><span class="eq"><span class="eq-one"><var>S</var> = <span class="eq-fr"><span>π <var>D</var> <var>b</var>(<var>θ</var><sub>2</sub> − <var>θ</var><sub>1</sub>)</span><span>360</span></span><var>c</var><sub>F</sub></span><span class="eq-one"><var>S</var><sub>2</sub> = π <var>D</var> <var>b</var></span><span class="eq-one"><var>v</var> = <span class="eq-fr"><span><var>ω</var> <var>R</var></span><span>1000</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Lining area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Drum diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Lining width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub></span></th><td>End of the lining</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>1</sub></span></th><td>Start of the lining</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>F</sub></span></th><td>Share of the face covered by lining</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Swept area of the rubbing faces</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Drum radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Drum that takes the heat</dt><dd><span class="eq-say">A rim of thickness <span class="eq"><var>D</var>/30</span> and a back of <span class="eq"><var>D</var>/25</span> unless given, its mass <span class="eq"><var>ρ</var> <var>V</var></span> and its cooling surface from those sizes</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Drum diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Volume of the drum</td><td>mm³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Heating</h3>
+<dl class="eq-list">
+<dt>Whole part in one application</dt><dd><span class="eq">Δ<var>T</var><sub>1</sub> = <span class="eq-fr"><span><var>E</var><sub>h</sub></span><span><var>c</var> <var>m</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>1</sub></span></th><td>Warming of the whole part</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Heat in one application</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat of the part</td><td>J/(kg K)</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr></tbody></table></dd>
+<dt>Heat flux on the swept area</dt><dd><span class="eq"><span class="eq-one"><var>q</var><sub>1</sub> = <span class="eq-fr"><span><var>M</var> <var>ω</var><sub>s0</sub></span><span><var>S</var><sub>2</sub></span></span></span><span class="eq-one"><var>q</var><sub>2</sub> = <span class="eq-fr"><span><var>M</var> <var>ω</var><sub>s1</sub></span><span><var>S</var><sub>2</sub></span></span></span><span class="eq-one"><var>q</var><sub>m</sub> = <span class="eq-fr"><span><var>E</var><sub>h</sub></span><span><var>t</var> <var>S</var><sub>2</sub></span></span></span></span><span class="eq-note">Falling in a straight line from <span class="eq"><var>q</var><sub>1</sub></span> to <span class="eq"><var>q</var><sub>2</sub></span> over the time. <span class="eq"><var>S</var><sub>2</sub></span> of all the rubbing faces of the part, in m² here.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>1</sub></span></th><td>Heat flux at the start</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>s0</sub></span></th><td>Slip speed at the start</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Swept area of the rubbing faces</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>2</sub></span></th><td>Heat flux at the end</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>s1</sub></span></th><td>Slip speed at the end</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>m</sub></span></th><td>Mean heat flux</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Heat in one application</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time of one application</td><td>s</td></tr></tbody></table></dd>
+<dt>Rubbing face</dt><dd><span class="eq">Δ<var>T</var><sub>2</sub> = <span class="eq-fr"><span>2</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">π <var>ρ</var> <var>c</var> <var>λ</var></span></span></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>q</var><sub>1</sub><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>τ</var></span></span> − <span class="eq-fr"><span>2(<var>q</var><sub>1</sub> − <var>q</var><sub>2</sub>)<var>τ</var><sup>1.5</sup></span><span>3<var>t</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">The surface of a thick body, at its peak <span class="eq"><var>τ</var> = <var>q</var><sub>1</sub> <var>t</var>/(2(<var>q</var><sub>1</sub> − <var>q</var><sub>2</sub>))</span> at most <span class="eq"><var>t</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>2</sub></span></th><td>Warming of the rubbing face</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat of the part</td><td>J/(kg K)</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Thermal conductivity</td><td>W/(m K)</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>1</sub></span></th><td>Heat flux at the start</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Time to the peak</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>2</sub></span></th><td>Heat flux at the end</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time of one application</td><td>s</td></tr></tbody></table></dd>
+<dt>Heat per area of lining</dt><dd><span class="eq"><span class="eq-one"><var>q</var><sub>AE</sub> = <span class="eq-fr"><span><var>E</var><sub>h</sub></span><span><var>S</var></span></span></span><span class="eq-one"><var>q</var><sub>A0</sub> = <span class="eq-fr"><span><var>M</var> <var>ω</var><sub>s0</sub></span><span><var>S</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>AE</sub></span></th><td>Heat per area of lining</td><td>J/mm²</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Heat in one application</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Lining area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>A0</sub></span></th><td>Power per area of lining at the start</td><td>W/mm²</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque through the brake or clutch</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>s0</sub></span></th><td>Slip speed at the start</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Time for the heat to reach through</dt><dd><span class="eq"><var>t</var><sub>b</sub> = <span class="eq-fr"><span><var>s</var><span class="eq-ss"><sup>2</sup><sub>w</sub></span></span><span>5<var>λ</var>/(<var>ρ</var> <var>c</var>)</span></span></span><span class="eq-note"><span class="eq"><var>s</var><sub>w</sub></span> the wall thickness in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>b</sub></span></th><td>Time for the heat to reach through the part</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>w</sub></span></th><td>Wall thickness of the part</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Thermal conductivity</td><td>W/(m K)</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat of the part</td><td>J/(kg K)</td></tr></tbody></table></dd>
+<dt>Cooling</dt><dd><span class="eq"><span class="eq-one"><var>α</var> = <var>α</var><sub>R</sub> + <var>α</var><sub>C</sub> <var>f</var><sub>v</sub></span><span class="eq-one"><var>β</var> = <span class="eq-fr"><span><var>α</var> <var>S</var><sub>1</sub></span><span><var>m</var> <var>c</var></span></span></span></span><span class="eq-note"><span class="eq"><var>α</var><sub>R</sub></span> and <span class="eq"><var>α</var><sub>C</sub></span> for radiation and convection at the temperature rise, <span class="eq"><var>f</var><sub>v</sub></span> by the air speed</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Heat transfer coefficient</td><td>W/(m² K)</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>R</sub></span></th><td>Heat transfer by radiation</td><td>W/(m² K)</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>C</sub></span></th><td>Heat transfer by convection</td><td>W/(m² K)</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>v</sub></span></th><td>Ventilation factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Cooling rate</td><td>1/s</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Cooling surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat of the part</td><td>J/(kg K)</td></tr></tbody></table></dd>
+<dt>Repeated use, highest temperature</dt><dd><span class="eq"><var>T</var><sub>max</sub> − <var>T</var><sub>A</sub> = <span class="eq-fr"><span>Δ<var>T</var><sub>1</sub></span><span>1 − <span class="eq-fn">exp</span>(−<var>β</var> <var>t</var><sub>1</sub>)</span></span></span><span class="eq-note">Solved with <span class="eq"><var>β</var></span> at that temperature, the lowest <span class="eq"><var>T</var><sub>min</sub> = <var>T</var><sub>max</sub> − Δ<var>T</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>max</sub></span></th><td>Highest temperature in repeated use</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>A</sub></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>1</sub></span></th><td>Warming of the whole part</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Cooling rate</td><td>1/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>1</sub></span></th><td>Time between applications</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>min</sub></span></th><td>Lowest temperature in repeated use</td><td>°C</td></tr></tbody></table></dd>
+<dt>Hottest rubbing face</dt><dd><span class="eq"><var>T</var><sub>s</sub> = <var>T</var><sub>min</sub> + Δ<var>T</var><sub>2</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Hottest rubbing face</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>min</sub></span></th><td>Lowest temperature in repeated use</td><td>°C</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>2</sub></span></th><td>Warming of the rubbing face</td><td>K</td></tr></tbody></table></dd>
+<dt>Applications one by one</dt><dd><span class="eq-say">Each adds <span class="eq">Δ<var>T</var><sub>1</sub></span>, then the part cools over <span class="eq"><var>t</var><sub>1</sub></span> by Newton&#x27;s law, from the air temperature until the peak settles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>1</sub></span></th><td>Warming of the whole part</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>1</sub></span></th><td>Time between applications</td><td>s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Load and Shaft</h3>
+<dl class="eq-list">
+<dt>Rotating part</dt><dd><span class="eq"><span class="eq-one"><var>m</var> = <span class="eq-fr"><span><var>k</var> π <var>ρ</var> <var>b</var>(<var>D</var><sup>2</sup> − <var>d</var><sup>2</sup>)</span><span>4</span></span></span><span class="eq-one"><var>I</var> = <span class="eq-fr"><span><var>k</var> π <var>ρ</var> <var>b</var>(<var>D</var><sup>4</sup> − <var>d</var><sup>4</sup>)</span><span>32</span></span></span><span class="eq-one"><var>E</var><sub>k</sub> = <span class="eq-fr"><span><var>I</var> <var>ω</var><sup>2</sup></span><span>2</span></span></span></span><span class="eq-note"><span class="eq"><var>k</var></span> parts alike, sizes in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the parts</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Number of alike parts</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the part</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Width of the part</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter of the part</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the part</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Inertia on the brake or clutch shaft</td><td>kg m²</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>k</sub></span></th><td>Kinetic energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Moving mass</dt><dd><span class="eq"><var>E</var><sub>k</sub> = <span class="eq-fr"><span><var>k</var> <var>m</var> <var>v</var><sup>2</sup></span><span>2</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var><sub>k</sub></span></th><td>Kinetic energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Number of alike masses</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of one</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Load on a slope</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>u</sub> = <var>m</var> <var>g</var> <span class="eq-fn">sin</span> <var>γ</var></span><span class="eq-one"><var>F</var><sub>r</sub> = <var>c</var><sub>r</sub> <var>m</var> <var>g</var> |<span class="eq-fn">cos</span> <var>γ</var>|</span><span class="eq-one"><var>M</var><sub>w</sub> = <span class="eq-fr"><span>(<var>F</var><sub>u</sub> + <var>F</var><sub>r</sub>)<var>D</var></span><span>2000</span></span></span><span class="eq-one"><var>M</var><sub>L</sub> = <span class="eq-fr"><span><var>M</var><sub>w</sub> <var>n</var><sub>w</sub></span><span><var>n</var><sub>e</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>γ</var></span> above 0 climbing</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Force down the slope</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass on the slope</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Slope</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Rolling or sliding resistance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>r</sub></span></th><td>Resistance coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>w</sub></span></th><td>Torque at the wheel or drum</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the wheel or drum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>L</sub></span></th><td>Load torque on the shaft</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>w</sub></span></th><td>Speed of the wheel or drum</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>e</sub></span></th><td>Speed of the brake shaft</td><td>rpm</td></tr></tbody></table></dd>
+<dt>First shaft size</dt><dd><span class="eq"><span class="eq-one"><var>d</var><sub>B</sub> = <span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>16000<var>M</var><sub>k</sub></span><span>π <var>τ</var></span></span></span></span></span><span class="eq-one"><var>d</var><sub>A</sub> = <span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>16000 × 1.8<var>M</var><sub>k</sub></span><span>π <var>τ</var></span></span></span></span></span><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span><var>R</var><span class="eq-ss"><sup>0.8</sup><sub>m</sub></span></span><span>5 <span class="eq-fn">max</span>(<var>K</var><span class="eq-ss"><sup>0.6</sup><sub>A</sub></span>, 1.25)<sup>1.7</sup></span></span></span></span><span class="eq-note">For the torque alone, and with room for bending</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>B</sub></span></th><td>Shaft diameter for the torque alone</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>k</sub></span></th><td>Torque to carry</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Allowed shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>A</sub></span></th><td>Shaft diameter with room for bending</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength of the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>A</sub></span></th><td>Service factor</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same duty, lining and drum and shoes. Your settings are kept in this browser, and the duty, moving parts, lining and heating carry over to the other brake and clutch pages.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="disc-brake-and-clutch.html">Disc Brake and Clutch</a><span class="text-body-secondary">Brake discs, caliper pads and plate clutches.</span></li>
+            <li><a href="cone-clutch.html">Cone Clutch</a><span class="text-body-secondary">Cone clutches and cone brakes.</span></li>
+            <li><a href="band-brake.html">Band Brake</a><span class="text-body-secondary">Band brakes with simple, differential and additive levers.</span></li>
+            <li><a href="flywheel.html">Flywheel</a><span class="text-body-secondary">Inertia and kinetic energy of turning parts.</span></li>
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">Check the shaft that carries the brake or clutch.</span></li>
+            <li><a href="clamped-hub.html">Clamped Hub</a><span class="text-body-secondary">Fix the disc or drum to its shaft.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#drum-brake" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="brakes.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Brakes and Clutches. The calculation is in brakes.js (mm, N, N·m, MPa, J, kg, rpm, s, °C), the drawings in
+   the same file, the charts in ballistics-draw.js; this script reads the settings, shows the results in the reader's units
+   and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.BRAKES, DR = window.BCDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var esc = C.esc, num = C.num, KEY = 'ct.brakes.v1', RPM = Math.PI / 30, TYPES = ['disc', 'cone', 'drum', 'band'];
+    /* Each type has its own page (data-bc on main) and carries only its own inputs. The settings of the other types stay in
+       the shared settings, so their inputs are stood in for by detached elements that nothing shows. */
+    var FIX = document.getElementById('main').getAttribute('data-bc'), ghosts = {};
+    function $(id) {
+        var el = document.getElementById(id);
+        if (el) { return el; }
+        if (!ghosts[id]) { ghosts[id] = document.createElement('div'); ghosts[id].appendChild(document.createTextNode('')); }
+        return ghosts[id];
+    }
+
+    function partsEk(s) {
+        var e = 0;
+        s.rot.forEach(function (p) { e += E.rotPart(p[0], p[1], p[2], p[3], p[4], p[5]).Ek; });
+        s.inr.forEach(function (p) { e += E.inertPart(p[0], p[1], p[2]).Ek; });
+        s.lin.forEach(function (p) { e += E.linePart(p[0], p[1], p[2]).Ek; });
+        return e;
+    }
+    var DEF = { u: 'si', duty: 'brake',
+        b: { Ek: 0, ML: 0, n1: 1540, n2: 0, t: 7.14 },
+        s: { Ek: 40175.8, ML: 42.72, Pw: 60, n1: 2500, n2: 0, eta: 0.95 },
+        r: { Pw: 75, n: 4000 },
+        KA: null, mach: 4, app: 1, daily: 2, shm: 0,
+        mat: 28, f: null, pa: null, va: null, Ta: null,
+        type: 'disc',
+        disc: { shape: 0, wear: true, N: 2, Ro: 150, H: 63.45, al: 80, cF: 1 },
+        cone: { full: true, al: 90, wear: true, N: 1, Do: 300, Di: 173.1, be: 20, cF: 1 },
+        drum: { kind: 'int', nL: 1, nT: 1, D: 232, b: 127, a: 100, al1: 20, Rf: 100, al2: 160, th1: 30, th2: 150, cF: 1 },
+        band: { design: 'add', cw: false, N: 1, D: 350, al: 270, b: 80, L: 600, la: 30, lb: 60 },
+        body: { disc: [null, null, null], cone: [null, null, null], drum: [null, null, null], band: [null, null, null] },
+        dm: 0, TA: 20, vA: 25, t1: 180,
+        rot: [[1, 620, 450, 200, 400, 1540], [1, 300, 0, 20, 7800, 1540]], inr: [], lin: [[1, 560, 50]],
+        sl: { m: 560, ang: -5, c: 0.015, D: 620, nw: 1540, ne: 1540 },
+        sz: { disc: 'RoH', cone: 'DoDi', drum: 'b', band: 'b' } };
+    DEF.b.Ek = Math.round(partsEk(DEF) * 10) / 10;
+    DEF.b.ML = Math.round(E.slope(DEF.sl).ML * 100) / 100;
+    var SIZES = {
+        disc: [['RoH', 'Outer radius and pad height together'], ['Ro', 'Outer radius'], ['al', 'Angle of the pad']],
+        cone: [['DoDi', 'Both diameters together'], ['Do', 'Large diameter']],
+        drum: [['b', 'Lining width'], ['D', 'Drum diameter, with the pin and force']],
+        band: [['b', 'Band width'], ['D', 'Drum diameter'], ['al', 'Angle of wrap']]
+    };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    function obj(o, d) { return o && typeof o === 'object' && !Array.isArray(o) ? o : JSON.parse(JSON.stringify(d)); }
+    function rowsOf(a, d, spec) {
+        if (!Array.isArray(a)) { return d.map(function (r) { return r.slice(); }); }
+        return a.slice(0, 8).filter(Array.isArray).map(function (r) { return spec.map(function (q, j) { return inR(r[j], q[0], q[1], q[2]); }); });
+    }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.duty = ['brake', 'start', 'run'].indexOf(s.duty) >= 0 ? s.duty : 'brake';
+        var b = s.b = obj(s.b, DEF.b);
+        b.Ek = inR(b.Ek, 0, 1e13, DEF.b.Ek); b.ML = inR(b.ML, -1e9, 1e9, DEF.b.ML); b.n1 = inR(b.n1, 0.01, 1e6, 1540); b.n2 = inR(b.n2, 0, 1e6, 0); b.t = inR(b.t, 1e-4, 1e6, 7.14);
+        var st = s.s = obj(s.s, DEF.s);
+        st.Ek = inR(st.Ek, 0, 1e13, DEF.s.Ek); st.ML = inR(st.ML, -1e9, 1e9, DEF.s.ML); st.Pw = inR(st.Pw, 1e-6, 1e6, 60); st.n1 = inR(st.n1, 0.01, 1e6, 2500); st.n2 = inR(st.n2, 0, 1e6, 0); st.eta = inR(st.eta, 0.01, 1, 0.95);
+        var r = s.r = obj(s.r, DEF.r); r.Pw = inR(r.Pw, 1e-6, 1e6, 75); r.n = inR(r.n, 0.01, 1e6, 4000);
+        s.KA = opt(s.KA, 1, 10); s.mach = inR(s.mach, 0, E.T.KA.length - 1, 4) | 0; s.app = inR(s.app, 0, 3, 1) | 0; s.daily = inR(s.daily, 0, 3, 2) | 0; s.shm = inR(s.shm, 0, E.T.SHAFT.length - 1, 0) | 0;
+        s.mat = inR(s.mat, 0, E.MATS.length - 1, 28) | 0; s.f = opt(s.f, 0.001, 2); s.pa = opt(s.pa, 1e-4, 1e4); s.va = opt(s.va, 0.01, 1e4); s.Ta = opt(s.Ta, -200, 3000);
+        s.type = TYPES.indexOf(s.type) >= 0 ? s.type : 'disc';
+        var d = s.disc = obj(s.disc, DEF.disc);
+        d.shape = inR(d.shape, 0, 2, 0) | 0; d.wear = d.wear !== false; d.N = inR(d.N, 1, 100, 2) | 0; d.Ro = inR(d.Ro, 0.1, 1e5, 150); d.H = inR(d.H, 0.01, 1e5, 63.45); d.al = inR(d.al, 1, 360, 80); d.cF = inR(d.cF, 0.05, 1, 1);
+        var c = s.cone = obj(s.cone, DEF.cone);
+        c.full = c.full !== false; c.al = inR(c.al, 1, 360, 90); c.wear = c.wear !== false; c.N = inR(c.N, 1, 20, 1) | 0; c.Do = inR(c.Do, 0.1, 1e5, 300); c.Di = inR(c.Di, 0.01, 1e5, 173.1); c.be = inR(c.be, 1, 89, 20); c.cF = inR(c.cF, 0.05, 1, 1);
+        var m = s.drum = obj(s.drum, DEF.drum);
+        m.kind = ['int', 'ext', 'sym'].indexOf(m.kind) >= 0 ? m.kind : 'int'; m.nL = inR(m.nL, 0, 8, 1) | 0; m.nT = inR(m.nT, 0, 8, 1) | 0; m.D = inR(m.D, 0.1, 1e5, 232); m.b = inR(m.b, 0.01, 1e5, 127);
+        m.a = inR(m.a, 0, 1e5, 100); m.al1 = inR(m.al1, 0, 180, 20); m.Rf = inR(m.Rf, 0, 1e5, 100); m.al2 = inR(m.al2, 0, 180, 160); m.th1 = inR(m.th1, 0, 180, 30); m.th2 = inR(m.th2, 0, 180, 150); m.cF = inR(m.cF, 0.05, 1, 1);
+        var n = s.band = obj(s.band, DEF.band);
+        n.design = ['simple', 'diff', 'add'].indexOf(n.design) >= 0 ? n.design : 'add'; n.cw = n.cw === true; n.N = inR(n.N, 1, 20, 1) | 0; n.D = inR(n.D, 0.1, 1e5, 350); n.al = inR(n.al, 1, 720, 270);
+        n.b = inR(n.b, 0.01, 1e5, 80); n.L = inR(n.L, 0.1, 1e6, 600); n.la = inR(n.la, 0, 1e6, 30); n.lb = inR(n.lb, 0, 1e6, 60);
+        s.body = obj(s.body, DEF.body);
+        TYPES.forEach(function (k) { var a = Array.isArray(s.body[k]) ? s.body[k] : []; s.body[k] = [0, 1, 2].map(function (j) { return opt(a[j], 0.01, 1e5); }); });
+        s.dm = inR(s.dm, 0, E.DISCS.length - 1, 0) | 0; s.TA = inR(s.TA, -100, 500, 20); s.vA = inR(s.vA, 0, 200, 25); s.t1 = inR(s.t1, 0.1, 1e7, 180);
+        s.rot = rowsOf(s.rot, DEF.rot, [[1, 1000, 1], [0.01, 1e5, 300], [0, 1e5, 0], [0.01, 1e5, 20], [1, 1e5, 7850], [0, 1e6, 1000]]);
+        s.rot.forEach(function (p) { p[0] = Math.round(p[0]); if (p[2] >= p[1]) { p[2] = 0; } });
+        s.inr = rowsOf(s.inr, DEF.inr, [[1, 1000, 1], [0, 1e9, 1], [0, 1e6, 1000]]); s.inr.forEach(function (p) { p[0] = Math.round(p[0]); });
+        s.lin = rowsOf(s.lin, DEF.lin, [[1, 1000, 1], [0, 1e9, 100], [0, 1e4, 10]]); s.lin.forEach(function (p) { p[0] = Math.round(p[0]); });
+        var sl = s.sl = obj(s.sl, DEF.sl);
+        sl.m = inR(sl.m, 0, 1e9, 560); sl.ang = inR(sl.ang, -90, 90, -5); sl.c = inR(sl.c, 0, 10, 0.015); sl.D = inR(sl.D, 0.1, 1e5, 620); sl.nw = inR(sl.nw, 0.001, 1e6, 1540); sl.ne = inR(sl.ne, 0.001, 1e6, 1540);
+        s.sz = obj(s.sz, DEF.sz);
+        TYPES.forEach(function (k) { if (!SIZES[k].some(function (q) { return q[0] === s.sz[k]; })) { s.sz[k] = DEF.sz[k]; } });
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    if (TYPES.indexOf(FIX) >= 0) { S.type = FIX; }
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var e = Math.floor(Math.log10(a)), d = Math.max(0, Math.min(8, n - 1 - e)); if (d > 0 && Math.abs(+x.toFixed(d)) >= Math.pow(10, e + 1)) { d--; } return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + ' ' + C.unit(kind); }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function echo(kind, v) { return nzn(C.fromSI(kind, v), imp() ? 3 : 2) + ' ' + C.unit(kind); }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return nzn(x, imp() ? (a < 10 ? 3 : 2) : (a < 1000 ? 1 : 0)) + ' ' + C.unit('len'); }
+    function lenBare(v) { var x = C.fromSI('len', v), a = Math.abs(x); return trim(x, imp() ? (a < 10 ? 4 : 3) : 2); }
+    function rpm(v) { return fin(v) ? (Math.abs(v - Math.round(v)) < 1e-9 ? num(v, 0) : num(v, v < 100 ? 2 : v < 1000 ? 1 : 0)) + ' rpm' : '–'; }
+    function secs(v) { return fin(v) ? sig(v, 3) + ' s' : '–'; }
+    function deg(v) { return nzn(v, 1) + '°'; }
+    function enTxt(v) {
+        if (!fin(v)) { return '–'; }
+        if (imp()) { return sig(C.fromSI('energy', v), 4) + ' ' + C.unit('energy'); }
+        var a = Math.abs(v);
+        return a >= 1e7 ? sig(v / 1e6, 4) + ' MJ' : a >= 1e4 ? sig(v / 1e3, 4) + ' kJ' : sig(v, 4) + ' J';
+    }
+    function mom(v) { return show('moment', v, 4); }
+    function frc(v) { return show('force', v, 4); }
+    function prs(v) { return fin(v) ? (imp() ? num(C.fromSI('press', v), 1) : sig(v, 3)) + ' ' + C.unit('press') : '–'; }
+    function prsL(v) { return fin(v) ? nzn(C.fromSI('press', v), imp() ? 0 : 3) + ' ' + C.unit('press') : '–'; }
+    function velL(v) { return fin(v) ? nzn(C.fromSI('vel', v), imp() ? 0 : 2) + ' ' + C.unit('vel') : '–'; }
+    function vel(v) { return C.show('vel', v, imp() ? 0 : 1); }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 0) + ' ' + C.unit('temp') : '–'; }
+    function dtm(v) { return fin(v) ? num(C.fromSI('dtemp', v), 0) + ' ' + C.unit('dtemp') : '–'; }
+    function area(v) { return show('area', v, 4); }
+    /* heat units that calc-core does not have */
+    function flux(v) { return fin(v) ? (imp() ? sig(v * 0.611494, 3) + ' Btu/(s·in²)' : sig(v, 3) + ' W/mm²') : '–'; }
+    function jmm2(v) { return fin(v) ? (imp() ? sig(v * 475.845, 3) + ' ft·lbf/in²' : sig(v, 3) + ' J/mm²') : '–'; }
+    function shc(v) { return imp() ? sig(v / 4186.8, 3) + ' Btu/(lb·°F)' : num(v, 0) + ' J/(kg·K)'; }
+    function cond(v) { return imp() ? sig(v * 0.577789, 3) + ' Btu/(h·ft·°F)' : sig(v, 3) + ' W/(m·K)'; }
+    function htc(v) { return imp() ? sig(v * 0.17611, 3) + ' Btu/(h·ft²·°F)' : sig(v, 3) + ' W/(m²·K)'; }
+    function nb(s) { return s.replace(/·/g, '·⁠'); }
+
+    /* ── Inputs ── */
+    var queued = false, R = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, nullable) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (t === '' && nullable) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind) { var el = $(id); if (document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(kind ? C.fromSI(kind, v) : v, d); }
+    function cell(id, val, label) { return '<input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal" value="' + esc(val) + '" aria-label="' + esc(label) + '">'; }
+    /* the lists of moving parts: [key, columns {head, unit kind, decimals}, row label] */
+    var LISTS = {
+        rot: { box: 'rotRows', add: 'addRot', name: 'Disc', grid: 'cm-6', cols: [['How many', null, 0, 1, 1000], ['Outside Ø, D', 'len', 2, 0.01, 1e5], ['Bore, d', 'len', 2, 0, 1e5], ['Width, b', 'len', 2, 0.01, 1e5], ['Density', 'dens', 0, 1, 1e5], ['Speed, rpm', null, 1, 0, 1e6]] },
+        inr: { box: 'inrRows', add: 'addInr', name: 'Part', grid: 'cm-3', cols: [['How many', null, 0, 1, 1000], ['Inertia', 'inert', 6, 0, 1e9], ['Speed, rpm', null, 1, 0, 1e6]] },
+        lin: { box: 'linRows', add: 'addLin', name: 'Mass', grid: 'cm-3', cols: [['How many', null, 0, 1, 1000], ['Mass', 'mass', 2, 0, 1e9], ['Speed', 'vel', 3, 0, 1e4]] }
+    };
+    function buildList(key) {
+        var L = LISTS[key], rows = S[key];
+        var head = '<div class="calc-row cm-head" aria-hidden="true"><span class="small text-body-secondary"></span><div class="cm-grid ' + L.grid + '">' + L.cols.map(function (c) { return '<span>' + esc(c[0]) + (c[1] ? ' (' + esc(C.unit(c[1])) + ')' : '') + '</span>'; }).join('') + '</div></div>';
+        $(L.box).innerHTML = (rows.length ? head : '<p class="small text-body-secondary mb-1">None.</p>') + rows.map(function (p, i) {
+            var nm = L.name + ' ' + (i + 1);
+            return '<div class="calc-row"><label for="' + key + i + '_0"><span class="fw-semibold">' + esc(nm) + '</span><span class="calc-hint"><span id="' + key + 'Info' + i + '"></span> · <button type="button" class="btn btn-link btn-sm p-0 align-baseline d-print-none" data-del="' + key + ':' + i + '">Remove</button></span></label><div class="cm-grid ' + L.grid + '">'
+                + L.cols.map(function (c, j) { return cell(key + i + '_' + j, c[1] ? trim(C.fromSI(c[1], p[j]), imp() ? Math.max(c[2], 3) : c[2]) : trim(p[j], c[2]), nm + ', ' + c[0]); }).join('') + '</div></div>';
+        }).join('');
+        rows.forEach(function (p, i) {
+            L.cols.forEach(function (c, j) {
+                bindNum($(key + i + '_' + j), c[3], c[4], function (x) { S[key][i][j] = j === 0 ? Math.round(x) : x; if (key === 'rot' && S.rot[i][2] >= S.rot[i][1]) { S.rot[i][2] = 0; } }, c[1]);
+            });
+        });
+        $(L.add).disabled = rows.length >= 8;
+    }
+    function buildLists() { buildList('rot'); buildList('inr'); buildList('lin'); }
+    Object.keys(LISTS).forEach(function (key) {
+        $(LISTS[key].add).addEventListener('click', function () {
+            var last = S[key][S[key].length - 1];
+            S[key].push(last ? last.slice() : key === 'rot' ? [1, 300, 0, 20, 7850, 1000] : key === 'inr' ? [1, 1, 1000] : [1, 100, 10]);
+            buildList(key); changed();
+        });
+        $(LISTS[key].box).addEventListener('click', function (e) {
+            var t = e.target.closest('[data-del]'); if (!t) { return; }
+            var q = t.getAttribute('data-del').split(':'); S[q[0]].splice(+q[1], 1); buildList(q[0]); changed();
+        });
+    });
+
+    function matLabel(m) { return m.name + ', ' + (m.wet ? 'wet' : 'dry') + ' · μ ' + m.fR + ' · ' + m.src; }
+    function fillMaterial() {
+        var m = E.MATS[S.mat];
+        $('inF').placeholder = 'Auto ' + m.f; $('fHint').textContent = 'The lining\'s value' + (m.fR.indexOf('–') > 0 ? ', in the range ' + m.fR : '') + (m.f0 !== null ? '. At rest ' + m.f0R : '');
+        $('inPa').placeholder = 'Auto ' + trim(C.fromSI('press', m.pmax), imp() ? 0 : 3); $('paHint').textContent = 'The lining\'s value' + (m.pR.indexOf('–') > 0 && !imp() ? ', in the range ' + m.pR + ' MPa' : '');
+        $('inVa').placeholder = 'Auto ' + trim(C.fromSI('vel', m.vmax), imp() ? 0 : 1); $('vaHint').textContent = 'The lining\'s value';
+        $('inTa').placeholder = m.Tw !== null ? 'Auto ' + trim(C.fromSI('temp', m.Tw), 0) : 'None';
+        $('taHint').textContent = m.Tw !== null ? 'The lining\'s value' + (m.To !== null ? '. For short spells up to ' + tmp(m.To) : '') : 'The lining\'s data gives none. Give your own to check the heating';
+        $('matHint').textContent = 'For ' + m.use + (m.src === 'VDI 2241' ? '' : '');
+    }
+    function fillDuty() {
+        var d = S.duty;
+        $('dutyB').checked = d === 'brake'; $('dutyS').checked = d === 'start'; $('dutyR').checked = d === 'run';
+        $('brakeIn').hidden = d !== 'brake'; $('startIn').hidden = d !== 'start'; $('runIn').hidden = d !== 'run';
+        $('machRow').hidden = d === 'brake'; $('dailyRow').hidden = d === 'brake';
+        setVal('inEkB', S.b.Ek, imp() ? 1 : 1, 'energy'); setVal('inMLB', S.b.ML, imp() ? 2 : 2, 'moment'); setVal('inN1B', S.b.n1, 2); setVal('inN2B', S.b.n2, 2); setVal('inTB', S.b.t, 4);
+        setVal('inEkS', S.s.Ek, 1, 'energy'); setVal('inMLS', S.s.ML, 2, 'moment'); setVal('inPwS', S.s.Pw, imp() ? 3 : 3, 'pow'); setVal('inN1S', S.s.n1, 2); setVal('inN2S', S.s.n2, 2); setVal('inEta', S.s.eta, 4);
+        setVal('inPwR', S.r.Pw, 3, 'pow'); setVal('inNR', S.r.n, 2);
+        setVal('inKA', S.KA, 3);
+        $('heatOff').hidden = d !== 'run'; $('heatIn').hidden = d === 'run';
+    }
+    function fillType() {
+        var t = S.type;
+        $('tDisc').checked = t === 'disc'; $('tCone').checked = t === 'cone'; $('tDrum').checked = t === 'drum'; $('tBand').checked = t === 'band';
+        TYPES.forEach(function (k) { $(k + 'In').hidden = k !== t; });
+        var d = S.disc, puck = d.shape === 1;
+        $('inShape').value = String(d.shape); $('thRow').hidden = puck; $('thWear').checked = d.wear; $('thPress').checked = !d.wear;
+        $('alRow').hidden = d.shape !== 0;
+        $('roLabel').textContent = puck ? 'Radius to the centre of the pad e, and its diameter' : 'Outer radius Ro, and height of the pad H';
+        $('inRo').setAttribute('aria-label', puck ? 'Radius to the centre of the pad, e' : 'Outer radius, Ro'); $('inH').setAttribute('aria-label', puck ? 'Diameter of the pad' : 'Height of the pad, H');
+        setVal('inN', d.N, 0); setVal('inRo', d.Ro, imp() ? 3 : 2, 'len'); setVal('inH', d.H, imp() ? 3 : 2, 'len'); setVal('inAl', d.al, 2);
+        var c = S.cone;
+        $('cFull').checked = c.full; $('cSeg').checked = !c.full; $('cAlRow').hidden = c.full; $('cWear').checked = c.wear; $('cPress').checked = !c.wear;
+        setVal('inCN', c.N, 0); setVal('inCDo', c.Do, imp() ? 3 : 2, 'len'); setVal('inCDi', c.Di, imp() ? 3 : 2, 'len'); setVal('inBe', c.be, 2); setVal('inCAl', c.al, 2);
+        $('cDiHint').textContent = 'Di = 0.577 Do, ' + lenTxt(0.577 * c.Do) + ', gives the maximum torque for a given Do with even wear';
+        var m = S.drum, sym = m.kind === 'sym';
+        $('inKind').value = m.kind; $('pinRows').hidden = sym;
+        $('nlLabel').firstChild.textContent = sym ? 'Shoes' : 'Leading and trailing shoes';
+        $('nlHint').textContent = sym ? 'Shoes pivoted at the middle carry the same torque either way the drum turns. Give the number of shoes in the first box' : 'The drum\'s friction pulls a leading shoe on and pushes a trailing shoe off. With both, give as many of each';
+        $('inNT').hidden = sym;
+        setVal('inNL', sym ? m.nL + m.nT : m.nL, 0); setVal('inNT', m.nT, 0); setVal('inDD', m.D, imp() ? 3 : 2, 'len'); setVal('inDb', m.b, imp() ? 3 : 2, 'len');
+        setVal('inTh1', m.th1, 2); setVal('inTh2', m.th2, 2); setVal('inPinR', m.a, imp() ? 3 : 2, 'len'); setVal('inPinA', m.al1, 2); setVal('inFR', m.Rf, imp() ? 3 : 2, 'len'); setVal('inFA', m.al2, 2);
+        var n = S.band;
+        $('inDesign').value = n.design; $('rotCW').checked = n.cw; $('rotCCW').checked = !n.cw; $('lbBox').hidden = n.design === 'simple';
+        $('leverLabel').textContent = n.design === 'simple' ? 'Lever length L, and where the band end meets it, a' : n.design === 'diff' ? 'Lever length L. Band ends a behind the pivot and b toward the force' : 'Lever length L. Band ends at a and b toward the force';
+        setVal('inBN', n.N, 0); setVal('inBD', n.D, imp() ? 3 : 2, 'len'); setVal('inBw', n.b, imp() ? 3 : 2, 'len'); setVal('inBAl', n.al, 2); setVal('inBL', n.L, imp() ? 3 : 2, 'len'); setVal('inBla', n.la, imp() ? 3 : 2, 'len'); setVal('inBlb', n.lb, imp() ? 3 : 2, 'len');
+        $('cfRow').hidden = t === 'band'; if (t !== 'band') { setVal('inCF', S[t].cF, 3); }
+        var opts = SIZES[t].filter(function (q) { return !(t === 'disc' && q[0] === 'al' && S.disc.shape !== 0); });
+        if (!opts.some(function (q) { return q[0] === S.sz[t]; })) { S.sz[t] = opts[0][0]; }
+        $('inSize').innerHTML = opts.map(function (q) { return '<option value="' + q[0] + '">Change: ' + esc(q[1].charAt(0).toLowerCase() + q[1].slice(1)) + '</option>'; }).join('');
+        $('inSize').value = S.sz[t]; $('sizeMsg').textContent = '';
+        fillBody();
+    }
+    var BODY = {
+        disc: ['Disc: outside diameter, bore and thickness', ['Outside diameter of the disc', 'Bore of the disc', 'Thickness of the disc']],
+        cone: ['Cup: wall and bottom thickness', ['Wall thickness of the cup', 'Bottom thickness of the cup']],
+        drum: ['Drum: wall and back thickness', ['Wall thickness of the drum', 'Thickness of its back']],
+        band: ['Drum: rim and web thickness', ['Rim thickness of the drum', 'Web thickness of the drum']]
+    };
+    function fillBody() {
+        var t = S.type, b = BODY[t];
+        $('bodyLabel').textContent = b[0]; $('b3Box').hidden = t !== 'disc';
+        $('bodyGrid').className = 'cm-grid' + (t === 'disc' ? ' cm-3' : '');
+        ['inB1', 'inB2', 'inB3'].forEach(function (id, j) { if (b[1][j]) { $(id).setAttribute('aria-label', b[1][j]); } setVal(id, S.body[t][j], imp() ? 3 : 1, 'len'); });
+        $('dmLabel').textContent = 'Material of the ' + (t === 'disc' ? 'disc' : t === 'cone' ? 'cup' : 'drum');
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('inMach').innerHTML = E.T.KA.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0]) + '</option>'; }).join('');
+        $('inApp').innerHTML = E.T.APPS.map(function (a, i) { return '<option value="' + i + '">' + esc(a) + '</option>'; }).join('');
+        $('inDaily').innerHTML = E.T.DAILY.map(function (a, i) { return '<option value="' + i + '">' + esc(a[0].replace(' h', ' hours').replace('1 hours', '1 hour')) + '</option>'; }).join('');
+        $('inMach').value = String(S.mach); $('inApp').value = String(S.app); $('inDaily').value = String(S.daily);
+        $('inShm').innerHTML = E.T.SHAFT.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0] + ', ' + (imp() ? 'Su ' + num(r[1] * 145.0377 / 1000, 1) + ' ksi' : 'Rm ' + r[1] + ' MPa')) + '</option>'; }).join('');
+        $('inShm').value = String(S.shm);
+        var groups = [['VDI 2241', 'VDI 2241'], ['Shigley', 'Shigley'], ['Tarox', 'Lining makers'], ['Ferodo', null]], html = '';
+        groups.forEach(function (g) {
+            if (!g[1]) { return; }
+            var list = E.MATS.map(function (m, i) { return [m, i]; }).filter(function (q) { return g[0] === 'Tarox' ? q[0].src === 'Tarox' || q[0].src === 'Ferodo' : q[0].src === g[0]; });
+            html += '<optgroup label="' + esc(g[1]) + '">' + list.map(function (q) { return '<option value="' + q[1] + '">' + esc(matLabel(q[0])) + '</option>'; }).join('') + '</optgroup>';
+        });
+        $('inMat').innerHTML = html; $('inMat').value = String(S.mat);
+        setVal('inF', S.f, 4); setVal('inPa', S.pa, imp() ? 1 : 3, 'press'); setVal('inVa', S.va, imp() ? 1 : 2, 'vel'); setVal('inTa', S.Ta, 0, 'temp');
+        fillMaterial(); fillDuty(); fillType();
+        $('inDm').innerHTML = E.DISCS.map(function (d, i) { return '<option value="' + i + '">' + esc(d.name) + '</option>'; }).join(''); $('inDm').value = String(S.dm);
+        setVal('inTA', S.TA, 1, 'temp'); setVal('inVA', S.vA, imp() ? 1 : 2, 'vel'); setVal('inT1', S.t1, 2);
+        setVal('inSlM', S.sl.m, 2, 'mass'); setVal('inSlA', S.sl.ang, 2); setVal('inSlC', S.sl.c, 4); setVal('inSlD', S.sl.D, imp() ? 3 : 1, 'len'); setVal('inSlNw', S.sl.nw, 2); setVal('inSlNe', S.sl.ne, 2);
+        buildLists();
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['dutyB', 'dutyS', 'dutyR'], function (id) { S.duty = id === 'dutyS' ? 'start' : id === 'dutyR' ? 'run' : 'brake'; fillDuty(); });
+    radio(['tDisc', 'tCone', 'tDrum', 'tBand'], function (id) { S.type = { tDisc: 'disc', tCone: 'cone', tDrum: 'drum', tBand: 'band' }[id]; fillType(); });
+    radio(['thWear', 'thPress'], function (id) { S.disc.wear = id === 'thWear'; });
+    radio(['cWear', 'cPress'], function (id) { S.cone.wear = id === 'cWear'; });
+    radio(['cFull', 'cSeg'], function (id) { S.cone.full = id === 'cFull'; $('cAlRow').hidden = S.cone.full; });
+    radio(['rotCW', 'rotCCW'], function (id) { S.band.cw = id === 'rotCW'; });
+    bindNum($('inEkB'), 0, 1e13, function (v) { S.b.Ek = v; }, 'energy');
+    bindNum($('inMLB'), -1e9, 1e9, function (v) { S.b.ML = v; }, 'moment');
+    bindNum($('inN1B'), 0.01, 1e6, function (v) { S.b.n1 = v; });
+    bindNum($('inN2B'), 0, 1e6, function (v) { S.b.n2 = v; });
+    bindNum($('inTB'), 1e-4, 1e6, function (v) { S.b.t = v; });
+    bindNum($('inEkS'), 0, 1e13, function (v) { S.s.Ek = v; }, 'energy');
+    bindNum($('inMLS'), -1e9, 1e9, function (v) { S.s.ML = v; }, 'moment');
+    bindNum($('inPwS'), 1e-6, 1e6, function (v) { S.s.Pw = v; }, 'pow');
+    bindNum($('inN1S'), 0.01, 1e6, function (v) { S.s.n1 = v; });
+    bindNum($('inN2S'), 0, 1e6, function (v) { S.s.n2 = v; });
+    bindNum($('inEta'), 0.01, 1, function (v) { S.s.eta = v; });
+    bindNum($('inPwR'), 1e-6, 1e6, function (v) { S.r.Pw = v; }, 'pow');
+    bindNum($('inNR'), 0.01, 1e6, function (v) { S.r.n = v; });
+    bindNum($('inKA'), 1, 10, function (v) { S.KA = v; }, null, true);
+    $('inMach').addEventListener('change', function () { S.mach = +this.value; changed(); });
+    $('inApp').addEventListener('change', function () { S.app = +this.value; changed(); });
+    $('inDaily').addEventListener('change', function () { S.daily = +this.value; changed(); });
+    $('inShm').addEventListener('change', function () { S.shm = +this.value; changed(); });
+    $('inMat').addEventListener('change', function () { S.mat = +this.value; fillMaterial(); changed(); });
+    bindNum($('inF'), 0.001, 2, function (v) { S.f = v; }, null, true);
+    bindNum($('inPa'), 1e-4, 1e4, function (v) { S.pa = v; }, 'press', true);
+    bindNum($('inVa'), 0.01, 1e4, function (v) { S.va = v; }, 'vel', true);
+    bindNum($('inTa'), -200, 3000, function (v) { S.Ta = v; }, 'temp', true);
+    $('inShape').addEventListener('change', function () { S.disc.shape = +this.value; fillType(); changed(); });
+    bindNum($('inN'), 1, 100, function (v) { S.disc.N = Math.round(v); });
+    bindNum($('inRo'), 0.1, 1e5, function (v) { S.disc.Ro = v; }, 'len');
+    bindNum($('inH'), 0.01, 1e5, function (v) { S.disc.H = v; }, 'len');
+    bindNum($('inAl'), 1, 360, function (v) { S.disc.al = v; });
+    bindNum($('inCN'), 1, 20, function (v) { S.cone.N = Math.round(v); });
+    bindNum($('inCDo'), 0.1, 1e5, function (v) { S.cone.Do = v; $('cDiHint').textContent = 'Di = 0.577 Do, ' + lenTxt(0.577 * v) + ', gives the maximum torque for a given Do with even wear'; }, 'len');
+    bindNum($('inCDi'), 0.01, 1e5, function (v) { S.cone.Di = v; }, 'len');
+    bindNum($('inBe'), 1, 89, function (v) { S.cone.be = v; });
+    bindNum($('inCAl'), 1, 360, function (v) { S.cone.al = v; });
+    $('inKind').addEventListener('change', function () {
+        var was = S.drum.kind; S.drum.kind = this.value;
+        /* move the pin and the force to the other side of the drum face when the shoes change sides */
+        if ((was === 'int') !== (S.drum.kind === 'int') && S.drum.kind !== 'sym') {
+            var R = S.drum.D / 2, k = S.drum.kind === 'int' ? 0.86 : 1.3;
+            if (S.drum.kind === 'int' ? S.drum.a >= R : S.drum.a <= R) { S.drum.a = Math.round(R * k * 10) / 10; }
+            if (S.drum.kind === 'int' ? S.drum.Rf >= R : S.drum.Rf <= R) { S.drum.Rf = Math.round(R * k * 10) / 10; }
+        }
+        if (S.drum.kind === 'sym') { var n = S.drum.nL + S.drum.nT; S.drum.nL = n; S.drum.nT = 0; } else if (was === 'sym') { var h = Math.max(1, Math.floor(S.drum.nL / 2)); S.drum.nL = h; S.drum.nT = h; }
+        fillType(); changed();
+    });
+    bindNum($('inNL'), 0, 8, function (v) { S.drum.nL = Math.round(v); if (S.drum.kind === 'sym') { S.drum.nT = 0; } });
+    bindNum($('inNT'), 0, 8, function (v) { S.drum.nT = Math.round(v); });
+    bindNum($('inDD'), 0.1, 1e5, function (v) { S.drum.D = v; }, 'len');
+    bindNum($('inDb'), 0.01, 1e5, function (v) { S.drum.b = v; }, 'len');
+    bindNum($('inTh1'), 0, 180, function (v) { S.drum.th1 = v; });
+    bindNum($('inTh2'), 0, 180, function (v) { S.drum.th2 = v; });
+    bindNum($('inPinR'), 0, 1e5, function (v) { S.drum.a = v; }, 'len');
+    bindNum($('inPinA'), 0, 180, function (v) { S.drum.al1 = v; });
+    bindNum($('inFR'), 0, 1e5, function (v) { S.drum.Rf = v; }, 'len');
+    bindNum($('inFA'), 0, 180, function (v) { S.drum.al2 = v; });
+    $('inDesign').addEventListener('change', function () { S.band.design = this.value; fillType(); changed(); });
+    bindNum($('inBN'), 1, 20, function (v) { S.band.N = Math.round(v); });
+    bindNum($('inBD'), 0.1, 1e5, function (v) { S.band.D = v; }, 'len');
+    bindNum($('inBw'), 0.01, 1e5, function (v) { S.band.b = v; }, 'len');
+    bindNum($('inBAl'), 1, 720, function (v) { S.band.al = v; });
+    bindNum($('inBL'), 0.1, 1e6, function (v) { S.band.L = v; }, 'len');
+    bindNum($('inBla'), 0, 1e6, function (v) { S.band.la = v; }, 'len');
+    bindNum($('inBlb'), 0, 1e6, function (v) { S.band.lb = v; }, 'len');
+    bindNum($('inCF'), 0.05, 1, function (v) { S[S.type].cF = v; });
+    $('inSize').addEventListener('change', function () { S.sz[S.type] = this.value; $('sizeMsg').textContent = ''; changed(); });
+    ['inB1', 'inB2', 'inB3'].forEach(function (id, j) { bindNum($(id), 0.01, 1e5, function (v) { S.body[S.type][j] = v; }, 'len', true); });
+    $('inDm').addEventListener('change', function () { S.dm = +this.value; changed(); });
+    bindNum($('inTA'), -100, 500, function (v) { S.TA = v; }, 'temp');
+    bindNum($('inVA'), 0, 200, function (v) { S.vA = v; }, 'vel');
+    bindNum($('inT1'), 0.1, 1e7, function (v) { S.t1 = v; });
+    bindNum($('inSlM'), 0, 1e9, function (v) { S.sl.m = v; }, 'mass');
+    bindNum($('inSlA'), -90, 90, function (v) { S.sl.ang = v; });
+    bindNum($('inSlC'), 0, 10, function (v) { S.sl.c = v; });
+    bindNum($('inSlD'), 0.1, 1e5, function (v) { S.sl.D = v; }, 'len');
+    bindNum($('inSlNw'), 0.001, 1e6, function (v) { S.sl.nw = v; });
+    bindNum($('inSlNe'), 0.001, 1e6, function (v) { S.sl.ne = v; });
+    $('useEk').addEventListener('click', function () {
+        var e = Math.round(partsEk(S) * 10) / 10;
+        if (S.duty === 'start') { S.s.Ek = e; } else { S.b.Ek = e; if (S.duty === 'run') { S.duty = 'brake'; } }
+        fillDuty(); changed(); C.toast('Kinetic energy ' + enTxt(e) + ' set for the ' + (S.duty === 'start' ? 'start' : 'stop') + '.');
+    });
+    $('useML').addEventListener('click', function () {
+        var m = Math.round(E.slope(S.sl).ML * 100) / 100;
+        if (S.duty === 'start') { S.s.ML = m; } else { S.b.ML = m; if (S.duty === 'run') { S.duty = 'brake'; } }
+        fillDuty(); changed(); C.toast('Load torque ' + mom(m) + ' set for the ' + (S.duty === 'start' ? 'start' : 'stop') + '.');
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + document.querySelector('main section').id; }
+    C.shareButtons(shareLink);
+
+    /* ── The calculation ── */
+    function material() {
+        var m = E.MATS[S.mat];
+        return { m: m, f: S.f !== null ? S.f : m.f, pa: S.pa !== null ? S.pa : m.pmax, va: S.va !== null ? S.va : m.vmax, Ta: S.Ta !== null ? S.Ta : m.Tw, To: m.To, qmax: m.qmax };
+    }
+    function dutyOf() {
+        var ka = E.kaFor(S.duty, S.mach, S.app, S.daily), KA = S.KA !== null ? S.KA : ka;
+        if (S.duty === 'brake') { return E.duty({ kind: 'brake', Ek: S.b.Ek, ML: S.b.ML, n1: S.b.n1, n2: S.b.n2, t: S.b.t, KA: KA, ka: ka }); }
+        if (S.duty === 'start') { return E.duty({ kind: 'start', Ek: S.s.Ek, ML: S.s.ML, Pw: S.s.Pw, n1: S.s.n1, n2: S.s.n2, eta: S.s.eta, KA: KA }); }
+        return E.duty({ kind: 'run', Pw: S.r.Pw, n: S.r.n, KA: KA });
+    }
+    /* the friction surfaces of a type, for its settings o, at the design torque */
+    function geom(t, o, base) {
+        var p = Object.assign({}, o, base);
+        return t === 'disc' ? E.disc(p) : t === 'cone' ? E.cone(p) : t === 'drum' ? E.drum(p) : E.band(p);
+    }
+    function pmaxOf(t, o, base) { var g = geom(t, o, base); return g.err ? NaN : g.pmax; }
+    /* the sizing variable of the current type: its value, a function of it for the settings, and its limits */
+    function sizer(t, key) {
+        var o = S[t];
+        function with1(k, x) { var q = Object.assign({}, o); q[k] = x; return q; }
+        if (t === 'disc' && key === 'RoH') { return { x: o.Ro, kind: 'len', name: 'Outer radius, Ro (the pad height in step)', set: function (x) { return Object.assign({}, o, { Ro: x, H: o.H * x / o.Ro }); }, lo: o.Ro / 50, hi: o.Ro * 50, step: 0.1 }; }
+        if (t === 'cone' && key === 'DoDi') { return { x: o.Do, kind: 'len', name: 'Large diameter, Do (Di in step)', set: function (x) { return Object.assign({}, o, { Do: x, Di: o.Di * x / o.Do }); }, lo: o.Do / 50, hi: o.Do * 50, step: 0.1 }; }
+        if (t === 'drum' && key === 'D') { return { x: o.D, kind: 'len', name: 'Drum diameter, D (pin and force in step)', set: function (x) { return Object.assign({}, o, { D: x, a: o.a * x / o.D, Rf: o.Rf * x / o.D }); }, lo: o.D / 50, hi: o.D * 50, step: 0.1 }; }
+        if (key === 'al') { return { x: o.al, kind: null, name: t === 'band' ? 'Angle of wrap, α (°)' : 'Angle of the pad, α (°)', set: function (x) { return with1('al', x); }, lo: 1, hi: t === 'band' ? 720 : 360, step: 0.1 }; }
+        var nm = { Ro: 'Outer radius, Ro', Do: 'Large diameter, Do', b: t === 'band' ? 'Band width, b' : 'Lining width, b', D: 'Drum diameter, D' }[key];
+        var lo = key === 'Ro' ? o.H * 1.0001 : key === 'Do' ? o.Di * 1.0001 : o[key] / 50;
+        return { x: o[key], kind: 'len', name: nm, set: function (x) { return with1(key, x); }, lo: lo, hi: o[key] * 50, step: key === 'b' ? 0.5 : 0.1 };
+    }
+    function solve() {
+        var o = { warn: [] }, mt = material(), D = dutyOf();
+        o.mt = mt; o.D = D; o.f = mt.f;
+        o.ka = E.kaFor(S.duty, S.mach, S.app, S.daily);
+        o.Mk = D.Mk; o.err = D.err;
+        /* the speed the lining slides at (for a steady drive, the speed of the faces) */
+        o.wv = S.duty === 'brake' ? D.w1 : S.duty === 'start' ? D.w1 - D.w2 : D.w;
+        o.base = { Mk: fin(D.Mk) && D.Mk > 0 ? D.Mk : 0, f: mt.f, w: fin(o.wv) ? o.wv : 0 };
+        var t = S.type, g = geom(t, S[t], o.base);
+        o.g = g; if (g.err && !o.err) { o.err = g.err; }
+        o.shaft = E.shaft(o.base.Mk, E.T.SHAFT[S.shm][1], D.KA);
+        o.ek = { rot: S.rot.map(function (p) { return E.rotPart(p[0], p[1], p[2], p[3], p[4], p[5]); }), inr: S.inr.map(function (p) { return E.inertPart(p[0], p[1], p[2]); }), lin: S.lin.map(function (p) { return E.linePart(p[0], p[1], p[2]); }) };
+        o.ekSum = partsEk(S); o.sl = E.slope(S.sl);
+        /* the part that takes the heat */
+        var dm = E.DISCS[S.dm], bd = S.body[t], bo;
+        if (t === 'disc') { bo = E.discBody({ shape: S.disc.shape, Ro: S.disc.Ro, H: S.disc.H, N: S.disc.N, rho: dm.rho, Do: bd[0], Di: bd[1], Th: bd[2] }); }
+        else if (t === 'cone') { bo = E.coneBody({ Do: S.cone.Do, Di: S.cone.Di, N: S.cone.N, rho: dm.rho, Th1: bd[0], Th2: bd[1] }, g); }
+        else if (t === 'drum') { bo = E.drumBody({ kind: S.drum.kind, D: S.drum.D, b: S.drum.b, rho: dm.rho, Th1: bd[0], Th2: bd[1] }); }
+        else { bo = E.bandBody({ D: S.band.D, b: S.band.b, N: S.band.N, rho: dm.rho, Th1: bd[0], Th2: bd[1] }); }
+        o.body = bo; o.dm = dm;
+        if (t === 'disc' && !(bo.Di < bo.Do)) { o.bodyErr = 'The bore of the disc has to be smaller than its outside.'; }
+        /* surfaces into the part: swept area and lining area, all faces together */
+        var nS = t === 'disc' ? S.disc.N : t === 'cone' ? S.cone.N : t === 'band' ? S.band.N : 1;
+        var nL = t === 'drum' ? S.drum.nL + S.drum.nT : nS;
+        o.S2t = (g.S2 || 0) * nS; o.St = (g.S || 0) * nL;
+        if (S.duty !== 'run' && !o.err && !o.bodyErr && bo.m > 0 && D.Eh > 0) {
+            o.h = E.heat({ Eh: D.Eh, t: D.t, M: D.M, slip0: D.slip0, slip1: D.slip1, S2t: o.S2t, St: o.St, m: bo.m, S1: bo.S1, rho: dm.rho, c: dm.c, lam: dm.lam, wall: bo.wall, TA: S.TA, vA: S.vA, t1: S.t1 });
+        }
+        o.locks = t === 'drum' && S.drum.kind !== 'sym' && !g.err ? g.lockLead && S.drum.nL > 0 : t === 'band' ? g.locks : false;
+        return o;
+    }
+
+    /* ── Results ── */
+    function pMax() { var g = R.g; return S.type === 'drum' && !g.err ? Math.max(g.pmaxL || 0, g.pmaxT || 0) : g.pmax; }
+    function checks() {
+        var L = [], g = R.g, mt = R.mt;
+        if (R.err) { return L; }
+        L.push({ n: 'Highest pressure on the lining', v: prs(pMax()), l: 'At most ' + prsL(mt.pa), ok: pMax() <= mt.pa * (1 + 1e-9) });
+        L.push({ n: S.duty === 'run' ? 'Speed of the lining at the outside' : 'Sliding speed at the outside', v: vel(g.v), l: 'At most ' + velL(mt.va), ok: g.v <= mt.va * (1 + 1e-9) });
+        if (S.type === 'drum' && S.drum.kind !== 'sym' && S.drum.nL > 0) { L.push({ n: 'Leading shoe does not lock itself', v: frc(g.paL * g.lead1.F), l: 'Force above zero', ok: !g.lockLead }); }
+        if (S.type === 'band' && S.band.design === 'diff') { L.push({ n: 'Lever does not lock itself', v: frc(g.F), l: 'Force above zero', ok: !g.locks }); }
+        var h = R.h;
+        if (h) {
+            if (fin(mt.Ta)) { L.push({ n: 'Hottest with repeated use', v: tmp(h.Tmax), l: 'At most ' + tmp(mt.Ta), ok: h.Tmax <= mt.Ta }); }
+            var lim = fin(mt.To) ? mt.To : mt.Ta;
+            if (fin(lim)) { L.push({ n: 'Rubbing face at its hottest', v: tmp(h.Tsurf), l: 'At most ' + tmp(lim) + (fin(mt.To) ? ', for short spells' : ''), ok: h.Tsurf <= lim }); }
+            if (fin(mt.qmax)) { L.push({ n: 'Heat per area of lining in one application', v: jmm2(h.qAE), l: 'At most ' + jmm2(mt.qmax), ok: h.qAE <= mt.qmax }); }
+        }
+        return L;
+    }
+    function partName() {
+        var t = S.type, many = t === 'disc' ? R && R.body && R.body.Nd > 1 : t === 'cone' ? S.cone.N > 1 : t === 'band' ? S.band.N > 1 : false;
+        return (t === 'disc' ? 'disc' : t === 'cone' ? 'cup' : 'drum') + (many ? 's' : '');
+    }
+    function typeName() {
+        var t = S.type, cl = S.duty !== 'brake', w = cl ? 'clutch' : 'brake';
+        if (t === 'disc') { return cl && S.disc.N > 2 ? 'Multi-plate clutch' : cl ? 'Plate clutch' : 'Disc brake'; }
+        if (t === 'cone') { return 'Cone ' + w; }
+        if (t === 'drum') { return 'Drum ' + w; }
+        return 'Band ' + w;
+    }
+    function actuation() {
+        var g = R.g, t = S.type;
+        if (t === 'disc') { return ['Clamping force on each face, Fn', frc(g.Fn), 'At the effective radius ' + lenTxt(g.Re)]; }
+        if (t === 'cone') { return ['Axial force on each cone, Fn', frc(g.Fn), 'Effective diameter ' + lenTxt(g.De)]; }
+        if (t === 'drum') { return S.drum.kind === 'sym' ? ['Force on each pivot', frc(g.Rpin), 'Pivot ' + lenTxt(g.aBest) + ' from the centre'] : ['Force on each shoe, F', frc(g.F), 'Pushing it on at ' + lenTxt(S.drum.Rf) + ' from the centre']; }
+        return ['Force on the lever, F', frc(g.F), 'Band ends ' + frc(g.P1) + ' and ' + frc(g.P2)];
+    }
+    function plate(list) {
+        var bad = list.filter(function (x) { return !x.ok; }).length, ok = !bad && !R.err;
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        var D = R.D, mt = R.mt, g = R.g;
+        $('placeName').textContent = typeName();
+        $('placeSub').textContent = (S.duty === 'brake' ? 'Stops ' + enTxt(S.b.Ek - (D.Ekend || 0)) + ' from ' + rpm(S.b.n1) + ' in ' + secs(S.b.t)
+            : S.duty === 'start' ? 'Starts ' + enTxt(D.Ekin) + ' at ' + rpm(S.s.n1) : 'Carries ' + C.show('pow', S.r.Pw, 2) + ' at ' + rpm(S.r.n)) + ' · ' + mt.m.name + (mt.m.wet ? ', wet' : '');
+        var F = [], a = R.err ? null : actuation();
+        F.push(['Torque to carry, Mk', fin(D.Mk) && !D.err ? mom(D.Mk) : '–', 'KA ' + nzn(D.KA, 2) + ' × ' + (S.duty === 'brake' ? 'braking ' : 'drive ') + 'torque ' + (fin(D.M) ? mom(D.M) : '–'), null]);
+        F.push(['Highest pressure', R.err ? '–' : prs(pMax()), 'Allowed ' + prsL(mt.pa), R.err ? null : pMax() <= mt.pa * (1 + 1e-9)]);
+        F.push([S.duty === 'run' ? 'Speed of the lining' : 'Sliding speed', R.err ? '–' : vel(g.v), 'Allowed ' + velL(mt.va), R.err ? null : g.v <= mt.va * (1 + 1e-9)]);
+        if (a) { F.push([a[0], a[1], a[2], R.locks ? false : null]); }
+        if (R.h) {
+            F.push(['Heat in one application', enTxt(D.Eh), 'Warms the ' + partName() + ' by ' + dtm(R.h.dT1), null]);
+            F.push(['Hottest with repeated use', tmp(R.h.Tmax), fin(mt.Ta) ? 'Allowed ' + tmp(mt.Ta) : 'No limit given for the lining', fin(mt.Ta) ? R.h.Tmax <= mt.Ta : null]);
+        } else if (!R.err) {
+            F.push(['First shaft size', lenTxt(R.shaft.dB) + ' to ' + lenTxt(R.shaft.dA), 'For the torque alone, and with bending', null]);
+        }
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(nb(f[1])) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note;
+        if (R.err) { note = R.err; }
+        else {
+            note = 'The ' + typeName().toLowerCase() + ' carries ' + mom(D.Mk) + ' with the lining pressed to ' + prs(pMax()) + (pMax() <= mt.pa ? ', within ' : ', above ') + 'the ' + prsL(mt.pa) + ' it allows. ';
+            if (R.h) { note += 'Each ' + (S.duty === 'brake' ? 'stop' : 'start') + ' turns ' + enTxt(D.Eh) + ' into heat. Used every ' + secs(S.t1) + ', the ' + partName() + (/s$/.test(partName()) ? ' settle' : ' settles') + ' between ' + tmp(R.h.Tmin) + ' and ' + tmp(R.h.Tmax) + '.'; }
+            if (R.locks) { note += ' It locks itself: ' + (S.type === 'band' ? 'the band applies itself once it touches.' : 'the leading shoe is pulled on by the friction alone.'); }
+            if (S.type === 'cone' && R.g.sticks) { note += ' The half angle is below the friction angle, so the cone may stick and need pulling apart.'; }
+        }
+        $('bcNote').textContent = note;
+        $('barPlace').textContent = typeName();
+        $('barValue').textContent = (ok ? 'Passes' : 'Fails') + (R.err ? '' : ' · Mk ' + mom(D.Mk) + ' · p ' + prs(pMax()) + (R.h ? ' · ' + tmp(R.h.Tmax) : ''));
+        $('calcBar').hidden = false;
+    }
+    function outputs() {
+        var D = R.D, mt = R.mt, g = R.g;
+        var ka = R.ka;
+        $('inKA').placeholder = 'Auto ' + nzn(ka, 2);
+        $('kaHint').textContent = S.duty === 'brake' ? 'For the load below' : 'From the machine, the load and the hours below';
+        var t = '';
+        if (D.err && !fin(D.Mk)) { t = D.err; }
+        else if (S.duty === 'brake') { t = 'I ' + show('inert', D.I, 4) + ' · braking torque ' + mom(D.Mb) + ' · Mk ' + mom(D.Mk) + ' · heat ' + enTxt(D.Eh); }
+        else if (S.duty === 'start') { t = 'I ' + show('inert', D.I, 4) + ' · drive torque ' + mom(D.Me) + ' · Mk ' + mom(D.Mk) + (fin(D.t) ? ' · start in ' + secs(D.t) + ' · heat ' + enTxt(D.Eh) : ''); }
+        else { t = 'Drive torque ' + mom(D.Me) + ' · Mk ' + mom(D.Mk); }
+        $('dutyOut').textContent = t;
+        $('shaftOut').textContent = 'From the torque: ' + lenTxt(R.shaft.dB) + ' for the torque alone, ' + lenTxt(R.shaft.dA) + ' with room for bending';
+        /* moving parts */
+        R.ek.rot.forEach(function (p, i) { var el = $('rotInfo' + i); if (el) { el.textContent = 'm ' + C.show('mass', p.m, 2) + ' · I ' + show('inert', p.I, 4) + ' · Ek ' + enTxt(p.Ek); } });
+        R.ek.inr.forEach(function (p, i) { var el = $('inrInfo' + i); if (el) { el.textContent = 'Ek ' + enTxt(p.Ek); } });
+        R.ek.lin.forEach(function (p, i) { var el = $('linInfo' + i); if (el) { el.textContent = 'Ek ' + enTxt(p.Ek); } });
+        $('ekOut').textContent = 'Ek ' + enTxt(R.ekSum);
+        var sl = R.sl;
+        $('slopeHint').textContent = sl.Fu >= 0 ? 'Climbing ' + nzn(Math.tan(S.sl.ang * Math.PI / 180) * 100, 1) + ' %' : 'Going down ' + nzn(-Math.tan(S.sl.ang * Math.PI / 180) * 100, 1) + ' %';
+        $('slOut').textContent = 'ML ' + mom(sl.ML) + (sl.ML < 0 ? ', driving the motion' : ', resisting it') + ' · on the wheel ' + mom(sl.Mw) + ' · gear ratio ' + nzn(sl.i, 4) + ' · speed ' + vel(sl.v) + ' at the wheel';
+        /* lining */
+        var m = mt.m;
+        $('matOut').textContent = (m.wet ? 'Runs wet' : 'Runs dry') + ' · μ ' + nzn(mt.f, 3) + (m.f0 !== null ? ', at rest ' + nzn(m.f0, 3) : '') + ' · pressure up to ' + prsL(mt.pa) + ' · speed up to ' + velL(mt.va)
+            + (fin(mt.Ta) ? ' · ' + tmp(mt.Ta) + ' in steady work' : '') + (fin(m.To) ? ', ' + tmp(m.To) + ' for short spells' : '') + (fin(m.qmax) ? ' · heat up to ' + jmm2(m.qmax) + ' an application' : '');
+        /* the type */
+        var tt = '';
+        if (g.err) { tt = g.err; }
+        else if (S.type === 'disc') { tt = (S.disc.shape === 1 ? 'Inner and outer edge ' + lenTxt(g.Ri) + ', ' + lenTxt(g.Rout) : 'Inner radius Ri ' + lenTxt(g.Ri)) + ' · Re ' + lenTxt(g.Re) + ' · lining ' + area(g.S) + ' a face · pmax ' + prs(g.pmax) + ' · Fn ' + frc(g.Fn); }
+        else if (S.type === 'cone') { tt = 'Face width ' + lenTxt(g.w) + ' along the axis · De ' + lenTxt(g.De) + ' · lining ' + area(g.S) + ' · pmax ' + prs(g.pmax) + ' · Fn ' + frc(g.Fn); }
+        else if (S.type === 'drum') { tt = S.drum.kind === 'sym' ? 'Pivot at ' + lenTxt(g.aBest) + ' from the centre · pmax ' + prs(g.pmaxL) + ' · force on each pivot ' + frc(g.Rpin) : 'pmax ' + (S.drum.nL > 0 ? 'leading ' + prs(g.pmaxL) : '') + (S.drum.nL > 0 && S.drum.nT > 0 ? ', ' : '') + (S.drum.nT > 0 ? 'trailing ' + prs(g.pmaxT) : '') + ' · F ' + frc(g.F) + ' · arm of the force ' + lenTxt(g.c); }
+        else { tt = 'Tight end P1 ' + frc(g.P1) + ' · slack end P2 ' + frc(g.P2) + ' · pmax ' + prs(g.pmax) + ' · F ' + frc(g.F); }
+        $('typeOut').textContent = tt;
+        /* the part that takes the heat */
+        var bo = R.body, dm = R.dm, aut = S.type === 'disc' ? [bo.DoA, bo.DiA, bo.ThA] : [bo.Th1A, bo.Th2A];
+        ['inB1', 'inB2', 'inB3'].forEach(function (id, j) { if (aut[j] !== undefined) { $(id).placeholder = 'Auto ' + lenBare(aut[j]); } });
+        $('bodyOut').textContent = R.bodyErr ? R.bodyErr : 'Mass ' + C.show('mass', bo.m, 2) + ' · cooling surface ' + area(bo.S1) + ' · ' + dm.name.toLowerCase() + ': ' + C.show('dens', dm.rho, 0) + ', ' + shc(dm.c) + ', ' + cond(dm.lam) + (S.type === 'disc' ? ' · ' + bo.Nd + (bo.Nd > 1 ? ' discs' : ' disc') : '');
+    }
+    function tables(list) {
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + (list.length ? list.map(function (x) {
+            return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') : '<tr><td colspan="4" class="text-body-secondary">' + esc(R.err || 'Nothing to check.') + '</td></tr>') + '</tbody>';
+        var rows = [], D = R.D, g = R.g, h = R.h, mt = R.mt, t = S.type;
+        function hd(x) { rows.push({ head: x }); }
+        function row(a, b, n) { rows.push([a, b, n || '']); }
+        hd('Duty');
+        if (S.duty === 'brake') {
+            row('Inertia on the brake shaft, I', show('inert', D.I, 4), '2 Ek ÷ ω1², from Ek ' + enTxt(S.b.Ek) + ' at ' + rpm(S.b.n1));
+            row('Braking torque, M', mom(D.Mb), 'I (ω1 − ω2) ÷ t − ML, load torque ' + mom(S.b.ML));
+            row('Kinetic energy given up', enTxt(D.Ekin), 'From ' + rpm(S.b.n1) + ' to ' + rpm(S.b.n2) + (D.Ekend > 0 ? '. ' + enTxt(D.Ekend) + ' left' : ''));
+            row('Work of the load', enTxt(D.EL), D.EL > 0 ? 'It drives the motion and adds to the heat' : D.EL < 0 ? 'It resists the motion and takes part of the energy' : '');
+        } else if (S.duty === 'start') {
+            row('Inertia on the clutch shaft, I', show('inert', D.I, 4), '2 Ek ÷ ω1², from Ek ' + enTxt(S.s.Ek) + ' at ' + rpm(S.s.n1));
+            row('Torque of the drive', mom(D.Me), 'P ÷ ω1. Through the clutch η P ÷ ω1 = ' + mom(D.Mc));
+            row('Torque left to speed the parts up', mom(D.Mu), 'Less the load torque ' + mom(S.s.ML));
+            row('Time to bring them up to speed, t', fin(D.t) ? secs(D.t) : '–', 'I (ω1 − ω2) ÷ (M − ML)');
+            row('Kinetic energy gained', enTxt(D.Ekin), 'From ' + rpm(S.s.n2) + ' to ' + rpm(S.s.n1));
+            row('Work against the load', enTxt(D.EL), 'And the drive gives ' + enTxt(D.Ein) + ' in all');
+        } else {
+            row('Torque of the drive', mom(D.Me), 'P ÷ ω at ' + rpm(S.r.n));
+        }
+        row('Service factor, KA', nzn(D.KA, 2), S.KA === null ? 'From the table' : 'Your own. The table gives ' + nzn(R.ka, 2));
+        row('Torque to carry, Mk', mom(D.Mk), 'KA × ' + (S.duty === 'run' ? 'the drive torque' : 'the friction torque'));
+        if (S.duty !== 'run' && fin(D.Eh)) {
+            row('Heat in one application, Eh', enTxt(D.Eh), S.duty === 'brake' ? 'M (ω1 + ω2) ÷ 2 × t' : 'M (ω1 − ω2) t ÷ 2');
+            row('Friction power at the start, and on average', show('pow', D.P0, 4) + ', ' + show('pow', D.Pm, 4), 'Over ' + secs(D.t));
+        }
+        if (!g.err) {
+            hd(typeName());
+            if (t === 'disc') {
+                var d = S.disc;
+                if (d.shape === 1) {
+                    row('Pad: R ÷ e', nzn(g.ratio, 4), 'Effective radius factor ' + nzn(g.delta, 4) + ', peak to mean pressure ' + nzn(g.kp, 4));
+                    row('Inner and outer edge of the pad', lenTxt(g.Ri) + ', ' + lenTxt(g.Rout), 'Pad diameter ' + lenTxt(d.H) + ' at ' + lenTxt(d.Ro));
+                } else { row('Inner radius, Ri', lenTxt(g.Ri), 'Outer radius ' + lenTxt(d.Ro) + ', height ' + lenTxt(d.H) + (d.shape === 0 ? ', angle ' + deg(d.al) : '')); }
+                row('Effective radius, Re', lenTxt(g.Re), d.shape === 1 ? 'Tabled for a round pad' : d.wear ? '(Ro + Ri) ÷ 2, even wear' : '⅔ (Ro³ − Ri³) ÷ (Ro² − Ri²), even pressure');
+                row('Lining area and swept area, each face', area(g.S) + ', ' + area(g.S2), d.N + ' rubbing faces' + (d.cF < 1 ? ', cF ' + nzn(d.cF, 3) : ''));
+                row('Torque and friction force, each face', mom(g.Mp) + ', ' + frc(g.Ft), 'Mk ÷ N, and that ÷ Re');
+                row('Clamping force, Fn', frc(g.Fn), 'The same on every face of a stack');
+                row('Highest and mean pressure', prs(g.pmax) + ', ' + prs(g.pav), d.shape === 1 || d.wear ? 'Highest at the inner edge' : 'Even over the pad');
+            } else if (t === 'cone') {
+                var c = S.cone;
+                row('Face width along the axis, and along the cone', lenTxt(g.w) + ', ' + lenTxt(g.L), 'Half angle ' + deg(c.be));
+                row('Effective diameter, De', lenTxt(g.De), c.wear ? '(Do + Di) ÷ 2, even wear' : '⅔ (Do³ − Di³) ÷ (Do² − Di²), even pressure');
+                row('Lining area and swept area, each cone', area(g.S) + ', ' + area(g.S2), c.full ? 'All round' : 'Segments over ' + deg(c.al));
+                row('Torque and friction force, each cone', mom(g.Mp) + ', ' + frc(g.Ft), c.N + (c.N > 1 ? ' cones' : ' cone'));
+                row('Axial force, Fn', frc(g.Fn), 'Ft sin β ÷ μ');
+                row('Highest and mean pressure', prs(g.pmax) + ', ' + prs(g.pav), c.wear ? 'Highest at the small end' : 'Even over the face');
+                row('Half angle against the friction angle', deg(c.be) + ' and ' + deg(Math.atan(R.f) * 180 / Math.PI), g.sticks ? 'Below it: the cone may stick and need pulling apart' : 'Above it: the cone lets go by itself');
+            } else if (t === 'drum') {
+                var m = S.drum;
+                row('Lining area of each shoe, and swept area', area(g.S) + ', ' + area(g.S2), 'From ' + deg(m.th1) + ' to ' + deg(m.th2) + (m.cF < 1 ? ', cF ' + nzn(m.cF, 3) : ''));
+                if (m.kind === 'sym') {
+                    row('Pivot distance from the centre, a', lenTxt(g.aBest), '4 r sin θ ÷ (2 θ + sin 2 θ), half angle ' + deg(g.th * 180 / Math.PI));
+                    row('Torque of each shoe', mom(g.ML), (m.nL + m.nT) + ' shoes');
+                    row('Highest pressure', prs(g.pmaxL), 'At the middle of the shoe');
+                    row('Normal and friction force on each shoe', frc(g.Rx) + ', ' + frc(g.Ry), 'Together ' + frc(g.Rpin) + ' on the pivot');
+                } else {
+                    row('Arm of the force about the pin', lenTxt(g.c), 'Pin ' + lenTxt(m.a) + ' at ' + deg(m.al1) + ', force ' + lenTxt(m.Rf) + ' at ' + deg(m.al2));
+                    row('Force on each shoe, F', frc(g.F), 'The same on both shoes');
+                    if (m.nL > 0) { row('Leading shoe: torque, highest pressure', mom(g.ML) + ', ' + prs(g.pmaxL), m.nL + (m.nL > 1 ? ' shoes' : ' shoe') + '. Force on its pin ' + frc(g.RLm)); }
+                    if (m.nT > 0) { row('Trailing shoe: torque, highest pressure', mom(g.MT) + ', ' + prs(g.pmaxT), m.nT + (m.nT > 1 ? ' shoes' : ' shoe') + '. Force on its pin ' + frc(g.RTm)); }
+                    row('Highest pressure at', deg(m.al1 + g.u1 * 180 / Math.PI <= m.al1 + 90 && m.al1 + g.u2 * 180 / Math.PI >= m.al1 + 90 ? m.al1 + 90 : m.al1 + (g.u2 < Math.PI / 2 ? g.u2 : g.u1) * 180 / Math.PI), 'Where θ from the pin is nearest 90°');
+                }
+            } else {
+                var b = S.band;
+                row('Friction force, Ft', frc(g.Ft), '2 Mk ÷ D' + (b.N > 1 ? ' ÷ ' + b.N + ' bands' : ''));
+                row('e^(μ α)', nzn(g.E, 4), 'Wrap ' + deg(b.al));
+                row('Tight end P1, slack end P2', frc(g.P1) + ', ' + frc(g.P2), 'Ft e^(μα) ÷ (e^(μα) − 1), Ft ÷ (e^(μα) − 1)');
+                row('Highest and lowest pressure', prs(g.pmax) + ', ' + prs(g.pmin), '2 P ÷ (b D), at the tight and slack ends');
+                row('Force on the lever, F', frc(g.F), 'At ' + lenTxt(b.L) + ' from the pivot');
+                row('Lining area and swept area', area(g.S) + ', ' + area(g.S2), 'Each band');
+            }
+            row(S.duty === 'run' ? 'Speed of the lining at the outside' : 'Sliding speed at the outside', vel(g.v), 'At ' + lenTxt(g.Rout) + ' from the axis');
+        }
+        if (h) {
+            var bo = R.body;
+            hd('Heating');
+            row('Mass and cooling surface of the ' + partName(), C.show('mass', bo.m, 2) + ', ' + area(bo.S1), R.dm.name);
+            row('Warming of the whole part in one application, ΔT1', dtm(h.dT1), 'Eh ÷ (c m)');
+            row('Heat flux at the start, and on average', flux(h.q1 * 1e-6) + ', ' + flux(h.qm), 'Into ' + area(R.S2t) + ' of swept area');
+            row('Warming of the rubbing face, ΔT2', dtm(h.dT2), 'Highest ' + secs(h.tPeak) + ' into the application');
+            row('Time for the heat to reach through the part', secs(h.tb), 'Th² ÷ (5 λ ÷ (ρ c)), wall ' + lenTxt(bo.wall));
+            row('Heat per area of lining, and power at the start', jmm2(h.qAE) + ', ' + flux(h.qA0), 'Over ' + area(R.St) + ' of lining');
+            row('Ventilation factor, fv', nzn(h.fv, 3), 'Air at ' + vel(S.vA));
+            row('Heat transfer coefficient, α', htc(h.alpha), 'At the hottest, radiation and convection');
+            row('Temperature with repeated use, highest and lowest', tmp(h.Tmax) + ', ' + tmp(h.Tmin), 'Every ' + secs(S.t1) + ' in air at ' + tmp(S.TA));
+            row('Rubbing face at its hottest', tmp(h.Tsurf), 'The lowest temperature and ΔT2');
+            row('Applications until it settles', String(h.peaks.length), 'To within 0.2 % of the rise');
+        }
+        hd('First shaft size');
+        row('Allowed shear stress', C.show('stress', R.shaft.tau, imp() ? 2 : 1), E.T.SHAFT[S.shm][0] + ', KA ' + nzn(D.KA, 2));
+        row('Diameter for the torque alone, and with bending', lenTxt(R.shaft.dB) + ', ' + lenTxt(R.shaft.dA), '(16 Mk ÷ (π τ))^⅓, with 1.8 Mk');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+
+    /* ── Drawings and charts ── */
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function drawing(W) {
+        var t = S.type, g = R.g, bo = R.body, lt = function (n, v) { return n + ' ' + lenTxt(v); };
+        if (g.err) { return '<p class="small text-body-secondary mb-0">' + esc(g.err) + '</p>'; }
+        if (t === 'disc') {
+            var d = S.disc;
+            return DR.disc({ W: W, H: 290, shape: d.shape, Ro: d.Ro, Ri: g.Ri, al: d.al * Math.PI / 180, e: d.Ro, Rp: d.H / 2, N: d.N, Nd: bo.Nd, Do: Math.max(bo.Do, 1), Di: Math.min(bo.Di, bo.Do * 0.95), Th: bo.Th,
+                t: { Ro: lt('Ro', d.Ro), Ri: lt('Ri', g.Ri), al: 'α ' + deg(d.al), e: lt('e', d.Ro), D: lt('D', d.H), Do: lt('Do', bo.Do), Fn: 'Fn ' + frc(g.Fn), Di: 'Ø' + lenTxt(bo.Di), Th: 'Disc thickness ' + lenTxt(bo.Th) } })
+                + '';
+        }
+        if (t === 'cone') {
+            var c = S.cone;
+            return DR.cone({ W: W, H: 290, Do: c.Do, Di: c.Di, w: g.w, be: c.be, Th1: bo.Th1, Th2: bo.Th2, t: { Do: lt('Do', c.Do), Di: lt('Di', c.Di), w: lt('w', g.w), be: 'β ' + deg(c.be), Fn: 'Fn ' + frc(g.Fn) } })
+                + '';
+        }
+        if (t === 'drum') {
+            var m = S.drum;
+            return DR.drum({ W: W, H: 300, kind: m.kind, D: m.D, Th1: bo.Th1, a: m.a, al1: m.al1, Rf: m.Rf, al2: m.al2, th1: m.th1, th2: m.th2, nL: m.nL, nT: m.nT, aBest: g.aBest,
+                t: { D: lt('D', m.D), F: 'F ' + frc(g.F), a: m.kind === 'sym' ? '' : 'Pins at a ' + lenTxt(m.a) + ' and forces at ' + lenTxt(m.Rf) + ' from the centre', lead: m.kind === 'sym' ? 'Shoe' : 'Leading', trail: 'Trailing' } })
+                + '';
+        }
+        var b = S.band;
+        return DR.band({ W: W, H: 320, D: b.D, al: b.al, design: b.design, cw: b.cw, L: b.L, la: b.la, lb: b.lb,
+            t: { D: lt('D', b.D), F: 'F ' + frc(g.F), P1: 'P1 ' + frc(g.P1), P2: 'P2 ' + frc(g.P2), L: lt('L', b.L), a: lt('a', b.la), b: lt('b', b.lb) } })
+            + '';
+    }
+    function tempChart(W) {
+        var h = R.h, mt = R.mt, pts = h.cycles.map(function (p) { return [p[0] / 60, C.fromSI('temp', p[1])]; });
+        var o = { W: W, H: 260, series: [{ pts: pts, cls: 'pl-curve' }], name: 'Temperature of the ' + partName(), unit: C.unit('temp'), xName: 'Time (min)', xmin: 0, xmax: pts[pts.length - 1][0], vmin0: false,
+            dots: [[pts[pts.length - 1 - 12][0], C.fromSI('temp', h.peaks[h.peaks.length - 1]), 'Settles at ' + tmp(h.Tmax)]] };
+        if (fin(mt.Ta)) { o.hline = { v: C.fromSI('temp', mt.Ta), label: 'Allowed ' + tmp(mt.Ta) }; }
+        return CH.chart(o) + '';
+    }
+    function figures() {
+        var box = $('drawFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches && R.h, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        $('drawFig').innerHTML = drawing(Math.min(two ? Wf : Wb, 620));
+        $('drawFig').style.gridColumn = R.h ? '' : '1 / -1';
+        if (R.h) { $('tempFig').hidden = false; $('tempFig').innerHTML = tempChart(Wf); } else { $('tempFig').hidden = true; $('tempFig').innerHTML = ''; }
+    }
+    function range(a, b, n) { var out = []; for (var i = 0; i <= n; i++) { out.push(a + (b - a) * i / n); } return out; }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), list = [], D = R.D, g = R.g, h = R.h, mt = R.mt, t = S.type;
+        if (R.err) { box.innerHTML = '<p class="small text-body-secondary mb-0">' + esc(R.err) + '</p>'; return; }
+        var pu = C.unit('press'), P = function (v) { return C.fromSI('press', v); };
+        if (h) {
+            var T = D.t, na = S.duty === 'brake' ? S.b.n1 : S.s.n1, nb = S.duty === 'brake' ? S.b.n2 : S.s.n2;
+            var sp = S.duty === 'brake' ? [{ pts: [[0, na], [T, nb]], cls: 'pl-curve' }] : [{ pts: [[0, na], [T, na]], cls: 'bl-curveB' }, { pts: [[0, nb], [T, na]], cls: 'pl-curve' }];
+            list.push([{ series: sp, name: 'Speed', unit: 'rpm', xName: 'Time (s)', xmin: 0, xmax: T }, S.duty === 'brake' ? null : [['bl-ln-b', 'Drive'], ['', 'Driven parts']]]);
+            list.push([{ series: [{ pts: [[0, D.P0], [T, D.M * D.slip1 / 1000]].map(function (p) { return [p[0], C.fromSI('pow', p[1])]; }), cls: 'pl-curve' }], name: 'Friction power', unit: C.unit('pow'), xName: 'Time (s)', xmin: 0, xmax: T,
+                hline: { v: C.fromSI('pow', D.Pm), label: 'Mean ' + C.show('pow', D.Pm, 1) } }, null]);
+            var P0 = D.P0, P1 = D.M * D.slip1 / 1000, Etot = (P0 + P1) / 2 * T;
+            var ts = range(0, 1, 80).map(function (u) { return T * u * u; }), surf = ts.map(function (x) { return [x, C.fromSI('dtemp', h.flashAt(x))]; }), bulk = ts.map(function (x) { return [x, C.fromSI('dtemp', h.dT1 * (P0 * x - (P0 - P1) * x * x / (2 * T)) / Etot)]; });
+            list.push([{ series: [{ pts: surf, cls: 'pl-curve' }, { pts: bulk, cls: 'bl-curveB' }], name: 'Warming in one application', unit: C.unit('dtemp'), xName: 'Time (s)', xmin: 0, xmax: T,
+                dots: [[h.tPeak, C.fromSI('dtemp', h.dT2), 'Rubbing face at most ' + dtm(h.dT2)]] }, [['', 'Rubbing face'], ['bl-ln-b', 'Whole part']]]);
+        }
+        /* pressure along the lining */
+        var pl;
+        if (t === 'disc' || t === 'cone') {
+            var r0 = g.Ri, r1 = g.Rout, rs = range(r0, r1, 40);
+            pl = [{ series: [{ pts: rs.map(function (r) { return [C.fromSI('len', r), P(g.pAt(r))]; }), cls: 'pl-curve' }], name: 'Pressure across the ' + (t === 'disc' ? 'pad' : 'cone face'), unit: pu, xName: 'Radius (' + C.unit('len') + ')', xmin: C.fromSI('len', r0), xmax: C.fromSI('len', r1), hline: { v: P(mt.pa), label: 'Allowed' } }, null];
+        } else if (t === 'drum') {
+            var m = S.drum, as = range(m.th1, m.th2, 60), ser = [], lg = [];
+            if (m.kind === 'sym') { ser.push({ pts: as.map(function (a) { return [a, P(g.pAt(a))]; }), cls: 'pl-curve' }); }
+            else {
+                if (m.nL > 0) { ser.push({ pts: as.map(function (a) { return [a, P(g.pAt(a, 'L'))]; }), cls: 'pl-curve' }); lg.push(['', 'Leading shoe']); }
+                if (m.nT > 0) { ser.push({ pts: as.map(function (a) { return [a, P(g.pAt(a, 'T'))]; }), cls: 'bl-curveB' }); lg.push(['bl-ln-b', 'Trailing shoe']); }
+            }
+            pl = [{ series: ser, name: 'Pressure along the shoe', unit: pu, xName: 'Angle from straight down (°)', xmin: m.th1, xmax: m.th2, hline: { v: P(mt.pa), label: 'Allowed' } }, lg.length > 1 ? lg : null];
+        } else {
+            var al = S.band.al, bs = range(0, al, 60);
+            pl = [{ series: [{ pts: bs.map(function (a) { return [a, P(g.pAt(a))]; }), cls: 'pl-curve' }], name: 'Pressure along the band', unit: pu, xName: 'Angle from the slack end (°)', xmin: 0, xmax: al, hline: { v: P(mt.pa), label: 'Allowed' } }, null];
+        }
+        list.push(pl);
+        /* highest pressure against the size */
+        var z = sizer(t, S.sz[t]), xs = range(Math.max(z.lo, z.x * 0.6), Math.min(z.hi, z.x * 1.7), 50), px = [];
+        xs.forEach(function (x) { var p = pmaxOf(t, z.set(x), R.base); if (fin(p)) { px.push([z.kind ? C.fromSI('len', x) : x, P(p)]); } });
+        if (px.length > 2) {
+            var X = function (x) { return z.kind ? C.fromSI('len', x) : x; };
+            list.push([{ series: [{ pts: px, cls: 'pl-curve' }], name: 'Highest pressure against the size', unit: pu, xName: z.name.replace(/, ([A-Za-zα]+)( \(.*\))?$/, ', $1') + (z.kind ? ' (' + C.unit('len') + ')' : ''), xmin: px[0][0], xmax: px[px.length - 1][0],
+                hline: { v: P(mt.pa), label: 'Allowed' }, dots: [[X(z.x), P(pMax()), 'Now ' + prs(pMax())]] }, null]);
+        }
+        /* actuating force against the friction coefficient */
+        var f0 = R.f, fs = range(Math.max(0.02, f0 * 0.4), f0 * 1.8, 60), fp = [];
+        fs.forEach(function (f) {
+            var q = geom(t, S[t], Object.assign({}, R.base, { f: f })); if (q.err && !(t === 'drum' && q.lockLead)) { return; }
+            var v = t === 'drum' ? (S.drum.kind === 'sym' ? q.Rpin : q.F) : q.F;
+            if (t === 'disc' || t === 'cone') { v = q.Fn; }
+            if (fin(v)) { fp.push([f, C.fromSI('force', v)]); }
+        });
+        var a = actuation();
+        if (fp.length > 2) {
+            var cur = t === 'disc' || t === 'cone' ? g.Fn : t === 'drum' && S.drum.kind === 'sym' ? g.Rpin : g.F;
+            list.push([{ series: [{ pts: fp, cls: 'pl-curve' }], name: a[0].replace(/, [A-Za-z]+$/, ''), unit: C.unit('force'), xName: 'Friction coefficient, μ', xmin: fp[0][0], xmax: fp[fp.length - 1][0], vmin0: false,
+                hline: (t === 'drum' && S.drum.kind !== 'sym') || (t === 'band' && S.band.design === 'diff') ? { v: 0, label: 'Locks below' } : undefined, dots: [[f0, C.fromSI('force', cur), 'Now ' + frc(cur)]] }, null]);
+        }
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x, k) {
+            var full = n2 === 2 && k === list.length - 1 && list.length % 2 === 1;
+            x[0].W = full ? Wb : W2; x[0].H = 240;
+            return '<figure class="mb-0"' + (full ? ' style="grid-column: 1 / -1"' : '') + '>' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + '</figure>';
+        }).join('');
+    }
+    function render() {
+        R = solve();
+        var list = checks();
+        outputs(); plate(list); tables(list); figures(); charts();
+    }
+
+    /* ── Size it: the chosen size for the allowed pressure, rounded up ── */
+    $('sizeBtn').addEventListener('click', function () {
+        if (!R || R.err) { $('sizeMsg').textContent = R && R.err ? R.err : ''; return; }
+        var t = S.type, z = sizer(t, S.sz[t]), pa = R.mt.pa;
+        var x = E.solveFor(function (v) { return pmaxOf(t, z.set(v), R.base); }, z.x, pa, z.lo, z.hi);
+        if (x === null) { $('sizeMsg').textContent = 'No size within reach gives ' + prs(pa) + '.'; return; }
+        var st = z.step, xr = Math.ceil(x / st - 1e-9) * st;
+        for (var i = 0; i < 40 && pmaxOf(t, z.set(xr), R.base) > pa * (1 + 1e-9); i++) { xr += st; }
+        if (xr > z.hi) { $('sizeMsg').textContent = 'No size within reach gives ' + prs(pa) + '.'; return; }
+        var o = z.set(+xr.toFixed(4));
+        Object.keys(o).forEach(function (k) { if (fin(o[k])) { o[k] = +o[k].toFixed(k === 'al' ? 2 : 3); } });
+        S[t] = Object.assign(S[t], o);
+        fillType(); changed();
+        $('sizeMsg').textContent = z.name.split(',')[0] + ' set to ' + (z.kind ? lenTxt(xr) : deg(xr)) + '.';
+    });
+
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

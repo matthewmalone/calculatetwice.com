@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat Exchanger Calculator – Calculate Twice</title>
+    <meta name="description" content="Parallel flow, counterflow, shell and tube and cross flow exchangers by LMTD with correction factor and effectiveness–NTU, with fouling.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/heat-exchanger.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Heat Exchanger Calculator – Calculate Twice">
+    <meta property="og:description" content="Parallel flow, counterflow, shell and tube and cross flow exchangers by LMTD with correction factor and effectiveness–NTU, with fouling.">
+    <meta property="og:url" content="https://www.calculatetwice.com/heat-exchanger.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Heat Exchanger Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Parallel flow, counterflow, shell and tube and cross flow exchangers by LMTD with correction factor and effectiveness–NTU, with fouling.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/heat-exchanger.html#app", "name": "Heat Exchanger", "url": "https://www.calculatetwice.com/heat-exchanger.html", "description": "Parallel flow, counterflow, shell and tube and cross flow exchangers by LMTD with correction factor and effectiveness–NTU, with fouling.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Heat Exchanger", "item": "https://www.calculatetwice.com/heat-exchanger.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#heat-exchangers">Heat Exchanger</a>
+        <a href="#type">Exchanger</a>
+        <a href="#streams">Streams</a>
+        <a href="#task">Size or Outlets</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="heat-exchangers">
+        <h1 class="mb-3">Heat Exchanger</h1>
+        <p>Size a heat exchanger for a duty, or find the outlet temperatures of one you have: parallel flow, counterflow, shell and tube with one or two shell passes, and cross flow with one or neither fluid mixed. Give the two streams and the overall coefficient, and see the heat flow, the log mean temperature difference and its correction factor, the effectiveness and NTU, and the area or tube length.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The heat exchanger calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Heat exchanger</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#streams" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="oFig"></figure>
+                <figure class="mb-0" id="eFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="type">
+        <h2 class="border-top pt-4 mt-5">Exchanger</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inType">Type of exchanger</label>
+            <select class="form-select" id="inType" data-k="type"></select>
+        </div>
+        <div class="calc-row wd-sub" id="mixRow">
+            <span class="calc-label" id="mixLabel">The mixed stream</span>
+            <div class="btn-group" role="group" aria-labelledby="mixLabel">
+                <input type="radio" class="btn-check" name="mix" id="mixH" value="1" data-k="mix" data-num autocomplete="off"><label class="btn btn-outline-secondary" for="mixH">Hot</label>
+                <input type="radio" class="btn-check" name="mix" id="mixC" value="2" data-k="mix" data-num autocomplete="off"><label class="btn btn-outline-secondary" for="mixC">Cold</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub" id="fRow">
+            <label for="inF">Correction factor of the log mean temperature difference, F<span class="calc-hint">From the charts for your type, 0.5 to 1</span></label>
+            <input type="number" class="form-control" id="inF" data-k="Fo" data-min="0.3" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="basisLabel">Overall coefficient given</span>
+            <div class="btn-group" role="group" aria-labelledby="basisLabel">
+                <input type="radio" class="btn-check" name="basis" id="bsA" value="A" data-k="basis" autocomplete="off"><label class="btn btn-outline-secondary" for="bsA">Per area</label>
+                <input type="radio" class="btn-check" name="basis" id="bsL" value="L" data-k="basis" autocomplete="off"><label class="btn btn-outline-secondary" for="bsL">Per metre of tube</label>
+            </div>
+        </div>
+        <div class="calc-row" id="uaRow">
+            <label for="inU">Overall coefficient for a clean surface, U<span class="calc-hint" id="uHint">Water to water about 850 to 1700, water to oil 100 to 300, gas to gas 10 to 40 W/(m²·K)</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inU" data-k="U" data-kind="htc" data-min="1e-6" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="htc">W/(m²·K)</span></div>
+        </div>
+        <div class="calc-row" id="rfRow">
+            <label for="inRf">Fouling resistance, both sides together, Rf<span class="calc-hint">Typically 0.0001 for clean water to 0.0009 m²·K/W for fuel oil</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inRf" data-k="Rf" data-kind="rth" data-min="0" data-max="10" step="any" inputmode="decimal"><span class="input-group-text" data-unit="rth">m²·K/W</span></div>
+        </div>
+        <div class="calc-row" id="ulRow">
+            <label for="inUL">Overall coefficient per metre of tube, U′</label>
+            <div class="input-group"><input type="number" class="form-control" id="inUL" data-k="UL" data-kind="cond" data-min="1e-6" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cond">W/(m·K)</span></div>
+        </div>
+    </section>
+
+    <section id="streams">
+        <h2 class="border-top pt-4 mt-5">Streams</h2>
+        <h3 class="h6 mt-4">Hot stream</h3>
+        <div class="calc-row">
+            <label for="hF">Fluid<span class="calc-hint" id="hFHint"></span></label>
+            <select class="form-select" id="hF" data-k="hF" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="hC">Specific heat capacity, cp<span class="calc-hint">Set by the fluid at its mean temperature. Change it for your own</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="hC" data-k="hC" data-kind="cp" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cp">J/(kg·K)</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="hM">Mass flow</label>
+            <div class="input-group"><input type="number" class="form-control" id="hM" data-k="hM" data-kind="kgs" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kgs">kg/s</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="hI">Inlet temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="hI" data-k="hI" data-kind="temp" data-min="-270" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <h3 class="h6 mt-4">Cold stream</h3>
+        <div class="calc-row">
+            <label for="cF">Fluid<span class="calc-hint" id="cFHint"></span></label>
+            <select class="form-select" id="cF" data-k="cF" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="cC">Specific heat capacity, cp<span class="calc-hint">Set by the fluid at its mean temperature. Change it for your own</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="cC" data-k="cC" data-kind="cp" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cp">J/(kg·K)</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="cM">Mass flow</label>
+            <div class="input-group"><input type="number" class="form-control" id="cM" data-k="cM" data-kind="kgs" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kgs">kg/s</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="cI">Inlet temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="cI" data-k="cI" data-kind="temp" data-min="-270" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+
+    <section id="task">
+        <h2 class="border-top pt-4 mt-5">Size or Outlets</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="modeLabel">Work out</span>
+            <div class="btn-group" role="group" aria-labelledby="modeLabel">
+                <input type="radio" class="btn-check" name="mode" id="mdSize" value="size" data-k="mode" autocomplete="off"><label class="btn btn-outline-secondary" for="mdSize">Size for a duty</label>
+                <input type="radio" class="btn-check" name="mode" id="mdRate" value="rate" data-k="mode" autocomplete="off"><label class="btn btn-outline-secondary" for="mdRate">Outlets of a size</label>
+            </div>
+        </div>
+        <div class="calc-row" id="outRow">
+            <label for="inTo">Outlet temperature wanted<span class="calc-hint" id="toHint"></span></label>
+            <div class="cm-grid"><select class="form-select" id="inWh" data-k="which" aria-label="Of which stream"><option value="h">Hot stream</option><option value="c">Cold stream</option></select><div class="input-group"><input type="number" class="form-control" id="inTo" data-k="To" data-kind="temp" data-min="-270" data-max="5000" data-d="2" step="any" inputmode="decimal" aria-label="Outlet temperature"><span class="input-group-text" data-unit="temp">°C</span></div></div>
+        </div>
+        <div class="calc-row" id="szRow">
+            <label for="inSz"><span id="szLabel">Heat transfer area</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inSA" data-k="SA" data-kind="m2" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal" aria-label="Area"><span class="input-group-text" data-unit="m2">m²</span></div><div class="input-group"><input type="number" class="form-control" id="inSL" data-k="SL" data-kind="m" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal" aria-label="Tube length"><span class="input-group-text" data-unit="m">m</span></div></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Each stream carries a heat capacity rate C = ṁ cp. The heat flow Q = C (T in − T out) is the same for both streams, so one outlet temperature fixes the other.</li>
+            <li>The heat flow also equals U A F ΔTlm, with ΔTlm the log mean temperature difference worked out as for counterflow and F its correction factor for the type: 1 for counterflow, less for the others.</li>
+            <li>The effectiveness–NTU method does the same without trial: the effectiveness ε = Q ÷ (Cmin (Th,in − Tc,in)) depends only on NTU = U A ÷ Cmin and on Cr = Cmin ÷ Cmax, by the formula for each type (Kays and London). Sizing finds the NTU for the wanted ε, and stops when ε is at or past the type's own limit, which no size reaches. Rating finds ε for the given size.</li>
+            <li>Fouling of the surfaces adds a resistance in series: 1 ÷ Ud = 1 ÷ Uc + Rf.</li>
+            <li>Specific heats are taken at each stream's mean temperature. For a type not listed, give its correction factor F from the charts in the heat exchanger handbooks. It is then treated as counterflow with UA reduced by F.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The effectiveness–NTU relations from Kays and London, Compact Heat Exchangers, as given by Incropera and DeWitt and by Çengel and Ghajar. Correction factors from the Heat Exchanger Design Handbook.</li>
+            <li>Typical overall coefficients and fouling resistances from the same textbooks and the TEMA standards.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Streams</h3>
+<dl class="eq-list">
+<dt>Heat capacity rates</dt><dd><span class="eq"><span class="eq-one"><var>C</var><sub>h</sub> = <var>ṁ</var><sub>h</sub> <var>c</var><sub>ph</sub></span><span class="eq-one"><var>C</var><sub>c</sub> = <var>ṁ</var><sub>c</sub> <var>c</var><sub>pc</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Heat capacity rate of the hot stream</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>ṁ</var><sub>h</sub></span></th><td>Mass flow of the hot stream</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>ph</sub></span></th><td>Specific heat capacity of the hot stream</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>c</sub></span></th><td>Heat capacity rate of the cold stream</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>ṁ</var><sub>c</sub></span></th><td>Mass flow of the cold stream</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>pc</sub></span></th><td>Specific heat capacity of the cold stream</td><td>J/(kg·K)</td></tr></tbody></table></dd>
+<dt>Smaller and larger rate</dt><dd><span class="eq"><span class="eq-one"><var>C</var><sub>min</sub> = <span class="eq-fn">min</span>(<var>C</var><sub>h</sub>, <var>C</var><sub>c</sub>)</span><span class="eq-one"><var>C</var><sub>r</sub> = <span class="eq-fr"><span><var>C</var><sub>min</sub></span><span><var>C</var><sub>max</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smaller heat capacity rate</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Heat capacity rate of the hot stream</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>c</sub></span></th><td>Heat capacity rate of the cold stream</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>max</sub></span></th><td>Larger heat capacity rate</td><td>W/K</td></tr></tbody></table></dd>
+<dt>Overall coefficient used</dt><dd><span class="eq"><var>U</var><sub>e</sub> = <span class="eq-fr"><span>1</span><span>1/<var>U</var> + <var>R</var><sub>f</sub></span></span></span><span class="eq-note">On an area basis. Per metre of tube, your own <span class="eq"><var>U</var><sub>L</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>e</sub></span></th><td>Overall coefficient used, with fouling</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Clean overall coefficient</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>f</sub></span></th><td>Fouling resistance</td><td>m²·K/W</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>L</sub></span></th><td>Overall coefficient per metre of tube</td><td>W/(m·K)</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Outlets of a Given Exchanger</h3>
+<dl class="eq-list">
+<dt>Number of transfer units</dt><dd><span class="eq"><var>N</var> = <span class="eq-fr"><span><var>U</var><sub>e</sub> <var>A</var></span><span><var>C</var><sub>min</sub></span></span></span><span class="eq-note">Or <span class="eq"><var>U</var><sub>L</sub> <var>L</var></span> in place of <span class="eq"><var>U</var><sub>e</sub> <var>A</var></span>. For any other type, the counterflow effectiveness is read at <span class="eq"><var>F</var> <var>N</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>e</sub></span></th><td>Overall coefficient used, with fouling</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Heat transfer area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smaller heat capacity rate</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>L</sub></span></th><td>Overall coefficient per metre of tube</td><td>W/(m·K)</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of tube</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Correction factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Heat flow</dt><dd><span class="eq"><var>Q</var> = <var>ε</var> <var>C</var><sub>min</sub>(<var>T</var><sub>h,in</sub> − <var>T</var><sub>c,in</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smaller heat capacity rate</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,in</sub></span></th><td>Hot inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,in</sub></span></th><td>Cold inlet temperature</td><td>°C</td></tr></tbody></table></dd>
+<dt>Outlet temperatures</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>h,out</sub> = <var>T</var><sub>h,in</sub> − <span class="eq-fr"><span><var>Q</var></span><span><var>C</var><sub>h</sub></span></span></span><span class="eq-one"><var>T</var><sub>c,out</sub> = <var>T</var><sub>c,in</sub> + <span class="eq-fr"><span><var>Q</var></span><span><var>C</var><sub>c</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>h,out</sub></span></th><td>Hot outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,in</sub></span></th><td>Hot inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Heat capacity rate of the hot stream</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,out</sub></span></th><td>Cold outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,in</sub></span></th><td>Cold inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>c</sub></span></th><td>Heat capacity rate of the cold stream</td><td>W/K</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Size for a Duty</h3>
+<dl class="eq-list">
+<dt>Heat flow</dt><dd><span class="eq"><var>Q</var> = <var>C</var><sub>h</sub>(<var>T</var><sub>h,in</sub> − <var>T</var><sub>h,out</sub>)</span><span class="eq-note">Or <span class="eq"><var>C</var><sub>c</sub>(<var>T</var><sub>c,out</sub> − <var>T</var><sub>c,in</sub>)</span>, from the outlet you give</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Heat capacity rate of the hot stream</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,in</sub></span></th><td>Hot inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,out</sub></span></th><td>Hot outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>c</sub></span></th><td>Heat capacity rate of the cold stream</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,out</sub></span></th><td>Cold outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,in</sub></span></th><td>Cold inlet temperature</td><td>°C</td></tr></tbody></table></dd>
+<dt>Effectiveness needed</dt><dd><span class="eq"><var>ε</var> = <span class="eq-fr"><span><var>Q</var></span><span><var>C</var><sub>min</sub>(<var>T</var><sub>h,in</sub> − <var>T</var><sub>c,in</sub>)</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smaller heat capacity rate</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,in</sub></span></th><td>Hot inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,in</sub></span></th><td>Cold inlet temperature</td><td>°C</td></tr></tbody></table></dd>
+<dt>Number of transfer units</dt><dd><span class="eq-say"><span class="eq"><var>N</var></span> from the inverse of the effectiveness equation below. For type H, by halving on <span class="eq"><var>ε</var>(<var>N</var>)</span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr></tbody></table></dd>
+<dt>Size</dt><dd><span class="eq"><span class="eq-one"><var>U</var><sub>e</sub> <var>A</var> = <var>N</var> <var>C</var><sub>min</sub></span><span class="eq-one"><var>A</var> = <span class="eq-fr"><span><var>N</var> <var>C</var><sub>min</sub></span><span><var>U</var><sub>e</sub></span></span></span></span><span class="eq-note">Or the length <span class="eq"><var>L</var> = <var>N</var> <var>C</var><sub>min</sub>/<var>U</var><sub>L</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>e</sub></span></th><td>Overall coefficient used, with fouling</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Heat transfer area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smaller heat capacity rate</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of tube</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>L</sub></span></th><td>Overall coefficient per metre of tube</td><td>W/(m·K)</td></tr></tbody></table></dd>
+<dt>Near the limit</dt><dd><span class="eq-say">Flagged when <span class="eq">(<var>ε</var><sub>max</sub> − <var>ε</var>)/<var>ε</var><sub>max</sub></span> &lt; 0.001, as a small change then changes the size a great deal</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>max</sub></span></th><td>Highest effectiveness the type can reach</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Effectiveness by Type</h3>
+<dl class="eq-list">
+<dt>Parallel flow</dt><dd><span class="eq"><var>ε</var> = <span class="eq-fr"><span>1 − <span class="eq-fn">e</span><sup>−<var>N</var>(1 + <var>C</var><sub>r</sub>)</sup></span><span>1 + <var>C</var><sub>r</sub></span></span></span><span class="eq-note">Most <span class="eq">1/(1 + <var>C</var><sub>r</sub>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr></tbody></table></dd>
+<dt>Counterflow</dt><dd><span class="eq"><var>ε</var> = <span class="eq-fr"><span>1 − <span class="eq-fn">e</span><sup>−<var>N</var>(1 − <var>C</var><sub>r</sub>)</sup></span><span>1 − <var>C</var><sub>r</sub> <span class="eq-fn">e</span><sup>−<var>N</var>(1 − <var>C</var><sub>r</sub>)</sup></span></span></span><span class="eq-note">With <span class="eq"><var>C</var><sub>r</sub></span> = 1, <span class="eq"><var>ε</var> = <var>N</var>/(1 + <var>N</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr></tbody></table></dd>
+<dt>Shell and tube, one shell pass</dt><dd><span class="eq"><span class="eq-one"><var>ε</var> = <span class="eq-fr"><span>2</span><span>1 + <var>C</var><sub>r</sub> + <var>s</var><span class="eq-fr"><span>1 + <span class="eq-fn">e</span><sup>−<var>N</var> <var>s</var></sup></span><span>1 − <span class="eq-fn">e</span><sup>−<var>N</var> <var>s</var></sup></span></span></span></span></span><span class="eq-one"><var>s</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 + <var>C</var><span class="eq-ss"><sup>2</sup><sub>r</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Term of the shell and tube equation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr></tbody></table></dd>
+<dt>Shell and tube, two shell passes</dt><dd><span class="eq"><span class="eq-one"><var>ε</var> = <span class="eq-fr"><span><var>q</var><sup>2</sup> − 1</span><span><var>q</var><sup>2</sup> − <var>C</var><sub>r</sub></span></span></span><span class="eq-one"><var>q</var> = <span class="eq-fr"><span>1 − <var>ε</var><sub>1</sub> <var>C</var><sub>r</sub></span><span>1 − <var>ε</var><sub>1</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>ε</var><sub>1</sub></span> is the one shell pass value at <span class="eq"><var>N</var>/2</span>. With <span class="eq"><var>C</var><sub>r</sub></span> = 1, <span class="eq"><var>ε</var> = 2<var>ε</var><sub>1</sub>/(1 + <var>ε</var><sub>1</sub>)</span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Term of the two shell pass equation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>1</sub></span></th><td>Effectiveness of one shell pass</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr></tbody></table></dd>
+<dt>Cross flow, the stream with <span class="eq"><var>C</var><sub>max</sub></span> mixed</dt><dd><span class="eq"><var>ε</var> = <span class="eq-fr"><span>1 − <span class="eq-fn">e</span><sup>−<var>C</var><sub>r</sub>(1 − <span class="eq-fn">e</span><sup>−<var>N</var></sup>)</sup></span><span><var>C</var><sub>r</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>max</sub></span></th><td>Larger heat capacity rate</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr></tbody></table></dd>
+<dt>Cross flow, the stream with <span class="eq"><var>C</var><sub>min</sub></span> mixed</dt><dd><span class="eq"><var>ε</var> = 1 − <span class="eq-fn">e</span><sup>−(1 − <span class="eq-fn">e</span><sup>−<var>C</var><sub>r</sub> <var>N</var></sup>)/<var>C</var><sub>r</sub></sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smaller heat capacity rate</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr></tbody></table></dd>
+<dt>Cross flow, neither mixed</dt><dd><span class="eq"><var>ε</var> = 1 − <span class="eq-fn">e</span><sup><var>N</var><sup>0.22</sup>(<span class="eq-fn">e</span><sup>−<var>C</var><sub>r</sub> <var>N</var><sup>0.78</sup></sup> − 1)/<var>C</var><sub>r</sub></sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr></tbody></table></dd>
+<dt>One stream of no change</dt><dd><span class="eq"><var>ε</var> = 1 − <span class="eq-fn">e</span><sup>−<var>N</var></sup></span><span class="eq-note">When <span class="eq"><var>C</var><sub>r</sub></span> is 0</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Effectiveness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of transfer units, NTU</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Ratio of the heat capacity rates</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Temperature Differences</h3>
+<dl class="eq-list">
+<dt>Log mean temperature difference, counterflow</dt><dd><span class="eq">Δ<var>T</var><sub>lm</sub> = <span class="eq-fr"><span>(<var>T</var><sub>h,in</sub> − <var>T</var><sub>c,out</sub>) − (<var>T</var><sub>h,out</sub> − <var>T</var><sub>c,in</sub>)</span><span><span class="eq-fn">ln</span>((<var>T</var><sub>h,in</sub> − <var>T</var><sub>c,out</sub>)/(<var>T</var><sub>h,out</sub> − <var>T</var><sub>c,in</sub>))</span></span></span><span class="eq-note">Parallel flow uses <span class="eq"><var>T</var><sub>h,in</sub> − <var>T</var><sub>c,in</sub></span> and <span class="eq"><var>T</var><sub>h,out</sub> − <var>T</var><sub>c,out</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>lm</sub></span></th><td>Log mean temperature difference, counterflow</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,in</sub></span></th><td>Hot inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,out</sub></span></th><td>Cold outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,out</sub></span></th><td>Hot outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,in</sub></span></th><td>Cold inlet temperature</td><td>°C</td></tr></tbody></table></dd>
+<dt>Ratios</dt><dd><span class="eq"><span class="eq-one"><var>P</var> = <span class="eq-fr"><span><var>T</var><sub>c,out</sub> − <var>T</var><sub>c,in</sub></span><span><var>T</var><sub>h,in</sub> − <var>T</var><sub>c,in</sub></span></span></span><span class="eq-one"><var>R</var> = <span class="eq-fr"><span><var>T</var><sub>h,in</sub> − <var>T</var><sub>h,out</sub></span><span><var>T</var><sub>c,out</sub> − <var>T</var><sub>c,in</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Temperature ratio of the cold stream</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,out</sub></span></th><td>Cold outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c,in</sub></span></th><td>Cold inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,in</sub></span></th><td>Hot inlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Ratio of the temperature changes</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h,out</sub></span></th><td>Hot outlet temperature</td><td>°C</td></tr></tbody></table></dd>
+<dt>Correction factor</dt><dd><span class="eq"><var>F</var> = <span class="eq-fr"><span><var>Q</var></span><span><var>U</var><sub>e</sub> <var>A</var> Δ<var>T</var><sub>lm</sub></span></span></span><span class="eq-note">Your value for any other type. Below 0.75 the area is poorly used.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Correction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>e</sub></span></th><td>Overall coefficient used, with fouling</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Heat transfer area</td><td>m²</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>lm</sub></span></th><td>Log mean temperature difference, counterflow</td><td>K</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same exchanger and streams. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="insulated-pipe-wall-heat-transfer.html">Insulated Pipe Wall Heat Transfer</a><span class="text-body-secondary">The overall coefficient of a tube wall and its films.</span></li>
+            <li><a href="pipe-heat-loss.html">Pipe Heat Loss</a><span class="text-body-secondary">A fluid cooling along a pipe in steady surroundings.</span></li>
+            <li><a href="pipe-pressure-drop.html">Pipe Pressure Drop</a><span class="text-body-secondary">The pressure drop of the flow.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#heat-exchangers" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script src="heat-props.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Heat Exchanger. The ε–NTU and LMTD relations are in heat-engine.js (W, K, kg/s), the fluid properties in heat-props.js,
+   the form handling in fluid-ui.js and the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !H || !H.hxRate || !H.fluid || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.hx.v1', NB = ' ';
+    var DEF = { u: 'si', type: 'H', mix: 1, Fo: 0.9, basis: 'A', U: 41.42, Rf: 0.001, UL: 3.2532, hF: 11, hC: 2132, hM: 0.15, hI: 98, cF: 0, cC: 4188, cM: 0.25, cI: 20, mode: 'size', which: 'h', To: 62, SA: 5, SL: 60 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    $('inType').innerHTML = H.HX.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('');
+    var FO = '<optgroup label="Liquids">' + H.FLUIDS.map(function (f, i) { return f[1] === 'L' ? '<option value="' + i + '">' + esc(f[0]) + '</option>' : ''; }).join('') + '</optgroup>'
+        + '<optgroup label="Gases">' + H.FLUIDS.map(function (f, i) { return f[1] === 'G' ? '<option value="' + i + '">' + esc(f[0]) + '</option>' : ''; }).join('') + '</optgroup><option value="-1">Your own specific heat</option>';
+    $('hF').innerHTML = FO; $('cF').innerHTML = FO;
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 2) + NB + C.unit('temp') : '–'; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function cpAt(f, t) { var p = f >= 0 ? H.fluid(f, t) : null; return p && p.cp > 0 ? +p.cp.toPrecision(5) : null; }
+    function after(k) {
+        if (/^[hc]F$|^[hc]I$|^To$|^which$|^mode$/.test(k)) { var o = X && X.r; var th = o ? (S.hI + o.hO) / 2 : S.hI, tc = o ? (S.cI + o.cO) / 2 : S.cI, a = cpAt(S.hF, th), b = cpAt(S.cF, tc); if (a && /^h|^To|^which|^mode/.test(k)) { S.hC = a; } if (b && /^c|^To|^which|^mode/.test(k)) { S.cC = b; } }
+        if (k === 'u' || /F$|I$|^To$|^which$|^mode$/.test(k)) { C.units = S.u; U.fill(S); }
+        showRows();
+    }
+    U.bind(S, changed, after);
+    function showRows() {
+        $('mixRow').hidden = S.type !== 'G'; $('fRow').hidden = S.type !== 'X';
+        $('uaRow').hidden = S.basis !== 'A'; $('rfRow').hidden = S.basis !== 'A'; $('ulRow').hidden = S.basis !== 'L';
+        $('outRow').hidden = S.mode !== 'size'; $('szRow').hidden = S.mode !== 'rate';
+        $('inSA').parentNode.hidden = S.basis !== 'A'; $('inSL').parentNode.hidden = S.basis !== 'L'; $('szLabel').textContent = S.basis === 'A' ? 'Heat transfer area' : 'Length of tube';
+    }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#heat-exchangers'; }
+    C.shareButtons(shareLink);
+    function Ueff() { return S.basis === 'A' ? 1 / (1 / S.U + S.Rf) : S.UL; }
+    function blank(msg) {
+        $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the inputs'; $('facts').innerHTML = ''; $('note').textContent = msg; $('oFig').innerHTML = ''; $('eFig').innerHTML = ''; $('resTable').innerHTML = '';
+        $('barPlace').textContent = 'Heat exchanger'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
+    }
+    function render() {
+        var Ch = S.hM * S.hC, Cc = S.cM * S.cC, Ue = Ueff(), Fo = S.Fo, r;
+        $('hFHint').textContent = S.hF >= 0 ? H.FLUIDS[S.hF][0] + '. ' + H.rangeNote(S.hF, S.hI) : ''; $('cFHint').textContent = S.cF >= 0 ? H.FLUIDS[S.cF][0] + '. ' + H.rangeNote(S.cF, S.cI) : '';
+        if (!(S.hI > S.cI)) { X = null; blank('The hot stream has to enter hotter than the cold one.'); return; }
+        $('toHint').textContent = S.which === 'h' ? 'Between ' + tmp(S.cI) + ' and ' + tmp(S.hI) : 'Between ' + tmp(S.cI) + ' and ' + tmp(S.hI);
+        if (S.mode === 'size') {
+            var Q = S.which === 'h' ? Ch * (S.hI - S.To) : Cc * (S.To - S.cI);
+            if (!(Q > 0)) { X = null; blank('The outlet temperature has to lie between the two inlet temperatures, so that heat passes from hot to cold.'); return; }
+            var sz = H.hxSize(S.type, S.hI, S.cI, Ch, Cc, Q, S.mix, Fo);
+            if (sz.err) { X = null; blank(sz.err); return; }
+            r = { Q: Q, UA: sz.UA, eps: sz.eps, NTU: sz.NTU, NTUeff: sz.NTUeff, Cr: sz.Cr, hO: sz.T1o, cO: sz.T2o, sensitive: sz.sensitive, epsMax: sz.epsMax };
+        } else {
+            var UA = Ue * (S.basis === 'A' ? S.SA : S.SL), rt = H.hxRate(S.type, S.hI, S.cI, Ch, Cc, UA, S.mix, Fo);
+            r = { Q: rt.Q, UA: UA, eps: rt.eps, NTU: rt.NTU, NTUeff: rt.NTUeff, Cr: rt.Cr, hO: rt.T1o, cO: rt.T2o };
+        }
+        r.size = r.UA / Ue; r.lm = H.lmtd(S.hI, r.hO, S.cI, r.cO); r.F = S.type === 'A' ? r.Q / (r.UA * r.lm) : r.Q / (r.UA * r.lm);
+        r.P = (r.cO - S.cI) / (S.hI - S.cI); r.R = (S.hI - r.hO) / (r.cO - S.cI); r.cross = r.cO > r.hO;
+        X = { r: r, Ch: Ch, Cc: Cc, Ue: Ue };
+        var tname = (H.HX.filter(function (t) { return t[0] === S.type; })[0] || ['', ''])[1], unitSz = S.basis === 'A' ? 'm2' : 'm';
+        $('status').className = 'badge ' + (r.F < 0.75 || r.sensitive ? 'text-bg-warning' : 'text-bg-success'); $('status').textContent = r.F < 0.75 ? 'Poor use of the area, F ' + sig(r.F, 2) : r.sensitive ? 'Sized, near the limit' : (S.mode === 'size' ? 'Sized' : 'Rated');
+        $('placeName').textContent = (S.basis === 'A' ? 'A ' : 'L ') + show(unitSz, r.size, 4);
+        $('placeSub').textContent = tname + ', Q ' + show('w', r.Q, 4);
+        var F = [['Heat flow, Q', show('w', r.Q, 4), 'Hot ' + tmp(S.hI) + ' → ' + tmp(r.hO)], [S.basis === 'A' ? 'Heat transfer area' : 'Length of tube', show(unitSz, r.size, 4), 'UA ' + show('wk', r.UA, 4)],
+            ['Outlet temperatures', tmp(r.hO) + ', ' + tmp(r.cO), 'Hot, cold' + (r.cross ? '. The cold leaves hotter' : '')], ['Log mean difference, ΔTlm', show('dtemp', r.lm, 4), 'As counterflow. F ' + sig(r.F, 3)],
+            ['Effectiveness, ε', sig(r.eps * 100, 3) + ' %', 'NTU ' + sig(r.NTU, 3) + ', Cr ' + sig(r.Cr, 3)], ['Overall coefficient used', S.basis === 'A' ? show('htc', Ue, 4) : show('cond', Ue, 4), S.basis === 'A' ? 'Clean ' + show('htc', S.U, 4) + ' with fouling' : 'Per metre of tube']];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var cf = S.type === 'B' ? null : H.hxSize('B', S.hI, S.cI, Ch, Cc, r.Q);
+        $('note').textContent = 'The heat flow of ' + show('w', r.Q, 4) + ' needs ' + show(unitSz, r.size, 4) + (cf && !cf.err ? '. A counterflow exchanger would need ' + show(unitSz, cf.UA / Ue, 4) + ' (' + sig(cf.UA / r.UA * 100, 3) + ' %).' : '.')
+            + (r.sensitive ? ' The duty is within a thousandth of the most this type can reach, ' + sig(r.epsMax * 100, 5) + ' % effectiveness, so a small change of a temperature or a flow changes the size a great deal.' : '');
+        var rows = [];
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Heat capacity rates, hot and cold, ṁ cp', show('wk', Ch, 4) + ', ' + show('wk', Cc, 4), 'Cmin is the ' + (Ch <= Cc ? 'hot' : 'cold') + ' stream');
+        rw('Heat flow, Q', show('w', r.Q, 5), '');
+        rw('Hot stream', tmp(S.hI) + ' → ' + tmp(r.hO), 'cp ' + show('cp', S.hC, 4));
+        rw('Cold stream', tmp(S.cI) + ' → ' + tmp(r.cO), 'cp ' + show('cp', S.cC, 4));
+        rw('Log mean temperature difference, counterflow', show('dtemp', r.lm, 4), S.type === 'A' ? 'Parallel flow ' + show('dtemp', H.lmtdPar(S.hI, r.hO, S.cI, r.cO), 4) : '');
+        rw('Ratios P and R', sig(r.P, 4) + ', ' + sig(r.R, 4), 'P = (Tc,out − Tc,in) ÷ (Th,in − Tc,in), R = (Th,in − Th,out) ÷ (Tc,out − Tc,in)');
+        rw('Correction factor, F', sig(r.F, 4), S.type === 'X' ? 'Your value' : 'Q ÷ (U A ΔTlm)');
+        rw('Effectiveness, NTU and Cr', sig(r.eps, 4) + ', ' + sig(r.NTU, 4) + ', ' + sig(r.Cr, 4), S.type === 'X' ? 'NTU = U A ÷ Cmin. With F, the counterflow curve is read at F NTU = ' + sig(r.NTUeff, 4) : 'NTU = U A ÷ Cmin');
+        rw('Overall coefficient', S.basis === 'A' ? show('htc', Ue, 4) : show('cond', Ue, 4), S.basis === 'A' && S.Rf > 0 ? sig((Ue / S.U - 1) * 100, 3) + ' % for fouling' : '');
+        rw(S.basis === 'A' ? 'Heat transfer area' : 'Length of tube', show(unitSz, r.size, 5), 'UA ' + show('wk', r.UA, 4));
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Heat exchanger'; $('barValue').textContent = 'Q ' + show('w', r.Q, 4) + ' · ' + (S.basis === 'A' ? 'A ' : 'L ') + show(unitSz, r.size, 4) + ' · F ' + sig(r.F, 3);
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function figures() {
+        if (!X) { return; }
+        var box = $('oFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, r = X.r, k, ph = [], pc = [], pe = [], unitSz = S.basis === 'A' ? 'm2' : 'm';
+        var smax = r.size * 2.5;
+        for (k = 1; k <= 60; k++) { var s = smax * k / 60, t = H.hxRate(S.type, S.hI, S.cI, X.Ch, X.Cc, X.Ue * s, S.mix, S.Fo); ph.push([C.fromSI(unitSz, s), C.fromSI('temp', t.T1o)]); pc.push([C.fromSI(unitSz, s), C.fromSI('temp', t.T2o)]); }
+        $('oFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: ph, cls: 'tp-s1' }, { pts: pc, cls: 'tp-s2' }], name: 'Outlet temperatures against the size', unit: C.unit('temp'), xName: (S.basis === 'A' ? 'Area' : 'Tube length') + ' (' + C.unit(unitSz) + ')', xmin: 0, xmax: C.fromSI(unitSz, smax), vmin0: false,
+            dots: [[C.fromSI(unitSz, r.size), C.fromSI('temp', r.hO), 'Hot out ' + tmp(r.hO)], [C.fromSI(unitSz, r.size), C.fromSI('temp', r.cO), 'Cold out ' + tmp(r.cO)]] })
+            + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3"><span><span class="sm-ln tp-k1"></span> Hot stream out</span><span><span class="sm-ln tp-k2"></span> Cold stream out</span></figcaption>';
+        var nmax = Math.max(4, r.NTU * 2), mx = S.type === 'G' ? (S.mix === 1 ? (X.Ch >= X.Cc ? 'max' : 'min') : (X.Cc >= X.Ch ? 'max' : 'min')) : null, pb = [];
+        for (k = 0; k <= 80; k++) { var n = nmax * k / 80; pe.push([n, H.hxEps(S.type === 'X' ? 'B' : S.type, n * (S.type === 'X' ? S.Fo : 1), r.Cr, mx) * 100]); pb.push([n, H.hxEps('B', n, r.Cr) * 100]); }
+        $('eFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pb, cls: 'pl-curve2' }, { pts: pe, cls: 'pl-curve' }], name: 'Effectiveness against NTU at Cr ' + sig(r.Cr, 3), unit: '%', xName: 'NTU = U A ÷ Cmin', xmin: 0, xmax: nmax,
+            dots: [[r.NTU, r.eps * 100, 'This exchanger: ε ' + sig(r.eps * 100, 3) + ' %, NTU ' + sig(r.NTU, 3)]] })
+            + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3"><span><span class="sm-ln"></span> This type</span><span><span class="sm-ln tp-kd"></span> Counterflow</span></figcaption>';
+    }
+    U.fill(S); showRows(); render(); after('To'); U.fill(S); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

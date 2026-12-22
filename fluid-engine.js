@@ -1,0 +1,342 @@
+/* fluid-engine.js – fluid mechanics: properties of common liquids with temperature; hydrostatic forces and a liquid in an
+   accelerating or turning tank; flow out of small and large openings and the time to drain a tank; weirs (ISO 1438 and the
+   classic formulas); flow through a pipe with an outlet nozzle or diffuser, and through a line of pipes of different sizes; and
+   water hammer. Units: m, s, kg, N, Pa, m³/s, W; temperatures in °C; angles in degrees. */
+(function () {
+    'use strict';
+    var D2R = Math.PI / 180;
+    /* liquids: name, density at 20 °C (kg/m³), expansion (10⁻³/K), viscosity at 20 °C (Pa·s), the exponent of its fall with
+       temperature, bulk modulus (GPa), then for some a table of the viscosity (mPa·s) by the temperature, or for the engine oils
+       the kinematic viscosity (mm²/s) at 40 and 100 °C, read by the line of ASTM D341 */
+    var MUW = [[0, 1.791], [5, 1.518], [10, 1.306], [15, 1.138], [20, 1.002], [30, 0.7972], [40, 0.6527], [50, 0.5465], [60, 0.466], [70, 0.4035], [80, 0.354], [90, 0.3142], [100, 0.2816]],
+        MUS = [[0, 1.888], [5, 1.623], [10, 1.407], [15, 1.231], [20, 1.085], [30, 0.8631], [40, 0.7057], [50, 0.5911], [60, 0.5055], [70, 0.4399], [80, 0.3882], [90, 0.3462], [100, 0.311]],
+        MUG = [[0, 12070], [10, 3900], [20, 1410], [30, 612], [40, 284], [50, 142], [60, 81.3], [70, 50.6], [80, 31.9], [90, 21.3], [100, 14.8]];
+    var FLUIDS = [
+        ['Water', 998.2, 0.207, 1.0046e-3, 6.1, 2.192, 'w', MUW], ['Seawater', 1025, 0.207, 1.07e-3, 7.28, 2.33, 's', MUS], ['Ammonia, liquid', 610, 2.45, 0.134e-3, 3, 1.15],
+        ['Benzene', 881, 1.25, 0.651e-3, 4.34, 1.47], ['Carbon tetrachloride', 1590, 1.17, 0.967e-3, 4.45, 1.32], ['Ethanol', 789, 1.09, 1.2e-3, 5.72, 1.09],
+        ['Ethylene glycol', 1117, 0.57, 21.4e-3, 11.7, 3.05], ['Petrol (gasoline)', 745, 1.2, 0.53e-3, 3.68, 1.05], ['Glycerine', 1260, 0.5, 1.41, 28, 4.35, '', MUG],
+        ['Kerosene', 804, 0.99, 1.92e-3, 5.56, 1.41], ['Mercury', 13550, 0.182, 1.56e-3, 1.07, 28.5], ['Methanol', 791, 1.18, 0.598e-3, 4.63, 1.03],
+        ['Engine oil SAE 10W', 870, 0.74, 0.104, 15.7, 1.31, 'o', [40, 6.2]], ['Engine oil SAE 10W-30', 876, 0.74, 0.17, 14, 1.35, 'o', [68, 10.5]], ['Engine oil SAE 30', 891, 0.74, 0.29, 18.3, 1.38, 'o', [100, 11.2]],
+        ['Engine oil SAE 50', 902, 0.74, 0.86, 20.2, 1.42, 'o', [220, 18.9]]];
+    var WATERK = [[0, 2.02], [10, 2.093], [20, 2.192], [40, 2.32], [60, 2.365], [80, 2.347], [100, 2.282]];
+    function lin(t, x) { if (x <= t[0][0]) { return t[0][1]; } for (var i = 1; i < t.length; i++) { if (x <= t[i][0]) { return t[i - 1][1] + (t[i][1] - t[i - 1][1]) * (x - t[i - 1][0]) / (t[i][0] - t[i - 1][0]); } } return t[t.length - 1][1]; }
+    function linCol(t, x, c) { var u = t.map(function (r) { return [r[0], r[c]]; }); return lin(u, x); }
+    function walther(t, v40, v100) {
+        function w(v) { return log10(log10(v + 0.7)); }
+        function l(x) { return log10(x + 273.15); }
+        var B = (w(v40) - w(v100)) / (l(100) - l(40)), A = w(v40) + B * l(40);
+        return Math.pow(10, Math.pow(10, A - B * l(t))) - 0.7;
+    }
+    /* a liquid at temperature T: rho, mu, nu, K, a (speed of sound) */
+    function props(i, T) {
+        var f = FLUIDS[i], rho, K = f[5] * 1e9;
+        if (f[6] === 'w') { rho = 1000 - 0.0178 * Math.pow(Math.abs(T - 4), 1.7); K = lin(WATERK, T) * 1e9; }
+        else if (f[6] === 's') { rho = 1026.985 - 0.0178 * Math.pow(Math.abs(T - 4), 1.7); }
+        else { rho = f[1] / (1 + (T - 20) * f[2] / 1000); }
+        var mu = f[6] === 'o' ? walther(T, f[7][0], f[7][1]) * 1e-6 * rho : f[7] ? Math.exp(lin(f[7].map(function (q) { return [q[0], Math.log(q[1])]; }), T)) / 1000 : f[3] * Math.exp(f[4] * (293 / (T + 273) - 1));
+        return { rho: rho, mu: mu, nu: mu / rho, K: K, a: Math.sqrt(K / rho) };
+    }
+    /* friction factor λ: A Blasius and Nikuradse (smooth), B Konakov (smooth), C Altshul, D Colebrook-White, E Churchill,
+       F von Kármán fully rough, which falls back on D for a smooth pipe; laminar 64/Re below the critical number */
+    var LAMBDA = [['D', 'Colebrook and White, rough pipes'], ['E', 'Churchill, all regimes'], ['C', 'Altshul, rough pipes'], ['A', 'Blasius and Nikuradse, smooth pipes'], ['B', 'Konakov, smooth pipes'], ['F', 'von Kármán, fully rough']];
+    function log10(x) { return Math.log(x) / Math.LN10; }
+    function lambda(Re, k, dh, ReCr, t) {
+        var kr = k / dh; if (!(kr > 0)) { kr = 1e-14; }
+        if (!(Re > 0)) { return 0; }
+        if (Re < ReCr) { return 64 / Re; }
+        if (t === 'F' && !(k > 0)) { t = 'D'; }
+        var L, i;
+        switch (t) {
+            case 'A': L = 0.3164 / Math.pow(Re, 0.25); if (Re >= 80000) { for (i = 0; i < 20; i++) { L = 1 / Math.pow(2 * log10(Re * Math.sqrt(L)) - 0.8, 2); } } return L;
+            case 'B': return Math.pow(1.8 * log10(Re) - 1.5, -2);
+            case 'C': return 0.11 * Math.pow(68 / Re + kr, 0.25);
+            case 'E': var a = Math.pow(2.457 * Math.log(1 / (Math.pow(7 / Re, 0.9) + 0.27 * kr)), 16), b = Math.pow(37530 / Re, 16); return 8 * Math.pow(Math.pow(8 / Re, 12) + 1 / Math.pow(a + b, 1.5), 1 / 12);
+            case 'F': return 1 / Math.pow(2 * log10(3.7 / kr), 2);
+            default: L = 0.11 * Math.pow(68 / Re + kr, 0.25); for (i = 0; i < 30; i++) { L = 1 / Math.pow(-2 * log10(2.51 / (Re * Math.sqrt(L)) + kr / 3.7), 2); } return L;
+        }
+    }
+    var ROUGH = [['Hydraulically smooth', 0], ['Steel, seamless', 0.06], ['Steel, welded, new', 0.07], ['Steel, welded, corroded', 0.3], ['Steel sheet, welded (air ducts)', 0.65],
+        ['Steel sheet, riveted', 3], ['Brass, copper or aluminium, drawn', 0.005], ['Glass and plastics', 0.005], ['Cast iron, new', 0.2], ['Cast iron, old', 2.5],
+        ['Rubber hose', 0.02], ['Plywood', 0.06], ['Ceramic', 3], ['Brickwork, rendered', 3], ['Concrete', 5]];
+
+    /* ── hydrostatics ── */
+    /* force on a plane surface. o: shape (rect, circle, triup: point at the top, tridown: point at the bottom, trap: top b, bottom b2),
+       h depth of the top edge, a size down the slope (or d), b, b2, delta (angle from the vertical), dp (pressure above the surface
+       less that behind the plate), rho, g */
+    function plane(o) {
+        var a = o.a, b = o.b, S, ytop, ycg, I;
+        if (o.shape === 'circle') { S = Math.PI * a * a / 4; ycg = a / 2; I = Math.PI * Math.pow(a, 4) / 64; }
+        else if (o.shape === 'triup') { S = a * b / 2; ycg = 2 * a / 3; I = b * a * a * a / 36; }
+        else if (o.shape === 'tridown') { S = a * b / 2; ycg = a / 3; I = b * a * a * a / 36; }
+        else if (o.shape === 'trap') { var b1 = b, b2 = o.b2; S = (b1 + b2) / 2 * a; ycg = a - a * (2 * b1 + b2) / (3 * (b1 + b2)); I = a * a * a * (b1 * b1 + 4 * b1 * b2 + b2 * b2) / (36 * (b1 + b2)); }
+        else { S = a * b; ycg = a / 2; I = b * a * a * a / 12; }
+        var c = Math.cos(Math.min(o.delta, 90) * D2R), horiz = o.delta >= 89.9999;
+        var y0 = horiz ? null : o.h / c, yG = horiz ? null : y0 + ycg, hG = horiz ? o.h : yG * c;
+        var F = (o.dp + o.rho * o.g * hG) * S, yP, hP;
+        if (horiz) { yP = null; hP = o.h; }
+        else {
+            /* the moment about the centroid is ρ g cos δ I whatever the force; with no net force the pressures make a pure couple
+               and there is no centre of pressure */
+            var tiny = Math.abs(F) <= 1e-9 * (Math.abs(o.dp) + o.rho * o.g * (Math.abs(hG) + a)) * S;
+            yP = tiny ? null : (o.dp * S * yG + o.rho * o.g * c * (I + S * yG * yG)) / F; hP = tiny ? null : yP * c;
+        }
+        return { S: S, I: I, y0: y0, yG: yG, hG: hG, F: F, yP: yP, hP: hP, horiz: horiz, ycg: ycg, MG: horiz ? 0 : o.rho * o.g * c * I };
+    }
+    /* a tank with a free surface accelerating along its length. o: L, h0, H (height of the tank), acc, rho, g */
+    function accel(o) {
+        var t = o.acc / o.g, al = Math.atan(t), dh = o.L / 2 * t, r = { alpha: al / D2R, dh: dh }, x, hr;
+        if (dh <= o.h0) { r.hRear = o.h0 + dh; r.hFront = o.h0 - dh; r.dry = 0; }
+        else { x = Math.sqrt(2 * o.h0 * o.L / t); hr = x * t; r.hRear = hr; r.hFront = 0; r.dry = o.L - x; }
+        r.pRear = o.rho * o.g * r.hRear; r.pFront = o.rho * o.g * r.hFront;
+        r.spill = o.H > 0 && r.hRear > o.H;
+        r.Fx = o.rho * o.g * (r.hRear * r.hRear - r.hFront * r.hFront) / 2;   /* net push on the end walls, per metre of width */
+        return r;
+    }
+    /* a round tank turning about its axis. o: D, h0, H, n (rpm), r (radius for the results), rho, g */
+    function rotate(o) {
+        var R = o.D / 2, w = o.n * Math.PI / 30, dh = w * w * R * R / (4 * o.g), r = { w: w, dh: dh }, z0, r0 = 0;
+        if (dh <= o.h0) { z0 = o.h0 - dh; r.hWall = o.h0 + dh; }
+        else { r0 = Math.sqrt(Math.max(0, R * R - 2 * R * Math.sqrt(o.g * o.h0) / w)); z0 = 0; r.hWall = w * w * (R * R - r0 * r0) / (2 * o.g); }
+        r.r0 = r0; r.hCentre = z0;
+        function z(x) { return r0 > 0 ? (x <= r0 ? 0 : w * w * (x * x - r0 * r0) / (2 * o.g)) : z0 + w * w * x * x / (2 * o.g); }   /* the depth at x; dry only inside r0 */
+        r.z = z; r.zr = z(Math.min(o.r, R)); r.angle = Math.atan(w * w * Math.min(o.r, R) / o.g) / D2R;
+        r.pCentre = o.rho * o.g * r.hCentre; r.pWall = o.rho * o.g * r.hWall; r.pr = o.rho * o.g * r.zr;
+        r.spill = o.H > 0 && r.hWall > o.H;
+        /* the speed at which the liquid reaches the rim: with the centre still wet ω = √(4 g (H − h0)) ÷ R; once the centre is dry
+           (H > 2 h0) the volume π R² h0 = π g H² ÷ ω² gives ω = H ÷ R · √(g ÷ h0) */
+        r.nSpill = !(o.H > o.h0) ? 0 : (o.H <= 2 * o.h0 ? Math.sqrt(4 * o.g * (o.H - o.h0)) / R : o.H / R * Math.sqrt(o.g / o.h0)) * 30 / Math.PI;
+        return r;
+    }
+
+    /* ── openings ── */
+    var MURE = [[1, 0.671], [100, 0.671], [300, 0.69], [5000, 0.665], [10000, 0.65], [50000, 0.617], [100000, 0.609], [200000, 0.604], [300000, 0.6], [1e6, 0.595], [1e9, 0.59]];
+    function muRe(Re) { var t = MURE.map(function (q) { return [Math.log(q[0]), q[1]]; }); return lin(t, Math.log(Math.max(1, Re))); }
+    /* a small sharp-edged opening in the bottom or side of a tank. o: dp (pressure above the level less outside), h1, d1 (tank),
+       d2 (hole), alpha (contraction), phi (velocity), h2 (level to drain to), t0 (time open), rho, g, nu */
+    function small(o) {
+        var S1 = Math.PI * o.d1 * o.d1 / 4, S2 = Math.PI * o.d2 * o.d2 / 4, hp = o.dp / (o.rho * o.g), H = o.h1 + hp, r = { S1: S1, S2: S2, hp: hp };
+        r.ok = H > 0 && S2 < S1;
+        r.vt = r.ok ? Math.sqrt(2 * o.g * H / (1 - Math.pow(S2 / S1, 2))) : 0;
+        r.Re = r.vt * o.d2 / o.nu; r.muRe = muRe(r.Re);
+        r.mu = o.alpha * o.phi; r.v = o.phi * r.vt; r.Q = r.mu * S2 * r.vt;
+        /* the flow only runs outwards: with no head at the start (or no opening that works) the level stays where it is. Otherwise
+           it falls until the head is spent, at the hole or where the level balances the pressure outside, hStop, never below it */
+        r.hStop = r.ok ? Math.min(o.h1, Math.max(0, -hp)) : o.h1;
+        r.stops = r.ok && r.hStop > 0;                                   /* the flow stops with liquid still above the hole */
+        if (!r.ok) {
+            r.tFull = Infinity; r.t12 = o.h2 < o.h1 ? Infinity : 0; r.hT = o.h1; r.Vout = 0;
+            r.level = function () { return o.h1; };
+            return r;
+        }
+        var k = r.mu * S2 / S1 * Math.sqrt(2 * o.g / (1 - Math.pow(S2 / S1, 2)));   /* the level's own speed counted, as in the jet speed */
+        function tTo(h) { return Math.max(0, 2 / k * (Math.sqrt(Math.max(0, o.h1 + hp)) - Math.sqrt(Math.max(0, h + hp)))); }
+        r.tFull = tTo(r.hStop); r.t12 = o.h2 < o.h1 ? (o.h2 < r.hStop ? Infinity : tTo(o.h2)) : 0;   /* below hStop the flow has stopped */
+        r.level = function (t) { var q = Math.sqrt(Math.max(0, o.h1 + hp)) - k / 2 * Math.max(0, t); return Math.min(o.h1, Math.max(r.hStop, q > 0 ? q * q - hp : r.hStop)); };
+        r.hT = o.t0 >= r.tFull ? r.hStop : r.level(o.t0);
+        r.Vout = Math.min(o.h1 * S1, Math.max(0, (o.h1 - r.hT) * S1));
+        return r;
+    }
+    /* a large opening in a wall: rect or circle, upright or leaning back at delta from the vertical. o: h (top edge depth), a (or d),
+       b, delta, mu, g */
+    function large(o) {
+        var c = Math.cos(Math.min(o.delta, 89.99) * D2R), r = {};
+        if (o.shape === 'circle') {
+            var rr = o.a / 2, hG = o.h + rr * c, q = rr * c / hG;
+            r.hG = hG; r.k = 1 - q * q / 32 - 5 * Math.pow(q, 4) / 1024; r.S = Math.PI * rr * rr;
+            r.Q = o.mu * r.S * Math.sqrt(2 * o.g * hG) * r.k;
+        } else {
+            r.hG = o.h + o.a * c / 2; r.S = o.a * o.b;
+            r.Q = 2 / 3 * o.mu * o.b * Math.sqrt(2 * o.g) * (Math.pow(o.h + o.a * c, 1.5) - Math.pow(o.h, 1.5)) / c;
+        }
+        r.Qsmall = o.mu * r.S * Math.sqrt(2 * o.g * r.hG);   /* treating it as a small opening at its centre */
+        return r;
+    }
+
+    /* ── weirs ── */
+    /* Kindsvater and Carter as ISO 1438:2017 gives them (Formulas 5 to 13): Ce = a + c h/p and the width correction kb, by b ÷ B; kh = 0.001 m.
+       The 2017 edition has c = 0.083 at b/B = 1, the 1980 edition and the 1959 paper 0.075 */
+    var KC = [[0, 0.587, -0.0023, 0.0024], [0.2, 0.589, -0.0018, 0.0024], [0.4, 0.591, 0.0058, 0.0027], [0.5, 0.592, 0.010, 0.0032], [0.6, 0.593, 0.018, 0.0036],
+        [0.7, 0.594, 0.030, 0.0042], [0.8, 0.596, 0.045, 0.0042], [0.9, 0.598, 0.064, 0.0032], [1, 0.602, 0.083, -0.0009]];
+    var WEIRM = [['iso', 'ISO 1438, Kindsvater and Carter'], ['sia', 'Swiss engineers (SIA)'], ['bazin', 'Bazin'], ['frese', 'Frese'], ['hansen', 'Hansen']];
+    /* o: h, p, B, b, method, g */
+    function rectWeir(o) {
+        var bB = Math.min(1, o.b / o.B), hp = o.h / o.p, hh = o.h / (o.h + o.p), r = { bB: bB, hp: hp };
+        if (o.method === 'iso') {
+            var a = linCol(KC, bB, 1), c = linCol(KC, bB, 2), kb = linCol(KC, bB, 3);
+            r.Cd = a + c * hp; r.kb = kb; r.kh = 0.001; r.be = o.b + kb; r.he = o.h + 0.001;
+            r.Q = r.Cd * 2 / 3 * Math.sqrt(2 * o.g) * r.be * Math.pow(r.he, 1.5);
+            r.valid = { hp: hp <= 2.5, h: o.h >= 0.03, b: o.b >= 0.15, p: o.p >= 0.1, B: o.B >= o.b };
+        } else {
+            if (o.method === 'sia') { r.Cd = 0.615 * (1 + 1 / (1000 * o.h + 1.6)) * (1 + 0.5 * hh * hh); }
+            else if (o.method === 'bazin') { r.Cd = (0.6075 + 0.0045 / o.h) * (1 + 0.55 * hh * hh); }
+            else if (o.method === 'hansen') { r.Cd = 0.61706 / (1 - 0.35815 * Math.pow(o.h, 1.5)); }
+            else { r.Cd = (0.5755 + 0.017 / (o.h + 0.18) - 0.075 / (o.b + 1.2)) * (1 + (0.25 * bB * bB + 0.025 + 0.0375 / (hh * hh + 0.02)) * hh * hh); }
+            if (!(r.Cd > 0) || !isFinite(r.Cd)) { r.Cd = 0; }                  /* past its range a formula can give a coefficient below zero */
+            r.Q = 2 / 3 * r.Cd * o.b * Math.sqrt(2 * o.g) * Math.pow(o.h, 1.5);
+            r.valid = { B: o.B >= o.b, hp: hp <= 2.5, Cd: r.Cd >= 0.5 && r.Cd <= 0.9 };
+        }
+        return r;
+    }
+    /* a drowned weir: Villemonte's ratio to the free flow, with h2 the downstream level above the crest */
+    function drowned(h, h2, n) { return h2 <= 0 ? 1 : h2 >= h ? 0 : Math.pow(1 - Math.pow(h2 / h, n || 1.5), 0.385); }
+    /* a V-notch (ISO 1438, Kindsvater and Shen): Ce and kh by the angle */
+    var VN = [[20, 0.592, 0.0028], [30, 0.586, 0.0022], [40, 0.582, 0.0018], [50, 0.579, 0.0014], [60, 0.577, 0.0012], [70, 0.576, 0.00095], [80, 0.576, 0.0009], [90, 0.578, 0.00085], [100, 0.581, 0.00085]];
+    function vWeir(o) {
+        var Ce = linCol(VN, o.theta, 1), kh = linCol(VN, o.theta, 2), he = o.h + kh;
+        return { Cd: Ce, kh: kh, he: he, Q: Ce * 8 / 15 * Math.tan(o.theta / 2 * D2R) * Math.sqrt(2 * o.g) * Math.pow(he, 2.5), valid: { theta: o.theta >= 20 && o.theta <= 100, h: o.h >= 0.06 } };
+    }
+
+    /* ── pipes ── */
+    /* loss at the inlet from a tank: sharp, rounded (r ÷ d), chamfered (b ÷ d at an angle), pipe pushed in (t ÷ d, b ÷ d) */
+    var ROUND = [[0, 0.5], [0.02, 0.36], [0.04, 0.28], [0.06, 0.2], [0.08, 0.14], [0.1, 0.1], [0.12, 0.08], [0.14, 0.06], [0.16, 0.05], [0.18, 0.04], [0.2, 0.025], [0.22, 0.02], [0.3, 0.018]];
+    function inletZeta(kind, x) {
+        if (kind === 'round') { return lin(ROUND, x); }
+        if (kind === 'chamfer') { var q = Math.min(1, x / 0.1); return 0.5 - 0.3 * q; }      /* a 45° chamfer to about 0.1 d brings 0.5 down to about 0.2 */
+        if (kind === 'reentrant') { return 0.8; }
+        return 0.5;
+    }
+    /* a bend: radius R, angle phi; for the friction-free part (Weisbach's formula) */
+    function bendZeta(d, R, phi) { return (0.131 + 0.16 * Math.pow(d / R, 3.5)) * phi / 90; }
+    /* a change of size, from area S1 to S2 with a cone of total angle th; the loss is given for the velocity in S2 */
+    function changeZeta(S1, S2, th) {
+        if (Math.abs(S1 - S2) < 1e-12) { return 0; }
+        var t = Math.min(180, Math.max(0.1, th)) * D2R, s = Math.sin(t / 2);
+        if (S2 < S1) { var b2 = S2 / S1; return t <= Math.PI / 4 ? 0.8 * s * (1 - b2) : 0.5 * (1 - b2) * Math.sqrt(s); }   /* contraction, Crane TP-410 */
+        var be = S1 / S2, Kup = t <= Math.PI / 4 ? 2.6 * s * Math.pow(1 - be, 2) : Math.pow(1 - be, 2);             /* expansion, for the upstream velocity */
+        return Kup * Math.pow(S2 / S1, 2);
+    }
+    /* a pipe from a tank with an outlet nozzle or diffuser. o: H (level above the outlet), dp, d, L, k, method, ReCr, zi, zbv,
+       noz (true when there is one), d2, L2, rho, g, nu */
+    /* the outlet speed that uses up the head: f(v) = (loss sum at v) v² ÷ 2g − E rises with v, with an upward jump where a pipe's
+       flow turns from laminar to turbulent. Found by halving the interval, so it always ends on a speed that the friction model
+       gives back; when the head falls inside the jump the flow sits at the critical Reynolds number */
+    function outletSpeed(sumAt, E, g) {
+        var f = function (v) { return sumAt(v) * v * v / (2 * g) - E; }, lo = 0, hi = 1, k;
+        for (k = 0; k < 200 && f(hi) < 0; k++) { hi *= 2; }
+        for (k = 0; k < 200; k++) { var m = (lo + hi) / 2; if (f(m) < 0) { lo = m; } else { hi = m; } if (hi - lo <= 1e-14 * hi) { break; } }
+        return { v: (lo + hi) / 2, lo: lo, hi: hi };
+    }
+    function nozzlePipe(o) {
+        var S = Math.PI * o.d * o.d / 4, d2 = o.noz ? o.d2 : o.d, S2 = Math.PI * d2 * d2 / 4, L2 = o.noz ? o.L2 : 0, Lp = o.L - L2;
+        var E = o.H + o.dp / (o.rho * o.g), r = { S: S, S2: S2, E: E };
+        if (o.noz && !(L2 > 0 && L2 <= o.L)) { r.err = 'The cone is part of the pipe, so it cannot be longer than the whole pipe: shorten the cone or lengthen the pipe.'; r.badL2 = true; return r; }
+        if (!(E > 0)) { r.err = 'The level and the pressures give no head to drive the flow: raise the level or the pressure above it.'; return r; }
+        var delta = o.noz && L2 > 0 ? 2 * Math.atan(Math.abs(o.d - d2) / 2 / L2) : 0;
+        var lam = 0.02, lamN = 0, zo = 0, zf = 0, cone = o.noz && L2 > 0;
+        /* the cone: friction worked along it with the bore, speed and friction factor at each point, as a loss on the outlet speed
+           (∫ λ ÷ d (S2 ÷ S(x))² dx), so a cone of the pipe's own bore is simply more pipe; a diffuser adds the loss of its widening
+           (S2 ÷ S − 1)² sin δ, which falls to nothing as the bores come together */
+        var zw = cone && d2 > o.d ? Math.pow(S2 / S - 1, 2) * Math.sin(Math.min(delta, Math.PI / 2)) : 0;
+        function coneFriction(vo) {
+            var n = 32, h = L2 / n, sum = 0, lsum = 0, wsum = 0;
+            for (var i = 0; i <= n; i++) {
+                var dx = o.d + (d2 - o.d) * i / n, w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2, la = lambda(vo * d2 * d2 / (dx * o.nu), o.k, dx, o.ReCr, o.method);
+                sum += w * la / dx * Math.pow(d2 / dx, 4); lsum += w * la; wsum += w;
+            }
+            lamN = lsum / wsum;                                        /* the mean friction factor along the cone, for the table */
+            return sum * h / 3;
+        }
+        function sumAt(v) {
+            lam = lambda(v * S2 / S * o.d / o.nu, o.k, o.d, o.ReCr, o.method);
+            zf = cone ? coneFriction(v) : 0; zo = zf + zw;
+            return (o.zi + lam * Lp / o.d + o.zbv) * Math.pow(S2 / S, 2) + zo + 1;
+        }
+        var sol = outletSpeed(sumAt, E, o.g), vo = sol.v;
+        sumAt(vo);
+        var need = 2 * o.g * E / (vo * vo), have = (o.zi + lam * Lp / o.d + o.zbv) * Math.pow(S2 / S, 2) + zo + 1;
+        if (Math.abs(have - need) > 1e-6 * need) {                     /* inside a laminar–turbulent jump: the friction that balances */
+            r.transition = true;
+            var pipeAtJump = !cone || Math.abs(vo * S2 / S * o.d / o.nu - o.ReCr) <= Math.abs(vo * d2 * d2 / (Math.min(o.d, d2) * o.nu) - o.ReCr);
+            if (pipeAtJump && Lp > 0) { lam = Math.max(0, (need - zo - 1) / Math.pow(S2 / S, 2) - o.zi - o.zbv) * o.d / Lp; }
+            else if (cone) {
+                var zNew = Math.max(0, need - 1 - (o.zi + lam * Lp / o.d + o.zbv) * Math.pow(S2 / S, 2));
+                if (zf > 0) { lamN *= Math.max(0, zNew - zw) / zf; } zo = zNew; zf = Math.max(0, zNew - zw);
+            }
+        }
+        r.vo = vo; r.v1 = vo * S2 / S; r.Re = r.v1 * o.d / o.nu; r.lam = lam; r.zo = zo; r.zf = zf; r.zw = zw; r.lamN = lamN; r.Lp = Lp; r.delta = delta / D2R; r.laminar = r.Re < o.ReCr;
+        r.hzPipe = (o.zi + lam * Lp / o.d + o.zbv) * r.v1 * r.v1 / (2 * o.g); r.hzNoz = zo * vo * vo / (2 * o.g); r.hz = r.hzPipe + r.hzNoz;
+        r.hzIn = o.zi * r.v1 * r.v1 / (2 * o.g); r.hzFr = lam * Lp / o.d * r.v1 * r.v1 / (2 * o.g); r.hzBV = o.zbv * r.v1 * r.v1 / (2 * o.g);
+        r.Q = vo * S2; r.eta = (E - r.hz) / E;
+        r.Pp = r.Q * o.dp; r.Ph = r.Q * o.rho * o.g * o.H; r.Pin = r.Q * o.rho * o.g * E; r.Po = o.rho * r.Q * vo * vo / 2; r.Pz = r.Pin - r.Po;
+        return r;
+    }
+    /* a line of pipes in series from a tank. o: H, dp, v0 (speed of the level), ReCr, method, parts [{L, d, rise, z (local losses),
+       k, th (cone angle into this part)}], zi (inlet), rho, g, nu */
+    function pipeline(o) {
+        var P = o.parts, n = P.length, S = P.map(function (p) { return Math.PI * p.d * p.d / 4; }), So = S[n - 1];
+        var E = o.v0 * o.v0 / (2 * o.g) + o.dp / (o.rho * o.g) + o.H, r = { E: E };
+        if (!(E > 0)) { r.err = 'The level and the pressures give no head to drive the flow: raise the level or the pressure above it.'; return r; }
+        var zt = P.map(function (p, i) { return i === 0 ? o.zi : changeZeta(S[i - 1], S[i], p.th); });
+        var lam = P.map(function () { return 0.02; });
+        function sumAt(vo) {
+            var sum = 1;
+            for (var i = 0; i < n; i++) {
+                var v = vo * So / S[i];
+                lam[i] = lambda(v * P[i].d / o.nu, P[i].k, P[i].d, o.ReCr, o.method);
+                sum += (zt[i] + P[i].z + lam[i] * P[i].L / P[i].d) * Math.pow(So / S[i], 2);
+            }
+            return sum;
+        }
+        var vo = outletSpeed(sumAt, E, o.g).v, have = sumAt(vo), need = 2 * o.g * E / (vo * vo);
+        if (Math.abs(have - need) > 1e-6 * need) {
+            /* the head falls inside a laminar–turbulent jump: the pipes at the critical Reynolds number take the friction that
+               balances it, between their laminar and turbulent values */
+            r.transition = true;
+            var at = [], gap = Infinity;
+            P.forEach(function (p, i) { gap = Math.min(gap, Math.abs(vo * So / S[i] * p.d / o.nu - o.ReCr)); });
+            P.forEach(function (p, i) { if (Math.abs(vo * So / S[i] * p.d / o.nu - o.ReCr) <= gap * (1 + 1e-6) + 1e-9) { at.push(i); } });
+            var wsum = 0; at.forEach(function (i) { wsum += P[i].L / P[i].d * Math.pow(So / S[i], 2); });
+            var dl = wsum > 0 ? (need - have) / wsum : 0;
+            at.forEach(function (i) { lam[i] = Math.max(0, lam[i] + dl); });
+        }
+        r.vo = vo; r.Q = vo * So;
+        /* the heights of each part from the outlet back */
+        var zEnd = [], zz = 0;
+        for (var j = n - 1; j >= 0; j--) { zEnd[j] = zz; zz -= P[j].rise; }
+        var x = 0, Eh = E, rows = [], line = [];
+        for (var k = 0; k < n; k++) {
+            var vk = r.Q / S[k], hv = vk * vk / (2 * o.g), z1 = zEnd[k] - P[k].rise, z2 = zEnd[k];
+            var hIn = (zt[k] + P[k].z) * hv, hF = lam[k] * P[k].L / P[k].d * hv;
+            line.push({ x: x, E: Eh, p: o.p2 + o.rho * o.g * (Eh - hv - z1 - 0), z: z1, pre: true });
+            Eh -= hIn;
+            var pS = o.p2 + o.rho * o.g * (Eh - hv - z1);
+            line.push({ x: x, E: Eh, p: pS, z: z1 });
+            Eh -= hF; x += P[k].L;
+            var pE = o.p2 + o.rho * o.g * (Eh - hv - z2);
+            line.push({ x: x, E: Eh, p: pE, z: z2 });
+            rows.push({ v: vk, Re: vk * P[k].d / o.nu, lam: lam[k], zt: zt[k], hIn: hIn, hF: hF, pS: pS, pE: pE, z1: z1, z2: z2, S: S[k] });
+        }
+        r.rows = rows; r.line = line; r.hz = rows.reduce(function (s, q) { return s + q.hIn + q.hF; }, 0);
+        r.eta = (E - r.hz) / E; r.pMin = Math.min.apply(null, line.map(function (q) { return q.p; }));
+        r.Pin = r.Q * o.rho * o.g * E; r.Po = o.rho * r.Q * vo * vo / 2; r.Pz = r.Pin - r.Po; r.Pp = r.Q * o.dp; r.Ph = r.Q * o.rho * o.g * o.H; r.Pv = o.rho * r.Q * o.v0 * o.v0 / 2;
+        return r;
+    }
+    /* ── water hammer. o: E (pipe), nu (its Poisson's ratio), d, t, L, v1, v2, tc, K, rho, p0 (pressure in the pipe before) ── */
+    var PIPEMAT = [['Steel', 206, 0.3], ['Cast iron, ordinary', 60, 0.26], ['Cast iron, good grade', 120, 0.26], ['Aluminium', 70, 0.33], ['Copper', 117, 0.34], ['Ductile iron', 169, 0.28], ['Concrete', 30, 0.2], ['PVC', 3, 0.4], ['Polyethylene, HDPE', 0.9, 0.46]];
+    function hammer(o) {
+        var r = {}, Dout = o.d + 2 * o.t;
+        r.a0 = Math.sqrt(o.K / o.rho);
+        r.thin = o.t / o.d <= 0.1;
+        /* an elastic wall free to stretch along its length (Lamé, as Wylie and Streeter give it): c tends to 1 for a thin wall */
+        var nu = isFinite(o.nu) ? o.nu : 0.3;
+        r.c = 2 * (o.t / o.d) * (1 + nu) + o.d / (o.d + o.t);
+        r.a = r.a0 / Math.sqrt(1 + (o.K / o.E) * (o.d / o.t) * r.c);
+        r.dv = o.v1 - o.v2;
+        r.T = 2 * o.L / r.a; r.T0 = 2 * o.L / r.a0;
+        r.sudden = o.tc <= r.T;
+        r.dp = r.sudden ? o.rho * r.a * r.dv : 2 * o.rho * o.L * r.dv / o.tc;
+        r.dpRigid = o.tc <= r.T0 ? o.rho * r.a0 * r.dv : 2 * o.rho * o.L * r.dv / o.tc;
+        r.dpJ = o.rho * r.a * r.dv;
+        r.p = o.p0 + r.dp;
+        /* the stresses at the bore: thin wall p d ÷ 2t and p d ÷ 4t, thick wall by Lamé (closed ends) */
+        if (r.thin) { r.sl = r.p * o.d / (4 * o.t); r.sc = r.p * o.d / (2 * o.t); }
+        else { var ri2 = o.d * o.d / 4, ro2 = Dout * Dout / 4; r.sc = r.p * (ro2 + ri2) / (ro2 - ri2); r.sl = r.p * ri2 / (ro2 - ri2); }
+        var m = o.rho * Math.PI * o.d * o.d / 4 * o.L;
+        r.Ek = 0.5 * m * (o.v1 * o.v1 - o.v2 * o.v2);                   /* the kinetic energy taken out of the liquid */
+        r.Ew = 0.5 * m * r.dv * r.dv;                                     /* the energy the full surge stores in the liquid and the wall */
+        return r;
+    }
+    window.FLUID = { FLUIDS: FLUIDS, props: props, LAMBDA: LAMBDA, lambda: lambda, ROUGH: ROUGH, plane: plane, accel: accel, rotate: rotate, muRe: muRe, small: small, large: large,
+        KC: KC, WEIRM: WEIRM, rectWeir: rectWeir, drowned: drowned, vWeir: vWeir, inletZeta: inletZeta, bendZeta: bendZeta, changeZeta: changeZeta, nozzlePipe: nozzlePipe,
+        pipeline: pipeline, PIPEMAT: PIPEMAT, hammer: hammer };
+})();

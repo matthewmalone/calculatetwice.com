@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axial Plain Bearing Calculator – Calculate Twice</title>
+    <meta name="description" content="Hydrodynamic thrust bearings with tilting pads to ISO 12130 or taper-land pads to ISO 12131: minimum film, friction power, temperature, oil flow.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/axial-plain-bearing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Axial Plain Bearing Calculator – Calculate Twice">
+    <meta property="og:description" content="Hydrodynamic thrust bearings with tilting pads to ISO 12130 or taper-land pads to ISO 12131: minimum film, friction power, temperature, oil flow.">
+    <meta property="og:url" content="https://www.calculatetwice.com/axial-plain-bearing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Axial Plain Bearing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Hydrodynamic thrust bearings with tilting pads to ISO 12130 or taper-land pads to ISO 12131: minimum film, friction power, temperature, oil flow.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/axial-plain-bearing.html#app", "name": "Axial Plain Bearing", "url": "https://www.calculatetwice.com/axial-plain-bearing.html", "description": "Hydrodynamic thrust bearings with tilting pads to ISO 12130 or taper-land pads to ISO 12131: minimum film, friction power, temperature, oil flow.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Axial Plain Bearing", "item": "https://www.calculatetwice.com/axial-plain-bearing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#axial-plain-bearing">Axial Plain Bearing</a>
+        <a href="#load">Load and Speed</a>
+        <a href="#bearing">Bearing</a>
+        <a href="#oil">Oil</a>
+        <a href="#cooling">Cooling</a>
+        <a href="#limits">Limits</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="axial-plain-bearing">
+        <h1 class="mb-3">Axial Plain Bearing</h1>
+        <p>Design or check a hydrodynamic thrust bearing in steady running, with tilting pads to ISO 12130 or fixed taper-land pads to ISO 12131. Give the load, speed, pad sizes, oil and cooling, and see the minimum film thickness, the friction, the bearing temperature, the oil flow, and whether the film stays clear of mixed friction and turbulence.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The thrust bearing calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Axial plain bearing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#bearing" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="topFig"></figure>
+                <figure class="mb-0" id="cutFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="pbNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load and Speed</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inF">Axial load on the bearing, F</label>
+            <div class="input-group"><input type="number" class="form-control" id="inF" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inFst">Load while it starts and stops, Fst<span class="calc-hint">Zero if it starts unloaded. A load at standstill rubs the pads until the film forms and calls for a thicker minimum film</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inFst" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Speed of the collar, n</label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Speeds</span>
+            <span class="small" id="speedOut"></span>
+        </div>
+    </section>
+
+    <section id="bearing">
+        <h2 class="border-top pt-4 mt-5">Bearing</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="typeLabel">Pads<span class="calc-hint">Tilting pads set their own wedge and suit changing loads and speeds. Fixed pads are simpler and carry the load in one direction of turning</span></span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="typeLabel">
+                <input type="radio" class="btn-check" name="ptype" id="typeTilt" autocomplete="off"><label class="btn btn-outline-secondary" for="typeTilt">Tilting, on pivots</label>
+                <input type="radio" class="btn-check" name="ptype" id="typeFixed" autocomplete="off"><label class="btn btn-outline-secondary" for="typeFixed">Fixed, with a taper</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inDi">Inside and outside diameter of the pads, Di and Do<span class="calc-hint" id="dHint"></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inDi" min="0" step="any" inputmode="decimal" aria-label="Inside diameter of the pads, Di"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inDo" min="0" step="any" inputmode="decimal" aria-label="Outside diameter of the pads, Do"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inL">Length of a pad on the mean circle, L, and number of pads, Z<span class="calc-hint" id="lHint"></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inL" min="0" step="any" inputmode="decimal" aria-label="Length of a pad, L"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inZ" min="1" step="1" inputmode="numeric" aria-label="Number of pads, Z"><span class="input-group-text">pads</span></div></div>
+        </div>
+        <div class="calc-row" id="aFRow">
+            <label for="inAF">Pivot from the leading edge, aF ÷ L<span class="calc-hint" id="aFHint"></span></label>
+            <input type="number" class="form-control" id="inAF" min="0.5" max="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="taperRow">
+            <label for="inCw">Depth of the taper, Cwed, and its length, Lw<span class="calc-hint" id="cwHint"></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inCw" min="0" step="any" inputmode="decimal" aria-label="Depth of the taper, Cwed"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inLw" min="0" step="any" inputmode="decimal" aria-label="Length of the taper, Lw"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inMat">Lining of the pads<span class="calc-hint">Sets the allowed specific load plim</span></label>
+            <select class="form-select" id="inMat"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The pads</span>
+            <span class="small" id="padOut"></span>
+        </div>
+    </section>
+
+    <section id="oil">
+        <h2 class="border-top pt-4 mt-5">Oil</h2>
+        <div class="calc-row">
+            <label for="inLm">Oil given by</label>
+            <select class="form-select" id="inLm"><option value="iso">ISO viscosity grade and index</option><option value="list">A common oil</option><option value="own">Its viscosity at two temperatures</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="isoRow">
+            <label for="inVG">ISO VG grade, and viscosity index<span class="calc-hint">The grade is the viscosity at 40 °C in mm²/s. A higher index thins less with heat</span></label>
+            <div class="cm-grid"><select class="form-select" id="inVG" aria-label="ISO viscosity grade"></select><select class="form-select" id="inVI" aria-label="Viscosity index"><option value="0">VI 0</option><option value="50">VI 50</option><option value="95">VI 95</option></select></div>
+        </div>
+        <div class="calc-row wd-sub" id="listRow">
+            <label for="inLub">Oil</label>
+            <select class="form-select" id="inLub"></select>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow1">
+            <label for="inT1">First point: temperature and dynamic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inT1" step="any" inputmode="decimal" aria-label="Temperature at the first point"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inE1" min="0" step="any" inputmode="decimal" aria-label="Dynamic viscosity at the first point"><span class="input-group-text" data-vu="1">Pa·s</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow2">
+            <label for="inT2">Second point: temperature and dynamic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inT2" step="any" inputmode="decimal" aria-label="Temperature at the second point"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inE2" min="0" step="any" inputmode="decimal" aria-label="Dynamic viscosity at the second point"><span class="input-group-text" data-vu="1">Pa·s</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRho">Density at 20 °C, and its change with temperature<span class="calc-hint" id="betaHint">The second box takes the usual value for this density</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRho" min="0" step="any" inputmode="decimal" aria-label="Density at 20 °C"><span class="input-group-text" data-unit="dens">kg/m³</span></div><div class="input-group"><input type="number" class="form-control" id="inBeta" min="0" step="any" inputmode="decimal" aria-label="Thermal expansion of the oil, β"><span class="input-group-text">×10⁻³/K</span></div></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The oil</span>
+            <span class="small" id="oilOut"></span>
+        </div>
+    </section>
+
+    <section id="cooling">
+        <h2 class="border-top pt-4 mt-5">Cooling</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="coolLabel">Heat carried away by</span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="coolLabel">
+                <input type="radio" class="btn-check" name="cool" id="coolConv" autocomplete="off"><label class="btn btn-outline-secondary" for="coolConv">The housing, to the air</label>
+                <input type="radio" class="btn-check" name="cool" id="coolOil" autocomplete="off"><label class="btn btn-outline-secondary" for="coolOil">The oil flowing through</label>
+            </div>
+        </div>
+        <div id="convRows">
+            <div class="calc-row">
+                <label for="inTamb">Temperature of the air around</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTamb" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inMount">Bearing housing<span class="calc-hint">Sets the area that gives off the heat</span></label>
+                <select class="form-select" id="inMount"><option value="cyl">A round housing of its own</option><option value="mach">Built into the machine</option></select>
+            </div>
+            <div class="calc-row wd-sub" id="houseRow">
+                <label for="inDH">Outside diameter of the housing, DH, and its length, BH</label>
+                <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inDH" min="0" step="any" inputmode="decimal" aria-label="Outside diameter of the housing, DH"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inBH" min="0" step="any" inputmode="decimal" aria-label="Length of the housing, BH"><span class="input-group-text" data-unit="len">mm</span></div></div>
+            </div>
+            <div class="calc-row">
+                <label for="inA">Heat-emitting area<span class="calc-hint" id="aHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inA" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-au="1">m²</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inW">Speed of the air past the housing<span class="calc-hint">Still air about 0.5 m/s near a running machine</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inW" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inKA">Heat transfer coefficient, kA<span class="calc-hint" id="kaHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inKA" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-hu="1">W/(m²·K)</span></div>
+            </div>
+        </div>
+        <div id="oilRows">
+            <div class="calc-row">
+                <label for="inTen">Oil temperature at the inlet</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTen" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inTex">Oil temperature at the outlet, aimed for<span class="calc-hint">Sets the oil you feed: the friction heat warms it from the inlet to this. Usually 10 to 20 °C above the inlet</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inTex" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inM">Mixing factor, M<span class="calc-hint">How much of the fresh feed oil reaches each gap, against hot oil carried over from the pad before. About 0.5 usual, up to 0.8 with good feed between the pads</span></label>
+                <input type="number" class="form-control" id="inM" min="0" max="1" step="any" inputmode="decimal">
+            </div>
+        </div>
+    </section>
+
+    <section id="limits">
+        <h2 class="border-top pt-4 mt-5">Limits</h2>
+        <div class="calc-row">
+            <label for="inPlim">Allowed specific load, plim<span class="calc-hint" id="plimHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inPlim" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRz">Peak-to-valley height of the collar face, Rz<span class="calc-hint">A ground collar about 1.6 to 4 µm, a lapped one under 1 µm</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inRz" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um">µm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inHl">Minimum allowed film thickness, hlim<span class="calc-hint" id="hlHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inHl" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um">µm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inTlim">Highest allowed bearing temperature<span class="calc-hint" id="tlimHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inTlim" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="checkTable"></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The collar turning over each pad drags oil into a gap that narrows along the pad, which builds a pressure that carries the load. A tilting pad finds its own slope from where its pivot sits. A fixed pad has the slope machined into it as a shallow taper, followed by a flat land.</li>
+            <li>The pads are taken as Z flat sectors of width B = (Do − Di) ÷ 2 and length L on the mean diameter, sliding at U = π D n. The specific load is F ÷ (B L Z).</li>
+            <li>For each pad, the relative film h = hmin ÷ Cwed, the ratio of the minimum film to the wedge depth, sets the load the pad carries, F* = F Cwed² ÷ (U η L² B Z), its friction f* and the oil flows at the inlet and the sides, Q1* and Q3*. The page uses the closed forms of ISO 12130-2 for tilting pads and ISO 12131-2 for fixed pads, fitted to the numerical solution of Reynolds' equation over each pad.</li>
+            <li>On a tilting pad, the pivot position fixes h. The minimum film then follows from the load, hmin = √(F* U η L² B Z ÷ F). On a fixed pad, the taper depth is given, and the page finds the h at which the pads carry the load.</li>
+            <li>The friction power Pf = f* U² η B L Z ÷ Cwed turns into heat. Cooled by the housing, the bearing settles where Pf equals kA A (T − Tair). Cooled by the oil, each gap takes in a mix of fresh oil and hot oil from the pad before, warms along the pad and leaves at the bearing temperature. The oil to feed carries the heat away between the inlet and the outlet temperature aimed for. The page solves either balance exactly, the viscosity following the Walther line of ASTM D341 through two points.</li>
+            <li>The film must stay thicker than hlim, from the collar's roughness, the size of the bearing and the load at start. The bearing must stay cooler than its limit and the specific load below plim. The Reynolds number ρ U hmin ÷ η must stay below 600, past which the film turns turbulent. Fixed pads work best with hmin ÷ Cwed from 0.2 to 2.</li>
+            <li>The results are for steady running with a full film, rigid parts and one temperature for the whole film. Bending and heat distortion of the pads or the collar, uneven loading of the pads, and starting and stopping are left out, so keep a margin on the minimum film and the temperature, and check a bearing that matters against the maker's data.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Pad characteristics from ISO 12130-2 for tilting pads and ISO 12131-2 for fixed pads. Limits for film thickness, specific load and temperature from part 3 of each.</li>
+            <li>Oil viscosity from ISO 3448 for the grades and indexes, the Walther line of ASTM D341, and typical values for common oils by type and grade.</li>
+            <li>Lining materials and the usual formulas for heat transfer from the bearing housing, from the machine design literature on plain bearings (DIN 31653 and DIN 31654).</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm and loads in N unless the list says otherwise. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Oil</h3>
+<dl class="eq-list">
+<dt>Viscosity line</dt><dd><span class="eq"><span class="eq-fn">log</span> <span class="eq-fn">log</span>(<var>ν</var> + 0.7) = <var>A</var> − <var>B</var> <span class="eq-fn">log</span> <var>T</var></span><span class="eq-note">Walther, ASTM D341, through two known points, <span class="eq"><var>T</var></span> in K</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>mm²/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Constant of the line</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Slope of the line</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Density and dynamic viscosity</dt><dd><span class="eq"><span class="eq-one"><var>ρ</var> = <span class="eq-fr"><span><var>ρ</var><sub>20</sub></span><span>1 + (<var>t</var> − 20)<var>β</var>/1000</span></span></span><span class="eq-one"><var>η</var> = 10<sup>−6</sup><var>ρ</var> <var>ν</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the oil</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Expansion of the oil</td><td>10⁻³/K</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>mm²/s</td></tr></tbody></table></dd>
+<dt>Specific heat</dt><dd><span class="eq"><var>c</var><sub>p</sub> = 4.588<var>t</var> − 0.005024<var>ρ</var><span class="eq-ss"><sup>2</sup><sub>20</sub></span> + 7.115<var>ρ</var><sub>20</sub> − 619.646</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat of the oil</td><td>J/(kg K)</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Pads</h3>
+<dl class="eq-list">
+<dt>Size and speed</dt><dd><span class="eq"><span class="eq-one"><var>B</var> = <span class="eq-fr"><span><var>D</var><sub>o</sub> − <var>D</var><sub>i</sub></span><span>2</span></span></span><span class="eq-one"><var>D</var><sub>m</sub> = <span class="eq-fr"><span><var>D</var><sub>i</sub> + <var>D</var><sub>o</sub></span><span>2</span></span></span><span class="eq-one"><var>U</var> = <span class="eq-fr"><span>π <var>D</var><sub>m</sub> <var>n</var></span><span>60000</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>o</sub></span></th><td>Outside diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>i</sub></span></th><td>Inside diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>m</sub></span></th><td>Mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Sliding speed at the mean diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Specific load</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span><var>F</var></span><span><var>B</var> <var>L</var> <var>Z</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Specific load</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of a pad at the mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Number of pads</td><td>–</td></tr></tbody></table></dd>
+<dt>Load number</dt><dd><span class="eq"><var>F</var><sup>*</sup> = <span class="eq-fr"><span><var>F</var> <var>h</var><sup>2</sup></span><span><var>U</var> <var>η</var> <var>L</var><sup>2</sup> <var>B</var> <var>Z</var></span></span></span><span class="eq-note">With <span class="eq"><var>h</var> = <var>C</var><sub>w</sub></span> for fixed taper-land pads, <span class="eq"><var>h</var> = <var>h</var><sub>min</sub></span> for tilting pads, sizes in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sup>*</sup></span></th><td>Load number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Film or taper depth</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Sliding speed at the mean diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of a pad at the mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Number of pads</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>w</sub></span></th><td>Depth of the taper</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Tilting Pads, ISO 12130-2</h3>
+<dl class="eq-list">
+<dt>Relative film from the pivot</dt><dd><span class="eq"><var>h</var><sup>*</sup> = <span class="eq-fr"><span>2(<var>K</var><sub>C</sub> + <var>K</var><sub>D</sub>/<var>b</var>)</span><span><span class="eq-fn">ln</span><span class="eq-fr"><span><var>K</var><sub>A</sub> + <var>K</var><sub>B</sub>/<var>b</var> + <var>a</var><sub>F</sub> − 0.5</span><span><var>K</var><sub>A</sub> + <var>K</var><sub>B</sub>/<var>b</var> − <var>a</var><sub>F</sub> + 0.5</span></span></span></span></span><span class="eq-note"><span class="eq"><var>b</var> = <var>B</var>/<var>L</var></span>, <span class="eq"><var>a</var><sub>F</sub></span> the pivot from the leading edge as a share of <span class="eq"><var>L</var></span>, <span class="eq"><var>K</var><sub>A</sub></span> to <span class="eq"><var>K</var><sub>D</sub></span> constants of the fit</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sup>*</sup></span></th><td>Relative film</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>C</sub></span></th><td>Constant of the fit</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>D</sub></span></th><td>Constant of the fit</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Shape of the pad, B/L</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>A</sub></span></th><td>Constant of the fit</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>B</sub></span></th><td>Constant of the fit</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>F</sub></span></th><td>Pivot position as a share of the pad length</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of a pad at the mean diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Least film</dt><dd><span class="eq"><var>h</var><sub>min</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>F</var><sup>*</sup>(<var>h</var><sup>*</sup>, <var>b</var>)<var>U</var> <var>η</var> <var>L</var><sup>2</sup> <var>B</var> <var>Z</var></span><span><var>F</var></span></span></span></span></span><span class="eq-note"><span class="eq"><var>F</var><sup>*</sup></span> the closed form of ISO 12130-2</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sup>*</sup></span></th><td>Load number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sup>*</sup></span></th><td>Relative film</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Shape of the pad, B/L</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Sliding speed at the mean diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of a pad at the mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Number of pads</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Axial load</td><td>N</td></tr></tbody></table></dd>
+<dt>Friction power</dt><dd><span class="eq"><var>P</var><sub>f</sub> = <var>f</var><sup>*</sup><span class="eq-fr"><span><var>U</var><sup>2</sup> <var>η</var> <var>B</var> <var>L</var> <var>Z</var></span><span><var>h</var><sub>min</sub></span></span></span><span class="eq-note"><span class="eq"><var>f</var><sup>*</sup></span> the closed form of ISO 12130-2</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sup>*</sup></span></th><td>Friction number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Sliding speed at the mean diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of a pad at the mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Number of pads</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Fixed Taper-Land Pads, ISO 12131-2</h3>
+<dl class="eq-list">
+<dt>Relative film</dt><dd><span class="eq-say"><span class="eq"><var>h</var><sup>*</sup> = <var>h</var><sub>min</sub>/<var>C</var><sub>w</sub></span> found by halving so that <span class="eq"><var>F</var><sup>*</sup>(<var>w</var>, <var>h</var><sup>*</sup>, <var>b</var>)</span> of ISO 12131-2 equals the load number, <span class="eq"><var>w</var> = <var>L</var><sub>w</sub>/<var>L</var></span> the share of the pad in the taper</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sup>*</sup></span></th><td>Relative film</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>w</sub></span></th><td>Depth of the taper</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sup>*</sup></span></th><td>Load number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Share of the pad in the taper</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Shape of the pad, B/L</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>w</sub></span></th><td>Length of the taper</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of a pad at the mean diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Least film and friction</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>min</sub> = <var>h</var><sup>*</sup> <var>C</var><sub>w</sub></span><span class="eq-one"><var>P</var><sub>f</sub> = <var>f</var><sup>*</sup><span class="eq-fr"><span><var>U</var><sup>2</sup> <var>η</var> <var>B</var> <var>L</var> <var>Z</var></span><span><var>C</var><sub>w</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sup>*</sup></span></th><td>Relative film</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>w</sub></span></th><td>Depth of the taper</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sup>*</sup></span></th><td>Friction number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Sliding speed at the mean diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of a pad at the mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Number of pads</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Flows and Heat</h3>
+<dl class="eq-list">
+<dt>Flows</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>0</sub> = <var>B</var> <var>h</var><sub>min</sub> <var>U</var> <var>Z</var></span><span class="eq-one"><var>Q</var><sub>1</sub> = <var>Q</var><span class="eq-ss"><sup>*</sup><sub>1</sub></span> <var>Q</var><sub>0</sub></span><span class="eq-one"><var>Q</var><sub>3</sub> = <var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span> <var>Q</var><sub>0</sub></span></span><span class="eq-note">Into the gap and out at its sides, <span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>1</sub></span></span> and <span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span></span> the closed forms</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>0</sub></span></th><td>Reference flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Radial width of a pad</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Sliding speed at the mean diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Number of pads</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>1</sub></span></th><td>Flow into the gap</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>1</sub></span></span></th><td>Specific inflow</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>3</sub></span></th><td>Flow out at the sides</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span></span></th><td>Specific side flow</td><td>–</td></tr></tbody></table></dd>
+<dt>Cooled by the oil</dt><dd><span class="eq"><span class="eq-one"><var>Q</var> = <span class="eq-fr"><span><var>P</var><sub>f</sub></span><span><var>ρ</var> <var>c</var><sub>p</sub>(<var>T</var><sub>ex</sub> − <var>T</var><sub>en</sub>)</span></span></span><span class="eq-one">Δ<var>T</var><sub>2</sub> = <span class="eq-fr"><span><var>P</var><sub>f</sub></span><span><var>ρ</var> <var>c</var><sub>p</sub> <var>Q</var><sub>0</sub>(<var>Q</var><span class="eq-ss"><sup>*</sup><sub>1</sub></span> − <var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span>/2)</span></span></span></span><span class="eq-note">The gap takes in a mix of fresh and hot oil, mixing factor <span class="eq"><var>M</var></span>, and warms by <span class="eq">Δ<var>T</var><sub>2</sub></span> along the pad</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Oil to feed</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the oil</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat of the oil</td><td>J/(kg K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>ex</sub></span></th><td>Outlet temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>en</sub></span></th><td>Feed temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>2</sub></span></th><td>Rise along the pad</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>0</sub></span></th><td>Reference flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>1</sub></span></span></th><td>Specific inflow</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span></span></th><td>Specific side flow</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Mixing factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Cooled by the housing</dt><dd><span class="eq"><var>T</var><sub>B</sub> = <var>T</var><sub>amb</sub> + <span class="eq-fr"><span><var>P</var><sub>f</sub></span><span><var>k</var><sub>A</sub> <var>A</var></span></span></span><span class="eq-note">Solved for the temperature by halving</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>B</sub></span></th><td>Bearing temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>amb</sub></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Heat transfer coefficient</td><td>W/(m² K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Constant of the line</td><td>–</td></tr></tbody></table></dd>
+<dt>Friction torque and Reynolds number</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>f</sub> = <span class="eq-fr"><span>9.55<var>P</var><sub>f</sub></span><span><var>n</var></span></span></span><span class="eq-one"><var>Re</var> = <span class="eq-fr"><span><var>ρ</var> <var>U</var> <var>h</var><sub>min</sub></span><span><var>η</var></span></span></span></span><span class="eq-note">At most 600</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>f</sub></span></th><td>Friction torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the oil</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Sliding speed at the mean diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr></tbody></table></dd>
+<dt>Least film allowed</dt><dd><span class="eq"><var>h</var><sub>lim</sub> = <span class="eq-fn">max</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1.25<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>D</var><sub>m</sub> <var>R</var><sub>z</sub></span><span><var>k</var></span></span></span></span>, <var>h</var><sub>tab</sub>, <var>h</var><sub>start</sub><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note"><span class="eq"><var>k</var></span> = 3000 for fixed pads and 12,000 for tilting pads, <span class="eq"><var>h</var><sub>tab</sub></span> from ISO 12131-3, <span class="eq"><var>h</var><sub>start</sub></span> when it starts under load</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>lim</sub></span></th><td>Least film allowed</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>m</sub></span></th><td>Mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>z</sub></span></th><td>Roughness of the collar</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Factor of the pad</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>tab</sub></span></th><td>Least film from the table</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>start</sub></span></th><td>Least film for a start under load</td><td>µm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same bearing, oil and cooling. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="radial-plain-bearing.html">Radial Plain Bearing</a><span class="text-body-secondary">A journal bearing on a film of oil.</span></li>
+            <li><a href="rolling-bearing.html">Rolling Bearing</a><span class="text-body-secondary">Ball and roller bearings from the catalogues.</span></li>
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">The shaft and the loads on its bearings.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#axial-plain-bearing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="plainr-engine.js?v=88a6b61527"></script>
+<script src="plaina-engine.js?v=88a6b61527"></script>
+<script src="plainb-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Axial Plain Bearing. The calculation is in plaina-engine.js (mm, N, rpm, °C, Pa·s, MPa, W), the oil in plainr-engine.js,
+   the drawings in plainb-draw.js, the charts in ballistics-draw.js; this script reads the settings, shows the results in the
+   reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, PR = window.PLAINR, E = window.PLAINA, DR = window.PBDRAW, CH = window.BALLDRAW;
+    if (!C || !PR || !E || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.plaina.v1', NB = ' ', T = PR.T, TA = E.T;
+    var LUBS = T.lub.filter(function (l) { return /^(SAE|ISO|\d+W)/.test(l.g); });
+    var DEF = { u: 'si', F: 20000, Fst: 0, n: 400, type: 'tilt', Di: 110, Do: 190, L: 40, Z: 9, aF: 0.64, Cw: 0.035, Lw: 30, mat: 1,
+        lm: 'iso', vg: 13, vi: 95, lub: 0, T1: 40, e1: 0.29, T2: 100, e2: 0.025, rho: 900, beta: null,
+        cool: 'conv', Tamb: 20, mount: 'cyl', DH: 250, BH: 75, A: null, w: 1.2, kA: null, Ten: 40, Tex: 60, M: 0.5,
+        plim: null, Rz: 3.2, hl: null, Tlim: null };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    function one(x, list, d) { return list.indexOf(x) >= 0 ? x : d; }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.F = inR(s.F, 1e-6, 1e10, 20000); s.Fst = inR(s.Fst, 0, 1e10, 0); s.n = inR(s.n, 1e-3, 1e6, 400);
+        s.type = s.type === 'fixed' ? 'fixed' : 'tilt';
+        s.Di = inR(s.Di, 0, 1e5, 110); s.Do = inR(s.Do, 0.1, 1e5, 190); s.L = inR(s.L, 0.01, 1e5, 40); s.Z = inR(s.Z, 1, 200, 9) | 0;
+        s.aF = inR(s.aF, 0.5, 1, 0.64); s.Cw = inR(s.Cw, 1e-5, 100, 0.035); s.Lw = inR(s.Lw, 1e-3, 1e5, 30);
+        s.mat = inR(s.mat, 0, TA.plim.length - 1, 1) | 0;
+        s.lm = one(s.lm, ['iso', 'list', 'own'], 'iso'); s.vg = inR(s.vg, 0, T.vg.length - 1, 13) | 0; s.vi = one(s.vi, [0, 50, 95], 95); s.lub = inR(s.lub, 0, LUBS.length - 1, 0) | 0;
+        s.T1 = inR(s.T1, -60, 400, 40); s.e1 = inR(s.e1, 1e-6, 1e5, 0.29); s.T2 = inR(s.T2, -60, 400, 100); s.e2 = inR(s.e2, 1e-6, 1e5, 0.025);
+        s.rho = inR(s.rho, 100, 3000, 900); s.beta = opt(s.beta, 0, 10);
+        s.cool = s.cool === 'oil' ? 'oil' : 'conv'; s.Tamb = inR(s.Tamb, -100, 300, 20); s.mount = one(s.mount, ['cyl', 'mach'], 'cyl');
+        s.DH = inR(s.DH, 0.1, 1e6, 250); s.BH = inR(s.BH, 0.01, 1e6, 75); s.A = opt(s.A, 1e-6, 1e4); s.w = inR(s.w, 0, 200, 1.2); s.kA = opt(s.kA, 0.1, 1e4);
+        s.Ten = inR(s.Ten, -50, 300, 40); s.Tex = inR(s.Tex, -50, 400, 60); s.M = inR(s.M, 0, 1, 0.5);
+        s.plim = opt(s.plim, 0.001, 1e4); s.Rz = inR(s.Rz, 0, 1e3, 3.2); s.hl = opt(s.hl, 0.01, 1e4); s.Tlim = opt(s.Tlim, -50, 1000);
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+    function tilt() { return S.type === 'tilt'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } if (a >= 1e9 || a < 1e-9) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return nzn(x, imp() ? (a < 0.1 ? 5 : a < 1 ? 4 : 3) : (a < 1 ? 4 : a < 10 ? 3 : 2)) + NB + C.unit('len'); }
+    function umTxt(v) { return imp() ? sig(v / 25400, 3) + NB + 'in' : sig(v, 3) + NB + 'µm'; }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 1) + NB + C.unit('temp') : '–'; }
+    function dtm(v) { return num(C.fromSI('dtemp', v), 1) + NB + C.unit('dtemp'); }
+    function prs(v) { return show('press', v, 4); }
+    function frc(v) { return show('force', v, 4); }
+    function rpm(v) { return fin(v) ? nzn(v, Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0) + NB + 'rpm' : '–'; }
+    /* units this page needs that calc-core does not have */
+    function visc(v) { return sig(v * 1000, 4) + NB + (imp() ? 'cP' : 'mPa·s'); }
+    function kinv(v) { return sig(v, 4) + NB + (imp() ? 'cSt' : 'mm²/s'); }
+    function watt(v) { return imp() ? sig(v / 745.7, 3) + NB + 'hp' : (Math.abs(v) >= 1e4 ? sig(v / 1000, 4) + NB + 'kW' : sig(v, 4) + NB + 'W'); }
+    function flow(v) { return imp() ? sig(v * 0.264172, 3) + NB + 'gal/min' : sig(v, 3) + NB + 'L/min'; }
+    function areaTxt(v) { return imp() ? sig(v * 10.7639, 3) + NB + 'ft²' : sig(v, 3) + NB + 'm²'; }
+    function htc(v) { return imp() ? sig(v * 0.17611, 3) + NB + 'Btu/(h·ft²·°F)' : sig(v, 3) + NB + 'W/(m²·K)'; }
+    function shc(v) { return imp() ? sig(v / 4186.8, 3) + NB + 'Btu/(lb·°F)' : num(v, 0) + NB + 'J/(kg·K)'; }
+    function mom(v) { return show('moment', v, 4); }
+
+    /* ── Inputs ── */
+    var queued = false, R = null, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, nullable, k) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (k) { si = x / k; }
+            if (t === '' && nullable) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind, k) { var el = $(id); if (document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(k ? v * k : kind ? C.fromSI(kind, v) : v, d); }
+    var KA = function () { return imp() ? 10.7639 : 1; }, KH = function () { return imp() ? 0.17611 : 1; };
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        document.querySelectorAll('[data-vu]').forEach(function (el) { el.textContent = imp() ? 'cP' : 'mPa·s'; });
+        document.querySelectorAll('[data-au]').forEach(function (el) { el.textContent = imp() ? 'ft²' : 'm²'; });
+        document.querySelectorAll('[data-hu]').forEach(function (el) { el.textContent = imp() ? 'Btu/(h·ft²·°F)' : 'W/(m²·K)'; });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        setVal('inF', S.F, imp() ? 1 : 0, 'force'); setVal('inFst', S.Fst, imp() ? 1 : 0, 'force'); setVal('inN', S.n, 2);
+        $('typeTilt').checked = tilt(); $('typeFixed').checked = !tilt();
+        setVal('inDi', S.Di, imp() ? 4 : 2, 'len'); setVal('inDo', S.Do, imp() ? 4 : 2, 'len'); setVal('inL', S.L, imp() ? 4 : 2, 'len'); setVal('inZ', S.Z, 0);
+        setVal('inAF', S.aF, 3); setVal('inCw', S.Cw, imp() ? 6 : 4, 'len'); setVal('inLw', S.Lw, imp() ? 4 : 2, 'len');
+        $('inMat').innerHTML = TA.plim.map(function (g, i) { return '<option value="' + i + '">' + esc(g[0] + ', plim ' + prs(g[1])) + '</option>'; }).join(''); $('inMat').value = String(S.mat);
+        $('inLm').value = S.lm;
+        $('inVG').innerHTML = T.vg.map(function (g, i) { return '<option value="' + i + '">ISO VG ' + g + '</option>'; }).join(''); $('inVG').value = String(S.vg); $('inVI').value = String(S.vi);
+        $('inLub').innerHTML = LUBS.map(function (l, i) { return '<option value="' + i + '">' + esc(l.n + ' ' + l.g + ' (about ISO VG ' + l.vg + ', VI ' + l.vi + ')') + '</option>'; }).join(''); $('inLub').value = String(S.lub);
+        setVal('inT1', S.T1, 1, 'temp'); setVal('inT2', S.T2, 1, 'temp'); setVal('inE1', S.e1, 3, null, 1000); setVal('inE2', S.e2, 3, null, 1000);
+        setVal('inRho', S.rho, imp() ? 2 : 0, 'dens'); setVal('inBeta', S.beta, 3);
+        $('coolConv').checked = S.cool === 'conv'; $('coolOil').checked = S.cool === 'oil';
+        setVal('inTamb', S.Tamb, 1, 'temp'); $('inMount').value = S.mount; setVal('inDH', S.DH, imp() ? 3 : 1, 'len'); setVal('inBH', S.BH, imp() ? 3 : 1, 'len');
+        setVal('inA', S.A, 4, null, KA()); setVal('inW', S.w, 2, 'vel'); setVal('inKA', S.kA, 2, null, KH());
+        setVal('inTen', S.Ten, 1, 'temp'); setVal('inTex', S.Tex, 1, 'temp'); setVal('inM', S.M, 3);
+        setVal('inPlim', S.plim, imp() ? 0 : 2, 'press'); setVal('inRz', S.Rz, imp() ? 6 : 2, 'um'); setVal('inHl', S.hl, imp() ? 6 : 2, 'um'); setVal('inTlim', S.Tlim, 1, 'temp');
+        showRows();
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function showRows() {
+        $('aFRow').hidden = !tilt(); $('taperRow').hidden = tilt();
+        $('isoRow').hidden = S.lm !== 'iso'; $('listRow').hidden = S.lm !== 'list'; $('ownRow1').hidden = S.lm !== 'own'; $('ownRow2').hidden = S.lm !== 'own';
+        $('convRows').hidden = S.cool !== 'conv'; $('oilRows').hidden = S.cool !== 'oil'; $('houseRow').hidden = S.mount !== 'cyl';
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); showRows(); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['typeTilt', 'typeFixed'], function (id) { S.type = id === 'typeFixed' ? 'fixed' : 'tilt'; });
+    radio(['coolConv', 'coolOil'], function (id) { S.cool = id === 'coolOil' ? 'oil' : 'conv'; });
+    function sel(id, fn) { $(id).addEventListener('change', function () { fn(this.value); showRows(); changed(); }); }
+    sel('inMat', function (v) { S.mat = +v; S.plim = null; setVal('inPlim', null); });
+    sel('inLm', function (v) {
+        /* carry the oil over as two points when switching to your own */
+        if (v === 'own' && X) { var L = X.L, a = PR.oil(L, 40), b = PR.oil(L, 100); S.T1 = 40; S.e1 = +a.eta.toPrecision(4); S.T2 = 100; S.e2 = +b.eta.toPrecision(4); S.rho = +L.rho20.toFixed(1); fillInputs(); }
+        S.lm = v;
+    });
+    sel('inVG', function (v) { S.vg = +v; }); sel('inVI', function (v) { S.vi = +v; }); sel('inLub', function (v) { S.lub = +v; });
+    sel('inMount', function (v) { S.mount = v; S.A = null; setVal('inA', null); });
+    bindNum($('inF'), 1e-6, 1e10, function (v) { S.F = v; }, 'force'); bindNum($('inFst'), 0, 1e10, function (v) { S.Fst = v; }, 'force');
+    bindNum($('inN'), 1e-3, 1e6, function (v) { S.n = v; });
+    bindNum($('inDi'), 0, 1e5, function (v) { S.Di = v; }, 'len'); bindNum($('inDo'), 0.1, 1e5, function (v) { S.Do = v; }, 'len');
+    bindNum($('inL'), 0.01, 1e5, function (v) { S.L = v; }, 'len');
+    $('inZ').addEventListener('input', function () { var x = parseFloat(this.value); if (!fin(x) || x < 1 || x > 200 || Math.round(x) !== x) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.Z = x; changed(); });
+    bindNum($('inAF'), 0.5, 1, function (v) { S.aF = v; });
+    bindNum($('inCw'), 1e-5, 100, function (v) { S.Cw = v; }, 'len'); bindNum($('inLw'), 1e-3, 1e5, function (v) { S.Lw = v; }, 'len');
+    bindNum($('inT1'), -60, 400, function (v) { S.T1 = v; }, 'temp'); bindNum($('inT2'), -60, 400, function (v) { S.T2 = v; }, 'temp');
+    bindNum($('inE1'), 1e-6, 1e5, function (v) { S.e1 = v; }, null, false, 1000); bindNum($('inE2'), 1e-6, 1e5, function (v) { S.e2 = v; }, null, false, 1000);
+    bindNum($('inRho'), 100, 3000, function (v) { S.rho = v; }, 'dens'); bindNum($('inBeta'), 0, 10, function (v) { S.beta = v; }, null, true);
+    bindNum($('inTamb'), -100, 300, function (v) { S.Tamb = v; }, 'temp');
+    bindNum($('inDH'), 0.1, 1e6, function (v) { S.DH = v; }, 'len'); bindNum($('inBH'), 0.01, 1e6, function (v) { S.BH = v; }, 'len');
+    $('inA').addEventListener('input', function () { var t = this.value.trim(), x = parseFloat(t); if (t === '') { this.classList.remove('is-invalid'); S.A = null; changed(); return; } if (!fin(x) || x <= 0) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.A = x / KA(); changed(); });
+    bindNum($('inW'), 0, 200, function (v) { S.w = v; }, 'vel');
+    $('inKA').addEventListener('input', function () { var t = this.value.trim(), x = parseFloat(t); if (t === '') { this.classList.remove('is-invalid'); S.kA = null; changed(); return; } if (!fin(x) || x <= 0) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.kA = x / KH(); changed(); });
+    bindNum($('inTen'), -50, 300, function (v) { S.Ten = v; }, 'temp'); bindNum($('inTex'), -50, 400, function (v) { S.Tex = v; }, 'temp');
+    bindNum($('inM'), 0, 1, function (v) { S.M = v; });
+    bindNum($('inPlim'), 0.001, 1e4, function (v) { S.plim = v; }, 'press', true);
+    bindNum($('inRz'), 0, 1e3, function (v) { S.Rz = v; }, 'um');
+    bindNum($('inHl'), 0.01, 1e4, function (v) { S.hl = v; }, 'um', true);
+    bindNum($('inTlim'), -50, 1000, function (v) { S.Tlim = v; }, 'temp', true);
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#axial-plain-bearing'; }
+    C.shareButtons(shareLink);
+
+    /* ── The calculation ── */
+    function oilNow() {
+        var L;
+        if (S.lm === 'iso') { var p = PR.isoPoints(S.vg, S.vi, 0.5); L = { rho20: S.rho, T1: p.T1, v1: p.v1, T2: p.T2, v2: p.v2 }; }
+        else if (S.lm === 'list') {
+            var l = LUBS[S.lub], b0 = PR.betaOf(l.rho), r20 = PR.rho20Of(l.Tr, l.rho, b0);
+            L = { rho20: r20, T1: l.T1, T2: l.T2, beta: b0 };
+            L.v1 = l.e1 / PR.density(l.T1, r20, b0) * 1e6; L.v2 = l.e2 / PR.density(l.T2, r20, b0) * 1e6;
+            return L;
+        } else { L = { rho20: S.rho, T1: S.T1, T2: S.T2 }; }
+        L.beta = S.beta === null ? PR.betaOf(L.rho20) : S.beta;
+        if (S.lm === 'own') { L.v1 = S.e1 / PR.density(S.T1, L.rho20, L.beta) * 1e6; L.v2 = S.e2 / PR.density(S.T2, L.rho20, L.beta) * 1e6; }
+        return L;
+    }
+    /* suggestions for the pads, as in the usual design rules */
+    function suggest(s) {
+        var g = E.geom(s), beta = s.L / (g.Dm / 2);
+        return { zMax: Math.floor(Math.PI * g.Dm / s.L), z: Math.max(1, Math.round(2 * Math.PI / ((1.08 + 0.03 * Math.sqrt(g.U)) * beta) * (s.type === 'tilt' ? 0.9 : 1))),
+            Cw: Math.min((1 + g.Dm / 60) / 100, 0.12), Lw: 0.75 * s.L, aF: E.aFrange(g.BL) };
+    }
+    function prepare(over) {
+        var s = Object.assign({}, S, over || {}), x = {}, g = E.geom(s);
+        x.g = g; x.plim = s.plim === null ? TA.plim[s.mat][1] : s.plim;
+        x.L = oilNow();
+        x.A = s.A === null ? E.areaOf(s.mount, s.DH, s.BH, g.B, s.L, s.Z) : s.A; x.kA = s.kA === null ? PR.kAOf(s.w) : s.kA;
+        x.hl = E.hlimOf(s.type, g.Dm, s.Rz, g.U, s.F, Math.min(s.Fst, s.F));
+        x.hlim = s.hl === null ? x.hl.h : s.hl;
+        x.Tlim = s.Tlim === null ? (s.cool === 'oil' ? 100 : 90) : s.Tlim;
+        var inp = { type: s.type, F: s.F, n: s.n, Di: s.Di, Do: s.Do, L: s.L, Z: s.Z, aF: s.aF, Cw: s.Cw, Lw: s.Lw, oil: x.L,
+            cool: s.cool, Tamb: s.Tamb, kA: x.kA, A: x.A, Ten: s.Ten, Tex: s.Tex, M: s.M, plim: x.plim, hlim: x.hlim, Tlim: x.Tlim };
+        return { x: x, I: inp };
+    }
+
+    /* ── Results ── */
+    function Cwed() { return tilt() ? R.s.hmin * 1000 / R.s.h : S.Cw; }
+    function checkList() {
+        var s = R.s, L = [], ad = [], sg = suggest(S);
+        L.push({ n: 'Specific load, F ÷ (B L Z)', v: prs(R.p), l: 'At most ' + prs(X.plim), ok: R.checks.p });
+        L.push({ n: 'Minimum oil film, hmin', v: umTxt(s.hmin * 1e6), l: 'At least ' + umTxt(X.hlim), ok: R.checks.h });
+        L.push({ n: S.cool === 'oil' ? 'Bearing temperature, oil leaving the gap' : 'Bearing temperature', v: tmp(R.Tbear), l: 'At most ' + tmp(X.Tlim), ok: R.checks.T });
+        L.push({ n: 'Laminar film, Reynolds number', v: sig(s.Re, 3), l: 'At most 600', ok: R.checks.Re });
+        if (S.cool === 'oil') { L.push({ n: 'Oil warms from the inlet to the outlet', v: tmp(S.Ten) + ' to ' + tmp(S.Tex), l: 'The outlet above the inlet', ok: S.Tex > S.Ten }); }
+        if (tilt()) { ad.push({ n: 'Pivot, aF ÷ L', v: num(S.aF, 3), l: 'Usually 0.52 to 0.75. This pad shape works up to ' + num(sg.aF[1], 3), ok: S.aF >= 0.52 && S.aF <= 0.75 }); }
+        else { ad.push({ n: 'Film against the taper, hmin ÷ Cwed', v: num(s.h, 3), l: 'Best from 0.2 to 2', ok: R.checks.hC }); ad.push({ n: 'Taper length, Lw ÷ L', v: num(S.Lw / S.L, 3), l: 'Usually about 0.75', ok: S.Lw / S.L >= 0.6 && S.Lw / S.L <= 0.85 }); }
+        ad.push({ n: 'Pad shape, B ÷ L', v: num(R.g.BL, 3), l: 'Usually 0.8 to 1.5', ok: R.g.BL >= 0.8 && R.g.BL <= 1.5 });
+        ad.push({ n: 'Diameter ratio, Di ÷ Do', v: num(S.Di / S.Do, 3), l: 'Usually 0.4 to 0.8', ok: S.Di / S.Do >= 0.4 && S.Di / S.Do <= 0.8 });
+        return { L: L, ad: ad };
+    }
+    function plate(c) {
+        var bad = c.L.filter(function (x) { return !x.ok; }), ok = !bad.length, s = R.s;
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        $('placeName').textContent = S.Z + ' ' + (tilt() ? 'tilting' : 'fixed') + ' pads, Ø' + nzn(C.fromSI('len', S.Di), imp() ? 3 : 1) + ' to Ø' + lenTxt(S.Do);
+        $('placeSub').textContent = 'F ' + frc(S.F) + ' · ' + rpm(S.n) + ' · ' + oilName() + ' · ' + (S.cool === 'oil' ? 'oil-cooled' : 'cooled by the housing');
+        var F = [
+            ['Minimum oil film, hmin', umTxt(s.hmin * 1e6), 'At least ' + umTxt(X.hlim), R.checks.h],
+            ['Bearing temperature', tmp(R.Tbear), 'At most ' + tmp(X.Tlim) + (S.cool === 'oil' ? '. Film mean ' + tmp(R.Teff) : ''), R.checks.T],
+            ['Specific load', prs(R.p), 'At most ' + prs(X.plim), R.checks.p],
+            ['Friction power', watt(s.Pf), 'Torque ' + mom(s.Mf), null],
+            [tilt() ? 'Wedge the pads take up' : 'Film against the taper', tilt() ? umTxt(Cwed() * 1000) : num(s.h, 3), tilt() ? 'hmin ÷ Cwed ' + num(s.h, 3) : 'Best from 0.2 to 2', tilt() ? null : R.checks.hC ? null : false],
+            S.cool === 'oil' ? ['Oil to feed', flow(R.oil.Q * 60000), 'Warmed from ' + tmp(S.Ten) + ' to ' + tmp(S.Tex), null] : ['Oil through the gaps', flow(s.Q1s * s.Q0 * 60000), 'Out at the sides ' + flow(s.Q3s * s.Q0 * 60000), null]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1].replace(/·/g, '·⁠')) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note = ok ? 'The bearing passes every check. ' : 'The bearing fails on ' + bad.map(function (x) { return x.n.toLowerCase().replace(/,.*/, ''); }).join(', ') + '. ';
+        note += 'It settles at ' + tmp(R.Tbear) + ' with a film of ' + umTxt(s.hmin * 1e6) + ' at the trailing edge of each pad.';
+        if (!R.checks.h) { note += ' For a thicker film: a more viscous oil, larger or more pads, ' + (tilt() ? 'the pivot nearer the middle' : 'a shallower taper') + ', or better cooling.'; }
+        if (!R.checks.T) { note += ' To run cooler: a thinner oil, a larger housing, more air, or oil flowing through.'; }
+        if (!R.checks.p) { note += ' For less specific load: wider or longer pads, or more of them.'; }
+        $('pbNote').textContent = note;
+        $('barPlace').textContent = 'Axial plain bearing';
+        $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · hmin ' + umTxt(s.hmin * 1e6) + ' · ' + tmp(R.Tbear) + ' · ' + prs(R.p) + ' · ' + watt(s.Pf);
+        $('calcBar').hidden = false;
+    }
+    function oilName() {
+        if (S.lm === 'iso') { return 'ISO VG ' + T.vg[S.vg] + ', VI ' + S.vi; }
+        if (S.lm === 'list') { var l = LUBS[S.lub]; return l.n.toLowerCase() + ' ' + l.g; }
+        return 'oil ' + visc(S.e1) + ' at ' + tmp(S.T1);
+    }
+    function outputs() {
+        var g = X.g, sg = suggest(S);
+        $('speedOut').textContent = 'Sliding speed on the mean diameter ' + C.show('vel', g.U, imp() ? 1 : 2) + ' · ω ' + num(S.n * Math.PI / 30, 2) + ' rad/s';
+        $('dHint').textContent = 'Di ÷ Do ' + num(S.Di / S.Do, 3) + ', usually 0.4 to 0.8 · pad width B ' + lenTxt(g.B) + ', mean diameter ' + lenTxt(g.Dm);
+        $('lHint').textContent = 'B ÷ L ' + num(g.BL, 3) + ', usually 0.8 to 1.5 · up to ' + sg.zMax + ' pads fit. About ' + sg.z + ' suggested at this speed, leaving room for oil between them';
+        $('aFHint').textContent = 'A pivot behind the middle makes the wedge. From 0.5 to ' + num(sg.aF[1], 3) + ' for this pad shape. Usually 0.52 to 0.75, about 0.6 for one direction of turning';
+        $('cwHint').textContent = 'About ' + lenTxt(sg.Cw) + ' suggested for this diameter, (1 + D ÷ 60) ÷ 100 mm. The taper about 0.75 L, ' + lenTxt(sg.Lw);
+        var share = S.L * S.Z / (Math.PI * g.Dm);
+        $('padOut').textContent = 'Bearing area ' + areaTxt(g.B * S.L * S.Z / 1e6) + ' · the pads cover ' + num(share * 100, 0) + ' % of the ring, each ' + num(S.L / (g.Dm / 2) * 180 / Math.PI, 1) + '° · lining plim ' + prs(TA.plim[S.mat][1]) + ', ' + prs(TA.plim[S.mat][2]) + ' briefly';
+        var L = X.L, a = PR.oil(L, 40), b = PR.oil(L, 100), vi = PR.viscIndex(a.nu, b.nu);
+        $('oilOut').textContent = 'At 40 °C ' + kinv(a.nu) + ', ' + visc(a.eta) + '. At 100 °C ' + kinv(b.nu) + ', ' + visc(b.eta) + (vi !== null && isFinite(vi) ? ' · viscosity index about ' + vi : '') + ' · β ' + num(L.beta, 2) + ' ×10⁻³/K';
+        $('betaHint').textContent = 'The second box takes the usual value for this density';
+        $('inBeta').placeholder = 'Auto ' + num(PR.betaOf(S.rho), 2);
+        var aAuto = E.areaOf(S.mount, S.DH, S.BH, g.B, S.L, S.Z);
+        $('inA').placeholder = 'Auto ' + trim(aAuto * KA(), 4); $('aHint').textContent = S.mount === 'cyl' ? 'The two ends and the round side of the housing' : 'About 20 times the area of the pads';
+        $('inKA').placeholder = 'Auto ' + trim(PR.kAOf(S.w) * KH(), 1); $('kaHint').textContent = 'At this air speed: 12 in still air, 7 + 12 √w above 1.2 m/s';
+        $('inPlim').placeholder = 'Auto ' + trim(C.fromSI('press', TA.plim[S.mat][1]), 2); $('plimHint').textContent = 'The lining\'s value. Up to ' + prs(TA.plim[S.mat][2]) + ' briefly';
+        var h = X.hl;
+        $('inHl').placeholder = 'Auto ' + trim(C.fromSI('um', h.h), imp() ? 6 : 2);
+        $('hlHint').textContent = 'The largest of: from the roughness and size, 1.25 √(D Rz ÷ ' + (tilt() ? '12000' : '3000') + ') ' + umTxt(h.rough) + '. From the table of ISO ' + (tilt() ? '12130-3' : '12131-3') + ' ' + umTxt(h.table) + (h.start > 0 ? '. From the load at start ' + umTxt(h.start) : '');
+        $('inTlim').placeholder = 'Auto ' + trim(C.fromSI('temp', S.cool === 'oil' ? 100 : 90), 0); $('tlimHint').textContent = S.cool === 'oil' ? 'With the oil flowing through. ' + tmp(115) + ' at most' : 'Cooled by the housing. ' + tmp(110) + ' at most';
+    }
+    function tables(c) {
+        var row = function (x) { return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>'; };
+        var adv = function (x) { return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Within</span>' : '<span class="text-body-secondary">Outside</span>') + '</td></tr>'; };
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + c.L.map(row).join('') + '<tr class="sm-group"><th colspan="4">Advice</th></tr>' + c.ad.map(adv).join('') + '</tbody>';
+        var s = R.s, g = R.g, rows = [], q60 = 60000;
+        function hd(t) { rows.push({ head: t }); }
+        function rw(a, b, n) { rows.push([a, b, n || '']); }
+        hd('Pads');
+        rw('Mean diameter and pad width', lenTxt(g.Dm) + ', ' + lenTxt(g.B), 'B = (Do − Di) ÷ 2');
+        rw('Specific load, F ÷ (B L Z)', prs(R.p), 'Allowed ' + prs(X.plim));
+        rw('Sliding speed on the mean diameter, U', C.show('vel', g.U, imp() ? 1 : 2), rpm(S.n));
+        hd('Oil film');
+        rw('Relative film, hmin ÷ Cwed', num(s.h, 4), tilt() ? 'From the pivot at ' + num(S.aF, 3) + ' L' : 'Where the pads carry the load');
+        rw(tilt() ? 'Wedge depth the pads take up, Cwed' : 'Taper depth, Cwed', umTxt(Cwed() * 1000), tilt() ? 'The film at the leading edge less that at the trailing edge' : 'Over ' + lenTxt(S.Lw) + ' of each pad');
+        rw('Minimum film, hmin', umTxt(s.hmin * 1e6), 'At the trailing edge. Allowed ' + umTxt(X.hlim));
+        rw('Film at the leading edge', umTxt((s.hmin * 1000 + Cwed()) * 1000), 'hmin + Cwed');
+        rw('Load characteristic, F*', sig(s.Fs, 4), 'F Cwed² ÷ (U η L² B Z)' + (tilt() ? '' : ', from ISO 12131-2'));
+        rw('Friction characteristic, f*', sig(s.fs, 4), tilt() ? 'ISO 12130-2' : 'ISO 12131-2');
+        rw('Friction power and torque', watt(s.Pf) + ', ' + mom(s.Mf), 'Friction coefficient μ ' + sig(s.Pf / (S.F * g.U), 3));
+        hd('Oil flow');
+        rw('Into the gaps, Q1', flow(s.Q1s * s.Q0 * q60), 'Q1* ' + sig(s.Q1s, 4) + ' of B hmin U Z, ' + flow(s.Q0 * q60));
+        rw('Out at the sides, Q3', flow(s.Q3s * s.Q0 * q60), 'Q3* ' + sig(s.Q3s, 4));
+        rw('Out at the trailing edges, Q2', flow((s.Q1s - s.Q3s) * s.Q0 * q60), 'Q1 − Q3');
+        hd('Heat');
+        if (S.cool === 'oil') {
+            rw('Oil to feed, Q', flow(R.oil.Q * q60), 'Carries ' + watt(s.Pf) + ' from ' + tmp(S.Ten) + ' to ' + tmp(S.Tex));
+            rw('Oil entering the gap, T1', tmp(R.oil.T1), 'Fresh oil mixed with hot, M ' + num(S.M, 2));
+            rw('Oil leaving the gap, T2', tmp(R.oil.T2), 'Warms by ' + dtm(R.oil.dT2) + ' along the pad. Allowed ' + tmp(X.Tlim));
+            rw('Mean film temperature', tmp(R.Teff), '(T1 + T2) ÷ 2');
+        } else {
+            rw('Bearing temperature', tmp(R.Teff), 'Allowed ' + tmp(X.Tlim));
+            rw('Heat-emitting area and coefficient', areaTxt(X.A) + ', ' + htc(X.kA), 'Air at ' + tmp(S.Tamb));
+        }
+        hd('Oil at the film temperature');
+        rw('Dynamic viscosity, η', visc(s.oil.eta), 'Kinematic ' + kinv(s.oil.nu));
+        rw('Density and specific heat', show('dens', s.oil.rho, 4) + ', ' + shc(s.oil.cp), '');
+        rw('Reynolds number, ρ U hmin ÷ η', sig(s.Re, 4), 'Turbulent above 600');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="' + (x[2] ? 'sm-sw ' : 'sm-ln ') + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function figures() {
+        var box = $('topFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, s = R.s;
+        var fx = !tilt(), ww = fx ? S.Lw / S.L : 0;
+        $('topFig').innerHTML = DR.thrust({ W: Math.min(Wf, 480), H: 300, Di: S.Di, Do: S.Do, z: S.Z, L: S.L, type: S.type, aF: S.aF, w: ww,
+            t: { Do: 'Ø' + lenTxt(S.Do) + ' outside', Di: 'Ø' + lenTxt(S.Di) + ' inside', B: 'B ' + lenTxt(R.g.B), z: S.Z + ' pads' } })
+            + legend(fx ? [['pb-sw-bush', 'Pad', true], ['pb-sw-taper', 'Taper', true], ['pb-sw-oil', 'Oil', true]] : [['pb-sw-bush', 'Pad', true], ['pb-sw-oil', 'Oil', true]])
+            + '';
+        $('cutFig').innerHTML = DR.cut({ W: Math.min(Wf, 480), H: 250, type: S.type, aF: S.aF, w: ww, h: s.h,
+            t: { L: 'L ' + lenTxt(S.L), part: fx ? 'Lw ' + lenTxt(S.Lw) : 'aF ' + lenTxt(S.aF * S.L), hmin: umTxt(s.hmin * 1e6), h1: umTxt((s.hmin * 1000 + Cwed()) * 1000), U: 'U ' + C.show('vel', R.g.U, imp() ? 1 : 2) } })
+            + legend([['pb-sw-bush', 'Pad', true], ['pb-sw-oil', 'Oil', true], ['pb-sw-press', 'Oil pressure', true]])
+            + '';
+    }
+    function sweep(over) { var p = prepare(over); return E.solve(p.I); }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), list = [], k;
+        var n0 = S.n, na = Math.max(1, n0 * 0.1), nb = n0 * 3, hn = [], tn = [];
+        for (k = 0; k <= 40; k++) {
+            var n = na + (nb - na) * k / 40, o = sweep({ n: n });
+            if (!o.err) { hn.push([n, C.fromSI('um', o.s.hmin * 1e6)]); tn.push([n, C.fromSI('temp', o.Tbear)]); }
+        }
+        list.push([{ series: [{ pts: hn, cls: 'pl-curve' }], name: 'Minimum oil film against the speed', unit: C.unit('um'), xName: 'Speed of the collar (rpm)', xmin: na, xmax: nb,
+            hline: { v: C.fromSI('um', X.hlim), label: 'hlim' }, dots: [[n0, C.fromSI('um', R.s.hmin * 1e6), 'This bearing: ' + umTxt(R.s.hmin * 1e6)]] }, null]);
+        list.push([{ series: [{ pts: tn, cls: 'pl-curve' }], name: 'Bearing temperature against the speed', unit: C.unit('temp'), xName: 'Speed of the collar (rpm)', xmin: na, xmax: nb, vmin0: false,
+            hline: { v: C.fromSI('temp', X.Tlim), label: 'Allowed' }, dots: [[n0, C.fromSI('temp', R.Tbear), 'This bearing: ' + tmp(R.Tbear)]] }, null]);
+        var F0 = S.F, fa = F0 * 0.1, fb = F0 * 3, hf = [];
+        for (k = 0; k <= 40; k++) { var F = fa + (fb - fa) * k / 40, o2 = sweep({ F: F, Fst: Math.min(S.Fst, F) }); if (!o2.err) { hf.push([C.fromSI('force', F), C.fromSI('um', o2.s.hmin * 1e6)]); } }
+        list.push([{ series: [{ pts: hf, cls: 'pl-curve' }], name: 'Minimum oil film against the load', unit: C.unit('um'), xName: 'Axial load (' + C.unit('force') + ')', xmin: C.fromSI('force', fa), xmax: C.fromSI('force', fb),
+            hline: { v: C.fromSI('um', X.hlim), label: 'hlim' }, dots: [[C.fromSI('force', F0), C.fromSI('um', R.s.hmin * 1e6), 'This bearing: ' + umTxt(R.s.hmin * 1e6)]] }, null]);
+        var hp = [];
+        if (tilt()) {
+            var r = E.aFrange(R.g.BL), a = 0.505, b = Math.min(0.85, r[1] - 0.002);
+            for (k = 0; k <= 40; k++) { var af = a + (b - a) * k / 40, o3 = sweep({ aF: af }); if (!o3.err) { hp.push([af, C.fromSI('um', o3.s.hmin * 1e6)]); } }
+            list.push([{ series: [{ pts: hp, cls: 'pl-curve' }], name: 'Minimum oil film against the pivot position', unit: C.unit('um'), xName: 'Pivot from the leading edge, aF ÷ L', xmin: a, xmax: b,
+                hline: { v: C.fromSI('um', X.hlim), label: 'hlim' }, dots: [[S.aF, C.fromSI('um', R.s.hmin * 1e6), 'This bearing: ' + umTxt(R.s.hmin * 1e6)]] }, null]);
+        } else {
+            var c0 = S.Cw, ca = c0 * 0.2, cb = c0 * 3;
+            for (k = 0; k <= 40; k++) { var cw = ca + (cb - ca) * k / 40, o4 = sweep({ Cw: cw }); if (!o4.err) { hp.push([C.fromSI('um', cw * 1000), C.fromSI('um', o4.s.hmin * 1e6)]); } }
+            list.push([{ series: [{ pts: hp, cls: 'pl-curve' }], name: 'Minimum oil film against the taper depth', unit: C.unit('um'), xName: 'Depth of the taper, Cwed (' + C.unit('um') + ')', xmin: C.fromSI('um', ca * 1000), xmax: C.fromSI('um', cb * 1000),
+                hline: { v: C.fromSI('um', X.hlim), label: 'hlim' }, dots: [[C.fromSI('um', c0 * 1000), C.fromSI('um', R.s.hmin * 1e6), 'This bearing: ' + umTxt(R.s.hmin * 1e6)]] }, null]);
+        }
+        var t0 = Math.max(-20, R.Teff - 45), t1 = R.Teff + 35, vp = [];
+        for (k = 0; k <= 60; k++) { var t = t0 + (t1 - t0) * k / 60; vp.push([C.fromSI('temp', t), PR.oil(X.L, t).eta * 1000]); }
+        list.push([{ series: [{ pts: vp, cls: 'pl-curve' }], name: 'Viscosity of the oil', unit: imp() ? 'cP' : 'mPa·s', xName: 'Temperature (' + C.unit('temp') + ')', xmin: C.fromSI('temp', t0), xmax: C.fromSI('temp', t1),
+            dots: [[C.fromSI('temp', R.Teff), R.s.oil.eta * 1000, 'In the film: ' + visc(R.s.oil.eta)]] }, null]);
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x, i) {
+            var full = n2 === 2 && i === list.length - 1 && list.length % 2 === 1;
+            x[0].W = full ? Wb : W2; x[0].H = 240;
+            return '<figure class="mb-0"' + (full ? ' style="grid-column: 1 / -1"' : '') + '>' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + '</figure>';
+        }).join('');
+    }
+    function blank(msg) {
+        $('status').textContent = 'Check the inputs'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('pbNote').textContent = msg;
+        ['checkTable', 'resTable'].forEach(function (id) { $(id).innerHTML = ''; }); $('charts').innerHTML = ''; $('topFig').innerHTML = ''; $('cutFig').innerHTML = '';
+        $('barPlace').textContent = 'Axial plain bearing'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
+    }
+    function render() {
+        var p = prepare(); X = p.x;
+        outputs();
+        if (S.lm === 'own' && Math.abs(S.T1 - S.T2) < 1) { R = null; blank('Give the viscosity at two different temperatures.'); return; }
+        if (S.lm === 'own' && (S.T1 - S.T2) * (S.e1 - S.e2) >= 0) { R = null; blank('The viscosity has to fall as the oil warms: give the higher viscosity at the lower temperature.'); return; }
+        if (S.cool === 'oil' && !(S.Tex > S.Ten)) { R = null; blank('The oil must leave warmer than it comes in: make the outlet temperature higher than the inlet.'); return; }
+        R = E.solve(p.I);
+        if (R.err) { var m = R.err; R = null; blank(m); return; }
+        var c = checkList();
+        plate(c); tables(c); figures(); charts();
+    }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

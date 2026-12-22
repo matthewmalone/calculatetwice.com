@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gear Ratio Calculator – Calculate Twice</title>
+    <meta name="description" content="Split a total ratio over one to four gearbox stages for the shortest, lowest or lightest box, with the tooth numbers.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/gear-ratio.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Gear Ratio Calculator – Calculate Twice">
+    <meta property="og:description" content="Split a total ratio over one to four gearbox stages for the shortest, lowest or lightest box, with the tooth numbers.">
+    <meta property="og:url" content="https://www.calculatetwice.com/gear-ratio.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Gear Ratio Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Split a total ratio over one to four gearbox stages for the shortest, lowest or lightest box, with the tooth numbers.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/gear-ratio.html#app", "name": "Gear Ratio", "url": "https://www.calculatetwice.com/gear-ratio.html", "description": "Split a total ratio over one to four gearbox stages for the shortest, lowest or lightest box, with the tooth numbers.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Gear Ratio", "item": "https://www.calculatetwice.com/gear-ratio.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#gear-ratio-design">Gear Ratio</a>
+        <a href="#ratio">Ratio</a>
+        <a href="#teeth">Teeth</a>
+        <a href="#split">Ratio Split</a>
+        <a href="#results">Tooth Numbers</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="gear-ratio-design">
+        <h1 class="mb-3">Gear Ratio</h1>
+        <p>Split a total gear ratio between the stages of a gearbox for the shortest, lowest or lightest box, and find the numbers of teeth for one to four stages that come closest to the ratio wanted, for gears, toothed belts or chains.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Gear Ratio</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#ratio" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <figure class="mb-0" id="fig1"></figure>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="ratio">
+        <h2 class="border-top pt-4 mt-5">Ratio</h2>
+        <div class="calc-row">
+            <label for="inI">Total ratio wanted, input to output speed<span class="calc-hint" id="inIHint">Above 1 for a reduction</span></label>
+            <input type="number" class="form-control" id="inI" data-k="i" data-min="0.001" data-max="100000" data-d="6" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inSt">Number of stages<span class="calc-hint" id="inStHint"></span></label>
+            <select class="form-select" id="inSt" data-k="st" data-num><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+        </div>
+        <div class="calc-row" id="splitRow">
+            <label for="inSplit">Split the ratio between stages for<span class="calc-hint" id="inSplitHint">Rules of thumb for gearboxes of spur gears</span></label>
+            <select class="form-select" id="inSplit" data-k="split"><option value="L">The shortest gearbox</option><option value="H">The lowest gearbox</option><option value="M">The minimum mass</option><option value="V">The minimum volume</option><option value="E">Equal stage ratios</option><option value="own">Your own split</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow">
+            <label for="inI1">Your stage ratios, stage 1, 2 and 3<span class="calc-hint" id="inI1Hint">The last stage takes what is left</span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="inI1" data-k="i1" data-min="0.01" data-max="1000" data-d="4" step="any" inputmode="decimal"><input type="number" class="form-control" id="inI2" data-k="i2" data-min="0.01" data-max="1000" data-d="4" step="any" inputmode="decimal"><input type="number" class="form-control" id="inI3" data-k="i3" data-min="0.01" data-max="1000" data-d="4" step="any" inputmode="decimal"></div>
+        </div>
+    </section>
+    <section id="teeth">
+        <h2 class="border-top pt-4 mt-5">Teeth</h2>
+        <div class="calc-row">
+            <label for="inZmin">Driving gear teeth, minimum and maximum<span class="calc-hint" id="inZminHint">For the driving gear of every stage</span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="inZmin" data-k="zmin" data-min="6" data-max="500" data-d="0" step="any" inputmode="decimal"><input type="number" class="form-control" id="inZmax" data-k="zmax" data-min="6" data-max="500" data-d="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inZgmin">Driven gear teeth, minimum and maximum<span class="calc-hint" id="inZgminHint"></span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="inZgmin" data-k="zgmin" data-min="6" data-max="5000" data-d="0" step="any" inputmode="decimal"><input type="number" class="form-control" id="inZgmax" data-k="zgmax" data-min="6" data-max="5000" data-d="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDev">Stage ratio may stray from its split by<span class="calc-hint" id="inDevHint">Wider finds closer totals, with stages less even</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDev" data-k="dev" data-min="0" data-max="100" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Results to list<span class="calc-hint" id="inNHint"></span></label>
+            <select class="form-select" id="inN" data-k="nres" data-num><option value="10">10</option><option value="20">20</option><option value="50">50</option></select>
+        </div>
+    </section>
+    </form>
+
+    <section id="split">
+        <h2 class="border-top pt-4 mt-5">Ratio Split</h2>
+        <p class="mb-3">Rules of thumb for gearboxes of spur gears in the usual layout, each stage of similar strength: the first stage takes the larger share, as its gears carry the minimum torque.</p>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="splitTable"></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Tooth Numbers</h2>
+        <p class="mb-3" id="resNote"></p>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The split follows rules of thumb for two- and three-stage gearboxes of spur gears with each stage of similar strength. With two stages the second stage ratio is 0.8 √i for the shortest and the smallest box, 0.75 √i for the lowest and √i for the lightest. With three stages the second and third take 1.1 and 0.8, 1.0 and 0.7, 1.0 and 1.0, or 1.25 and 0.8 times the cube root of i, and the first takes the rest. Four stages split equally.</li>
+            <li>The search tries every driving gear in the range for each stage and driven gears near the split, and picks the last driven gear that brings the total closest to the ratio wanted. The results are sorted by the error of the total ratio, then by how far the stages stray from the split.</li>
+            <li>A common factor between the teeth of a pair makes the same teeth meet again and again. With none (a hunting tooth pair), wear spreads over every tooth. The table shows the common factor of each pair.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The split rules are common rules of thumb for gearboxes of spur gears. The tooth search is exact arithmetic over the ranges given.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit.</p>
+<h3 class="h6 mt-4">Ratio Split</h3>
+<dl class="eq-list">
+<dt>Total ratio</dt><dd><span class="eq"><var>i</var> = <var>i</var><sub>1</sub> <var>i</var><sub>2</sub> … <var>i</var><sub>n</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Total ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>1</sub></span></th><td>Ratio of stage 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>2</sub></span></th><td>Ratio of stage 2</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>n</sub></span></th><td>Ratio of the last stage</td><td>–</td></tr></tbody></table></dd>
+<dt>Equal stages</dt><dd><span class="eq"><var>i</var><sub>k</sub> = <span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>i</var></span></span></span><span class="eq-note">For three stages, or <span class="eq"><var>i</var><sup>1/<var>n</var></sup></span> in general. Four stages are always equal.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var><sub>k</sub></span></th><td>Ratio of stage <span class="eq"><var>k</var></span> from the split</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Total ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of stages</td><td>–</td></tr></tbody></table></dd>
+<dt>Two stages</dt><dd><span class="eq"><span class="eq-one"><var>i</var><sub>2</sub> = <var>c</var><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>i</var></span></span></span><span class="eq-one"><var>i</var><sub>1</sub> = <span class="eq-fr"><span><var>i</var></span><span><var>i</var><sub>2</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>c</var></span> = 0.8 for the shortest box, 0.75 for the lowest, 1 for the lightest and 0.8 for the least volume</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var><sub>2</sub></span></th><td>Ratio of stage 2</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Factor of the rule</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Total ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>1</sub></span></th><td>Ratio of stage 1</td><td>–</td></tr></tbody></table></dd>
+<dt>Three stages</dt><dd><span class="eq"><span class="eq-one"><var>i</var><sub>2</sub> = <var>c</var><sub>2</sub><span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>i</var></span></span></span><span class="eq-one"><var>i</var><sub>3</sub> = <var>c</var><sub>3</sub><span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>i</var></span></span></span><span class="eq-one"><var>i</var><sub>1</sub> = <span class="eq-fr"><span><var>i</var></span><span><var>i</var><sub>2</sub> <var>i</var><sub>3</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>c</var><sub>2</sub></span>, <span class="eq"><var>c</var><sub>3</sub></span> = 1.1, 0.8 shortest, 1.0, 0.7 lowest, 1.0, 1.0 lightest, 1.25, 0.8 least volume</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var><sub>2</sub></span></th><td>Ratio of stage 2</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>2</sub></span></th><td>Factor of stage 2</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Total ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>3</sub></span></th><td>Ratio of stage 3</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>3</sub></span></th><td>Factor of stage 3</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>1</sub></span></th><td>Ratio of stage 1</td><td>–</td></tr></tbody></table></dd>
+<dt>Your own split</dt><dd><span class="eq"><var>i</var><sub>n</sub> = <span class="eq-fr"><span><var>i</var></span><span><var>i</var><sub>1</sub> <var>i</var><sub>2</sub> … <var>i</var><sub>n-1</sub></span></span></span><span class="eq-note">The last stage takes the rest</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var><sub>n</sub></span></th><td>Ratio of the last stage</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Total ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>1</sub></span></th><td>Ratio of stage 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>2</sub></span></th><td>Ratio of stage 2</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>n-1</sub></span></th><td>Ratio of the stage before the last</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Tooth Numbers</h3>
+<dl class="eq-list">
+<dt>Ratio of a set</dt><dd><span class="eq"><span class="eq-one"><var>i</var>′ = Π<span class="eq-fr"><span><var>z</var><sub>2k</sub></span><span><var>z</var><sub>1k</sub></span></span></span><span class="eq-one"><var>e</var> = <span class="eq-fr"><span><var>i</var>′</span><span><var>i</var></span></span> − 1</span></span><span class="eq-note">Driving gears <span class="eq"><var>z</var><sub>1</sub></span> over their range, driven gears <span class="eq"><var>z</var><sub>2</sub></span> within the deviation allowed of <span class="eq"><var>z</var><sub>1</sub> <var>i</var><sub>k</sub></span> and within their range</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var>′</span></th><td>Ratio of a set of teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2k</sub></span></th><td>Teeth of the driven gear of stage <span class="eq"><var>k</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1k</sub></span></th><td>Teeth of the driving gear of stage <span class="eq"><var>k</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Error of the ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Total ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth of a driving gear</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth of a driven gear</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>k</sub></span></th><td>Ratio of stage <span class="eq"><var>k</var></span> from the split</td><td>–</td></tr></tbody></table></dd>
+<dt>Search</dt><dd><span class="eq-say">Every set whose error can still beat the best found so far, the last stage from the tooth count nearest the ideal outwards</span></dd>
+<dt>Order</dt><dd><span class="eq"><var>s</var> = Σ|<span class="eq-fn">ln</span><span class="eq-fr"><span><var>z</var><sub>2k</sub>/<var>z</var><sub>1k</sub></span><span><var>i</var><sub>k</sub></span></span>|</span><span class="eq-note">Sets in order of <span class="eq">|<var>e</var>|</span>, then of <span class="eq"><var>s</var></span>, how far the stages lie from the split</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Spread of the stages from the split</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2k</sub></span></th><td>Teeth of the driven gear of stage <span class="eq"><var>k</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1k</sub></span></th><td>Teeth of the driving gear of stage <span class="eq"><var>k</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>k</sub></span></th><td>Ratio of stage <span class="eq"><var>k</var></span> from the split</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Error of the ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Common factor</dt><dd><span class="eq-say">The greatest common divisor of the teeth of each pair. 1 makes a hunting tooth pair, where each tooth meets every tooth of the other in turn.</span></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same values. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="spur-and-helical-gear.html">Spur and Helical Gear</a><span class="text-body-secondary">Rate each stage.</span></li>
+            <li><a href="planetary-gear-set.html">Planetary Gear Set</a><span class="text-body-secondary">A large ratio in one stage.</span></li>
+            <li><a href="timing-belt-drive.html">Timing Belt Drive</a><span class="text-body-secondary">Toothed belts for a ratio.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#gear-ratio-design" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Gear Ratio: the split of a total ratio between stages, and a search for the numbers of teeth. Form handling in fluid-ui.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, U = window.FUI;
+    if (!C || !U) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.ratio.v1';
+    var DEF = { i: 17.5, st: 2, split: 'L', i1: 5, i2: 3.5, i3: 1, zmin: 17, zmax: 25, zgmin: 17, zgmax: 150, dev: 10, nres: 10 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var S = C.load(KEY, DEF, fromQuery);
+    U.valid(S, DEF);
+    ['zmin', 'zmax', 'zgmin', 'zgmax', 'st', 'nres'].forEach(function (k) { S[k] = Math.round(S[k]); });
+    C.save(KEY, S);
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (['zmin', 'zmax', 'zgmin', 'zgmax'].indexOf(k) >= 0) { S[k] = Math.round(S[k]); } }
+    U.bind(S, changed, after);
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#gear-ratio-design'; }
+    C.shareButtons(shareLink);
+    function n3(v, d) { var dd = d === undefined ? 3 : d; return fin(v) ? num(Math.abs(v) < 0.5 * Math.pow(10, -dd) ? 0 : v, dd) : '–'; }
+    function gcd(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
+    /* the rules of thumb: the later stages from the root of i, the first takes the rest */
+    var RULE2 = { L: 0.8, H: 0.75, M: 1, V: 0.8 }, RULE3 = { L: [1.1, 0.8], H: [1.0, 0.7], M: [1.0, 1.0], V: [1.25, 0.8] };
+    function split(i, n, how) {
+        if (n === 1) { return [i]; }
+        if (how === 'own') {
+            var r = [S.i1, S.i2, S.i3].slice(0, n - 1), p = r.reduce(function (a, b) { return a * b; }, 1);
+            return r.concat([i / p]);
+        }
+        if (how === 'E' || n === 4 || i < 1) { var e = Math.pow(i, 1 / n), a = []; for (var k = 0; k < n; k++) { a.push(e); } return a; }
+        if (n === 2) { var s2 = RULE2[how] * Math.sqrt(i); return [i / s2, s2]; }
+        var c = RULE3[how], r3 = Math.cbrt(i), b = c[0] * r3, t = c[1] * r3; return [i / (b * t), b, t];
+    }
+    /* the search: driving gears over the range; driven gears near the split for all but the last stage; in the last stage every driven
+       gear that the tooth range and the stage limit both allow, from the nearest to the ideal outwards, so a boundary that cuts off
+       the ideal count still leaves the closest count inside it */
+    function search(i, tgt) {
+        var n = tgt.length, out = [], cap = 1500000, visits = 0, capped = false, dv = S.dev / 100, need = Math.max(1, S.nres || 10), bestE = [];
+        /* the errors of the best sets found so far, to know when a stage that cannot reach the ratio can still beat them */
+        var noted = {};
+        function note(e, all) { var key = all.map(function (q) { return q[0] + '/' + q[1]; }).sort().join(' '); if (noted[key]) { return; } noted[key] = 1;   /* the same set in another order counts once */
+            var a = Math.abs(e), j = bestE.length; bestE.push(a); while (j > 0 && bestE[j - 1] > a) { bestE[j] = bestE[j - 1]; j--; } bestE[j] = a; if (bestE.length > need) { bestE.length = need; } }
+        function bar() { return bestE.length < need ? Infinity : bestE[need - 1]; }
+        var zp = []; for (var z = S.zmin; z <= S.zmax; z++) { zp.push(z); }
+        /* the minimum and maximum product the stages after k can give, within their limits */
+        var lo = [], hi = []; lo[n] = 1; hi[n] = 1;
+        for (var k = n - 1; k >= 0; k--) { lo[k] = lo[k + 1] * tgt[k] * Math.max(1 - dv, 0); hi[k] = hi[k + 1] * tgt[k] * (1 + dv); }
+        function rec(k, num, den, pairs) {
+            if (capped) { return; }
+            if (k === n - 1) {
+                zp.forEach(function (p) {
+                    var c = p * tgt[k], g0 = Math.max(S.zgmin, Math.ceil(c * (1 - dv) - 1e-9)), g1 = Math.min(S.zgmax, Math.floor(c * (1 + dv) + 1e-9));
+                    if (g0 > g1) { return; }
+                    var ideal = Math.min(g1, Math.max(g0, i * den * p / num)), dn = Math.floor(ideal), upw = dn + 1, gg;
+                    /* outwards from the ideal on both sides, the nearer first, so the error only grows: each side stops once it is worse
+                       than the sets already found */
+                    function take(g) {
+                        var tot = num * g / (den * p), e = tot / i - 1;
+                        if (Math.abs(e) > bar() * (1 + 1e-9)) { return false; }
+                        visits++;
+                        var all = pairs.concat([[p, g]]);
+                        out.push({ p: all, r: tot, e: e, s: all.reduce(function (a, q, j) { return a + Math.abs(Math.log(q[1] / q[0] / tgt[j])); }, 0) }); note(e, all);
+                        return true;
+                    }
+                    var goDn = dn >= g0, goUp = upw <= g1;
+                    if (dn > g1) { dn = g1; } if (upw < g0) { upw = g0; }
+                    while (goDn || goUp) {
+                        var pickDn = goDn && (!goUp || ideal - dn <= upw - ideal);
+                        if (pickDn) { gg = dn--; if (!take(gg) || dn < g0) { goDn = false; } }
+                        else { gg = upw++; if (!take(gg) || upw > g1) { goUp = false; } }
+                    }
+                });
+                if (out.length > 4000) { out.sort(cmp); out.length = 1000; }
+                if (visits > cap) { capped = true; }
+                return;
+            }
+            zp.forEach(function (p) {
+                if (capped) { return; }
+                var c = p * tgt[k], g0 = Math.max(S.zgmin, Math.ceil(c * (1 - dv))), g1 = Math.min(S.zgmax, Math.floor(c * (1 + dv))), gs = [];
+                for (var g = g0; g <= g1; g++) { gs.push(g); }
+                gs.sort(function (a, b) { return Math.abs(a - c) - Math.abs(b - c); });       /* nearest the split first */
+                for (var j = 0; j < gs.length && !capped; j++) {
+                    var rem = i * den * p / (num * gs[j]);                                      /* what the later stages must give */
+                    visits++;
+                    /* the later stages can give from lo to hi: the closest they can come to rem bounds the error of this branch, and the branch
+                       is followed unless that is worse than the sets already found */
+                    var reach = Math.min(hi[k + 1], Math.max(lo[k + 1], rem)), eMin = Math.abs(reach / rem - 1);
+                    if (eMin > 1e-9 && eMin > bar() * (1 + 1e-9)) { continue; }
+                    rec(k + 1, num * gs[j], den * p, pairs.concat([[p, gs[j]]]));
+                }
+            });
+        }
+        rec(0, 1, 1, []);
+        out.sort(cmp);
+        /* drop the same set of pairs in another order */
+        var seen = {}, res = [];
+        out.forEach(function (o) { var key = o.p.map(function (q) { return q[0] + '/' + q[1]; }).sort().join(' '); if (!seen[key]) { seen[key] = 1; res.push(o); } });
+        return { list: res, capped: capped };
+    }
+    function cmp(a, b) { var d = Math.abs(a.e) - Math.abs(b.e); return Math.abs(d) > 1e-12 ? d : a.s - b.s; }
+    var X = null;
+    function render() {
+        $('splitRow').hidden = S.st === 1; $('ownRow').hidden = S.split !== 'own' || S.st === 1;
+        var err = [], warn = [];
+        if (S.zmax < S.zmin) { err.push('The maximum teeth of the driving gears is less than the least.'); }
+        if (S.zgmax < S.zgmin) { err.push('The maximum teeth of the driven gears is less than the least.'); }
+        var tgt = split(S.i, S.st, S.split);
+        if (!tgt.every(function (x) { return fin(x) && x > 0; })) { err.push('Your stage ratios leave no ratio for the last stage.'); }
+        var R = err.length ? { list: [], capped: false } : search(S.i, tgt);
+        if (!err.length && !R.list.length) { err.push('No set of teeth in these ranges comes within the stage limits: widen the ranges or let the stages stray further from the split.' + (S.i < 1 ? ' For a speed-up the driven gears need fewer teeth than the driving ones: lower the minimum driven teeth.' : '')); }
+        if (R.capped) { warn.push('The ranges are wide, so the search stopped after 1.5 million tries. Narrow them to be sure of the best.'); }
+        if (S.split === 'own' && S.st > 1 && tgt[tgt.length - 1] < 1 && S.i > 1) { warn.push('Your split leaves the last stage speeding up.'); }
+        X = { tgt: tgt, R: R };
+        var best = R.list[0];
+        $('status').className = 'badge ' + (err.length ? 'text-bg-danger' : best && Math.abs(best.e) < 1e-12 ? 'text-bg-success' : 'text-bg-warning');
+        $('status').textContent = err.length ? 'No solution' : Math.abs(best.e) < 1e-12 ? 'Exact ratio found' : 'Closest ratio found';
+        $('placeName').textContent = 'Ratio ' + n3(S.i, 4) + ' in ' + S.st + (S.st === 1 ? ' stage' : ' stages');
+        $('placeSub').textContent = S.st > 1 ? 'Split ' + tgt.map(function (x) { return n3(x, 3); }).join(' × ') : '';
+        var F = !best ? [] : [['Best teeth', best.p.map(function (q) { return q[0] + '/' + q[1]; }).join(', '), S.st > 1 ? 'Driving/driven, stage by stage' : 'Driving/driven'],
+            ['Ratio found', n3(best.r, 6), 'Error ' + n3(best.e * 100, 4) + ' %'],
+            ['Stage ratios', best.p.map(function (q) { return n3(q[1] / q[0], 3); }).join(' × '), 'Split ' + tgt.map(function (x) { return n3(x, 3); }).join(' × ')],
+            ['Solutions listed', String(Math.min(R.list.length, S.nres)), 'Of ' + R.list.length + ' within the limits']];
+        $('facts').className = 'sm-facts sm-4';
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = err.concat(warn).join(' ');
+        $('barPlace').textContent = 'Ratio ' + n3(S.i, 3); $('barValue').textContent = best ? best.p.map(function (q) { return q[0] + '/' + q[1]; }).join(', ') + ' · error ' + n3(best.e * 100, 3) + ' %' : 'No solution';
+        $('calcBar').hidden = false;
+        tables(); figure();
+    }
+    function tables() {
+        var i = S.i, rows = '';
+        [['L', 'The shortest gearbox'], ['H', 'The lowest gearbox'], ['M', 'The minimum mass'], ['V', 'The minimum volume']].forEach(function (c) {
+            var a = split(i, 2, c[0]), b = split(i, 3, c[0]);
+            rows += '<tr><td>' + esc(c[1]) + '</td><td class="calc-num text-end">' + n3(a[0], 3) + ' × ' + n3(a[1], 3) + '</td><td class="calc-num text-end">' + n3(b[0], 3) + ' × ' + n3(b[1], 3) + ' × ' + n3(b[2], 3) + '</td></tr>';
+        });
+        $('splitTable').innerHTML = '<thead><tr><th>Split for</th><th class="text-end">Two stages</th><th class="text-end">Three stages</th></tr></thead><tbody>' + rows + '</tbody>';
+        var n = S.st, L = X.R.list.slice(0, S.nres), h = '<thead><tr><th>#</th>';
+        for (var k = 1; k <= n; k++) { h += '<th class="text-end">Stage ' + k + '</th>'; }
+        h += '<th class="text-end">Total ratio</th><th class="text-end">Error</th><th class="text-end">Common factors</th></tr></thead>';
+        $('resTable').innerHTML = h + '<tbody>' + L.map(function (o, j) {
+            return '<tr' + (j === 0 ? ' class="table-active fw-semibold"' : '') + '><td>' + (j + 1) + '</td>' + o.p.map(function (q) { return '<td class="calc-num text-end">' + q[0] + ' / ' + q[1] + '</td>'; }).join('')
+                + '<td class="calc-num text-end">' + n3(o.r, 6) + '</td><td class="calc-num text-end">' + n3(o.e * 100, 4) + ' %</td><td class="calc-num text-end">' + o.p.map(function (q) { return gcd(q[0], q[1]); }).join(', ') + '</td></tr>';
+        }).join('') + '</tbody>';
+        $('resNote').textContent = L.length ? 'Each stage as driving / driven teeth. Ratio = driven ÷ driving. A common factor of 1 is a hunting tooth pair.' : '';
+    }
+    /* the best train drawn as pitch circles of one module, each stage beside the last on a shared shaft */
+    function figure() {
+        var best = X.R.list[0], W = $('fig1').parentNode.clientWidth || 800;
+        if (!best) { $('fig1').innerHTML = ''; return; }
+        var gears = [], x = 0, sh = [];
+        best.p.forEach(function (q, k) {
+            var r1 = q[0] / 2, r2 = q[1] / 2;
+            if (k === 0) { sh.push(x); }
+            gears.push({ x: x, r: r1, k: k, d: true });
+            x += r1 + r2; sh.push(x);
+            gears.push({ x: x, r: r2, k: k, d: false });
+        });
+        var xmin = -gears[0].r, xmax = Math.max.apply(null, gears.map(function (g) { return g.x + g.r; })), rmax = Math.max.apply(null, gears.map(function (g) { return g.r; }));
+        var H = Math.round(Math.min(300, Math.max(160, W * 2 * rmax / (xmax - xmin) * 1.1))), sc = Math.min((W - 20) / (xmax - xmin), (H - 30) / (2 * rmax)), ox = (W - (xmax - xmin) * sc) / 2 - xmin * sc, oy = (H - 14) / 2;
+        var s = '';
+        gears.forEach(function (g) {
+            s += '<circle cx="' + (ox + g.x * sc).toFixed(1) + '" cy="' + oy.toFixed(1) + '" r="' + (g.r * sc).toFixed(1) + '" class="' + (g.d ? 'gd-pin' : 'gd-gear') + '"></circle>';
+        });
+        sh.forEach(function (x0, k) { var X0 = ox + x0 * sc; s += '<line x1="' + (X0 - 5).toFixed(1) + '" y1="' + oy + '" x2="' + (X0 + 5).toFixed(1) + '" y2="' + oy + '" class="gd-cross"></line><line x1="' + X0.toFixed(1) + '" y1="' + (oy - 5) + '" x2="' + X0.toFixed(1) + '" y2="' + (oy + 5) + '" class="gd-cross"></line><text x="' + X0.toFixed(1) + '" y="' + (H - 2) + '" class="gd-txt" text-anchor="middle">' + (k === 0 ? 'In' : k === sh.length - 1 ? 'Out' : 'Shaft ' + (k + 1)) + '</text>'; });
+        $('fig1').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The best gear train, as pitch circles">' + s + '</svg>'
+            + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3"><span><span class="sm-sw gd-sw-pin"></span> Driving gears</span><span><span class="sm-sw gd-sw-gear"></span> Driven gears</span><span>Pitch circles to one module. Each driven gear shares its shaft with the next driving gear</span></figcaption>';
+    }
+    U.fill(S); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; figure(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

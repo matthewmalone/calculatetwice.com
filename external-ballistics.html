@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>External Ballistics Calculator – Calculate Twice</title>
+    <meta name="description" content="Point-mass trajectory with G1, G7 and other drag functions: drop, wind drift, velocity, energy, time of flight and zeroing.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/external-ballistics.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="External Ballistics Calculator – Calculate Twice">
+    <meta property="og:description" content="Point-mass trajectory with G1, G7 and other drag functions: drop, wind drift, velocity, energy, time of flight and zeroing.">
+    <meta property="og:url" content="https://www.calculatetwice.com/external-ballistics.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="External Ballistics Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Point-mass trajectory with G1, G7 and other drag functions: drop, wind drift, velocity, energy, time of flight and zeroing.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/external-ballistics.html#app", "name": "External Ballistics", "url": "https://www.calculatetwice.com/external-ballistics.html", "description": "Point-mass trajectory with G1, G7 and other drag functions: drop, wind drift, velocity, energy, time of flight and zeroing.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "External Ballistics", "item": "https://www.calculatetwice.com/external-ballistics.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#external-ballistics">External Ballistics</a>
+        <a href="#air">Air and Wind</a>
+        <a href="#projectile-a">Projectile A</a>
+        <a href="#projectile-b">Projectile B</a>
+        <a href="#aim">Aim</a>
+        <a href="#tables">At Set Distances</a>
+        <a href="#drift">Wind Drift</a>
+        <a href="#lead">Lead on a Moving Target</a>
+        <a href="#along">Along the Flight</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="external-ballistics">
+        <h1 class="mb-3">External Ballistics</h1>
+        <p>Follow a projectile through the air under drag, gravity and wind, from a sample such as a slingshot ball, an arrow or an air gun pellet, or your own size, mass, muzzle velocity and ballistic coefficient. Zero it or set the launch angle, and see the path, wind drift, velocity, energy and time of flight, comparing two projectiles.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The ballistics calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Projectile</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#projectile-a" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bl-main" id="pathFig"></div>
+            <ul class="sm-legend small text-body-secondary mt-1" id="legend">
+                <li><span class="sm-ln"></span><span id="legA">Projectile A</span></li>
+                <li id="legBItem"><span class="sm-ln bl-ln-b"></span><span id="legB">Projectile B</span></li>
+                <li><span class="sm-ln pl-ln-req"></span>Line of sight, and the speed of sound</li>
+                <li><span class="sm-ln pl-ln-mark"></span>Zero point</li>
+            </ul>
+            <p class="mb-0 mt-2" id="ballNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="air">
+        <h2 class="border-top pt-4 mt-5">Air and Wind</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inAlt">Altitude<span class="calc-hint">Above sea level, where you shoot from</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAlt" step="any" inputmode="decimal"><span class="input-group-text" data-unit="alt">m</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="airLabel">Temperature and pressure<span class="calc-hint">The standard atmosphere drops 6.5 °C for each kilometre up</span></span>
+            <div class="btn-group" role="group" aria-labelledby="airLabel">
+                <input type="radio" class="btn-check" name="airMode" id="airStd" autocomplete="off"><label class="btn btn-outline-secondary" for="airStd">Standard for the altitude</label>
+                <input type="radio" class="btn-check" name="airMode" id="airOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="airOwn">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inTemp">Air temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTemp" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inPres">Air pressure<span class="calc-hint">The station pressure, not corrected to sea level</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inPres" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kpa">kPa</span></div>
+        </div>
+        <div class="calc-row wd-sub">
+            <span class="calc-label">Air density and speed of sound</span>
+            <span class="calc-num" id="airOut"></span>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="windLabel">Wind</span>
+            <div class="btn-group" role="group" aria-labelledby="windLabel">
+                <input type="radio" class="btn-check" name="windMode" id="windSteady" autocomplete="off"><label class="btn btn-outline-secondary" for="windSteady">Steady</label>
+                <input type="radio" class="btn-check" name="windMode" id="windVar" autocomplete="off"><label class="btn btn-outline-secondary" for="windVar">Changes along the path</label>
+            </div>
+        </div>
+        <div id="windSteadyRows">
+            <div class="calc-row wd-sub">
+                <label for="inWind">Wind speed</label>
+                <div class="input-group"><input type="number" class="form-control" id="inWind" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inWindDir">Blowing toward<span class="calc-hint">From the line of fire: 0° with the shot, 90° across from left to right, 180° into the shooter's face</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inWindDir" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+            </div>
+        </div>
+        <div id="windVarRows"></div>
+    </section>
+
+    <section id="projectile-a">
+        <h2 class="border-top pt-4 mt-5">Projectile A</h2>
+        <div id="projARows"></div>
+    </section>
+
+    <section id="projectile-b">
+        <h2 class="border-top pt-4 mt-5">Projectile B</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="cmpLabel">Compare a second projectile<span class="calc-hint">Its path and values show beside the first</span></span>
+            <div class="btn-group" role="group" aria-labelledby="cmpLabel">
+                <input type="radio" class="btn-check" name="cmp" id="cmpOff" autocomplete="off"><label class="btn btn-outline-secondary" for="cmpOff">No</label>
+                <input type="radio" class="btn-check" name="cmp" id="cmpOn" autocomplete="off"><label class="btn btn-outline-secondary" for="cmpOn">Yes</label>
+            </div>
+        </div>
+        <div id="projBRows"></div>
+    </section>
+
+    <section id="aim">
+        <h2 class="border-top pt-4 mt-5">Aim</h2>
+        <div class="calc-row">
+            <label for="inSight">Sight height<span class="calc-hint">The line of sight above the middle of the bore</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSight" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cm">cm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="aimLabel">Aim by</span>
+            <div class="btn-group" role="group" aria-labelledby="aimLabel">
+                <input type="radio" class="btn-check" name="aimMode" id="aimZero" autocomplete="off"><label class="btn btn-outline-secondary" for="aimZero">Zero distance</label>
+                <input type="radio" class="btn-check" name="aimMode" id="aimAngle" autocomplete="off"><label class="btn btn-outline-secondary" for="aimAngle">Launch angle</label>
+            </div>
+        </div>
+        <div id="zeroRows">
+            <div class="calc-row wd-sub">
+                <label for="inZero">Zero distance<span class="calc-hint">Where the path crosses the line of sight on its way down</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inZero" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dist">m</span></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inZeroH">Zero point above the sight<span class="calc-hint">For shooting uphill. Below zero for downhill</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inZeroH" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dist">m</span></div>
+            </div>
+        </div>
+        <div id="angleRows">
+            <div class="calc-row wd-sub">
+                <label for="inAngA">Launch angle, A<span class="calc-hint">Of the bore above level</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inAngA" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+            </div>
+            <div class="calc-row wd-sub" id="angBRow">
+                <label for="inAngB">Launch angle, B</label>
+                <div class="input-group"><input type="number" class="form-control" id="inAngB" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inMax">Tables up to<span class="calc-hint">The tables are at ten even steps up to this distance</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inMax" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dist">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="ws0">Crosswinds for the drift table<span class="calc-hint" data-unit-hint="vel">Across the line of fire, m/s</span></label>
+            <div class="cm-grid" id="wsRow"></div>
+        </div>
+        <div class="calc-row">
+            <label for="ts0">Target speeds for the lead table<span class="calc-hint" data-unit-hint="kmh">Across the line of fire, km/h</span></label>
+            <div class="cm-grid" id="tsRow"></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="tables">
+        <h2 class="border-top pt-4 mt-5">At Set Distances</h2>
+        <p class="small text-body-secondary" id="tabNote">Height against the line of sight: above zero the projectile passes over the point of aim. An angle of 1 MOA is 2.91 cm at 100 m, 1 mrad is 10 cm at 100 m.</p>
+        <div id="distTables"></div>
+    </section>
+
+    <section id="drift">
+        <h2 class="border-top pt-4 mt-5">Wind Drift</h2>
+        <p class="small text-body-secondary">How far a steady wind straight across the line of fire carries the projectile, with the angle in MOA in brackets. The rest of the wind you set is left out here.</p>
+        <div id="driftTables"></div>
+    </section>
+
+    <section id="lead">
+        <h2 class="border-top pt-4 mt-5">Lead on a Moving Target</h2>
+        <p class="small text-body-secondary">How far a target crossing at each speed moves while the projectile is in flight.</p>
+        <div id="leadTables"></div>
+    </section>
+
+    <section id="along">
+        <h2 class="border-top pt-4 mt-5">Along the Flight</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The projectile is a point mass with three forces: gravity, g = 9.80665 m/s², and the drag of the air acting straight against its motion through the air, the wind included. Spin drift, the Coriolis effect and the projectile's yaw are left out.</li>
+            <li>Drag F = ½ ρ v² S i Cd(M): ρ the air density, v the speed through the air, S the frontal area from the diameter, Cd(M) the drag coefficient of the standard projectile of the chosen function at Mach number M, and i the form factor, how much more or less the projectile drags than that standard.</li>
+            <li>Ballistic coefficient BC = m ÷ (d² i), with the mass m in lb and the diameter d in in, so BC is in lb/in². A BC always belongs to one drag function, most often G1.</li>
+            <li>The air: ρ = p M ÷ (R T) from the pressure and temperature. Along the path the temperature falls 6.5 °C for each kilometre the projectile climbs and the pressure follows the standard atmosphere. The speed of sound is √(γ R T ÷ M) with γ = 1.4, 331.3 m/s at 0 °C.</li>
+            <li>The path is stepped through time by fourth-order Runge–Kutta, about 2,000 steps over the longest distance asked for. Values between steps are interpolated along the path.</li>
+            <li>To zero, the launch angle is found so the path passes through the zero point on its way down, by the secant method. The line of sight runs from the sight, above the bore, to the zero point.</li>
+            <li>The drift table repeats the flight for each crosswind. The lead is the target's speed times the time of flight.</li>
+            <li>The drag of a real projectile differs a little from its standard function, and the effects left out grow with distance, so check long shots against real firing.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Drag functions G1, G2, G5, G6, G7, G8 and GI, the 1943 function and a sphere, as tables of drag coefficient against Mach number.</li>
+            <li>Sample projectiles: a few generic examples at the common sizes, a slingshot ball, a bow arrow, a crossbow bolt and an air gun pellet, with typical diameters, masses, launch velocities and ballistic coefficients from published catalogue data. Velocities change with the bow or gun and the lot. Use your own chronograph readings and the maker's BC for real work.</li>
+            <li>The standard atmosphere for the temperature and pressure at an altitude.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Air</h3>
+<dl class="eq-list">
+<dt>Standard air</dt><dd><span class="eq"><span class="eq-one"><var>t</var> = 15 − 0.0065<var>h</var></span><span class="eq-one"><var>p</var> = <var>p</var><sub>0</sub><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span>0.0065<var>h</var></span><span><var>t</var> + 0.0065<var>h</var> + 273.15</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">5.257</sup></span></span></span><span class="eq-note"><span class="eq"><var>p</var><sub>0</sub></span> = 101.325 kPa at sea level</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Height above sea level</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Air pressure</td><td>kPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>0</sub></span></th><td>Pressure at sea level</td><td>kPa</td></tr></tbody></table></dd>
+<dt>Density and speed of sound</dt><dd><span class="eq"><span class="eq-one"><var>ρ</var> = <span class="eq-fr"><span>1000<var>p</var> × 0.0289647</span><span>8.314462(<var>t</var> + 273.15)</span></span></span><span class="eq-one"><var>a</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>1.4 × 8.314462(<var>t</var> + 273.15)</span><span>0.0289647</span></span></span></span></span></span><span class="eq-note">Both followed with the height of the projectile</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Air density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Air pressure</td><td>kPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Speed of sound</td><td>m/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Drag</h3>
+<dl class="eq-list">
+<dt>Ballistic coefficient and form factor</dt><dd><span class="eq"><span class="eq-one"><var>BC</var> = <span class="eq-fr"><span><var>m</var></span><span><var>d</var><sup>2</sup> <var>i</var></span></span></span><span class="eq-one"><var>i</var> = <span class="eq-fr"><span><var>m</var></span><span><var>d</var><sup>2</sup> <var>BC</var></span></span></span></span><span class="eq-note"><span class="eq"><var>m</var></span> in lb and <span class="eq"><var>d</var></span> in inches</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>BC</var></span></th><td>Ballistic coefficient</td><td>lb/in²</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the projectile</td><td>lb</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Diameter</td><td>in</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Form factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Drag coefficient</dt><dd><span class="eq"><span class="eq-one"><var>c</var><sub>d</sub> = <var>i</var> <var>c</var><sub>d,G</sub>(<var>M</var>)</span><span class="eq-one"><var>M</var> = <span class="eq-fr"><span><var>v</var><sub>r</sub></span><span><var>a</var></span></span></span></span><span class="eq-note"><span class="eq"><var>c</var><sub>d,G</sub></span> of the standard projectile chosen, straight between its points</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>d</sub></span></th><td>Drag coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Form factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>d,G</sub></span></th><td>Drag coefficient of the standard projectile</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Mach number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>r</sub></span></th><td>Speed through the air</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Speed of sound</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Drag</dt><dd><span class="eq"><span class="eq-one"><var>F</var> = <span class="eq-fr"><span>1</span><span>2</span></span><var>c</var><sub>d</sub> <var>S</var> <var>ρ</var> <var>v</var><span class="eq-ss"><sup>2</sup><sub>r</sub></span></span><span class="eq-one"><var>S</var> = <span class="eq-fr"><span>π <var>d</var><sup>2</sup></span><span>4</span></span></span></span><span class="eq-note">Straight against the motion through the air, <span class="eq"><var>v</var><sub>r</sub></span> the speed against the wind</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Drag</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>d</sub></span></th><td>Drag coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Cross section</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Air density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>r</sub></span></th><td>Speed through the air</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Diameter</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Flight</h3>
+<dl class="eq-list">
+<dt>Equations of motion</dt><dd><span class="eq"><span class="eq-fr"><span><span class="eq-fn">d</span><var>v</var></span><span><span class="eq-fn">d</span><var>t</var></span></span> = −<span class="eq-fr"><span><var>F</var></span><span><var>m</var></span></span><span class="eq-fr"><span><var>v</var><sub>r</sub></span><span>|<var>v</var><sub>r</sub>|</span></span> − <var>g</var></span><span class="eq-note">In three axes, down range, across and up, stepped by fourth-order Runge–Kutta, <span class="eq"><var>g</var></span> = 9.80665 m/s²</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Drag</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the projectile</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>r</sub></span></th><td>Speed through the air</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Launch angle for a zero</dt><dd><span class="eq-say">The angle at which the path passes through the zero point, by the secant method, then by halving if that fails</span></dd>
+<dt>Height against the sight line</dt><dd><span class="eq"><var>z</var><sub>l</sub> = <var>z</var> − <var>x</var><span class="eq-fr"><span><var>z</var><sub>0</sub></span><span><var>x</var><sub>0</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>l</sub></span></th><td>Height against the sight line</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Height above the sight</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance down range</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>0</sub></span></th><td>Height of the zero point</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>0</sub></span></th><td>Distance of the zero point</td><td>m</td></tr></tbody></table></dd>
+<dt>Energy</dt><dd><span class="eq"><span class="eq-one"><var>E</var> = <span class="eq-fr"><span><var>m</var> <var>v</var><sup>2</sup></span><span>2</span></span></span><span class="eq-one"><var>E</var><sub>S</sub> = <span class="eq-fr"><span><var>E</var></span><span>10<sup>4</sup> <var>S</var></span></span></span></span><span class="eq-note">In J, and per cm² of the cross section</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the projectile</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>S</sub></span></th><td>Energy per area</td><td>J/cm²</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Cross section</td><td>m²</td></tr></tbody></table></dd>
+<dt>Drift and lead</dt><dd><span class="eq-say">Drift from a second flight in a steady crosswind. Lead of a moving target, its speed times the time of flight.</span></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same projectiles, air and aim. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="compression-spring.html">Compression Spring</a><span class="text-body-secondary">Check a cylindrical compression spring: rate, stress, solid and free length.</span></li>
+            <li><a href="beam-deflection.html">Beam Deflection</a><span class="text-body-secondary">Check a beam over up to six fields: reactions, bending moment, deflection and stress, with steel profile tables.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#external-ballistics" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="ballistics-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* External Ballistics. The calculation is in ballistics-engine.js (worked in SI: m, m/s, kg, mm, °C, kPa, J) and the
+   charts in ballistics-draw.js; this script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.BALLISTICS, DR = window.BALLDRAW;
+    if (!C || !E || !DR) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.ballistics.v3';
+    var MODELS = E.MODELS, BUL = E.BULLETS;
+    function idxOf(name) { for (var i = 0; i < BUL.length; i++) { if (BUL[i].name === name) { return i; } } return 0; }
+    function fromSample(i) { var b = BUL[i]; return { sample: i, d: b.d, m: b.m_kg, v0: b.v0, model: MODELS[(b.drag | 0) - 1] || 'G1', bcMode: 'bc', bc: b.bc, i: E.formFactor(b.m_kg, b.d, b.bc) }; }
+    var DEF = { u: 'si', alt: 0, airStd: false, t: 20, p: 101.325, windMode: 'steady', wind: 0, windDir: 90, windVar: [{ x: 0, vx: 0, vy: 2, vz: 0 }, { x: 50, vx: 0, vy: 4, vz: 0 }],
+        A: fromSample(idxOf('Domed pellet 4.5 mm (.177)')), cmp: true, B: fromSample(idxOf('Domed pellet 5.5 mm (.22)')),
+        hs: 0.05, aim: 'zero', x0: 25, z0: 0, angA: 0.5, angB: 0.6, xmax: 50, ws: [2, 4, 6, 8, 10], ts: [5, 10, 20, 30, 40] };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function validProj(p, d) {
+        p = p && typeof p === 'object' ? p : {};
+        var o = { sample: inR(p.sample, -1, BUL.length - 1, d.sample) | 0, d: inR(p.d, 0.1, 1000, d.d), m: inR(p.m, 1e-6, 1000, d.m), v0: inR(p.v0, 1, 3000, d.v0),
+            model: MODELS.indexOf(p.model) >= 0 ? p.model : d.model, bcMode: p.bcMode === 'i' ? 'i' : 'bc', bc: inR(p.bc, 1e-4, 10, d.bc), i: inR(p.i, 1e-3, 100, d.i) };
+        return o;
+    }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.alt = inR(s.alt, -500, 9000, 0); s.airStd = s.airStd === true; s.t = inR(s.t, -60, 60, 20); s.p = inR(s.p, 20, 120, 101.325);
+        s.windMode = s.windMode === 'var' ? 'var' : 'steady'; s.wind = inR(s.wind, 0, 100, 0); s.windDir = inR(s.windDir, -360, 360, 90);
+        s.windVar = (Array.isArray(s.windVar) ? s.windVar : []).slice(0, 5).map(function (w) { w = w || {}; return { x: inR(w.x, 0, 1e5, 0), vx: inR(w.vx, -100, 100, 0), vy: inR(w.vy, -100, 100, 0), vz: inR(w.vz, -100, 100, 0) }; });
+        if (!s.windVar.length) { s.windVar = JSON.parse(JSON.stringify(DEF.windVar)); }
+        s.A = validProj(s.A, DEF.A); s.B = validProj(s.B, DEF.B); s.cmp = s.cmp !== false;
+        s.hs = inR(s.hs, 0, 1, 0.05); s.aim = s.aim === 'angle' ? 'angle' : 'zero'; s.x0 = inR(s.x0, 0.1, 1e5, 25); s.z0 = inR(s.z0, -1e4, 1e4, 0);
+        s.angA = inR(s.angA, -30, 45, 0.5); s.angB = inR(s.angB, -30, 45, 0.6); s.xmax = inR(s.xmax, 1, 1e5, 50);
+        s.ws = [0, 1, 2, 3, 4].map(function (i) { return inR(Array.isArray(s.ws) ? s.ws[i] : null, 0, 100, DEF.ws[i]); });
+        s.ts = [0, 1, 2, 3, 4].map(function (i) { return inR(Array.isArray(s.ts) ? s.ts[i] : null, 0, 1000, DEF.ts[i]); });
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function z(x) { return Math.abs(x) < 1e-12 ? 0 : x; }
+    function numz(x, d) { return num(+(+x).toFixed(d) === 0 ? 0 : x, d); }
+    function dd(x) { var r = +x.toFixed(6); return num(r, Math.abs(r - Math.round(r)) < 1e-6 ? 0 : Math.abs(r * 10 - Math.round(r * 10)) < 1e-5 ? 1 : 2); }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(6, n - 1 - Math.floor(Math.log10(a)))); return num(z(x), d); }
+    function distTxt(v) { return dd(C.fromSI('dist', v)) + ' ' + C.unit('dist'); }
+    function velTxt(v) { return num(C.fromSI('vel', v), 0) + ' ' + C.unit('vel'); }
+    function eTxt(v) { var x = C.fromSI('energy', v); return num(x, x < 10 ? 2 : x < 100 ? 1 : 0) + ' ' + C.unit('energy'); }
+    function cmTxt(m) { var x = C.fromSI('cm', m * 100), d = Math.abs(x) < 10 ? 2 : 1; return numz(x, d) + ' ' + C.unit('cm'); }
+    function tTxt(s) { return s < 1 ? num(s * 1000, s < 0.1 ? 1 : 0) + ' ms' : num(s, 2) + ' s'; }
+    function degTxt(d) { return num(z(d), Math.abs(d) < 1 ? 3 : 2) + '°'; }
+    function moa(h, x) { return Math.atan(h / x) / (Math.PI / 10800); }
+    function mrad(h, x) { return Math.atan(h / x) * 1000; }
+    function massTxt(kg) { var x = C.fromSI('gram', kg * 1000); return num(x, x < 10 ? 2 : 1) + ' ' + C.unit('gram'); }
+    function projName(p) { return p.sample >= 0 ? BUL[p.sample].type + ', ' + BUL[p.sample].name : 'Own projectile, Ø' + sig(C.fromSI('len', p.d), 3) + ' ' + C.unit('len') + ', ' + massTxt(p.m); }
+    function shortName(p) { return p.sample >= 0 ? BUL[p.sample].name : 'Own projectile'; }
+
+    /* ── Inputs ── */
+    var queued = false, R = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, scale) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) * (scale || 1) : x;
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function field(id, label, hint, val, unit, sub) {
+        return '<div class="calc-row' + (sub ? ' wd-sub' : '') + '"><label for="' + id + '">' + esc(label) + (hint ? '<span class="calc-hint" id="' + id + 'Hint">' + esc(hint) + '</span>' : '') + '</label>'
+            + '<div class="input-group"><input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal" value="' + esc(val) + '">' + (unit ? '<span class="input-group-text">' + esc(unit) + '</span>' : '') + '</div></div>';
+    }
+    function sampleOptions(sel) {
+        var groups = [], seen = {};
+        BUL.forEach(function (b, i) { if (!seen[b.type]) { seen[b.type] = []; groups.push(b.type); } seen[b.type].push(i); });
+        return groups.map(function (g) {
+            return '<optgroup label="' + esc(g) + '">' + seen[g].map(function (i) { var b = BUL[i]; return '<option value="' + i + '"' + (sel === i ? ' selected' : '') + '>' + esc(b.name + ', ' + sig(b.gr, 3) + ' gr, ' + b.v0.toFixed(0) + ' m/s') + '</option>'; }).join('') + '</optgroup>';
+        }).join('') + '<option value="-1"' + (sel < 0 ? ' selected' : '') + '>Your own projectile</option>';
+    }
+    function buildProj(k) {
+        var p = S[k], box = $(k === 'A' ? 'projARows' : 'projBRows');
+        if (k === 'B' && !S.cmp) { box.innerHTML = ''; return; }
+        box.innerHTML = '<div class="calc-row"><label for="' + k + 'Sample">Sample<span class="calc-hint">Fills in the values below. Change any of them for your own</span></label><select class="form-select" id="' + k + 'Sample">' + sampleOptions(p.sample) + '</select></div>'
+            + field(k + 'D', 'Diameter', 'Of the projectile, for its frontal area', trim(C.fromSI('len', p.d), imp() ? 4 : 2), C.unit('len'), true)
+            + field(k + 'M', 'Mass', '', trim(C.fromSI('gram', p.m * 1000), imp() ? 1 : 3), C.unit('gram'), true)
+            + field(k + 'V', 'Muzzle velocity', '', trim(C.fromSI('vel', p.v0), imp() ? 0 : 1), C.unit('vel'), true)
+            + '<div class="calc-row wd-sub"><label for="' + k + 'Model">Drag function<span class="calc-hint">The standard projectile the ballistic coefficient is given for</span></label><select class="form-select" id="' + k + 'Model">'
+            + MODELS.map(function (m) { return '<option' + (m === p.model ? ' selected' : '') + '>' + m + '</option>'; }).join('') + '</select></div>'
+            + '<div class="calc-row wd-sub"><span class="calc-label" id="' + k + 'BcLabel">Drag given as</span><div class="btn-group" role="group" aria-labelledby="' + k + 'BcLabel">'
+            + '<input type="radio" class="btn-check" name="' + k + 'bcm" id="' + k + 'BcModeBc" autocomplete="off"' + (p.bcMode === 'bc' ? ' checked' : '') + '><label class="btn btn-outline-secondary" for="' + k + 'BcModeBc">Ballistic coefficient</label>'
+            + '<input type="radio" class="btn-check" name="' + k + 'bcm" id="' + k + 'BcModeI" autocomplete="off"' + (p.bcMode === 'i' ? ' checked' : '') + '><label class="btn btn-outline-secondary" for="' + k + 'BcModeI">Form factor</label></div></div>'
+            + (p.bcMode === 'bc' ? field(k + 'Bc', 'Ballistic coefficient, BC', 'Against the drag function, in lb/in²', trim(p.bc, 4), 'lb/in²', true) : field(k + 'I', 'Form factor, i', 'Its drag as a share of the standard projectile', trim(p.i, 4), '', true))
+            + '<div class="calc-row wd-sub"><span class="calc-label">From these</span><span class="small" id="' + k + 'Derived"></span></div>';
+        $(k + 'Sample').addEventListener('change', function () { var i = +this.value; if (i >= 0) { S[k] = fromSample(i); } else { S[k].sample = -1; } buildProj(k); changed(); });
+        function own() { S[k].sample = -1; $(k + 'Sample').value = '-1'; }
+        bindNum($(k + 'D'), 0.1, 1000, function (x) { S[k].d = x; own(); }, 'len');
+        bindNum($(k + 'M'), 1e-6, 1000, function (x) { S[k].m = x; own(); }, 'gram', 1 / 1000);
+        bindNum($(k + 'V'), 1, 3000, function (x) { S[k].v0 = x; own(); }, 'vel');
+        $(k + 'Model').addEventListener('change', function () { S[k].model = this.value; own(); changed(); });
+        [[k + 'BcModeBc', 'bc'], [k + 'BcModeI', 'i']].forEach(function (r) {
+            $(r[0]).addEventListener('change', function () { var q = S[k]; if (r[1] === 'i') { q.i = E.formFactor(q.m, q.d, q.bc); } else { q.bc = E.ballisticCoef(q.m, q.d, q.i); } q.bcMode = r[1]; buildProj(k); changed(); });
+        });
+        if ($(k + 'Bc')) { bindNum($(k + 'Bc'), 1e-4, 10, function (x) { S[k].bc = x; own(); }); }
+        if ($(k + 'I')) { bindNum($(k + 'I'), 1e-3, 100, function (x) { S[k].i = x; own(); }); }
+    }
+    function proj(k) { var p = S[k], q = JSON.parse(JSON.stringify(p)); if (p.bcMode === 'bc') { q.i = E.formFactor(p.m, p.d, p.bc); } else { q.bc = E.ballisticCoef(p.m, p.d, p.i); } return q; }
+    function buildWindVar() {
+        var u = C.unit('vel'), du = C.unit('dist');
+        $('windVarRows').innerHTML = S.windMode !== 'var' ? '' : '<div class="calc-row cm-head" aria-hidden="true"><span class="small text-body-secondary">From x on, in ' + esc(du) + ' and ' + esc(u) + '</span><div class="cm-grid cm-4"><span>From x</span><span>Along, with the shot</span><span>Across, to the right</span><span>Up</span></div></div>'
+            + S.windVar.map(function (w, i) {
+                function c(id, v) { return '<input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal" value="' + esc(v) + '">'; }
+                return '<div class="calc-row wd-sub"><label for="wvx' + i + '">Wind ' + (i + 1) + (S.windVar.length > 1 ? '<span class="calc-hint d-print-none"><button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-del-w="' + i + '">Remove</button></span>' : '') + '</label><div class="cm-grid cm-4">'
+                    + c('wvx' + i, trim(C.fromSI('dist', w.x), 1)) + c('wva' + i, trim(C.fromSI('vel', w.vx), 2)) + c('wvy' + i, trim(C.fromSI('vel', w.vy), 2)) + c('wvz' + i, trim(C.fromSI('vel', w.vz), 2)) + '</div></div>';
+            }).join('') + (S.windVar.length < 5 ? '<div class="calc-row d-print-none"><span></span><div><button type="button" class="btn btn-outline-primary w-100" id="addWind">Add a wind point</button></div></div>' : '');
+        if (S.windMode !== 'var') { return; }
+        S.windVar.forEach(function (w, i) {
+            bindNum($('wvx' + i), 0, 1e5, function (x) { S.windVar[i].x = x; }, 'dist');
+            bindNum($('wva' + i), -100, 100, function (x) { S.windVar[i].vx = x; }, 'vel');
+            bindNum($('wvy' + i), -100, 100, function (x) { S.windVar[i].vy = x; }, 'vel');
+            bindNum($('wvz' + i), -100, 100, function (x) { S.windVar[i].vz = x; }, 'vel');
+        });
+        if ($('addWind')) { $('addWind').addEventListener('click', function () { var l = S.windVar[S.windVar.length - 1]; S.windVar.push({ x: l.x + 50, vx: l.vx, vy: l.vy, vz: l.vz }); buildWindVar(); changed(); }); }
+    }
+    function buildSpeeds() {
+        function c(id, v, lab) { return '<input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal" value="' + esc(v) + '" aria-label="' + esc(lab) + '">'; }
+        $('wsRow').innerHTML = S.ws.map(function (w, i) { return c('ws' + i, trim(C.fromSI('vel', w), 1), 'Crosswind ' + (i + 1)); }).join('');
+        $('tsRow').innerHTML = S.ts.map(function (w, i) { return c('ts' + i, trim(C.fromSI('kmh', w), 1), 'Target speed ' + (i + 1)); }).join('');
+        S.ws.forEach(function (w, i) { bindNum($('ws' + i), 0, 100, function (x) { S.ws[i] = x; }, 'vel'); });
+        S.ts.forEach(function (w, i) { bindNum($('ts' + i), 0, 1000, function (x) { S.ts[i] = x; }, 'kmh'); });
+        document.querySelectorAll('[data-unit-hint]').forEach(function (el) { el.textContent = 'Across the line of fire, ' + C.unit(el.getAttribute('data-unit-hint')); });
+    }
+    function airNow() {
+        var t = S.airStd ? E.stdTemp(S.alt) : S.t, p = S.airStd ? E.stdPressure(S.alt) : S.p;
+        return { t: t, p: p, rho: E.density(p, t), vs: E.soundSpeed(t) };
+    }
+    function fillAir() {
+        var a = airNow();
+        $('airStd').checked = S.airStd; $('airOwn').checked = !S.airStd;
+        $('inTemp').disabled = S.airStd; $('inPres').disabled = S.airStd;
+        if (S.airStd || document.activeElement !== $('inTemp')) { $('inTemp').value = trim(C.fromSI('temp', a.t), 1); }
+        if (S.airStd || document.activeElement !== $('inPres')) { $('inPres').value = trim(C.fromSI('kpa', a.p), imp() ? 3 : 2); }
+        $('airOut').textContent = C.show('dens', a.rho, imp() ? 4 : 3) + ' · ' + velTxt(a.vs);
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('inAlt').value = trim(C.fromSI('alt', S.alt), 0); fillAir();
+        $('windSteady').checked = S.windMode === 'steady'; $('windVar').checked = S.windMode === 'var';
+        $('windSteadyRows').hidden = S.windMode !== 'steady';
+        $('inWind').value = trim(C.fromSI('vel', S.wind), 2); $('inWindDir').value = trim(S.windDir, 1);
+        buildWindVar(); buildProj('A'); buildProj('B');
+        $('cmpOn').checked = S.cmp; $('cmpOff').checked = !S.cmp;
+        $('inSight').value = trim(C.fromSI('cm', S.hs * 100), imp() ? 2 : 1);
+        $('aimZero').checked = S.aim === 'zero'; $('aimAngle').checked = S.aim === 'angle';
+        $('zeroRows').hidden = S.aim !== 'zero'; $('angleRows').hidden = S.aim !== 'angle'; $('angBRow').hidden = !S.cmp;
+        $('inZero').value = trim(C.fromSI('dist', S.x0), 1); $('inZeroH').value = trim(C.fromSI('dist', S.z0), 2);
+        $('inAngA').value = trim(S.angA, 4); $('inAngB').value = trim(S.angB, 4); $('inMax').value = trim(C.fromSI('dist', S.xmax), 1);
+        buildSpeeds();
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['airStd', 'airOwn'], function (id) { if (id === 'airOwn' && S.airStd) { var a = airNow(); S.t = a.t; S.p = a.p; } S.airStd = id === 'airStd'; fillAir(); });
+    radio(['windSteady', 'windVar'], function (id) { S.windMode = id === 'windVar' ? 'var' : 'steady'; $('windSteadyRows').hidden = S.windMode !== 'steady'; buildWindVar(); });
+    radio(['cmpOff', 'cmpOn'], function (id) { S.cmp = id === 'cmpOn'; buildProj('B'); $('angBRow').hidden = !S.cmp; });
+    radio(['aimZero', 'aimAngle'], function (id) {
+        if (id === 'aimAngle' && S.aim === 'zero' && R && R.A && !R.A.error) { S.angA = +R.A.angle.toFixed(4); if (R.B && !R.B.error) { S.angB = +R.B.angle.toFixed(4); } $('inAngA').value = trim(S.angA, 4); $('inAngB').value = trim(S.angB, 4); }
+        S.aim = id === 'aimAngle' ? 'angle' : 'zero'; $('zeroRows').hidden = S.aim !== 'zero'; $('angleRows').hidden = S.aim !== 'angle';
+    });
+    bindNum($('inAlt'), -500, 9000, function (x) { S.alt = x; fillAir(); }, 'alt');
+    bindNum($('inTemp'), -60, 60, function (x) { S.t = x; fillAir(); }, 'temp');
+    bindNum($('inPres'), 20, 120, function (x) { S.p = x; fillAir(); }, 'kpa');
+    bindNum($('inWind'), 0, 100, function (x) { S.wind = x; }, 'vel');
+    bindNum($('inWindDir'), -360, 360, function (x) { S.windDir = x; });
+    bindNum($('inSight'), 0, 100, function (x) { S.hs = x / 100; }, 'cm');
+    bindNum($('inZero'), 0.1, 1e5, function (x) { S.x0 = x; }, 'dist');
+    bindNum($('inZeroH'), -1e4, 1e4, function (x) { S.z0 = x; }, 'dist');
+    bindNum($('inAngA'), -30, 45, function (x) { S.angA = x; });
+    bindNum($('inAngB'), -30, 45, function (x) { S.angB = x; });
+    bindNum($('inMax'), 1, 1e5, function (x) { S.xmax = x; }, 'dist');
+    document.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-del-w]');
+        if (!t) { return; }
+        S.windVar.splice(+t.getAttribute('data-del-w'), 1); buildWindVar(); changed();
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#external-ballistics'; }
+    C.shareButtons(shareLink);
+
+    /* ── Results ── */
+    function windList() {
+        if (S.windMode === 'var') { return S.windVar.map(function (w) { return { x: w.x, vx: w.vx, vy: w.vy, vz: w.vz }; }); }
+        var b = S.windDir * Math.PI / 180, c = Math.cos(b), s = Math.sin(b);
+        return [{ x: 0, vx: Math.abs(c) < 1e-13 ? 0 : S.wind * c, vy: Math.abs(s) < 1e-13 ? 0 : S.wind * s, vz: 0 }];
+    }
+    function hasWind() { return windList().some(function (w) { return w.vx || w.vy || w.vz; }); }
+    function dists() {
+        /* ten even steps in the reader's units */
+        var top = C.fromSI('dist', S.xmax), step = top / 10;
+        return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k) { return C.toSI('dist', step * k); });
+    }
+    function solveFor(k) {
+        var a = airNow(), P = proj(k);
+        return E.solve({ P: { d: P.d, m: P.m, v0: P.v0, model: P.model, i: P.i }, A: { t: a.t, p: a.p, hs: S.hs, wind: windList() }, aim: S.aim, x0: S.x0, z0: S.z0,
+            angle: k === 'A' ? S.angA : S.angB, dists: dists(), windSpeeds: S.ws, targetSpeeds: S.ts });
+    }
+    function derived(k, r) {
+        var P = proj(k), a = airNow(), el = $(k + 'Derived');
+        if (!el) { return; }
+        el.textContent = 'Sectional density ' + num(E.sectional(P.m, P.d), 4) + ' lb/in² · ' + (S[k].bcMode === 'bc' ? 'form factor ' + num(P.i, 3) : 'BC ' + num(P.bc, 4) + ' lb/in²')
+            + ' · muzzle energy ' + eTxt(0.5 * P.m * P.v0 * P.v0) + ' · Mach ' + num(P.v0 / a.vs, 2) + ' at the muzzle';
+    }
+    function plate() {
+        var ks = S.cmp ? ['A', 'B'] : ['A'], ra = R.A, xm = S.xmax, err = ks.filter(function (k) { return R[k].error; });
+        $('placeName').textContent = shortName(S.A) + (S.cmp ? ' and ' + shortName(S.B) : '');
+        $('placeSub').textContent = (S.aim === 'zero' ? 'Zeroed at ' + distTxt(S.x0) : 'Launch angle given') + ' · ' + C.show('temp', airNow().t, 0) + ', ' + C.show('kpa', airNow().p, 2) + (hasWind() ? ' · with wind' : ' · still air');
+        if (err.length) {
+            $('status').textContent = 'Falls short'; $('status').className = 'badge text-bg-danger';
+            $('facts').innerHTML = '';
+            $('ballNote').textContent = 'Projectile ' + err.join(' and ') + ' cannot reach the zero point at any launch angle up to 45°. Bring the zero closer, or check the velocity and drag.';
+            $('barPlace').textContent = 'Ballistics'; $('barValue').textContent = 'Falls short of the zero'; $('calcBar').hidden = false;
+            return false;
+        }
+        $('status').textContent = S.aim === 'zero' ? 'Zeroed' : 'Angle given'; $('status').className = 'badge text-bg-success';
+        function at(k) { return R[k].at(xm); }
+        function both(fn) { return ks.map(function (k) { var q = at(k); return q ? fn(q, R[k], k) : 'falls short'; }); }
+        function F(label, vals, small) { return [label, vals[0], (S.cmp ? 'B: ' + vals[1] + (small ? '. ' : '') : '') + (small || '')]; }
+        var facts = [
+            F('Muzzle energy', ks.map(function (k) { return eTxt(R[k].E0); }), ''),
+            F('Launch angle', ks.map(function (k) { return degTxt(R[k].angle); }), S.aim === 'zero' ? 'To zero at ' + distTxt(S.x0) : 'As given'),
+            F('Height at ' + distTxt(xm), both(function (q) { return cmTxt(q.zl); }), 'Against the line of sight'),
+            F('Velocity at ' + distTxt(xm), both(function (q) { return velTxt(q.v); }), ''),
+            F('Energy at ' + distTxt(xm), both(function (q) { return eTxt(q.E); }), ''),
+            F('Time to ' + distTxt(xm), both(function (q) { return tTxt(q.t); }), hasWind() ? 'Drift in your wind: ' + cmTxt((at('A') || {}).y || 0) : '')];
+        $('facts').innerHTML = facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var q = at('A'), note = shortName(S.A) + ': ' + (S.aim === 'zero' ? 'zeroed at ' + distTxt(S.x0) + ' with the bore ' + degTxt(ra.angle) + ' up. ' : '');
+        if (q) { note += 'At ' + distTxt(xm) + ' it is ' + cmTxt(Math.abs(q.zl)) + (q.zl < 0 ? ' below' : ' above') + ' the line of sight, ' + num(Math.abs(moa(q.zl, xm)), 1) + ' MOA.'; }
+        if (ra.M0 >= 1) { note += ra.subsonicAt ? ' It drops below the speed of sound at ' + distTxt(ra.subsonicAt) + '.' : ' It stays above the speed of sound to ' + distTxt(ra.reach) + '.'; }
+        $('ballNote').textContent = note;
+        $('barPlace').textContent = 'Ballistics';
+        $('barValue').textContent = q ? 'A at ' + distTxt(xm) + ': ' + cmTxt(q.zl) + ' · ' + velTxt(q.v) + ' · ' + eTxt(q.E) : 'Falls short';
+        $('calcBar').hidden = false;
+        return true;
+    }
+    function tables() {
+        var ks = S.cmp ? ['A', 'B'] : ['A'], ds = dists(), du = C.unit('dist'), wind = hasWind();
+        function th(t, u) { return '<th>' + esc(t) + (u ? '<span class="d-block small fw-normal text-body-secondary">' + esc(u) + '</span>' : '') + '</th>'; }
+        function cap(k) { return '<h3 class="h6 mt-3">' + (S.cmp ? 'Projectile ' + k + ': ' : '') + esc(projName(S[k])) + '</h3>'; }
+        $('distTables').innerHTML = ks.map(function (k) {
+            var r = R[k];
+            return cap(k) + '<div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table pl-along"><thead><tr>' + th('Distance', du) + th('Height', C.unit('cm')) + th('Height', 'MOA') + th('Height', 'mrad')
+                + (wind ? th('Drift', C.unit('cm')) : '') + th('Velocity', C.unit('vel')) + th('Energy', C.unit('energy')) + th('Time', 'ms') + '</tr></thead><tbody>'
+                + ds.map(function (x, i) {
+                    var q = r.tab[i];
+                    if (!q) { return '<tr><td class="calc-num">' + esc(dd(C.fromSI('dist', x))) + '</td><td colspan="7" class="text-body-secondary">Falls short</td></tr>'; }
+                    return '<tr><td class="calc-num">' + esc(dd(C.fromSI('dist', x))) + '</td><td class="calc-num">' + esc(numz(C.fromSI('cm', q.zl * 100), imp() ? 2 : 1)) + '</td><td class="calc-num">' + esc(numz(moa(q.zl, x), 2)) + '</td><td class="calc-num">' + esc(numz(mrad(q.zl, x), 2)) + '</td>'
+                        + (wind ? '<td class="calc-num">' + esc(numz(C.fromSI('cm', q.y * 100), imp() ? 2 : 1)) + '</td>' : '') + '<td class="calc-num">' + esc(num(C.fromSI('vel', q.v), 0)) + '</td><td class="calc-num">' + esc(num(C.fromSI('energy', q.E), C.fromSI('energy', q.E) < 100 ? 1 : 0)) + '</td><td class="calc-num">' + esc(num(q.t * 1000, 1)) + '</td></tr>';
+                }).join('') + '</tbody></table></div>';
+        }).join('');
+        $('driftTables').innerHTML = ks.map(function (k) {
+            var r = R[k];
+            return cap(k) + '<div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table pl-along"><thead><tr>' + th('Distance', du) + S.ws.map(function (w) { return th(num(C.fromSI('vel', w), imp() ? 1 : 1) + ' ' + C.unit('vel'), C.unit('cm') + ' (MOA)'); }).join('') + '</tr></thead><tbody>'
+                + ds.map(function (x, i) {
+                    return '<tr><td class="calc-num">' + esc(dd(C.fromSI('dist', x))) + '</td>' + r.drift.map(function (row) { var y = row[i]; return '<td class="calc-num">' + (y === null ? '–' : esc(numz(C.fromSI('cm', y * 100), imp() ? 2 : 1)) + ' <span class="text-body-secondary">(' + esc(numz(moa(y, x), 1)) + ')</span>') + '</td>'; }).join('') + '</tr>';
+                }).join('') + '</tbody></table></div>';
+        }).join('');
+        $('leadTables').innerHTML = ks.map(function (k) {
+            var r = R[k];
+            return cap(k) + '<div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table pl-along"><thead><tr>' + th('Distance', du) + S.ts.map(function (v) { return th(num(C.fromSI('kmh', v), 0) + ' ' + C.unit('kmh'), C.unit('alt')); }).join('') + '</tr></thead><tbody>'
+                + ds.map(function (x, i) {
+                    return '<tr><td class="calc-num">' + esc(dd(C.fromSI('dist', x))) + '</td>' + r.lead.map(function (row) { var l = row[i]; return '<td class="calc-num">' + (l === null ? '–' : esc(num(C.fromSI('alt', l), 2))) + '</td>'; }).join('') + '</tr>';
+                }).join('') + '</tbody></table></div>';
+        }).join('');
+    }
+    function charts() {
+        var ks = S.cmp ? ['A', 'B'] : ['A'], cls = { A: 'pl-curve', B: 'bl-curveB' }, xmaxD = C.fromSI('dist', S.xmax), xName = 'Distance, x (' + C.unit('dist') + ')';
+        var Wf = Math.max(300, $('pathFig').clientWidth || 900), box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2);
+        function ser(key, kind, fn) { return ks.map(function (k) { return { pts: R[k].path.filter(function (q) { return q.x <= S.xmax * 1.0001; }).map(function (q) { var v = fn ? fn(q) : q[key]; return [C.fromSI('dist', q.x), kind ? C.fromSI(kind, v) : v]; }), cls: cls[k] }; }); }
+        var dots = S.aim === 'zero' ? [[C.fromSI('dist', S.x0), 0, 'Zero point at ' + distTxt(S.x0), 'bl-zero']] : [];
+        $('pathFig').innerHTML = DR.chart({ W: Wf, H: 260, series: ser('zl', 'cm', function (q) { return q.zl * 100; }), name: 'Height against the line of sight', unit: C.unit('cm'), xName: xName, xmax: xmaxD, hline: { v: 0, label: 'Line of sight' }, zeroLine: false, dots: dots });
+        /* drift: in your wind, or in the first crosswind of the table when the air is still */
+        var wind = hasWind(), a = airNow(), driftSer;
+        if (wind) { driftSer = ser('y', 'cm', function (q) { return q.y * 100; }); }
+        else {
+            driftSer = ks.map(function (k) {
+                var P = proj(k), p = E.fly({ d: P.d, m: P.m, v0: P.v0, model: P.model, i: P.i }, { t: a.t, p: a.p, hs: S.hs, wind: [{ x: 0, vx: 0, vy: S.ws[0], vz: 0 }] }, R[k].angle, S.xmax * 1.02);
+                return { pts: p.filter(function (q) { return q.x <= S.xmax * 1.0001; }).map(function (q) { return [C.fromSI('dist', q.x), C.fromSI('cm', q.y * 100)]; }), cls: cls[k] };
+            });
+        }
+        var mMax = Math.max.apply(null, ks.map(function (k) { return R[k].M0; })) * 1.15 + 0.1;
+        var cdSer = ks.map(function (k) { var P = proj(k), pts = []; for (var j = 0; j <= 120; j++) { var M = mMax * j / 120; pts.push([M, E.cdOf(P.model, M) * P.i]); } return { pts: pts, cls: cls[k] }; });
+        var cdDots = ks.map(function (k) { var P = proj(k), M0 = R[k].M0; return [M0, E.cdOf(P.model, M0) * P.i, 'Muzzle: Mach ' + num(M0, 2), k === 'A' ? 'pl-dot' : 'bl-dotB']; });
+        var list = [
+            { series: driftSer, name: wind ? 'Wind drift, in your wind' : 'Wind drift, in a ' + num(C.fromSI('vel', S.ws[0]), 1) + ' ' + C.unit('vel') + ' crosswind', unit: C.unit('cm'), xName: xName, xmax: xmaxD },
+            { series: ser('v', 'vel'), name: 'Velocity', unit: C.unit('vel'), xName: xName, xmax: xmaxD, hline: { v: C.fromSI('vel', a.vs), label: 'Speed of sound' } },
+            { series: ser('E', 'energy'), name: 'Energy', unit: C.unit('energy'), xName: xName, xmax: xmaxD },
+            { series: ser('Es', 'jcm2'), name: 'Energy on the frontal area', unit: C.unit('jcm2'), xName: xName, xmax: xmaxD },
+            { series: ser('t', null), name: 'Time of flight', unit: 's', xName: xName, xmax: xmaxD },
+            { series: cdSer, name: 'Drag coefficient, i Cd', unit: '', xName: 'Mach number, M', xmax: mMax, dots: cdDots }];
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (o) { o.W = W2; o.H = 220; return '<figure class="mb-0">' + DR.chart(o) + '</figure>'; }).join('');
+    }
+    function render() {
+        R = { A: solveFor('A') };
+        if (S.cmp) { R.B = solveFor('B'); }
+        derived('A'); if (S.cmp) { derived('B'); }
+        $('legBItem').hidden = !S.cmp; $('legA').textContent = (S.cmp ? 'A: ' : '') + shortName(S.A); $('legB').textContent = 'B: ' + shortName(S.B);
+        var ok = plate();
+        if (ok) { tables(); charts(); }
+        else { $('distTables').innerHTML = ''; $('driftTables').innerHTML = ''; $('leadTables').innerHTML = ''; $('charts').innerHTML = ''; $('pathFig').innerHTML = ''; }
+    }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R && R.A && !R.A.error) { charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

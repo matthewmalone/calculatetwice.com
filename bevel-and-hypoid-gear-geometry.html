@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bevel and Hypoid Gear Geometry Calculator – Calculate Twice</title>
+    <meta name="description" content="Bevel and hypoid gears by ISO 23509, methods 0 to 3: pitch cones, offset and spiral angles, depths, blanks and tooth forces.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/bevel-and-hypoid-gear-geometry.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Bevel and Hypoid Gear Geometry Calculator – Calculate Twice">
+    <meta property="og:description" content="Bevel and hypoid gears by ISO 23509, methods 0 to 3: pitch cones, offset and spiral angles, depths, blanks and tooth forces.">
+    <meta property="og:url" content="https://www.calculatetwice.com/bevel-and-hypoid-gear-geometry.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bevel and Hypoid Gear Geometry Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Bevel and hypoid gears by ISO 23509, methods 0 to 3: pitch cones, offset and spiral angles, depths, blanks and tooth forces.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/bevel-and-hypoid-gear-geometry.html#app", "name": "Bevel and Hypoid Gear Geometry", "url": "https://www.calculatetwice.com/bevel-and-hypoid-gear-geometry.html", "description": "Bevel and hypoid gears by ISO 23509, methods 0 to 3: pitch cones, offset and spiral angles, depths, blanks and tooth forces.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Bevel and Hypoid Gear Geometry", "item": "https://www.calculatetwice.com/bevel-and-hypoid-gear-geometry.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#bevel-and-hypoid-gear-geometry">Bevel and Hypoid Gear Geometry</a>
+        <a href="#drive">Drive</a>
+        <a href="#set">Gear Set</a>
+        <a href="#profile">Tooth Profile</a>
+        <a href="#cones">Pitch Cones and Sizes</a>
+        <a href="#teethres">Tooth Depths and Thickness</a>
+        <a href="#forces">Forces</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="bevel-and-hypoid-gear-geometry">
+        <h1 class="mb-3">Bevel and Hypoid Gear Geometry</h1>
+        <p>Work out the geometry of straight, skew, spiral and hypoid bevel gears by the methods of ISO 23509: the pitch cones and offset angles, the spiral angles at both ends of the face, the depths, angles and tooth thicknesses, the blank sizes and mounting distances, and the tooth forces.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Bevel and Hypoid Gear Geometry</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#drive" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs"><figure class="mb-0" id="fig1"></figure><figure class="mb-0" id="fig2"></figure></div>
+            <div class="bm-figs mt-3"><figure class="mb-0" id="figT1"></figure><figure class="mb-0" id="figT2"></figure></div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="drive">
+        <h2 class="border-top pt-4 mt-5">Drive</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Power<span class="calc-hint" id="inPHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" data-k="P" data-kind="pow" data-min="0.001" data-max="100000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN1">Pinion speed<span class="calc-hint" id="inN1Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN1" data-k="n1" data-min="0.1" data-max="100000.0" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+    </section>
+    <section id="set">
+        <h2 class="border-top pt-4 mt-5">Gear Set</h2>
+        <div class="calc-row">
+            <label for="inMeth">Method<span class="calc-hint" id="inMethHint">The methods of ISO 23509</span></label>
+            <select class="form-select" id="inMeth" data-k="method" data-num><option value="0">Bevel gears without offset (method 0)</option><option value="1">Hypoid, pinion spiral angle given (method 1)</option><option value="2">Hypoid, face hobbed, from the mean wheel diameter (method 2)</option><option value="3">Hypoid, face hobbed, from the outer wheel diameter (method 3)</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="inZ1">Pinion and wheel teeth<span class="calc-hint" id="inZ1Hint"></span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="inZ1" data-k="z1" data-min="5" data-max="200" data-d="0" step="any" inputmode="decimal"><input type="number" class="form-control" id="inZ2" data-k="z2" data-min="5" data-max="400" data-d="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSig">Shaft angle, Σ<span class="calc-hint" id="inSigHint">Usually 90°</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSig" data-k="sig" data-min="30" data-max="150" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="rowA">
+            <label for="inA">Hypoid offset, a<span class="calc-hint" id="inAHint">Usually up to a quarter of the wheel diameter</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inA" data-k="a" data-kind="len" data-min="-5000" data-max="5000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="rowDe2">
+            <label for="inDe2">Outer pitch diameter of the wheel, de2<span class="calc-hint" id="inDe2Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDe2" data-k="de2" data-kind="len" data-min="5" data-max="10000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="rowDm2">
+            <label for="inDm2">Mean pitch diameter of the wheel, dm2<span class="calc-hint" id="inDm2Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDm2" data-k="dm2" data-kind="len" data-min="5" data-max="10000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inB2">Wheel face width, b2<span class="calc-hint" id="inB2Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inB2" data-k="b2" data-kind="len" data-min="0.5" data-max="2000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inBm">Mean spiral angle, βm<span class="calc-hint" id="inBmHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inBm" data-k="bm" data-min="-60" data-max="75" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRc">Cutter radius and blade groups<span class="calc-hint" id="inRcHint">Blade groups 0 for face milling</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRc" data-null data-k="rc0" data-kind="len" data-min="1" data-max="20000" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div><input type="number" class="form-control" id="inZ0" data-k="z0" data-min="0" data-max="30" data-d="0" step="any" inputmode="decimal"></div>
+        </div>
+    </section>
+    <section id="profile">
+        <h2 class="border-top pt-4 mt-5">Tooth Profile</h2>
+        <div class="calc-row">
+            <label for="inAD">Design pressure angle, drive and coast flanks<span class="calc-hint" id="inADHint">Usually 20° on both</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inAD" data-k="adD" data-min="5" data-max="35" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div><div class="input-group"><input type="number" class="form-control" id="inAC" data-k="adC" data-min="5" data-max="35" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inFa">Influence factor of the limit pressure angle, fαlim<span class="calc-hint" id="inFaHint">Usually 0 without offset and 1 for hypoids</span></label>
+            <input type="number" class="form-control" id="inFa" data-k="falim" data-min="0" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inXh">Profile shift of the pinion, xhm1<span class="calc-hint" id="inXhHint"></span></label>
+            <input type="number" class="form-control" id="inXh" data-k="xhm1" data-min="-1" data-max="1" data-d="4" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inXs">Thickness modification, xsmn<span class="calc-hint" id="inXsHint"></span></label>
+            <input type="number" class="form-control" id="inXs" data-k="xsmn" data-min="-0.5" data-max="0.5" data-d="4" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inKa">Addendum and dedendum of the basic crown gear<span class="calc-hint" id="inKaHint">Usually 1.0 and 1.25</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inKa" data-k="khap" data-min="0.5" data-max="1.5" data-d="4" step="any" inputmode="decimal"><span class="input-group-text">× mmn</span></div><div class="input-group"><input type="number" class="form-control" id="inKf" data-k="khfp" data-min="0.7" data-max="2" data-d="4" step="any" inputmode="decimal"><span class="input-group-text">× mmn</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inTap">Depthwise taper<span class="calc-hint" id="inTapHint"></span></label>
+            <select class="form-select" id="inTap" data-k="taper" data-num><option value="1">Standard taper</option><option value="2">Uniform depth</option><option value="3">Constant slot width</option><option value="4">Modified slot width</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="inJ">Backlash at the outer end<span class="calc-hint" id="inJHint">Taken off the thickness of both members</span></label>
+            <div class="cm-grid"><select class="form-select" id="inBl" data-k="bmode"><option value="n">Normal, jen</option><option value="t">Transverse, jet2</option></select><div class="input-group"><input type="number" class="form-control" id="inJ" data-k="jb" data-kind="len" data-min="0" data-max="20" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="cones">
+        <h2 class="border-top pt-4 mt-5">Pitch Cones and Sizes</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="coneTable"></table></div>
+    </section>
+
+    <section id="teethres">
+        <h2 class="border-top pt-4 mt-5">Tooth Depths and Thickness</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="toothTable"></table></div>
+    </section>
+
+    <section id="forces">
+        <h2 class="border-top pt-4 mt-5">Forces</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="forceTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Method 0 is for gears without offset: tan δ1 = sin Σ ÷ (cos Σ + u), both cones share one apex, and the cone distances follow from the outer wheel diameter and the face width.</li>
+            <li>With an offset the cones no longer share an apex. In method 1 the wheel offset angle η is found so that the limit curvature of the tooth line at the mean point equals the curvature that the cutter gives it (the cutter radius when face milled, the extended epicycloid when face hobbed), for the pinion spiral angle wanted. In methods 2 and 3 the pitch angles are found so that the mean cone distance of the pinion from the cones equals the one set by the cutter, starting from the mean or the outer wheel diameter.</li>
+            <li>The limit pressure angle αlim comes from the spiral angles, cone distances and pitch angles. The influence factor fαlim puts it into the generated pressure angles of the drive and coast flanks, and the effective pressure angles are αeD = αnD − αlim and αeC = αnC + αlim.</li>
+            <li>The depthwise taper sets the sum of the dedendum angles: standard taper from the mean dedendums, uniform depth with none, constant slot width from the cutter radius, and modified slot width as the smaller of that and 1.3 times the standard taper. The face and root angles of the pinion come from those of the wheel through the offset angles in the root and face planes.</li>
+            <li>The spiral angles at the outer and inner ends follow the tooth line on the crown gear: a straight line for straight or skew teeth, a circle of the cutter radius for face milling and an extended epicycloid for face hobbing.</li>
+            <li>The mean tooth thicknesses take the thickness modification xsmn and the backlash. The chordal values are on the virtual gear in the normal section. The forces are at the mean point without losses. On the drive side the pinion's concave and the wheel's convex flanks carry the load. Positive axial forces push each gear away from its cone apex and positive radial forces push the gears apart. The hand of spiral and the direction of turning decide which side carries the load.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>ISO 23509:2016, Bevel and hypoid gear geometry, with its methods 0 to 3 for the pitch cones and its tables for the depthwise taper.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, angles in degrees, torques in N m and forces in N. Subscript 1 is the pinion and 2 the wheel, and a symbol without one holds for either. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Pitch Cones</h3>
+<dl class="eq-list">
+<dt>Without offset, method 0</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">tan</span> <var>δ</var><sub>1</sub> = <span class="eq-fr"><span><span class="eq-fn">sin</span> <var>δ</var><sub>Σ</sub></span><span><span class="eq-fn">cos</span> <var>δ</var><sub>Σ</sub> + <var>u</var></span></span></span><span class="eq-one"><var>δ</var><sub>2</sub> = <var>δ</var><sub>Σ</sub> − <var>δ</var><sub>1</sub></span><span class="eq-one"><var>R</var><sub>e2</sub> = <span class="eq-fr"><span><var>d</var><sub>e2</sub></span><span>2 <span class="eq-fn">sin</span> <var>δ</var><sub>2</sub></span></span></span><span class="eq-one"><var>R</var><sub>m2</sub> = <var>R</var><sub>e2</sub> − <span class="eq-fr"><span><var>b</var><sub>2</sub></span><span>2</span></span> = <var>R</var><sub>m1</sub></span></span><span class="eq-note"><span class="eq"><var>u</var> = <var>z</var><sub>2</sub>/<var>z</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>1</sub></span></th><td>Pitch angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>Σ</sub></span></th><td>Shaft angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e2</sub></span></th><td>Outer cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>e2</sub></span></th><td>Outer pitch diameter of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>2</sub></span></th><td>Face width of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m1</sub></span></th><td>Mean cone distance of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth of the wheel</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth of the pinion</td><td>–</td></tr></tbody></table></dd>
+<dt>Mean diameters and module, method 0</dt><dd><span class="eq"><span class="eq-one"><var>d</var><sub>m</sub> = 2<var>R</var><sub>m</sub> <span class="eq-fn">sin</span> <var>δ</var></span><span class="eq-one"><var>m</var><sub>mn</sub> = <span class="eq-fr"><span><var>d</var><sub>m2</sub><span class="eq-fn">cos</span> <var>β</var><sub>m</sub></span><span><var>z</var><sub>2</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>m</sub></span></th><td>Mean pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Mean cone distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Pitch angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m2</sub></span></th><td>Mean pitch diameter of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m</sub></span></th><td>Mean spiral angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth of the wheel</td><td>–</td></tr></tbody></table></dd>
+<dt>Hypoid, method 1</dt><dd><span class="eq-say">The wheel offset angle <span class="eq"><var>η</var></span> is found so that the limit curvature radius equals the curvature of the tooth line, with the pinion spiral angle given, from the outer wheel diameter</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Wheel offset angle in the axial plane</td><td>°</td></tr></tbody></table></dd>
+<dt>Hypoid, method 2</dt><dd><span class="eq-say">Face hobbed, from the mean wheel diameter. The wheel pitch angle is found so that the two mean cone distances agree.</span></dd>
+<dt>Hypoid, method 3</dt><dd><span class="eq-say">Face hobbed, from the outer wheel diameter. A trial wheel pitch angle is refined through the hypoid dimension factor until the pinion and wheel agree.</span></dd>
+<dt>Each method then gives</dt><dd><span class="eq-say"><span class="eq"><var>δ</var><sub>1</sub></span>, <span class="eq"><var>δ</var><sub>2</sub></span>, <span class="eq"><var>β</var><sub>m1</sub></span>, <span class="eq"><var>β</var><sub>m2</sub></span>, <span class="eq"><var>R</var><sub>m1</sub></span>, <span class="eq"><var>R</var><sub>m2</sub></span>, <span class="eq"><var>d</var><sub>m1</sub></span>, <span class="eq"><var>d</var><sub>m2</sub></span>, the offset angles <span class="eq"><var>ζ</var><sub>m</sub></span> and <span class="eq"><var>ζ</var><sub>mp</sub></span>, the offset in the pitch plane <span class="eq"><var>a</var><sub>p</sub></span> and <span class="eq"><var>m</var><sub>mn</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>1</sub></span></th><td>Pitch angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m1</sub></span></th><td>Mean spiral angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m2</sub></span></th><td>Mean spiral angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m1</sub></span></th><td>Mean cone distance of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m1</sub></span></th><td>Mean pitch diameter of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m2</sub></span></th><td>Mean pitch diameter of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>m</sub></span></th><td>Offset angle in the pinion axial plane</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>mp</sub></span></th><td>Offset angle in the pitch plane</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>p</sub></span></th><td>Offset in the pitch plane</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr></tbody></table></dd>
+<dt>Outer wheel sizes</dt><dd><span class="eq"><span class="eq-one"><var>d</var><sub>e2</sub> = 2<var>R</var><sub>e2</sub><span class="eq-fn">sin</span> <var>δ</var><sub>2</sub></span><span class="eq-one"><var>m</var><sub>et2</sub> = <span class="eq-fr"><span><var>d</var><sub>e2</sub></span><span><var>z</var><sub>2</sub></span></span></span><span class="eq-one"><var>R</var><sub>i2</sub> = <var>R</var><sub>e2</sub> − <var>b</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>e2</sub></span></th><td>Outer pitch diameter of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e2</sub></span></th><td>Outer cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>et2</sub></span></th><td>Outer transverse module of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth of the wheel</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>i2</sub></span></th><td>Inner cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>2</sub></span></th><td>Face width of the wheel</td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean transverse modules</dt><dd><span class="eq"><var>m</var><sub>mt</sub> = <span class="eq-fr"><span><var>m</var><sub>mn</sub></span><span><span class="eq-fn">cos</span> <var>β</var><sub>m</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>mt</sub></span></th><td>Mean transverse module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m</sub></span></th><td>Mean spiral angle</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Pressure Angles</h3>
+<dl class="eq-list">
+<dt>Limit pressure angle</dt><dd><span class="eq"><var>α</var><sub>lim</sub> = −<span class="eq-fn">atan</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><span class="eq-fn">tan</span> <var>δ</var><sub>1</sub> <span class="eq-fn">tan</span> <var>δ</var><sub>2</sub></span><span><span class="eq-fn">cos</span> <var>ζ</var><sub>mp</sub></span></span><span class="eq-fr"><span><var>R</var><sub>m1</sub><span class="eq-fn">sin</span> <var>β</var><sub>m1</sub> − <var>R</var><sub>m2</sub><span class="eq-fn">sin</span> <var>β</var><sub>m2</sub></span><span><var>R</var><sub>m1</sub><span class="eq-fn">tan</span> <var>δ</var><sub>1</sub> + <var>R</var><sub>m2</sub><span class="eq-fn">tan</span> <var>δ</var><sub>2</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">0 without offset</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>lim</sub></span></th><td>Limit pressure angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>1</sub></span></th><td>Pitch angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>mp</sub></span></th><td>Offset angle in the pitch plane</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m1</sub></span></th><td>Mean cone distance of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m1</sub></span></th><td>Mean spiral angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m2</sub></span></th><td>Mean spiral angle of the wheel</td><td>°</td></tr></tbody></table></dd>
+<dt>Generated pressure angles</dt><dd><span class="eq"><span class="eq-one"><var>α</var><sub>nD</sub> = <var>α</var><sub>dD</sub> + <var>f</var><sub>αlim</sub><var>α</var><sub>lim</sub></span><span class="eq-one"><var>α</var><sub>nC</sub> = <var>α</var><sub>dC</sub> − <var>f</var><sub>αlim</sub><var>α</var><sub>lim</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>nD</sub></span></th><td>Generated pressure angle, drive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>dD</sub></span></th><td>Design pressure angle, drive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>αlim</sub></span></th><td>Share of the limit pressure angle</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>lim</sub></span></th><td>Limit pressure angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>nC</sub></span></th><td>Generated pressure angle, coast</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>dC</sub></span></th><td>Design pressure angle, coast</td><td>°</td></tr></tbody></table></dd>
+<dt>Effective pressure angles</dt><dd><span class="eq"><span class="eq-one"><var>α</var><sub>eD</sub> = <var>α</var><sub>nD</sub> − <var>α</var><sub>lim</sub></span><span class="eq-one"><var>α</var><sub>eC</sub> = <var>α</var><sub>nC</sub> + <var>α</var><sub>lim</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>eD</sub></span></th><td>Effective pressure angle, drive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>nD</sub></span></th><td>Generated pressure angle, drive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>lim</sub></span></th><td>Limit pressure angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>eC</sub></span></th><td>Effective pressure angle, coast</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>nC</sub></span></th><td>Generated pressure angle, coast</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Depths</h3>
+<dl class="eq-list">
+<dt>Mean depths</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>mw</sub> = 2<var>m</var><sub>mn</sub><var>k</var><sub>hap</sub></span><span class="eq-one"><var>h</var><sub>am1</sub> = <var>m</var><sub>mn</sub>(<var>k</var><sub>hap</sub> + <var>x</var><sub>hm1</sub>)</span><span class="eq-one"><var>h</var><sub>am2</sub> = <var>m</var><sub>mn</sub>(<var>k</var><sub>hap</sub> − <var>x</var><sub>hm1</sub>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>mw</sub></span></th><td>Mean working depth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>hap</sub></span></th><td>Basic crown gear addendum factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>am1</sub></span></th><td>Mean addendum of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>hm1</sub></span></th><td>Profile shift of the pinion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>am2</sub></span></th><td>Mean addendum of the wheel</td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean dedendums and clearance</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>fm1</sub> = <var>m</var><sub>mn</sub>(<var>k</var><sub>hfp</sub> − <var>x</var><sub>hm1</sub>)</span><span class="eq-one"><var>h</var><sub>fm2</sub> = <var>m</var><sub>mn</sub>(<var>k</var><sub>hfp</sub> + <var>x</var><sub>hm1</sub>)</span><span class="eq-one"><var>c</var> = <var>m</var><sub>mn</sub>(<var>k</var><sub>hfp</sub> − <var>k</var><sub>hap</sub>)</span></span><span class="eq-note">Whole depth <span class="eq"><var>h</var><sub>m</sub> = <var>h</var><sub>am1</sub> + <var>h</var><sub>fm1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>fm1</sub></span></th><td>Mean dedendum of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>hfp</sub></span></th><td>Basic crown gear dedendum factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>hm1</sub></span></th><td>Profile shift of the pinion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fm2</sub></span></th><td>Mean dedendum of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Clearance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>hap</sub></span></th><td>Basic crown gear addendum factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>m</sub></span></th><td>Mean whole depth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>am1</sub></span></th><td>Mean addendum of the pinion</td><td>mm</td></tr></tbody></table></dd>
+<dt>Factors</dt><dd><span class="eq"><span class="eq-one"><var>c</var><sub>ham</sub> = <span class="eq-fr"><span>1</span><span>2</span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>x</var><sub>hm1</sub></span><span><var>k</var><sub>hap</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>k</var><sub>d</sub> = 2<var>k</var><sub>hap</sub></span><span class="eq-one"><var>k</var><sub>c</sub> = <span class="eq-fr"><span>1</span><span>2</span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>k</var><sub>hfp</sub></span><span><var>k</var><sub>hap</sub></span></span> − 1<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>k</var><sub>t</sub> = 2<var>x</var><sub>smn</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>ham</sub></span></th><td>Mean addendum factor of the wheel</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>hm1</sub></span></th><td>Profile shift of the pinion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>hap</sub></span></th><td>Basic crown gear addendum factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>d</sub></span></th><td>Depth factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Clearance factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>hfp</sub></span></th><td>Basic crown gear dedendum factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>t</sub></span></th><td>Circular thickness factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>smn</sub></span></th><td>Thickness modification</td><td>–</td></tr></tbody></table></dd>
+<dt>Sum of the dedendum angles</dt><dd><span class="eq"><span class="eq-one">Σ<var>θ</var><sub>fS</sub> = <span class="eq-fn">atan</span><span class="eq-fr"><span><var>h</var><sub>fm1</sub></span><span><var>R</var><sub>m2</sub></span></span> + <span class="eq-fn">atan</span><span class="eq-fr"><span><var>h</var><sub>fm2</sub></span><span><var>R</var><sub>m2</sub></span></span></span><span class="eq-one">Σ<var>θ</var><sub>fC</sub> = |<span class="eq-fr"><span>π <var>m</var><sub>et2</sub></span><span>2<var>R</var><sub>e2</sub><span class="eq-fn">tan</span> <var>α</var><sub>n</sub> <span class="eq-fn">cos</span> <var>β</var><sub>m2</sub></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>R</var><sub>m2</sub><span class="eq-fn">sin</span> <var>β</var><sub>m2</sub></span><span><var>r</var><sub>c0</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span>|</span></span><span class="eq-note">Standard depth and constant slot width, <span class="eq"><var>α</var><sub>n</sub></span> the mean of the design pressure angles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Σ<var>θ</var><sub>fS</sub></span></th><td>Sum of the dedendum angles, standard depth</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fm1</sub></span></th><td>Mean dedendum of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fm2</sub></span></th><td>Mean dedendum of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Σ<var>θ</var><sub>fC</sub></span></th><td>Sum of the dedendum angles, constant slot width</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>et2</sub></span></th><td>Outer transverse module of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e2</sub></span></th><td>Outer cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>n</sub></span></th><td>Mean design pressure angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m2</sub></span></th><td>Mean spiral angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>c0</sub></span></th><td>Cutter radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Depthwise taper</dt><dd><span class="eq"><span class="eq-one"><var>θ</var><sub>a2</sub> = Σ<var>θ</var><sub>T</sub><span class="eq-fr"><span><var>h</var><sub>am2</sub></span><span><var>h</var><sub>mw</sub></span></span></span><span class="eq-one"><var>θ</var><sub>f2</sub> = Σ<var>θ</var><sub>T</sub> − <var>θ</var><sub>a2</sub></span></span><span class="eq-note"><span class="eq">Σ<var>θ</var><sub>T</sub></span> = <span class="eq">Σ<var>θ</var><sub>fS</sub></span> with <span class="eq"><var>θ</var><sub>a2</sub> = <span class="eq-fn">atan</span>(<var>h</var><sub>fm1</sub>/<var>R</var><sub>m2</sub>)</span> for the standard taper, 0 for uniform depth, <span class="eq">Σ<var>θ</var><sub>fC</sub></span> for constant slot width, the lesser of <span class="eq">Σ<var>θ</var><sub>fC</sub></span> and <span class="eq">1.3Σ<var>θ</var><sub>fS</sub></span> for modified slot width</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>a2</sub></span></th><td>Addendum angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq">Σ<var>θ</var><sub>T</sub></span></th><td>Sum of the dedendum angles used</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>am2</sub></span></th><td>Mean addendum of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>mw</sub></span></th><td>Mean working depth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>f2</sub></span></th><td>Dedendum angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq">Σ<var>θ</var><sub>fS</sub></span></th><td>Sum of the dedendum angles, standard depth</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fm1</sub></span></th><td>Mean dedendum of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Σ<var>θ</var><sub>fC</sub></span></th><td>Sum of the dedendum angles, constant slot width</td><td>°</td></tr></tbody></table></dd>
+<dt>Face and root angles</dt><dd><span class="eq"><span class="eq-one"><var>δ</var><sub>a2</sub> = <var>δ</var><sub>2</sub> + <var>θ</var><sub>a2</sub></span><span class="eq-one"><var>δ</var><sub>f2</sub> = <var>δ</var><sub>2</sub> − <var>θ</var><sub>f2</sub></span></span><span class="eq-note">The pinion&#x27;s from the wheel&#x27;s root and face cones through the offset, <span class="eq"><span class="eq-fn">sin</span> <var>δ</var><sub>a1</sub> = <span class="eq-fn">sin</span> Δ<var>δ</var><sub>Σ</sub> <span class="eq-fn">sin</span> <var>δ</var><sub>f2</sub> + <span class="eq-fn">cos</span> Δ<var>δ</var><sub>Σ</sub> <span class="eq-fn">cos</span> <var>δ</var><sub>f2</sub> <span class="eq-fn">cos</span> <var>ζ</var><sub>R</sub></span>, with <span class="eq">Δ<var>δ</var><sub>Σ</sub> = <var>δ</var><sub>Σ</sub> − 90°</span>, then <span class="eq"><var>θ</var><sub>a1</sub> = <var>δ</var><sub>a1</sub> − <var>δ</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>a2</sub></span></th><td>Face angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>a2</sub></span></th><td>Addendum angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>f2</sub></span></th><td>Root angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>f2</sub></span></th><td>Dedendum angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>a1</sub></span></th><td>Face angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq">Δ<var>δ</var><sub>Σ</sub></span></th><td>Shaft angle departure from 90°</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>R</sub></span></th><td>Offset angle at the wheel root cone</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>Σ</sub></span></th><td>Shaft angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>a1</sub></span></th><td>Addendum angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>1</sub></span></th><td>Pitch angle of the pinion</td><td>°</td></tr></tbody></table></dd>
+<dt>Depths at the ends</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>ae</sub> = <var>h</var><sub>am</sub> + <var>b</var><sub>e</sub> <span class="eq-fn">tan</span> <var>θ</var><sub>a</sub></span><span class="eq-one"><var>h</var><sub>fe</sub> = <var>h</var><sub>fm</sub> + <var>b</var><sub>e</sub> <span class="eq-fn">tan</span> <var>θ</var><sub>f</sub></span><span class="eq-one"><var>h</var><sub>ai</sub> = <var>h</var><sub>am</sub> − <var>b</var><sub>i</sub> <span class="eq-fn">tan</span> <var>θ</var><sub>a</sub></span><span class="eq-one"><var>h</var><sub>fi</sub> = <var>h</var><sub>fm</sub> − <var>b</var><sub>i</sub> <span class="eq-fn">tan</span> <var>θ</var><sub>f</sub></span></span><span class="eq-note">Whole depths <span class="eq"><var>h</var><sub>e</sub> = <var>h</var><sub>ae</sub> + <var>h</var><sub>fe</sub></span> and <span class="eq"><var>h</var><sub>i</sub> = <var>h</var><sub>ai</sub> + <var>h</var><sub>fi</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>ae</sub></span></th><td>Outer addendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>am</sub></span></th><td>Mean addendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>e</sub></span></th><td>Face width outside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>a</sub></span></th><td>Addendum angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fe</sub></span></th><td>Outer dedendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fm</sub></span></th><td>Mean dedendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>f</sub></span></th><td>Dedendum angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>ai</sub></span></th><td>Inner addendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>i</sub></span></th><td>Face width inside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fi</sub></span></th><td>Inner dedendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>e</sub></span></th><td>Outer whole depth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>i</sub></span></th><td>Inner whole depth</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Face Widths and Spiral Angles</h3>
+<dl class="eq-list">
+<dt>Wheel</dt><dd><span class="eq"><span class="eq-one"><var>b</var><sub>e2</sub> = <var>R</var><sub>e2</sub> − <var>R</var><sub>m2</sub></span><span class="eq-one"><var>b</var><sub>i2</sub> = <var>R</var><sub>m2</sub> − <var>R</var><sub>i2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>b</var><sub>e2</sub></span></th><td>Wheel face width outside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e2</sub></span></th><td>Outer cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>i2</sub></span></th><td>Wheel face width inside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>i2</sub></span></th><td>Inner cone distance of the wheel</td><td>mm</td></tr></tbody></table></dd>
+<dt>Pinion</dt><dd><span class="eq-say">By the method, from the wheel face width and the offset in the pitch plane, ISO 23509. Then <span class="eq"><var>R</var><sub>e1</sub> = <var>R</var><sub>m1</sub> + <var>b</var><sub>e1</sub></span>, <span class="eq"><var>R</var><sub>i1</sub> = <var>R</var><sub>m1</sub> − <var>b</var><sub>i1</sub></span> and <span class="eq"><var>d</var><sub>e1</sub> = 2<var>R</var><sub>e1</sub><span class="eq-fn">sin</span> <var>δ</var><sub>1</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>e1</sub></span></th><td>Outer cone distance of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m1</sub></span></th><td>Mean cone distance of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>e1</sub></span></th><td>Pinion face width outside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>i1</sub></span></th><td>Inner cone distance of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>i1</sub></span></th><td>Pinion face width inside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>e1</sub></span></th><td>Outer pitch diameter of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>1</sub></span></th><td>Pitch angle of the pinion</td><td>°</td></tr></tbody></table></dd>
+<dt>Spiral angle on the crown gear, face milling or hobbing</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">tan</span> <var>β</var><sub>x</sub> = <span class="eq-fr"><span><var>R</var><sub>x</sub> − <var>ρ</var><sub>b</sub> <span class="eq-fn">cos</span> <var>φ</var></span><span><var>ρ</var><sub>b</sub> <span class="eq-fn">sin</span> <var>φ</var></span></span></span><span class="eq-one"><span class="eq-fn">cos</span> <var>φ</var> = <span class="eq-fr"><span><var>R</var><span class="eq-ss"><sup>2</sup><sub>x</sub></span> + <var>ρ</var><span class="eq-ss"><sup>2</sup><sub>P0</sub></span> − <var>r</var><span class="eq-ss"><sup>2</sup><sub>c0</sub></span></span><span>2<var>R</var><sub>x</sub> <var>ρ</var><sub>P0</sub></span></span></span></span><span class="eq-note">An extended epicycloid, a circle when <span class="eq"><var>z</var><sub>0</sub></span> = 0</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>β</var><sub>x</sub></span></th><td>Spiral angle at <span class="eq"><var>R</var><sub>x</sub></span></td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>x</sub></span></th><td>A cone distance on the crown gear</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>b</sub></span></th><td>Base circle of the epicycloid</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle on the epicycloid</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>P0</sub></span></th><td>Crown gear centre to cutter centre</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>c0</sub></span></th><td>Cutter radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>0</sub></span></th><td>Blade groups</td><td>–</td></tr></tbody></table></dd>
+<dt>Cutter</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">sin</span> <var>ν</var> = <span class="eq-fr"><span><var>z</var><sub>0</sub> <var>m</var><sub>mn</sub></span><span>2<var>r</var><sub>c0</sub></span></span></span><span class="eq-one"><var>ρ</var><sub>P0</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>r</var><span class="eq-ss"><sup>2</sup><sub>c0</sub></span> + <var>R</var><span class="eq-ss"><sup>2</sup><sub>m2</sub></span> − 2<var>r</var><sub>c0</sub><var>R</var><sub>m2</sub><span class="eq-fn">sin</span>(<var>β</var><sub>m2</sub> − <var>ν</var>)</span></span></span><span class="eq-one"><var>ρ</var><sub>b</sub> = <span class="eq-fr"><span><var>ρ</var><sub>P0</sub></span><span>1 + <var>z</var><sub>0</sub> <span class="eq-fn">sin</span> <var>δ</var><sub>2</sub>/<var>z</var><sub>2</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Lead angle of the cutter</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>0</sub></span></th><td>Blade groups</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>c0</sub></span></th><td>Cutter radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>P0</sub></span></th><td>Crown gear centre to cutter centre</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m2</sub></span></th><td>Mean spiral angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>b</sub></span></th><td>Base circle of the epicycloid</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth of the wheel</td><td>–</td></tr></tbody></table></dd>
+<dt>Straight or skew teeth</dt><dd><span class="eq"><span class="eq-fn">sin</span> <var>β</var><sub>x</sub> = <span class="eq-fr"><span><var>R</var><sub>m2</sub><span class="eq-fn">sin</span> <var>β</var><sub>m2</sub></span><span><var>R</var><sub>x</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>β</var><sub>x</sub></span></th><td>Spiral angle at <span class="eq"><var>R</var><sub>x</sub></span></td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m2</sub></span></th><td>Mean spiral angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>x</sub></span></th><td>A cone distance on the crown gear</td><td>mm</td></tr></tbody></table></dd>
+<dt>Pinion at its ends</dt><dd><span class="eq"><span class="eq-one"><var>β</var><sub>e1</sub> = <var>β</var><sub>e21</sub> + <span class="eq-fn">asin</span><span class="eq-fr"><span><var>a</var><sub>p</sub></span><span><var>R</var><sub>e21</sub></span></span></span><span class="eq-one"><var>R</var><sub>e21</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>R</var><span class="eq-ss"><sup>2</sup><sub>m2</sub></span> + <var>b</var><span class="eq-ss"><sup>2</sup><sub>e1</sub></span> + 2<var>R</var><sub>m2</sub><var>b</var><sub>e1</sub><span class="eq-fn">cos</span> <var>ζ</var><sub>mp</sub></span></span></span></span><span class="eq-note">At the inner end alike with <span class="eq"><var>b</var><sub>i1</sub></span> and a minus sign</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>β</var><sub>e1</sub></span></th><td>Spiral angle of the pinion at its outer end</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>e21</sub></span></th><td>Wheel spiral angle at that cone distance</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>p</sub></span></th><td>Offset in the pitch plane</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e21</sub></span></th><td>Wheel cone distance at the pinion&#x27;s outer end</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>e1</sub></span></th><td>Pinion face width outside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>mp</sub></span></th><td>Offset angle in the pitch plane</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>i1</sub></span></th><td>Pinion face width inside the mean point</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Thickness</h3>
+<dl class="eq-list">
+<dt>Backlash</dt><dd><span class="eq"><var>j</var><sub>et2</sub> = <span class="eq-fr"><span><var>j</var><sub>en</sub></span><span><span class="eq-fn">cos</span> <var>α</var><sub>n</sub> <span class="eq-fn">cos</span> <var>β</var><sub>e2</sub></span></span></span><span class="eq-note">Whichever is given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>j</var><sub>et2</sub></span></th><td>Outer transverse backlash</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>j</var><sub>en</sub></span></th><td>Outer normal backlash</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>n</sub></span></th><td>Mean design pressure angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>e2</sub></span></th><td>Spiral angle of the wheel at its outer end</td><td>°</td></tr></tbody></table></dd>
+<dt>Thickness modification with the backlash</dt><dd><span class="eq"><span class="eq-one"><var>x</var><sub>sm1</sub> = <var>x</var><sub>smn</sub> − <span class="eq-fr"><span><var>j</var><sub>et2</sub><var>R</var><sub>m2</sub><span class="eq-fn">cos</span> <var>β</var><sub>m2</sub></span><span>4<var>m</var><sub>mn</sub><var>R</var><sub>e2</sub></span></span></span><span class="eq-one"><var>x</var><sub>sm2</sub> = −<var>x</var><sub>smn</sub> − <span class="eq-fr"><span><var>j</var><sub>et2</sub><var>R</var><sub>m2</sub><span class="eq-fn">cos</span> <var>β</var><sub>m2</sub></span><span>4<var>m</var><sub>mn</sub><var>R</var><sub>e2</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var><sub>sm1</sub></span></th><td>Thickness modification of the pinion, with the backlash</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>smn</sub></span></th><td>Thickness modification</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>j</var><sub>et2</sub></span></th><td>Outer transverse backlash</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m2</sub></span></th><td>Mean cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m2</sub></span></th><td>Mean spiral angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e2</sub></span></th><td>Outer cone distance of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>sm2</sub></span></th><td>Thickness modification of the wheel, with the backlash</td><td>–</td></tr></tbody></table></dd>
+<dt>Circular thickness</dt><dd><span class="eq"><span class="eq-one"><var>s</var><sub>mn1</sub> = <var>m</var><sub>mn</sub><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>π</span><span>2</span></span> + 2(<var>x</var><sub>sm1</sub> + <var>x</var><sub>hm1</sub><span class="eq-fn">tan</span> <var>α</var><sub>n</sub>)<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>s</var><sub>mn2</sub> = <var>m</var><sub>mn</sub><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>π</span><span>2</span></span> + 2(<var>x</var><sub>sm2</sub> − <var>x</var><sub>hm1</sub><span class="eq-fn">tan</span> <var>α</var><sub>n</sub>)<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>s</var><sub>mt</sub> = <span class="eq-fr"><span><var>s</var><sub>mn</sub></span><span><span class="eq-fn">cos</span> <var>β</var><sub>m</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var><sub>mn1</sub></span></th><td>Normal circular thickness of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>mn</sub></span></th><td>Mean normal module</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>sm1</sub></span></th><td>Thickness modification of the pinion, with the backlash</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>hm1</sub></span></th><td>Profile shift of the pinion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>n</sub></span></th><td>Mean design pressure angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>mn2</sub></span></th><td>Normal circular thickness of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>sm2</sub></span></th><td>Thickness modification of the wheel, with the backlash</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>mt</sub></span></th><td>Transverse circular thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>mn</sub></span></th><td>Normal circular thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m</sub></span></th><td>Mean spiral angle</td><td>°</td></tr></tbody></table></dd>
+<dt>Chordal thickness and addendum</dt><dd><span class="eq"><span class="eq-one"><var>d</var><sub>mn</sub> = <span class="eq-fr"><span><var>d</var><sub>m</sub></span><span>(1 − <span class="eq-fn">sin</span><sup>2</sup> <var>β</var><sub>m</sub> <span class="eq-fn">cos</span><sup>2</sup> <var>α</var><sub>n</sub>)<span class="eq-fn">cos</span> <var>δ</var></span></span></span><span class="eq-one"><var>s</var><sub>mnc</sub> = <var>d</var><sub>mn</sub><span class="eq-fn">sin</span><span class="eq-fr"><span><var>s</var><sub>mn</sub></span><span><var>d</var><sub>mn</sub></span></span></span><span class="eq-one"><var>h</var><sub>amc</sub> = <var>h</var><sub>am</sub> + <span class="eq-fr"><span><var>d</var><sub>mn</sub><span class="eq-fn">cos</span> <var>δ</var></span><span>2</span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fn">cos</span><span class="eq-fr"><span><var>s</var><sub>mn</sub></span><span><var>d</var><sub>mn</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>mn</sub></span></th><td>Virtual diameter in the normal section</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m</sub></span></th><td>Mean pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m</sub></span></th><td>Mean spiral angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>n</sub></span></th><td>Mean design pressure angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Pitch angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>mnc</sub></span></th><td>Normal chordal thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>mn</sub></span></th><td>Normal circular thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>amc</sub></span></th><td>Chordal addendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>am</sub></span></th><td>Mean addendum</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Blank</h3>
+<dl class="eq-list">
+<dt>Diameters</dt><dd><span class="eq"><span class="eq-one"><var>d</var><sub>ae</sub> = <var>d</var><sub>e</sub> + 2<var>h</var><sub>ae</sub><span class="eq-fn">cos</span> <var>δ</var></span><span class="eq-one"><var>d</var><sub>fe</sub> = <var>d</var><sub>e</sub> − 2<var>h</var><sub>fe</sub><span class="eq-fn">cos</span> <var>δ</var></span><span class="eq-one"><var>d</var><sub>ai</sub> = <var>d</var><sub>i</sub> + 2<var>h</var><sub>ai</sub><span class="eq-fn">cos</span> <var>δ</var></span><span class="eq-one"><var>d</var><sub>fi</sub> = <var>d</var><sub>i</sub> − 2<var>h</var><sub>fi</sub><span class="eq-fn">cos</span> <var>δ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>ae</sub></span></th><td>Outer tip diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>e</sub></span></th><td>Outer pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>ae</sub></span></th><td>Outer addendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Pitch angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>fe</sub></span></th><td>Outer root diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fe</sub></span></th><td>Outer dedendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>ai</sub></span></th><td>Inner tip diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Inner pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>ai</sub></span></th><td>Inner addendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>fi</sub></span></th><td>Inner root diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fi</sub></span></th><td>Inner dedendum</td><td>mm</td></tr></tbody></table></dd>
+<dt>Crossing point to the mean point</dt><dd><span class="eq"><span class="eq-one"><var>t</var><sub>zm2</sub> = <span class="eq-fr"><span><var>d</var><sub>m1</sub><span class="eq-fn">sin</span> <var>δ</var><sub>2</sub></span><span>2<span class="eq-fn">cos</span> <var>δ</var><sub>1</sub></span></span> − <span class="eq-fr"><span><span class="eq-fn">cos</span> <var>ζ</var><sub>m</sub> <span class="eq-fn">tan</span> Δ<var>δ</var><sub>Σ</sub></span><span>2</span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>d</var><sub>m2</sub> + <span class="eq-fr"><span><var>d</var><sub>m1</sub><span class="eq-fn">cos</span> <var>δ</var><sub>2</sub></span><span><span class="eq-fn">cos</span> <var>δ</var><sub>1</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>t</var><sub>zm1</sub> = <span class="eq-fr"><span><var>d</var><sub>m2</sub></span><span>2</span></span><span class="eq-fn">cos</span> <var>ζ</var><sub>m</sub> <span class="eq-fn">cos</span> Δ<var>δ</var><sub>Σ</sub> − <var>t</var><sub>zm2</sub><span class="eq-fn">sin</span> Δ<var>δ</var><sub>Σ</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>zm2</sub></span></th><td>Crossing point to the wheel mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m1</sub></span></th><td>Mean pitch diameter of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>1</sub></span></th><td>Pitch angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>m</sub></span></th><td>Offset angle in the pinion axial plane</td><td>°</td></tr><tr><th scope="row"><span class="eq">Δ<var>δ</var><sub>Σ</sub></span></th><td>Shaft angle departure from 90°</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m2</sub></span></th><td>Mean pitch diameter of the wheel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>zm1</sub></span></th><td>Crossing point to the pinion mean point</td><td>mm</td></tr></tbody></table></dd>
+<dt>Pitch apex beyond the crossing point</dt><dd><span class="eq"><var>t</var><sub>z</sub> = <var>R</var><sub>m</sub> <span class="eq-fn">cos</span> <var>δ</var> − <var>t</var><sub>zm</sub></span><span class="eq-note">The face and root apexes from the face and root cones through the offset</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>z</sub></span></th><td>Pitch apex beyond the crossing point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Mean cone distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Pitch angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>zm</sub></span></th><td>Crossing point to the mean point</td><td>mm</td></tr></tbody></table></dd>
+<dt>Crown to the crossing point</dt><dd><span class="eq"><span class="eq-one"><var>t</var><sub>xo</sub> = <var>t</var><sub>zm</sub> + <var>b</var><sub>e</sub> <span class="eq-fn">cos</span> <var>δ</var> − <var>h</var><sub>ae</sub><span class="eq-fn">sin</span> <var>δ</var></span><span class="eq-one"><var>t</var><sub>xi</sub> = <var>t</var><sub>zm</sub> − <var>b</var><sub>i</sub> <span class="eq-fn">cos</span> <var>δ</var> − <var>h</var><sub>ai</sub><span class="eq-fn">sin</span> <var>δ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>xo</sub></span></th><td>Crossing point to the outer crown</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>zm</sub></span></th><td>Crossing point to the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>e</sub></span></th><td>Face width outside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Pitch angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>ae</sub></span></th><td>Outer addendum</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>xi</sub></span></th><td>Crossing point to the front crown</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>i</sub></span></th><td>Face width inside the mean point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>ai</sub></span></th><td>Inner addendum</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Forces</h3>
+<dl class="eq-list">
+<dt>Torques and forces at the mean point</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>2</sub> = <var>T</var><sub>1</sub> <var>u</var></span><span class="eq-one"><var>F</var><sub>mt1</sub> = <span class="eq-fr"><span>2000<var>T</var><sub>1</sub></span><span><var>d</var><sub>m1</sub></span></span></span><span class="eq-one"><var>F</var><sub>mt2</sub> = <span class="eq-fr"><span>2000<var>T</var><sub>2</sub></span><span><var>d</var><sub>m2</sub></span></span></span></span><span class="eq-note">Without losses</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Wheel torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Pinion torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>mt1</sub></span></th><td>Tangential force on the pinion</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m1</sub></span></th><td>Mean pitch diameter of the pinion</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>mt2</sub></span></th><td>Tangential force on the wheel</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m2</sub></span></th><td>Mean pitch diameter of the wheel</td><td>mm</td></tr></tbody></table></dd>
+<dt>Drive side</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>aD1</sub> = <var>F</var><sub>mt1</sub><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><span class="eq-fn">tan</span> <var>α</var><sub>nD</sub><span class="eq-fn">sin</span> <var>δ</var><sub>1</sub></span><span><span class="eq-fn">cos</span> <var>β</var><sub>m1</sub></span></span> + <span class="eq-fn">tan</span> <var>β</var><sub>m1</sub><span class="eq-fn">cos</span> <var>δ</var><sub>1</sub><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>F</var><sub>rD1</sub> = <var>F</var><sub>mt1</sub><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><span class="eq-fn">tan</span> <var>α</var><sub>nD</sub><span class="eq-fn">cos</span> <var>δ</var><sub>1</sub></span><span><span class="eq-fn">cos</span> <var>β</var><sub>m1</sub></span></span> − <span class="eq-fn">tan</span> <var>β</var><sub>m1</sub><span class="eq-fn">sin</span> <var>δ</var><sub>1</sub><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span><span class="eq-note">The wheel with <span class="eq"><var>F</var><sub>mt2</sub></span>, <span class="eq"><var>δ</var><sub>2</sub></span>, <span class="eq"><var>β</var><sub>m2</sub></span> and the signs of the spiral terms reversed. The coast side with <span class="eq"><var>α</var><sub>nC</sub></span> and the signs reversed again.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>aD1</sub></span></th><td>Axial force on the pinion, drive side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>mt1</sub></span></th><td>Tangential force on the pinion</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>nD</sub></span></th><td>Generated pressure angle, drive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>1</sub></span></th><td>Pitch angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m1</sub></span></th><td>Mean spiral angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>rD1</sub></span></th><td>Radial force on the pinion, drive side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>mt2</sub></span></th><td>Tangential force on the wheel</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>2</sub></span></th><td>Pitch angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m2</sub></span></th><td>Mean spiral angle of the wheel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>nC</sub></span></th><td>Generated pressure angle, coast</td><td>°</td></tr></tbody></table></dd>
+<dt>Normal force</dt><dd><span class="eq"><var>F</var><sub>nD</sub> = <span class="eq-fr"><span><var>F</var><sub>mt1</sub></span><span><span class="eq-fn">cos</span> <var>α</var><sub>nD</sub><span class="eq-fn">cos</span> <var>β</var><sub>m1</sub></span></span></span><span class="eq-note">And <span class="eq"><var>F</var><sub>nC</sub></span> with <span class="eq"><var>α</var><sub>nC</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>nD</sub></span></th><td>Normal force, drive side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>mt1</sub></span></th><td>Tangential force on the pinion</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>nD</sub></span></th><td>Generated pressure angle, drive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>m1</sub></span></th><td>Mean spiral angle of the pinion</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>nC</sub></span></th><td>Normal force, coast side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>nC</sub></span></th><td>Generated pressure angle, coast</td><td>°</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same values. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="bevel-gear.html">Bevel Gear</a><span class="text-body-secondary">The load capacity of bevel gears.</span></li>
+            <li><a href="worm-gear.html">Worm Gear</a><span class="text-body-secondary">Shafts that cross, for high ratios.</span></li>
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">The pinion and wheel shafts.</span></li>
+            <li><a href="rolling-bearing.html">Rolling Bearing</a><span class="text-body-secondary">The bearings that carry the axial and radial forces.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#bevel-and-hypoid-gear-geometry" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="hypoid-engine.js?v=88a6b61527"></script>
+<script src="gear-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Bevel and Hypoid Gear Geometry. The methods of ISO 23509 in hypoid-engine.js, the drawings in gear-draw.js, form handling in
+   fluid-ui.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, HY = window.HYPOID, GD = window.GDRAW, U = window.FUI;
+    if (!C || !HY || !GD || !U) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.hypoid.v1', NB = ' ', D = 180 / Math.PI;
+    var DEF = { u: 'si', P: 100, n1: 1500, method: 0, z1: 22, z2: 66, sig: 90, a: 25, de2: 250, dm2: 214, b2: 37.4, bm: 28, rc0: 63, z0: 0,
+        adD: 20, adC: 20, falim: 0, xhm1: 0.4, xsmn: 0.049, khap: 1, khfp: 1.25, taper: 1, bmode: 'n', jb: 0.153 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    ['z1', 'z2', 'z0', 'method', 'taper'].forEach(function (k) { S[k] = Math.round(S[k]); });
+    C.save(KEY, S);
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) {
+        if (k === 'u') { C.units = S.u; U.fill(S); }
+        if (['z1', 'z2', 'z0'].indexOf(k) >= 0) { S[k] = Math.round(S[k]); }
+        if (k === 'method') {   /* a hypoid needs a cutter, and face hobbing blade groups */
+            if (S.method > 0 && !fin(S.rc0)) { S.rc0 = Math.round(0.35 * (S.method === 2 ? S.dm2 : S.de2)); }
+            if (S.method >= 2 && S.z0 < 1) { S.z0 = 5; }
+            U.fill(S);
+        }
+        rows();
+    }
+    U.bind(S, changed, after);
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#bevel-and-hypoid-gear-geometry'; }
+    C.shareButtons(shareLink);
+    function L(mm, d) { if (!fin(mm)) { return '–'; } var dd = d === undefined ? (C.units === 'imp' ? 4 : 3) : d, v = C.fromSI('len', mm); return num(Math.abs(v) < 0.5 * Math.pow(10, -dd) ? 0 : v, dd); }
+    function lu() { return C.unit('len'); }
+    function q(k, v, d) { return fin(v) ? num(C.fromSI(k, v), d === undefined ? C.dec(k) : d) : '–'; }
+    function n3(v, d) { var dd = d === undefined ? 3 : d; return fin(v) ? num(Math.abs(v) < 0.5 * Math.pow(10, -dd) ? 0 : v, dd) : '–'; }
+    function A(r, d) { return fin(r) ? n3(r * D, d === undefined ? 3 : d) + '°' : '–'; }
+    /* which rows show, and the labels that change with the method */
+    function rows() {
+        var m = S.method;
+        $('rowA').hidden = m === 0; $('rowDe2').hidden = m === 2; $('rowDm2').hidden = m !== 2;
+        var lab = $('inBm').closest('.calc-row').querySelector('label');
+        lab.firstChild.textContent = m === 0 ? 'Mean spiral angle, βm' : m === 1 ? 'Pinion mean spiral angle wanted, βΔ1' : 'Wheel mean spiral angle, βm2';
+        $('inBmHint').textContent = m === 0 ? 'Straight and Zerol teeth 0°, spiral bevel gears usually 30° to 40°' : m === 1 ? 'Usually 25° to 50°' : 'Usually 30° to 45°';
+        $('inRcHint').textContent = m === 0 ? 'Cutter radius blank for straight or skew teeth. Blade groups 0 for face milling' : m === 1 ? 'Blade groups 0 for face milling' : 'Face hobbing needs one or more blade groups';
+        var u = S.z2 / S.z1;
+        $('inXhHint').textContent = fin(u) && u >= 1 ? 'About ' + n3(HY.xhmSuggest(u), 2) + ' suits this ratio' : '';
+        $('inXsHint').textContent = fin(u) && u >= 1 ? 'About ' + n3(HY.xsmnSuggest(u), 3) + ' suits this ratio' : '';
+    }
+    var X = null;
+    function render() {
+        var err = [], warn = [], m = S.method, u = S.z2 / S.z1;
+        var T1 = S.P * 30000 / (Math.PI * S.n1);
+        var I = { method: m, z1: S.z1, z2: S.z2, sig: S.sig, a: S.a, de2: S.de2, dm2: S.dm2, b2: S.b2, bm: S.bm, rc0: S.rc0, z0: S.z0, adD: S.adD, adC: S.adC, falim: S.falim,
+            xhm1: S.xhm1, xsmn: S.xsmn, khap: S.khap, khfp: S.khfp, taper: S.taper, T1: T1 };
+        if (S.bmode === 't') { I.jet2 = S.jb; } else { I.jen = S.jb; }
+        if (S.z2 < S.z1) { err.push('The pinion has more teeth than the wheel: swap them.'); }
+        if (m > 0 && !(Math.abs(S.a) > 0)) { err.push('Set the hypoid offset, or choose method 0 for gears without offset.'); }
+        if (m > 0 && !fin(S.rc0)) { err.push('Hypoid gears need the cutter radius.'); }
+        if (m >= 2 && !(S.z0 >= 1)) { err.push('Face hobbing needs one or more blade groups.'); }
+        if (!fin(S.rc0) && S.taper >= 3) { err.push('The slot width tapers need the cutter radius.'); }
+        if (!(S.khfp > S.khap)) { err.push('The dedendum factor must be larger than the addendum factor, to leave a clearance.'); }
+        var o = err.length ? null : HY.hypoid(I);
+        if (o && o.fail) { err.push('The pitch cones have no solution for these values: change the offset, the spiral angle, the cutter radius or the shaft angle.'); }
+        else if (o) {
+            if (!(o.Ri2 > 0) || !(o.Ri1 > 0)) { err.push('The face width is too large for the cone distance.'); }
+            else if (!['be2a', 'bi2a', 'be1a', 'bi1a'].every(function (k) { return fin(o[k]); })) { err.push('The tooth line made by this cutter cannot reach both ends of the face: make the cutter radius larger or the face width smaller.'); }
+            else if (!['da1', 'df1', 'zR', 'zo', 'tzR1', 'tzF1', 'ht1'].every(function (k) { return fin(o[k]); })) { err.push('The face and root cones of the pinion cannot be worked out for these values.'); }
+            else {
+                if (!(o.hai1 > 0) || !(o.hai2 > 0) || !(o.hfi1 > 0) || !(o.hfi2 > 0)) { err.push('The teeth run out at the inner end: make the face width smaller or choose less depthwise taper.'); }
+                if (!(o.smn1 > 0) || !(o.smn2 > 0)) { err.push('The teeth have no thickness left: check the profile shift, the thickness modification and the backlash.'); }
+                if (!(o.dfi1 > 0) || !(o.dfi2 > 0)) { err.push('The root cone runs through the axis at the inner end: make the face width smaller.'); }
+            }
+        }
+        if (o && !o.fail && !err.length) {
+            var bmax = Math.min(0.3 * o.Re2, 10 * o.met2);
+            if (S.b2 > bmax * 1.0001) { warn.push('The face width is above the usual limit of ' + L(bmax) + NB + lu() + ', the smaller of 0.3 Re2 and 10 met2.'); }
+            if (m > 0 && Math.abs(S.a) > 0.25 * o.de2) { warn.push('The offset is above a quarter of the wheel diameter, which is unusual.'); }
+            if (Math.abs(o.bm1) > 60 / D || Math.abs(o.bm2) > 60 / D) { warn.push('A mean spiral angle comes out above 60°, which makes the ' + (Math.abs(o.bm1) > Math.abs(o.bm2) ? 'pinion' : 'wheel') + ' very large for its teeth.'); }
+            if (o.de1 > o.de2) { warn.push('The pinion comes out larger than the wheel.'); }
+            if (S.z1 < 5 || u > 10) { warn.push('The ratio or the pinion teeth are outside the usual range of bevel and hypoid gears.'); }
+        }
+        X = { o: o, I: I, T1: T1 };
+        var ok = o && !o.fail && !err.length;
+        $('status').className = 'badge ' + (err.length ? 'text-bg-danger' : warn.length ? 'text-bg-warning' : 'text-bg-success');
+        $('status').textContent = err.length ? 'Check the inputs' : warn.length ? 'Passes, with notes' : 'Passes';
+        $('placeName').textContent = S.z1 + ' / ' + S.z2 + ', ' + (m === 0 ? 'no offset' : 'offset ' + L(S.a, C.units === 'imp' ? 3 : 1) + NB + lu());
+        $('placeSub').textContent = 'Ratio ' + n3(u, 3) + ', method ' + m + (ok ? ', mmn ' + L(o.mmn, C.units === 'imp' ? 4 : 3) + NB + lu() : '');
+        var F = !ok ? [] : [['Pitch angles, δ1 and δ2', A(o.d1, 2) + ' / ' + A(o.d2, 2), 'Shaft angle ' + n3(S.sig, 1) + '°' + (m > 0 ? ', offset angle ζmp ' + A(o.zmp, 2) : '')],
+            ['Mean spiral angles, βm1 and βm2', A(o.bm1, 2) + ' / ' + A(o.bm2, 2), 'At the outer ends ' + A(o.be1a, 1) + ' and ' + A(o.be2a, 1)],
+            ['Mean normal module', L(o.mmn, C.units === 'imp' ? 4 : 3) + NB + lu(), 'Outer transverse met2 ' + L(o.met2, C.units === 'imp' ? 4 : 3) + NB + lu()],
+            ['Outer pitch diameters', L(o.de1, 1) + ' / ' + L(o.de2, 1) + NB + lu(), 'Tips ' + L(o.dae1, 1) + ' and ' + L(o.dae2, 1) + NB + lu()]];
+        $('facts').className = 'sm-facts sm-4';
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = err.length ? err.join(' ') : warn.join(' ');
+        $('barPlace').textContent = S.z1 + '/' + S.z2 + ', method ' + m; $('barValue').textContent = ok ? 'δ ' + A(o.d1, 1) + '/' + A(o.d2, 1) + ' · βm ' + A(o.bm1, 1) + '/' + A(o.bm2, 1) : 'Check the inputs';
+        $('calcBar').hidden = false;
+        tables(ok); figures(ok);
+    }
+    function tr(label, sym, a, b, unit) { return '<tr><td>' + esc(label) + '</td><td class="text-body-secondary">' + sym + '</td><td class="calc-num text-end">' + a + '</td><td class="calc-num text-end">' + (b === null ? '' : b) + '</td><td class="small text-body-secondary">' + esc(unit || '') + '</td></tr>'; }
+    function head(t) { return '<tr><th colspan="5" class="pt-3">' + esc(t) + '</th></tr>'; }
+    var H5 = '<thead><tr><th></th><th></th><th class="text-end">Pinion</th><th class="text-end">Wheel</th><th></th></tr></thead>';
+    function tables(ok) {
+        var o = X.o, u = lu();
+        if (!ok) { ['coneTable', 'toothTable', 'forceTable'].forEach(function (id) { $(id).innerHTML = ''; }); return; }
+        var hyp = S.method > 0, cut = fin(o.rc0);
+        $('coneTable').innerHTML = H5 + '<tbody>' + head('Pitch cones')
+            + tr('Pitch angle', 'δ', A(o.d1), A(o.d2)) + tr('Mean spiral angle', 'βm', A(o.bm1), A(o.bm2))
+            + tr('Spiral angle at the outer end', 'βe', A(o.be1a), A(o.be2a)) + tr('Spiral angle at the inner end', 'βi', A(o.bi1a), A(o.bi2a))
+            + tr('Outer cone distance', 'Re', L(o.Re1), L(o.Re2), u) + tr('Mean cone distance', 'Rm', L(o.Rm1), L(o.Rm2), u) + tr('Inner cone distance', 'Ri', L(o.Ri1), L(o.Ri2), u)
+            + tr('Outer pitch diameter', 'de', L(o.de1), L(o.de2), u) + tr('Mean pitch diameter', 'dm', L(o.dm1), L(o.dm2), u) + tr('Inner pitch diameter', 'di', L(o.di1), L(o.di2), u)
+            + tr('Face width', 'b', L(o.b1), L(o.b2), u) + tr('Face width outside the mean point', 'be', L(o.be1), L(o.be2), u) + tr('Face width inside the mean point', 'bi', L(o.bi1), L(o.bi2), u)
+            + tr('Mean normal module', 'mmn', L(o.mmn, C.units === 'imp' ? 5 : 4), null, u) + tr('Mean transverse module', 'mmt', L(o.mmt1, C.units === 'imp' ? 5 : 4), L(o.mmt2, C.units === 'imp' ? 5 : 4), u)
+            + tr('Outer transverse module of the wheel', 'met2', '', L(o.met2, C.units === 'imp' ? 5 : 4), u)
+            + head(hyp ? 'Offset and pressure angles' : 'Pressure angles')
+            + (hyp ? tr('Offset angle in the pinion axial plane', 'ζm', A(o.zm), null) + tr('Offset angle in the pitch plane', 'ζmp', A(o.zmp), null) + tr('Offset in the pitch plane', 'ap', L(o.ap), null, u)
+                + (fin(o.eta) ? tr('Wheel offset angle in the axial plane', 'η', A(o.eta), null) : '') : '')
+            + tr('Limit pressure angle', 'αlim', A(o.alim), null) + tr('Generated pressure angle, drive flanks', 'αnD', A(o.anD), null) + tr('Generated pressure angle, coast flanks', 'αnC', A(o.anC), null)
+            + tr('Effective pressure angle, drive flanks', 'αeD', A(o.aeD), null) + tr('Effective pressure angle, coast flanks', 'αeC', A(o.aeC), null)
+            + head('Mounting, from the crossing point along each axis')
+            + tr('To the mean point', 'tzm', L(o.tzm1), L(o.tzm2), u) + tr('Pitch apex beyond the crossing point', 'tz', L(o.tz1), L(o.tz2), u)
+            + tr('Root apex beyond the crossing point', 'tzR', L(o.tzR1), L(o.tzR2), u) + tr('Face apex beyond the crossing point', 'tzF', L(o.tzF1), L(o.tzF2), u)
+            + tr('To the outer crown, the tip at the back', 'txo', L(o.txo1), L(o.txo2), u) + tr('To the front crown, the tip at the inner end', 'txi', L(o.txi1), L(o.txi2), u)
+            + (cut ? head('Cutter') + tr('Cutter radius', 'rc0', L(o.rc0), null, u) + tr('Blade groups', 'z0', String(o.z0), null)
+                + (o.z0 > 0 ? tr('Lead angle of the cutter', 'ν', A(o.nu), null) + tr('Crown gear centre to cutter centre', 'ρP0', L(o.rp0), null, u) + tr('Base circle of the epicycloid', 'ρb', L(o.rb0), null, u) : '') : '') + '</tbody>';
+        $('toothTable').innerHTML = H5 + '<tbody>' + head('At the mean point')
+            + tr('Working depth', 'hmw', L(o.hmw), null, u) + tr('Addendum', 'ham', L(o.ham1), L(o.ham2), u) + tr('Dedendum', 'hfm', L(o.hfm1), L(o.hfm2), u)
+            + tr('Clearance', 'c', L(o.c), null, u) + tr('Whole depth', 'hm', L(o.hm), null, u)
+            + head('Angles') + tr('Addendum angle', 'θa', A(o.ta1), A(o.ta2)) + tr('Dedendum angle', 'θf', A(o.tf1), A(o.tf2)) + tr('Face angle', 'δa', A(o.da1), A(o.da2)) + tr('Root angle', 'δf', A(o.df1), A(o.df2))
+            + tr('Sum of the dedendum angles', 'Σθf', A(o.sumT), null)
+            + head('At the outer end') + tr('Addendum', 'hae', L(o.hae1), L(o.hae2), u) + tr('Dedendum', 'hfe', L(o.hfe1), L(o.hfe2), u) + tr('Whole depth', 'he', L(o.he1), L(o.he2), u)
+            + tr('Tip diameter', 'dae', L(o.dae1), L(o.dae2), u) + tr('Root diameter', 'dfe', L(o.dfe1), L(o.dfe2), u)
+            + head('At the inner end') + tr('Addendum', 'hai', L(o.hai1), L(o.hai2), u) + tr('Dedendum', 'hfi', L(o.hfi1), L(o.hfi2), u) + tr('Whole depth', 'hi', L(o.hi1), L(o.hi2), u)
+            + tr('Tip diameter', 'dai', L(o.dai1), L(o.dai2), u) + tr('Root diameter', 'dfi', L(o.dfi1), L(o.dfi2), u)
+            + head('Thickness at the mean point') + tr('Thickness modification with the backlash', 'xsm', n3(o.xsm1, 5), n3(o.xsm2, 5))
+            + tr('Normal circular thickness', 'smn', L(o.smn1), L(o.smn2), u) + tr('Transverse circular thickness', 'smt', L(o.smt1), L(o.smt2), u)
+            + tr('Normal chordal thickness', 'smnc', L(o.smnc1), L(o.smnc2), u) + tr('Chordal addendum', 'hamc', L(o.hamc1), L(o.hamc2), u)
+            + tr('Backlash at the outer end, normal and transverse', 'jen, jet2', L(o.jen), L(o.jet2), u)
+            + tr('Whole depth of the pinion square to its root cone', 'ht1', L(o.ht1), null, u)
+            + head('The profile as depth, clearance and thickness factors') + tr('Mean addendum factor of the wheel', 'cham', n3(o.cham, 4), null) + tr('Depth factor', 'kd', n3(o.kd, 4), null)
+            + tr('Clearance factor', 'kc', n3(o.kc, 4), null) + tr('Circular thickness factor', 'kt', n3(o.kt, 4), null) + '</tbody>';
+        var fU = C.unit('force');
+        $('forceTable').innerHTML = H5 + '<tbody>' + head('At the mean point, without losses')
+            + tr('Torque', 'T', q('torque', X.T1), q('torque', o.T2), C.unit('torque')) + tr('Tangential force', 'Fmt', q('force', o.Ft1), q('force', o.Ft2), fU)
+            + head('Drive flanks loaded: pinion concave, wheel convex') + tr('Axial force', 'FaxD', q('force', o.FaD1), q('force', o.FaD2), fU) + tr('Radial force', 'FradD', q('force', o.FrD1), q('force', o.FrD2), fU)
+            + tr('Normal force on the teeth', 'FnD', q('force', o.FnD), null, fU)
+            + head('Coast flanks loaded: pinion convex, wheel concave') + tr('Axial force', 'FaxC', q('force', o.FaC1), q('force', o.FaC2), fU) + tr('Radial force', 'FradC', q('force', o.FrC1), q('force', o.FrC2), fU)
+            + tr('Normal force on the teeth', 'FnC', q('force', o.FnC), null, fU) + '</tbody>';
+    }
+    function figures(ok) {
+        var W1 = $('fig1').parentNode.clientWidth || 800, two = window.matchMedia('(min-width: 768px)').matches, W = two ? Math.floor((W1 - 24) / 2) : W1;
+        if (!ok) { $('fig1').innerHTML = ''; $('fig2').innerHTML = ''; $('figT1').innerHTML = ''; $('figT2').innerHTML = ''; return; }
+        $('fig1').innerHTML = GD.hypoid({ W: W, h: X.o, sig: S.sig, view: 'section' });
+        $('fig2').innerHTML = GD.hypoid({ W: W, h: X.o, sig: S.sig, view: 'top' });
+        /* the teeth of each member enlarged, with their sizes: the virtual spur gear in the normal section at the middle of the
+           face, of mmn and the mean depths and thickness; its teeth are zv = z ÷ (cos δ cos³ βm), and its pressure angle the
+           mean of the drive and coast flanks */
+        var o = X.o, an = (o.anD + o.anC) / 2;
+        [[S.z1, o.d1, o.bm1, o.ham1, o.hfm1, o.smn1, 'gd-pin', 'Pinion teeth'], [S.z2, o.d2, o.bm2, o.ham2, o.hfm2, o.smn2, 'gd-gear', 'Wheel teeth']].forEach(function (m2, i) {
+            var cb = Math.cos(m2[2]), zv = m2[0] / (Math.cos(m2[1]) * cb * cb * cb), dv = o.mmn * zv;
+            var ok2 = [zv, dv, m2[3], m2[4], m2[5], an].every(fin) && dv > 0 && m2[5] > 0;
+            $(i ? 'figT2' : 'figT1').innerHTML = ok2 ? GD.tooth({ W: W, L: function (v) { return L(v); }, z: zv, d: dv, da: dv + 2 * m2[3], df: dv - 2 * m2[4], db: dv * Math.cos(an), st: m2[5], pt: Math.PI * o.mmn, at: an,
+                cls: m2[6], name: m2[7], note: 'normal section at the middle of the face, as a virtual spur gear of ' + n3(zv, 1) + ' teeth' }) : '';
+        });
+    }
+    U.fill(S); rows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; figures(X && X.o && !X.o.fail && $('coneTable').innerHTML !== ''); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>
