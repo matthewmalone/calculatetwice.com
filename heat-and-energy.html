@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -167,8 +167,8 @@
             <select class="form-select" id="inSub" data-k="sub" data-num></select>
         </div>
         <div class="calc-row">
-            <label for="inLm">Latent heat of melting and of boiling<span class="calc-hint">Set by the substance. Change them for your own</span></label>
-            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inLm" data-k="Lm" data-kind="lh" data-min="0" data-max="1e8" step="any" inputmode="decimal" aria-label="Latent heat of melting"><span class="input-group-text" data-unit="lh">kJ/kg</span></div><div class="input-group"><input type="number" class="form-control" id="inLb" data-k="Lb" data-kind="lh" data-min="0" data-max="1e8" step="any" inputmode="decimal" aria-label="Latent heat of boiling"><span class="input-group-text" data-unit="lh">kJ/kg</span></div></div>
+            <label for="inLm">Latent heat of melting and of boiling<span class="calc-hint" id="lhHint"></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inLm" data-null data-k="Lm" data-kind="lh" data-min="0" data-max="1e8" step="any" inputmode="decimal" aria-label="Latent heat of melting"><span class="input-group-text" data-unit="lh">kJ/kg</span></div><div class="input-group"><input type="number" class="form-control" id="inLb" data-null data-k="Lb" data-kind="lh" data-min="0" data-max="1e8" step="any" inputmode="decimal" aria-label="Latent heat of boiling"><span class="input-group-text" data-unit="lh">kJ/kg</span></div></div>
         </div>
         <div class="calc-row">
             <label for="inM2">Mass that melts or boils</label>
@@ -215,8 +215,8 @@
             <div class="accordion-collapse collapse" id="how-body">
                 <div class="accordion-body">
         <ul class="mb-0">
-            <li>Warming or cooling a body without a change of state takes the sensible heat Q = m c ΔT, with c the specific heat capacity, taken as constant over the range. Any one of Q, m and ΔT follows from the other two. A heater of power P supplies it in the time t = Q ÷ P if nothing is lost.</li>
-            <li>Melting or boiling happens at a steady temperature and takes the latent heat: Q = m L, with L the latent heat of melting (fusion) or of boiling (vaporisation) per unit mass. The same heat comes back out when the substance freezes or condenses.</li>
+            <li>Warming or cooling a body without a change of state takes the sensible heat Q = m c ΔT, with c the specific heat capacity, taken as constant over the range. Any one of Q, m and ΔT follows from the other two. A heater of power P supplies it in the time t = Q ÷ P if nothing is lost. For a mass, the heat and the change of temperature need the same sign. When the body cools, Q is below zero: that heat is taken out, P is the cooling duty, and no fuel is given.</li>
+            <li>Melting or boiling happens at a steady temperature and takes the latent heat: Q = m L, with L the latent heat of melting (fusion) or of boiling (vaporisation) per unit mass. The same heat comes back out when the substance freezes or condenses. A latent heat that is not listed is left open, and so is the total, until you give your own.</li>
             <li>Burning a mass of fuel sets free Q = m HV η. The higher (gross) heating value counts the heat given back when the water formed in burning condenses. The lower (net) value leaves it out, as in most burners, where the water leaves as steam. The efficiency covers what is lost in the flue and on the way to the work.</li>
             <li>Listed values are typical at room temperature. Specific heats rise somewhat with temperature, and the heating values of natural fuels such as coal and wood vary with their moisture and ash, as the stated tolerance shows.</li>
         </ul>
@@ -241,8 +241,8 @@
 <p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
 <h3 class="h6 mt-4">Heating and Cooling</h3>
 <dl class="eq-list">
-<dt>Heat</dt><dd><span class="eq"><var>Q</var> = <var>m</var> <var>c</var> Δ<var>T</var></span><span class="eq-note">Or <span class="eq"><var>m</var> = <var>Q</var>/(<var>c</var> Δ<var>T</var>)</span> and <span class="eq">Δ<var>T</var> = <var>Q</var>/(<var>c</var> <var>m</var>)</span>, whichever you ask for</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass warmed or cooled</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat capacity</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var></span></th><td>Change of temperature</td><td>K</td></tr></tbody></table></dd>
-<dt>Time with the heater</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span>|<var>Q</var>|</span><span><var>P</var></span></span></span><span class="eq-note">With no losses</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time with the heater</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power of the heater</td><td>W</td></tr></tbody></table></dd>
+<dt>Heat</dt><dd><span class="eq"><var>Q</var> = <var>m</var> <var>c</var> Δ<var>T</var></span><span class="eq-note">Or <span class="eq"><var>m</var> = <var>Q</var>/(<var>c</var> Δ<var>T</var>)</span> and <span class="eq">Δ<var>T</var> = <var>Q</var>/(<var>c</var> <var>m</var>)</span>, whichever you ask for. A mass needs <span class="eq"><var>Q</var></span> and <span class="eq">Δ<var>T</var></span> of the same sign.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass warmed or cooled</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat capacity</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var></span></th><td>Change of temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Time with the heater or cooler</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span>|<var>Q</var>|</span><span><var>P</var></span></span></span><span class="eq-note">With no losses</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time with the heater or cooler</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power of the heater, or cooling duty</td><td>W</td></tr></tbody></table></dd>
 </dl>
 <h3 class="h6 mt-4">Melting and Boiling</h3>
 <dl class="eq-list">
@@ -253,7 +253,7 @@
 <h3 class="h6 mt-4">Burning Fuel</h3>
 <dl class="eq-list">
 <dt>Heat from the fuel</dt><dd><span class="eq"><var>Q</var><sub>f</sub> = <var>m</var><sub>f</sub> <var>H</var> <var>η</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>f</sub></span></th><td>Heat from the fuel</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>f</sub></span></th><td>Mass of fuel burnt</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Heating value of the fuel, higher or lower</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the burning, as a fraction</td><td>–</td></tr></tbody></table></dd>
-<dt>Fuel for the heating</dt><dd><span class="eq"><var>m</var><sub>n</sub> = <span class="eq-fr"><span>|<var>Q</var>|</span><span><var>H</var> <var>η</var></span></span></span><span class="eq-note">The chart repeats this for <span class="eq"><var>η</var></span> from 20% to 100%</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>n</sub></span></th><td>Mass of fuel for the heat <span class="eq"><var>Q</var></span></td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Heating value of the fuel, higher or lower</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the burning, as a fraction</td><td>–</td></tr></tbody></table></dd>
+<dt>Fuel for the heating</dt><dd><span class="eq"><var>m</var><sub>n</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>H</var> <var>η</var></span></span></span><span class="eq-note">For <span class="eq"><var>Q</var></span> above zero only. The chart repeats this for <span class="eq"><var>η</var></span> from 20% to 100%</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>n</sub></span></th><td>Mass of fuel for the heat <span class="eq"><var>Q</var></span></td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat to warm or cool the body</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Heating value of the fuel, higher or lower</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the burning, as a fraction</td><td>–</td></tr></tbody></table></dd>
 </dl>
                 </div>
             </div>
@@ -304,13 +304,13 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="heat-data.js?v=f1a02a9456"></script>
-<script src="heat-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="heat-data.js?v=0f0977ae82"></script>
+<script src="heat-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Heat and Energy. The formulas are in heat-engine.js (J, kg, K), the data in heat-data.js, the form handling in form-ui.js and
@@ -334,7 +334,10 @@ document.addEventListener('DOMContentLoaded', function () {
     }).join('');
 
     var S = C.load(KEY, DEF, fromQuery);
-    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    /* a latent heat the table does not give is not known, not nothing */
+    (function () { var s = D.subs[S.sub]; if (s && !fin(s.Lm) && !(S.Lm > 0)) { S.Lm = null; } if (s && !fin(s.Lb) && !(S.Lb > 0)) { S.Lb = null; } })();
+    C.save(KEY, S);
     function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
     function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
     function en(v) {
@@ -352,7 +355,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
     function after(k) {
         if (k === 'mat') { var m = D.mats[S.mat]; if (m && fin(m.c)) { S.c = m.c; } }
-        if (k === 'sub') { var s = D.subs[S.sub]; if (s) { S.Lm = fin(s.Lm) ? s.Lm * 1000 : 0; S.Lb = fin(s.Lb) ? s.Lb * 1000 : 0; } }
+        if (k === 'sub') { var s = D.subs[S.sub]; if (s) { S.Lm = fin(s.Lm) ? s.Lm * 1000 : null; S.Lb = fin(s.Lb) ? s.Lb * 1000 : null; } }
         if (k === 'fu' || k === 'hvb') { var f = D.fuels[S.fu]; if (f) { S.hv = (S.hvb === 'lhv' ? f.lhv : f.hhv) * 1e6; } }
         if (k === 'u' || k === 'mat' || k === 'sub' || k === 'fu' || k === 'hvb') { C.units = S.u; U.fill(S); }
         showRows();
@@ -366,36 +369,44 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function render() {
         var r = H.sensible({ solve: S.solve, m: S.m, dT: S.dT, Q: S.Q, c: S.c, P: S.P }), sub = D.subs[S.sub], fu = D.fuels[S.fu];
-        if (S.solve === 'm') { S.m = r.m; setVal('inM', 'mass', r.m); } else if (S.solve === 'dT') { S.dT = r.dT; setVal('inDT', 'dtemp', r.dT); } else { S.Q = r.Q; setVal('inQ', 'heat', r.Q); }
+        var bad = r.why !== '', cool = !bad && r.Q < 0;
+        if (S.solve === 'm') { if (!bad) { S.m = r.m; } setVal('inM', 'mass', r.m); } else if (S.solve === 'dT') { S.dT = r.dT; setVal('inDT', 'dtemp', r.dT); } else { S.Q = r.Q; setVal('inQ', 'heat', r.Q); }
         C.save(KEY, S);
-        var L = H.latent(S.m2, S.Lm, S.Lb), eta = S.eta / 100, F = H.fuel(S.mf, S.hv, eta), mNeed = F.mFor(Math.abs(r.Q));
-        X = { r: r, L: L, F: F, mNeed: mNeed };
+        var L = H.latent(S.m2, S.Lm, S.Lb), eta = S.eta / 100, F = H.fuel(S.mf, S.hv, eta), mNeed = bad || cool ? NaN : F.mFor(r.Q);
+        X = { r: r, L: L, F: F, mNeed: mNeed, cool: cool, bad: bad };
+        $('status').className = 'badge ' + (bad ? 'text-bg-danger' : 'text-bg-primary'); $('status').textContent = r.why === 'any' ? 'Any mass fits' : bad ? 'No mass fits' : cool ? 'Cooling' : r.Q > 0 ? 'Heating' : 'No heat';
+        [['inLm', S.Lm], ['inLb', S.Lb]].forEach(function (q) { $(q[0]).placeholder = q[1] === null ? 'Not listed' : ''; });
+        $('lhHint').textContent = S.Lm === null || S.Lb === null ? 'Not listed for this substance: ' + [S.Lm === null ? 'melting' : '', S.Lb === null ? 'boiling' : ''].filter(Boolean).join(' and ') + '. Give your own' : 'Set by the substance. Change them for your own';
         var m = D.mats[S.mat];
         $('matHint').textContent = m ? 'Density ' + show('dens', m.rho, 4) + ', conductivity ' + show('cond', m.k, 3) : '';
         $('subHint').textContent = sub ? (STATE[sub.state] ? 'A ' + STATE[sub.state] + ' at room temperature. ' : '') + 'Melts at ' + tmp(sub.Tm) + ', boils at ' + tmp(sub.Tb) : '';
         $('fuelHint').textContent = fu ? 'Higher ' + show('hv', fu.hhv * 1e6, 4) + ', lower ' + show('hv', fu.lhv * 1e6, 4) + (fu.spread ? ', ±' + fu.spread + ' %' : '') + (fu.rho ? ', density ' + show('dens', fu.rho, 4) : '') : '';
-        $('placeName').textContent = S.solve === 'm' ? 'm ' + show('mass', r.m, 4) : S.solve === 'dT' ? 'ΔT ' + show('dtemp', r.dT, 4) : 'Q ' + en(r.Q);
+        $('placeName').textContent = bad ? 'No result' : S.solve === 'm' ? 'm ' + show('mass', r.m, 4) : S.solve === 'dT' ? 'ΔT ' + show('dtemp', r.dT, 4) : 'Q ' + en(r.Q);
         $('placeSub').textContent = (m ? m.n : 'Your material') + ', c ' + show('cp', S.c, 4);
-        var Fa = [[S.solve === 'Q' ? 'Heat for the change' : S.solve === 'm' ? 'Mass that the heat warms' : 'Temperature change', S.solve === 'Q' ? en(r.Q) : S.solve === 'm' ? show('mass', r.m, 4) : show('dtemp', r.dT, 4), S.solve === 'Q' ? kwh(r.Q) : 'Q ' + en(S.Q)],
-            ['Time with the heater', dur(r.t), 'At ' + show('watt', S.P, 4)],
-            ['Heat to melt', en(L.melt), (sub ? sub.n + ', ' : '') + show('mass', S.m2, 4)], ['Heat to boil', en(L.boil), 'Melt and boil ' + en(L.both)],
-            ['Heat from the fuel', en(F.Q), show('mass', S.mf, 4) + ' at η ' + num(S.eta, 0) + ' %'], ['Fuel for the heating', show('mass', mNeed, 4), (fu ? fu.n : 'Your fuel') + (fu && fu.rho ? ', ' + show('vol', mNeed / fu.rho, 4) : '')]];
+        var Fa = [[S.solve === 'Q' ? 'Heat for the change' : S.solve === 'm' ? 'Mass of the body' : 'Temperature change', S.solve === 'Q' ? en(r.Q) : S.solve === 'm' ? (bad ? '–' : show('mass', r.m, 4)) : show('dtemp', r.dT, 4), S.solve === 'Q' ? kwh(r.Q) : 'Q ' + en(S.Q)],
+            [cool ? 'Time to take the heat out' : 'Time with the heater', dur(r.t), cool ? 'At a cooling duty of ' + show('watt', S.P, 4) : 'At ' + show('watt', S.P, 4)],
+            ['Heat to melt', S.Lm === null ? 'Not listed' : en(L.melt), (sub ? sub.n + ', ' : '') + show('mass', S.m2, 4)], ['Heat to boil', S.Lb === null ? 'Not listed' : en(L.boil), fin(L.both) ? 'Melt and boil ' + en(L.both) : 'No total without both'],
+            ['Heat from the fuel', en(F.Q), show('mass', S.mf, 4) + ' at η ' + num(S.eta, 0) + ' %'], ['Fuel for the heating', fin(mNeed) ? show('mass', mNeed, 4) : '–', cool ? 'None: the heat is taken out' : bad ? '' : (fu ? fu.n : 'Your fuel') + (fu && fu.rho ? ', ' + show('vol', mNeed / fu.rho, 4) : '')]];
         $('facts').innerHTML = Fa.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('note').textContent = 'Warming ' + show('mass', r.m, 4) + ' of ' + (m ? lc(m.n) : 'the material') + ' by ' + show('dtemp', r.dT, 4) + ' takes ' + en(Math.abs(r.Q)) + (fin(r.t) ? ', ' + dur(r.t) + ' with a ' + show('watt', S.P, 3) + ' heater' : '') + ', or ' + show('mass', mNeed, 4) + ' of ' + (fu ? lc(fu.n) : 'fuel') + ' burned at ' + num(S.eta, 0) + ' %.';
+        $('note').textContent = r.why === 'any' ? 'With no heat and no change of temperature every mass fits, so the mass cannot be found from them.'
+            : bad ? (S.dT === 0 ? 'A heat with no change of temperature fits no mass here. It melts or boils a body, which is worked out below.' : S.Q === 0 ? 'No heat gives no change of temperature, so no mass fits.' : 'The heat and the change of temperature have to go the same way: both above zero for warming, both below for cooling. No mass fits.')
+            : cool ? 'Cooling ' + show('mass', r.m, 4) + ' of ' + (m ? lc(m.n) : 'the material') + ' by ' + show('dtemp', -r.dT, 4) + ' takes ' + en(-r.Q) + ' out of it' + (fin(r.t) ? ', ' + dur(r.t) + ' at a cooling duty of ' + show('watt', S.P, 3) : '') + '. No fuel is worked out for that: a cooler has its own power use.'
+            : r.Q === 0 ? 'No change of temperature takes no heat.'
+            : 'Warming ' + show('mass', r.m, 4) + ' of ' + (m ? lc(m.n) : 'the material') + ' by ' + show('dtemp', r.dT, 4) + ' takes ' + en(Math.abs(r.Q)) + (fin(r.t) ? ', ' + dur(r.t) + ' with a ' + show('watt', S.P, 3) + ' heater' : '') + ', or ' + show('mass', mNeed, 4) + ' of ' + (fu ? lc(fu.n) : 'fuel') + ' burned at ' + num(S.eta, 0) + ' %.';
         var rows = [];
         function rw(n, v, c) { rows.push([n, v, c || '']); }
         rw('Specific heat capacity, c', show('cp', S.c, 4), m ? m.n : '');
-        rw('Mass, m', show('mass', r.m, 5), S.solve === 'm' ? 'Worked out' : '');
+        rw('Mass, m', bad ? '–' : show('mass', r.m, 5), S.solve === 'm' ? 'Worked out' : '');
         rw('Temperature change, ΔT', show('dtemp', r.dT, 5), S.solve === 'dT' ? 'Worked out' : '');
         rw('Heat, Q = m c ΔT', en(r.Q), kwh(r.Q) + (S.solve === 'Q' ? '' : ', given'));
-        rw('Time with a heater of ' + show('watt', S.P, 4), dur(r.t), 'With no losses');
-        rw('Latent heat of melting and of boiling', show('lh', S.Lm, 4) + ', ' + show('lh', S.Lb, 4), sub ? sub.n : '');
-        rw('Heat to melt and to boil ' + show('mass', S.m2, 4), en(L.melt) + ', ' + en(L.boil), kwh(L.melt) + ', ' + kwh(L.boil));
+        rw((cool ? 'Time at a cooling duty of ' : 'Time with a heater of ') + show('watt', S.P, 4), dur(r.t), 'With no losses');
+        rw('Latent heat of melting and of boiling', (S.Lm === null ? 'Not listed' : show('lh', S.Lm, 4)) + ', ' + (S.Lb === null ? 'not listed' : show('lh', S.Lb, 4)), sub ? sub.n : '');
+        rw('Heat to melt and to boil ' + show('mass', S.m2, 4), en(L.melt) + ', ' + en(L.boil), fin(L.both) ? kwh(L.melt) + ', ' + kwh(L.boil) : 'Only the one that is listed');
         rw('Heating value used', show('hv', S.hv, 4), S.hvb === 'lhv' ? 'Lower (net)' : 'Higher (gross)');
         rw('Heat from ' + show('mass', S.mf, 4) + ' of fuel', en(F.Q), kwh(F.Q) + ' at η ' + num(S.eta, 1) + ' %');
-        rw('Fuel for the heat Q', show('mass', mNeed, 4), fu && fu.rho ? 'Volume ' + show('vol', mNeed / fu.rho, 4) : '');
+        rw('Fuel for the heat Q', fin(mNeed) ? show('mass', mNeed, 4) : '–', cool ? 'Not for cooling' : bad ? '' : fu && fu.rho ? 'Volume ' + show('vol', mNeed / fu.rho, 4) : '');
         $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
-        $('barPlace').textContent = 'Heat and energy'; $('barValue').textContent = 'Q ' + en(r.Q) + ' · melt ' + en(L.melt) + ' · fuel ' + en(F.Q);
+        $('barPlace').textContent = 'Heat and energy'; $('barValue').textContent = (bad ? 'No mass from these values' : 'Q ' + en(r.Q)) + ' · melt ' + en(L.melt) + ' · fuel ' + en(F.Q);
         $('calcBar').hidden = false;
         figures();
     }
@@ -403,7 +414,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var box = $('qFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
         var sub = D.subs[S.sub], f = C.units === 'imp' ? 1 / 1055.06 : 0.001, eu = C.units === 'imp' ? 'Btu' : 'kJ';
         /* the heating curve of the substance: warm to the melting point, melt, warm to the boiling point, boil */
-        if (sub && fin(sub.Tm) && fin(sub.Tb) && fin(sub.c) && S.m2 > 0) {
+        if (sub && fin(sub.Tm) && fin(sub.Tb) && fin(sub.c) && S.m2 > 0 && S.Lm !== null && S.Lb !== null) {
             var cS = fin(sub.cSolid) ? sub.cSolid : sub.c, cL = fin(sub.cLiquid) ? sub.cLiquid : sub.c, cG = fin(sub.cGas) ? sub.cGas : sub.c, m2 = S.m2;
             var t0 = sub.Tm - Math.max(20, (sub.Tb - sub.Tm) * 0.15), t3 = sub.Tb + Math.max(20, (sub.Tb - sub.Tm) * 0.15), q = 0, pts = [[0, C.fromSI('temp', t0)]];
             q += m2 * cS * (sub.Tm - t0); pts.push([q * f, C.fromSI('temp', sub.Tm)]);
@@ -413,7 +424,8 @@ document.addEventListener('DOMContentLoaded', function () {
             q += m2 * cG * (t3 - sub.Tb); pts.push([q * f, C.fromSI('temp', t3)]);
             $('qFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pts, cls: 'pl-curve' }], name: 'Heating curve of ' + show('mass', m2, 3) + ' of ' + lc(sub.n), unit: C.unit('temp'), xName: 'Heat added (' + eu + ')', xmin: 0, xmax: q * f, vmin0: false })
                 + '';
-        } else { $('qFig').innerHTML = '<p class="small text-body-secondary mb-0">No heating curve: the melting or boiling point of this substance is not listed.</p>'; }
+        } else { $('qFig').innerHTML = '<p class="small text-body-secondary mb-0">No heating curve: the melting or boiling point of this substance, or one of its latent heats, is not listed.</p>'; }
+        if (!fin(X.mNeed)) { $('cmpFig').innerHTML = '<p class="small text-body-secondary mb-0">' + (X.cool ? 'No fuel to show: the heat is taken out of the body.' : 'No fuel to show without a heat and a mass that fit.') + '</p>'; return; }
         var pts2 = [], k, Q = Math.abs(X.r.Q);
         for (k = 0; k <= 60; k++) { var e = 20 + 80 * k / 60; pts2.push([e, C.fromSI('mass', Q / (S.hv * e / 100))]); }
         $('cmpFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pts2, cls: 'pl-curve' }], name: 'Fuel for the heat of ' + en(Q), unit: C.unit('mass'), xName: 'Efficiency (%)', xmin: 20, xmax: 100,

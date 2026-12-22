@@ -424,8 +424,6 @@
         if (!axial) { dF1 = Fa * cb / (cb + cm); dF2 = Fa * cm / (cb + cm); }
         if (c2 === Infinity && !noShare && axial) { dF1 = 0; dF2 = Fa; }
         R.dF1 = dF1; R.dF2 = dF2;
-        var phiAmp = noShare ? 0 : c1 / (2 * (c1 + (c2 === Infinity ? Infinity : c2)));
-        if (!axial) { phiAmp = cb / (2 * (cb + cm)); }
 
         /* settling, and the change of preload from heat */
         var settle = st.settle ? -st.DL * cb * cm / (cb + cm) : 0;
@@ -457,8 +455,8 @@
         var F0s = heat <= 0 ? max(0, F0 + settle) + heat : max(0, F0 + heat + settle);
         var F2 = F0s - dF2, F1 = F0s + dF1;
         /* once the working load lifts the clamped parts apart the clamp force is gone and the bolt carries the whole load:
-           the shares of the stiffnesses no longer hold */
-        var shares = axial && !noShare && Fa > 0;
+           the shares of the stiffnesses no longer hold, with the load at the joint face (n = 0) as anywhere else */
+        var shares = axial && Fa > 0;
         function boltAt(Fw, F0w) { var b = F0w + Fw * dF1 / Fa, c = F0w - Fw * dF2 / Fa; return shares && c < 0 ? Fw : b; }
         R.separated = shares && F2 < 0;
         if (R.separated) { F2 = 0; F1 = Fa; }
@@ -485,9 +483,13 @@
         R.sigEqMax = vonMises(F1max / As, bend, kt * tau); R.pHeadMax = F1max / pFace;
 
         /* fatigue of the thread and of a reduced shank */
-        var Fm = noShare ? F0s : F0s + (Famin + Fa) * phiAmp, Falt = noShare ? 0 : (Fa - Famin) * phiAmp;
-        if (!axial) { Fm = F0s; Falt = 0; }
-        if (R.separated) { var bHi = boltAt(Fa, F0s), bLo = boltAt(Famin, F0s); Fm = (bHi + bLo) / 2; Falt = (bHi - bLo) / 2; }
+        /* the bolt force at each end of the load cycle, open or closed, gives the mean and the alternating part */
+        function cycle(F0w) {
+            if (!shares) { return { m: F0w, a: 0 }; }
+            var bHi = boltAt(Fa, F0w), bLo = boltAt(Famin, F0w);
+            return { m: (bHi + bLo) / 2, a: (bHi - bLo) / 2 };
+        }
+        var cyc = cycle(F0s), Fm = cyc.m, Falt = cyc.a;
         R.Fm = Fm; R.Falt = Falt; R.sm = Fm / Ath; R.sa = Falt / Ath;
         var lim = bm.ownFatigue ? bm.share * bm.Su : fatigueLimit(bm.Su, bm.group);
         var limN = bm.ownFatigue ? bm.cycles : knee(bm.group);
@@ -518,11 +520,12 @@
         R.sigEqT2 = vonMises(Fhi / As, bend, tauHi); R.sigAllowT2 = R.sigAllowT;
         var hotRise2 = hot ? -max(0, Fhi + settle) * (1 - soften) : 0, heat2 = hot ? heatGrow + hotRise2 : 0;
         var F0sHi = heat2 <= 0 ? max(0, Fhi + settle) + heat2 : max(0, Fhi + heat2 + settle);
-        R.F1hi = shares && F0sHi - dF2 < 0 ? Fa : F0sHi + dF1;
+        R.F1hi = shares ? boltAt(Fa, F0sHi) : F0sHi + dF1;
         R.safeY2 = bm.Sy / vonMises(R.F1hi / As, bend, kt * tauHi);
         R.pHead2 = R.F1hi / pFace; R.pAllow2 = R.pAllow;
-        var smHi = (noShare || !axial ? F0sHi : F0sHi + (Famin + Fa) * phiAmp) / Ath, s0Hi = F0sHi / Ath;
-        R.safeF3 = Falt > 0 ? allowedAmplitude(bm.Su, bm.Sy, SeBolt, smHi, R.sa, s0Hi) / R.sa : Infinity;
+        /* the largest preload has a load cycle of its own: a joint that opens at the least preload may stay closed at the largest */
+        var cycHi = cycle(F0sHi), saHi = cycHi.a / Ath;
+        R.safeF3 = saHi > 0 ? allowedAmplitude(bm.Su, bm.Sy, SeBolt, cycHi.m / Ath, saHi, F0sHi / Ath) / saHi : Infinity;
 
         /* at the working temperature */
         var c1h, c2h;

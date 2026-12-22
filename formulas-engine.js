@@ -6,7 +6,21 @@
     var PI = Math.PI, G = 9.80665, RPM = PI / 30, R3 = Math.sqrt(3), RAD = PI / 180;
     /* a variable: symbol, name, kind of unit (null for a plain number), lowest and highest value, default, table of typical values */
     function v(s, n, k, lo, hi, d, tab) { return { s: s, n: n, k: k, lo: lo, hi: hi, d: d, tab: tab || null }; }
-    var POS = 1e-12, BIG = 1e12;
+    var POS = 1e-12, BIG = 1e12, TINY = 1e-80;        /* TINY: a volume or inertia of the smallest sizes a page takes */
+    /* the sum of two terms that may cancel: nothing left but rounding is nothing */
+    function sum(a, b) { var r = a + b; return Math.abs(r) <= 1e-15 * (Math.abs(a) + Math.abs(b)) ? 0 : r; }
+    /* the times at which a body at speed V under the acceleration a has moved by s: the roots of ½ a t² + V t − s = 0 above zero, the
+       discriminant held at nothing when it is only rounding away from it */
+    function times(V, a, s) {
+        if (a === 0) { return V !== 0 ? (s / V > 0 ? [s / V] : []) : s === 0 ? null : []; }      /* null: at rest, any time fits */
+        var D = sum(V * V, 2 * a * s); if (D < 0) { return []; }
+        var q = -(V + (V < 0 ? -1 : 1) * Math.sqrt(D)), r = [q / a]; if (q !== 0) { r.push(-2 * s / q); }
+        r = r.filter(function (x) { return isFinite(x) && x > 0; }).sort(function (x, y) { return x - y; });
+        return r.length > 1 && r[1] - r[0] <= 1e-12 * r[1] ? [r[0]] : r;
+    }
+    var STILL = 'With no speed at either end the body does not cover the distance.', AWAY = 'The acceleration must act towards the end velocity, so that the time between the two is not negative.';
+    function moves(i, j) { return function (x) { return x[i] === 0 && x[j] === 0 ? STILL : ''; }; }
+    function towards(x) { return (x[2] - x[1]) * x[3] < 0 || (x[2] !== x[1] && x[3] === 0) ? AWAY : ''; }
     function L(s, n, d) { return v(s, n, 'm', POS, 1e6, d); }
     function T(s, n, d) { return v(s, n, 'time', POS, 1e9, d); }
     function SP(s, n, d, lo) { return v(s, n, 'vel', lo === undefined ? 0 : lo, 1e6, d); }
@@ -15,58 +29,58 @@
     function N(s, n, d) { return v(s, n, 'rpm', 0, 1e7, d); }
     var GROUPS = {
         solids: [
-            { id: 'sph_v', n: 'Sphere: volume and surface', eq: 'V = 4/3 π r³,  S = 4 π r²', draw: 'sphere', vars: [v('V', 'Volume', 'm3', POS, BIG, 0), L('r', 'Radius', 0.1)],
+            { id: 'sph_v', n: 'Sphere: volume and surface', eq: 'V = 4/3 π r³,  S = 4 π r²', draw: 'sphere', vars: [v('V', 'Volume', 'm3', TINY, BIG, 0), L('r', 'Radius', 0.1)],
                 f: function (x) { return 4 / 3 * PI * Math.pow(x[1], 3); }, ex: [['S', 'Surface area', 'm2', function (x) { return 4 * PI * x[1] * x[1]; }]] },
-            { id: 'sph_i', n: 'Sphere: moment of inertia and mass', eq: 'I = 8/15 π ρ r⁵,  m = 4/3 π ρ r³', draw: 'sphere', axis: true, vars: [v('I', 'Moment of inertia about a diameter', 'inert', POS, BIG, 0), L('r', 'Radius', 0.1), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
+            { id: 'sph_i', n: 'Sphere: moment of inertia and mass', eq: 'I = 8/15 π ρ r⁵,  m = 4/3 π ρ r³', draw: 'sphere', axis: true, vars: [v('I', 'Moment of inertia about a diameter', 'inert', TINY, BIG, 0), L('r', 'Radius', 0.1), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
                 f: function (x) { return 8 / 15 * PI * x[2] * Math.pow(x[1], 5); }, ex: [['m', 'Mass', 'mass', function (x) { return 4 / 3 * PI * x[2] * Math.pow(x[1], 3); }]] },
-            { id: 'cyl_v', n: 'Cylinder: volume and surface', eq: 'V = π r² H,  S = 2 π r (r + H)', draw: 'cyl', vars: [v('V', 'Volume', 'm3', POS, BIG, 0), L('r', 'Radius', 0.1), L('H', 'Height', 0.3)],
+            { id: 'cyl_v', n: 'Cylinder: volume and surface', eq: 'V = π r² H,  S = 2 π r (r + H)', draw: 'cyl', vars: [v('V', 'Volume', 'm3', TINY, BIG, 0), L('r', 'Radius', 0.1), L('H', 'Height', 0.3)],
                 f: function (x) { return PI * x[1] * x[1] * x[2]; }, ex: [['S', 'Surface area', 'm2', function (x) { return 2 * PI * x[1] * (x[1] + x[2]); }]] },
-            { id: 'cyl_i', n: 'Cylinder: moment of inertia and mass', eq: 'I = ½ π ρ r⁴ H,  m = π ρ r² H', draw: 'cyl', axis: true, vars: [v('I', 'Moment of inertia about its axis', 'inert', POS, BIG, 0), L('r', 'Radius', 0.1), L('H', 'Height', 0.3), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
+            { id: 'cyl_i', n: 'Cylinder: moment of inertia and mass', eq: 'I = ½ π ρ r⁴ H,  m = π ρ r² H', draw: 'cyl', axis: true, vars: [v('I', 'Moment of inertia about its axis', 'inert', TINY, BIG, 0), L('r', 'Radius', 0.1), L('H', 'Height', 0.3), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
                 f: function (x) { return 0.5 * PI * x[3] * Math.pow(x[1], 4) * x[2]; }, ex: [['m', 'Mass', 'mass', function (x) { return PI * x[3] * x[1] * x[1] * x[2]; }]] },
             { id: 'fru_v', n: 'Cone or frustum of a cone: volume and surface', eq: 'V = π/3 (r1² + r1 r2 + r2²) H,  S = π (r1² + r2² + (r1 + r2) √((r1 − r2)² + H²))', draw: 'cone',
-                vars: [v('V', 'Volume', 'm3', POS, BIG, 0), L('r1', 'Radius at the base', 0.2), v('r2', 'Radius at the top, 0 for a cone', 'm', 0, 1e6, 0.1), L('H', 'Height', 0.3)],
+                vars: [v('V', 'Volume', 'm3', TINY, BIG, 0), L('r1', 'Radius at the base', 0.2), v('r2', 'Radius at the top, 0 for a cone', 'm', 0, 1e6, 0.1), L('H', 'Height', 0.3)],
                 f: function (x) { return PI / 3 * (x[1] * x[1] + x[1] * x[2] + x[2] * x[2]) * x[3]; }, ex: [['S', 'Surface area', 'm2', function (x) { return PI * (x[1] * x[1] + x[2] * x[2] + (x[1] + x[2]) * Math.sqrt(Math.pow(x[1] - x[2], 2) + x[3] * x[3])); }]] },
             { id: 'fru_i', n: 'Cone or frustum of a cone: moment of inertia and mass', eq: 'I = 3/10 m (r1⁵ − r2⁵) ÷ (r1³ − r2³),  m = π/3 ρ (r1² + r1 r2 + r2²) H', draw: 'cone', axis: true,
-                vars: [v('I', 'Moment of inertia about its axis', 'inert', POS, BIG, 0), L('r1', 'Radius at the base', 0.2), v('r2', 'Radius at the top, 0 for a cone', 'm', 0, 1e6, 0.1), L('H', 'Height', 0.3), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
+                vars: [v('I', 'Moment of inertia about its axis', 'inert', TINY, BIG, 0), L('r1', 'Radius at the base', 0.2), v('r2', 'Radius at the top, 0 for a cone', 'm', 0, 1e6, 0.1), L('H', 'Height', 0.3), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
                 f: function (x) { var m = PI / 3 * x[4] * (x[1] * x[1] + x[1] * x[2] + x[2] * x[2]) * x[3], a = x[1], b = x[2], q = Math.abs(a - b) < 1e-9 * Math.max(a, b) ? 5 / 3 * a * a : (Math.pow(a, 5) - Math.pow(b, 5)) / (Math.pow(a, 3) - Math.pow(b, 3)); return 0.3 * m * q; },
                 ex: [['m', 'Mass', 'mass', function (x) { return PI / 3 * x[4] * (x[1] * x[1] + x[1] * x[2] + x[2] * x[2]) * x[3]; }]] },
-            { id: 'pyr_v', n: 'Pyramid on a rectangle: volume and surface', eq: 'V = A B H ÷ 3,  S = A B + ½ (A √(B² + 4 H²) + B √(A² + 4 H²))', draw: 'pyramid', vars: [v('V', 'Volume', 'm3', POS, BIG, 0), L('A', 'Side of the base', 0.2), L('B', 'Side of the base', 0.3), L('H', 'Height', 0.4)],
+            { id: 'pyr_v', n: 'Pyramid on a rectangle: volume and surface', eq: 'V = A B H ÷ 3,  S = A B + ½ (A √(B² + 4 H²) + B √(A² + 4 H²))', draw: 'pyramid', vars: [v('V', 'Volume', 'm3', TINY, BIG, 0), L('A', 'Side of the base', 0.2), L('B', 'Side of the base', 0.3), L('H', 'Height', 0.4)],
                 f: function (x) { return x[1] * x[2] * x[3] / 3; }, ex: [['S', 'Surface area', 'm2', function (x) { return x[1] * x[2] + 0.5 * (x[1] * Math.sqrt(x[2] * x[2] + 4 * x[3] * x[3]) + x[2] * Math.sqrt(x[1] * x[1] + 4 * x[3] * x[3])); }]] },
             { id: 'pyr_i', n: 'Pyramid on a rectangle: moment of inertia and mass', eq: 'I = m (A² + B²) ÷ 20,  m = ρ A B H ÷ 3', draw: 'pyramid', axis: true,
-                vars: [v('I', 'Moment of inertia about its axis', 'inert', POS, BIG, 0), L('A', 'Side of the base', 0.2), L('B', 'Side of the base', 0.3), L('H', 'Height', 0.4), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
+                vars: [v('I', 'Moment of inertia about its axis', 'inert', TINY, BIG, 0), L('A', 'Side of the base', 0.2), L('B', 'Side of the base', 0.3), L('H', 'Height', 0.4), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
                 f: function (x) { return x[4] * x[1] * x[2] * x[3] / 3 * (x[1] * x[1] + x[2] * x[2]) / 20; }, ex: [['m', 'Mass', 'mass', function (x) { return x[4] * x[1] * x[2] * x[3] / 3; }]] },
-            { id: 'hex_v', n: 'Hexagonal prism: volume and surface', eq: 'V = 2√3 r² H,  S = 4√3 r² + 4√3 r H, with r half the width across the flats', draw: 'hex', vars: [v('V', 'Volume', 'm3', POS, BIG, 0), L('r', 'Half the width across the flats', 0.05), L('H', 'Length', 0.3)],
+            { id: 'hex_v', n: 'Hexagonal prism: volume and surface', eq: 'V = 2√3 r² H,  S = 4√3 r² + 4√3 r H, with r half the width across the flats', draw: 'hex', vars: [v('V', 'Volume', 'm3', TINY, BIG, 0), L('r', 'Half the width across the flats', 0.05), L('H', 'Length', 0.3)],
                 f: function (x) { return 2 * R3 * x[1] * x[1] * x[2]; }, ex: [['S', 'Surface area', 'm2', function (x) { return 4 * R3 * x[1] * x[1] + 4 * R3 * x[1] * x[2]; }]] },
             { id: 'hex_i', n: 'Hexagonal prism: moment of inertia and mass', eq: 'I = 10√3/9 ρ r⁴ H,  m = 2√3 ρ r² H', draw: 'hex', axis: true,
-                vars: [v('I', 'Moment of inertia about its axis', 'inert', POS, BIG, 0), L('r', 'Half the width across the flats', 0.05), L('H', 'Length', 0.3), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
+                vars: [v('I', 'Moment of inertia about its axis', 'inert', TINY, BIG, 0), L('r', 'Half the width across the flats', 0.05), L('H', 'Length', 0.3), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
                 f: function (x) { return 10 * R3 / 9 * x[3] * Math.pow(x[1], 4) * x[2]; }, ex: [['m', 'Mass', 'mass', function (x) { return 2 * R3 * x[3] * x[1] * x[1] * x[2]; }]] },
-            { id: 'box_v', n: 'Rectangular block: volume and surface', eq: 'V = A B C,  S = 2 (A B + A C + B C)', draw: 'box', vars: [v('V', 'Volume', 'm3', POS, BIG, 0), L('A', 'Width', 0.2), L('B', 'Depth', 0.3), L('C', 'Height', 0.1)],
+            { id: 'box_v', n: 'Rectangular block: volume and surface', eq: 'V = A B C,  S = 2 (A B + A C + B C)', draw: 'box', vars: [v('V', 'Volume', 'm3', TINY, BIG, 0), L('A', 'Width', 0.2), L('B', 'Depth', 0.3), L('C', 'Height', 0.1)],
                 f: function (x) { return x[1] * x[2] * x[3]; }, ex: [['S', 'Surface area', 'm2', function (x) { return 2 * (x[1] * x[2] + x[1] * x[3] + x[2] * x[3]); }]] },
             { id: 'box_i', n: 'Rectangular block: moment of inertia and mass', eq: 'I = m (A² + B²) ÷ 12,  m = ρ A B C', draw: 'box', axis: true,
-                vars: [v('I', 'Moment of inertia about the axis along C', 'inert', POS, BIG, 0), L('A', 'Width', 0.2), L('B', 'Depth', 0.3), L('C', 'Height', 0.1), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
+                vars: [v('I', 'Moment of inertia about the axis along C', 'inert', TINY, BIG, 0), L('A', 'Width', 0.2), L('B', 'Depth', 0.3), L('C', 'Height', 0.1), v('ρ', 'Density', 'dens', 1, 1e5, 7850, 'dens')],
                 f: function (x) { return x[4] * x[1] * x[2] * x[3] * (x[1] * x[1] + x[2] * x[2]) / 12; }, ex: [['m', 'Mass', 'mass', function (x) { return x[4] * x[1] * x[2] * x[3]; }]] }],
         linear: [
             { id: 'a1', n: 'Acceleration from speed and time', eq: 'a = V ÷ t', vars: [AC('a', 'Acceleration', 0), SP('V', 'Speed reached from rest', 25), T('t', 'Time', 10)], f: function (x) { return x[1] / x[2]; } },
             { id: 'a2', n: 'Acceleration from speed and distance', eq: 'a = V² ÷ (2 s)', vars: [AC('a', 'Acceleration', 0), SP('V', 'Speed reached from rest', 25), L('s', 'Distance', 100)], f: function (x) { return x[1] * x[1] / (2 * x[2]); } },
             { id: 'a3', n: 'Acceleration between two speeds, from the times', eq: 'a = (V2 − V1) ÷ (t2 − t1)', vars: [AC('a', 'Acceleration', 0), SP('V1', 'Speed at the start', 10), SP('V2', 'Speed at the end', 25), v('t1', 'Time at the start', 'time', 0, 1e9, 0), T('t2', 'Time at the end', 10)],
-                f: function (x) { return (x[2] - x[1]) / (x[4] - x[3]); } },
+                f: function (x) { return (x[2] - x[1]) / (x[4] - x[3]); }, chk: function (x) { return x[4] > x[3] ? '' : 'The time at the end must come after the time at the start.'; } },
             { id: 'a4', n: 'Acceleration between two speeds, from the distance', eq: 'a = (V2² − V1²) ÷ (2 s)', vars: [AC('a', 'Acceleration', 0), SP('V1', 'Speed at the start', 10), SP('V2', 'Speed at the end', 25), L('s', 'Distance', 100)],
-                f: function (x) { return (x[2] * x[2] - x[1] * x[1]) / (2 * x[3]); } },
+                f: function (x) { return (x[2] * x[2] - x[1] * x[1]) / (2 * x[3]); }, chk: moves(1, 2) },
             { id: 'v1', n: 'Speed from acceleration and time', eq: 'V = a t', vars: [SP('V', 'Velocity reached from rest, signed', 0, -1e6), AC('a', 'Acceleration', 2), T('t', 'Time', 10)], f: function (x) { return x[1] * x[2]; } },
             { id: 'v2', n: 'Average speed', eq: 'V = s ÷ t', vars: [SP('V', 'Speed', 0), L('s', 'Distance', 100), T('t', 'Time', 10)], f: function (x) { return x[1] / x[2]; } },
-            { id: 'v3', n: 'Speed after a time of acceleration', eq: 'V2 = V1 + a t', vars: [SP('V2', 'Velocity at the end, signed', 0, -1e6), SP('V1', 'Speed at the start', 10), AC('a', 'Acceleration', 2), T('t', 'Time', 5)], f: function (x) { return x[1] + x[2] * x[3]; } },
-            { id: 'v4', n: 'Speed after a distance of acceleration', eq: 'V2 = √(V1² + 2 a s)', vars: [SP('V2', 'Speed at the end', 0), SP('V1', 'Speed at the start', 10), AC('a', 'Acceleration', 2), L('s', 'Distance', 50)], f: function (x) { var q = x[1] * x[1] + 2 * x[2] * x[3]; return q >= 0 ? Math.sqrt(q) : NaN; } },
+            { id: 'v3', n: 'Speed after a time of acceleration', eq: 'V2 = V1 + a t', vars: [SP('V2', 'Velocity at the end, signed', 0, -1e6), SP('V1', 'Speed at the start', 10), AC('a', 'Acceleration', 2), T('t', 'Time', 5)], f: function (x) { return sum(x[1], x[2] * x[3]); } },
+            { id: 'v4', n: 'Speed after a distance of acceleration', eq: 'V2 = √(V1² + 2 a s)', vars: [SP('V2', 'Speed at the end', 0), SP('V1', 'Speed at the start', 10), AC('a', 'Acceleration', 2), L('s', 'Distance', 50)], f: function (x) { var q = sum(x[1] * x[1], 2 * x[2] * x[3]); return q >= 0 ? Math.sqrt(q) : NaN; }, chk: moves(0, 1) },
             { id: 's1', n: 'Distance at a steady speed', eq: 's = V t', vars: [L('s', 'Distance', 0), SP('V', 'Speed', 20), T('t', 'Time', 10)], f: function (x) { return x[1] * x[2]; } },
-            { id: 's2', n: 'Distance to reach a speed from rest', eq: 's = V² ÷ (2 a)', vars: [L('s', 'Distance', 0), SP('V', 'Speed', 25), AC('a', 'Acceleration', 3)], f: function (x) { return x[1] * x[1] / (2 * x[2]); } },
+            { id: 's2', n: 'Distance to reach a speed from rest', eq: 's = V² ÷ (2 a)', vars: [L('s', 'Distance', 0), SP('V', 'Speed', 25), AC('a', 'Acceleration', 3)], f: function (x) { return x[1] * x[1] / (2 * x[2]); }, chk: function (x) { return x[2] > 0 ? '' : 'To reach a speed from rest the acceleration must be above zero.'; } },
             /* s is the displacement, signed: once a slowing body stops and turns back it falls, and the distance it has travelled is
                the stopping distance plus the way back */
-            { id: 's3', n: 'Distance in a time of acceleration', eq: 's = V1 t + ½ a t²', vars: [v('s', 'Displacement, signed', 'm', -1e6, 1e6, 0), SP('V1', 'Speed at the start', 10), T('t', 'Time', 5), AC('a', 'Acceleration', 2)], f: function (x) { return x[1] * x[2] + 0.5 * x[3] * x[2] * x[2]; },
+            { id: 's3', n: 'Distance in a time of acceleration', eq: 's = V1 t + ½ a t²', vars: [v('s', 'Displacement, signed', 'm', -1e6, 1e6, 0), SP('V1', 'Speed at the start', 10), T('t', 'Time', 5), AC('a', 'Acceleration', 2)], f: function (x) { return sum(x[1] * x[2], 0.5 * x[3] * x[2] * x[2]); }, inv: { 2: function (x) { return times(x[1], x[3], x[0]); } },
                 ex: [['d', 'Distance travelled, out and back', 'm', function (x) { var V = x[1], t = x[2], a = x[3], ts = a < 0 ? V / -a : Infinity; return ts < t ? V * V / (-2 * a) + 0.5 * -a * (t - ts) * (t - ts) : Math.abs(V * t + 0.5 * a * t * t); }]] },
-            { id: 's4', n: 'Distance between two speeds', eq: 's = (V2² − V1²) ÷ (2 a)', vars: [v('s', 'Displacement, signed', 'm', -1e6, 1e6, 0), SP('V1', 'Speed at the start', 10), SP('V2', 'Speed at the end', 25), AC('a', 'Acceleration', 2)], f: function (x) { return (x[2] * x[2] - x[1] * x[1]) / (2 * x[3]); } },
+            { id: 's4', n: 'Distance between two speeds', eq: 's = (V2² − V1²) ÷ (2 a)', vars: [v('s', 'Displacement, signed', 'm', -1e6, 1e6, 0), SP('V1', 'Velocity at the start, signed', 10, -1e6), SP('V2', 'Velocity at the end, signed', 25, -1e6), AC('a', 'Acceleration, signed', 2)], f: function (x) { return (x[2] * x[2] - x[1] * x[1]) / (2 * x[3]); }, chk: towards },
             { id: 'f1', n: 'Force to accelerate a mass', eq: 'F = m a', vars: [v('F', 'Force', 'force', -1e12, 1e12, 0), v('m', 'Mass', 'mass', POS, 1e9, 1000), AC('a', 'Acceleration', 2)], f: function (x) { return x[1] * x[2]; } },
             { id: 'f2', n: 'Force to reach a speed in a time', eq: 'F = m V ÷ t', vars: [v('F', 'Force', 'force', -1e12, 1e12, 0), v('m', 'Mass', 'mass', POS, 1e9, 1000), SP('V', 'Speed reached from rest', 25), T('t', 'Time', 10)], f: function (x) { return x[1] * x[2] / x[3]; } },
             { id: 'f3', n: 'Force to change speed over a distance', eq: 'F = m (V2² − V1²) ÷ (2 s)', vars: [v('F', 'Force', 'force', -1e12, 1e12, 0), v('m', 'Mass', 'mass', POS, 1e9, 1000), SP('V1', 'Speed at the start', 10), SP('V2', 'Speed at the end', 25), L('s', 'Distance', 100)],
-                f: function (x) { return x[1] * (x[3] * x[3] - x[2] * x[2]) / (2 * x[4]); } },
+                f: function (x) { return x[1] * (x[3] * x[3] - x[2] * x[2]) / (2 * x[4]); }, chk: moves(2, 3) },
             { id: 'f4', n: 'Force from work and distance', eq: 'F = W ÷ s', vars: [v('F', 'Force', 'force', -1e12, 1e12, 0), v('W', 'Work', 'energy', -1e15, 1e15, 5000), L('s', 'Distance', 10)], f: function (x) { return x[1] / x[2]; } },
             { id: 'p1', n: 'Power from work and time', eq: 'P = W ÷ t', vars: [v('P', 'Power', 'watt', -1e12, 1e12, 0), v('W', 'Work', 'energy', -1e15, 1e15, 5000), T('t', 'Time', 10)], f: function (x) { return x[1] / x[2]; } },
             { id: 'p2', n: 'Power from force, distance and time', eq: 'P = F s ÷ t', vars: [v('P', 'Power', 'watt', -1e12, 1e12, 0), v('F', 'Force', 'force', -1e12, 1e12, 1000), L('s', 'Distance', 10), T('t', 'Time', 10)], f: function (x) { return x[1] * x[2] / x[3]; } },
@@ -77,15 +91,15 @@
             { id: 'al1', n: 'Angular acceleration from angular speed and time', eq: 'α = ω ÷ t', vars: [v('α', 'Angular acceleration', 'rads2', -1e9, 1e9, 0), W('ω', 'Angular speed reached from rest', 100), T('t', 'Time', 5)], f: function (x) { return x[1] / x[2]; } },
             { id: 'al2', n: 'Angular acceleration from speed in rpm and time', eq: 'α = π n ÷ (30 t)', vars: [v('α', 'Angular acceleration', 'rads2', -1e9, 1e9, 0), N('n', 'Speed reached from rest', 1500), T('t', 'Time', 5)], f: function (x) { return RPM * x[1] / x[2]; } },
             { id: 'al3', n: 'Angular acceleration from angle and time', eq: 'α = 2 (φ − ω1 t) ÷ t²', vars: [v('α', 'Angular acceleration', 'rads2', -1e9, 1e9, 0), v('φ', 'Angle turned', 'radn', -1e12, 1e12, 300), W('ω1', 'Angular speed at the start', 10), T('t', 'Time', 5)],
-                f: function (x) { return 2 * (x[1] - x[2] * x[3]) / (x[3] * x[3]); } },
+                f: function (x) { return 2 * sum(x[1], -x[2] * x[3]) / (x[3] * x[3]); }, inv: { 3: function (x) { return times(x[2], x[0], x[1]); } } },
             { id: 'an1', n: 'Centripetal acceleration from angular speed', eq: 'aN = ω² r', vars: [v('aN', 'Centripetal acceleration', 'accel', 0, 1e12, 0), W('ω', 'Angular speed', 100), L('r', 'Radius', 0.2)], f: function (x) { return x[1] * x[1] * x[2]; } },
             { id: 'an2', n: 'Centripetal acceleration from speed in rpm', eq: 'aN = (π n ÷ 30)² r', vars: [v('aN', 'Centripetal acceleration', 'accel', 0, 1e12, 0), N('n', 'Speed', 1500), L('r', 'Radius', 0.2)], f: function (x) { return Math.pow(RPM * x[1], 2) * x[2]; } },
             { id: 'ph1', n: 'Angle turned between two angular speeds, in a time', eq: 'φ = ½ (ω1 + ω2) t', vars: [v('φ', 'Angle turned', 'radn', -1e12, 1e12, 0), W('ω1', 'Angular speed at the start', 10), W('ω2', 'Angular speed at the end', 100), T('t', 'Time', 5)], f: function (x) { return 0.5 * (x[1] + x[2]) * x[3]; } },
             { id: 'ph2', n: 'Angle turned in a time of acceleration', eq: 'φ = ω1 t + ½ α t²', vars: [v('φ', 'Angle turned, signed', 'radn', -1e12, 1e12, 0), W('ω1', 'Angular speed at the start', 10), T('t', 'Time', 5), v('α', 'Angular acceleration', 'rads2', -1e9, 1e9, 18)],
-                f: function (x) { return x[1] * x[2] + 0.5 * x[3] * x[2] * x[2]; },
+                f: function (x) { return sum(x[1] * x[2], 0.5 * x[3] * x[2] * x[2]); }, inv: { 2: function (x) { return times(x[1], x[3], x[0]); } },
                 ex: [['φt', 'Total angle turned, out and back', 'radn', function (x) { var w = x[1], t = x[2], a = x[3], ts = a < 0 ? w / -a : Infinity; return ts < t ? w * w / (-2 * a) + 0.5 * -a * (t - ts) * (t - ts) : Math.abs(w * t + 0.5 * a * t * t); }]] },
-            { id: 'ph3', n: 'Angle turned between two angular speeds, from the acceleration', eq: 'φ = (ω2² − ω1²) ÷ (2 α)', vars: [v('φ', 'Angle turned', 'radn', -1e12, 1e12, 0), W('ω1', 'Angular speed at the start', 10), W('ω2', 'Angular speed at the end', 100), v('α', 'Angular acceleration', 'rads2', -1e9, 1e9, 18)],
-                f: function (x) { return (x[2] * x[2] - x[1] * x[1]) / (2 * x[3]); } },
+            { id: 'ph3', n: 'Angle turned between two angular speeds, from the acceleration', eq: 'φ = (ω2² − ω1²) ÷ (2 α)', vars: [v('φ', 'Angle turned, signed', 'radn', -1e12, 1e12, 0), W('ω1', 'Angular velocity at the start, signed', 10, -1e6), W('ω2', 'Angular velocity at the end, signed', 100, -1e6), v('α', 'Angular acceleration, signed', 'rads2', -1e9, 1e9, 18)],
+                f: function (x) { return (x[2] * x[2] - x[1] * x[1]) / (2 * x[3]); }, chk: towards },
             { id: 'w1', n: 'Mean angular speed', eq: 'ω = φ ÷ t', vars: [W('ω', 'Angular speed', 0, -1e6), v('φ', 'Angle turned', 'radn', -1e12, 1e12, 300), T('t', 'Time', 5)], f: function (x) { return x[1] / x[2]; } },
             { id: 'w2', n: 'Angular speed from speed in rpm', eq: 'ω = π n ÷ 30', vars: [W('ω', 'Angular speed', 0), N('n', 'Speed', 1500)], f: function (x) { return RPM * x[1]; } },
             { id: 'w3', n: 'Angular speed from rim speed and radius', eq: 'ω = v ÷ r', vars: [W('ω', 'Angular speed', 0), SP('v', 'Speed at the rim', 20), L('r', 'Radius', 0.2)], f: function (x) { return x[1] / x[2]; } },
@@ -146,11 +160,31 @@
                 f: function (x) { return x[1] * G * x[2] * Math.sin(x[3] * RAD) / x[4] / 1000; } }]
     };
     /* the value of variable i that makes the formula give x[0]: scan its range for a change of sign, then halve; of several, the one
-       nearest the value it had */
-    var api = { why: 'ok' };
+       nearest the value it had. A formula may give its own exact inverse for a variable (inv), and a check of values that belong
+       together (chk: the reason they do not, or ''). After a call, roots holds every value that fits, and msg the reason for none */
+    var api = { why: 'ok', roots: [], msg: '' };
+    function pick(fm, x, i, roots) {
+        var vr = fm.vars[i], y = x.slice(), msg = '';
+        roots = roots.filter(function (r) {
+            if (!(r >= vr.lo && r <= vr.hi)) { return false; }
+            y[i] = r; var m = fm.chk ? fm.chk(y) : ''; if (m) { msg = m; } return !m;
+        }).sort(function (a, b) { return a - b; }).filter(function (r, k, l) { return !k || r - l[k - 1] > 1e-9 * Math.max(Math.abs(r), Math.abs(l[k - 1])); });
+        if (!roots.length) { api.why = 'none'; api.msg = msg; return NaN; }
+        api.roots = roots;
+        return roots.reduce(function (a, r) { return Math.abs(r - x[i]) < Math.abs(a - x[i]) ? r : a; }, roots[0]);
+    }
     function solve(fm, x, i) {
-        api.why = 'ok';
-        if (i === 0) { var f0 = fm.f(x); if (!isFinite(f0)) { api.why = 'none'; } return f0; }
+        api.why = 'ok'; api.roots = []; api.msg = '';
+        if (i === 0) {
+            var f0 = fm.f(x), x0 = x.slice(); x0[0] = f0; api.msg = fm.chk ? fm.chk(x0) : '';
+            if (api.msg || !isFinite(f0)) { api.why = 'none'; return NaN; }
+            api.roots = [f0]; return f0;
+        }
+        if (fm.inv && fm.inv[i]) {
+            var ex = fm.inv[i](x);
+            if (!ex) { api.why = 'indet'; return NaN; }
+            return pick(fm, x, i, ex);
+        }
         var vr = fm.vars[i], lo = vr.lo, hi = vr.hi, target = x[0], y = x.slice(), pts = [], k, n = 240;
         function g(t) { y[i] = t; var r = fm.f(y); return isFinite(r) ? r - target : NaN; }
         function logs(a, b) { var out = [], la = Math.log(a), lb = Math.log(b); for (var j = 0; j <= n; j++) { out.push(Math.exp(la + (lb - la) * j / n)); } return out; }
@@ -163,9 +197,15 @@
         if (vr.k === 'temp' || vr.k === 'deg') { pts = []; for (k = 0; k <= 2000; k++) { pts.push(lo + (hi - lo) * k / 2000); } }
         var roots = [], gs = pts.map(g), g0 = gs[0], fmax = 0;
         gs.forEach(function (q) { if (isFinite(q)) { fmax = Math.max(fmax, Math.abs(q + target)); } });
-        /* a root must give the formula back: a change of sign across a pole (a division by zero) is not one */
-        var tol = 1e-7 * Math.max(Math.abs(target), 1e-9 * fmax, 1e-300);
-        function real(t) { var q = g(t); return isFinite(q) && Math.abs(q) <= tol; }
+        /* a root must give the formula back: a change of sign across a pole (a division by zero) is not one, nor a closest approach
+           that does not reach the value. Judged against the value and what the formula gives one percent away, not against far trial
+           values */
+        var tol = 1e-7 * Math.max(Math.abs(target), 1e-9 * fmax, 1e-300), lin = vr.k === 'temp' || vr.k === 'deg';
+        function real(t) {
+            var q = g(t); if (!isFinite(q)) { return false; }
+            var d = lin ? (hi - lo) * 1e-4 : Math.max(Math.abs(t) * 0.01, 1e-14), a = Math.abs(g(t - d)), b = Math.abs(g(t + d));
+            return Math.abs(q) <= 1e-7 * Math.max(Math.abs(target), Math.min(isFinite(a) ? a : Infinity, isFinite(b) ? b : Infinity, 1e300), 1e-300);
+        }
         /* the formula may not depend on this variable at all with the other values (a temperature rise of nothing, a force of
            nothing): then every value fits, or none does */
         var fin = gs.filter(function (q) { return isFinite(q); });
@@ -182,7 +222,7 @@
             var ok = fa ? pts[k - 1] : pts[k], no = fa ? pts[k] : pts[k - 1];
             for (var hb = 0; hb < 200; hb++) { var mm = (ok + no) / 2; if (mm === ok || mm === no) { break; } if (isFinite(g(mm))) { ok = mm; } else { no = mm; } }
             var ge = g(ok), gv = fa ? gs[k - 1] : gs[k], from = fa ? pts[k - 1] : pts[k];
-            if (Math.abs(ge) <= tol) { roots.push(ok); continue; }
+            if (real(ok)) { roots.push(ok); continue; }
             /* right at the edge the formula may lose its digits (a difference of two nearly equal numbers): step back from it a little
                until the value can be trusted */
             var edge = null;
@@ -218,10 +258,7 @@
             var tm = (lo2 + hi2) / 2;
             if (real(tm) && !roots.some(function (r) { return Math.abs(r - tm) <= 1e-9 * Math.max(Math.abs(tm), 1e-300); })) { roots.push(tm); }
         }
-        if (!roots.length) { api.why = 'none'; return NaN; }
-        var cur = x[i], best = roots[0];
-        roots.forEach(function (r) { if (Math.abs(r - cur) < Math.abs(best - cur)) { best = r; } });
-        return best;
+        return pick(fm, x, i, roots);
     }
     api.GROUPS = GROUPS; api.solve = solve; api.G = G;
     window.FORMULAS = api;

@@ -31,11 +31,11 @@
     function ballisticCoef(mKg, dMm, i) { return sectional(mKg, dMm) / i; }
 
     /* ── One flight. P: {d (mm), m (kg), v0, model, i (form factor)}, A: {t (°C), p (kPa), hs (m, sight above the bore),
-       wind [{x, vx, vy, vz}] (from x on), angle (°)}, xEnd (m) ── */
+       wind [{x, vx, vy, vz}] (each from its x up to the next, still air before the first, the last of several at one x counts), angle (°)}, xEnd (m) ── */
     function fly(P, A, angleDeg, xEnd) {
         var g = 9.80665, S = Math.pow(P.d / 1000, 2) / 4 * Math.PI, m = P.m, a0 = angleDeg * Math.PI / 180;
         var wind = (A.wind || []).slice().sort(function (a, b) { return a.x - b.x; });
-        function windAt(x) { var w = wind.length ? wind[0] : { vx: 0, vy: 0, vz: 0 }; for (var j = 0; j < wind.length; j++) { if (x >= wind[j].x) { w = wind[j]; } } return w; }
+        function windAt(x) { var w = { vx: 0, vy: 0, vz: 0 }; for (var j = 0; j < wind.length; j++) { if (x >= wind[j].x) { w = wind[j]; } } return w; }
         function air(z) {
             var h = Math.max(-10000, Math.min(1e6, z)), t = Math.max(-270, A.t - h * 0.0065), p = A.p / Math.pow(1 - 0.0065 * h / (t + 0.0065 * h + 273.15), -5.257);
             return { rho: density(p, t), vs: soundSpeed(t) };

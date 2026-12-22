@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -131,7 +131,7 @@
         <div class="table-responsive"><table class="table table-sm calc-table mb-0 sk-ptable" id="inTable"></table></div>
         <p class="small text-body-secondary mt-2 mb-0">Angles are in degrees. The distribution is how the made sizes spread across the tolerance, for the Monte Carlo simulation.</p>
         <div class="calc-row">
-            <label for="stdRow">Set a standard tolerance<span class="calc-hint" id="stdRowHint">ISO 286 grade, for a length</span></label>
+            <label for="stdRow">Set a standard tolerance<span class="calc-hint" id="stdRowHint">ISO 286 grade, for a length up to 3150 mm</span></label>
             <div class="sk-std"><select class="form-select" id="stdRow" aria-label="Dimension"></select><select class="form-select" id="stdG" aria-label="Tolerance grade or class"></select><select class="form-select" id="stdP" aria-label="Placing"><option value="s">± half each way</option><option value="p">+ above the nominal</option><option value="m">− below the nominal</option></select><button type="button" class="btn btn-outline-secondary" id="stdBtn">Set</button></div>
         </div>
     </section>
@@ -274,17 +274,17 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="fits-engine.js?v=f1a02a9456"></script>
-<script src="tol-data.js?v=f1a02a9456"></script>
-<script src="tol-engine.js?v=f1a02a9456"></script>
-<script src="stack-engine.js?v=f1a02a9456"></script>
-<script src="stack-ui.js?v=f1a02a9456"></script>
-<script src="stack-draw.js?v=f1a02a9456"></script>
-<script src="tol3d-engine.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="fits-engine.js?v=0f0977ae82"></script>
+<script src="tol-data.js?v=0f0977ae82"></script>
+<script src="tol-engine.js?v=0f0977ae82"></script>
+<script src="stack-engine.js?v=0f0977ae82"></script>
+<script src="stack-ui.js?v=0f0977ae82"></script>
+<script src="stack-draw.js?v=0f0977ae82"></script>
+<script src="tol3d-engine.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* 2D and 3D Tolerance Analysis. The formula parser, worst case, Monte Carlo and sensitivity are in tol3d-engine.js; the tables in
@@ -331,6 +331,7 @@ document.addEventListener('DOMContentLoaded', function () {
     $('inNr').addEventListener('change', function () { var n = +this.value; while (S.res.length < n) { S.res.push({ nm: '', f: 'A', kind: 'len', LL: null, UL: null }); } S.res.length = n; build(); changed(); });
     $('stdBtn').addEventListener('click', function () {
         var i = +$('stdRow').value, r = S.ins[i]; if (!r || r.ang) { return; }
+        if (Math.abs(r.n) > K.IT_MAX) { C.toast('The ISO 286 grades end at ' + SU.lenS(K.IT_MAX) + ' ' + C.unit('len') + '. Give dimension ' + LET[i] + ' its own deviations'); return; }
         var Tt = K.itTol(Math.abs(r.n), +$('stdG').value), p = $('stdP').value; if (!fin(Tt)) { return; }
         if (p === 's') { r.up = Tt / 2; r.lo = -Tt / 2; } else if (p === 'p') { r.up = Tt; r.lo = 0; } else { r.up = 0; r.lo = -Tt; }
         build(); changed(); C.toast('Dimension ' + LET[i] + ' set to IT' + $('stdG').value);

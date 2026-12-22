@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -410,14 +410,14 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="heat-data.js?v=f1a02a9456"></script>
-<script src="heat-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
-<script src="heat-props.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="heat-data.js?v=0f0977ae82"></script>
+<script src="heat-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
+<script src="heat-props.js?v=0f0977ae82"></script>
 <script>
 var PART = 'plane';
 document.addEventListener('DOMContentLoaded', function () {
@@ -513,7 +513,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var conv = f === -2 ? { conf: 'vacuum' } : f === -1 ? { conf: 'contact' } : f === -3 ? { conf: 'own', h: S[p + 'H'] } : {
             conf: c, f: f, p: 101325, v: S[p + 'V'], D: Dm, L: S[p + 'L'], a: S[p + 'A'] / 1000, b: S[p + 'B'] / 1000, Ac: S[p + 'Ac'] * 1e-6, P: S[p + 'P'] / 1000, theta: S[p + 'Th'],
             ST: S[p + 'ST'] / 1000, SL: S[p + 'SL'] / 1000, NL: S[p + 'NL'], arr: S[p + 'Arr'] };
-        if (c === 'annulus' && f >= 0) { var other = S[p + 'Do'] / 1000; conv.d1 = Dm; conv.d2 = other; conv.inner = n === 2; }
+        if (c === 'annulus' && f >= 0) { var other = S[p + 'Do'] / 1000; conv.d1 = Dm; conv.d2 = other; conv.inner = S.shape === 'plane' ? Dm <= other : n === 2; }
         if (override && override.D !== undefined && ad !== null) { conv.D = override.D; if (c === 'annulus') { conv.d1 = override.D; } }
         return { conv: conv, rad: { e: S[p + 'E'], Tsur: S[p + 'Rs'] } };
     }
@@ -525,6 +525,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function insLayer() { var j = 0; S.layers.forEach(function (l, i) { if (l[2] < S.layers[j][2]) { j = i; } }); return j; }
     function perUnit() { return S.shape === 'plane' ? ['flux', 'per square metre'] : S.shape === 'cyl' ? ['wm', 'per metre'] : ['w', 'through the sphere']; }
     function blank(msg) {
+        $('placeName').textContent = 'No result'; $('placeSub').textContent = '';
         $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the inputs'; $('facts').innerHTML = ''; $('note').textContent = msg;
         $('tFig').innerHTML = ''; $('insFig').innerHTML = ''; ['resTable', 'sideTable', 'wallTable'].forEach(function (id) { $(id).innerHTML = ''; });
         $('barPlace').textContent = 'Heat transfer'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
@@ -533,12 +534,12 @@ document.addEventListener('DOMContentLoaded', function () {
         [1, 2].forEach(function (n) { if ($('s' + n + 'Rs')) { C.auto('s' + n + 'Rs', S['s' + n + 'T'], 1); } });
         [1, 2].forEach(function (n) { var f = S['s' + n + 'F'], pr = f >= 0 ? H.fluid(f, S['s' + n + 'T']) : null; $('s' + n + 'FHint').textContent = pr ? 'At ' + tmp(S['s' + n + 'T']) + ': density ' + show('dens', pr.rho, 4) + ', Pr ' + sig(pr.Pr, 3) + '. ' + H.rangeNote(f, S['s' + n + 'T']) : ''; });
         $('d1Hint').textContent = S.shape === 'plane' ? '' : 'Outside diameter ' + show('len', wallD2(), 4);
-        if (S.s1T === S.s2T) { X = null; blank('Give the two media different temperatures.'); return; }
         var o = solve();
         if (o.err) { X = null; blank(o.err); return; }
         X = { o: o };
+        var none = Math.abs(o.q1) < 1e-9; if (none) { o.Q = 0; o.q1 = 0; o.q2 = 0; }        /* every temperature the same: nothing but rounding left */
         var pu = perUnit(), tot = S.shape === 'plane' ? o.Q * S.Ar : S.shape === 'cyl' ? o.Q * S.Lp : o.Q;
-        $('status').className = 'badge ' + (o.it >= 199 ? 'text-bg-warning' : 'text-bg-success'); $('status').textContent = o.it >= 199 ? 'Did not settle' : (o.Q >= 0 ? 'Heat flows outward' : 'Heat flows inward');
+        $('status').className = 'badge ' + (o.it >= 199 ? 'text-bg-warning' : 'text-bg-success'); $('status').textContent = o.it >= 199 ? 'Did not settle' : (none ? 'No heat flow' : o.Q > 0 ? 'Heat flows outward' : 'Heat flows inward');
         $('placeName').textContent = (S.shape === 'sph' ? 'Q ' : 'q ') + show(pu[0], o.Q, 4);
         $('placeSub').textContent = (S.shape === 'plane' ? 'Flat wall' : S.shape === 'cyl' ? 'Pipe Ø' + show('len', S.D1, 4) : 'Sphere Ø' + show('len', S.D1, 4)) + ', ' + S.layers.length + ' layer' + (S.layers.length > 1 ? 's' : '') + ', ' + tmp(S.s1T) + ' to ' + tmp(S.s2T);
         var F = [['Heat flow ' + pu[1], show(pu[0], o.Q, 4), S.shape === 'plane' ? 'Total ' + show('w', tot, 4) + ' for ' + show('m2', S.Ar, 3) : S.shape === 'cyl' ? 'Total ' + show('w', tot, 4) + ' for ' + show('m', S.Lp, 4) : 'From the inside to the outside'],

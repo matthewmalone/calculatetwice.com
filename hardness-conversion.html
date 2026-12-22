@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -228,11 +228,11 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="units-data.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="units-data.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Hardness Conversion. The data is in units-data.js: the Brinell table, rows of HV, impression diameter (mm), HBW, HBS;
@@ -276,24 +276,25 @@ document.addEventListener('DOMContentLoaded', function () {
     function uOf(s) { return s[0] === 'Rm' ? C.unit('stress') : s[0] === 'd' ? 'mm' : s[0]; }
     function dsp(s, x) { return s[0] === 'Rm' ? C.fromSI('stress', x) : x; }
     function fmt(s, x) { if (!fin(x)) { return '–'; } return num(dsp(s, x), s[0] === 'Rm' && C.units === 'imp' ? 1 : s[3]) + NB + uOf(s); }
+    var filled = false;                     /* an emptied box stays empty until a number is typed */
     function fill() {
         $('unitSI').checked = S.u === 'si'; $('unitImp').checked = S.u === 'imp'; $('inSc').value = S.sc;
         var s = scOf(S.sc), r = range(s);
         $('vUnit').textContent = uOf(s);
         $('scHint').textContent = 'From ' + num(dsp(s, r[0]), s[3]) + ' to ' + num(dsp(s, r[1]), s[3]) + NB + uOf(s);
-        if (document.activeElement !== $('inV')) { $('inV').value = String(+dsp(s, S.v).toFixed(s[0] === 'Rm' && C.units === 'imp' ? 2 : s[3] + 1)); }
+        if (document.activeElement !== $('inV') && (!filled || C.readable($('inV')))) { filled = true; $('inV').value = String(+dsp(s, S.v).toFixed(s[0] === 'Rm' && C.units === 'imp' ? 2 : s[3] + 1)); }
     }
     var queued = false, X = null;
     function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
     [['unitSI', 'si'], ['unitImp', 'imp']].forEach(function (p) { $(p[0]).addEventListener('change', function () { if (this.checked) { S.u = p[1]; C.units = S.u; fill(); changed(); } }); });
     $('inSc').addEventListener('change', function () { var hv = X ? X.hv : NaN; S.sc = this.value; var s = scOf(S.sc), x = fin(hv) ? fromHV(s, hv) : NaN; if (!fin(x)) { var r = range(s); x = (r[0] + r[1]) / 2; } S.v = +x.toFixed(4); fill(); changed(); });
-    $('inV').addEventListener('input', function () { var s = scOf(S.sc), x = parseFloat(this.value); if (this.value.trim() === '' || !fin(x)) { this.classList.add('is-invalid'); return; } x = s[0] === 'Rm' ? C.toSI('stress', x) : x; this.classList.remove('is-invalid'); S.v = x; changed(); });
+    $('inV').addEventListener('input', function () { var s = scOf(S.sc), x = parseFloat(this.value); if (this.value.trim() === '' || !fin(x)) { this.classList.add('is-invalid'); $('vHint').textContent = 'Enter a number'; return; } x = s[0] === 'Rm' ? C.toSI('stress', x) : x; this.classList.remove('is-invalid'); S.v = x; changed(); });
     function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#hardness-conversion'; }
     C.shareButtons(shareLink);
     function render() {
         var s = scOf(S.sc), hv = toHV(s, S.v), ok = fin(hv);
         X = { hv: hv };
-        $('inV').classList.toggle('is-invalid', !ok); $('vHint').textContent = ok ? '' : 'Outside the range of this scale';
+        C.mark($('inV'), !ok); $('vHint').textContent = !C.readable($('inV')) ? 'Enter a number' : ok ? '' : 'Outside the range of this scale';
         $('status').className = 'badge ' + (ok ? 'text-bg-primary' : 'text-bg-danger'); $('status').textContent = ok ? 'Approximate' : 'Out of range';
         $('placeName').textContent = fmt(s, S.v); $('placeSub').textContent = s[1];
         var F = SC.filter(function (t) { return t[0] !== s[0]; }).map(function (t) { var x = ok ? fromHV(t, hv) : NaN; return [t[1], fin(x) ? fmt(t, x) : 'Out of range']; });

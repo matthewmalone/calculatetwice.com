@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -227,7 +227,7 @@
             <span class="small" id="secOut"></span>
         </div>
         <div class="calc-row d-print-none">
-            <span class="calc-label">Size automatically<span class="calc-hint" id="sizeHint">The lightest section, by the secant formula, for the safety factor required</span></span>
+            <span class="calc-label">Size automatically<span class="calc-hint" id="sizeHint">The lightest section whose checks both reach the safety factor required</span></span>
             <div><button type="button" class="btn btn-primary w-100" id="sizeBtn">Use the lightest section that passes</button><div class="small text-body-secondary mt-1" id="sizeMsg" aria-live="polite"></div></div>
         </div>
     </section>
@@ -297,11 +297,11 @@
         <ul class="mb-0">
             <li>The effective length Leff = K L, from the end mountings. The slenderness λ = Leff ÷ r, with the radius of gyration r = √(I ÷ A) about the axis the strut buckles about: the weakest axis unless it is held that way.</li>
             <li>Euler, for long struts: σcr = π² E ÷ λ², never above the yield strength Sy.</li>
-            <li>Intermediate struts, below the limit λc = √(2 π² E ÷ Sy) where Euler gives half the yield: the parabola of Johnson, σcr = Sy − (Sy − σE(λc)) λ² ÷ λc², which meets the Euler curve there, or a straight line from Sy to the same point, as Tetmajer.</li>
+            <li>Intermediate struts, below the limit λc = √(2 π² E ÷ Sy) where Euler gives half the yield: the parabola of Johnson, σcr = Sy − (Sy − σE(λc)) λ² ÷ λc², which meets the Euler curve there, or a straight line from Sy to the same point, as Tetmajer. A limit of your own cannot be below π √(E ÷ Sy), where Euler's stress reaches the yield.</li>
             <li>Secant formula: an off-centre load with eccentricity e bends the strut as it compresses it. The edge stress σ (1 + m sec(λ ÷ 2 · √(σ ÷ E))) reaches the yield at the critical mean stress σ = F ÷ A, with the eccentricity ratio m = e y ÷ r². It is solved exactly.</li>
             <li>Short struts, below λ = ½ √(2 E ÷ Sy), do not buckle. They yield in plain compression at Sy A.</li>
             <li>Sections from their sizes are worked out from their outline, with the principal axes, so an angle buckles about its inclined weakest axis. For angles and tees from the tables, that axis is taken in the same proportion from an outline of the same legs and area.</li>
-            <li>Sizing scales every size of a shape, or picks the lightest profile in the table, so the secant safety factor reaches the safety factor required.</li>
+            <li>Sizing scales every size of a shape, or picks the lightest profile in the table, so that both the method that fits the slenderness and the secant formula reach the safety factor required.</li>
             <li>The results are for a straight strut of one section along its length, loaded along its axis or at a set eccentricity, buckling in one plane. Torsional buckling, local buckling of thin walls and buckling of a whole frame are left out.</li>
         </ul>
                 </div>
@@ -339,7 +339,7 @@
 <dl class="eq-list">
 <dt>Radius of gyration</dt><dd><span class="eq"><var>r</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>I</var></span><span><var>A</var></span></span></span></span></span><span class="eq-note">About the weaker axis</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of gyration</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area</td><td>mm²</td></tr></tbody></table></dd>
 <dt>Effective length and slenderness</dt><dd><span class="eq"><span class="eq-one"><var>L</var><sub>e</sub> = <var>K</var> <var>L</var></span><span class="eq-one"><var>λ</var> = <span class="eq-fr"><span><var>L</var><sub>e</sub></span><span><var>r</var></span></span></span></span><span class="eq-note"><span class="eq"><var>K</var></span> from the end mountings, as in theory or as recommended</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>e</sub></span></th><td>Effective length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Effective length factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the strut</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Slenderness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of gyration</td><td>mm</td></tr></tbody></table></dd>
-<dt>Limits of slenderness</dt><dd><span class="eq"><span class="eq-one"><var>λ</var><sub>c</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2π<sup>2</sup> <var>E</var></span><span><var>S</var><sub>y</sub></span></span></span></span></span><span class="eq-one"><var>λ</var><sub>s</sub> = <span class="eq-fr"><span>1</span><span>2</span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2<var>E</var></span><span><var>S</var><sub>y</sub></span></span></span></span></span></span><span class="eq-note">Long above <span class="eq"><var>λ</var><sub>c</sub></span>, short below <span class="eq"><var>λ</var><sub>s</sub></span>, unless given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var><sub>c</sub></span></th><td>Slenderness above which the strut is long</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>s</sub></span></th><td>Slenderness below which the strut is short</td><td>–</td></tr></tbody></table></dd>
+<dt>Limits of slenderness</dt><dd><span class="eq"><span class="eq-one"><var>λ</var><sub>c</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2π<sup>2</sup> <var>E</var></span><span><var>S</var><sub>y</sub></span></span></span></span></span><span class="eq-one"><var>λ</var><sub>s</sub> = <span class="eq-fr"><span>1</span><span>2</span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2<var>E</var></span><span><var>S</var><sub>y</sub></span></span></span></span></span></span><span class="eq-note">Long above <span class="eq"><var>λ</var><sub>c</sub></span>, short below <span class="eq"><var>λ</var><sub>s</sub></span>, unless given. A given <span class="eq"><var>λ</var><sub>c</sub></span> has to be above <span class="eq"><var>λ</var><sub>s</sub></span> and at least <span class="eq">π<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>E</var>/<var>S</var><sub>y</sub></span></span></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var><sub>c</sub></span></th><td>Slenderness above which the strut is long</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>s</sub></span></th><td>Slenderness below which the strut is short</td><td>–</td></tr></tbody></table></dd>
 </dl>
 <h3 class="h6 mt-4">Critical Stress</h3>
 <dl class="eq-list">
@@ -402,14 +402,14 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="beam-engine.js?v=f1a02a9456"></script>
-<script src="beam-draw.js?v=f1a02a9456"></script>
-<script src="buckling-engine.js?v=f1a02a9456"></script>
-<script src="buckling-draw.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="beam-engine.js?v=0f0977ae82"></script>
+<script src="beam-draw.js?v=0f0977ae82"></script>
+<script src="buckling-engine.js?v=0f0977ae82"></script>
+<script src="buckling-draw.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Column Buckling. The calculation is in buckling-engine.js (mm, N, MPa), the sections and profile tables in
@@ -654,20 +654,23 @@ document.addEventListener('DOMContentLoaded', function () {
     C.fold(['inK'], { list: false });
     C.shareButtons(shareLink);
 
-    /* ── Sizing: scale a shape, or the lightest profile, so the secant safety factor reaches the safety factor required ── */
-    function secantSF() { var s = secNow(); return !s || s.error ? 0 : E.solve(inputs(s)).secant.SF; }
+    /* ── Sizing: scale a shape, or the lightest profile, so that both checks reach the safety factor required: the method that fits the
+       slenderness, and the secant formula ── */
+    function leastSF(s) { if (!s || s.error) { return 0; } var q = E.solve(inputs(s)); return Math.min(q[q.rule].SF, q.secant.SF); }
+    function nowSF() { return leastSF(secNow()); }
     $('sizeBtn').addEventListener('click', function () {
-        var msg = '';
+        var msg = '', le = limitError();
+        if (le) { $('sizeMsg').textContent = le[1]; return; }
         if (S.sk === 'shape') {
             var base = S.dims.slice(), lo = 0.02, hi = 50, k;
-            function at(f) { S.dims = base.map(function (x) { return x * f; }); return secantSF(); }
+            function at(f) { S.dims = base.map(function (x) { return x * f; }); return nowSF(); }
             if (at(hi) < S.SF) { S.dims = base; msg = 'No size of this shape reaches the safety factor.'; }
             else {
                 for (k = 0; k < 80; k++) { var mid = Math.sqrt(lo * hi); if (at(mid) >= S.SF) { hi = mid; } else { lo = mid; } }
                 /* round each size up a little to three significant figures */
                 S.dims = base.map(function (x) { var v = x * hi, p = Math.pow(10, Math.floor(Math.log10(v)) - 2); return Math.ceil(v / p - 1e-9) * p; });
-                if (secantSF() < S.SF) { S.dims = S.dims.map(function (x) { return x * 1.001; }); }
-                msg = 'Scaled by ' + num(hi, 3) + '.';
+                for (k = 0; k < 200 && nowSF() < S.SF; k++) { S.dims = S.dims.map(function (x) { return +(x * 1.001).toPrecision(6); }); }
+                msg = 'Scaled by ' + num(S.dims[0] / base[0], 3) + '. Both checks reach ' + num(S.SF, 2) + '.';
             }
         } else if (S.sk === 'std') {
             var n = BM.sizes(S.fam).length, best = -1, bestA = Infinity, keep = S.size, big = 0, bigI = -1;
@@ -675,7 +678,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 S.size = i; var s = secNow();
                 if (!s || s.error) { continue; }
                 if (s.I > bigI) { bigI = s.I; big = i; }
-                if (E.solve(inputs(s)).secant.SF >= S.SF && s.A < bestA) { bestA = s.A; best = i; }
+                if (leastSF(s) >= S.SF && s.A < bestA) { bestA = s.A; best = i; }
             }
             S.size = best >= 0 ? best : big;
             msg = best >= 0 ? 'The lightest that reaches it: ' + BM.sizes(S.fam)[S.size] + '.' : 'None in this table reaches it. The stiffest is chosen.';
@@ -787,8 +790,19 @@ document.addEventListener('DOMContentLoaded', function () {
         $('charts').innerHTML = ''; $('colFig').innerHTML = ''; $('secFig').innerHTML = ''; $('secOut').textContent = '';
         $('barPlace').textContent = 'Column'; $('barValue').textContent = 'Check the sizes'; $('calcBar').hidden = false;
     }
+    /* slenderness limits of the reader's own have to make a curve that falls: the short one below the long one, and the long one no lower than
+       where Euler's stress reaches the yield, or the parabola would rise above it */
+    function limitError() {
+        var l = E.limits(S.Em, S.Sy), c = S.SRc > 0 ? S.SRc : l.SRc, s = S.SRcs > 0 ? S.SRcs : l.SRcs, lo = Math.PI * Math.sqrt(S.Em / S.Sy);
+        if (S.SRc > 0 && c < lo * (1 - 1e-9)) { return ['inSRc', 'The limit between intermediate and long, ' + num(c, 1) + ', is too low for this material: Euler\'s stress is above the yield there. Give ' + num(Math.ceil(lo * 10) / 10, 1) + ' or more, or leave it empty for ' + num(l.SRc, 1) + '.']; }
+        if (s >= c) { return ['inSRcs', 'The limit between short and intermediate, ' + num(s, 1) + ', must be below the limit between intermediate and long, ' + num(c, 1) + '.']; }
+        return null;
+    }
     function render() {
         SEC = secNow();
+        ['inSRc', 'inSRcs'].forEach(function (id) { if ($(id).dataset.lim) { $(id).classList.remove('is-invalid'); delete $(id).dataset.lim; } });
+        var le = limitError();
+        if (le) { $(le[0]).classList.add('is-invalid'); $(le[0]).dataset.lim = '1'; R = null; blank(le[1]); return; }
         if (!SEC || SEC.error) { R = null; blank(SEC ? SEC.error : 'Pick a section.'); return; }
         R = E.solve(inputs(SEC));
         if (!fin(R.SR) || !fin(R.secant.s)) { R = null; blank('These values give no result. Check the section and the material.'); return; }

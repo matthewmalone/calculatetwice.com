@@ -85,7 +85,7 @@
             r.delta = lin(col(T.CIRC, 0), col(T.CIRC, 1), x); r.kp = lagr(col(T.CIRC, 0), col(T.CIRC, 2), x);
             r.Re = r.delta * e; r.S = PI * R * R * o.cF; r.S2 = 4 * PI * e * R;
             r.Ft = Mp / r.Re; r.Fn = r.Ft / o.f;
-            r.pav = r.Fn / (PI * R * R); r.pmax = r.pav * r.kp / o.cF;
+            r.pav = r.Fn / r.S; r.pmax = r.pav * r.kp;
             if (x > 0.5) { r.err = 'The pad has to sit at least its own diameter from the axis (R ÷ e up to 0.5).'; }
         } else {
             var Ro = o.Ro, Ri = o.Ro - o.H, al = o.shape === 2 ? 2 * PI : o.al * D2R;
@@ -105,14 +105,20 @@
     /* The disc that takes the heat: outside and inside diameter, thickness (null for the usual proportions); N' discs */
     function discBody(o) {
         var b = {};
-        b.DoA = Math.round(2 * (o.shape === 1 ? o.Ro + 0.6 * o.H : o.Ro + 0.1 * o.H));
+        var pOut = o.shape === 1 ? o.Ro + o.H / 2 : o.Ro, pIn = o.shape === 1 ? o.Ro - o.H / 2 : o.Ro - o.H;      /* the edges of the pad */
+        b.DoA = Math.max(Math.round(2 * (o.shape === 1 ? o.Ro + 0.6 * o.H : o.Ro + 0.1 * o.H)), Math.ceil(2 * pOut - 1e-9));
         b.Do = fin(o.Do) ? o.Do : b.DoA;
-        b.DiA = Math.round(0.4 * b.Do * 10) / 10; b.Di = fin(o.Di) ? o.Di : b.DiA;
-        b.ThA = Math.round(b.Do / 20); b.Th = fin(o.Th) ? o.Th : b.ThA;
+        b.DiA = Math.round(0.4 * b.Do * 10) / 10; if (pIn > 0) { b.DiA = Math.min(b.DiA, Math.floor(20 * pIn + 1e-6) / 10); }
+        b.Di = fin(o.Di) ? o.Di : b.DiA;
+        b.ThA = Math.max(Math.round(b.Do / 20), 1); b.Th = fin(o.Th) ? o.Th : b.ThA;
         b.Nd = Math.floor((o.N + 1) / 2);
         b.S1 = PI / 4 * (b.Do * b.Do - b.Di * b.Di) * o.N + PI * b.Do * b.Th * b.Nd;
         b.V = b.Nd * PI / 4 * (b.Do * b.Do - b.Di * b.Di) * b.Th;
         b.m = o.rho * b.V * 1e-9; b.wall = b.Th;
+        b.deep = o.N > 1 ? b.Th / 2 : b.Th;                             /* the metal behind each face: half the disc with a pad on both sides */
+        if (!(b.Di < b.Do)) { b.err = 'The bore of the disc has to be smaller than its outside diameter.'; }
+        else if (!(b.Th > 0) || !(b.m > 0)) { b.err = 'The disc needs a thickness.'; }
+        else if (pOut > b.Do / 2 + 1e-6 || pIn < b.Di / 2 - 1e-6) { b.err = 'The disc does not reach over the whole pad. Its outside diameter has to be at least twice the outer radius of the pad, and its bore at most twice the inner radius.'; }
         return b;
     }
 
@@ -121,6 +127,7 @@
     function cone(o) {
         var r = { N: o.N }, Mp = o.Mk * 1000 / o.N, fr = o.full ? 1 : o.al / 360, b = o.be * D2R, Do = o.Do, Di = o.Di;
         if (!(Di > 0 && Di < Do)) { r.err = 'The small diameter of the cone has to be above zero and below the large one.'; return r; }
+        fr *= fin(o.cF) ? o.cF : 1;                                     /* the share of the face with lining on it: segments, grooves and gaps */
         r.fr = fr; r.w = (Do - Di) / 2 / Math.tan(b); r.L = (Do - Di) / 2 / Math.sin(b);
         r.De = o.wear ? (Do + Di) / 2 : 2 / 3 * (Do * Do * Do - Di * Di * Di) / (Do * Do - Di * Di);
         r.Re = r.De / 2; r.Ri = Di / 2; r.Rout = Do / 2;
@@ -140,7 +147,7 @@
         var L = r.L || 0;
         b.S1 = L * PI * (o.Do + o.Di + 2 * b.Th1) / 2 + PI * Math.pow(o.Di / 2, 2);
         b.V = L * b.Th1 * PI * (o.Do + o.Di) / 2 + PI * Math.pow(o.Di / 2, 2) * b.Th2;
-        b.S1 *= o.N; b.V *= o.N; b.m = o.rho * b.V * 1e-9; b.wall = b.Th1;
+        b.S1 *= o.N; b.V *= o.N; b.m = o.rho * b.V * 1e-9; b.wall = b.deep = b.Th1;
         return b;
     }
 
@@ -189,13 +196,18 @@
             r.err = o.kind === 'int' ? 'For shoes inside the drum, the pin and the force have to lie inside the drum.' : 'For shoes outside the drum, the pin and the force have to lie outside the drum.';
             return r;
         }
+        /* the shoes only press: the lining has to lie within half a turn of the pin, and the force beyond the pin so that it closes the shoe */
+        if (o.th1 < o.al1 - 1e-9 || o.th2 > o.al1 + 180 + 1e-9) {
+            r.err = 'The lining has to start past the pin. Where it starts at a smaller angle than the pin, the shoe would have to pull on the drum there.'; return r;
+        }
+        if (!(o.a * Math.cos(o.al1 * D2R) - o.Rf * Math.cos(o.al2 * D2R) > R * 1e-3)) { r.err = 'The force has no arm about the pin. Move it to a larger angle than the pin.'; return r; }
         var A = shoe(o, 1), B = shoe(o, -1), lead = A.F <= B.F ? A : B, trail = lead === A ? B : A;
         r.sLead = lead === A ? 1 : -1; r.c = lead.c;
         r.lockLead = !(lead.F > 0); r.lockTrail = !(trail.F > 0);
-        if (r.lockLead) { r.err = 'The leading shoe locks itself: the friction alone presses it on. Move the pin, or use a lining of lower friction.'; }
+        if (r.lockLead && o.nL > 0) { r.err = 'The leading shoe locks itself: the friction alone presses it on. Move the pin, or use a lining of lower friction.'; }
         var k = lead.F / trail.F, T1 = lead.T;
         if (o.nL > 0) { r.paL = Mk / (T1 * (o.nL + o.nT * k)); r.paT = r.paL * k; }
-        else { r.paT = Mk / (T1 * o.nT); r.paL = r.paT / k; }
+        else { r.paT = Mk / (T1 * o.nT); r.paL = 0; }                  /* no leading shoe fitted */
         r.F = (o.nL > 0 ? r.paL * lead.F : r.paT * trail.F);
         r.pmaxL = r.paL / o.cF; r.pmaxT = r.paT / o.cF;
         r.ML = r.paL * T1 / 1000; r.MT = r.paT * T1 / 1000;
@@ -218,24 +230,27 @@
             b.S1 = 2 * PI * R * R + (PI * o.D + PI * (o.D - 2 * b.Th1)) * (o.b + b.Th2);
             b.V = PI * R * R * b.Th2 + PI * (R * R - Math.pow(R - b.Th1, 2)) * o.b;
         }
-        b.m = o.rho * b.V * 1e-9; b.wall = b.Th1;
+        b.m = o.rho * b.V * 1e-9; b.wall = b.deep = b.Th1;
+        if (o.kind !== 'int' && !(b.Th1 < R)) { b.err = 'The wall of the drum has to be thinner than the radius of the drum.'; }
         return b;
     }
 
     /* ── Band brake: wrap angle al, band width b; N bands share the torque. The lever lies below the drum, pivoted at 0 and
        pushed at L; the band end from the left side of the drum meets it at xL, the end from the right side at xR (mm from
        the pivot, above zero on the side of the force): simple xL = 0, xR = a; differential xL = −a, xR = b; additive
-       xL = a, xR = b. Turning clockwise as drawn, the drum drags the band to its right-hand end, which pulls tight (P1). ── */
+       xL = a, xR = b. Turning clockwise as drawn, the drum drags the band over
+       the top to the right, so the left-hand end holds it back and pulls tight (P1), and the right-hand end goes slack (P2). ── */
     function ends(o) { return o.design === 'diff' ? [-o.la, o.lb] : o.design === 'add' ? [o.la, o.lb] : [0, o.la]; }
     function band(o) {
         var r = { N: o.N }, al = o.al * D2R, E = Math.exp(o.f * al);
         r.E = E; r.Ft = o.Mk * 1000 / (o.D / 2) / o.N;
         r.P1 = r.Ft * E / (E - 1); r.P2 = r.Ft / (E - 1);
         r.pmax = 2 * r.P1 / (o.b * o.D); r.pmin = 2 * r.P2 / (o.b * o.D);
-        var x = ends(o), TR = o.cw ? r.P1 : r.P2, TL = o.cw ? r.P2 : r.P1;
+        var x = ends(o), TR = o.cw ? r.P2 : r.P1, TL = o.cw ? r.P1 : r.P2;
         r.xL = x[0]; r.xR = x[1]; r.F = (TR * x[1] + TL * x[0]) / o.L;
         r.S = al * o.D / 2 * o.b; r.S2 = PI * o.D * o.b; r.v = o.w * o.D / 2000; r.Rout = o.D / 2;
         r.Mp = o.Mk / o.N; r.locks = !(r.F > 0);
+        if (!(Math.abs(x[0]) + Math.abs(x[1]) > 0)) { r.err = 'A band end has to meet the lever away from its pivot.'; }
         r.pAt = function (deg) { return r.pmin * Math.exp(o.f * deg * D2R); };
         return r;
     }
@@ -245,34 +260,49 @@
         b.Th2A = Math.round(Math.max(o.D / 20, 2)); b.Th2 = fin(o.Th2) ? o.Th2 : b.Th2A;
         b.S1 = 2 * PI * R * R + (PI * o.D + PI * (o.D - 2 * b.Th1)) * (o.b + b.Th2);
         b.V = PI * R * R * b.Th2 + PI * (R * R - Math.pow(R - b.Th1, 2)) * o.b;
-        b.S1 *= o.N; b.V *= o.N; b.m = o.rho * b.V * 1e-9; b.wall = b.Th1;
+        b.S1 *= o.N; b.V *= o.N; b.m = o.rho * b.V * 1e-9; b.wall = b.deep = b.Th1;
+        if (!(b.Th1 < R)) { b.err = 'The rim of the drum has to be thinner than the radius of the drum.'; }
         return b;
     }
 
     /* ── Heating ──
        One application: all the heat goes into the metal part. The whole part warms by Eh ÷ (c m); its rubbing face warms
-       more, by the heat flowing into a thick body through the swept area under a heat flux that falls in a straight line
-       from q1 to q2 over the time (the exact solution for a body deep enough for the time).
+       more, by the heat flowing into the metal behind it through the swept area under a heat flux that falls in a straight
+       line from q1 to q2 over the time (the exact solution for a wall of that depth with no heat leaving it on the way).
        Repeated applications: each adds Eh ÷ (c m), and between them the part cools by Newton's law with the heat transfer
        coefficient α = αR + αC fv, radiation and convection at the temperature rise, the convection raised by the air speed. */
     function alphaAt(dT, fv) { return lin(col(T.ALPHA, 0), col(T.ALPHA, 2), dT) + lin(col(T.ALPHA, 0), col(T.ALPHA, 1), dT) * fv; }
     function ventFactor(v) { return lin(col(T.VENT, 0), col(T.VENT, 1), v); }
-    function flash(q1, q2, t, rho, c, lam) {
-        /* surface temperature rise of a thick body; q in W/m², t in s. Returns the rise against time and its peak */
-        var k = 2 / Math.sqrt(PI * rho * c * lam);
-        function at(x) { return k * (q1 * Math.sqrt(x) - (q1 - q2) * 2 / 3 * Math.pow(x, 1.5) / t); }
-        var tp = q1 > q2 ? Math.min(t, q1 * t / (2 * (q1 - q2))) : t;
-        return { at: at, tPeak: tp, dT: at(tp) };
+    function flash(q1, q2, t, rho, c, lam, deep) {
+        /* surface temperature rise of a wall of depth deep (m), heated on its face, no heat through its back; q in W/m², t in s.
+           U is the rise for a steady flux of 1 W/m² and V its integral over the time: the thick body until the heat nears the back
+           (Fo up to 0.1), then the series for the wall. The falling flux follows by adding up its steps: θ = q1 U − (q1 − q2) V ÷ t */
+        var k = 2 / Math.sqrt(PI * rho * c * lam), a = lam / (rho * c);
+        function UV(x) {
+            var Fo = a * x / (deep * deep), s2 = 0, s4 = 0, n, e;
+            if (!(Fo > 0.1)) { return [k * Math.sqrt(x), k * 2 / 3 * Math.pow(x, 1.5)]; }
+            for (n = 1; n <= 12; n++) { e = Math.exp(-n * n * PI * PI * Fo); s2 += e / (n * n); s4 += e / (n * n * n * n); }
+            return [deep / lam * (Fo + 1 / 3 - 2 / (PI * PI) * s2), deep * deep * deep / (lam * a) * (Fo * Fo / 2 + Fo / 3 - 1 / 45 + 2 / Math.pow(PI, 4) * s4)];
+        }
+        function at(x) { var w = UV(x); return q1 * w[0] - (q1 - q2) * w[1] / t; }
+        /* the hottest moment: the highest of 200 steps, then narrowed in on */
+        var i, best = 200, top = at(t), v, lo, hi, m1, m2;
+        for (i = 1; i < 200; i++) { v = at(t * i / 200); if (v > top) { top = v; best = i; } }
+        lo = t * (best - 1) / 200; hi = Math.min(t, t * (best + 1) / 200);
+        for (i = 0; i < 60; i++) { m1 = lo + (hi - lo) / 3; m2 = hi - (hi - lo) / 3; if (at(m1) < at(m2)) { lo = m1; } else { hi = m2; } }
+        v = (lo + hi) / 2; if (at(t) >= at(v)) { v = t; }
+        return { at: at, tPeak: v, dT: at(v) };
     }
     function heat(o) {
         /* o: Eh (J), t (s), M (N·m), slip0, slip1 (rad/s), S2t swept area of all the rubbing faces of the part (mm²), St lining
-           area of all the pads or shoes (mm²), m (kg), S1 cooling surface (mm²), rho, c, lam, wall (mm), TA, vA (m/s), t1 pause (s) */
+           area of all the pads or shoes (mm²), m (kg), S1 cooling surface (mm²), rho, c, lam, wall (mm), deep the metal behind each face (mm), TA, vA (m/s), t1 pause (s) */
         var h = {};
         h.dT1 = o.Eh / (o.c * o.m);
         h.q1 = o.M * o.slip0 / (o.S2t * 1e-6); h.q2 = o.M * o.slip1 / (o.S2t * 1e-6);
         h.qm = o.Eh / (o.t * o.S2t);
-        var fl = flash(h.q1, h.q2, o.t, o.rho, o.c, o.lam);
-        h.dT2 = fl.dT; h.tPeak = fl.tPeak; h.flashAt = fl.at;
+        h.deep = (o.deep || o.wall) / 1000;
+        var fl = flash(h.q1, h.q2, o.t, o.rho, o.c, o.lam, h.deep);
+        h.dT2 = Math.max(fl.dT, h.dT1); h.tPeak = fl.tPeak; h.flashAt = fl.at;
         h.qAE = o.Eh / o.St;
         h.qA0 = o.M * o.slip0 / o.St;
         h.tb = Math.pow(o.wall / 1000, 2) / (5 * o.lam / (o.rho * o.c));
@@ -605,9 +635,9 @@
         P.poly([[X(0) - 8, yl + 14], [X(0) + 8, yl + 14], [X(0), yl + 5]], 'bc-fix');
         [X(xL), X(xR)].forEach(function (x) { P.circle(x, yl, 2.6, 'bc-pin'); });
         P.arrow(X(o.L), yl - 34, X(o.L), yl - 5); P.text(X(o.L) - 5, yl - 38, o.t.F, 'wd-dtxt cd-bg', 'end');
-        /* tight and slack ends: the drum drags the band toward the tight end */
+        /* tight and slack ends: the drum drags the band away from the tight end */
         var mA = [(X(xL) + pA[0]) / 2, (yl + pA[1]) / 2], mB = [(X(xR) + pB[0]) / 2, (yl + pB[1]) / 2];
-        P.text(mA[0] - 6, mA[1], o.cw ? o.t.P2 : o.t.P1, 'wd-dtxt cd-bg', 'end'); P.text(mB[0] + 6, mB[1], o.cw ? o.t.P1 : o.t.P2, 'wd-dtxt cd-bg', 'start');
+        P.text(mA[0] - 6, mA[1], o.cw ? o.t.P1 : o.t.P2, 'wd-dtxt cd-bg', 'end'); P.text(mB[0] + 6, mB[1], o.cw ? o.t.P2 : o.t.P1, 'wd-dtxt cd-bg', 'start');
         turn(P, cx, cy, R * sc * 0.45, o.cw ? -PI * 0.95 : -PI * 0.53, o.cw ? PI * 0.42 : -PI * 0.42);
         /* sizes along the lever, a row each below it; a short one has its text beside it */
         var rowsY = [yl + 26, yl + 46, yl + 66], dims = [], k = 0;
@@ -625,7 +655,7 @@
             var rightOk = !later.some(function (x) { return x > b + 1 && x < b + 8 + tw; });
             if (rightOk) { P.text(b + 5, y + 4, t, 'wd-dtxt cd-bg', 'start'); } else { P.text(a - 5, y + 4, t, 'wd-dtxt cd-bg', 'end'); }
         });
-        var xD = cx + R * sc + 26, tB2 = String(o.cw ? o.t.P1 : o.t.P2), bx1 = mB[0] + 6 + tB2.length * 6.6;
+        var xD = cx + R * sc + 26, tB2 = String(o.cw ? o.t.P2 : o.t.P1), bx1 = mB[0] + 6 + tB2.length * 6.6;
         [cy - R * sc, cy + R * sc].forEach(function (y) {
             var x0 = cx + R * sc * 0.45;
             if (y > mB[1] - 14 && y < mB[1] + 5) { x0 = Math.max(x0, bx1 + 4); }     /* clear of the tight or slack end's figure */

@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -535,7 +535,7 @@
                 <div class="accordion-body">
         <ul class="mb-0">
             <li>Speed: the screw turns ns = 60 v ÷ Ph for a travel speed v and lead Ph, and the motor ne = i ns.</li>
-            <li>Duty cycle: each step runs the motor from the speed at the end of the step before to a new speed in a time. The table's acceleration needs the force m a, its sliding friction μg m g cos β and its weight m g sin β on a slope β, so the axial force is the sum of these and the outside force. The motor torque adds the inertia of the moving mass, the screw and the gears, reflected to the motor, the preload drag torque and the friction of the screw bearings.</li>
+            <li>Duty cycle: each step runs the motor from the speed at the end of the step before to a new speed in a time. The table's acceleration needs the force m a, its sliding friction μg m g cos β and its weight m g sin β on a slope β, so the axial force is the sum of these and the outside force. A step that runs through standstill is split where the speed passes zero, so the friction acts against the travel in each part. The torque for the axial force is F Ph ÷ (2π η) while the screw drives the table and F Ph η′ ÷ (2π) while the table drives the screw. The motor torque adds the inertia of the screw and the gears, reflected to the motor, the preload drag torque and the friction of the screw bearings. The peak powers come from the torque and the speed at the ends of each part, apart for power given by the motor and power returned to it.</li>
             <li>Equivalent loads (ISO 3408-5): with a preloaded nut each half carries Fpr,op (1 + F ÷ (2^1.5 Fpr,op))^1.5 while the outside force F stays below the limit 2^1.5 Fpr, and the other half the difference. Fpr,op is the preload times the operating preload factor. Past the limit one half takes it all. For each direction Fm = (Σ q n Fa³ ÷ Σ q n)^⅓, weighted by the share of time q and the speed n, the sums over the whole cycle, so a step that carries nothing in that direction still counts its running time. A step that passes through standstill is split where the speed is zero, and the top speed of each step counts for the speed checks.</li>
             <li>Load ratings (ISO 3408-5): from the balls per turn, the ball diameter, the contact angle, the conformities and the lead angle, for each loaded turn, then Ca = Ci i^0.86 and C0a = k0 z1 i sin α Dw² cos φ, reduced for hardness under 654 HV and for the accuracy class. The ANSI B5.48 rating for a million inches of travel is shown alongside.</li>
             <li>Life: L = (Ca ÷ (fw Fm))³ × 10⁶ revolutions in one direction. For loads both ways the lives of the two directions combine as L = (L1^-10/9 + L2^-10/9)^-9/10. The reliability factor scales it for more than 90 % survival.</li>
@@ -605,7 +605,10 @@
 <dt>Efficiency</dt><dd><span class="eq"><span class="eq-one"><var>η</var> = <span class="eq-fr"><span>1 − <var>f</var> <span class="eq-fn">tan</span> <var>φ</var></span><span>1 + <var>f</var>/<span class="eq-fn">tan</span> <var>φ</var></span></span></span><span class="eq-one"><var>η</var>′ = <span class="eq-fr"><span>1 − <var>f</var>/<span class="eq-fn">tan</span> <var>φ</var></span><span>1 + <var>f</var> <span class="eq-fn">tan</span> <var>φ</var></span></span></span></span><span class="eq-note">Turning the screw, and driven back from the nut</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Lead angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>η</var>′</span></th><td>Efficiency driven back</td><td>–</td></tr></tbody></table></dd>
 <dt>Drive torque and power</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>k</sub> = <span class="eq-fr"><span><var>F</var><sub>max</sub><var>P</var><sub>h</sub></span><span>2000π <var>η</var></span></span></span><span class="eq-one"><var>P</var> = <span class="eq-fr"><span><var>M</var><sub>k</sub> <var>n</var></span><span>9550</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>k</sub></span></th><td>Drive torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>max</sub></span></th><td>Largest axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Drive power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Screw speed</td><td>rpm</td></tr></tbody></table></dd>
 <dt>Preload drag torque</dt><dd><span class="eq"><var>T</var><sub>p0</sub> = 0.05<span class="eq-fn">tan</span><sup>−0.5</sup><var>φ</var><span class="eq-fr"><span><var>F</var><sub>pr</sub><var>P</var><sub>h</sub></span><span>2000π</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>p0</sub></span></th><td>Preload drag torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Lead angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>pr</sub></span></th><td>Preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr></tbody></table></dd>
-<dt>Duty cycle</dt><dd><span class="eq"><var>T</var> = <var>T</var><sub>acc</sub> + <var>T</var><sub>fr</sub> + <var>T</var><sub>mg</sub> + <span class="eq-fr"><span><var>F</var> <var>P</var><sub>h</sub></span><span>2000π <var>η</var> <var>i</var><sub>g</sub></span></span> + <var>T</var><sub>pr</sub> + <var>T</var><sub>br</sub></span><span class="eq-note">Acceleration of the screw, table and gears, friction and weight of the slide, the outside force, preload and bearings</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Motor torque of a step</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>acc</sub></span></th><td>Torque to accelerate</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>fr</sub></span></th><td>Torque for the friction of the slide</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>mg</sub></span></th><td>Torque for the weight on a slope</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Axial force of a step</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>g</sub></span></th><td>Gear ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>pr</sub></span></th><td>Preload torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>br</sub></span></th><td>Bearing torque</td><td>N m</td></tr></tbody></table></dd>
+<dt>Axial force in the duty cycle</dt><dd><span class="eq"><var>F</var> = <var>F</var><sub>e</sub> + <var>m</var> <var>a</var><sub>t</sub> + <var>m</var> <var>g</var> <span class="eq-fn">sin</span> <var>β</var> ± <var>μ</var><sub>g</sub> <var>m</var> <var>g</var> <span class="eq-fn">cos</span> <var>β</var></span><span class="eq-note">Friction against the travel. A step that runs through standstill is split where the speed passes zero.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Axial force of a step</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>e</sub></span></th><td>Outside force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Moving mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>t</sub></span></th><td>Acceleration of the table</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Slope of the travel</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>g</sub></span></th><td>Friction coefficient of the guides</td><td>–</td></tr></tbody></table></dd>
+<dt>Motor torque, screw driving</dt><dd><span class="eq"><var>T</var> = <var>T</var><sub>acc</sub> + <span class="eq-fr"><span><var>F</var> <var>P</var><sub>h</sub></span><span>2000π <var>η</var> <var>i</var><sub>g</sub></span></span> ± <span class="eq-fr"><span><var>T</var><sub>pr</sub> + <var>T</var><sub>br</sub></span><span><var>i</var><sub>g</sub></span></span></span><span class="eq-note"><span class="eq"><var>F</var></span> against the travel, drags against the turning</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Motor torque of a step</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>acc</sub></span></th><td>Torque to accelerate the screw and the gears</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Axial force of a step</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>g</sub></span></th><td>Gear ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>pr</sub></span></th><td>Preload torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>br</sub></span></th><td>Bearing torque</td><td>N m</td></tr></tbody></table></dd>
+<dt>Motor torque, driven back</dt><dd><span class="eq"><var>T</var> = <var>T</var><sub>acc</sub> + <span class="eq-fr"><span><var>F</var> <var>P</var><sub>h</sub> <var>η</var>′</span><span>2000π <var>i</var><sub>g</sub></span></span> ± <span class="eq-fr"><span><var>T</var><sub>pr</sub> + <var>T</var><sub>br</sub></span><span><var>i</var><sub>g</sub></span></span></span><span class="eq-note"><span class="eq"><var>F</var></span> with the travel, such as a mass going down</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Motor torque of a step</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>acc</sub></span></th><td>Torque to accelerate the screw and the gears</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Axial force of a step</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>η</var>′</span></th><td>Efficiency driven back</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>g</sub></span></th><td>Gear ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>pr</sub></span></th><td>Preload torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>br</sub></span></th><td>Bearing torque</td><td>N m</td></tr></tbody></table></dd>
+<dt>Motor power</dt><dd><span class="eq"><var>P</var><sub>m</sub> = <span class="eq-fr"><span><var>T</var> <var>n</var><sub>e</sub></span><span>9550</span></span></span><span class="eq-note">At both ends of every step. Above zero the motor gives it, below zero it is returned to the motor.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>m</sub></span></th><td>Motor power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Motor torque of a step</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>e</sub></span></th><td>Motor speed</td><td>rpm</td></tr></tbody></table></dd>
 </dl>
 <h3 class="h6 mt-4">Checks of the Shaft</h3>
 <dl class="eq-list">
@@ -666,11 +669,11 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="ballscrew.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="ballscrew.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Ball Screw. The calculation is in ballscrew.js (worked in mm, N, MPa, min⁻¹, s, kg, h), the drawings in
@@ -685,7 +688,7 @@ document.addEventListener('DOMContentLoaded', function () {
         u: 'si', spd: 'v', v: 800, ns: 2400, ne: 1500, ratio: 0.625,
         load: 'cycle', eq: { Fma1: 1374.1, nm1: 1273.47, Fma2: 888.3, nm2: 1273.47, Fmax: 1624.2, nmax: 2400 },
         rows: [[449.05, 600, 0.1], [1049.05, 1200, 2.5], [-350.95, 600, 0.1], [0, 0, 0.5], [-449.05, 1200, 0.2], [-49.05, 2400, 1.1], [350.95, 1200, 0.2], [0, 0, 0.2]],
-        cyc: { L: null, beta: 0, m: 100, Ia2: 0.0006, Ia1: 0.003, fs: 0.05, eta: null, Tbr: null,
+        cyc: { L: null, beta: 0, m: 100, Ia2: 0.0006, Ia1: 0.003, fs: 0.05, eta: null, etaR: null, Tbr: null,
             rows: [[750, 0.1, 0], [750, 2.5, 1000], [0, 0.1, 0], [0, 0.5, 0], [-1500, 0.2, 0], [-1500, 1.1, 0], [0, 0.2, 0], [0, 0.2, 0]] },
         fop: 0.6, nut: 2, Fpr: 1700,
         fw: 1.2, Lreq: 20000, lunit: 'h', rel: 0,
@@ -713,7 +716,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!s.rows.length) { s.rows = JSON.parse(JSON.stringify(d.rows)); }
         var c = s.cyc && typeof s.cyc === 'object' ? s.cyc : {};
         s.cyc = { L: opt(c.L, 1, 1e6), beta: inR(c.beta, -90, 90, 0), m: inR(c.m, 0, 1e7, d.cyc.m), Ia2: inR(c.Ia2, 0, 1e4, d.cyc.Ia2), Ia1: inR(c.Ia1, 0, 1e4, d.cyc.Ia1),
-            fs: inR(c.fs, 0, 2, d.cyc.fs), eta: opt(c.eta, 0.01, 1), Tbr: opt(c.Tbr, 0, 1e5),
+            fs: inR(c.fs, 0, 2, d.cyc.fs), eta: opt(c.eta, 0.01, 1), etaR: opt(c.etaR, 0, 1), Tbr: opt(c.Tbr, 0, 1e5),
             rows: (Array.isArray(c.rows) ? c.rows : []).slice(0, 20).map(function (r) { r = Array.isArray(r) ? r : []; return [inR(r[0], -1e5, 1e5, 0), inR(r[1], 0.001, 1e6, 1), inR(r[2], -1e8, 1e8, 0)]; }) };
         if (!s.cyc.rows.length) { s.cyc.rows = JSON.parse(JSON.stringify(d.cyc.rows)); }
         s.fop = inR(s.fop, 0.01, 1, d.fop); s.nut = oneOf(s.nut, [0, 1, 2], 2); s.Fpr = inR(s.Fpr, 0, 1e8, d.Fpr);
@@ -831,6 +834,7 @@ document.addEventListener('DOMContentLoaded', function () {
             + '<div class="calc-row wd-sub"><label for="cyIa2">Gear inertia, screw side and motor side<span class="calc-hint">' + esc(C.unit('inert')) + '</span></label><div class="cm-grid">' + cell('cyIa2', c.Ia2, 'Gear inertia on the screw side', imp() ? 6 : 6, 'inert') + cell('cyIa1', c.Ia1, 'Gear inertia on the motor side', 6, 'inert') + '</div></div>'
             + row('cyL', 'Full screw length', 'For the inertia of the screw', C.unit('len'))
             + row('cyEta', 'Efficiency for the drive torque', 'Of the screw', '')
+            + row('cyEtaR', 'Efficiency driven back', 'Of the screw', '')
             + row('cyTbr', 'Friction torque of the screw bearings', 'Estimated from the loads', C.unit('torque'))
             + '<h3 class="h6 mt-3">The steps of the cycle</h3>'
             + head('Each step from the speed before', ['Motor speed at the end, rpm', 'Time, s', 'Outside axial force, ' + fu], 'cm-3')
@@ -840,7 +844,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }).join('')
             + '<div class="calc-row d-print-none"><span class="small text-body-secondary">A speed below zero runs the other way</span><div>' + (c.rows.length < 20 ? '<button type="button" class="btn btn-outline-primary w-100" id="addStep">Add a step</button>' : '') + '</div></div>'
             + '<div class="calc-row"><span class="calc-label">From the cycle</span><span class="small" id="cyOut"></span></div>';
-        setVal('cyM', c.m, imp() ? 2 : 2, 'mass'); setVal('cyB', c.beta, 2); setVal('cyFs', c.fs, 4); setVal('cyL', c.L, imp() ? 3 : 1, 'len'); setVal('cyEta', c.eta, 3); setVal('cyTbr', c.Tbr, 4, 'torque');
+        setVal('cyM', c.m, imp() ? 2 : 2, 'mass'); setVal('cyB', c.beta, 2); setVal('cyFs', c.fs, 4); setVal('cyL', c.L, imp() ? 3 : 1, 'len'); setVal('cyEta', c.eta, 3); setVal('cyEtaR', c.etaR, 3); setVal('cyTbr', c.Tbr, 4, 'torque');
         bindNum($('cyM'), 0, 1e7, function (x) { S.cyc.m = x; }, 'mass');
         bindNum($('cyB'), -90, 90, function (x) { S.cyc.beta = x; });
         bindNum($('cyFs'), 0, 2, function (x) { S.cyc.fs = x; });
@@ -848,6 +852,7 @@ document.addEventListener('DOMContentLoaded', function () {
         bindNum($('cyIa1'), 0, 1e4, function (x) { S.cyc.Ia1 = x; }, 'inert');
         bindNum($('cyL'), 1, 1e6, function (x) { S.cyc.L = x; }, 'len', true);
         bindNum($('cyEta'), 0.01, 1, function (x) { S.cyc.eta = x; }, null, true);
+        bindNum($('cyEtaR'), 0, 1, function (x) { S.cyc.etaR = x; }, null, true);
         bindNum($('cyTbr'), 0, 1e5, function (x) { S.cyc.Tbr = x; }, 'torque', true);
         c.rows.forEach(function (r, i) {
             bindNum($('cN' + i), -1e5, 1e5, function (x) { S.cyc.rows[i][0] = x; });
@@ -1037,7 +1042,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return {
             spd: { mode: S.spd, v: S.v, ns: S.ns, ne: S.ne, ratio: S.ratio },
             load: { mode: S.load, fop: S.fop, eq: S.eq, rows: S.rows.map(function (r) { return { F: r[0], n: r[1], t: r[2] }; }),
-                cyc: { L: S.cyc.L, beta: S.cyc.beta, m: S.cyc.m, Ia2: S.cyc.Ia2, Ia1: S.cyc.Ia1, fs: S.cyc.fs, eta: S.cyc.eta, Tbr: S.cyc.Tbr,
+                cyc: { L: S.cyc.L, beta: S.cyc.beta, m: S.cyc.m, Ia2: S.cyc.Ia2, Ia1: S.cyc.Ia1, fs: S.cyc.fs, eta: S.cyc.eta, etaR: S.cyc.etaR, Tbr: S.cyc.Tbr,
                     rows: S.cyc.rows.map(function (r) { return { ne: r[0], dt: r[1], F: r[2] }; }) } },
             nut: { type: S.nut, Fpr: S.Fpr },
             life: { fw: S.fw, Lreq: S.Lreq, unit: S.lunit, rel: S.rel },
@@ -1184,16 +1189,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (S.load === 'cycle' && R.cyc) {
             var cy = R.cyc;
-            $('cyOut').textContent = 'Inertia at the motor ' + sigU('inert', cy.Iacc, 4) + ' · preload drag ' + tqTxt(cy.Tpr) + ' · cycle ' + num(cy.T, 2) + ' s · largest motor torque ' + tqTxt(cy.Tmax) + ', power ' + powTxt(cy.Pmax);
-            ph('cyL', cy.L, imp() ? 3 : 1, 'len'); ph('cyEta', cy.etaAuto, 2); ph('cyTbr', cy.TbrAuto, 4, 'torque');
-            $('cyEtaHint').textContent = 'Of the screw, for the torque';
+            $('cyOut').textContent = 'Inertia at the motor ' + sigU('inert', cy.Iacc, 4) + ' · preload drag ' + tqTxt(cy.Tpr) + ' · cycle ' + num(cy.T, 2) + ' s · largest motor torque ' + tqTxt(cy.Tmax) + ' · peak power given by the motor ' + powTxt(cy.Pmax) + ', returned to it ' + powTxt(cy.Pregen)
+                + ' · work of the motor ' + sigU('energy', cy.Wm, 4) + ', returned ' + sigU('energy', cy.Wr, 4);
+            ph('cyL', cy.L, imp() ? 3 : 1, 'len'); ph('cyEta', cy.etaAuto, 2); ph('cyEtaR', Math.max(0, cy.etaRAuto), 2); ph('cyTbr', cy.TbrAuto, 4, 'torque');
+            $('cyEtaHint').textContent = 'Of the screw, when it drives the table';
+            $('cyEtaRHint').textContent = 'When the table drives the screw. From the efficiency above unless given';
             $('cyTbrHint').textContent = 'Estimated from the loads';
             $('cyLHint').textContent = 'For the inertia of the screw, Ls + 10 d1';
             var vu = C.unit('mms');
-            $('cyTable').innerHTML = '<thead><tr>' + th('Step') + th('Motor', 'rpm') + th('Time', 's') + th('Screw', 'rpm') + th('Travel speed', vu) + th('Acceleration', C.unit('accel')) + th('Position', C.unit('len')) + th('Axial force', fu) + th('Motor torque', C.unit('torque')) + th('Power', C.unit('pow')) + '</tr></thead><tbody>'
-                + cy.rows.map(function (r, i) {
-                    return '<tr>' + td(i + 1) + td(num(r.ne0, 0) + ' → ' + num(r.ne1, 0)) + td(num(r.t0, 2) + ' → ' + num(r.t1, 2)) + td(num(r.ns0, 0) + ' → ' + num(r.ns1, 0)) + td(num(C.fromSI('mms', r.v1 * 1000), imp() ? 2 : 0))
-                        + td(num(C.fromSI('accel', r.a), 2)) + td(num(C.fromSI('len', r.s), imp() ? 2 : 0)) + td(num(C.fromSI('force', r.Fsum), 1)) + td(num(C.fromSI('torque', r.Tsum), 3)) + td(num(C.fromSI('pow', r.P), 3)) + '</tr>';
+            $('cyTable').innerHTML = '<thead><tr>' + th('Step') + th('Motor', 'rpm') + th('Time', 's') + th('Screw', 'rpm') + th('Travel speed', vu) + th('Acceleration', C.unit('accel')) + th('Position', C.unit('len')) + th('Axial force', fu) + th('Motor torque', C.unit('torque')) + th('Power', C.unit('pow')) + th('Work', C.unit('energy')) + '</tr></thead><tbody>'
+                + cy.rows.map(function (r) {
+                    return '<tr>' + td(r.step) + td(num(r.ne0, 0) + ' → ' + num(r.ne1, 0)) + td(num(r.t0, 2) + ' → ' + num(r.t1, 2)) + td(num(r.ns0, 0) + ' → ' + num(r.ns1, 0)) + td(num(C.fromSI('mms', r.v1 * 1000), imp() ? 2 : 0))
+                        + td(num(C.fromSI('accel', r.a), 2)) + td(num(C.fromSI('len', r.s), imp() ? 2 : 0)) + td(num(C.fromSI('force', r.Fsum), 1)) + td(num(C.fromSI('torque', r.Tsum), 3)) + td(num(C.fromSI('pow', r.P0), 3) + ' → ' + num(C.fromSI('pow', r.P1), 3)) + td(num(C.fromSI('energy', r.W), 2)) + '</tr>';
                 }).join('') + '</tbody>';
         }
     }
@@ -1262,7 +1269,7 @@ document.addEventListener('DOMContentLoaded', function () {
             list.push({ series: [{ pts: stp(function (r) { return C.fromSI('accel', r.a); }), cls: 'pl-curve' }], name: 'Acceleration of the table', unit: C.unit('accel'), xName: 'Time (s)', xmax: Tc });
             list.push({ series: [{ pts: stp(function (r) { return F(r.Fsum); }), cls: 'pl-curve' }, { pts: stp(function (r) { return F(r.F); }), cls: 'bl-curveB' }], name: 'Axial force, and the outside force', unit: fu, xName: 'Time (s)', xmax: Tc });
             list.push({ series: [{ pts: stp(function (r) { return C.fromSI('torque', r.Tsum); }), cls: 'pl-curve' }], name: 'Motor torque', unit: C.unit('torque'), xName: 'Time (s)', xmax: Tc });
-            list.push({ series: [{ pts: lin(function (r) { return C.fromSI('pow', r.Tsum / 9550 * r.ne0); }, function (r) { return C.fromSI('pow', r.Tsum / 9550 * r.ne1); }), cls: 'pl-curve' }], name: 'Motor power', unit: C.unit('pow'), xName: 'Time (s)', xmax: Tc });
+            list.push({ series: [{ pts: lin(function (r) { return C.fromSI('pow', r.P0); }, function (r) { return C.fromSI('pow', r.P1); }), cls: 'pl-curve' }], name: 'Motor power', unit: C.unit('pow'), xName: 'Time (s)', xmax: Tc });
             notes.push('Duty cycle: motor speed solid, screw speed dashed. The axial force solid with the outside force dashed.');
         }
         /* rigidity and deflection along the travel */

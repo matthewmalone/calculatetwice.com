@@ -42,6 +42,15 @@
     function sigmaA(m) { return m.sA > 0 ? m.sA : m.type === 2 ? m.Rm / 2 : m.Re; }     /* allowable stress: yield, or half Rm for cast iron */
 
     /* ── Loads and service factors ── */
+    /* The smallest outside diameter of a hollow shaft for torsion: d^4 − bore^4 = k d, with k = 16 T Ka S ÷ (π τ Kf). The left side
+       grows faster than the right above the bore, so there is one root there, found by halving the interval round it */
+    function hollowDiameter(k, bore) {
+        var lo = bore, hi = Math.max(2 * bore, 2 * Math.pow(k, 1 / 3)), m, i;
+        while (Math.pow(hi, 4) - Math.pow(bore, 4) < k * hi) { hi *= 2; }
+        for (i = 0; i < 100; i++) { m = (lo + hi) / 2; if (Math.pow(m, 4) - Math.pow(bore, 4) < k * m) { lo = m; } else { hi = m; } }
+        return hi;
+    }
+
     function common(st) {
         var U = units(st.u), o = { U: U };
         o.T = U.si ? st.P * 30000 / (st.n * PI) : st.P * 30 * 550 / (st.n * PI);
@@ -57,16 +66,7 @@
         var tA = ms.tA, d0 = st.d0 || 0;
         var solid = Math.pow(16 * U.torque * o.T * o.Ka * st.sfT / (PI * U.milli * tA * o.Kf), 1 / 3), dmin = solid;
         if (d0 > 0) {
-            var t = U.torque * o.T, tauA = U.milli * tA / st.sfT, d = solid, dold, dfix = 16 * t * o.Ka / (PI * tauA * o.Kf), lo = d0, hi = 100000;
-            if (d <= d0) { d = 1.1 * d0; }
-            for (var i = 1; i <= 30; i++) {
-                dold = d; d = Math.pow(dfix / (1 - Math.pow(d0 / d, 4)), 1 / 3);
-                if (Math.abs(d - dold) <= d / 1000) { break; }
-                if (d < dold) { hi = dold; } else { lo = dold; }
-                if (d < lo) { d = lo; } if (d > hi) { d = hi; }
-                d = (d + dold) / 2;
-            }
-            dmin = Math.max(d, 0);
+            dmin = hollowDiameter(solid * solid * solid, d0);
         }
         o.dminRaw = dmin;
         o.dmin = roundTo(dmin + 5 / Math.pow(10, U.dDec), U.dDec - 1);
@@ -344,8 +344,9 @@
         h.sAs = own.sAs > 0 ? own.sAs : allowT(st.shaft.g, o.sAs, Tv, si); h.sAh = own.sAh > 0 ? own.sAh : allowT(st.hub.g, o.sAh, Tv, si);
         var comp = 1000 * d * ((Cs - h.nuS) / h.ES + (Ch + h.nuH) / h.EH);
         function at(x) {
+            /* the interference left after what assembly loses, or the gap of a loose fit as a negative one: heat has to close the gap first */
             var y = { eff: x.eff };
-            y.delta = x.eff + d * (Tv - U.Tref) * (h.aS - h.aH) / 1000;
+            y.delta = x.delta - o.u + d * (Tv - U.Tref) * (h.aS - h.aH) / 1000;
             y.p = y.delta > 0 ? y.delta / comp : 0;
             y.Ff = y.p * U.milli * (PI * o.mu * d * L);
             y.sfG = o.FS === 0 ? null : y.Ff / o.FS;

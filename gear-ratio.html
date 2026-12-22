@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -258,10 +258,10 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Gear Ratio: the split of a total ratio between stages, and a search for the numbers of teeth. Form handling in form-ui.js. */
@@ -315,7 +315,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (capped) { return; }
             if (k === n - 1) {
                 zp.forEach(function (p) {
-                    var c = p * tgt[k], g0 = Math.max(S.zgmin, Math.ceil(c * (1 - dv) - 1e-9)), g1 = Math.min(S.zgmax, Math.floor(c * (1 + dv) + 1e-9));
+                    var c = p * tgt[k], g0 = Math.max(S.zgmin, Math.ceil(c * (1 - dv) - 1e-9 * c)), g1 = Math.min(S.zgmax, Math.floor(c * (1 + dv) + 1e-9 * c));
                     if (g0 > g1) { return; }
                     var ideal = Math.min(g1, Math.max(g0, i * den * p / num)), dn = Math.floor(ideal), upw = dn + 1, gg;
                     /* outwards from the ideal on both sides, the nearer first, so the error only grows: each side stops once it is worse
@@ -342,8 +342,8 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             zp.forEach(function (p) {
                 if (capped) { return; }
-                var c = p * tgt[k], g0 = Math.max(S.zgmin, Math.ceil(c * (1 - dv))), g1 = Math.min(S.zgmax, Math.floor(c * (1 + dv))), gs = [];
-                for (var g = g0; g <= g1; g++) { gs.push(g); }
+                var c = p * tgt[k], g0 = Math.max(S.zgmin, Math.ceil(c * (1 - dv) - 1e-9 * c)), g1 = Math.min(S.zgmax, Math.floor(c * (1 + dv) + 1e-9 * c)), gs = [];
+                for (var g = g0; g <= g1; g++) { if (Math.abs(g / c - 1) <= dv + 1e-9) { gs.push(g); } }
                 gs.sort(function (a, b) { return Math.abs(a - c) - Math.abs(b - c); });       /* nearest the split first */
                 for (var j = 0; j < gs.length && !capped; j++) {
                     var rem = i * den * p / (num * gs[j]);                                      /* what the later stages must give */

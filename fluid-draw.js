@@ -86,7 +86,7 @@
     }
     /* ── a tank accelerating to the right. o: W, H, L, Ht (tank height), h0, r (from accel), t ── */
     function accel(o) {
-        var W = Math.max(280, o.W || 440), H = o.H || 260, P = new Pen(), r = o.r, Ht = Math.max(o.Ht || 0, r.hRear * 1.15, o.h0 * 1.6);
+        var W = Math.max(280, o.W || 440), H = o.H || 260, P = new Pen(), r = o.r, Ht = o.Ht > 0 ? o.Ht : Math.max(r.hRear * 1.15, o.h0 * 1.6);
         var sc = Math.min((W - 200) / o.L, (H - 56) / Ht), x0 = 132, yb = H - 30, xr = x0 + o.L * sc;
         /* the liquid: rear (left) high, front low */
         var yl = yb - r.hRear * sc, yr = yb - r.hFront * sc;
@@ -99,7 +99,7 @@
             P.text(xr + 33, yb - Ht * sc * 0.5 - 8, o.t.a, 'wd-dtxt cd-bg', 'middle');
             P.circle(x0, yb, 4, 'fl-cg'); P.text(x0 - 6, yb + 16, 'A', 'wd-dtxt', 'middle');
             /* on the left, nearest first: the level at rest, the rear level, the tank's height; under it, its length */
-            var lv = [[o.h0, o.t.h0], [r.hRear, o.t.hr], [o.Ht || Ht, o.t.Ht]].filter(function (q) { return q[1]; }).sort(function (p, q) { return p[0] - q[0]; });
+            var lv = [[o.h0, o.t.h0], [r.hRear, r.spill ? '' : o.t.hr], [o.Ht || Ht, o.t.Ht]].filter(function (q) { return q[1]; }).sort(function (p, q) { return p[0] - q[0]; });
             lv.forEach(function (q, i) { var x = x0 - 18 - i * 30, yy = yb - q[0] * sc; P.line(x0 - 2, yy, x - 4, yy, 'wd-ext'); P.dimVt(x, yb, yy, q[1]); });
             if (o.t.L) { P.dimH(x0, xr, yb + 22, o.t.L); }
             P.text(x0 + o.L * sc * 0.5, yb - o.h0 * sc - 6, o.t.al, 'wd-dtxt cd-bg', 'middle');
@@ -108,7 +108,7 @@
     }
     /* ── a round tank turning. o: W, H, D, Ht, h0, r (from rotate), rr (radius for results), t ── */
     function rotate(o) {
-        var W = Math.max(280, o.W || 440), H = o.H || 280, P = new Pen(), r = o.r, R = o.D / 2, Ht = Math.max(o.Ht || 0, r.hWall * 1.15, o.h0 * 1.6);
+        var W = Math.max(280, o.W || 440), H = o.H || 280, P = new Pen(), r = o.r, R = o.D / 2, Ht = o.Ht > 0 ? o.Ht : Math.max(r.hWall * 1.15, o.h0 * 1.6);
         var sc = Math.min((W - 190) / o.D, (H - 56) / Ht), cx = W / 2, yb = H - 30, pts = [], k;
         for (k = 0; k <= 60; k++) { var x = -R + 2 * R * k / 60; pts.push([cx + x * sc, yb - r.z(Math.abs(x)) * sc]); }
         P.poly([[cx - R * sc, yb]].concat(pts).concat([[cx + R * sc, yb]]), 'fl-water');

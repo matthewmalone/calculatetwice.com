@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -241,13 +241,13 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="formulas-data.js?v=f1a02a9456"></script>
-<script src="formulas-engine.js?v=f1a02a9456"></script>
-<script src="formulas-draw.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="formulas-data.js?v=0f0977ae82"></script>
+<script src="formulas-engine.js?v=0f0977ae82"></script>
+<script src="formulas-draw.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 var FG = 'drive', FSLUG = 'hoist-and-conveyor-power', FONLY = 'hoist';
 document.addEventListener('DOMContentLoaded', function () {
@@ -270,13 +270,18 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!S.vals || typeof S.vals !== 'object') { S.vals = {}; }
     function cur() { return LIST[S.f]; }
     function vals() {
-        var fm = cur(), x = S.vals[fm.id];
-        if (!Array.isArray(x) || x.length !== fm.vars.length || x.some(function (v, i) { return !fin(v) || v < fm.vars[i].lo || v > fm.vars[i].hi; })) { x = S.vals[fm.id] = defs(fm); }
+        var fm = cur(), x = S.vals[fm.id], d;
+        if (!Array.isArray(x) || x.length !== fm.vars.length) { return (S.vals[fm.id] = defs(fm)); }
+        /* only a given value that is missing or out of its range goes back to its default. The value worked out is not an input, so its
+           size never touches the others */
+        fm.vars.forEach(function (v, i) { if (!fin(x[i]) || (i !== S.sv && (x[i] < v.lo || x[i] > v.hi))) { d = d || defs(fm); x[i] = d[i]; } });
         return x;
     }
+    /* another variable is to be worked out: the one worked out until now becomes an input, brought within its range */
+    function solveFor(i) { var fm = cur(), x = vals(), v = fm.vars[S.sv]; x[S.sv] = Math.min(v.hi, Math.max(v.lo, x[S.sv])); S.sv = i; fixIdx(); }
     function fixIdx() { var n = cur().vars.length; if (!(S.sv >= 0 && S.sv < n)) { S.sv = 0; } if (!(S.cv >= 0 && S.cv < n) || S.cv === S.sv) { S.cv = S.sv === 0 ? 1 : 0; } }
-    fixIdx(); vals(); C.units = S.u; C.save(KEY, S);
-    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-5) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))), t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/0+$/, '').replace(/\.$/, '') : t; }
+    fixIdx(); vals(); fixIdx(); C.units = S.u; C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } if (a >= 1e9 || a < 1e-5) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))), t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/0+$/, '').replace(/\.$/, '') : t; }
     function unit(k) { return k ? C.unit(k) : ''; }
     function dsp(k, v) { return k ? C.fromSI(k, v) : v; }
     function show(k, v, n) { var u = unit(k); return sig(dsp(k, v), n || 5) + (u ? (u === '°' ? '' : NB) + u : ''); }
@@ -299,12 +304,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (TOG) {
         $('fRow').hidden = true; $('condRow').hidden = false; $('eqRow').hidden = false;
         $('condGrp').innerHTML = LIST.map(function (fm, i) { return '<input type="radio" class="btn-check" name="cond" id="cond' + i + '" value="' + i + '" autocomplete="off"><label class="btn btn-outline-secondary" for="cond' + i + '">' + esc(fm.cond) + '</label>'; }).join('');
-        LIST.forEach(function (fm, i) { $('cond' + i).addEventListener('change', function () { if (this.checked) { S.f = i; fixIdx(); vals(); build(); changed(); } }); });
+        LIST.forEach(function (fm, i) { $('cond' + i).addEventListener('change', function () { if (this.checked) { var k = S.sv; solveFor(0); S.f = i; S.sv = k; fixIdx(); vals(); build(); changed(); } }); });
     }
     $('unitSI').checked = S.u === 'si'; $('unitImp').checked = S.u === 'imp';
     [['unitSI', 'si'], ['unitImp', 'imp']].forEach(function (p) { $(p[0]).addEventListener('change', function () { if (this.checked) { S.u = p[1]; C.units = S.u; build(); changed(); } }); });
-    $('inF').addEventListener('change', function () { S.f = +this.value; S.sv = 0; S.cv = 1; fixIdx(); vals(); build(); changed(); });
-    $('inSolve').addEventListener('change', function () { S.sv = +this.value; fixIdx(); build(); changed(); });
+    $('inF').addEventListener('change', function () { solveFor(0); S.f = +this.value; S.sv = 0; S.cv = 1; fixIdx(); vals(); build(); changed(); });
+    $('inSolve').addEventListener('change', function () { solveFor(+this.value); build(); changed(); });
     $('inChart').addEventListener('change', function () { S.cv = +this.value; changed(); });
     var queued = false, X = null;
     function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
@@ -338,12 +343,12 @@ document.addEventListener('DOMContentLoaded', function () {
     C.shareButtons(shareLink);
     function lab(fm, x) { return function (sym) { for (var i = 0; i < fm.vars.length; i++) { if (fm.vars[i].s === sym) { return sym + ' ' + show(fm.vars[i].k, x[i], 3); } } return sym; }; }
     function render() {
-        var fm = cur(), x = vals(), i = S.sv, r = FM.solve(fm, x, i), ok = fin(r);
+        var fm = cur(), x = vals(), i = S.sv, r = FM.solve(fm, x, i), ok = fin(r), msg = FM.msg, why = FM.why, rts = FM.roots.slice();
         if (ok) { x[i] = r; }
         X = { fm: fm, x: x, ok: ok };
         var vr = fm.vars[i], el = $('vin' + i);
         if (el) { el.value = ok ? trim(dsp(vr.k, r)) : ''; }
-        var any = !ok && FM.why === 'indet', noFit = any ? 'Any value fits' : 'No value fits';
+        var any = !ok && why === 'indet', noFit = any ? 'Any value fits' : 'No value fits';
         if ($('vh' + i)) { $('vh' + i).textContent = ok ? 'Worked out' : noFit; }
         $('status').className = 'badge ' + (ok ? 'text-bg-primary' : any ? 'text-bg-warning' : 'text-bg-danger'); $('status').textContent = ok ? vr.n : noFit;
         $('placeName').textContent = vr.s + ' = ' + (ok ? show(vr.k, r, 5) : '–');
@@ -352,8 +357,9 @@ document.addEventListener('DOMContentLoaded', function () {
         (fm.ex || []).forEach(function (e) { F.push([e[1] + ', ' + e[0], ok ? show(e[2], e[3](x), 5) : '–', 'From the same values']); });
         fm.vars.forEach(function (v, j) { if (j !== i && F.length < 6) { F.push([v.n + ', ' + v.s, show(v.k, x[j], 5), 'Given']); } });
         $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('note').textContent = ok ? fm.n + ': ' + fm.eq + '.' : i === 0 ? 'These values give no ' + vr.n.toLowerCase() + '. ' + (fm.dom || 'Check that they fit together.') : any ? 'Every value of ' + vr.s + ' gives ' + fm.vars[0].s + ' = ' + show(fm.vars[0].k, x[0], 4) + ' with the other values, so ' + vr.s + ' cannot be found from them. Change one of them.' : 'No value of ' + vr.s + ' within its range gives ' + fm.vars[0].s + ' = ' + show(fm.vars[0].k, x[0], 4) + ' with the other values. Change one of them.';
+        $('note').textContent = ok ? fm.n + ': ' + fm.eq + '.' + (rts.length > 1 ? ' ' + (rts.length === 2 ? 'Two' : String(rts.length)) + ' values fit: ' + rts.map(function (q) { return show(vr.k, q, 5); }).join(' and ') + '. The one nearest the value before is shown.' : '') : i === 0 ? 'These values give no ' + vr.n.replace(/, signed$/, '').toLowerCase() + '. ' + (msg || fm.dom || 'Check that they fit together.') : any ? 'Every value of ' + vr.s + ' gives ' + fm.vars[0].s + ' = ' + show(fm.vars[0].k, x[0], 4) + ' with the other values, so ' + vr.s + ' cannot be found from them. Change one of them.' : 'No value of ' + vr.s + ' within its range gives ' + fm.vars[0].s + ' = ' + show(fm.vars[0].k, x[0], 4) + ' with the other values. ' + (msg || 'Change one of them.');
         var rows = fm.vars.map(function (v, j) { return [v.n + ', ' + v.s, j === i ? (ok ? show(v.k, r, 6) : '–') : show(v.k, x[j], 6), j === i ? 'Worked out' : 'Given']; });
+        rts.forEach(function (q) { if (ok && q !== r) { rows.push(['Also fits, ' + vr.s, show(vr.k, q, 6), 'From the same values']); } });
         (fm.ex || []).forEach(function (e) { rows.push([e[1] + ', ' + e[0], ok ? show(e[2], e[3](x), 6) : '–', 'From the same values']); });
         $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
         $('barPlace').textContent = vr.s; $('barValue').textContent = ok ? show(vr.k, r, 5) : noFit;

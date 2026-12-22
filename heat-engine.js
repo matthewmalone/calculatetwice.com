@@ -4,17 +4,21 @@
     'use strict';
     var D = window.HEAT_DATA, H = window.HEAT = window.HEAT || {};
     H.D = D;
-    /* sensible heat Q = m c ΔT, solved for whichever of Q, m and ΔT is asked for */
+    /* sensible heat Q = m c ΔT, solved for whichever of Q, m and ΔT is asked for. A mass needs a heat and a change of temperature of
+       the same sign, neither nothing: why says 'any' when both are nothing (every mass fits) and 'none' when no mass does */
     H.sensible = function (o) {
-        var r = { m: o.m, dT: o.dT, Q: o.Q, c: o.c };
-        if (o.solve === 'm') { r.m = o.Q / (o.c * o.dT); }
+        var r = { m: o.m, dT: o.dT, Q: o.Q, c: o.c, why: '' };
+        if (o.solve === 'm') {
+            r.why = o.Q === 0 && o.dT === 0 ? 'any' : o.Q * o.dT > 0 ? '' : 'none';
+            r.m = r.why ? NaN : o.Q / (o.c * o.dT);
+        }
         else if (o.solve === 'dT') { r.dT = o.Q / (o.c * o.m); }
         else { r.Q = o.m * o.c * o.dT; }
-        r.t = o.P > 0 ? Math.abs(r.Q) / o.P : NaN;
+        r.t = o.P > 0 && !r.why ? Math.abs(r.Q) / o.P : NaN;
         return r;
     };
-    /* latent heat of melting and boiling (J/kg) for a mass */
-    H.latent = function (m, Lm, Lb) { return { melt: m * Lm, boil: m * Lb, both: m * (Lm + Lb) }; };
+    /* latent heat of melting and boiling (J/kg) for a mass. One that is not known (null) leaves its own heat and the total unknown */
+    H.latent = function (m, Lm, Lb) { function k(L) { return typeof L === 'number' && isFinite(L) ? L : NaN; } return { melt: m * k(Lm), boil: m * k(Lb), both: m * (k(Lm) + k(Lb)) }; };
     /* heat set free by burning a mass of fuel of heating value hv (J/kg) at an efficiency (share), and the fuel for a heat */
     H.fuel = function (m, hv, eta) { return { Q: m * hv * eta, mFor: function (Q) { return Q / (hv * eta); } }; };
 })();
@@ -25,42 +29,48 @@
     var R0 = H.R0 = 8314.46261815324;                 /* J/(kmol·K) */
     var EL = {};
     if (D && D.els) { D.els.forEach(function (e) { EL[e.sym] = e.A; }); }
-    /* "C2H5OH", "Ca(OH)2", "CuSO4·5H2O": molar mass (kg/kmol) and atoms in one molecule */
+    /* "C2H5OH", "Ca(OH)2", "CuSO4·5H2O" into its atoms: { M (kg/kmol), n (atoms in one molecule), el: { symbol: count } } or { err }.
+       Every page that reads a formula reads it here */
     H.formula = function (s) {
         s = String(s || '').replace(/\s+/g, '');
         if (!s) { return { err: 'Give a formula.' }; }
-        var parts = s.split(/[·*.]/), M = 0, atoms = 0, i;
+        var parts = s.split(/[·*.]/), o = { M: 0, n: 0, el: {} }, i;
         for (i = 0; i < parts.length; i++) {
-            var m = parts[i].match(/^(\d*)(.*)$/), mult = m[1] ? +m[1] : 1, r = group(m[2]);
-            if (r.err) { return r; }
-            if (!(mult > 0)) { return { err: 'A count in the formula must be 1 or more.' }; }
-            if (!(r.n > 0)) { return { err: 'Each part of the formula needs an element.' }; }
-            M += mult * r.M; atoms += mult * r.n;
+            var m = parts[i].match(/^(\d*)(.*)$/), mult = count(m[1]), r;
+            if (!m[2]) { return { err: 'There is a dot with nothing beside it in “' + s + '”.' }; }
+            if (!mult) { return { err: BADN }; }
+            r = group(m[2], s); if (r.err) { return r; }
+            Object.keys(r).forEach(function (k) { o.el[k] = (o.el[k] || 0) + mult * r[k]; });
         }
-        return { M: M, n: atoms };
+        Object.keys(o.el).forEach(function (k) { o.M += o.el[k] * EL[k]; o.n += o.el[k]; });
+        if (!(o.M > 0)) { return { err: '“' + s + '” has no atoms in it.' }; }
+        return o;
     };
-    function group(s) {
-        var stack = [{ M: 0, n: 0, open: '' }], k = 0, m;
+    /* a count: 1 when none is written, else a whole number from 1 to a million, or 0 for one that cannot be */
+    var BADN = 'A count in the formula must be a whole number from 1 to a million.';
+    function count(t) { if (!t) { return 1; } var n = +t; return n >= 1 && n <= 1e6 ? n : 0; }
+    function group(s, all) {
+        var stack = [{ el: {}, open: '' }], k = 0, m, c, n;
         while (k < s.length) {
-            var c = s[k];
-            if (c === '(' || c === '[') { stack.push({ M: 0, n: 0, open: c }); k++; continue; }
+            c = s[k];
+            if (c === '(' || c === '[') { stack.push({ el: {}, open: c }); k++; continue; }
             if (c === ')' || c === ']') {
                 /* a ) must close a ( and a ] a [; a group needs an element and any count after it must be 1 or more */
-                if (stack.length < 2 || stack[stack.length - 1].open !== (c === ')' ? '(' : '[')) { return { err: 'A bracket in the formula does not match.' }; }
-                m = s.slice(k + 1).match(/^\d*/); var mult = m[0] ? +m[0] : 1, g = stack.pop(), top = stack[stack.length - 1];
-                if (!(mult > 0)) { return { err: 'A count in the formula must be 1 or more.' }; }
-                if (!(g.n > 0)) { return { err: 'A bracket in the formula is empty.' }; }
-                top.M += g.M * mult; top.n += g.n * mult; k += 1 + m[0].length; continue;
+                if (stack.length < 2 || stack[stack.length - 1].open !== (c === ')' ? '(' : '[')) { return { err: 'A bracket in “' + all + '” does not match.' }; }
+                m = s.slice(k + 1).match(/^\d*/); n = count(m[0]);
+                var g = stack.pop().el, top = stack[stack.length - 1].el, ks = Object.keys(g);
+                if (!ks.length) { return { err: 'A bracket in “' + all + '” is empty.' }; }
+                if (!n) { return { err: BADN }; }
+                ks.forEach(function (q) { top[q] = (top[q] || 0) + g[q] * n; }); k += 1 + m[0].length; continue;
             }
             m = s.slice(k).match(/^([A-Z][a-z]?)(\d*)/);
-            if (!m) { return { err: 'The formula has “' + s.slice(k, k + 3) + '” where an element should be.' }; }
-            if (!(m[1] in EL)) { return { err: 'There is no element “' + m[1] + '”.' }; }
-            var cnt = m[2] ? +m[2] : 1, t2 = stack[stack.length - 1];
-            if (!(cnt > 0)) { return { err: 'A count in the formula must be 1 or more, as in ' + m[1] + '2.' }; }
-            t2.M += EL[m[1]] * cnt; t2.n += cnt; k += m[0].length;
+            if (!m) { return { err: 'The formula has “' + s.slice(k, k + 3) + '” where an element should be. Elements start with a capital, as in Cl or Na.' }; }
+            if (!(m[1] in EL)) { return { err: 'There is no element “' + m[1] + '”. Check the capitals: a second letter is small, as in Cl.' }; }
+            n = count(m[2]); if (!n) { return { err: BADN }; }
+            var e = stack[stack.length - 1].el; e[m[1]] = (e[m[1]] || 0) + n; k += m[0].length;
         }
-        if (stack.length !== 1) { return { err: 'A bracket in the formula does not match.' }; }
-        return stack[0];
+        if (stack.length !== 1) { return { err: 'A bracket in “' + all + '” does not match.' }; }
+        return stack[0].el;
     }
     /* ratio of specific heats estimated from the atoms in a molecule: one 5/3, two 7/5, more 4/3 */
     H.kappaFromAtoms = function (n) { return n <= 1 ? 5 / 3 : n === 2 ? 7 / 5 : 4 / 3; };
@@ -152,8 +162,14 @@
         if (cf === 'own') { o.h = c.h; return o; }
         var kind = (H.CONV.filter(function (x) { return x[0] === cf; })[0] || [])[1];
         if (!kind) { return { err: 'Unknown flow.' }; }
+        /* a passage that is closed carries no flow, so it has no film: that is not a perfect contact */
+        if (cf === 'annulus' && !(c.inner ? c.d2 > c.d1 * (1 + 1e-9) : c.d1 > c.d2 * (1 + 1e-9))) { return { err: 'the annular gap is closed. On this side the other diameter has to be ' + (c.inner ? 'larger' : 'smaller') + ' than that of the wall.' }; }
+        if (cf === 'bank' && !(c.ST > c.D * (1 + 1e-9))) { return { err: 'the tubes across the flow touch or overlap. The pitch ST has to be more than the tube diameter.' }; }
+        if (cf === 'bank' && c.arr !== 'B' && !(c.SL > c.D * (1 + 1e-9))) { return { err: 'the tubes along the flow touch or overlap. The pitch SL has to be more than the tube diameter.' }; }
+        if (cf === 'bank' && c.arr === 'B' && !(Math.sqrt(c.SL * c.SL + c.ST * c.ST / 4) > c.D * (1 + 1e-9) && 2 * c.SL > c.D * (1 + 1e-9))) { return { err: 'the staggered tubes touch or overlap. Raise the pitch SL or ST.' }; }
+        if (cf === 'duct' && !(c.P * c.P >= 4 * PI * c.Ac * (1 - 1e-9))) { return { err: 'the wetted perimeter is too short to go round the flow area. A circle has the shortest, 2 √(π A).' }; }
         var bulk = kind === 'in' || cf === 'bank', pr = bulk ? H.fluid(c.f, c.T, c.p) : film(c.f, c.T, c.Ts, c.p), ps = H.fluid(c.f, c.Ts, c.p);
-        if (!pr || !(pr.rho > 0) || !(pr.k > 0) || !(pr.nu > 0)) { return { err: 'No properties for this fluid at this temperature.' }; }
+        if (!pr || !(pr.rho > 0) || !(pr.k > 0) || !(pr.nu > 0)) { return { err: 'no properties for this fluid at this temperature.' }; }
         o.props = pr; o.Pr = pr.Pr; o.Tdef = bulk ? c.T : (c.T + c.Ts) / 2;
         var Nu, Lc, Re = NaN, Ra = NaN, visc = pr.type === 'L' && ps && ps.mu > 0 ? pr.mu / ps.mu : 1;
         if (kind === 'in') {
@@ -241,9 +257,11 @@
         }
         for (it = 0; it < 200; it++) {
             s1 = side(W.side1, W.T1, Ts1, A1); s2 = side(W.side2, W.T2, Ts2, A2);
-            if (s1.cv.err || s2.cv.err) { return { err: s1.cv.err || s2.cv.err }; }
+            if (s1.cv.err || s2.cv.err) { return { err: s1.cv.err ? 'Inside, ' + s1.cv.err : 'Outside, ' + s2.cv.err }; }
             /* radiation to its own surroundings is added as a parallel path to the medium; with surroundings at the medium temperature it simply adds to h */
             R1 = s1.hc === Infinity ? 0 : 1 / ((s1.hc + s1.hr) * A1); R2 = s2.hc === Infinity ? 0 : 1 / ((s2.hc + s2.hr) * A2);
+            /* still air with no temperature difference has no flow of its own: no heat, but no vacuum either */
+            if (!isFinite(R1) && W.side1.conv.conf !== 'vacuum') { R1 = 1e30; } if (!isFinite(R2) && W.side2.conv.conf !== 'vacuum') { R2 = 1e30; }
             if (!isFinite(R1) || !isFinite(R2)) { return { err: 'No heat can pass: one side is in a vacuum with no radiation.', vac: true }; }
             Q = (s1.Te - s2.Te) / (R1 + Rw + R2);
             var n1 = s1.Te - Q * R1, n2 = s2.Te + Q * R2;
@@ -266,9 +284,9 @@
     /* temperature at distance x (m) along a pipe: inlet T1, surroundings T2, flow mdot (kg/s), cp, heat transfer per metre UL (W/(m·K)) */
     H.pipeAt = function (T1, T2, mdot, cp, UL, x) { return T2 + (T1 - T2) * Math.exp(-UL * x / (mdot * cp)); };
     /* length at which the fluid reaches T */
-    H.pipeLength = function (T1, T2, mdot, cp, UL, T) { var r = (T - T2) / (T1 - T2); return r > 0 && r <= 1 ? -mdot * cp / UL * Math.log(r) : NaN; };
+    H.pipeLength = function (T1, T2, mdot, cp, UL, T) { if (T === T1) { return 0; } var r = (T - T2) / (T1 - T2); return r > 0 && r <= 1 ? -mdot * cp / UL * Math.log(r) : NaN; };
     /* time for a mass m of specific heat cp, behind a wall of overall coefficient U over area A, to go from Ts to Te with surroundings at T2 */
-    H.coolTime = function (Ts, Te, T2, m, cp, U, A) { var r = (Ts - T2) / (Te - T2); return r >= 1 ? m * cp * Math.log(r) / (U * A) : NaN; };
+    H.coolTime = function (Ts, Te, T2, m, cp, U, A) { if (Te === Ts) { return 0; } var r = (Ts - T2) / (Te - T2); return r >= 1 ? m * cp * Math.log(r) / (U * A) : NaN; };
     H.coolAt = function (Ts, T2, m, cp, U, A, t) { return T2 + (Ts - T2) * Math.exp(-U * A * t / (m * cp)); };
 })();
 /* Part 5, heat exchangers by the effectiveness–NTU method, with the LMTD and its correction factor. */
@@ -360,8 +378,10 @@
         else { rs = [1 / (R.e1 * R.A1) + (1 / R.e3 - 1) / R.Ax, 1 / (R.e4 * R.Ax) + (1 / R.e5 - 1) / R.Ay, 1 / (R.e6 * R.Ay) + (1 / R.e2 - 1) / R.A2]; }
         var sum = rs.reduce(function (s, x) { return s + x; }, 0), b1 = Math.pow(a1, 4), b2 = Math.pow(a2, 4), Q = SIG * (b1 - b2) / sum, acc = 0, sh = [];
         for (var i = 0; i < rs.length - 1; i++) { acc += rs[i]; sh.push(Math.pow(Math.max(b1 - Q * acc / SIG, 0), 0.25) - 273.15); }
-        var dT = R.T1 - R.T2, q1 = Q / R.A1, q2 = R.task === 'A' ? -q1 : -Q / R.A2;
-        return { Q: Q, q1: q1, q2: q2, rs: rs, Rsum: sum, shields: sh, hr1: dT !== 0 ? Math.abs(q1 / dT) : NaN, hr2: dT !== 0 ? Math.abs(q2 / dT) : NaN };
+        var q1 = Q / R.A1, q2 = R.task === 'A' ? -q1 : -Q / R.A2;
+        /* the coefficient Q ÷ (T1 − T2), with T1⁴ − T2⁴ = (T1 − T2)(T1 + T2)(T1² + T2²), so it goes to 4 σ T³ ÷ ΣR as they meet */
+        var hr = SIG * (a1 + a2) * (a1 * a1 + a2 * a2) / sum;
+        return { Q: Q, q1: q1, q2: q2, rs: rs, Rsum: sum, shields: sh, hr1: hr / R.A1, hr2: hr / (R.task === 'A' ? R.A1 : R.A2) };
     };
     /* the equivalent temperature of the sky for a body outdoors, from the air temperature (°C) */
     H.skyT = function (Ta, how) { return how === 'm6' ? Ta - 6 : how === 'm12' ? Ta - 12 : how === 'sw' ? 0.0552 * Math.pow(Math.max(Ta + 273.15, 0), 1.5) - 273.15 : how === 'space' ? -270 : Ta; };

@@ -416,6 +416,10 @@
         });
     }
     C.stale = function () { return stale; };
+    /* whether a box holds a number, apart from whether that number is allowed. mark() flags a box for a value out of its range and
+       keeps the flag of an empty or unreadable box, whatever else on the page changes */
+    C.readable = function (el) { return el.value.trim() !== '' && isFinite(parseFloat(el.value)); };
+    C.mark = function (el, bad) { el.classList.toggle('is-invalid', !!bad || !C.readable(el)); };
 
     window.addEventListener('load', function () {
         setTimeout(function () {

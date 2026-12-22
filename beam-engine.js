@@ -1,6 +1,6 @@
 /* beam-engine.js – a straight beam of one section on up to six fields: each end free, simply supported or fixed, with
    simple supports between the fields; a spread load on each field, point forces and moments, and its own weight. Solved
-   as an Euler–Bernoulli beam by the stiffness method, exactly: the bending moment, shear force, slope and deflection at
+   as an Euler–Bernoulli beam from the moments at its supports, exactly: the bending moment, shear force, slope and deflection at
    any point, the support reactions and the extremes. The section comes from its sizes (solid and hollow shapes) or from
    the tables of standard steel profiles; the materials table gives the density, modulus and allowed bending stress.
    Everything in SI: mm, N, N/mm, N·m (moments), MPa, kg/m³. A force acting down and a clockwise moment are positive; a
@@ -69,6 +69,8 @@
         default: return null;
         }
         m = { A: A, I: I, W: I / e, e: e };
+        if (id === 'leq') { m.free = freeAngle(a, a, b, b, I, I, m.W); }
+        if (id === 'lun') { m.free = freeAngle(a, b, c, d, I, 0, m.W); }
         return m;
     }
     /* sizes that make a section: all positive, the inner parts inside the outer */
@@ -118,31 +120,52 @@
         { id: 'HM', table: 'GB_HM', name: 'H section, medium flange (HM)', std: 'GB/T 11263', axes: true, rho: 7850, E: 206000, fb: 140, lmax: true },
         { id: 'HN', table: 'GB_HN', name: 'H section, narrow flange (HN)', std: 'GB/T 11263', axes: true, rho: 7850, E: 206000, fb: 140, lmax: true }
     ];
+    var ANGLES = ['L', 'LU', 'LE', 'LN', 'EA', 'UA', 'GLE', 'GLU'];
     function family(id) { return FAMILIES.filter(function (f) { return f.id === id; })[0] || null; }
     function sizes(id) { var f = family(id); return f ? T.profiles[f.table].map(function (r) { return r[0]; }) : []; }
-    /* the longest free end, a rule of thumb for lateral buckling of an I or channel: h ÷ (0.16 (A ÷ (h b))^0.1) with
-       h = 2 Ix ÷ Wx and b = 2 Iy ÷ Wy */
-    function lmaxOf(r) { var h = 2 * r[2] / r[3], b = 2 * r[4] / r[5]; return h / (0.16 * Math.pow(r[1] / (h * b), 0.1)); }
+    /* the height and width of a profile: from its row where the table has them, otherwise h = 2 Ix ÷ Wx, and b = 2 Iy ÷ Wy for a section
+       that is the same both sides. A channel is not (Wy is to its toes), so its width is the one worked back for the drawing */
+    function sizeOf(id, i) {
+        var r = T.profiles[family(id).table][i], dm = r[6];
+        if (dm && dm.length >= 4) { return [dm[1], dm[0]]; }
+        var g = ROLLED[id] && ROLLED[id][0] === 'C' ? drawOf(id, i) : null;
+        return [2 * r[2] / r[3], g ? g.dims[0] : r[4] !== null ? 2 * r[4] / r[5] : 0];
+    }
+    /* the longest free end, a rule of thumb for lateral buckling of an I or channel: h ÷ (0.16 (A ÷ (h b))^0.1) */
+    function lmaxOf(A, h, b) { return h / (0.16 * Math.pow(A / (h * b), 0.1)); }
+    /* ── An angle free to move sideways ──
+       An angle with a leg level is not symmetrical about the plane of the load, so it also bends sideways. With no sideways moment
+       on it, its curvature in the plane of the load is that of I − Ixy² ÷ Iy, and the stress at a corner (x, y) from the centroid is
+       M (Iy y − Ixy x) ÷ (Ix Iy − Ixy²). Worked on the two legs with square corners and scaled to the tabled moments. Returns the
+       effective I (mm⁴) and W (mm³), and the sideways deflection as a share of the vertical one. B level leg, H upright leg, t and s
+       their thicknesses */
+    function freeAngle(B, H, t, s, Ix, Iy, Wx) {
+        var A1 = B * t, A2 = (H - t) * s, A = A1 + A2, cx = (A1 * B / 2 + A2 * s / 2) / A, cy = (A1 * t / 2 + A2 * (H + t) / 2) / A;
+        var jx = B * t * t * t / 12 + A1 * Math.pow(cy - t / 2, 2) + s * Math.pow(H - t, 3) / 12 + A2 * Math.pow((H + t) / 2 - cy, 2);
+        var jy = t * B * B * B / 12 + A1 * Math.pow(cx - B / 2, 2) + (H - t) * s * s * s / 12 + A2 * Math.pow(cx - s / 2, 2);
+        var jxy = A1 * (B / 2 - cx) * (t / 2 - cy) + A2 * (s / 2 - cx) * ((H + t) / 2 - cy), det = jx * jy - jxy * jxy, far = 0;
+        [[0, 0], [B, 0], [B, t], [s, t], [s, H], [0, H]].forEach(function (p) { far = Math.max(far, Math.abs(jy * (p[1] - cy) - jxy * (p[0] - cx))); });
+        var w0 = jx / Math.max(cy, H - cy);
+        return { I: (Ix || jx) * (1 - jxy * jxy / (jx * jy)), W: (Wx || w0) * det / far / w0, side: Math.abs(jxy) / jy * Math.sqrt((Ix || jx) / (Iy || jy) * jy / jx), Ixy: Math.abs(jxy) * Math.sqrt((Ix || jx) * (Iy || jy) / (jx * jy)) };
+    }
     function profile(id, i, weak) {
         var f = family(id), r = f && T.profiles[f.table][i];
         if (!r) { return null; }
-        var w = weak && f.axes && r[4] !== null;
-        return { name: r[0], A: r[1], I: w ? r[4] : r[2], W: w ? r[5] : r[3], Lmax: f.lmax && !w ? lmaxOf(r) : 0, h: 2 * r[2] / r[3], b: r[4] !== null ? 2 * r[4] / r[5] : 0 };
+        var w = weak && f.axes && r[4] !== null, hb = sizeOf(id, i), o = { name: r[0], A: r[1], I: w ? r[4] : r[2], W: w ? r[5] : r[3], Lmax: f.lmax && !w ? lmaxOf(r[1], hb[0], hb[1]) : 0, h: hb[0], b: hb[1] };
+        var g = ANGLES.indexOf(id) >= 0 ? drawOf(id, i) : null, d = g && g.dims;
+        if (g) { o.free = g.id === 'leq' ? freeAngle(d[0], d[0], d[1], d[1], r[2], r[2], r[3]) : w ? freeAngle(d[1], d[0], d[3], d[2], r[4], r[2], r[5]) : freeAngle(d[0], d[1], d[2], d[3], r[2], r[4], r[3]); }
+        return o;
     }
 
-    /* ── The beam ── */
-    function solveLin(K, f, n) {
-        var i, j, k, p, t, A = K.map(function (r, i) { return r.concat([f[i]]); }), big = 0;
-        for (i = 0; i < n; i++) { big = Math.max(big, Math.abs(A[i][i])); }
-        for (k = 0; k < n; k++) {
-            p = k;
-            for (i = k + 1; i < n; i++) { if (Math.abs(A[i][k]) > Math.abs(A[p][k])) { p = i; } }
-            if (Math.abs(A[p][k]) < big * 1e-11) { return null; }
-            t = A[k]; A[k] = A[p]; A[p] = t;
-            for (i = k + 1; i < n; i++) { t = A[i][k] / A[k][k]; if (t) { for (j = k; j <= n; j++) { A[i][j] -= t * A[k][j]; } } }
-        }
-        var x = new Array(n);
-        for (i = n - 1; i >= 0; i--) { t = A[i][n]; for (j = i + 1; j < n; j++) { t -= A[i][j] * x[j]; } x[i] = t / A[i][i]; }
+    /* ── The beam ──
+       The moments at the supports are the unknowns (the equation of three moments): the slope is the same on both sides of each support and
+       nil at a fixed end. Each span enters with its whole length whatever loads stand on it, so loads close together cannot spoil the
+       numbers. The parts beyond the outer supports are statically determinate. From the support moments the shear, moment, slope and
+       deflection follow exactly from load to load. */
+    function tridiag(eq) {                                             /* eq: [below, diagonal, above, right side] for each unknown */
+        var n = eq.length, i, t, x = new Array(n);
+        for (i = 1; i < n; i++) { t = eq[i][0] / eq[i - 1][1]; eq[i][1] -= t * eq[i - 1][2]; eq[i][3] -= t * eq[i - 1][3]; }
+        for (i = n - 1; i >= 0; i--) { x[i] = (eq[i][3] - (i < n - 1 ? eq[i][2] * x[i + 1] : 0)) / eq[i][1]; }
         return x;
     }
     /* st: ends [left, right] (1 free, 2 simple support, 3 fixed), L [field lengths], q [spread load on each field, N/mm,
@@ -153,10 +176,10 @@
         if (!nf || !(st.I > 0) || !(st.E > 0)) { return { error: 'size' }; }
         var bnd = [0];
         for (i = 0; i < nf; i++) { bnd.push(bnd[i] + L[i]); }
-        var Lt = bnd[nf], eps = Lt * 1e-9, EI = st.E * st.I;
+        var Lt = bnd[nf], eps = Math.min(Lt * 1e-9, Math.min.apply(null, L) * 1e-3), EI = st.E * st.I;
         var qsw = st.self ? st.A * st.rho * (st.g || 9.80665) * 1e-9 : 0;
         function fieldOf(x) { for (var f = 0; f < nf; f++) { if (x < bnd[f + 1] - eps) { return f; } } return nf - 1; }
-        /* nodes: the field ends, every force and every moment */
+        /* nodes: the field ends, every force and every moment, those closer than eps taken as one */
         var pts = bnd.slice();
         var Fs = (st.F || []).filter(function (p) { return p && p.F; }).map(function (p) { return { x: Math.max(0, Math.min(Lt, p.x)), F: p.F }; });
         var Ms = (st.M || []).filter(function (p) { return p && p.M; }).map(function (p) { return { x: Math.max(0, Math.min(Lt, p.x)), M: p.M * 1000 }; });
@@ -164,46 +187,99 @@
         pts.sort(function (a, b) { return a - b; });
         var xs = [];
         pts.forEach(function (x) { if (!xs.length || x - xs[xs.length - 1] > eps) { xs.push(x); } });
-        function node(x) { var b = 0; for (var n = 1; n < xs.length; n++) { if (Math.abs(xs[n] - x) < Math.abs(xs[b] - x)) { b = n; } } return b; }
-        var nn = xs.length, nd = 2 * nn, K = [], f = [];
-        for (i = 0; i < nd; i++) { K.push(new Array(nd).fill(0)); f.push(0); }
-        var els = [];
-        for (k = 0; k < nn - 1; k++) {
-            var h = xs[k + 1] - xs[k], fld = fieldOf((xs[k] + xs[k + 1]) / 2), q = (st.q[fld] || 0) + qsw, c = EI / (h * h * h);
-            var ke = [[12, 6 * h, -12, 6 * h], [6 * h, 4 * h * h, -6 * h, 2 * h * h], [-12, -6 * h, 12, -6 * h], [6 * h, 2 * h * h, -6 * h, 4 * h * h]];
-            var fe = [-q * h / 2, -q * h * h / 12, -q * h / 2, q * h * h / 12], dof = [2 * k, 2 * k + 1, 2 * k + 2, 2 * k + 3];
-            for (i = 0; i < 4; i++) { f[dof[i]] += fe[i]; for (j = 0; j < 4; j++) { K[dof[i]][dof[j]] += c * ke[i][j]; } }
-            els.push({ x0: xs[k], h: h, q: q, f: fld, ke: ke, c: c, fe: fe, dof: dof });
-        }
-        Fs.forEach(function (p) { f[2 * node(p.x)] -= p.F; });
-        Ms.forEach(function (p) { f[2 * node(p.x) + 1] -= p.M; });
-        /* supports: each inner field end; the ends as asked */
-        var fixed = [], sup = [];
+        var nn = xs.length;
+        function node(x) { var b = 0; for (var n = 1; n < nn; n++) { if (Math.abs(xs[n] - x) < Math.abs(xs[b] - x)) { b = n; } } return b; }
+        /* the force and the moment put on each node, added up */
+        var Fn = xs.map(function () { return 0; }), Mn = Fn.slice();
+        Fs.forEach(function (p) { Fn[node(p.x)] += p.F; }); Ms.forEach(function (p) { Mn[node(p.x)] += p.M; });
+        /* supports: each inner field end, and the ends as asked. One simple support alone, or none, lets the beam turn or fall */
+        var sup = [];
         if (st.ends[0] >= 2) { sup.push({ n: 0, fix: st.ends[0] === 3 }); }
         for (i = 1; i < nf; i++) { sup.push({ n: node(bnd[i]), fix: false }); }
         if (st.ends[1] >= 2) { sup.push({ n: nn - 1, fix: st.ends[1] === 3 }); }
-        sup.forEach(function (s) { fixed.push(2 * s.n); if (s.fix) { fixed.push(2 * s.n + 1); } });
-        var free = [];
-        for (i = 0; i < nd; i++) { if (fixed.indexOf(i) < 0) { free.push(i); } }
-        var Kr = free.map(function (a) { return free.map(function (b) { return K[a][b]; }); }), fr = free.map(function (a) { return f[a]; });
-        var dr = free.length ? solveLin(Kr, fr, free.length) : [];
-        if (!dr) { return { error: 'unstable' }; }
-        var d = new Array(nd).fill(0);
-        free.forEach(function (a, i) { d[a] = dr[i]; });
-        /* reactions, up and anticlockwise */
-        function reac(a) { var s = -f[a]; for (var b = 0; b < nd; b++) { s += K[a][b] * d[b]; } return s; }
-        /* each element: the forces on its left end */
-        els.forEach(function (e) {
-            var de = e.dof.map(function (a) { return d[a]; }), r = [0, 1].map(function (i) { var s = -e.fe[i]; for (var j = 0; j < 4; j++) { s += e.c * e.ke[i][j] * de[j]; } return s; });
-            e.V0 = r[0]; e.M0 = -r[1]; e.d = de;
+        var ns1 = sup.length - 1;
+        if (!sup.some(function (s) { return s.fix; }) && sup.length < 2) { return { error: 'unstable' }; }
+        /* the loads between two nodes, seen from the left one: the spread load q, forces and moments as [distance, size] */
+        function part(n0, n1) {
+            var o = { h: xs[n1] - xs[n0], q: 0, F: [], M: [], n0: n0, n1: n1 };
+            o.q = (st.q[fieldOf((xs[n0] + xs[n1]) / 2)] || 0) + qsw;
+            for (var n = n0 + 1; n < n1; n++) { if (Fn[n]) { o.F.push([xs[n] - xs[n0], Fn[n]]); } if (Mn[n]) { o.M.push([xs[n] - xs[n0], Mn[n]]); } }
+            return o;
+        }
+        var spans = [], over = [null, null], first = sup[0].n, last = sup[ns1].n;
+        for (i = 0; i < ns1; i++) { spans.push(part(sup[i].n, sup[i + 1].n)); }
+        if (first > 0) { over[0] = part(0, first); }
+        if (last < nn - 1) { over[1] = part(last, nn - 1); }
+        /* the moment an overhang brings to its support, sagging above zero, and the shear beside it */
+        var Mo0 = 0, Vo0 = 0, Mo1 = 0, Vo1 = 0;
+        if (over[0]) {
+            Mo0 = Mn[0] - Fn[0] * over[0].h - over[0].q * over[0].h * over[0].h / 2; Vo0 = -Fn[0] - over[0].q * over[0].h;
+            over[0].F.forEach(function (p) { Mo0 -= p[1] * (over[0].h - p[0]); Vo0 -= p[1]; }); over[0].M.forEach(function (p) { Mo0 += p[1]; });
+        }
+        if (over[1]) {
+            Mo1 = -Mn[nn - 1] - Fn[nn - 1] * over[1].h - over[1].q * over[1].h * over[1].h / 2; Vo1 = Fn[nn - 1] + over[1].q * over[1].h;
+            over[1].F.forEach(function (p) { Mo1 -= p[1] * p[0]; Vo1 += p[1]; }); over[1].M.forEach(function (p) { Mo1 -= p[1]; });
+        }
+        /* each span on its own: EI × the slope the loads give at its left end (al, falling) and at its right end (be, rising) */
+        spans.forEach(function (s) {
+            var h = s.h; s.al = s.be = s.q * h * h * h / 24; s.V = s.q * h / 2;
+            s.F.forEach(function (p) { var a = p[0], b = h - a; s.al += p[1] * b * (h - b) * (h + b) / (6 * h); s.be += p[1] * a * (h - a) * (h + a) / (6 * h); s.V += p[1] * b / h; });
+            s.M.forEach(function (p) { var a = p[0]; s.al += p[1] * (2 * h * h - 6 * a * h + 3 * a * a) / (6 * h); s.be += p[1] * (h * h - 3 * a * a) / (6 * h); s.V -= p[1] / h; });
         });
+        /* the unknown at each support is the moment on its left side (at a fixed left end, in the beam beside the wall); on its right side a
+           moment put on the support itself is added */
+        var add = sup.map(function (s, i) { return s.fix && i === 0 && !over[0] ? 0 : Mn[s.n]; });
+        var eq = sup.map(function (s, i) {
+            var L0 = spans[i - 1], R0 = spans[i];
+            if (i === 0 && over[0]) { return [0, 1, 0, Mo0]; }
+            if (i === ns1 && over[1]) { return [0, 1, 0, Mo1 - add[i]]; }
+            if (!s.fix && i === 0) { return [0, 1, 0, 0]; }
+            if (!s.fix && i === ns1) { return [0, 1, 0, -add[i]]; }
+            var e = [0, 0, 0, 0];
+            if (L0) { e[0] = L0.h / 6; e[1] += L0.h / 3; e[3] -= L0.be + add[i - 1] * L0.h / 6; }
+            if (R0) { e[1] += R0.h / 3; e[2] = R0.h / 6; e[3] -= R0.al + add[i] * R0.h / 3; }
+            return e;
+        });
+        var X = tridiag(eq);
+        /* the start of every part: V and M just inside it, slope and deflection */
+        spans.forEach(function (s, i) { s.M0 = X[i] + add[i]; var Mh = X[i + 1]; s.V0 = (Mh - s.M0) / s.h + s.V; s.th0 = -(s.h * s.M0 / 3 + s.h * Mh / 6 + s.al) / EI; s.y0 = 0; s.th1 = (s.h * s.M0 / 6 + s.h * Mh / 3 + s.be) / EI; });
+        if (over[1]) { over[1].M0 = Mo1; over[1].V0 = Vo1; over[1].y0 = 0; over[1].th0 = spans.length ? spans[ns1 - 1].th1 : 0; }
+        if (over[0]) { over[0].M0 = Mn[0]; over[0].V0 = -Fn[0]; over[0].y0 = over[0].th0 = 0; }
+        var els = [];
+        function walk(p, keep) {                                       /* from node to node along a part, each piece starting where the last one ends */
+            var o = { V: p.V0, M: p.M0, th: p.th0, y: p.y0 };
+            for (var n = p.n0; n < p.n1; n++) {
+                if (n > p.n0) { o.V -= Fn[n]; o.M += Mn[n]; }
+                var h = xs[n + 1] - xs[n], e = { x0: xs[n], h: h, q: p.q, f: fieldOf((xs[n] + xs[n + 1]) / 2), V0: o.V, M0: o.M, th0: o.th, y0: o.y };
+                if (keep) { els.push(e); }
+                var z = inEl(e, h); o = { V: z.V, M: z.M * 1000, th: z.th, y: z.y };
+            }
+            return o;
+        }
+        if (over[0]) {                                                 /* a left overhang starts at its free end: set so that it meets its support level with the span */
+            var z0 = walk(over[0], false), th = spans.length ? spans[0].th0 : 0;
+            over[0].th0 = th - z0.th; over[0].y0 = -(z0.y + over[0].th0 * over[0].h); walk(over[0], true);
+        }
+        spans.forEach(function (s) { walk(s, true); });
+        if (over[1]) { walk(over[1], true); }
+        /* the reactions, up, from the shear on both sides of each support */
+        function Vend(p) { return p.V0 - p.q * p.h - p.F.reduce(function (a, q) { return a + q[1]; }, 0); }
+        sup.forEach(function (s, i) {
+            var Lp = i > 0 ? spans[i - 1] : over[0], Rp = i < ns1 ? spans[i] : over[1];
+            s.F = (Rp ? Rp.V0 : 0) - (Lp ? Vend(Lp) : 0) + Fn[s.n];
+            /* the moment a fixed end takes: a moment put on the wall itself counts; the sign as the bending moment in the beam there */
+            s.M = !s.fix ? 0 : s.n === 0 ? (Rp ? Rp.M0 : 0) - Mn[0] : (spans.length ? X[i] : Mo0) + Mn[s.n];
+        });
+        /* the balance of forces and of moments about the left end, against the size of the loads: no result unless both close */
+        var sF = 0, sM = 0, big = 0;
+        Fn.forEach(function (F, n) { sF -= F; sM -= F * xs[n]; big += Math.abs(F); }); Mn.forEach(function (M) { sM -= M; big += Math.abs(M) / Lt; });
+        L.forEach(function (l, i) { var w = ((st.q[i] || 0) + qsw) * l; sF -= w; sM -= w * (bnd[i] + l / 2); big += Math.abs(w); });
+        sup.forEach(function (s) { sF += s.F; sM += s.F * xs[s.n]; if (s.fix) { sM += s.n === 0 ? -s.M : s.M; } });
+        if (big > 0 && !(Math.abs(sF) <= 1e-6 * big && Math.abs(sM) <= 1e-6 * big * Lt)) { return { error: 'balance' }; }
         function inEl(e, t) {
-            var h = e.h, s = t / h, q = e.q, v1 = e.d[0], t1 = e.d[1], v2 = e.d[2], t2 = e.d[3];
-            var N = [1 - 3 * s * s + 2 * s * s * s, t * (1 - s) * (1 - s), 3 * s * s - 2 * s * s * s, t * (s * s - s)];
-            var dN = [(-6 * s + 6 * s * s) / h, 1 - 4 * s + 3 * s * s, (6 * s - 6 * s * s) / h, 3 * s * s - 2 * s];
-            var y = N[0] * v1 + N[1] * t1 + N[2] * v2 + N[3] * t2 - q * t * t * (h - t) * (h - t) / (24 * EI);
-            var th = dN[0] * v1 + dN[1] * t1 + dN[2] * v2 + dN[3] * t2 - q * t * (h - t) * (h - 2 * t) / (12 * EI);
-            return { x: e.x0 + t, M: (e.M0 + e.V0 * t - q * t * t / 2) / 1000, V: e.V0 - q * t, th: th, y: y };
+            var q = e.q;
+            return { x: e.x0 + t, M: (e.M0 + e.V0 * t - q * t * t / 2) / 1000, V: e.V0 - q * t,
+                th: e.th0 + (e.M0 * t + e.V0 * t * t / 2 - q * t * t * t / 6) / EI, y: e.y0 + e.th0 * t + (e.M0 * t * t / 2 + e.V0 * t * t * t / 6 - q * t * t * t * t / 24) / EI };
         }
         function out(o, e) {
             var fl = e.f;
@@ -256,11 +332,7 @@
         for (i = 0; i <= ns; i++) { rows.push(at(Lt * i / ns, 1)); }
         xs.forEach(function (x) { rows.push(at(x, -1)); rows.push(at(x, 1)); });
         rows.sort(function (a, b) { return a.x - b.x; });
-        var R = sup.map(function (s) {
-            /* the moment a fixed end takes, from the equilibrium of its node, so a moment put on the support itself counts; the sign as
-               the bending moment in the beam there */
-            return { x: xs[s.n], n: s.n, F: reac(2 * s.n), fix: s.fix, M: s.fix ? (s.n === 0 ? -reac(1) : reac(2 * s.n + 1)) / 1000 : 0 };
-        });
+        var R = sup.map(function (s) { return { x: xs[s.n], n: s.n, F: s.F, fix: s.fix, M: s.M / 1000 }; });
         var load = Fs.reduce(function (a, p) { return a + p.F; }, 0);
         L.forEach(function (l, i) { load += ((st.q[i] || 0) + qsw) * l; });
         return {

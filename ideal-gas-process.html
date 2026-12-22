@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -213,7 +213,7 @@
             <li>A compound's molar mass is the sum of the atomic masses in its formula. Its ratio κ is estimated from the atoms in a molecule: 5/3 for one, 7/5 for two and 4/3 for more. A mixture's molar mass follows from the mass shares, 1 ÷ M = Σ wi ÷ Mi, and its specific heats are the mass-weighted means, which give κ.</li>
             <li>Every change here is a polytropic one, p Vⁿ constant: n = 0 at constant pressure, n = 1 at constant temperature, n = κ with no heat exchanged (isentropic), and n → ∞ at constant volume.</li>
             <li>The work the gas does on its boundary is W = ∫ p dV = (p2 V2 − p1 V1) ÷ (1 − n), or p1 V1 ln(V2 ÷ V1) at constant temperature. The technical (flow) work is n W. The internal energy changes by m cv ΔT, the enthalpy by m cp ΔT, and the heat taken in is Q = ΔU + W. The entropy changes by m [cv ln(T2 ÷ T1) + R ln(V2 ÷ V1)].</li>
-            <li>Work done by the gas and heat taken in are positive. A compression has negative work. Over a closed cycle the net heat taken in equals the net work done.</li>
+            <li>Work done by the gas and heat taken in are positive. A compression has negative work. Over a closed cycle the net heat taken in equals the net work done. A cycle needs at least two changes, with the end within 0.01 % of the start and within a thousandth of the way the gas went. Only then is an efficiency given.</li>
             <li>The ideal gas law holds well for gases well above their critical temperature and well below their critical pressure. Near condensation, real gases depart from it.</li>
         </ul>
                 </div>
@@ -308,14 +308,14 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="heat-data.js?v=f1a02a9456"></script>
-<script src="heat-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
-<script src="heat-props.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="heat-data.js?v=0f0977ae82"></script>
+<script src="heat-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
+<script src="heat-props.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Ideal Gas. The formulas are in heat-engine.js (Pa, m³, K, kg, J), the gas properties in heat-props.js, the elements in
@@ -423,17 +423,22 @@ document.addEventListener('DOMContentLoaded', function () {
         X = { g: g, states: states, chg: chg };
         if (err) { blank(err); return; }
         var sum = function (k) { return chg.reduce(function (a, c) { return a + c[k]; }, 0); }, W = sum('W'), Q = sum('Q'), dS = sum('dS'), last = states[states.length - 1];
-        var cyc = Math.abs(last.p / s1.p - 1) < 1e-4 && Math.abs(last.V / s1.V - 1) < 1e-4;
+        /* a cycle goes out and comes back: at least two changes, whose end lies nearer the start than a thousandth of the way the gas went
+           (the largest change of ln p or ln V), and within 0.01 % of it. miss: by how much the end misses the start */
+        function off(s) { return Math.max(Math.abs(Math.log(s.p / s1.p)), Math.abs(Math.log(s.V / s1.V))); }
+        var miss = off(last), way = Math.max.apply(null, states.map(off)), cyc = chg.length > 1 && way > 0 && miss <= Math.min(1e-4, 1e-3 * way), nearly = !cyc && chg.length > 1 && miss < 0.02 * way;
+        var missTxt = sig(100 * Math.abs(last.p / s1.p - 1), 2) + ' % in pressure and ' + sig(100 * Math.abs(last.V / s1.V - 1), 2) + ' % in volume';
         $('status').className = 'badge ' + (cyc ? 'text-bg-success' : 'text-bg-primary'); $('status').textContent = cyc ? 'Closed cycle' : chg.length + ' change' + (chg.length > 1 ? 's' : '');
         $('placeName').textContent = (cyc ? 'Net work ' : 'Work ') + show('heat', W, 4);
         $('placeSub').textContent = g.name + ', ' + show('mass', s1.m, 4);
         var F = [['Gas', 'M ' + sig(g.M, 5), 'R ' + show('cp', g.R, 4) + ', κ ' + sig(g.kappa, 4)], ['Mass of gas', show('mass', s1.m, 4), show('kmol', s1.N, 4)],
             ['End state', show('pa', last.p, 4), tK(last.T) + ', ' + show('m3', last.V, 4)], ['Work done by the gas', show('heat', W, 4), cyc ? 'Over the cycle' : 'Sum of the changes'],
-            ['Heat taken in', show('heat', Q, 4), 'Internal energy ' + (show('heat', sum('dU'), 4))], ['Entropy change', show('sent', dS, 4), cyc ? 'Zero over a cycle' : 'From the start']];
+            ['Heat taken in', show('heat', Q, 4), 'Internal energy ' + (show('heat', sum('dU'), 4))], ['Entropy change', show('sent', dS, 4), cyc ? 'Over the cycle' : 'From the start']];
         $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
         var Qin = chg.reduce(function (a, c) { return a + Math.max(0, c.Q); }, 0);
         $('note').textContent = cyc ? 'Over the cycle the gas does ' + show('heat', W, 4) + ' of work for ' + show('heat', Qin, 4) + ' of heat taken in' + (Qin > 0 && W > 0 ? ', a thermal efficiency of ' + sig(W / Qin * 100, 3) + ' %.' : W < 0 ? '. The cycle takes in work, as a heat pump or refrigerator does.' : '.')
-            : 'From ' + show('pa', s1.p, 4) + ' and ' + tK(s1.T) + ' the gas ends at ' + show('pa', last.p, 4) + ' and ' + tK(last.T) + ', doing ' + show('heat', W, 4) + ' of work and taking in ' + show('heat', Q, 4) + ' of heat.';
+            : 'From ' + show('pa', s1.p, 4) + ' and ' + tK(s1.T) + ' the gas ends at ' + show('pa', last.p, 4) + ' and ' + tK(last.T) + ', doing ' + show('heat', W, 4) + ' of work and taking in ' + show('heat', Q, 4) + ' of heat.' + (nearly ? ' The end comes close to the start but misses it by ' + missTxt + ', so this is not taken as a closed cycle and has no cycle efficiency.' : '');
+        if (cyc && miss > 1e-9) { $('note').textContent += ' The end misses the start by ' + missTxt + '.'; }
         $('stateTable').innerHTML = '<thead><tr><th>State</th><th>Pressure</th><th>Volume</th><th>Temperature</th><th>Density</th></tr></thead><tbody>' + states.map(function (s, i) {
             return '<tr><td>' + (i + 1) + '</td><td class="calc-num">' + esc(show('pa', s.p, 5)) + '</td><td class="calc-num">' + esc(show('m3', s.V, 5)) + '</td><td class="calc-num">' + esc(tK(s.T)) + '</td><td class="calc-num">' + esc(show('dens', s.rho, 4)) + '</td></tr>';
         }).join('') + '</tbody>';
@@ -453,6 +458,7 @@ document.addEventListener('DOMContentLoaded', function () {
         figures();
     }
     function blank(msg) {
+        $('placeName').textContent = 'No result'; $('placeSub').textContent = '';
         $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the inputs';
         $('facts').innerHTML = ''; $('note').textContent = msg; $('pvFig').innerHTML = ''; $('tsFig').innerHTML = '';
         ['stateTable', 'chgTable', 'resTable'].forEach(function (id) { $(id).innerHTML = ''; });

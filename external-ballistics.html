@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -275,6 +275,7 @@
             <li>Drag F = ½ ρ v² S i Cd(M): ρ the air density, v the speed through the air, S the frontal area from the diameter, Cd(M) the drag coefficient of the standard projectile of the chosen function at Mach number M, and i the form factor, how much more or less the projectile drags than that standard.</li>
             <li>Ballistic coefficient BC = m ÷ (d² i), with the mass m in lb and the diameter d in in, so BC is in lb/in². A BC always belongs to one drag function, most often G1.</li>
             <li>The air: ρ = p M ÷ (R T) from the pressure and temperature. Along the path the temperature falls 6.5 °C for each kilometre the projectile climbs and the pressure follows the standard atmosphere. The speed of sound is √(γ R T ÷ M) with γ = 1.4, 331.3 m/s at 0 °C.</li>
+            <li>A wind that changes along the path blows from its own x up to the next one. Before the first x the air is still, so give a wind at 0 for one that blows from the start. Of several winds at one x the lowest in the list counts.</li>
             <li>The path is stepped through time by fourth-order Runge–Kutta, about 2,000 steps over the longest distance asked for. Values between steps are interpolated along the path.</li>
             <li>To zero, the launch angle is found so the path passes through the zero point on its way down, by the secant method. The line of sight runs from the sight, above the bore, to the zero point.</li>
             <li>The drift table repeats the flight for each crosswind. The lead is the target's speed times the time of flight.</li>
@@ -367,11 +368,11 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="ballistics-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="ballistics-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* External Ballistics. The calculation is in ballistics-engine.js (worked in SI: m, m/s, kg, mm, °C, kPa, J) and the
@@ -487,7 +488,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function proj(k) { var p = S[k], q = JSON.parse(JSON.stringify(p)); if (p.bcMode === 'bc') { q.i = E.formFactor(p.m, p.d, p.bc); } else { q.bc = E.ballisticCoef(p.m, p.d, p.i); } return q; }
     function buildWindVar() {
         var u = C.unit('vel'), du = C.unit('dist');
-        $('windVarRows').innerHTML = S.windMode !== 'var' ? '' : '<div class="calc-row cm-head" aria-hidden="true"><span class="small text-body-secondary">From x on, in ' + esc(du) + ' and ' + esc(u) + '</span><div class="cm-grid cm-4"><span>From x</span><span>Along, with the shot</span><span>Across, to the right</span><span>Up</span></div></div>'
+        $('windVarRows').innerHTML = S.windMode !== 'var' ? '' : '<div class="calc-row cm-head"><span class="small text-body-secondary">Each from its x to the next, in ' + esc(du) + ' and ' + esc(u) + '. Still air before the first</span><div class="cm-grid cm-4"><span>From x</span><span>Along, with the shot</span><span>Across, to the right</span><span>Up</span></div></div>'
             + S.windVar.map(function (w, i) {
                 function c(id, v) { return '<input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal" value="' + esc(v) + '">'; }
                 return '<div class="calc-row wd-sub"><label for="wvx' + i + '">Wind ' + (i + 1) + (S.windVar.length > 1 ? '<span class="calc-hint d-print-none"><button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-del-w="' + i + '">Remove</button></span>' : '') + '</label><div class="cm-grid cm-4">'

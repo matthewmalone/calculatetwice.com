@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -283,12 +283,12 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="fluid-engine.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="fluid-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="fluid-engine.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="fluid-draw.js?v=0f0977ae82"></script>
 <script>
 var PART = 'plate';
 document.addEventListener('DOMContentLoaded', function () {
@@ -354,21 +354,22 @@ document.addEventListener('DOMContentLoaded', function () {
         var a = F.accel({ L: S.L, h0: S.h0, H: S.Ht, acc: S.acc, rho: L.rho, g: S.g });
         var r = F.rotate({ D: S.D, h0: S.h0r, H: S.Hr, n: S.n, r: S.r, rho: L.rho, g: S.g });
         X = { p: p, a: a, r: r };
+        function pct(x) { return sig(x * 100, 3) + ' %'; }
         var warn = [];
-        if (a.spill) { warn.push('The accelerating tank spills over at the back.'); }
-        if (r.spill) { warn.push('The turning tank spills over at the wall.'); }
+        if (a.spill) { warn.push('The accelerating tank spills over at the back until ' + pct(a.V / a.V0) + ' of the liquid is left. Walls ' + len(a.hNeed) + ' high would hold it all.'); }
+        if (r.spill) { warn.push('The turning tank spills over at the wall until ' + pct(r.V / r.V0) + ' of the liquid is left. Walls ' + len(r.hNeed) + ' high would hold it all.'); }
         $('status').hidden = false; $('status').textContent = P_ !== 'tank' ? 'Hydrostatic force' : warn.length ? 'Spills' : 'Stays in'; $('status').className = 'badge ' + (P_ !== 'tank' ? 'text-bg-primary' : warn.length ? 'text-bg-warning' : 'text-bg-success');
-        $('placeName').textContent = P_ === 'tank' ? 'Tilt ' + deg(a.alpha) + ', wall rise ' + len(r.hWall - S.h0r) : 'F ' + frc(p.F); $('placeSub').textContent = U.liquidName(S) + ', density ' + show('dens', L.rho, 4);
+        $('placeName').textContent = P_ === 'tank' ? 'Tilt ' + deg(a.alpha) + ', ' + (r.spill ? 'spills at the wall' : 'wall rise ' + len(r.hWall - S.h0r)) : 'F ' + frc(p.F); $('placeSub').textContent = U.liquidName(S) + ', density ' + show('dens', L.rho, 4);
         var Fct = [
             ['Force on the plate, F', frc(p.F), 'Area ' + show('m2', p.S, 4), null],
             ['Depth of the centre of pressure, hP', p.hP === null ? 'None' : len(p.hP), p.hP === null ? 'No net force, a couple of ' + show('moment', p.MG, 4) : 'Centroid at ' + len(p.hG), null],
-            ['Tilt of the surface, accelerating', deg(a.alpha), 'Rises ' + len(a.hRear - S.h0) + ' at the back', a.spill ? false : null],
+            ['Tilt of the surface, accelerating', deg(a.alpha), a.spill ? 'At the rim at the back, after spilling' : 'Rises ' + len(a.hRear - S.h0) + ' at the back', a.spill ? false : null],
             ['Pressure on the floor at the back', prs(a.pRear), a.dry > 0 ? 'Front ' + len(a.dry) + ' of the floor dry' : 'At the front ' + prs(a.pFront), null],
-            ['Rise at the wall, turning', len(r.hWall - S.h0r), r.r0 > 0 ? 'Centre dry to r ' + len(r.r0) : 'Falls ' + len(S.h0r - r.hCentre) + ' at the centre', r.spill ? false : null],
+            ['Level at the wall, turning', len(r.hWall), (r.spill ? 'The rim, after spilling. ' : 'Rises ' + len(r.hWall - S.h0r) + '. ') + (r.r0 > 0 ? 'Centre dry to r ' + len(r.r0) : 'Centre at ' + len(r.hCentre)), r.spill ? false : null],
             ['Pressure on the floor at the wall', prs(r.pWall), 'At the centre ' + prs(r.pCentre), null]];
         Fct = P_ === 'tank' ? Fct.slice(2) : Fct.slice(0, 2);
         $('facts').innerHTML = Fct.map(function (f) { return '<div class="' + (f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('note').textContent = P_ === 'tank' ? 'Accelerating, the surface tilts by ' + deg(a.alpha) + '. Turning, it rises ' + len(r.hWall - S.h0r) + ' at the wall.' + (warn.length ? ' ' + warn.join(' ') : '') : p.hP === null ? 'The pressures on the plate cancel to no net force and leave a couple of ' + show('moment', p.MG, 4) + ' about its centroid, so there is no centre of pressure.' + (warn.length ? ' ' + warn.join(' ') : '') : 'The plate carries ' + frc(p.F) + ' at a depth of ' + len(p.hP) + (p.horiz ? ', lying flat so the centre of pressure is its centroid.' : ', ' + len(Math.max(0, p.hP - p.hG)) + ' below its centroid.') + (warn.length ? ' ' + warn.join(' ') : '');
+        $('note').textContent = P_ === 'tank' ? 'Accelerating, the surface tilts by ' + deg(a.alpha) + '. Turning, it stands ' + len(r.hWall) + ' high at the wall.' + (warn.length ? ' ' + warn.join(' ') : '') : p.hP === null ? 'The pressures on the plate cancel to no net force and leave a couple of ' + show('moment', p.MG, 4) + ' about its centroid, so there is no centre of pressure.' + (warn.length ? ' ' + warn.join(' ') : '') : 'The plate carries ' + frc(p.F) + ' at a depth of ' + len(p.hP) + (p.horiz ? ', lying flat so the centre of pressure is its centroid.' : ', ' + len(Math.max(0, p.hP - p.hG)) + ' below its centroid.') + (warn.length ? ' ' + warn.join(' ') : '');
         var rows = [];
         function hd(t) { rows.push({ head: t }); }
         function rw(n, v, c) { rows.push([n, v, c || '']); }
@@ -381,19 +382,21 @@ document.addEventListener('DOMContentLoaded', function () {
         rw('Pressure at the centroid', prs(S.dp + L.rho * S.g * p.hG), 'Δp + ρ g hG'); rw('Force, F', frc(p.F), '');
         } else {
         hd('Tank accelerating');
-        rw('Tilt of the surface, α', deg(a.alpha), 'tan α = a ÷ g'); rw('Level at the back and at the front', len(a.hRear) + ', ' + len(a.hFront), a.dry > 0 ? 'The front ' + len(a.dry) + ' of the floor runs dry' : 'From ' + len(S.h0) + ' at rest');
+        rw('Tilt of the surface, α', deg(a.alpha), 'tan α = a ÷ g'); rw('Level at the back and at the front', len(a.hRear) + ', ' + len(a.hFront), (a.dry > 0 ? 'The front ' + len(a.dry) + ' of the floor runs dry' : 'From ' + len(S.h0) + ' at rest') + (a.spill ? ', after spilling' : ''));
         rw('Pressure on the floor at the back, A', prs(a.pRear), 'At the front ' + prs(a.pFront));
         rw('Net push of the liquid on the end walls', imp() ? sig(a.Fx * 0.06852177, 4) + NB + 'lbf/ft' : sig(a.Fx, 4) + NB + 'N/m', 'For each unit of the tank\'s width. The mass of liquid times a');
         rw('Spills?', a.spill ? 'Yes, over the back wall' : 'No', S.Ht > 0 ? 'Tank ' + len(S.Ht) + ' high' : 'No height given');
+        rw('Height of wall to hold it all', len(a.hNeed), a.spill ? 'Liquid left after the spill ' + pct(a.V / a.V0) : 'All the liquid stays in');
         hd('Tank turning');
         rw('Angular speed, ω', sig(r.w, 4) + NB + 'rad/s', num(S.n, 1) + ' rpm');
-        rw('Level at the wall and at the centre', len(r.hWall) + ', ' + len(r.hCentre), r.r0 > 0 ? 'The centre of the floor dry out to ' + len(r.r0) : 'Each ω² R² ÷ (4 g) = ' + len(r.dh) + ' from rest');
-        rw('Slope and height of the surface at r', deg(r.angle) + ', ' + len(r.zr), 'At r = ' + len(Math.min(S.r, S.D / 2)));
+        rw('Level at the wall and at the centre', len(r.hWall) + ', ' + len(r.hCentre), (r.r0 > 0 ? 'The centre of the floor dry out to ' + len(r.r0) : r.spill ? 'ω² R² ÷ (2 g) = ' + len(2 * r.dh) + ' apart' : 'Each ω² R² ÷ (4 g) = ' + len(r.dh) + ' from rest') + (r.spill ? ', after spilling' : ''));
+        rw('Height of wall to hold it all', len(r.hNeed), r.spill ? 'Liquid left after the spill ' + pct(r.V / r.V0) : 'All the liquid stays in');
+        rw('Slope and height of the surface at r', r.dryHere ? '–, ' + len(0) : deg(r.angle) + ', ' + len(r.zr), 'At r = ' + len(r.rr) + (r.dryHere ? ', on the dry floor: no surface there' : ''));
         rw('Pressure on the floor at the wall, at r and at the centre', prs(r.pWall) + ', ' + prs(r.pr) + ', ' + prs(r.pCentre), '');
-        rw('Speed at which it spills', S.Hr > S.h0r ? num(r.nSpill, 1) + ' rpm' : '–', 'While the centre stays wet');
+        rw('Speed at which it spills', S.Hr > S.h0r ? num(r.nSpill, 1) + ' rpm' : '–', S.Hr > S.h0r ? (r.spillDry ? 'With the centre of the floor dry by then, as H is over 2 h0' : 'With the centre still wet') : 'Full to the rim at rest');
         }
         $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return q.head ? '<tr class="sm-group"><th colspan="3">' + esc(q.head) + '</th></tr>' : '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
-        $('barPlace').textContent = P_ === 'tank' ? 'Tank' : 'Plate'; $('barValue').textContent = P_ === 'tank' ? 'α ' + deg(a.alpha) + ' · wall rise ' + len(r.hWall - S.h0r) : 'F ' + frc(p.F) + (p.hP === null ? ' · a couple' : ' at hP ' + len(p.hP));
+        $('barPlace').textContent = P_ === 'tank' ? 'Tank' : 'Plate'; $('barValue').textContent = P_ === 'tank' ? 'α ' + deg(a.alpha) + ' · level at the wall ' + len(r.hWall) + (warn.length ? ' · spills' : '') : 'F ' + frc(p.F) + (p.hP === null ? ' · a couple' : ' at hP ' + len(p.hP));
         $('calcBar').hidden = false;
         figures();
     }

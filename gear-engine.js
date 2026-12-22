@@ -12,6 +12,9 @@
         for (var i = 0; i < 40; i++) { var t = Math.tan(a), f = t - a - v, df = t * t; a -= f / df; if (Math.abs(f) < 1e-15) { break; } }
         return a;
     }
+    /* the working normal pressure angle: the working transverse angle αwt seen square to the teeth at the working helix angle,
+       tan βw = tan β cos αt ÷ cos αwt (radians) */
+    function wna(awt, at, b) { return Math.atan(Math.tan(awt) * Math.cos(Math.atan(Math.tan(b) * Math.cos(at) / Math.cos(awt)))); }
     /* ── Accuracy grades of ISO 1328 (3 … 12): flank Ra for mn ≤ 5 and > 5 mm, highest speed spur and helical (m/s), the factor K1 of
        ISO 6336-1 method C, spur and helical, and a mean coefficient of friction for the efficiency ── */
     var GRADE = { 3: [0.05, 0.1, 80, 100, 2.1, 1.9, 0.03], 4: [0.1, 0.2, 60, 80, 3.9, 3.5, 0.035], 5: [0.2, 0.4, 35, 50, 7.5, 6.7, 0.04], 6: [0.4, 0.8, 15, 30, 14.9, 13.3, 0.05],
@@ -60,7 +63,7 @@
         g.bb = Math.asin(Math.sin(b) * Math.cos(an));
         g.u = z2 / z1; g.a = (z1 + z2) * g.mt / 2; g.sx = x1 + x2; g.av = g.a + g.sx * mn;
         g.awt = invInv(inv(g.at) + 2 * Math.tan(an) * g.sx / (z1 + z2));
-        g.awn = invInv(inv(an) + 2 * Math.tan(an) * g.sx / (z1 + z2));
+        g.awn = wna(g.awt, g.at, b);
         g.daw = (I.jn || 0) / (2 * Math.sin(g.awn));
         g.aw0 = g.a * Math.cos(g.at) / Math.cos(g.awt); g.aw = g.aw0 + g.daw;
         /* the gears run at the spread centre distance, so the working pressure angle, the working pitch circles and the path of
@@ -68,7 +71,7 @@
         g.awt0 = g.awt;
         if (g.daw) {
             g.awt = Math.acos(Math.min(1, g.a * Math.cos(g.at) / g.aw));
-            g.awn = Math.atan(Math.tan(g.awt) * Math.cos(Math.atan(Math.tan(b) * Math.cos(g.at) / Math.cos(g.awt))));
+            g.awn = wna(g.awt, g.at, b);
         }
         g.d1 = z1 * g.mt; g.d2 = z2 * g.mt; g.db1 = g.d1 * Math.cos(g.at); g.db2 = g.d2 * Math.cos(g.at);
         g.dw1 = g.d1 * Math.cos(g.at) / Math.cos(g.awt); g.dw2 = g.d2 * Math.cos(g.at) / Math.cos(g.awt);
@@ -410,6 +413,6 @@
     }
     /* the usual minimum shaft diameter (mm) for a power and speed, from the tensile strength of the pinion */
     function shaftMin(P, n, Rm, KA) { var t = Math.pow(Rm, 0.8) / (5 * Math.pow(Math.max(KA, 1.25), 1.7)); return 365 * Math.pow(P / n / t, 0.33); }
-    window.GEAR = { R: R, inv: inv, invInv: invInv, GRADE: GRADE, MAT: MAT, material: material, surfHard: surfHard, geom: geom, body: body, visc50: visc50, iso1328: iso1328, r1328: r1328,
+    window.GEAR = { R: R, inv: inv, invInv: invInv, wna: wna, GRADE: GRADE, MAT: MAT, material: material, surfHard: surfHard, geom: geom, body: body, visc50: visc50, iso1328: iso1328, r1328: r1328,
         rate: rate, shaftMin: shaftMin, ring: ring, bevel: bevel, KPRIME: KPRIME, HELIX: HELIX, iso1328old: iso1328old, iso1328radial: iso1328radial };
 })();

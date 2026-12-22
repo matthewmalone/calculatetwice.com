@@ -97,8 +97,12 @@
     }
 
     /* ── The duty cycle of the drive. C: {L (full screw length, mm), beta (° from horizontal), m (kg), Ia2, Ia1 (kg·m²,
-       gears at the screw and at the motor), fs (slide friction), eta (auto), Tbr (auto), rows [{ne (motor speed at the
-       end, min⁻¹), dt (s), F (outside axial force, N)}]}. P: {Ph, d1, Dpw, d2, Ls, rho, ratio, Fpr} ── */
+       gears at the screw and at the motor), fs (slide friction), eta (auto), etaR (auto, driven back), Tbr (auto), rows [{ne (motor speed at the
+       end, min⁻¹), dt (s), F (outside axial force, N)}]}. P: {Ph, d1, Dpw, d2, Ls, rho, ratio, Fpr}.
+       A step that runs through standstill is split where the speed passes zero, so in every part the friction and the
+       drags act against one direction of travel. The axial load of the nut (friction, weight, outside force and m a)
+       times the speed says which way the power runs through the screw: divided by the efficiency when the screw drives
+       the nut, times the efficiency driven back when the nut drives the screw ── */
     function cycle(C, P, g) {
         var ii = 1 / P.ratio, Phm = P.Ph / 1000;
         var L = (pos(C.L) ? C.L : P.Ls + 10 * P.d1) / 1000;
@@ -108,43 +112,43 @@
         var Iacc = (Iw + Is + (C.Ia2 || 0)) * ii * ii + (C.Ia1 || 0);
         var Tpr = 0.05 * Math.pow(tp, -0.5) * P.Fpr * Phm / (2 * PI);
         var etaAuto = (1 - 0.005 * tp) / (1 + 0.005 / tp), eta = pos(C.eta) ? C.eta : etaAuto;
+        /* driven back, from the friction coefficient that gives the forward efficiency */
+        var mu = tp * (1 - eta) / (tp * tp + eta), etaRAuto = (1 - mu / tp) / (1 + mu * tp), etaR = given(C.etaR) ? C.etaR : etaRAuto;
         var b = rad(C.beta || 0), Ffr = C.m * g * Math.cos(b) * (C.fs || 0), Fmg = C.m * g * Math.sin(b);
-        var Tfr = Ffr * Phm * ii / (2 * PI * eta), Tmg = Fmg * Phm * ii / (2 * PI * eta);
         var rows = [], t = 0, s = 0, nPrev = 0;
         for (var k = 0; k < C.rows.length; k++) {
             var r = C.rows[k];
             if (!pos(r.dt)) { break; }
             var n0 = nPrev, n1 = given(r.ne) ? r.ne : 0, dt = r.dt; nPrev = n1; t += dt;
-            var s0 = n0 * ii, s1 = n1 * ii, sm = (s0 + s1) / 2;
-            var al = 2 * PI / 60 * (n1 - n0) / dt;
-            var v0 = s0 / 60 * Phm, v1 = s1 / 60 * Phm, vm = (v0 + v1) / 2, acc = (v1 - v0) / dt;
-            var ds = v0 * dt + 0.5 * acc * dt * dt; s += ds;
-            var F = given(r.F) ? r.F : 0, Facc = C.m * acc, sg = Math.sign(vm);
-            var Fsum = sg * Ffr + Fmg + F + Facc, Tacc = al * Iacc;
-            var T0 = sg * Tfr + Tmg + Tacc + F * Phm * ii / (2 * PI * eta) + sg * Tpr * ii / eta;
-            rows.push({ ne0: n0, ne1: n1, dt: dt, t0: t - dt, t1: t, ns0: s0, ns1: s1, nsm: sm, alpha: al, v0: v0, v1: v1, vm: vm,
-                a: acc, ds: ds * 1000, s: s * 1000, F: F, Facc: Facc, Fsum: Fsum, Tacc: Tacc, T0: T0, sg: sg });
+            var al = 2 * PI / 60 * (n1 - n0) / dt, tb = t - dt;
+            var F = given(r.F) ? r.F : 0, f = n0 * n1 < 0 ? Math.abs(n0) / (Math.abs(n0) + Math.abs(n1)) : null;
+            (f === null ? [[n0, n1, dt]] : [[n0, 0, dt * f], [0, n1, dt * (1 - f)]]).forEach(function (p) {
+                var s0 = p[0] * ii, s1 = p[1] * ii, sm = (s0 + s1) / 2, dp = p[2];
+                var v0 = s0 / 60 * Phm, v1 = s1 / 60 * Phm, vm = (v0 + v1) / 2, acc = al * ii / (2 * PI) * Phm;
+                var ds = vm * dp; s += ds;
+                var Facc = C.m * acc, sg = Math.sign(vm), Fsum = sg * Ffr + Fmg + F + Facc;
+                /* the way of the power: 1 the screw drives the nut, -1 the nut drives the screw, 0 at rest */
+                var way = Math.sign(Fsum * vm), e = way > 0 ? 1 / eta : way < 0 ? etaR : 1;
+                var Tacc = al * (Iacc - Iw * ii * ii), T0 = Fsum * Phm * ii / (2 * PI) * e + Tacc + sg * Tpr * ii;
+                rows.push({ step: k + 1, ne0: p[0], ne1: p[1], dt: dp, t0: tb, t1: tb + dp, ns0: s0, ns1: s1, nsm: sm, alpha: al, v0: v0, v1: v1, vm: vm,
+                    a: acc, ds: ds * 1000, s: s * 1000, F: F, Facc: Facc, Fsum: Fsum, Tacc: Tacc, T0: T0, sg: sg, way: way });
+                tb += dp;
+            });
         }
         return {
-            L: L * 1000, Iw: Iw, Is: Is, Iacc: Iacc, Tpr: Tpr, eta: eta, etaAuto: etaAuto, Ffr: Ffr, Fmg: Fmg, Tfr: Tfr, Tmg: Tmg,
+            L: L * 1000, Iw: Iw, Is: Is, Iacc: Iacc, Tpr: Tpr, eta: eta, etaAuto: etaAuto, etaR: etaR, etaRAuto: etaRAuto, Ffr: Ffr, Fmg: Fmg,
             rows: rows, ii: ii, T: t, Phm: Phm,
-            /* the load table the cycle makes */
-            /* a step that runs through standstill is split where the speed passes zero: each part at its own mean speed, the
-               friction against its own direction, and nPeak the top speed reached */
-            table: rows.reduce(function (tb, r) {
-                var a = r.ns0, b = r.ns1;
-                if (a * b < 0) {
-                    var f = Math.abs(a) / (Math.abs(a) + Math.abs(b));
-                    tb.push({ F: Math.sign(a) * Ffr + Fmg + r.F + r.Facc, n: Math.abs(a) / 2, t: r.dt * f, nPeak: Math.abs(a) });
-                    tb.push({ F: Math.sign(b) * Ffr + Fmg + r.F + r.Facc, n: Math.abs(b) / 2, t: r.dt * (1 - f), nPeak: Math.abs(b) });
-                } else { tb.push({ F: r.Fsum, n: Math.abs(r.nsm), t: r.dt, nPeak: Math.max(Math.abs(a), Math.abs(b)) }); }
-                return tb;
-            }, []),
-            /* the torques, once the bearing friction torque is known */
+            /* the load table the cycle makes, each part at its own mean speed, nPeak the top speed reached */
+            table: rows.map(function (r) {
+                return { F: r.Fsum, n: Math.abs(r.nsm), t: r.dt, nPeak: Math.max(Math.abs(r.ns0), Math.abs(r.ns1)) };
+            }),
+            /* the torques, once the bearing friction torque is known, with the power (kW) at both ends of each part and the
+               work of the motor (J) */
             finish: function (Tbr) {
                 rows.forEach(function (r) {
-                    r.Tsum = r.T0 + r.sg * Tbr * ii / eta;
-                    r.P = r.Tsum / 9550 * (r.ne0 + r.ne1) / 2;
+                    r.Tsum = r.T0 + r.sg * Tbr * ii;
+                    r.P0 = r.Tsum * r.ne0 * PI / 3e4; r.P1 = r.Tsum * r.ne1 * PI / 3e4;
+                    r.W = (r.P0 + r.P1) / 2 * r.dt * 1000;
                 });
             }
         };
@@ -344,9 +348,13 @@
             var TbrAuto = 2 * 0.5 * 0.002 * Fbr * s.d1 / 1000;
             cyc.TbrAuto = TbrAuto; cyc.Tbr = given(L.cyc.Tbr) && L.cyc.Tbr >= 0 ? L.cyc.Tbr : TbrAuto;
             cyc.finish(cyc.Tbr);
-            var Tm = 0, Pm = 0;
-            cyc.rows.forEach(function (r) { Tm = Math.max(Tm, Math.abs(r.Tsum)); Pm = Math.max(Pm, Math.abs(r.P)); });
-            cyc.Tmax = Tm; cyc.Pmax = Pm;
+            /* the peaks at the ends of the parts: power given by the motor and power returned to it */
+            var Tm = 0, Pm = 0, Pr = 0, Wm = 0, Wr = 0;
+            cyc.rows.forEach(function (r) {
+                Tm = Math.max(Tm, Math.abs(r.Tsum)); Pm = Math.max(Pm, r.P0, r.P1); Pr = Math.max(Pr, -r.P0, -r.P1);
+                if (r.W > 0) { Wm += r.W; } else { Wr -= r.W; }
+            });
+            cyc.Tmax = Tm; cyc.Pmax = Pm; cyc.Pregen = Pr; cyc.Wm = Wm; cyc.Wr = Wr;
         }
 
         /* checks of the shaft: sag, stress, buckling, critical speed, static load */

@@ -275,6 +275,11 @@
         if (V.axisAngle === undefined) {
             P.line(-16, Y(c[1]), w + 16, Y(c[1]), 'wd-axis');
             P.text(-20, Y(c[1]) + 4, 'x', 'wd-small', 'end');
+        } else if (V.axisLabel === 'n') {
+            /* the inclined axis an angle bends about, kept clear of the sizes: named at its upper end */
+            var tn = Math.tan(V.axisAngle), cx0 = X(c[0]), cy0 = Y(c[1]), xl = tn > 0 ? 64 : -14, xr = tn > 0 ? w + 12 : Math.min(w + 12, cx0 + (h - 1 - cy0) / -tn);
+            P.line(xl, cy0 - (xl - cx0) * tn, xr, cy0 - (xr - cx0) * tn, 'wd-axis');
+            if (tn > 0) { P.text(xr + 3, cy0 - (xr - cx0) * tn + 1, 'n', 'wd-small', 'start'); } else { P.text(xl - 4, cy0 - (xl - cx0) * tn + 2, 'n', 'wd-small', 'end'); }
         } else {
             /* another axis through the centroid, at an angle from x (counter-clockwise) */
             var ca = Math.cos(V.axisAngle), sa = Math.sin(V.axisAngle), ln = Math.max(w, h) / 2 + 18, gx = X(c[0]), gy = Y(c[1]);

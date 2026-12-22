@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -273,6 +273,7 @@
                 <button type="button" class="btn btn-primary w-100" id="btnTmin">Use the smallest thickness that passes</button>
                 <button type="button" class="btn btn-primary w-100" id="btnLmax">Use the largest load that passes</button>
                 <button type="button" class="btn btn-primary w-100" id="btnLarge">Work it with large deflection</button>
+                <button type="button" class="btn btn-primary w-100" id="btnLarge2" hidden>Work it with large deflection</button>
             </div>
         </div>
     </section>
@@ -303,7 +304,7 @@
             <li>Circular and annular plates are worked with the general solution for plates loaded symmetrically: the values at the inner edge (or the centre) are found from the edge conditions, and the deflection, slope, moments and shear at any radius follow from them and the load terms. The plate is cut at the load circle into smooth parts. Each part is worked out at closely spaced radii with both its ends, so the load circle, the edges and both sides of the load are always looked at. Every hump found is then narrowed down, so a peak between two radii is never missed, and the largest values give the stress, safety factor, allowable load and thickness.</li>
             
             <li>A force on a circle smaller than half the thickness is spread over an equivalent radius ro′ = √(1.6 ro² + t²) − 0.675 t, so the formulas for thin plates still give the stress.</li>
-            <li>Large deflection: the middle of the plate also stretches, which stiffens it, so the deflection grows less than the load. The deflection y solves q a⁴ ÷ (E t⁴) = K1 (y ÷ t) + K2 (y ÷ t)³, and the stresses at the centre and the edge add a membrane part to the bending.</li>
+            <li>Large deflection: the middle of the plate also stretches, which stiffens it, so the deflection grows less than the load. The deflection y solves q a⁴ ÷ (E t⁴) = K1 (y ÷ t) + K2 (y ÷ t)³, and the stresses at the centre and the edge add a membrane part to the bending. The tables take the edge as held, so it cannot move in, or as free to slide in. Small deflection does not tell these apart.</li>
             <li>A temperature difference ΔT between the faces bends the plate as an annular moment γ(1 + ν) ΔT D ÷ t would. Where the edges stop it from bending freely, stresses arise.</li>
             <li>Safety factor is the yield strength divided by the maximum of the radial and tangential stresses. The minimum thickness for the safety factor required is found by working the plate again at each trial thickness, since a force on a small circle spreads over an equivalent radius that grows with the thickness. The maximum load takes the stress as rising in step with the load. Both are for small deflection, and the deflection must be checked again. A temperature difference gives the same stress at any thickness, so it has no minimum thickness.</li>
             <li>Holes, stiffeners and stress raisers at the edges are not included, and real edges are rarely fully fixed or fully free.</li>
@@ -317,7 +318,7 @@
                 <div class="accordion-body">
         <ul class="mb-0">
             <li>Formulas and coefficients: Roark's Formulas for Stress and Strain, the tables for flat circular plates of constant thickness, rectangular plates and plates with large deflection. Timoshenko and Woinowsky-Krieger, Theory of Plates and Shells.</li>
-            <li>Two cases are put right here: the shear at the inner edge of an annular plate with a temperature difference and both edges supported, and the tangential moment of a solid plate with a temperature difference, so that each meets its edge conditions and stays in balance. The tables for rectangular plates give two-figure coefficients for some cases and stop at a side ratio of 2 for others: here their points come from series and finite difference solutions.</li>
+            <li>Two cases are put right here: the shear at the inner edge of an annular plate with a temperature difference and both edges supported, and the tangential moment of a solid plate with a temperature difference, so that each meets its edge conditions and stays in balance. The tables for rectangular plates are for a Poisson's ratio of 0.3 and stop at a side ratio of 2 for some cases: here the plate's own series and finite difference solutions are used, which agree with the tables at 0.3.</li>
             <li>Materials: typical values for structural and cast steel, cast iron, aluminium alloys and bronze. Use the figures from the material's data sheet for final work.</li>
         </ul>
                 </div>
@@ -412,10 +413,10 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="plates.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="plates.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* The plate pages. The calculation is in plates.js (worked here in SI: mm, N, MPa, °C) and the drawings in the same file; this script reads the settings, shows the results in the reader's
@@ -517,7 +518,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (k === 3) { o.ro = Math.max(S.ro, S.b); }
         if (k === 4 || k === 6) { o.a = S.ra; o.b = S.rb; }
         if (k === 4) { o.ro = S.rr; }
-        if (k === 6 && n <= 5) { o.b = n <= 4 ? S.ra : S.ra / 1.5; }
         return o;
     }
     function engineState() {
@@ -537,6 +537,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (k === 3 && !(d.ro < d.a)) { return ['inRo', 'The load radius must be less than the outer radius.']; }
         if (k === 4 && n === 3 ? !(d.a >= 0.5 * d.b) : (k === 4 && !(d.a >= d.b))) { return ['inA', n === 3 ? 'Side a must be at least half of side b.' : 'Side a is the long side: it must be at least side b.']; }
         if (k === 4 && (n === 2 || n === 9) && !(d.ro < d.b / 2)) { return ['inRo', 'The load circle must fit inside the plate.']; }
+        if (k === 6 && n <= 5 && Math.abs(d.a / d.b - (n === 5 ? 1.5 : 1)) > 1e-4) { return ['inB', n === 5 ? 'This table is for sides of 1.5 to 1: make b equal to a ÷ 1.5, ' + lenTxt(d.a / 1.5) + '.' : 'This table is for a square plate: make b equal to a, ' + lenTxt(d.a) + '.']; }
         if (k === 6 && n >= 6 && !(d.b > 0 && d.b <= d.a)) { return ['inB', 'Side b is the short side: it must be no more than side a.']; }
         return null;
     }
@@ -602,8 +603,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $('bLabel').firstChild.nodeValue = rect ? 'Short side, b' : 'Inner radius, b';
         $('rowB').hidden = !(k === 3 || rect);
         $('rowGl').hidden = k !== 4; $('glB').checked = S.gl !== 'a'; $('glA').checked = S.gl === 'a';
-        $('inB').disabled = k === 6 && c.n <= 5;
-        $('bHint').textContent = k === 6 && c.n <= 5 ? (c.n <= 4 ? 'Equal to a for a square plate' : 'a ÷ 1.5 for this case') : k === 6 ? (c.n === 6 ? 'a ÷ b must be 2 or more' : 'a ÷ b must be 1.5 or more') : k === 4 && c.n === 3 ? 'The free edge. a ÷ b may be from 0.5' : '';
+        $('bHint').textContent = k === 6 && c.n <= 5 ? (c.n <= 4 ? 'Must equal a: the table is for a square plate' : 'Must be a ÷ 1.5 for this table') : k === 6 ? (c.n === 6 ? 'a ÷ b must be 2 or more' : 'a ÷ b must be 1.5 or more') : k === 4 && c.n === 3 ? 'The free edge. a ÷ b may be from 0.5' : '';
         $('aHint').textContent = rect ? '' : 'Thickness should be no more than a ÷ 5, or a ÷ 10 for best accuracy';
         $('rowRo').hidden = !(k === 2 || k === 3 || (k === 4 && kind === 1));
         $('roLabel').firstChild.nodeValue = kind === 1 ? (k === 4 ? 'Radius of the load circle, ro' : 'Radius of the force circle, ro') : 'Load starts at radius, ro';
@@ -613,7 +613,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $('rowQm').hidden = kind !== 2;
         $('rowQ').hidden = kind !== 2 || S.qm !== 1; $('rowQF').hidden = kind !== 2 || S.qm !== 2;
         $('qHint').textContent = c.load.k === 'L' ? 'At the outer edge. It rises from zero at ro' : '';
-        $('qfHint').textContent = c.load.k === 'L' ? 'Taken as q × the loaded area ÷ 2' : 'Pressure × the loaded area';
+        $('qfHint').textContent = c.load.k === 'L' ? 'F = π q (a − ro)(2a + ro) ÷ 3, with q the pressure at the outer edge' : 'Pressure × the loaded area';
         $('rowDT').hidden = kind !== 3;
         $('ownMat').hidden = S.mat !== -1;
         $('point').hidden = !(k === 2 || k === 3);
@@ -635,20 +635,20 @@ document.addEventListener('DOMContentLoaded', function () {
     function sel(id, fn) { $(id).addEventListener('change', function () { fn(this.value); showRows(); changed(); }); }
     radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
     radio(['shCirc', 'shAnn', 'shRect'], function (id) { S.shape = id === 'shAnn' ? 'ann' : id === 'shRect' ? 'rect' : 'circ'; fillInputs(); });
-    radio(['thSmall', 'thLarge'], function (id) { S.theory = id === 'thLarge' ? 'large' : 'small'; fillInputs(); });
+    radio(['thSmall', 'thLarge'], function (id) {
+        if (id === 'thLarge') { var L = largeCases(); if (L.length) { S.cs[L[0][0]] = L[0][1]; } }   /* the same plate, supports and load, where there is a solution for them */
+        S.theory = id === 'thLarge' ? 'large' : 'small'; fillInputs();
+    });
     sel('selLoad', function (x) {
         var k = sec(), c = cur(), L = LOADS[k][+x], name = c.edge[1], pick = L.edges[0][0];
         L.edges.forEach(function (e) { if (e[1] === name) { pick = e[0]; } });
         S.cs[k] = pick; fillInputs();
     });
     sel('selEdge', function (x) {
-        var k = sec(); S.cs[k] = +x;
-        if (k === 6 && S.cs[6] === 6 && S.ra / S.rb < 2) { S.rb = S.ra / 2; }
-        if (k === 6 && S.cs[6] === 7 && S.ra / S.rb < 1.5) { S.rb = S.ra / 1.5; }
-        fillInputs();
+        S.cs[sec()] = +x; fillInputs();
     });
     numIn('inT', 0.01, 1e5, function (x) { S.t = x; }, 'len');
-    numIn('inA', 0.1, 1e6, function (x) { var k = sec(); if (k === 4 || k === 6) { S.ra = x; if (k === 6 && S.cs[6] <= 5) { $('inB').value = lenBare(dims().b); } } else { S.a = x; } }, 'len');
+    numIn('inA', 0.1, 1e6, function (x) { var k = sec(); if (k === 4 || k === 6) { S.ra = x; } else { S.a = x; } }, 'len');
     numIn('inB', 0.001, 1e6, function (x) { var k = sec(); if (k === 4 || k === 6) { S.rb = x; } else { S.b = x; } }, 'len');
     numIn('inRo', 0, 1e6, function (x) { if (sec() === 4) { S.rr = x; } else { S.ro = x; } }, 'len');
     numIn('inW', 1e-6, 1e12, function (x) { S.W = x; }, 'force');
@@ -686,23 +686,33 @@ document.addEventListener('DOMContentLoaded', function () {
         else { S.Q = Math.floor(G.qmax * 1000) / 1000; C.toast('Total force set to ' + fTxt(S.Q) + '.'); }
         fillInputs(); changed();
     });
-    $('btnLarge').addEventListener('click', function () {
-        var k = sec(), kind = kindOf();
-        if (k === 2) { S.cs[5] = kind === 1 ? (cur().n === 2 ? 6 : 8) : (cur().n === 4 || cur().n === 6 ? 1 : 4); }
-        if (k === 4) { S.cs[6] = 1; }
-        S.theory = 'large'; fillInputs(); changed();
-        C.toast('Now worked with large deflection.');
+    ['btnLarge', 'btnLarge2'].forEach(function (id, i) {
+        $(id).addEventListener('click', function () {
+            var L = largeCases()[i]; if (!L) { return; }
+            S.cs[L[0]] = L[1]; S.theory = 'large'; fillInputs(); changed();
+            C.toast('Now worked with large deflection, ' + L[2] + '.');
+        });
     });
 
     /* ── Results ── */
-    function largeOK() { var c = cur(); return (c.sec === 2 && c.load.kind !== 3 && S.ro < 1e-9 || c.sec === 2 && c.load.kind === 1) || (c.sec === 4 && c.load.k === 'P'); }
+    /* the large deflection cases for the same plate, supports and load as the small deflection case shown: [part, case, how the edge is
+       held in the plane of the plate]. Small deflection does not say whether the edge can slide in, so where both are worked the reader picks.
+       A ring of load, a rising pressure, a temperature difference and a load over part of the plate have none */
+    function largeCases() {
+        var c = cur(), n = c.n, r = S.ra / S.rb, is = function (x) { return Math.abs(r / x - 1) < 1e-4; };
+        if (c.sec === 2 && c.load.k === 'P' && S.ro < 1e-9) { return n === 4 ? [[5, 1, 'edge held'], [5, 2, 'edge free to slide in']] : [[5, 4, 'edge free to slide in']]; }
+        if (c.sec === 2 && c.load.k === 'F' && S.ro <= S.t / 2) { return n === 2 ? [[5, 5, 'edge held'], [5, 6, 'edge free to slide in']] : [[5, 8, 'edge held']]; }
+        if (c.sec === 4 && n === 1) { return is(1) ? [[6, 1, 'edges held']] : is(1.5) ? [[6, 5, 'edges held']] : r >= 2 - 1e-9 ? [[6, 6, 'edges held']] : []; }
+        if (c.sec === 4 && n === 8) { return is(1) ? [[6, 3, 'edges held']] : r >= 1.5 - 1e-9 ? [[6, 7, 'edges held']] : []; }
+        return [];
+    }
     function checks() {
         var c = cur(), k = c.sec, d = dims(), list = [], sfmin = sfOf(G.sfmin), ym = Math.abs(G.ymax);
         function add(group, name, val, lim, ok, note) { list.push({ group: group, name: name, val: val, lim: lim, ok: ok, note: !!note }); }
         add('Strength', 'Safety factor at yield', sfTxt(sfmin), 'At least ' + num(S.sf, 2), sfmin >= S.sf * 0.9999);
         if (k <= 4) { add('Deflection', 'Deflection within half the thickness', lenTxt(ym) + ' (' + num(ym / d.t * 100, 0) + '%)', 'At most ' + lenTxt(d.t / 2) + ', for small deflection', ym <= d.t / 2); }
         if (k === 6 && c.n >= 6) { var lim = c.n === 6 ? 2 : 1.5; add('Shape', 'Ratio of the sides, a ÷ b', num(d.a / d.b, 2), 'At least ' + num(lim, 1), !G.bad); }
-        if (k === 6) { add('Range', 'Load factor q b⁴ ÷ (E t⁴)', num(G.load, 1), 'Tables go up to 250', G.load <= 250, true); }
+        if (k === 6) { add('Range', 'Load factor q b⁴ ÷ (E t⁴)', num(G.load, G.load > 249 && G.load < 251 ? 3 : 1), 'Tables go up to 250', G.load <= 250 * (1 + 1e-9), true); }
         var thin = k === 4 || k === 6 ? d.t <= Math.min(d.a, d.b) / 4 : d.t <= (k === 3 ? d.a - d.b : d.a) / 5;
         add('Range', 'Thin plate', 't = ' + lenTxt(d.t), k === 4 || k === 6 ? 'At most b ÷ 4, ' + lenTxt(Math.min(d.a, d.b) / 4) : 'At most a ÷ 5, ' + lenTxt((k === 3 ? d.a - d.b : d.a) / 5), thin, true);
         return list;
@@ -716,16 +726,18 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     function rTxt(r) { var d = dims(), k = sec(); if (r === null) { return ''; } if (k === 2 && r < 1e-6) { return 'at the centre'; } if (Math.abs(r - d.a) < 1e-6 * d.a) { return 'at the outer edge'; } if (k === 3 && Math.abs(r - d.b) < 1e-6 * d.a) { return 'at the inner edge'; } return 'at r = ' + lenTxt(r); }
     function plate(list) {
-        var c = cur(), k = c.sec, d = dims(), fails = list.filter(function (x) { return !x.ok && !x.note; });
+        var c = cur(), k = c.sec, d = dims(), fails = list.filter(function (x) { return !x.ok && !x.note; }), out = list.filter(function (x) { return !x.ok && x.note; });
         var name = { 2: 'Circular plate', 3: 'Annular plate', 4: 'Rectangular plate', 5: 'Circular plate', 6: 'Rectangular plate' }[k];
         $('placeName').textContent = name;
         var bad = !!geomError();
-        $('status').textContent = bad ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes';
-        $('status').className = 'badge ' + (bad || fails.length ? 'text-bg-danger' : 'text-bg-success');
+        /* a plate outside the range of the method gets no verdict of its own: the numbers are only a guide there */
+        var verdict = bad ? 'Check the sizes' : fails.length ? 'Fails' : out.length ? 'Out of range' : 'Passes';
+        $('status').textContent = verdict;
+        $('status').className = 'badge ' + (bad || fails.length ? 'text-bg-danger' : out.length ? 'text-bg-warning' : 'text-bg-success');
         var sz = function (v) { return trim(C.fromSI('len', v), imp() ? 3 : 1); };
         var size = k === 4 || k === 6 ? sz(d.a) + ' × ' + sz(d.b) : (k === 3 ? 'Ø' + sz(2 * d.a) + ' / Ø' + sz(2 * d.b) : 'Ø' + sz(2 * d.a));
         $('placeSub').textContent = size + ' × ' + sz(d.t) + ' ' + C.unit('len') + ' · ' + c.load.name.toLowerCase() + (k >= 5 ? ' · large deflection' : '');
-        var sfmin = sfOf(G.sfmin), ym = Math.abs(G.ymax), smax = k <= 4 ? Math.abs(G.smax) : k === 5 ? Math.max(Math.abs(G.sr), Math.abs(G.st), typeof G.sc === 'number' ? Math.abs(G.sc) : 0) : Math.abs(G.ssum);
+        var sfmin = sfOf(G.sfmin), ym = Math.abs(G.ymax), smax = k <= 4 ? Math.abs(G.smax) : k === 5 ? Math.max(Math.abs(G.sr), Math.abs(G.st), typeof G.sc === 'number' ? Math.abs(G.sc) : 0) : Math.abs(G.smax);
         var F = [];
         var pc = ym / d.t * 100;
         F.push(['Maximum deflection', lenTxt(ym), num(pc, pc < 10 ? 1 : 0) + '% of the thickness', k > 4 || ym <= d.t / 2]);
@@ -739,12 +751,14 @@ document.addEventListener('DOMContentLoaded', function () {
         if (bad) { note = geomError()[1]; }
         else if (fails.length) {
             note = 'The plate fails ' + (fails.length === 1 ? 'one check' : fails.length + ' checks') + ': ' + fails.map(function (x) { return x.name.toLowerCase(); }).join(', ') + '.';
-            if (k <= 4 && ym > d.t / 2 && largeOK()) { note += ' It bends more than half its thickness: work it with large deflection for a truer result.'; }
-        } else { note = 'The plate passes every check.'; }
+            if (k <= 4 && ym > d.t / 2) { note += largeCases().length ? ' It bends more than half its thickness: work it with large deflection for a truer result.' : ' It bends more than half its thickness, and there is no large deflection table here for this plate and load. Make it thicker.'; }
+        } else if (out.length) { note = 'No verdict: the strength checks pass, but the plate is outside the range of the method.'; }
+        else { note = 'The plate passes every check.'; }
+        if (!bad && out.length) { note += ' ' + out.map(function (x) { return x.name + ': ' + x.val.replace(/^t = /, '') + ', ' + x.lim.charAt(0).toLowerCase() + x.lim.slice(1); }).join('. ') + '. Treat the figures as a guide only.'; }
         if (!bad && k <= 3 && G.along) { note += ' The maximum stress, ' + stTxt(smax) + ', is ' + rTxt(Math.abs(G.along.reduce(function (m, r) { return Math.max(m, Math.abs(r[6]), Math.abs(r[7])); }, 0)) === 0 ? null : whereStress()) + '.'; }
         $('plateNote').textContent = note;
         $('barPlace').textContent = name;
-        $('barValue').textContent = (bad ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes') + ' · y ' + lenTxt(ym) + ' · σ ' + stTxt(smax) + ' · safety factor ' + sfTxt(sfmin);
+        $('barValue').textContent = verdict + ' · y ' + lenTxt(ym) + ' · σ ' + stTxt(smax) + ' · safety factor ' + sfTxt(sfmin);
         $('calcBar').hidden = false;
     }
     function whereStress() {
@@ -759,16 +773,17 @@ document.addEventListener('DOMContentLoaded', function () {
         groups.forEach(function (g) {
             html += '<tr class="sm-group"><th colspan="4">' + esc(g) + '</th></tr>';
             list.filter(function (x) { return x.group === g; }).forEach(function (x) {
-                var res = x.ok ? '<span class="sm-pass">Pass</span>' : x.note ? '<span class="text-warning-emphasis fw-semibold">Note</span>' : '<span class="sm-fail">Fail</span>';
+                var res = x.ok ? '<span class="sm-pass">Pass</span>' : x.note ? '<span class="text-warning-emphasis fw-semibold">Out of range</span>' : '<span class="sm-fail">Fail</span>';
                 html += '<tr><td>' + esc(x.name) + '</td><td class="calc-num">' + esc(x.val) + '</td><td class="text-body-secondary">' + esc(x.lim) + '</td><td>' + res + '</td></tr>';
             });
         });
         $('checkTable').innerHTML = html + '</tbody>';
         var c = cur(), k = c.sec;
-        $('checkNote').textContent = k <= 4 ? 'Small deflection: the safety factor and the deflection must both pass. A note marks a limit of the method, not a failure.' : 'Large deflection: the stresses add the stretching of the plate to its bending.';
+        $('checkNote').textContent = k <= 4 ? 'Small deflection: the safety factor and the deflection must both pass. Out of range, the method does not hold and no pass is given.' : 'Large deflection: the stresses add the stretching of the plate to its bending. Out of range, the tables do not reach and no pass is given.';
         $('btnTmin').hidden = !(k <= 4 && c.load.kind !== 3);
         $('btnLmax').hidden = !(k <= 4 && c.load.kind !== 3);
-        $('btnLarge').hidden = !(k <= 4 && largeOK() && Math.abs(G.ymax) > dims().t / 2);
+        var L = k <= 4 && Math.abs(G.ymax) > dims().t / 2 ? largeCases() : [];
+        ['btnLarge', 'btnLarge2'].forEach(function (id, i) { $(id).hidden = !L[i]; if (L[i]) { $(id).textContent = 'Work it with large deflection, ' + L[i][2]; } });
         $('designBtns').hidden = $('btnTmin').hidden && $('btnLmax').hidden && $('btnLarge').hidden;
     }
     function tables() {
@@ -783,7 +798,8 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (k === 4) {
             row('Maximum deflection', lenTxt(Math.abs(G.ymax)), c.n === 3 ? 'Downwards, at the middle of the free edge' : 'Downwards, at the centre');
-            row('Maximum stress', stTxt(G.smax), c.n === 2 || c.n === 9 ? 'Under the load' : 'Coefficients α ' + num(G.alpha, 4) + ', β ' + num(G.beta, 4) + (c.n === 8 ? ', γ ' + num(G.gamma, 4) : ''));
+            row('Maximum stress', stTxt(G.smax), { load: 'Under the load', centre: 'At the centre', line: 'On the centre line', free: 'At the middle of the free edge', long: 'At the middle of the long edges', short: 'At the middle of the short edges', corner: 'At the corners, where the plate twists' }[G.where]);
+            row('Coefficients of deflection and stress, α and β', num(G.alpha, 4) + ', ' + num(G.beta, 4), 'For a ÷ b = ' + num(d.a / d.b, 3) + ' and ν = ' + num(m.nu, 3) + (c.n === 8 || c.n === 9 ? '. γ ' + num(G.gamma, 4) + (c.n === 8 ? ' at the centre' : ' at the middle of the edges') : ''));
             row('Safety factor', sfTxt(sfOf(G.sfmin)), 'Yield ' + stTxt(m.sy) + ' ÷ the maximum stress');
         }
         if (k === 5) {
@@ -797,7 +813,8 @@ document.addEventListener('DOMContentLoaded', function () {
         if (k === 6) {
             row('Maximum deflection', lenTxt(Math.abs(G.ymax)), 'Downwards, at the centre. y ÷ t = ' + num(G.yt, 3));
             row('Membrane stress', stTxt(G.sd), 'From the stretching alone');
-            row('Maximum stress', stTxt(G.ssum), 'Bending and membrane, ' + (c.n === 3 || c.n === 7 ? 'at the middle of the long edges' : 'at the centre'));
+            row(G.sother === null ? 'Maximum stress' : 'Stress at the place chosen', stTxt(G.ssum), 'Bending and membrane, ' + (c.n === 3 || c.n === 7 ? 'at the middle of the long edges' : 'at the centre'));
+            if (G.sother !== null) { row('Stress ' + (c.n === 3 ? 'at the centre' : 'at the middle of the long edges'), stTxt(G.sother), 'The larger of the two sets the safety factor'); }
             row('Safety factor', sfTxt(sfOf(G.sfmin)), 'Yield ' + stTxt(m.sy) + ' ÷ the maximum stress');
             row('Load factor', num(G.load, 1), 'q b⁴ ÷ (E t⁴)');
         }
@@ -806,10 +823,8 @@ document.addEventListener('DOMContentLoaded', function () {
             row('Maximum load', c.load.kind === 1 ? fTxt(G.Wmax) : S.qm === 1 ? prTxt(G.qmax) : fTxt(G.qmax), 'For safety factor ' + num(S.sf, 2));
         }
         if (c.load.kind === 2 && k !== 6 || k === 6) {
-            var area = G.area * (c.load.k === 'L' ? (k === 2 ? (c.n > 4 ? 0.5 : 1) : (c.n > 24 ? 0.5 : 1)) : 1);
-            if (k === 2 || k === 3) { area = G.area; }
-            var q = S.qm === 1 ? S.q : S.Q / area, Q = S.qm === 1 ? S.q * area : S.Q;
-            row(S.qm === 1 ? 'Total force' : 'Pressure', S.qm === 1 ? fTxt(Q) : prTxt(q), S.qm === 1 ? 'Pressure × the loaded area' + (c.load.k === 'L' ? ' ÷ 2' : '') : 'Total force ÷ the loaded area' + (c.load.k === 'L' ? ' × 2' : ''));
+            var area = G.area, q = S.qm === 1 ? S.q : S.Q / area, Q = S.qm === 1 ? S.q * area : S.Q;
+            row(S.qm === 1 ? 'Total force' : 'Pressure', S.qm === 1 ? fTxt(Q) : prTxt(q), c.load.k === 'L' ? (S.qm === 1 ? 'π q (a − ro)(2a + ro) ÷ 3, q the pressure at the edge' : 'At the outer edge, 3 F ÷ (π (a − ro)(2a + ro))') : S.qm === 1 ? 'Pressure × the loaded area' : 'Total force ÷ the loaded area');
         }
         if (c.load.kind === 1 && (k === 2 || k === 3) && S.ro < d.t / 2 && (k === 3 ? c.n <= 12 : c.n <= 2)) { row('Equivalent load radius', lenTxt(G.roEq), 'Used as the force circle is under half the thickness'); }
         if (c.load.kind === 1 && k === 4 && d.ro < d.t / 2) { row('Equivalent load radius', lenTxt(G.roEq), 'Used as the load circle is under half the thickness'); }

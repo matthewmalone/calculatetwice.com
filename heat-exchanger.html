@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -170,7 +170,7 @@
             <select class="form-select" id="hF" data-k="hF" data-num></select>
         </div>
         <div class="calc-row">
-            <label for="hC">Specific heat capacity, cp<span class="calc-hint">Set by the fluid at its mean temperature. Change it for your own</span></label>
+            <label for="hC">Specific heat capacity, cp<span class="calc-hint" id="hCHint"></span></label>
             <div class="input-group"><input type="number" class="form-control" id="hC" data-k="hC" data-kind="cp" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cp">J/(kg·K)</span></div>
         </div>
         <div class="calc-row">
@@ -187,7 +187,7 @@
             <select class="form-select" id="cF" data-k="cF" data-num></select>
         </div>
         <div class="calc-row">
-            <label for="cC">Specific heat capacity, cp<span class="calc-hint">Set by the fluid at its mean temperature. Change it for your own</span></label>
+            <label for="cC">Specific heat capacity, cp<span class="calc-hint" id="cCHint"></span></label>
             <div class="input-group"><input type="number" class="form-control" id="cC" data-k="cC" data-kind="cp" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cp">J/(kg·K)</span></div>
         </div>
         <div class="calc-row">
@@ -343,14 +343,14 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="heat-data.js?v=f1a02a9456"></script>
-<script src="heat-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
-<script src="heat-props.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="heat-data.js?v=0f0977ae82"></script>
+<script src="heat-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
+<script src="heat-props.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Heat Exchanger. The ε–NTU and LMTD relations are in heat-engine.js (W, K, kg/s), the fluid properties in heat-props.js,
@@ -374,13 +374,33 @@ document.addEventListener('DOMContentLoaded', function () {
     function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 2) + NB + C.unit('temp') : '–'; }
     var queued = false, X = null;
     function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
-    function cpAt(f, t) { var p = f >= 0 ? H.fluid(f, t) : null; return p && p.cp > 0 ? +p.cp.toPrecision(5) : null; }
+    function cpAt(f, t) { var p = f >= 0 ? H.fluid(f, t) : null; return p && p.cp > 0 ? p.cp : null; }
     function after(k) {
-        if (/^[hc]F$|^[hc]I$|^To$|^which$|^mode$/.test(k)) { var o = X && X.r; var th = o ? (S.hI + o.hO) / 2 : S.hI, tc = o ? (S.cI + o.cO) / 2 : S.cI, a = cpAt(S.hF, th), b = cpAt(S.cF, tc); if (a && /^h|^To|^which|^mode/.test(k)) { S.hC = a; } if (b && /^c|^To|^which|^mode/.test(k)) { S.cC = b; } }
-        if (k === 'u' || /F$|I$|^To$|^which$|^mode$/.test(k)) { C.units = S.u; U.fill(S); }
+        /* a specific heat typed in is the user's own: the choice of fluid then says so. With a fluid chosen it is worked out in render() */
+        if (k === 'hC') { S.hF = -1; $('hF').value = '-1'; } if (k === 'cC') { S.cF = -1; $('cF').value = '-1'; }
+        if (k === 'u') { C.units = S.u; U.fill(S); }
         showRows();
     }
     U.bind(S, changed, after);
+    /* the specific heats of the listed fluids at their mean temperatures. Each depends on the outlet temperatures, which depend on
+       them, so they are worked out afresh from the inlets until they settle: the result never depends on what was shown before */
+    function settle() {
+        var tho = S.mode === 'size' && S.which === 'h' ? S.To : S.hI, tco = S.mode === 'size' && S.which === 'c' ? S.To : S.cI, it, a, b, Ch, Cc, Q;
+        if (S.hF < 0 && S.cF < 0) { return; }
+        for (it = 0; it < 100; it++) {
+            a = S.hF >= 0 ? cpAt(S.hF, (S.hI + tho) / 2) : null; b = S.cF >= 0 ? cpAt(S.cF, (S.cI + tco) / 2) : null;
+            if (a) { S.hC = a; } if (b) { S.cC = b; }
+            Ch = S.hM * S.hC; Cc = S.cM * S.cC;
+            if (S.mode === 'size') { Q = S.which === 'h' ? Ch * (S.hI - S.To) : Cc * (S.To - S.cI); }
+            else { Q = H.hxRate(S.type, S.hI, S.cI, Ch, Cc, Ueff() * (S.basis === 'A' ? S.SA : S.SL), S.mix, S.Fo).Q; }
+            /* an outlet cannot pass the inlet of the other stream: held there while the duty asked for is out of reach */
+            var h2 = Math.max(S.cI, S.hI - Q / Ch), c2 = Math.min(S.hI, S.cI + Q / Cc); if (!fin(h2) || !fin(c2)) { return; }
+            var d = Math.abs(h2 - tho) + Math.abs(c2 - tco); tho = h2; tco = c2; if (d < 1e-7) { break; }
+        }
+        [['hC', 'hF'], ['cC', 'cF']].forEach(function (q) { if (S[q[1]] >= 0 && document.activeElement !== $(q[0])) { $(q[0]).value = String(+C.fromSI('cp', +S[q[0]].toPrecision(5)).toPrecision(5)); $(q[0]).classList.remove('is-invalid'); } });
+        X_t = [(S.hI + tho) / 2, (S.cI + tco) / 2];
+    }
+    var X_t = [NaN, NaN];
     function showRows() {
         $('mixRow').hidden = S.type !== 'G'; $('fRow').hidden = S.type !== 'X';
         $('uaRow').hidden = S.basis !== 'A'; $('rfRow').hidden = S.basis !== 'A'; $('ulRow').hidden = S.basis !== 'L';
@@ -391,10 +411,14 @@ document.addEventListener('DOMContentLoaded', function () {
     C.shareButtons(shareLink);
     function Ueff() { return S.basis === 'A' ? 1 / (1 / S.U + S.Rf) : S.UL; }
     function blank(msg) {
+        $('placeName').textContent = 'No result'; $('placeSub').textContent = '';
         $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the inputs'; $('facts').innerHTML = ''; $('note').textContent = msg; $('oFig').innerHTML = ''; $('eFig').innerHTML = ''; $('resTable').innerHTML = '';
         $('barPlace').textContent = 'Heat exchanger'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
     }
     function render() {
+        if (S.hI > S.cI) { settle(); }
+        $('hCHint').textContent = S.hF >= 0 ? 'Of the fluid at its mean temperature' + (fin(X_t[0]) ? ', ' + tmp(X_t[0]) : '') + '. Type another for your own' : 'Your own. Choose a fluid above to have it worked out';
+        $('cCHint').textContent = S.cF >= 0 ? 'Of the fluid at its mean temperature' + (fin(X_t[1]) ? ', ' + tmp(X_t[1]) : '') + '. Type another for your own' : 'Your own. Choose a fluid above to have it worked out';
         var Ch = S.hM * S.hC, Cc = S.cM * S.cC, Ue = Ueff(), Fo = S.Fo, r;
         $('hFHint').textContent = S.hF >= 0 ? H.FLUIDS[S.hF][0] + '. ' + H.rangeNote(S.hF, S.hI) : ''; $('cFHint').textContent = S.cF >= 0 ? H.FLUIDS[S.cF][0] + '. ' + H.rangeNote(S.cF, S.cI) : '';
         if (!(S.hI > S.cI)) { X = null; blank('The hot stream has to enter hotter than the cold one.'); return; }
@@ -454,7 +478,7 @@ document.addEventListener('DOMContentLoaded', function () {
             dots: [[r.NTU, r.eps * 100, 'This exchanger: ε ' + sig(r.eps * 100, 3) + ' %, NTU ' + sig(r.NTU, 3)]] })
             + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3"><span><span class="sm-ln"></span> This type</span><span><span class="sm-ln tp-kd"></span> Counterflow</span></figcaption>';
     }
-    U.fill(S); showRows(); render(); after('To'); U.fill(S); render();
+    U.fill(S); showRows(); render();
     var lastW = '';
     if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
 })();

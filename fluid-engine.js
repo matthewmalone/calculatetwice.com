@@ -52,7 +52,7 @@
             case 'C': return 0.11 * Math.pow(68 / Re + kr, 0.25);
             case 'E': var a = Math.pow(2.457 * Math.log(1 / (Math.pow(7 / Re, 0.9) + 0.27 * kr)), 16), b = Math.pow(37530 / Re, 16); return 8 * Math.pow(Math.pow(8 / Re, 12) + 1 / Math.pow(a + b, 1.5), 1 / 12);
             case 'F': return 1 / Math.pow(2 * log10(3.7 / kr), 2);
-            default: L = 0.11 * Math.pow(68 / Re + kr, 0.25); for (i = 0; i < 30; i++) { L = 1 / Math.pow(-2 * log10(2.51 / (Re * Math.sqrt(L)) + kr / 3.7), 2); } return L;
+            default: L = 0.11 * Math.pow(68 / Re + kr, 0.25); for (i = 0; i < 30; i++) { var L0 = L; L = 1 / Math.pow(-2 * log10(2.51 / (Re * Math.sqrt(L)) + kr / 3.7), 2); if (Math.abs(L - L0) < 1e-15 * L) { break; } } return L;
         }
     }
     var ROUGH = [['Hydraulically smooth', 0], ['Steel, seamless', 0.06], ['Steel, welded, new', 0.07], ['Steel, welded, corroded', 0.3], ['Steel sheet, welded (air ducts)', 0.65],
@@ -82,45 +82,60 @@
         }
         return { S: S, I: I, y0: y0, yG: yG, hG: hG, F: F, yP: yP, hP: hP, horiz: horiz, ycg: ycg, MG: horiz ? 0 : o.rho * o.g * c * I };
     }
-    /* a tank with a free surface accelerating along its length. o: L, h0, H (height of the tank), acc, rho, g */
+    /* a tank with a free surface accelerating along its length. o: L, h0, H (height of the tank, 0 for none given), acc, rho, g.
+       hNeed: the level at the back with walls high enough. When that is over the rim the liquid spills until its high edge stands at
+       the rim, and the levels, the volume left and the pressures are those after the spill */
     function accel(o) {
-        var t = o.acc / o.g, al = Math.atan(t), dh = o.L / 2 * t, r = { alpha: al / D2R, dh: dh }, x, hr;
-        if (dh <= o.h0) { r.hRear = o.h0 + dh; r.hFront = o.h0 - dh; r.dry = 0; }
-        else { x = Math.sqrt(2 * o.h0 * o.L / t); hr = x * t; r.hRear = hr; r.hFront = 0; r.dry = o.L - x; }
+        var t = o.acc / o.g, al = Math.atan(t), cap = o.H > 0, h0 = cap ? Math.min(o.h0, o.H) : o.h0, dh = o.L / 2 * t, r = { alpha: al / D2R, dh: dh };
+        function set(hr) { r.hRear = hr; r.hFront = Math.max(0, hr - o.L * t); r.dry = t > 0 ? Math.max(0, o.L - hr / t) : 0; }
+        r.hNeed = dh <= o.h0 ? o.h0 + dh : Math.sqrt(2 * o.h0 * o.L * t);
+        r.spill = cap && r.hNeed > o.H * (1 + 1e-12);
+        set(r.spill ? o.H : r.hNeed);
+        r.V0 = o.h0 * o.L; r.V = r.dry > 0 ? r.hRear * (o.L - r.dry) / 2 : (r.hRear + r.hFront) / 2 * o.L;      /* per metre of width */
         r.pRear = o.rho * o.g * r.hRear; r.pFront = o.rho * o.g * r.hFront;
-        r.spill = o.H > 0 && r.hRear > o.H;
         r.Fx = o.rho * o.g * (r.hRear * r.hRear - r.hFront * r.hFront) / 2;   /* net push on the end walls, per metre of width */
         return r;
     }
-    /* a round tank turning about its axis. o: D, h0, H, n (rpm), r (radius for the results), rho, g */
+    /* a round tank turning about its axis. o: D, h0, H (0 for none given), n (rpm), r (radius for the results), rho, g. As above, hNeed
+       is the level at the wall without a rim, and after a spill the surface is the same paraboloid with its edge at the rim */
     function rotate(o) {
-        var R = o.D / 2, w = o.n * Math.PI / 30, dh = w * w * R * R / (4 * o.g), r = { w: w, dh: dh }, z0, r0 = 0;
-        if (dh <= o.h0) { z0 = o.h0 - dh; r.hWall = o.h0 + dh; }
-        else { r0 = Math.sqrt(Math.max(0, R * R - 2 * R * Math.sqrt(o.g * o.h0) / w)); z0 = 0; r.hWall = w * w * (R * R - r0 * r0) / (2 * o.g); }
+        var R = o.D / 2, w = o.n * Math.PI / 30, up = w * w * R * R / (2 * o.g), dh = up / 2, r = { w: w, dh: dh }, z0, r0 = 0;
+        /* the level at the wall hw gives the centre hw − ω² R² ÷ 2g, or a dry centre out to r0 */
+        r.hNeed = dh <= o.h0 ? o.h0 + dh : w * R * Math.sqrt(o.h0 / o.g);
+        r.spill = o.H > 0 && r.hNeed > o.H * (1 + 1e-12);
+        r.hWall = r.spill ? o.H : r.hNeed; z0 = r.hWall - up;
+        if (z0 < 0) { r0 = Math.sqrt(Math.max(0, R * R - 2 * o.g * r.hWall / (w * w))); z0 = 0; }
         r.r0 = r0; r.hCentre = z0;
         function z(x) { return r0 > 0 ? (x <= r0 ? 0 : w * w * (x * x - r0 * r0) / (2 * o.g)) : z0 + w * w * x * x / (2 * o.g); }   /* the depth at x; dry only inside r0 */
-        r.z = z; r.zr = z(Math.min(o.r, R)); r.angle = Math.atan(w * w * Math.min(o.r, R) / o.g) / D2R;
+        r.z = z; r.rr = Math.min(o.r, R); r.zr = z(r.rr); r.dryHere = r0 > 0 && r.rr < r0;
+        r.angle = r.dryHere ? NaN : Math.atan(w * w * r.rr / o.g) / D2R;                /* no surface where the floor is dry */
+        r.V0 = Math.PI * R * R * o.h0; r.V = r0 > 0 ? Math.PI * w * w * Math.pow(R * R - r0 * r0, 2) / (4 * o.g) : Math.PI * R * R * (r.hWall - dh);
         r.pCentre = o.rho * o.g * r.hCentre; r.pWall = o.rho * o.g * r.hWall; r.pr = o.rho * o.g * r.zr;
-        r.spill = o.H > 0 && r.hWall > o.H;
         /* the speed at which the liquid reaches the rim: with the centre still wet ω = √(4 g (H − h0)) ÷ R; once the centre is dry
            (H > 2 h0) the volume π R² h0 = π g H² ÷ ω² gives ω = H ÷ R · √(g ÷ h0) */
-        r.nSpill = !(o.H > o.h0) ? 0 : (o.H <= 2 * o.h0 ? Math.sqrt(4 * o.g * (o.H - o.h0)) / R : o.H / R * Math.sqrt(o.g / o.h0)) * 30 / Math.PI;
+        r.spillDry = o.H > 2 * o.h0;
+        r.nSpill = !(o.H > o.h0) ? 0 : (r.spillDry ? o.H / R * Math.sqrt(o.g / o.h0) : Math.sqrt(4 * o.g * (o.H - o.h0)) / R) * 30 / Math.PI;
         return r;
     }
 
     /* ── openings ── */
     var MURE = [[1, 0.671], [100, 0.671], [300, 0.69], [5000, 0.665], [10000, 0.65], [50000, 0.617], [100000, 0.609], [200000, 0.604], [300000, 0.6], [1e6, 0.595], [1e9, 0.59]];
-    function muRe(Re) { var t = MURE.map(function (q) { return [Math.log(q[0]), q[1]]; }); return lin(t, Math.log(Math.max(1, Re))); }
+    var MURELN = MURE.map(function (q) { return [Math.log(q[0]), q[1]]; });
+    function muRe(Re) { return lin(MURELN, Math.log(Math.max(1, Re))); }
     /* a small sharp-edged opening in the bottom or side of a tank. o: dp (pressure above the level less outside), h1, d1 (tank),
-       d2 (hole), alpha (contraction), phi (velocity), h2 (level to drain to), t0 (time open), rho, g, nu */
+       d2 (hole), alpha (contraction), phi (velocity), h2 (level to drain to), t0 (time open), rho, g, nu, muOf (the discharge
+       coefficient at a Reynolds number, in place of alpha phi: the draining then follows it as the level falls), quick (the flow
+       only, not the draining) */
     function small(o) {
         var S1 = Math.PI * o.d1 * o.d1 / 4, S2 = Math.PI * o.d2 * o.d2 / 4, hp = o.dp / (o.rho * o.g), H = o.h1 + hp, r = { S1: S1, S2: S2, hp: hp };
-        r.ok = H > 0 && S2 < S1;
+        r.empty = !(o.h1 > 0);                                           /* no liquid above the hole: gas alone would leave */
+        r.ok = H > 0 && S2 < S1 && !r.empty;
         r.vt = r.ok ? Math.sqrt(2 * o.g * H / (1 - Math.pow(S2 / S1, 2))) : 0;
         r.Re = r.vt * o.d2 / o.nu; r.muRe = muRe(r.Re);
-        r.mu = o.alpha * o.phi; r.v = o.phi * r.vt; r.Q = r.mu * S2 * r.vt;
+        r.mu = o.muOf ? o.muOf(r.Re) : o.alpha * o.phi; r.v = o.phi * r.vt; r.Q = r.mu * S2 * r.vt;
         /* the flow only runs outwards: with no head at the start (or no opening that works) the level stays where it is. Otherwise
            it falls until the head is spent, at the hole or where the level balances the pressure outside, hStop, never below it */
+        if (o.quick) { return r; }
         r.hStop = r.ok ? Math.min(o.h1, Math.max(0, -hp)) : o.h1;
         r.stops = r.ok && r.hStop > 0;                                   /* the flow stops with liquid still above the hole */
         if (!r.ok) {
@@ -128,7 +143,24 @@
             r.level = function () { return o.h1; };
             return r;
         }
-        var k = r.mu * S2 / S1 * Math.sqrt(2 * o.g / (1 - Math.pow(S2 / S1, 2)));   /* the level's own speed counted, as in the jet speed */
+        var c = Math.sqrt(2 * o.g / (1 - Math.pow(S2 / S1, 2)));         /* vt = c √(h + hp), the level's own speed counted */
+        if (o.muOf) {
+            /* with q = √(h + hp), S1 dh = −μ S2 c q dt gives dt = −2 S1 ÷ (S2 c) dq ÷ μ: summed by Simpson's rule from the start down to
+               the level where the flow stops, with μ taken afresh at every step */
+            var q1 = Math.sqrt(H), q0 = Math.sqrt(Math.max(0, r.hStop + hp)), N = 4000, dq = (q1 - q0) / N, f = 2 * S1 / (S2 * c), T = [0], im = function (q) { return 1 / o.muOf(c * q * o.d2 / o.nu); }, a = im(q1);
+            for (var i = 1; i <= N; i++) { var q = q1 - i * dq, e = im(q); T.push(T[i - 1] + f * dq / 6 * (a + 4 * im(q + dq / 2) + e)); a = e; }
+            r.muEnd = 1 / a; r.tFull = T[N];
+            var tAt = function (h) { var x = dq > 0 ? (q1 - Math.sqrt(Math.max(0, h + hp))) / dq : 0, j = Math.min(N - 1, Math.max(0, Math.floor(x))); return T[j] + (T[j + 1] - T[j]) * (x - j); };
+            r.t12 = o.h2 < o.h1 ? (o.h2 < r.hStop ? Infinity : tAt(o.h2)) : 0;
+            r.level = function (t) {
+                if (t >= r.tFull) { return r.hStop; } if (!(t > 0)) { return o.h1; }
+                var lo = 0, hi = N; while (hi - lo > 1) { var m = (lo + hi) >> 1; if (T[m] <= t) { lo = m; } else { hi = m; } }
+                var qq = q1 - (lo + (t - T[lo]) / (T[hi] - T[lo])) * dq; return Math.min(o.h1, Math.max(r.hStop, qq * qq - hp));
+            };
+            r.hT = r.level(o.t0); r.Vout = Math.min(o.h1 * S1, Math.max(0, (o.h1 - r.hT) * S1));
+            return r;
+        }
+        var k = r.mu * S2 / S1 * c;
         function tTo(h) { return Math.max(0, 2 / k * (Math.sqrt(Math.max(0, o.h1 + hp)) - Math.sqrt(Math.max(0, h + hp)))); }
         r.tFull = tTo(r.hStop); r.t12 = o.h2 < o.h1 ? (o.h2 < r.hStop ? Infinity : tTo(o.h2)) : 0;   /* below hStop the flow has stopped */
         r.level = function (t) { var q = Math.sqrt(Math.max(0, o.h1 + hp)) - k / 2 * Math.max(0, t); return Math.min(o.h1, Math.max(r.hStop, q > 0 ? q * q - hp : r.hStop)); };
@@ -171,7 +203,9 @@
             else if (o.method === 'bazin') { r.Cd = (0.6075 + 0.0045 / o.h) * (1 + 0.55 * hh * hh); }
             else if (o.method === 'hansen') { r.Cd = 0.61706 / (1 - 0.35815 * Math.pow(o.h, 1.5)); }
             else { r.Cd = (0.5755 + 0.017 / (o.h + 0.18) - 0.075 / (o.b + 1.2)) * (1 + (0.25 * bB * bB + 0.025 + 0.0375 / (hh * hh + 0.02)) * hh * hh); }
-            if (!(r.Cd > 0) || !isFinite(r.Cd)) { r.Cd = 0; }                  /* past its range a formula can give a coefficient below zero */
+            /* past its range a formula can give a coefficient of nothing or less, or run off where its denominator nears nothing: that
+               says nothing about the flow, so there is no result, not a flow of zero */
+            r.na = !(r.Cd > 0 && r.Cd < 2); if (r.na) { r.Cd = NaN; }
             r.Q = 2 / 3 * r.Cd * o.b * Math.sqrt(2 * o.g) * Math.pow(o.h, 1.5);
             r.valid = { B: o.B >= o.b, hp: hp <= 2.5, Cd: r.Cd >= 0.5 && r.Cd <= 0.9 };
         }
@@ -227,14 +261,23 @@
            (∫ λ ÷ d (S2 ÷ S(x))² dx), so a cone of the pipe's own bore is simply more pipe; a diffuser adds the loss of its widening
            (S2 ÷ S − 1)² sin δ, which falls to nothing as the bores come together */
         var zw = cone && d2 > o.d ? Math.pow(S2 / S - 1, 2) * Math.sin(Math.min(delta, Math.PI / 2)) : 0;
+        /* the bore D runs evenly from d to d2, so dx = L2 dD ÷ (d2 − d), and Re = vo d2² ÷ (ν D). The laminar part, where D is wider
+           than Dc at the critical Re, has the exact integral of λ = 64 ÷ Re. The turbulent part is summed by Simpson's rule in ln D,
+           whose steps crowd towards the small end where the loss is made */
         function coneFriction(vo) {
-            var n = 32, h = L2 / n, sum = 0, lsum = 0, wsum = 0;
-            for (var i = 0; i <= n; i++) {
-                var dx = o.d + (d2 - o.d) * i / n, w = i === 0 || i === n ? 1 : i % 2 ? 4 : 2, la = lambda(vo * d2 * d2 / (dx * o.nu), o.k, dx, o.ReCr, o.method);
-                sum += w * la / dx * Math.pow(d2 / dx, 4); lsum += w * la; wsum += w;
+            var A = o.d, B = d2;
+            if (Math.abs(B - A) <= 1e-9 * A) { lamN = lambda(vo * d2 / o.nu, o.k, d2, o.ReCr, o.method); return lamN * L2 / d2; }
+            var lo = Math.min(A, B), hi = Math.max(A, B), Dc = Math.min(hi, Math.max(lo, vo * d2 * d2 / (o.nu * o.ReCr))), c = 64 * o.nu / (vo * d2 * d2), sum = 0, lsum = 0;
+            if (hi > Dc) { sum += c * Math.pow(d2, 4) * (Math.pow(Dc, -3) - Math.pow(hi, -3)) / 3; lsum += c * (hi * hi - Dc * Dc) / 2; }
+            if (Dc > lo) {
+                var a = Math.log(lo), n = 2 * Math.max(2, Math.ceil((Math.log(Dc) - a) / 0.1)), h = (Math.log(Dc) - a) / n;     /* steps of 0.05 at most */
+                for (var i = 0; i <= n; i++) {
+                    var D = Math.exp(a + i * h), w = (i === 0 || i === n ? 1 : i % 2 ? 4 : 2) * h / 3, la = lambda(Math.max(o.ReCr, vo * d2 * d2 / (D * o.nu)), o.k, D, o.ReCr, o.method);
+                    sum += w * la * Math.pow(d2 / D, 4); lsum += w * la * D;
+                }
             }
-            lamN = lsum / wsum;                                        /* the mean friction factor along the cone, for the table */
-            return sum * h / 3;
+            lamN = lsum / (hi - lo);                                   /* the mean friction factor along the cone, for the table */
+            return sum * L2 / (hi - lo);
         }
         function sumAt(v) {
             lam = lambda(v * S2 / S * o.d / o.nu, o.k, o.d, o.ReCr, o.method);
@@ -311,7 +354,12 @@
         r.Pin = r.Q * o.rho * o.g * E; r.Po = o.rho * r.Q * vo * vo / 2; r.Pz = r.Pin - r.Po; r.Pp = r.Q * o.dp; r.Ph = r.Q * o.rho * o.g * o.H; r.Pv = o.rho * r.Q * o.v0 * o.v0 / 2;
         return r;
     }
-    /* ── water hammer. o: E (pipe), nu (its Poisson's ratio), d, t, L, v1, v2, tc, K, rho, p0 (pressure in the pipe before) ── */
+    /* the vapour pressure of water (Pa, absolute) from 0 to 100 °C, from the steam tables, read on a straight line of its logarithm.
+       Seawater of 35 g/kg stands about 1.9 % lower. NaN for the other liquids */
+    var PVW = [[0, 611.2], [10, 1228.2], [20, 2339.3], [30, 4247], [40, 7384.9], [50, 12352], [60, 19946], [70, 31201], [80, 47414], [90, 70182], [100, 101420]];
+    function vapour(i, T) { var k = FLUIDS[i] && FLUIDS[i][6]; return k === 'w' || k === 's' ? Math.exp(lin(PVW.map(function (q) { return [q[0], Math.log(q[1])]; }), T)) * (k === 's' ? 0.981 : 1) : NaN; }
+    /* ── water hammer. o: E (pipe), nu (its Poisson's ratio), d, t, L, v1, v2, tc, K, rho, p0 (gauge pressure in the pipe before),
+       pat (atmospheric pressure), pv (vapour pressure, absolute) ── */
     var PIPEMAT = [['Steel', 206, 0.3], ['Cast iron, ordinary', 60, 0.26], ['Cast iron, good grade', 120, 0.26], ['Aluminium', 70, 0.33], ['Copper', 117, 0.34], ['Ductile iron', 169, 0.28], ['Concrete', 30, 0.2], ['PVC', 3, 0.4], ['Polyethylene, HDPE', 0.9, 0.46]];
     function hammer(o) {
         var r = {}, Dout = o.d + 2 * o.t;
@@ -328,9 +376,15 @@
         r.dpRigid = o.tc <= r.T0 ? o.rho * r.a0 * r.dv : 2 * o.rho * o.L * r.dv / o.tc;
         r.dpJ = o.rho * r.a * r.dv;
         r.p = o.p0 + r.dp;
-        /* the stresses at the bore: thin wall p d ÷ 2t and p d ÷ 4t, thick wall by Lamé (closed ends) */
-        if (r.thin) { r.sl = r.p * o.d / (4 * o.t); r.sc = r.p * o.d / (2 * o.t); }
-        else { var ri2 = o.d * o.d / 4, ro2 = Dout * Dout / 4; r.sc = r.p * (ro2 + ri2) / (ro2 - ri2); r.sl = r.p * ri2 / (ro2 - ri2); }
+        /* the pressures against a vacuum: before, in the first wave, and in the swing the other way when the wave comes back from the
+           tank, at most as far below the pressure before as the first was above it. A liquid column holds only above its vapour
+           pressure: below it the liquid parts from itself and neither the wave nor its stresses are those of a full pipe */
+        var pat = o.pat >= 0 ? o.pat : 101325, pv = o.pv >= 0 ? o.pv : 0;
+        r.abs0 = o.p0 + pat; r.abs = r.p + pat; r.absBack = o.p0 - Math.abs(r.dp) + pat; r.pv = pv;
+        r.parted = r.abs < pv || r.abs0 < pv; r.partsBack = !r.parted && r.absBack < pv;
+        /* the stresses at the bore by Lamé (closed ends) for every wall, with the mean hoop stress p d ÷ 2t beside them */
+        var ri2 = o.d * o.d / 4, ro2 = Dout * Dout / 4;
+        r.sc = r.parted ? NaN : r.p * (ro2 + ri2) / (ro2 - ri2); r.sl = r.parted ? NaN : r.p * ri2 / (ro2 - ri2); r.sm = r.parted ? NaN : r.p * o.d / (2 * o.t);
         var m = o.rho * Math.PI * o.d * o.d / 4 * o.L;
         r.Ek = 0.5 * m * (o.v1 * o.v1 - o.v2 * o.v2);                   /* the kinetic energy taken out of the liquid */
         r.Ew = 0.5 * m * r.dv * r.dv;                                     /* the energy the full surge stores in the liquid and the wall */
@@ -338,5 +392,5 @@
     }
     window.FLUID = { FLUIDS: FLUIDS, props: props, LAMBDA: LAMBDA, lambda: lambda, ROUGH: ROUGH, plane: plane, accel: accel, rotate: rotate, muRe: muRe, small: small, large: large,
         KC: KC, WEIRM: WEIRM, rectWeir: rectWeir, drowned: drowned, vWeir: vWeir, inletZeta: inletZeta, bendZeta: bendZeta, changeZeta: changeZeta, nozzlePipe: nozzlePipe,
-        pipeline: pipeline, PIPEMAT: PIPEMAT, hammer: hammer };
+        pipeline: pipeline, PIPEMAT: PIPEMAT, vapour: vapour, hammer: hammer };
 })();
