@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spot Weld Calculator – Calculate Twice</title>
+    <meta name="description" content="Resistance spot welds in single and double shear and in tension: weld stress, safety factor against yield and minimum size.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/spot-weld.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Spot Weld Calculator – Calculate Twice">
+    <meta property="og:description" content="Resistance spot welds in single and double shear and in tension: weld stress, safety factor against yield and minimum size.">
+    <meta property="og:url" content="https://www.calculatetwice.com/spot-weld.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spot Weld Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Resistance spot welds in single and double shear and in tension: weld stress, safety factor against yield and minimum size.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/spot-weld.html#app", "name": "Spot Weld", "url": "https://www.calculatetwice.com/spot-weld.html", "description": "Resistance spot welds in single and double shear and in tension: weld stress, safety factor against yield and minimum size.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Spot Weld", "item": "https://www.calculatetwice.com/spot-weld.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#spot-weld">Spot Weld</a>
+        <a href="#joint">Joint</a>
+        <a href="#sizes">Sizes</a>
+        <a href="#loads">Loads</a>
+        <a href="#material">Material and Method</a>
+        <a href="#settings">Calculation Settings</a>
+        <a href="#checks">Checks</a>
+        <a href="#group">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1" data-kinds="spot">
+
+    <section id="spot-weld">
+        <h1 class="mb-3">Spot Weld</h1>
+        <p>Check the resistance spot welds of a lap joint in single or double shear, or spot welds pulled in tension. Enter the sheet thickness, the spot diameter, the number of spots and the load, and see the stress in the welds and the safety factor against yield.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The weld tables did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#joint" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="cd-figs wd-figs">
+                <div class="ev-fig wd-fig" id="mainFig"></div>
+                <div class="cd-chainfig wd-fig" id="sideFig"></div>
+            </div>
+            <div class="wd-fig wd-secfig" id="secFig"></div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw wd-sw-part"></span>Parts</li>
+                <li><span class="sm-ln wd-ln-weld"></span><span id="lgWeld">Welds</span></li>
+                <li><span class="sm-sw wd-sw-cut"></span>Cut faces, in sections</li>
+                <li><span class="sm-ln wd-ln-load"></span>Loads</li>
+                <li id="lgG"><span class="wd-dot"></span>G, centroid of the welds</li>
+            </ul>
+            <p class="mb-0 mt-2" id="weldNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Joint</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowKind">
+            <label for="selKind">Kind of weld<span class="calc-hint" id="kindHint"></span></label>
+            <select class="form-select" id="selKind">
+                <option value="butt">Butt welds</option>
+                <option value="lap">Fillet welds, loads in the plane of the welds</option>
+                <option value="beam">Fillet welds, beam welded to a base</option>
+                <option value="plug">Plug and slot welds</option>
+                <option value="spot">Spot welds</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selType">Joint<span class="calc-hint" id="typeHint"></span></label>
+            <select class="form-select" id="selType"></select>
+        </div>
+        <div class="calc-row" id="rowEff">
+            <span class="calc-label" id="effLabel">Weld length used<span class="calc-hint">The ends of a weld are weaker. The effective length takes off one throat at each end (one plate thickness for butt welds)</span></span>
+            <div class="btn-group" role="group" aria-labelledby="effLabel">
+                <input type="radio" class="btn-check" name="eff" id="effOn" autocomplete="off"><label class="btn btn-outline-secondary" for="effOn">Effective</label>
+                <input type="radio" class="btn-check" name="eff" id="effOff" autocomplete="off"><label class="btn btn-outline-secondary" for="effOff">Full length</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowInner">
+            <span class="calc-label" id="innerLabel">Weld round the shape<span class="calc-hint">An inside weld runs round the inside of a hole in the other part</span></span>
+            <div class="btn-group" role="group" aria-labelledby="innerLabel">
+                <input type="radio" class="btn-check" name="inner" id="innerOff" autocomplete="off"><label class="btn btn-outline-secondary" for="innerOff">Outside</label>
+                <input type="radio" class="btn-check" name="inner" id="innerOn" autocomplete="off"><label class="btn btn-outline-secondary" for="innerOn">Inside</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowDbl">
+            <span class="calc-label" id="dblLabel">Lap joint<span class="calc-hint">Double: the part is between two plates, so two sets of welds share the load</span></span>
+            <div class="btn-group" role="group" aria-labelledby="dblLabel">
+                <input type="radio" class="btn-check" name="dbl" id="dblOff" autocomplete="off"><label class="btn btn-outline-secondary" for="dblOff">Single</label>
+                <input type="radio" class="btn-check" name="dbl" id="dblOn" autocomplete="off"><label class="btn btn-outline-secondary" for="dblOn">Double</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowPos">
+            <span class="calc-label" id="posLabel">Weld in compression<span class="calc-hint">Where the beam bends towards the base, that side of the weld is pressed together. It can be left out when the parts bear on each other there</span></span>
+            <div class="btn-group" role="group" aria-labelledby="posLabel">
+                <input type="radio" class="btn-check" name="pos" id="posOn" autocomplete="off"><label class="btn btn-outline-secondary" for="posOn">Left out</label>
+                <input type="radio" class="btn-check" name="pos" id="posOff" autocomplete="off"><label class="btn btn-outline-secondary" for="posOff">Checked</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="sizes">
+        <h2 class="border-top pt-4 mt-5">Sizes</h2>
+        <div id="sizeRows"></div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Size automatically<span class="calc-hint">The smallest size above that passes every check</span></span>
+            <div><button type="button" class="btn btn-primary w-100" id="btnSmallest">Use the smallest size that passes</button></div>
+        </div>
+    </section>
+
+    <section id="loads">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <p id="loadsNote">Tick each load that acts on the joint. The loads act together.</p>
+        <div id="loadRows"></div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Material and Method</h2>
+        <div class="calc-row">
+            <label for="selStd">Material standard<span class="calc-hint">For the thinner or weaker of the parts joined</span></label>
+            <select class="form-select" id="selStd"></select>
+        </div>
+        <div class="calc-row" id="rowMat">
+            <label for="selMat">Material<span class="calc-hint" id="matHint"></span></label>
+            <select class="form-select" id="selMat"></select>
+        </div>
+        <div class="calc-row" id="rowSy">
+            <label for="inSy">Yield strength<span class="calc-hint" id="syHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSy" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="methodLabel">Method<span class="calc-hint" id="methodHint"></span></span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="methodLabel">
+                <input type="radio" class="btn-check" name="method" id="m1" autocomplete="off"><label class="btn btn-outline-secondary" for="m1">Basic</label>
+                <input type="radio" class="btn-check" name="method" id="m2" autocomplete="off"><label class="btn btn-outline-secondary" for="m2">Coefficients</label>
+                <input type="radio" class="btn-check" name="method" id="m3" autocomplete="off"><label class="btn btn-outline-secondary" for="m3">Allowed stress</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inFS">Safety factor required<span class="calc-hint" id="fsHint"></span></label>
+            <input type="number" class="form-control" id="inFS" min="0.5" max="10" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="rowSa">
+            <label for="inSa">Allowed stress in the weld<span class="calc-hint">From the standard or rules you design to</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSa" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress">MPa</span></div>
+        </div>
+    </section>
+
+    <section id="settings">
+        <h2 class="border-top pt-4 mt-5">Calculation Settings</h2>
+        <div id="setCoef">
+            <p>Weld coefficients for the coefficients method. The stress in the weld is divided by the coefficient for its kind and loading before it is compared with the yield strength.</p>
+            <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0 sm-table wd-ctable" data-all>
+                    <thead><tr><th scope="col">Weld and load</th><th scope="col">Usual range</th><th scope="col">Value</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row" class="fw-medium">Butt weld in tension</th><td class="text-body-secondary">0.85 to 1.0</td><td><input type="number" class="form-control form-control-sm" id="cButTen" min="0.1" max="1.5" step="any" inputmode="decimal" aria-label="Coefficient, butt weld in tension"></td></tr>
+                        <tr><th scope="row" class="fw-medium">Butt weld in shear</th><td class="text-body-secondary">0.7</td><td><input type="number" class="form-control form-control-sm" id="cButShear" min="0.1" max="1.5" step="any" inputmode="decimal" aria-label="Coefficient, butt weld in shear"></td></tr>
+                        <tr><th scope="row" class="fw-medium">Fillet weld across the load</th><td class="text-body-secondary">0.75 to 1.0</td><td><input type="number" class="form-control form-control-sm" id="cFilAcross" min="0.1" max="1.5" step="any" inputmode="decimal" aria-label="Coefficient, fillet weld across the load"></td></tr>
+                        <tr><th scope="row" class="fw-medium">Fillet weld along the load</th><td class="text-body-secondary">0.65 to 0.9</td><td><input type="number" class="form-control form-control-sm" id="cFilAlong" min="0.1" max="1.5" step="any" inputmode="decimal" aria-label="Coefficient, fillet weld along the load"></td></tr>
+                        <tr><th scope="row" class="fw-medium">Plug and slot welds</th><td class="text-body-secondary">0.5 to 0.65</td><td><input type="number" class="form-control form-control-sm" id="cPlug" min="0.1" max="1.5" step="any" inputmode="decimal" aria-label="Coefficient, plug and slot welds"></td></tr>
+                        <tr><th scope="row" class="fw-medium">Spot welds in shear</th><td class="text-body-secondary">0.65</td><td><input type="number" class="form-control form-control-sm" id="cSpotShear" min="0.1" max="1.5" step="any" inputmode="decimal" aria-label="Coefficient, spot welds in shear"></td></tr>
+                        <tr><th scope="row" class="fw-medium">Spot welds in tension</th><td class="text-body-secondary">0.5</td><td><input type="number" class="form-control form-control-sm" id="cSpotTen" min="0.1" max="1.5" step="any" inputmode="decimal" aria-label="Coefficient, spot welds in tension"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-2 px-2"><button type="button" class="btn btn-outline-secondary btn-sm" id="btnCoefReset">Reset the coefficients</button></div>
+        </div>
+        <div id="setAllowed">
+            <p>How the stresses are combined under the allowed stress method. Use the rule that the allowed stress you entered was set for.</p>
+            <div class="calc-row">
+                <span class="calc-label" id="butKLabel">Butt welds<span class="calc-hint">√(σ² + 3τ²) suits an allowed stress in tension. √(σ² + τ²) suits one in shear, as in DIN 18800</span></span>
+                <div class="btn-group" role="group" aria-labelledby="butKLabel">
+                    <input type="radio" class="btn-check" name="butK" id="butK3" autocomplete="off"><label class="btn btn-outline-secondary" for="butK3">√(σ² + 3τ²)</label>
+                    <input type="radio" class="btn-check" name="butK" id="butK1" autocomplete="off"><label class="btn btn-outline-secondary" for="butK1">√(σ² + τ²)</label>
+                </div>
+            </div>
+            <div class="calc-row">
+                <span class="calc-label" id="filKLabel">Fillet welds<span class="calc-hint">√(σ² + τ²) is almost always used, with an allowed stress in shear</span></span>
+                <div class="btn-group" role="group" aria-labelledby="filKLabel">
+                    <input type="radio" class="btn-check" name="filK" id="filK1" autocomplete="off"><label class="btn btn-outline-secondary" for="filK1">√(σ² + τ²)</label>
+                    <input type="radio" class="btn-check" name="filK" id="filK3" autocomplete="off"><label class="btn btn-outline-secondary" for="filK3">√(σ² + 3τ²)</label>
+                </div>
+            </div>
+        </div>
+        <div id="setShear">
+            <div class="calc-row">
+                <span class="calc-label" id="alongLabel">Shear in weld groups<span class="calc-hint">Shear taken only by the welds that run along it. Not for groups that are mostly across the load</span></span>
+                <div class="btn-group" role="group" aria-labelledby="alongLabel">
+                    <input type="radio" class="btn-check" name="along" id="alongOn" autocomplete="off"><label class="btn btn-outline-secondary" for="alongOn">Welds along it</label>
+                    <input type="radio" class="btn-check" name="along" id="alongOff" autocomplete="off"><label class="btn btn-outline-secondary" for="alongOff">All welds</label>
+                </div>
+            </div>
+        </div>
+        <p class="small text-body-secondary mt-2 mb-0" id="setNote"></p>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <p id="checkNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="group">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="groupTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            
+            <li>Forces spread evenly over the throat area. Turning loads give stresses that grow with the distance from G, the centroid of the weld group: in the plane of the welds they are found from the polar moment of inertia J, and out of the plane, for a beam on a base, from the moment of inertia I.</li>
+            <li>Every stress at a point is added up as components, then combined. Normal and shear stresses give an equivalent stress √(σ² + τ²) for fillet welds and √(σ² + 3τ²) for butt welds. Round and slot-shaped groups are swept round their curved ends to find the worst point.</li>
+            <li>Spot welds are sheared over their cross section and round their edge, the nugget taken at the diameter given.</li>
+            <li>Basic method: safety factor is the yield strength ÷ the highest stress. The safety factor you need depends on the weld and its loading, often 1.5 to 3, as the product of a factor for the weld (1 to 2) and one for the quality and importance of the job (1.1 to 2).</li>
+            <li>Coefficients method: each stress is first divided by a coefficient for the kind of weld and the way it is loaded, so one safety factor, usually 1.1 to 2, suits any joint.</li>
+            <li>Allowed stress method: the highest stress is compared with an allowed stress that you enter, from the standard or rules you design to. Its safety factor only shows how much the joint is oversized, and 1 is enough.</li>
+            <li>This is a static strength check of the welds. It does not cover buckling or the strength of the parts away from the welds, and loads that vary need a fatigue check to a standard such as EN 1993-1-9 or AWS D1.1, which allows much lower stresses in welds.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Weld group properties and stresses: the usual methods of machine design for welded joints, with the throat turned into the plane of the joint.</li>
+            <li>Combining stresses and allowed stresses: EN 1993-1-8, DIN 18800 and DIN 15018.</li>
+            <li>Weld coefficients: values used in machine design for each kind of weld and load.</li>
+            <li>Yield strengths of steels: ASTM, EN, ISO, JIS, DIN, BS, NF, UNI, UNE, SIS, CSN and CSA standards.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, forces in N, moments in N m and stresses in MPa. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Spot Welds</h3>
+<dl class="eq-list">
+<dt>Areas</dt><dd><span class="eq"><span class="eq-one"><var>A</var><sub>wa</sub> = <span class="eq-fr"><span><var>m</var> <var>n</var> π <var>d</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>wc</sub> = <var>m</var> <var>n</var> <var>s</var> π <var>d</var></span></span><span class="eq-note"><span class="eq"><var>m</var></span> = 2 shear planes for three sheets, else 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>wa</sub></span></th><td>Area of the weld nuggets</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Shear planes</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of spots</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Spot diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>wc</sub></span></th><td>Area round the spots through the sheet</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Thickness of the thinnest sheet</td><td>mm</td></tr></tbody></table></dd>
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>τ</var><sub>a</sub> = <span class="eq-fr"><span><var>F</var></span><span><var>α</var> <var>A</var><sub>wa</sub></span></span></span><span class="eq-one"><var>τ</var><sub>c</sub> = <span class="eq-fr"><span><var>F</var></span><span><var>α</var> <var>A</var><sub>wc</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>F</var></span> the shear force, or the normal force for spots in tension. <span class="eq"><var>α</var></span> = 0.65 in shear and 0.5 in tension with the coefficients method, else 1.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>a</sub></span></th><td>Stress over the nuggets</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Conversion coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>wa</sub></span></th><td>Area of the weld nuggets</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>c</sub></span></th><td>Shear round the spots</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>wc</sub></span></th><td>Area round the spots through the sheet</td><td>mm²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Judging the Stress</h3>
+<dl class="eq-list">
+<dt>Ways of judging the stress</dt><dd><span class="eq-say">Basic: the stress against the yield strength. Coefficients: each stress over the conversion coefficient of its kind of weld and load, against the yield strength. Allowed stress: against the allowed stress you give.</span></dd>
+<dt>Allowed stress shown</dt><dd><span class="eq"><var>S</var><sub>a</sub> = <span class="eq-fr"><span><var>σ</var><sub>y</sub></span><span><var>S</var><sub>req</sub></span></span></span><span class="eq-note">Or your own with the allowed stress method</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>a</sub></span></th><td>Allowed stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Yield strength of the weaker part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>req</sub></span></th><td>Safety factor wanted</td><td>–</td></tr></tbody></table></dd>
+<dt>Safety factor</dt><dd><span class="eq"><var>S</var> = <span class="eq-fr"><span><var>σ</var><sub>y</sub></span><span><var>σ</var><sub>w,max</sub></span></span></span><span class="eq-note">With the allowed stress method <span class="eq"><var>S</var> = <var>S</var><sub>a</sub>/<var>σ</var><sub>w,max</sub></span>. It passes when <span class="eq"><var>S</var></span> ≥ <span class="eq"><var>S</var><sub>req</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Yield strength of the weaker part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>w,max</sub></span></th><td>Highest weld stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>a</sub></span></th><td>Allowed stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>req</sub></span></th><td>Safety factor wanted</td><td>–</td></tr></tbody></table></dd>
+<dt>Factor on the loads</dt><dd><span class="eq"><var>f</var><sub>L</sub> = <span class="eq-fr"><span><var>S</var></span><span><var>S</var><sub>req</sub></span></span></span><span class="eq-note">All the forces and moments could be multiplied by this</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>L</sub></span></th><td>Factor on the loads</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>req</sub></span></th><td>Safety factor wanted</td><td>–</td></tr></tbody></table></dd>
+<dt>Smallest size that passes</dt><dd><span class="eq-say">Found by halving the interval of one size, as the safety factor rises with it</span></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same joint. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="butt-weld.html">Butt Weld</a><span class="text-body-secondary">Plates, beams and tubes joined by full penetration welds.</span></li><li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups in lap joints and beams welded to a base.</span></li><li><a href="plug-and-slot-weld.html">Plug and Slot Weld</a><span class="text-body-secondary">Lap joints welded through holes or slots.</span></li>
+            <li><a href="clevis-pin.html">Clevis Pin</a><span class="text-body-secondary">Size the pin of a clevis or fork joint: shear, bending and bearing pressure.</span></li>
+            <li><a href="roller-chain-drive.html">Roller Chain Drive</a><span class="text-body-secondary">Check a roller chain drive: power rating, safety factors, chain length and sprocket sizes.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#spot-weld" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="weld.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Welded Joints. The calculation is in weld.js (worked in SI units: mm, N, N·m, MPa) and the drawings in
+   the same file; this script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.WELD, DR = window.WELDDRAW;
+    if (!C || !E || !DR) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, show = C.show, D = E.DATA;
+    /* each weld page carries some of the kinds of weld, named on its main element; each keeps its own settings */
+    var ALL = ['butt', 'lap', 'beam', 'plug', 'spot'];
+    var ONLY = (document.getElementById('main').getAttribute('data-kinds') || ALL.join(' ')).split(/[\s,]+/).filter(function (k) { return ALL.indexOf(k) >= 0; }), KEY = 'ct.weld.v3' + (ONLY.length < 5 ? '.' + ONLY.join('-') : ''), SLUG = document.querySelector('main section').id;
+    var KINDS = { butt: 'Butt welds', lap: 'Fillet welds, loads in the plane of the welds', beam: 'Fillet welds, beam welded to a base', plug: 'Plug and slot welds', spot: 'Spot welds' };
+    Object.keys(KINDS).forEach(function (k) { if (ONLY.indexOf(k) < 0) { delete KINDS[k]; } });
+    var KIND_HINT = {
+        butt: 'Full penetration welds that join plates or tubes edge to edge, or a plate end on to a base',
+        lap: 'Lap joints and brackets: the welds lie in one plane and the loads act in that plane',
+        beam: 'A beam, tube or bracket welded end on to a base: the loads bend and pull the welds out of their plane',
+        plug: 'Holes or slots in one plate filled with weld to join it to the plate below',
+        spot: 'Resistance spot welds joining thin sheets'
+    };
+    var METHODS = ['Basic method', 'Coefficients method', 'Allowed stress method'];
+    var METHOD_HINT = ['Yield strength ÷ highest stress', 'Each stress is divided by a weld coefficient first, then compared with the yield strength', 'The highest stress against an allowed stress that you enter'];
+    var FS_HINT = ['Often 1.5 to 3: a factor for the weld (1 to 2) times one for the job (1.1 to 2)', 'Usually 1.1 to 2, for the quality and importance of the job', 'Usually 1, as the allowed stress already holds the safety factor'];
+    /* the units a size or load can be in; those named here change with the reader's units (the factor turns the inch
+       default into SI) */
+    var TO_SI = { len: 25.4, force: 4.4482216, moment: 1.3558179, area: 645.16, cm4: 41.623143 };
+    /* the calculation settings: conversion coefficients, the factor on shear in the allowed stress method for butt and
+       fillet welds (1 or 3), and whether shear is taken only by the welds that run along it */
+    var OPT_DEF = { butTen: 0.85, butShear: 0.7, filAcross: 0.75, filAlong: 0.65, plug: 0.65, spotShear: 0.65, spotTen: 0.5, butK: 3, filK: 1, along: true };
+    var OPT_KEYS = ['butTen', 'butShear', 'filAcross', 'filAlong', 'plug', 'spotShear', 'spotTen', 'butK', 'filK', 'along'];
+    var DEF = { u: 'si', k: 'beam', t: { butt: 1, lap: 13, beam: 6, plug: 1, spot: 1 }, sv: {}, lv: { beamFy: 15000, beamE: 200, lapFy: 10000, lapE: 150 }, lo: { beamFz: false, beamF: false, beamT: false, lapFx: false, lapF: false, lapM: false }, eff: true, inner: false, dbl: false, pos: true, m: 1, fs: [2, 1.5, 1], sa: 100, ms: 1, mi: 1, own: false, sy: 235, opt: OPT_DEF };
+    if (ONLY.indexOf(DEF.k) < 0) { DEF.k = ONLY[0]; }
+    if (ONLY.indexOf('plug') >= 0) { DEF.sv.plugD = 6; }   /* a plug of 6 mm passes with the default loads */
+    var CENTRED = { 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 31: 1, 32: 1 };
+
+    /* the stress that sets the safety factor, in a sentence */
+    function phrase(o) {
+        var n = o.name, m = /^(Point \d|Point checked|Top weld, 1|Bottom weld, 2|Heel weld, L1|Toe weld, L2): (.*)$/.exec(n);
+        if (D.outputs[o.key].phrase) { return D.outputs[o.key].phrase; }
+        if (!m) { return 'the ' + n.toLowerCase(); }
+        var place = m[1].replace(/, (1|2|L1|L2)$/, '').toLowerCase();
+        return 'the ' + m[2] + ' at ' + (/^point \d/.test(place) ? place : 'the ' + place);
+    }
+
+    /* ── Settings ── */
+    function validState(s) {
+        if (!KINDS[s.k]) { s.k = DEF.k; }
+        ALL.forEach(function (k) { var n = s.t && s.t[k]; if (!(n >= 1 && n <= D.types[k].length)) { s.t = s.t && typeof s.t === 'object' ? s.t : {}; s.t[k] = DEF.t[k]; } });
+        ['sv', 'lv', 'lo'].forEach(function (k) { if (!s[k] || typeof s[k] !== 'object' || Array.isArray(s[k])) { s[k] = {}; } });
+        if ([1, 2, 3].indexOf(s.m) < 0) { s.m = 1; }
+        if (!Array.isArray(s.fs) || s.fs.length !== 3 || !s.fs.every(function (x) { return x >= 0.5 && x <= 10; })) { s.fs = DEF.fs.slice(); }
+        if (!(s.sa > 0)) { s.sa = DEF.sa; }
+        if (!(s.ms >= 0 && s.ms < D.materials.length) || !(s.mi >= 0 && s.mi < D.materials[s.ms].grades.length)) { s.ms = DEF.ms; s.mi = DEF.mi; }
+        if (!(s.sy > 0)) { s.sy = DEF.sy; }
+        var o = {}; OPT_KEYS.forEach(function (k) { o[k] = s.opt && typeof s.opt[k] === typeof OPT_DEF[k] ? s.opt[k] : OPT_DEF[k]; });
+        OPT_KEYS.slice(0, 7).forEach(function (k) { if (!(o[k] >= 0.1 && o[k] <= 1.5)) { o[k] = OPT_DEF[k]; } });
+        if (o.butK !== 1 && o.butK !== 3) { o.butK = 3; } if (o.filK !== 1 && o.filK !== 3) { o.filK = 1; }
+        s.opt = o;
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('k') || !KINDS[q.get('k')]) { return null; }
+        var o = { k: q.get('k'), t: JSON.parse(JSON.stringify(DEF.t)), sv: {}, lv: {}, lo: {} }, ty = parseInt(q.get('t'), 10);
+        if (ty >= 1 && ty <= D.types[o.k].length) { o.t[o.k] = ty; }
+        var t = D.types[o.k][o.t[o.k] - 1];
+        if (q.has('u')) { o.u = q.get('u') === 'imp' ? 'imp' : 'si'; }
+        (q.get('s') || '').split(',').forEach(function (x, i) { var v = parseFloat(x), k = t.sizes[i]; if (k && isFinite(v) && v >= D.sizes[k].min && v <= D.sizes[k].max) { o.sv[k] = v; } });
+        (q.get('l') || '').split(',').forEach(function (x, i) { var v = parseFloat(x), k = t.loads[i]; if (k && isFinite(v) && v >= D.loads[k].min && v <= D.loads[k].max) { o.lv[k] = v; } });
+        var on = q.get('o') || '';
+        t.loads.forEach(function (k, i) { if (on.length > i) { o.lo[k] = on.charAt(i) !== '0'; } });
+        var fl = q.get('f') || '';
+        if (fl.length === 4) { o.eff = fl[0] === '1'; o.inner = fl[1] === '1'; o.dbl = fl[2] === '1'; o.pos = fl[3] === '1'; }
+        var m = parseInt(q.get('m'), 10); if ([1, 2, 3].indexOf(m) >= 0) { o.m = m; }
+        var fs = parseFloat(q.get('fs'));
+        if (o.m && fs >= 0.5 && fs <= 10) { o.fs = DEF.fs.slice(); o.fs[o.m - 1] = fs; }
+        var sa = parseFloat(q.get('sa')); if (sa > 0 && sa < 5000) { o.sa = sa; }
+        var mat = q.get('mat') || '';
+        if (mat === 'own') { var sy = parseFloat(q.get('sy')); if (sy > 0 && sy < 5000) { o.own = true; o.sy = sy; } }
+        else if (/^\d+\.\d+$/.test(mat)) { var a = mat.split('.').map(Number); if (D.materials[a[0]] && D.materials[a[0]].grades[a[1]]) { o.own = false; o.ms = a[0]; o.mi = a[1]; } }
+        var c = (q.get('c') || '').split(',');
+        if (c.length === 10) { o.opt = {}; OPT_KEYS.forEach(function (k, i) { o.opt[k] = k === 'along' ? c[i] === '1' : parseFloat(c[i]); }); }
+        return o;
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    Array.prototype.slice.call($('selKind').options).forEach(function (o) { if (ONLY.indexOf(o.value) < 0) { o.remove(); } });
+    $('rowKind').hidden = ONLY.length < 2;
+    C.units = S.u;
+    C.save(KEY, S);
+
+    function type() { return D.types[S.k][S.t[S.k] - 1]; }
+    function defOf(item) { return S.u === 'imp' && item.unit in TO_SI ? item.defImp * TO_SI[item.unit] : S.u === 'imp' ? item.defImp : item.defSI; }
+    function sv(k) { if (!(k in S.sv)) { S.sv[k] = defOf(D.sizes[k]); } return S.sv[k]; }
+    function lv(k) { if (!(k in S.lv)) { S.lv[k] = defOf(D.loads[k]); } return S.lv[k]; }
+    function lo(k) { return S.lo[k] !== false; }
+    function mat() { return D.materials[S.ms].grades[S.mi]; }
+    function Sy() { return S.own ? S.sy : mat().Sy; }
+    function matName() { return S.own ? 'Your own material' : mat().n; }
+    function inputs() {
+        var t = type();
+        return { method: S.m, Sy: Sy(), FS: S.fs[S.m - 1], Sa: S.sa, type: t.id, sizes: t.sizes.map(sv), loads: t.loads.map(lv),
+            on: t.loads.map(function (k) { return D.loads[k].design ? lo(k) : true; }), eff: S.eff, inner: S.inner, dbl: S.dbl, pos: S.pos, opt: S.opt };
+    }
+    function trim(v, d) { return String(+(+v).toFixed(d)); }
+    function shareLink() {
+        var t = type();
+        return C.link({ u: S.u, k: S.k, t: t.id, s: t.sizes.map(function (k) { return trim(sv(k), 5); }).join(','), l: t.loads.map(function (k) { return trim(lv(k), 4); }).join(','),
+            o: t.loads.map(function (k) { return lo(k) ? '1' : '0'; }).join(''), f: [S.eff, S.inner, S.dbl, S.pos].map(function (b) { return b ? '1' : '0'; }).join(''),
+            m: S.m, fs: S.fs[S.m - 1], sa: trim(S.sa, 3), mat: S.own ? 'own' : S.ms + '.' + S.mi, sy: trim(S.sy, 2),
+            c: OPT_KEYS.map(function (k) { return k === 'along' ? (S.opt.along ? '1' : '0') : S.opt[k]; }).join(',') }) + '#' + SLUG;
+    }
+
+    /* ── Inputs: the size and load rows change with the joint ── */
+    function unitText(unit) { return TO_SI[unit] ? C.unit(unit) : unit === 'angle' ? '°' : ''; }
+    function toShow(unit, v) { return TO_SI[unit] ? C.fromSI(unit, v) : v; }
+    function fromShow(unit, v) { return TO_SI[unit] ? C.toSI(unit, v) : v; }
+    function decOf(unit) { return unit === 'len' ? (S.u === 'imp' ? 4 : 2) : unit === 'count' ? 0 : unit === 'angle' ? 2 : 3; }
+    function field(id, unit, value, attrs) {
+        var u = unitText(unit), inp = '<input type="number" class="form-control" id="' + id + '" step="any" inputmode="' + (unit === 'count' ? 'numeric' : 'decimal') + '" value="' + esc(trim(toShow(unit, value), decOf(unit))) + '"' + (attrs || '') + '>';
+        return u ? '<div class="input-group">' + inp + '<span class="input-group-text">' + esc(u) + '</span></div>' : inp;
+    }
+    function originText() {
+        var t = type();
+        if (S.k === 'lap') { return CENTRED[t.id] ? 'the centre of the shape' : t.id === 1 ? 'the top of the weld' : t.id === 2 ? 'the left end of the weld' : 'the top left corner of the shape'; }
+        return '';
+    }
+    function hintFor(kind, k) {
+        var h = (kind === 's' ? D.sizes : D.loads)[k].hint, o = originText();
+        if (kind === 'l' && S.k === 'lap') {
+            if (k === 'lapE') { return 'From ' + o + ' to the line of Fy'; }
+            if (k === 'lapX') { return 'To the right of ' + o; }
+            if (k === 'lapY') { return 'Down from ' + o; }
+        }
+        if (kind === 's' && (k === 'lapL' || k === 'beamL') && S.eff && type().eff) { return 'Before one throat is taken off each end'; }
+        return h;
+    }
+    function buildRows() {
+        var t = type();
+        $('sizeRows').innerHTML = t.sizes.map(function (k, i) {
+            var z = D.sizes[k];
+            return '<div class="calc-row"><label for="sz' + i + '">' + esc(z.label) + '<span class="calc-hint" id="szh' + i + '">' + esc(hintFor('s', k)) + '</span></label>' + field('sz' + i, z.unit, sv(k), z.unit === 'count' ? ' min="1" step="1"' : ' min="0"') + '</div>';
+        }).join('');
+        var single = t.loads.length === 1;
+        $('loadsNote').textContent = single ? 'The load on the joint.' : 'Tick each load that acts on the joint. They all act together.';
+        $('loadRows').innerHTML = t.loads.map(function (k, i) {
+            var z = D.loads[k];
+            if (z.design && !single) {
+                return '<div class="calc-row wd-lrow"><div class="calc-label"><div class="form-check mb-0"><input class="form-check-input" type="checkbox" id="lo' + i + '"' + (lo(k) ? ' checked' : '') + '><label class="form-check-label" for="lo' + i + '">' + esc(z.label) + '</label></div><span class="calc-hint">' + esc(hintFor('l', k)) + '</span></div>' + field('ld' + i, z.unit, lv(k), ' aria-label="' + esc(z.label) + '"') + '</div>';
+            }
+            return '<div class="calc-row' + (z.design ? '' : ' wd-sub') + '"><label for="ld' + i + '">' + esc(z.label) + '<span class="calc-hint">' + esc(hintFor('l', k)) + '</span></label>' + field('ld' + i, z.unit, lv(k)) + '</div>';
+        }).join('');
+        t.sizes.forEach(function (k, i) { bindNum($('sz' + i), D.sizes[k], function (v) { S.sv[k] = v; }); });
+        t.loads.forEach(function (k, i) {
+            bindNum($('ld' + i), D.loads[k], function (v) { S.lv[k] = v; });
+            var cb = $('lo' + i);
+            if (cb) { cb.addEventListener('change', function () { S.lo[k] = cb.checked; syncLoads(); changed(); }); }
+        });
+        syncLoads();
+    }
+    function syncLoads() {
+        var t = type();
+        t.loads.forEach(function (k, i) {
+            var z = D.loads[k], el = $('ld' + i), on = z.design ? lo(k) || t.loads.length === 1 : (z.parent ? lo(z.parent) : true);
+            el.disabled = !on;
+            el.closest('.calc-row').classList.toggle('wd-off', !on);
+        });
+    }
+    function bindNum(el, item, set) {
+        el.addEventListener('input', function () {
+            var v = parseFloat(el.value);
+            if (!isFinite(v)) { el.classList.add('is-invalid'); return; }
+            var si = fromShow(item.unit, v);
+            if (item.unit === 'count') { si = Math.round(si); }
+            if (si < item.min || si > item.max) { el.classList.add('is-invalid'); return; }
+            el.classList.remove('is-invalid'); set(si); changed();
+        });
+        el.addEventListener('change', function () { if (el.classList.contains('is-invalid')) { el.classList.remove('is-invalid'); buildRows(); } });
+    }
+    function fillTypes() {
+        $('selType').innerHTML = D.types[S.k].map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + '</option>'; }).join('');
+        $('selType').value = S.t[S.k];
+    }
+    function fillMats() {
+        $('selStd').innerHTML = D.materials.map(function (m, i) { return '<option value="' + i + '">' + esc(m.std) + '</option>'; }).join('') + '<option value="own">Your own value</option>';
+        $('selStd').value = S.own ? 'own' : S.ms;
+        fillMatList();
+    }
+    function fillMatList() {
+        if (S.own) { return; }
+        var gl = D.materials[S.ms].grades, gopt = function (i) { return '<option value="' + i + '">' + esc(gl[i].n) + '</option>'; };
+        var gkey = function (n) { var m = /^(JIS [A-Z] \S+|[A-Z]{2,5} \S+)/.exec(n); return m ? m[1] : ''; }, gorder = [], gsets = {};
+        gl.forEach(function (m, i) { var k = gkey(m.n); if (!gsets[k]) { gsets[k] = []; gorder.push(k); } gsets[k].push(i); });
+        $('selMat').innerHTML = gl.length > 60 && gorder.length > 1 && gorder.length <= 25 && gorder.indexOf('') < 0     /* a long list is grouped by its standard */
+            ? gorder.map(function (k) { return '<optgroup label="' + esc(k) + '">' + gsets[k].map(gopt).join('') + '</optgroup>'; }).join('')
+            : gl.map(function (m, i) { return gopt(i); }).join('');
+        $('selMat').value = S.mi;
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = S.u === 'si'; $('unitImp').checked = S.u === 'imp';
+        $('selKind').value = S.k; fillTypes(); fillMats(); buildRows();
+        $('effOn').checked = S.eff; $('effOff').checked = !S.eff; $('innerOn').checked = S.inner; $('innerOff').checked = !S.inner;
+        $('dblOn').checked = S.dbl; $('dblOff').checked = !S.dbl; $('posOn').checked = S.pos; $('posOff').checked = !S.pos;
+        $('m1').checked = S.m === 1; $('m2').checked = S.m === 2; $('m3').checked = S.m === 3;
+        $('inFS').value = trim(S.fs[S.m - 1], 3);
+        $('inSa').value = trim(C.fromSI('stress', S.sa), S.u === 'imp' ? 3 : 1);
+        $('inSy').value = trim(C.fromSI('stress', S.sy), S.u === 'imp' ? 3 : 1);
+        OPT_KEYS.slice(0, 7).forEach(function (k) { $('c' + k.charAt(0).toUpperCase() + k.slice(1)).value = trim(S.opt[k], 3); });
+        $('butK1').checked = S.opt.butK === 1; $('butK3').checked = S.opt.butK === 3; $('filK1').checked = S.opt.filK === 1; $('filK3').checked = S.opt.filK === 3;
+        $('alongOn').checked = S.opt.along; $('alongOff').checked = !S.opt.along;
+        ['inFS', 'inSa', 'inSy'].forEach(function (id) { $(id).classList.remove('is-invalid'); });
+        showRows();
+    }
+    function showRows() {
+        var t = type();
+        $('rowEff').hidden = !t.eff; $('rowInner').hidden = !t.inner; $('rowDbl').hidden = !t.dbl; $('rowPos').hidden = !t.pos;
+        $('rowSa').hidden = S.m !== 3; $('rowMat').hidden = S.own; $('rowSy').hidden = !S.own;
+        $('setCoef').hidden = S.m !== 2; $('setAllowed').hidden = S.m !== 3; $('setShear').hidden = S.k !== 'lap';
+        $('setNote').textContent = S.m === 1 ? 'The weld coefficients are used by the coefficients method, and the ways of combining stresses by the allowed stress method.' : '';
+        $('methodHint').textContent = METHOD_HINT[S.m - 1];
+        $('fsHint').textContent = FS_HINT[S.m - 1];
+        $('kindHint').textContent = KIND_HINT[S.k];
+        $('typeHint').textContent = S.k === 'lap' ? (t.sizes.length && t.loads.indexOf('lapF') >= 0 || t.loads.indexOf('lapFy') >= 0 ? 'X, Y and e are measured from ' + originText() : '') : S.k === 'beam' ? (t.loads.indexOf('beamF') >= 0 ? 'Z and e are measured out from the base, Y down from the top of the beam' : 'Only an axial force and bending suit this shape') : '';
+        if (S.own) { $('syHint').textContent = 'Of the parent metal'; }
+        else { var m = mat(); $('matHint').textContent = 'Yield strength ' + show('stress', m.Sy, S.u === 'imp' ? 1 : 0) + ', tensile strength ' + show('stress', m.Su, S.u === 'imp' ? 1 : 0); }
+    }
+
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); showRows(); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['effOn', 'effOff'], function (id) { S.eff = id === 'effOn'; buildRows(); });
+    radio(['innerOn', 'innerOff'], function (id) { S.inner = id === 'innerOn'; });
+    radio(['dblOn', 'dblOff'], function (id) { S.dbl = id === 'dblOn'; });
+    radio(['posOn', 'posOff'], function (id) { S.pos = id === 'posOn'; });
+    radio(['m1', 'm2', 'm3'], function (id) { S.m = +id.charAt(1); $('inFS').value = trim(S.fs[S.m - 1], 3); $('inFS').classList.remove('is-invalid'); });
+    radio(['butK1', 'butK3'], function (id) { S.opt.butK = id === 'butK1' ? 1 : 3; });
+    radio(['filK1', 'filK3'], function (id) { S.opt.filK = id === 'filK1' ? 1 : 3; });
+    radio(['alongOn', 'alongOff'], function (id) { S.opt.along = id === 'alongOn'; });
+    $('selKind').addEventListener('change', function () { S.k = this.value; fillTypes(); buildRows(); showRows(); changed(); });
+    $('selType').addEventListener('change', function () { S.t[S.k] = +this.value; buildRows(); showRows(); changed(); });
+    $('selStd').addEventListener('change', function () {
+        if (this.value === 'own') { if (!S.own) { S.sy = Sy(); $('inSy').value = trim(C.fromSI('stress', S.sy), S.u === 'imp' ? 3 : 1); } S.own = true; }
+        else { S.own = false; S.ms = +this.value; S.mi = 0; fillMatList(); }
+        showRows(); changed();
+    });
+    $('selMat').addEventListener('change', function () { S.mi = +this.value; showRows(); changed(); });
+    function numIn(id, lo2, hi, set, kind) {
+        $(id).addEventListener('input', function () {
+            var v = parseFloat(this.value), si = kind ? C.toSI(kind, v) : v;
+            if (!isFinite(v) || si < lo2 || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    numIn('inFS', 0.5, 10, function (v) { S.fs[S.m - 1] = v; });
+    numIn('inSa', 1, 5000, function (v) { S.sa = v; }, 'stress');
+    numIn('inSy', 1, 5000, function (v) { S.sy = v; }, 'stress');
+    OPT_KEYS.slice(0, 7).forEach(function (k) { numIn('c' + k.charAt(0).toUpperCase() + k.slice(1), 0.1, 1.5, function (v) { S.opt[k] = v; }); });
+    $('btnCoefReset').addEventListener('click', function () { OPT_KEYS.slice(0, 7).forEach(function (k) { S.opt[k] = OPT_DEF[k]; $('c' + k.charAt(0).toUpperCase() + k.slice(1)).value = OPT_DEF[k]; $('c' + k.charAt(0).toUpperCase() + k.slice(1)).classList.remove('is-invalid'); }); changed(); });
+    C.fold(['ld4', 'ld5', 'ld6'], { list: false });
+    C.shareButtons(shareLink);
+
+    /* ── The smallest key size that passes: throat a, plate thickness s, or weld diameter d ── */
+    function keySize() {
+        var t = type(), syms = t.sizes.map(function (k) { return D.sizes[k].sym; });
+        var want = S.k === 'butt' ? 's' : S.k === 'plug' || S.k === 'spot' ? 'd' : syms.indexOf('a') >= 0 ? 'a' : 'A';
+        var i = syms.indexOf(want);
+        return i < 0 ? null : { i: i, key: t.sizes[i], sym: want };
+    }
+    function smallest() {
+        var k = keySize();
+        if (!k) { return null; }
+        var base = inputs(), z = D.sizes[k.key], cur = base.sizes[k.i];
+        function ok(x) { var q = JSON.parse(JSON.stringify(base)); q.sizes[k.i] = x; var r = E.calc(S.k, q); return isFinite(r.safety) && r.safety >= q.FS; }
+        var hi = cur, lo2 = Math.max(z.min, cur * 0.005), n = 0;
+        while (!ok(hi) && n < 12 && hi < z.max) { lo2 = hi; hi = Math.min(z.max, hi * 2); n++; }
+        if (!ok(hi)) { return { k: k, v: null }; }
+        if (ok(lo2)) { return { k: k, v: lo2, low: true }; }
+        for (n = 0; n < 40 && hi - lo2 > hi * 1e-5; n++) { var mid = (lo2 + hi) / 2; if (ok(mid)) { hi = mid; } else { lo2 = mid; } }
+        return { k: k, v: hi };
+    }
+    function sizeText(z, v) { return TO_SI[z.unit] ? show(z.unit, v, z.unit === 'len' ? (S.u === 'imp' ? 3 : 1) : 0) : num(v, 1); }
+    function roundUp(unit, v) {
+        if (unit === 'len') { return S.u === 'imp' ? Math.ceil(v / 25.4 * 1000 - 1e-6) / 1000 * 25.4 : Math.ceil(v * 10 - 1e-6) / 10; }
+        if (unit === 'area') { return Math.ceil(v); }
+        return Math.ceil(v * 1000) / 1000;
+    }
+    $('btnSmallest').addEventListener('click', function () {
+        var r = smallest();
+        if (!r || !r.v) { C.toast('No size passes with these loads. Try a larger joint or a stronger steel.'); return; }
+        var z = D.sizes[r.k.key], v = Math.min(z.max, roundUp(z.unit, r.v));
+        S.sv[r.k.key] = v; buildRows(); changed();
+        C.toast(z.label.split(',')[0] + ' set to ' + sizeText(z, v) + '.');
+    });
+
+    /* ── Results ── */
+    function passCell(ok) { return ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>'; }
+    function keyRows(rows) {
+        return '<tbody>' + rows.filter(Boolean).map(function (r) {
+            if (r.head) { return '<tr><th colspan="3" class="pt-3 border-0 text-uppercase small text-body-secondary">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num fw-semibold">' + r[1] + '</td><td class="text-body-secondary">' + (r[2] || '') + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function areaB(R) {                                                /* the angle-bar and axial-only groups keep their area apart from the rest */
+        var t = type(), e = R.eff || [];
+        if (S.k !== 'lap' || t.id < 33) { return null; }
+        if (t.id === 33) { return e[0] * (e[1] + 2 * e[2] + 2 * e[3]); }
+        if (t.id === 34) { return e[0] * (e[1] + e[2]); }
+        if (t.id === 35) { return e[0] * (e[1] + 2 * e[2]); }
+        return sv(t.sizes[0]);
+    }
+    function area(R) {
+        var g = R.geom, ab = areaB(R);
+        if (ab !== null) { return [ab, 'Throat area of all the welds']; }
+        if (S.k === 'plug') { return [g.Awb, 'Bottom area of all the welds']; }
+        if (S.k === 'spot') { return [g.Awa, 'Cross section of all the spot welds']; }
+        return [g.Aw, S.k === 'butt' ? (type().id >= 4 ? 'The tube wall' : 'Thickness × length used') : 'Throat area of all the welds'];
+    }
+    function allowed(R) { return R.strength / R.required; }
+    function plate(R, small) {
+        var t = type(), FS = R.required, ar = area(R), ks = small && small.k ? D.sizes[small.k.key] : null;
+        $('placeName').textContent = t.name;
+        $('placeSub').textContent = KINDS[S.k] + ' · ' + METHODS[S.m - 1];
+        $('status').className = 'badge ' + (R.ok ? 'text-bg-success' : 'text-bg-danger');
+        $('status').textContent = R.ok ? 'Passes' : 'Fails';
+        var facts = [
+            ['Safety factor', num(R.safety, 2), 'At least ' + num(FS, 2) + ' required', R.ok],
+            ['Highest stress', show('stress', R.stress), 'Allowed ' + show('stress', allowed(R)), R.ok],
+            ['Load reserve', R.factor >= 1 ? '× ' + num(R.factor, 2) : num(R.factor * 100, 0) + '%', R.factor >= 1 ? 'The loads could all rise this much' : 'The loads must come down to this', R.ok],
+            ['Weld area', show('area', ar[0]), ar[1], true],
+            [S.m === 3 ? 'Allowed stress' : 'Yield strength', show('stress', R.strength, S.u === 'imp' ? 1 : 0), S.m === 3 ? 'As entered, with safety factor ' + num(FS, 2) : matName(), true],
+            ['Smallest ' + (small && small.k ? small.k.sym : 'size'), small && small.v ? sizeText(ks, small.v) : '–',
+                small && small.k ? (small.v ? (small.low ? 'Or less, that passes' : 'That passes, other sizes kept') : 'No size passes') : 'Not for this joint', !small || !small.k || !!small.v]
+        ];
+        $('facts').innerHTML = facts.map(function (x) { return '<div class="' + (x[3] ? 'sm-ok' : 'sm-bad') + '"><dt>' + x[0] + '</dt><dd>' + x[1] + '<small>' + x[2] + '</small></dd></div>'; }).join('');
+        var worst = null;
+        R.stresses.forEach(function (s) { if (!s.left && (!worst || s.safety < worst.safety)) { worst = s; } });
+        var what = worst ? phrase(worst) : 'the stress';
+        var vs = S.m === 3 ? 'the allowed stress' : 'the yield strength';
+        $('weldNote').textContent = (R.ok ? 'The welds pass, with a safety factor of ' + num(R.safety, 2) + ' against ' + vs + ' where ' + num(FS, 2) + ' is needed. '
+            : 'The welds fail: the safety factor is ' + num(R.safety, 2) + ' against ' + vs + ', and ' + num(FS, 2) + ' is needed. ')
+            + 'The highest stress is ' + what + ', ' + show('stress', R.stress) + '.'
+            + (small && small.v && small.k ? ' The smallest ' + ks.label.split(',')[0].toLowerCase() + ' that passes is ' + sizeText(ks, small.v) + '.' : '');
+        $('btnSmallest').hidden = !(small && small.k);
+        $('btnSmallest').textContent = small && small.k ? 'Use the smallest ' + D.sizes[small.k.key].label.split(',')[0].toLowerCase() + ' that passes' : '';
+        $('barPlace').textContent = t.name;
+        $('barValue').innerHTML = 'Safety factor ' + num(R.safety, 2) + ' · ' + (R.ok ? '<span class="sm-pass">passes</span>' : '<span class="sm-fail">fails</span>');
+    }
+    function checks(R) {
+        var FS = R.required, al = allowed(R);
+        $('checkNote').textContent = S.m === 1 ? 'Basic method: safety factor is the yield strength ÷ the stress. Each stress must be no more than the yield strength ÷ ' + num(FS, 2) + '.'
+            : S.m === 2 ? 'Coefficients method: each stress has been divided by the coefficient for its weld and load, then compared with the yield strength ÷ ' + num(FS, 2) + '.'
+            : 'Allowed stress method: safety factor is the allowed stress ÷ the stress, and must be at least ' + num(FS, 2) + '.';
+        $('checkTable').innerHTML = '<thead><tr><th scope="col">Stress</th><th scope="col">Value</th><th scope="col">Allowed</th><th scope="col">Safety factor</th><th scope="col">Result</th></tr></thead><tbody>' +
+            R.stresses.map(function (s) {
+                var ok = s.left || s.safety >= FS;
+                return '<tr' + (ok ? '' : ' class="table-danger"') + '><th scope="row" class="fw-medium">' + esc(s.name) + '<span class="sm-sub">' + esc(s.sym) + '</span></th><td>' + show('stress', s.value) + '</td><td class="text-body-secondary">' + show('stress', al) + '</td><td>' + (s.left ? 'Left out' : num(s.safety, 2)) + '</td><td>' + (s.left ? '<span class="text-body-secondary">In compression</span>' : passCell(ok)) + '</td></tr>';
+            }).join('') + '</tbody>';
+    }
+    function group(R) {
+        var g = R.geom, c = R.comp, t = type(), L = function (v) { return show('len', v, S.u === 'imp' ? 3 : 1); }, rows = [];
+        function cm4(v) { return show('cm4', v / 1e4); }
+        if (S.k === 'butt') {
+            var tube = t.id >= 4;
+            rows = [[tube ? 'Inside diameter' : 'Weld length used', L(g.Le), tube ? 'Outside diameter less two walls' : S.eff ? 'One plate thickness off each end' : 'The full length'],
+                ['Weld area', show('area', g.Aw), tube ? 'The tube wall' : 'Thickness × length'],
+                g.Zw1 > 1 ? ['Section modulus in bending', show('cm3', g.Zw1 / 1000), tube ? 'Of the tube wall' : t.id === 1 ? 'For M1, in the plane of the plates' : 'For M'] : null,
+                t.id === 1 && g.Zw2 > 1 ? ['Section modulus out of the plane', show('cm3', g.Zw2 / 1000), 'For M2'] : null,
+                g.ZwT > 1 && (t.id === 1 || tube) ? ['Section modulus in torsion', show('cm3', g.ZwT / 1000), 'For T'] : null,
+                { head: 'Stresses before combining' },
+                ['Normal stress, σ', show('stress', c.sN), 'Force and bending together'],
+                ['Shear stress, from the force', show('stress', c.tPar), ''],
+                ['Shear stress, from the torque', show('stress', c.tPerp), '']];
+        } else if (S.k === 'lap' && t.id >= 33) {
+            var e = R.eff || [], sy = t.sizes.map(function (k) { return D.sizes[k].sym; });
+            rows = [['Weld throat used', L(e[0]), ''], ['Throat area', show('area', areaB(R)), 'All the welds'],
+                t.id < 36 ? ['Weld lengths used', sy.slice(1).map(function (s, i) { return s === 'phi' || s === 'e' || s === 'B' ? null : s + ' ' + L(e[i + 1]); }).filter(Boolean).join(' · '), S.eff ? 'One throat off each end' : 'Full lengths'] : null];
+        } else if (S.k === 'lap') {
+            var Gc = E.centroid('lap', inputs());
+            rows = [['Weld throat used', g.a > 0 ? L(g.a) : '–', ''],
+                ['Throat area', show('area', g.Aw), 'All the welds'],
+                Math.abs(g.Awx - g.Aw) > 1e-6 || Math.abs(g.Awy - g.Aw) > 1e-6 ? ['Area taking shear, x and y', show('area', g.Awx) + ' · ' + show('area', g.Awy), 'Only the welds that run along each force'] : null,
+                g.J > 0 ? ['Polar moment of inertia, J', cm4(g.J), 'Of the throats about G'] : null,
+                Gc ? ['Centroid G', L(Gc.x) + ' across · ' + L(Gc.y) + ' down', 'From ' + originText()] : null,
+                { head: 'Loads on the weld group' + (S.dbl ? ', each half' : '') },
+                ['Stress from the forces along x and y', show('stress', c.tx) + ' · ' + show('stress', c.ty), 'Spread evenly over the area taking shear'],
+                ['Turning moment about G', show('moment', c.M / 1000), 'From M, Fy and F together']];
+        } else if (S.k === 'beam') {
+            rows = [['Weld throat used', g.a > 0 ? L(g.a) : '–', ''],
+                ['Throat area', show('area', g.Aw), 'All the welds'],
+                g.Iw > 0 ? ['Moment of inertia, Ix', cm4(g.Iw), 'Of the throats about the axis through G'] : null,
+                g.J > 0 ? ['Polar moment of inertia, J', cm4(g.J), 'For the torque'] : null,
+                g.Gy > 0 ? ['Centroid G', L(R.Gdown !== undefined ? R.Gdown : g.Gy) + ' down', 'From the top of the beam'] : null,
+                { head: 'Loads at the welds' },
+                ['Normal stress from Fz', show('stress', c.sz), 'Spread evenly'],
+                ['Shear stress from Fy and F', show('stress', c.ty), 'Spread evenly'],
+                ['Bending moment at the welds', show('moment', c.M / 1000), 'From M, Fy and F together'],
+                ['Torque', show('moment', c.T / 1000), '']];
+        } else if (S.k === 'plug') {
+            rows = [['Bottom area of the welds', show('area', g.Awb), 'Number × area of one, which the shear crosses'],
+                ['Edge area of the welds', show('area', g.Awp), 'Number × edge length × plate thickness']];
+        } else {
+            rows = [['Cross section of the welds', show('area', g.Awa), 'Number × area of one nugget' + (t.id === 2 ? ', twice for double shear' : '')],
+                ['Edge area of the welds', show('area', g.Awc), 'Number × nugget edge × sheet thickness' + (t.id === 2 ? ', twice for double shear' : '')]];
+        }
+        $('groupTable').innerHTML = keyRows(rows);
+    }
+
+    /* ── Drawings ── */
+    function view() {
+        var t = type(), sizes = {}, loads = {};
+        t.sizes.forEach(function (k) { sizes[D.sizes[k].sym] = sv(k); });
+        t.loads.forEach(function (k) {
+            var z = D.loads[k];
+            loads[z.sym] = { v: lv(k), on: z.design ? (lo(k) || t.loads.length === 1) : (z.parent ? lo(z.parent) : true) };
+        });
+        var G = E.centroid(S.k, inputs());
+        return { ch: S.k, type: t, S: sizes, loads: loads, inner: S.inner, dbl: S.dbl, G: G, label: 'Drawing of the joint: ' + t.name, eff: !!(S.eff && t.eff),
+            twoPts: !!t.twoPoints, tips: { part: 'The welded part', weld: 'Weld' + (sizes.a ? ', throat ' + show('len', sizes.a, S.u === 'imp' ? 3 : 1) : '') } };
+    }
+    function drawFigs() {
+        var V = view(), main = $('mainFig'), side = $('sideFig');
+        main.innerHTML = DR.main(V, main);
+        if (S.k === 'beam') {
+            var svg = main.querySelector('svg'), sh = DR.shape('beam', V.type, V.S, V.inner), y0 = 1e9, y1 = -1e9;
+            (sh.parts[0] || []).forEach(function (q) { y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); });
+            V.Hs = Math.max(1e-6, y1 - y0);
+            void svg;
+        }
+        side.innerHTML = DR.side(V, side);
+        $('secFig').innerHTML = DR.section(V, $('secFig'));
+        main.setAttribute('aria-label', V.label);
+        $('lgWeld').textContent = 'Welds';
+        $('lgG').hidden = !(S.k === 'lap' || S.k === 'beam');
+    }
+
+    function noLoad() { var t = type(); return t.loads.length > 1 && t.loads.every(function (k) { return !D.loads[k].design || !lo(k); }); }
+    function empty() {
+        var t = type();
+        $('placeName').textContent = t.name;
+        $('placeSub').textContent = KINDS[S.k] + ' · ' + METHODS[S.m - 1];
+        $('status').className = 'badge text-bg-secondary'; $('status').textContent = 'No load';
+        $('facts').innerHTML = ['Safety factor', 'Highest stress', 'Load reserve', 'Weld area', 'Yield strength', 'Smallest size'].map(function (x) { return '<div><dt>' + x + '</dt><dd>–<small>Tick a load</small></dd></div>'; }).join('');
+        $('weldNote').textContent = 'No load is ticked. Tick at least one load under Loads to check the welds.';
+        $('checkNote').textContent = ''; $('checkTable').innerHTML = '<tbody><tr><td class="text-body-secondary">Tick at least one load to see the stresses.</td></tr></tbody>';
+        $('groupTable').innerHTML = ''; $('btnSmallest').hidden = true;
+        $('barPlace').textContent = t.name; $('barValue').textContent = 'No load';
+    }
+    function render() {
+        if (noLoad()) { empty(); drawFigs(); last = true; return; }
+        var R = E.calc(S.k, inputs()), small = smallest();
+        plate(R, small); checks(R); group(R); drawFigs();
+        last = R;
+    }
+    var last = null, lastW = '';
+    fillInputs();
+    render();
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('mainFig').clientWidth + 'x' + $('sideFig').clientWidth + 'x' + $('secFig').clientWidth; if (w !== lastW) { lastW = w; if (last) { drawFigs(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

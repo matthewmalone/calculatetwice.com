@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spherical Wall Heat Transfer Calculator – Calculate Twice</title>
+    <meta name="description" content="Heat flow through a spherical vessel wall of up to ten layers: Nusselt convection, radiation, U-value, face temperatures and insulation thickness.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/spherical-wall-heat-transfer.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Spherical Wall Heat Transfer Calculator – Calculate Twice">
+    <meta property="og:description" content="Heat flow through a spherical vessel wall of up to ten layers: Nusselt convection, radiation, U-value, face temperatures and insulation thickness.">
+    <meta property="og:url" content="https://www.calculatetwice.com/spherical-wall-heat-transfer.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Spherical Wall Heat Transfer Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Heat flow through a spherical vessel wall of up to ten layers: Nusselt convection, radiation, U-value, face temperatures and insulation thickness.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/spherical-wall-heat-transfer.html#app", "name": "Spherical Wall Heat Transfer", "url": "https://www.calculatetwice.com/spherical-wall-heat-transfer.html", "description": "Heat flow through a spherical vessel wall of up to ten layers: Nusselt convection, radiation, U-value, face temperatures and insulation thickness.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Spherical Wall Heat Transfer", "item": "https://www.calculatetwice.com/spherical-wall-heat-transfer.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#spherical-wall-heat-transfer">Spherical Wall Heat Transfer</a>
+        <a href="#wall">Wall</a>
+        <a href="#side1">Inside the Sphere</a>
+        <a href="#side2">Outside the Sphere</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="spherical-wall-heat-transfer">
+        <h1 class="mb-3">Spherical Wall Heat Transfer</h1>
+        <p>Work out the heat through the wall of a sphere, such as a spherical tank or vessel with its insulation and cladding, from the medium inside to the air or liquid around it. Give up to ten layers and the media, and see the heat flow, U, the surface temperatures and the insulation needed.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The heat transfer calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Heat transfer</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#wall" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="tFig"></figure>
+                <figure class="mb-0" id="insFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="wall">
+        <h2 class="border-top pt-4 mt-5">Wall</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="d1Row">
+            <label for="inD1">Inside diameter of the wall<span class="calc-hint" id="d1Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD1" data-k="D1" data-kind="len" data-min="0.01" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="areaRow">
+            <label for="inAr">Area of the wall<span class="calc-hint">For the total heat flow. The rest is per square metre</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAr" data-k="Ar" data-kind="m2" data-min="1e-6" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2">m²</span></div>
+        </div>
+        <div class="calc-row" id="lenRow">
+            <label for="inLp">Length of the pipe<span class="calc-hint">For the total heat flow. The rest is per metre</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLp" data-k="Lp" data-kind="m" data-min="1e-4" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inNl">Number of layers, from the inside (left) out</label>
+            <select class="form-select" id="inNl"></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 tp-ptable" id="layerTable"></table></div>
+    </section>
+    <section id="side1">
+        <h2 class="border-top pt-4 mt-5">Inside the Sphere</h2>
+        <p class="text-body-secondary">The hot medium, the one inside the sphere.</p>
+        <div class="calc-row">
+            <label for="s1T">Temperature of the medium</label>
+            <div class="input-group"><input type="number" class="form-control" id="s1T" data-k="s1T" data-kind="temp" data-min="-270" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="s1F">Medium<span class="calc-hint" id="s1FHint"></span></label>
+            <select class="form-select" id="s1F" data-k="s1F" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="s1HRow">
+            <label for="s1H">Your convection coefficient, hc</label>
+            <div class="input-group"><input type="number" class="form-control" id="s1H" data-k="s1H" data-kind="htc" data-min="0" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="htc">W/(m²·K)</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1CRow">
+            <label for="s1C">How it flows</label>
+            <select class="form-select" id="s1C" data-k="s1C"></select>
+        </div>
+        <div class="calc-row wd-sub" id="s1VRow">
+            <label for="s1V">Speed of the flow<span class="calc-hint" id="s1VHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s1V" data-k="s1V" data-kind="vel" data-min="1e-6" data-max="1e4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1DRow">
+            <label for="s1D">Diameter, D<span class="calc-hint" id="s1DHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s1D" data-k="s1D" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1ABRow">
+            <label for="s1A">Sides of the duct, a and b</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="s1A" data-k="s1A" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Side a"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="s1B" data-k="s1B" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Side b"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1AnRow">
+            <label for="s1Do">Other diameter of the annulus<span class="calc-hint">The wall's diameter is the one this side touches</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s1Do" data-k="s1Do" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1AcRow">
+            <label for="s1Ac">Flow area and wetted perimeter</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="s1Ac" data-k="s1Ac" data-kind="area" data-min="1e-6" data-max="1e12" step="any" inputmode="decimal" aria-label="Flow area"><span class="input-group-text" data-unit="area">mm²</span></div><div class="input-group"><input type="number" class="form-control" id="s1P" data-k="s1P" data-kind="len" data-min="1e-3" data-max="1e7" step="any" inputmode="decimal" aria-label="Wetted perimeter"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1LRow">
+            <label for="s1L"><span id="s1LLabel">Length</span><span class="calc-hint" id="s1LHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s1L" data-k="s1L" data-kind="m" data-min="1e-6" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1ThRow">
+            <label for="s1Th">Slope of the plate from upright, θ</label>
+            <div class="input-group"><input type="number" class="form-control" id="s1Th" data-k="s1Th" data-min="0" data-max="60" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1BkRow">
+            <label for="s1Arr">Tube bank: arrangement, rows<span class="calc-hint">Rows one behind the other along the flow</span></label>
+            <div class="cm-grid"><select class="form-select" id="s1Arr" data-k="s1Arr" aria-label="Arrangement"><option value="A">In line</option><option value="B">Staggered</option></select><input type="number" class="form-control" id="s1NL" data-k="s1NL" data-min="1" data-max="100" data-d="0" step="1" inputmode="numeric" aria-label="Rows"></div>
+        </div>
+        <div class="calc-row wd-sub" id="s1SRow">
+            <label for="s1ST">Pitch across and along the flow, ST and SL</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="s1ST" data-k="s1ST" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Pitch across, ST"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="s1SL" data-k="s1SL" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Pitch along, SL"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="s1E">Emissivity of the surface, ε<span class="calc-hint">Zero for no radiation, as inside a pipe full of liquid</span></label>
+            <input type="number" class="form-control" id="s1E" data-k="s1E" data-min="0" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row wd-sub" id="s1RRow">
+            <label for="s1Rs">Temperature of the surroundings it radiates to<span class="calc-hint">The temperature of the medium</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s1Rs" data-k="s1Rs" data-kind="temp" data-min="-273" data-max="5000" data-d="1" data-null step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+    <section id="side2">
+        <h2 class="border-top pt-4 mt-5">Outside the Sphere</h2>
+        <p class="text-body-secondary">The cold medium, the one around the sphere.</p>
+        <div class="calc-row">
+            <label for="s2T">Temperature of the medium</label>
+            <div class="input-group"><input type="number" class="form-control" id="s2T" data-k="s2T" data-kind="temp" data-min="-270" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="s2F">Medium<span class="calc-hint" id="s2FHint"></span></label>
+            <select class="form-select" id="s2F" data-k="s2F" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="s2HRow">
+            <label for="s2H">Your convection coefficient, hc</label>
+            <div class="input-group"><input type="number" class="form-control" id="s2H" data-k="s2H" data-kind="htc" data-min="0" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="htc">W/(m²·K)</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2CRow">
+            <label for="s2C">How it flows</label>
+            <select class="form-select" id="s2C" data-k="s2C"></select>
+        </div>
+        <div class="calc-row wd-sub" id="s2VRow">
+            <label for="s2V">Speed of the flow<span class="calc-hint" id="s2VHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s2V" data-k="s2V" data-kind="vel" data-min="1e-6" data-max="1e4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2DRow">
+            <label for="s2D">Diameter, D<span class="calc-hint" id="s2DHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s2D" data-k="s2D" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2ABRow">
+            <label for="s2A">Sides of the duct, a and b</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="s2A" data-k="s2A" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Side a"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="s2B" data-k="s2B" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Side b"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2AnRow">
+            <label for="s2Do">Other diameter of the annulus<span class="calc-hint">The wall's diameter is the one this side touches</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s2Do" data-k="s2Do" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2AcRow">
+            <label for="s2Ac">Flow area and wetted perimeter</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="s2Ac" data-k="s2Ac" data-kind="area" data-min="1e-6" data-max="1e12" step="any" inputmode="decimal" aria-label="Flow area"><span class="input-group-text" data-unit="area">mm²</span></div><div class="input-group"><input type="number" class="form-control" id="s2P" data-k="s2P" data-kind="len" data-min="1e-3" data-max="1e7" step="any" inputmode="decimal" aria-label="Wetted perimeter"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2LRow">
+            <label for="s2L"><span id="s2LLabel">Length</span><span class="calc-hint" id="s2LHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s2L" data-k="s2L" data-kind="m" data-min="1e-6" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2ThRow">
+            <label for="s2Th">Slope of the plate from upright, θ</label>
+            <div class="input-group"><input type="number" class="form-control" id="s2Th" data-k="s2Th" data-min="0" data-max="60" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2BkRow">
+            <label for="s2Arr">Tube bank: arrangement, rows<span class="calc-hint">Rows one behind the other along the flow</span></label>
+            <div class="cm-grid"><select class="form-select" id="s2Arr" data-k="s2Arr" aria-label="Arrangement"><option value="A">In line</option><option value="B">Staggered</option></select><input type="number" class="form-control" id="s2NL" data-k="s2NL" data-min="1" data-max="100" data-d="0" step="1" inputmode="numeric" aria-label="Rows"></div>
+        </div>
+        <div class="calc-row wd-sub" id="s2SRow">
+            <label for="s2ST">Pitch across and along the flow, ST and SL</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="s2ST" data-k="s2ST" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Pitch across, ST"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="s2SL" data-k="s2SL" data-kind="len" data-min="1e-3" data-max="1e6" step="any" inputmode="decimal" aria-label="Pitch along, SL"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="s2E">Emissivity of the surface, ε<span class="calc-hint">Zero for no radiation, as inside a pipe full of liquid</span></label>
+            <input type="number" class="form-control" id="s2E" data-k="s2E" data-min="0" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row wd-sub" id="s2RRow">
+            <label for="s2Rs">Temperature of the surroundings it radiates to<span class="calc-hint">The temperature of the medium</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="s2Rs" data-k="s2Rs" data-kind="temp" data-min="-273" data-max="5000" data-d="1" data-null step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+        <h3 class="h6 mt-4">Each side</h3>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="sideTable"></table></div>
+        <h3 class="h6 mt-4">Through the wall</h3>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="wallTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Heat passes in series through the film of medium at the inside face, the layers of the wall and the film at the outside face. Each is a thermal resistance, and the heat flow is the temperature difference over their sum: Q = (T1 − T2) ÷ (R1 + Rwall + R2).</li>
+            <li>A spherical layer of conductivity k from the radius ri to ro resists (1 ÷ ri − 1 ÷ ro) ÷ (4 π k). Contact resistance between layers is not included. Add it as a thin layer of low conductivity if it matters.</li>
+            <li>At each face the film resistance is 1 ÷ ((hc + hr) A). The convection coefficient hc = Nu k ÷ Lc comes from the Nusselt number of the flow: Gnielinski inside pipes and ducts in turbulent flow and Edwards, Denny and Mills in laminar flow, Churchill and Bernstein across cylinders, Whitaker past spheres, Zukauskas across tube banks, and Churchill and Chu, McAdams or Lloyd and Moran in free convection. The fluid's properties are taken at its own temperature inside a passage, past a sphere and across a bank of tubes, and at the film temperature, the mean of the fluid and the face, elsewhere.</li>
+            <li>Radiation from the face to surroundings at Tsur adds hr = ε σ (Ts² + Tsur²)(Ts + Tsur), with σ the Stefan–Boltzmann constant. Convection to the medium and radiation to the surroundings act together, as one coefficient hc + hr to the weighted temperature (hc T + hr Tsur) ÷ (hc + hr). Heat flows even with the media at one temperature when the surroundings are colder or warmer.</li>
+            <li>The face temperatures set the film properties, the free convection and the radiation, so the calculation repeats until the face temperatures settle.</li>
+            <li>The overall coefficient U = 1 ÷ (R A) is referred to the inside or the outside area. On a small sphere, insulation also adds outside area: below the critical radius 2 k ÷ h, a thin layer of insulation can raise the heat loss. The chart of the last layer shows this.</li>
+            <li>Correlations hold within their ranges of Reynolds, Rayleigh and Prandtl numbers and carry errors of 10 to 25 %. The coefficients are best treated as estimates.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Correlations for forced and free convection, tube banks and radiation from Çengel and Ghajar, Heat and Mass Transfer, and Incropera and DeWitt, Fundamentals of Heat and Mass Transfer. Laminar duct values from Shah and London. The square bar in cross flow from Igarashi (1985) and the hexagonal bar from Hilpert (1933).</li>
+            <li>Properties of gases and oils against temperature from the same textbooks and the VDI Heat Atlas. Water from IAPWS-95, sea water from Sharqawy, Lienhard and Zubair (2010) at a salinity of 35 g/kg, benzene, ethanol and methanol from their reference equations of state, glycerin from Segur and Oberstar, ammonia from the equation of state of Gao and others (2023). Conductivities of building and engineering materials from EN ISO 10456.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Layered Wall</h3>
+<dl class="eq-list">
+<dt>Area of a face</dt><dd><span class="eq"><span class="eq-one"><var>A</var><sub>1</sub> = 4π <var>r</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span></span><span class="eq-one"><var>A</var><sub>2</sub> = 4π <var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of the inside face</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>1</sub></span></th><td>Inside radius of the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Area of the outside face</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>o</sub></span></th><td>Outside radius of the wall</td><td>m</td></tr></tbody></table></dd>
+<dt>Resistance of a layer</dt><dd><span class="eq"><var>R</var><sub>i</sub> = <span class="eq-fr"><span>1/<var>r</var><sub>i</sub> − 1/<var>r</var><sub>i+1</sub></span><span>4π <var>k</var><sub>i</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>i</sub></span></th><td>Resistance of layer <span class="eq"><var>i</var></span></td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>i</sub></span></th><td>Radius at the inside of layer <span class="eq"><var>i</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>i+1</sub></span></th><td>Radius at the outside of layer <span class="eq"><var>i</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>Thermal conductivity of layer <span class="eq"><var>i</var></span></td><td>W/(m·K)</td></tr></tbody></table></dd>
+<dt>Resistance of the wall</dt><dd><span class="eq"><var>R</var><sub>w</sub> = Σ<var>R</var><sub>i</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>w</sub></span></th><td>Resistance of the wall</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>i</sub></span></th><td>Resistance of layer <span class="eq"><var>i</var></span></td><td>K/W</td></tr></tbody></table></dd>
+<dt>Resistance at each face</dt><dd><span class="eq"><span class="eq-one"><var>R</var><sub>1</sub> = <span class="eq-fr"><span>1</span><span>(<var>h</var><sub>c1</sub> + <var>h</var><sub>r1</sub>)<var>A</var><sub>1</sub></span></span></span><span class="eq-one"><var>R</var><sub>2</sub> = <span class="eq-fr"><span>1</span><span>(<var>h</var><sub>c2</sub> + <var>h</var><sub>r2</sub>)<var>A</var><sub>2</sub></span></span></span></span><span class="eq-note">Zero for a face in contact with the medium</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>1</sub></span></th><td>Resistance at the inside face</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>c1</sub></span></th><td>Convection coefficient inside</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>r1</sub></span></th><td>Radiation coefficient inside</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of the inside face</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Resistance at the outside face</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>c2</sub></span></th><td>Convection coefficient outside</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>r2</sub></span></th><td>Radiation coefficient outside</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Area of the outside face</td><td>m²</td></tr></tbody></table></dd>
+<dt>Heat flow</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span><var>T</var><sub>e1</sub> − <var>T</var><sub>e2</sub></span><span><var>R</var><sub>1</sub> + <var>R</var><sub>w</sub> + <var>R</var><sub>2</sub></span></span></span><span class="eq-note">The face temperatures set the fluid properties, <span class="eq"><var>h</var><sub>c</sub></span> and <span class="eq"><var>h</var><sub>r</sub></span>, so the sum is repeated until they settle</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e1</sub></span></th><td>Temperature the inside face sees</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e2</sub></span></th><td>Temperature the outside face sees</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1</sub></span></th><td>Resistance at the inside face</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>w</sub></span></th><td>Resistance of the wall</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Resistance at the outside face</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>c</sub></span></th><td>Heat transfer coefficient, convection</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>r</sub></span></th><td>Heat transfer coefficient, radiation</td><td>W/(m²·K)</td></tr></tbody></table></dd>
+<dt>Face temperatures</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>s1</sub> = <var>T</var><sub>e1</sub> − <var>Q</var> <var>R</var><sub>1</sub></span><span class="eq-one"><var>T</var><sub>s2</sub> = <var>T</var><sub>e2</sub> + <var>Q</var> <var>R</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>s1</sub></span></th><td>Temperature of the inside face</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e1</sub></span></th><td>Temperature the inside face sees</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1</sub></span></th><td>Resistance at the inside face</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s2</sub></span></th><td>Temperature of the outside face</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e2</sub></span></th><td>Temperature the outside face sees</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Resistance at the outside face</td><td>K/W</td></tr></tbody></table></dd>
+<dt>Temperature between layers</dt><dd><span class="eq"><var>T</var><sub>i+1</sub> = <var>T</var><sub>i</sub> − <var>Q</var> <var>R</var><sub>i</sub></span><span class="eq-note">From <span class="eq"><var>T</var><sub>s1</sub></span> outwards</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>i+1</sub></span></th><td>Temperature at the outside of layer <span class="eq"><var>i</var></span></td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>i</sub></span></th><td>Temperature at the inside of layer <span class="eq"><var>i</var></span></td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>i</sub></span></th><td>Resistance of layer <span class="eq"><var>i</var></span></td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s1</sub></span></th><td>Temperature of the inside face</td><td>°C</td></tr></tbody></table></dd>
+<dt>Overall coefficient</dt><dd><span class="eq"><span class="eq-one"><var>U</var><sub>1</sub> = <span class="eq-fr"><span>1</span><span><var>R</var><sub>t</sub> <var>A</var><sub>1</sub></span></span></span><span class="eq-one"><var>U</var><sub>2</sub> = <span class="eq-fr"><span>1</span><span><var>R</var><sub>t</sub> <var>A</var><sub>2</sub></span></span></span><span class="eq-one"><var>R</var><sub>t</sub> = <var>R</var><sub>1</sub> + <var>R</var><sub>w</sub> + <var>R</var><sub>2</sub></span></span><span class="eq-note">On the inside and the outside area</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>1</sub></span></th><td>Overall coefficient on the inside area</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>t</sub></span></th><td>Total resistance</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of the inside face</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>2</sub></span></th><td>Overall coefficient on the outside area</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Area of the outside face</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1</sub></span></th><td>Resistance at the inside face</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>w</sub></span></th><td>Resistance of the wall</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Resistance at the outside face</td><td>K/W</td></tr></tbody></table></dd>
+<dt>Heat flux at the faces</dt><dd><span class="eq"><span class="eq-one"><var>q</var><sub>1</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>A</var><sub>1</sub></span></span></span><span class="eq-one"><var>q</var><sub>2</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>A</var><sub>2</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>1</sub></span></th><td>Heat flux at the inside face</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of the inside face</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>2</sub></span></th><td>Heat flux at the outside face</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Area of the outside face</td><td>m²</td></tr></tbody></table></dd>
+<dt>Resistance of the wall alone, on the inside area</dt><dd><span class="eq"><var>R</var><sub>wA</sub> = <var>R</var><sub>w</sub> <var>A</var><sub>1</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>wA</sub></span></th><td>Resistance of the wall alone, on the inside area</td><td>m²·K/W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>w</sub></span></th><td>Resistance of the wall</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of the inside face</td><td>m²</td></tr></tbody></table></dd>
+<dt>Total resistance, on the inside area</dt><dd><span class="eq"><var>R</var><sub>tA</sub> = <var>R</var><sub>t</sub> <var>A</var><sub>1</sub></span><span class="eq-note"><span class="eq"><var>R</var><sub>tA</sub> = 1/<var>U</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>tA</sub></span></th><td>Total resistance, on the inside area</td><td>m²·K/W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>t</sub></span></th><td>Total resistance</td><td>K/W</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of the inside face</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>1</sub></span></th><td>Overall coefficient on the inside area</td><td>W/(m²·K)</td></tr></tbody></table></dd>
+<dt>Overall conductance of the sphere</dt><dd><span class="eq"><var>U</var><sub>A</sub> = <span class="eq-fr"><span>1</span><span><var>R</var><sub>t</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>A</sub></span></th><td>Overall conductance of the sphere</td><td>W/K</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>t</sub></span></th><td>Total resistance</td><td>K/W</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">At Each Face</h3>
+<dl class="eq-list">
+<dt>Fluid properties</dt><dd><span class="eq-say"><span class="eq"><var>ν</var></span>, <span class="eq"><var>k</var></span>, <span class="eq"><var>Pr</var></span>, <span class="eq"><var>μ</var></span> and <span class="eq"><var>β</var></span> from tables of the fluid by temperature and pressure: at the fluid temperature inside a passage, past a sphere and across a bank of tubes, at the mean of the fluid and face temperatures elsewhere. <span class="eq"><var>μ</var><sub>s</sub></span> and <span class="eq"><var>Pr</var><sub>s</sub></span> at the face temperature.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity of the fluid</td><td>m²/s</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Thermal conductivity of the fluid</td><td>W/(m·K)</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity of the fluid</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Expansion coefficient of the fluid</td><td>1/K</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>s</sub></span></th><td>Dynamic viscosity at the face temperature</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var><sub>s</sub></span></th><td>Prandtl number at the face temperature</td><td>–</td></tr></tbody></table></dd>
+<dt>Reynolds number</dt><dd><span class="eq"><var>Re</var> = <span class="eq-fr"><span><var>v</var> <var>L</var><sub>c</sub></span><span><var>ν</var></span></span></span><span class="eq-note"><span class="eq"><var>L</var><sub>c</sub></span> is the hydraulic diameter inside a passage, the outside diameter across a body, the length along a plate</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed of the fluid</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>c</sub></span></th><td>Length that sets the flow</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity of the fluid</td><td>m²/s</td></tr></tbody></table></dd>
+<dt>Heat transfer coefficient, convection</dt><dd><span class="eq"><var>h</var><sub>c</sub> = <span class="eq-fr"><span><var>Nu</var> <var>k</var></span><span><var>L</var><sub>c</sub></span></span></span><span class="eq-note"><span class="eq"><var>Nu</var></span> is the Nusselt number from the correlation for the flow below</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>c</sub></span></th><td>Heat transfer coefficient, convection</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Thermal conductivity of the fluid</td><td>W/(m·K)</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>c</sub></span></th><td>Length that sets the flow</td><td>m</td></tr></tbody></table></dd>
+<dt>Radiation coefficient</dt><dd><span class="eq"><var>h</var><sub>r</sub> = <var>ε</var> <var>σ</var>(<var>T</var><span class="eq-ss"><sup>2</sup><sub>s</sub></span> + <var>T</var><span class="eq-ss"><sup>2</sup><sub>r</sub></span>)(<var>T</var><sub>s</sub> + <var>T</var><sub>r</sub>)</span><span class="eq-note">Temperatures in kelvin</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>r</sub></span></th><td>Heat transfer coefficient, radiation</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Emissivity of the face</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Stefan–Boltzmann constant, 5.670374 × 10⁻⁸</td><td>W/(m²·K⁴)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Temperature of the face</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Temperature of the surroundings the face radiates to</td><td>K</td></tr></tbody></table></dd>
+<dt>Temperature the face sees</dt><dd><span class="eq"><var>T</var><sub>e</sub> = <span class="eq-fr"><span><var>h</var><sub>c</sub> <var>T</var><sub>f</sub> + <var>h</var><sub>r</sub> <var>T</var><sub>r</sub></span><span><var>h</var><sub>c</sub> + <var>h</var><sub>r</sub></span></span></span><span class="eq-note">Convection to the medium and radiation to the surroundings act together</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>e</sub></span></th><td>Temperature the face sees</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>c</sub></span></th><td>Heat transfer coefficient, convection</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>f</sub></span></th><td>Temperature of the medium</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>r</sub></span></th><td>Heat transfer coefficient, radiation</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Temperature of the surroundings the face radiates to</td><td>K</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Inside a Pipe or Duct</h3>
+<dl class="eq-list">
+<dt>Hydraulic diameter</dt><dd><span class="eq-say"><span class="eq"><var>D</var><sub>h</sub> = <var>D</var></span> in a round pipe, <span class="eq">2<var>a</var><var>b</var>/(<var>a</var> + <var>b</var>)</span> in a rectangular duct, <span class="eq"><var>d</var><sub>2</sub> − <var>d</var><sub>1</sub></span> in an annulus and <span class="eq">4<var>A</var><sub>c</sub>/<var>P</var><sub>w</sub></span> in any duct</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>h</sub></span></th><td>Hydraulic diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the pipe or tube</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Side of the duct</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Other side of the duct</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Outer diameter of the annulus</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Inner diameter of the annulus</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>c</sub></span></th><td>Flow area of the duct</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>w</sub></span></th><td>Wetted perimeter of the duct</td><td>m</td></tr></tbody></table></dd>
+<dt>Graetz number</dt><dd><span class="eq"><var>Gz</var> = <span class="eq-fr"><span><var>D</var><sub>h</sub></span><span><var>L</var></span></span> <var>Re</var> <var>Pr</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Gz</var></span></th><td>Graetz number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>h</sub></span></th><td>Hydraulic diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the passage</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Laminar, round pipe (Edwards, Denny and Mills)</dt><dd><span class="eq"><var>Nu</var> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>3.66 + <span class="eq-fr"><span>0.065 <var>Gz</var></span><span>1 + 0.04 <var>Gz</var><sup>2/3</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>μ</var></span><span><var>μ</var><sub>s</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">0.14</sup></span></span><span class="eq-note">When <span class="eq"><var>Re</var></span> &lt; 2300. In a rectangular duct <span class="eq"><var>Nu</var> = 7.541(1 − 2.610<var>r</var> + 4.970<var>r</var><sup>2</sup> − 5.119<var>r</var><sup>3</sup> + 2.702<var>r</var><sup>4</sup> − 0.548<var>r</var><sup>5</sup>)</span> with <span class="eq"><var>r</var></span> the short side over the long side, in an annulus from a table by <span class="eq"><var>d</var><sub>1</sub>/<var>d</var><sub>2</sub></span> for the inner or outer wall, and in any other duct 3.66, each times <span class="eq">(<var>μ</var>/<var>μ</var><sub>s</sub>)<sup>0.14</sup></span>. The viscosity ratio is 1 for a gas.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Gz</var></span></th><td>Graetz number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity of the fluid</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>s</sub></span></th><td>Dynamic viscosity at the face temperature</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Short side of the duct over its long side</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Inner diameter of the annulus</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Outer diameter of the annulus</td><td>m</td></tr></tbody></table></dd>
+<dt>Turbulent and transitional (Gnielinski)</dt><dd><span class="eq"><span class="eq-one"><var>Nu</var> = <span class="eq-fr"><span>(<var>f</var>/8)(<var>Re</var> − 1000)<var>Pr</var></span><span>1 + 12.7<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>f</var>/8</span></span>(<var>Pr</var><sup>2/3</sup> − 1)</span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>D</var><sub>h</sub></span><span><var>L</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2/3</sup></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>μ</var></span><span><var>μ</var><sub>s</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">0.11</sup></span></span><span class="eq-one"><var>f</var> = (0.790 <span class="eq-fn">ln</span> <var>Re</var> − 1.64)<sup>−2</sup></span></span><span class="eq-note">When <span class="eq"><var>Re</var></span> ≥ 2300</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>h</sub></span></th><td>Hydraulic diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the passage</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity of the fluid</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>s</sub></span></th><td>Dynamic viscosity at the face temperature</td><td>Pa·s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Forced Flow Outside</h3>
+<dl class="eq-list">
+<dt>Along a flat plate</dt><dd><span class="eq"><var>Nu</var> = 0.664 <var>Re</var><sup>1/2</sup> <var>Pr</var><sup>1/3</sup></span><span class="eq-note">When <span class="eq"><var>Re</var></span> &lt; 5 × 10⁵. Above it <span class="eq"><var>Nu</var> = (0.037<var>Re</var><sup>0.8</sup> − 871)<var>Pr</var><sup>1/3</sup></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Across a cylinder (Churchill and Bernstein)</dt><dd><span class="eq"><var>Nu</var> = 0.3 + <span class="eq-fr"><span>0.62 <var>Re</var><sup>1/2</sup> <var>Pr</var><sup>1/3</sup></span><span>(1 + (0.4/<var>Pr</var>)<sup>2/3</sup>)<sup>1/4</sup></span></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>Re</var></span><span>282,000</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">5/8</sup></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">4/5</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Past a sphere (Whitaker)</dt><dd><span class="eq"><var>Nu</var> = 2 + (0.4<var>Re</var><sup>1/2</sup> + 0.06<var>Re</var><sup>2/3</sup>)<var>Pr</var><sup>0.4</sup><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>μ</var></span><span><var>μ</var><sub>s</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/4</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity of the fluid</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>s</sub></span></th><td>Dynamic viscosity at the face temperature</td><td>Pa·s</td></tr></tbody></table></dd>
+<dt>Across a square bar, face on (Igarashi)</dt><dd><span class="eq"><var>Nu</var> = 0.157<var>Re</var><sup>0.66</sup><var>Pr</var><sup>1/3</sup></span><span class="eq-note"><span class="eq"><var>Re</var></span> from 5600 to 56,000, on the size across the flats</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Across a hexagonal bar, face on (Hilpert)</dt><dd><span class="eq"><var>Nu</var> = <var>C</var> <var>Re</var><sup><var>n</var></sup> <var>Pr</var><sup>1/3</sup></span><span class="eq-note"><span class="eq"><var>C</var></span> = 0.154 and <span class="eq"><var>n</var></span> = 0.638 for <span class="eq"><var>Re</var></span> from 4500 to 17,700, then 0.0377 and 0.782 to 91,000, on the size across the flats</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Constant of the correlation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Power of <span class="eq"><var>Re</var></span> in the correlation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Speed between the tubes of a bank</dt><dd><span class="eq"><var>v</var><sub>max</sub> = <span class="eq-fr"><span><var>v</var> <var>S</var><sub>T</sub></span><span><var>S</var><sub>T</sub> − <var>D</var></span></span></span><span class="eq-note">In line, and staggered unless <span class="eq"><var>S</var><sub>D</sub></span> &lt; <span class="eq">(<var>S</var><sub>T</sub> + <var>D</var>)/2</span>, when <span class="eq"><var>v</var><sub>max</sub> = <var>v</var> <var>S</var><sub>T</sub>/(2(<var>S</var><sub>D</sub> − <var>D</var>))</span> with <span class="eq"><var>S</var><sub>D</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>S</var><span class="eq-ss"><sup>2</sup><sub>L</sub></span> + (<var>S</var><sub>T</sub>/2)<sup>2</sup></span></span></span>. <span class="eq"><var>Re</var></span> uses <span class="eq"><var>v</var><sub>max</sub></span> and <span class="eq"><var>D</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>max</sub></span></th><td>Speed in the narrowest gap between the tubes</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed of the fluid</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>T</sub></span></th><td>Pitch of the tubes across the flow</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the pipe or tube</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>D</sub></span></th><td>Diagonal pitch of a staggered bank</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>L</sub></span></th><td>Pitch of the tubes along the flow</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr></tbody></table></dd>
+<dt>Across a bank of tubes (Zukauskas)</dt><dd><span class="eq"><var>Nu</var> = <var>C</var> <var>Re</var><sup><var>n</var></sup> <var>Pr</var><sup>0.36</sup><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>Pr</var></span><span><var>Pr</var><sub>s</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/4</sup></span> <var>c</var><sub>r</sub></span><span class="eq-note"><span class="eq"><var>C</var></span> and <span class="eq"><var>n</var></span> from a table by the arrangement and <span class="eq"><var>Re</var></span>, times <span class="eq">(<var>S</var><sub>T</sub>/<var>S</var><sub>L</sub>)<sup>0.2</sup></span> for a staggered bank from <span class="eq"><var>Re</var></span> = 1000, with <span class="eq"><var>S</var><sub>T</sub>/<var>S</var><sub>L</sub></span> taken as at most 2 up to <span class="eq"><var>Re</var></span> = 2 × 10⁵. The power of <span class="eq"><var>Pr</var></span> is 0.4 for an in-line bank from <span class="eq"><var>Re</var></span> = 2 × 10⁵. <span class="eq"><var>c</var><sub>r</sub></span> from a table by the number of rows, 1 from 16 rows.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Constant of the correlation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Power of <span class="eq"><var>Re</var></span> in the correlation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var><sub>s</sub></span></th><td>Prandtl number at the face temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>r</sub></span></th><td>Factor for the number of rows</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>T</sub></span></th><td>Pitch of the tubes across the flow</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>L</sub></span></th><td>Pitch of the tubes along the flow</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Free Convection</h3>
+<dl class="eq-list">
+<dt>Grashof and Rayleigh numbers</dt><dd><span class="eq"><span class="eq-one"><var>Gr</var> = <span class="eq-fr"><span><var>g</var> <span class="eq-fn">cos</span> <var>θ</var> <var>β</var> Δ<var>T</var> <var>L</var><span class="eq-ss"><sup>3</sup><sub>c</sub></span></span><span><var>ν</var><sup>2</sup></span></span></span><span class="eq-one"><var>Ra</var> = <var>Gr</var> <var>Pr</var></span></span><span class="eq-note"><span class="eq"><span class="eq-fn">cos</span> <var>θ</var></span> only for a sloping plate. <span class="eq"><var>L</var><sub>c</sub></span> is the height, or the diameter of a horizontal cylinder or sphere.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Gr</var></span></th><td>Grashof number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Slope of the plate from upright</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Expansion coefficient of the fluid</td><td>1/K</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var></span></th><td>Difference between the face and fluid temperatures</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>c</sub></span></th><td>Length that sets the flow</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity of the fluid</td><td>m²/s</td></tr><tr><th scope="row"><span class="eq"><var>Ra</var></span></th><td>Rayleigh number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Upright plate, upright cylinder or sloping plate (Churchill and Chu)</dt><dd><span class="eq"><var>Nu</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>0.825 + <span class="eq-fr"><span>0.387<var>Ra</var><sup>1/6</sup></span><span>(1 + (0.492/<var>Pr</var>)<sup>9/16</sup>)<sup>8/27</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Ra</var></span></th><td>Rayleigh number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Flat plate, hot side up or cold side down</dt><dd><span class="eq"><var>Nu</var> = 0.54<var>Ra</var><sup>1/4</sup></span><span class="eq-note">When <span class="eq"><var>Ra</var></span> &lt; 10⁷. Above it <span class="eq"><var>Nu</var> = 0.15<var>Ra</var><sup>1/3</sup></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Ra</var></span></th><td>Rayleigh number</td><td>–</td></tr></tbody></table></dd>
+<dt>Flat plate, hot side down or cold side up</dt><dd><span class="eq"><var>Nu</var> = 0.27<var>Ra</var><sup>1/4</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Ra</var></span></th><td>Rayleigh number</td><td>–</td></tr></tbody></table></dd>
+<dt>Horizontal cylinder</dt><dd><span class="eq"><var>Nu</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>0.6 + <span class="eq-fr"><span>0.387<var>Ra</var><sup>1/6</sup></span><span>(1 + (0.559/<var>Pr</var>)<sup>9/16</sup>)<sup>8/27</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Ra</var></span></th><td>Rayleigh number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+<dt>Sphere</dt><dd><span class="eq"><var>Nu</var> = 2 + <span class="eq-fr"><span>0.589<var>Ra</var><sup>1/4</sup></span><span>(1 + (0.469/<var>Pr</var>)<sup>9/16</sup>)<sup>4/9</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Nu</var></span></th><td>Nusselt number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Ra</var></span></th><td>Rayleigh number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Pr</var></span></th><td>Prandtl number of the fluid</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same wall and media. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="flat-wall-heat-transfer.html">Flat Wall Heat Transfer</a><span class="text-body-secondary">Building, furnace and panel walls.</span></li><li><a href="insulated-pipe-wall-heat-transfer.html">Insulated Pipe Wall Heat Transfer</a><span class="text-body-secondary">Pipes and their insulation.</span></li><li><a href="tank-cooling-time.html">Tank Cooling Time</a><span class="text-body-secondary">How long the tank takes to cool.</span></li><li><a href="heat-and-energy.html">Heat and Energy</a><span class="text-body-secondary">Heat to warm a body, and the fuel to supply it.</span></li></ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#spherical-wall-heat-transfer" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script src="heat-props.js?v=88a6b61527"></script>
+<script>
+var PART = 'sph';
+document.addEventListener('DOMContentLoaded', function () {
+/* Flat Wall Heat Transfer, Insulated Pipe Wall Heat Transfer and Spherical Wall Heat Transfer. The correlations and the wall are in heat-engine.js (m, °C, W), the fluid properties in
+   heat-props.js, the materials in heat-data.js, the form handling in fluid-ui.js and the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !H || !H.wall || !H.fluid || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    /* three pages share this script: a flat wall, an insulated pipe wall and a spherical wall */
+    var SHP = typeof PART === 'string' && /^(plane|cyl|sph)$/.test(PART) ? PART : 'cyl';
+    var SLUG = SHP === 'plane' ? 'flat-wall-heat-transfer' : SHP === 'sph' ? 'spherical-wall-heat-transfer' : 'insulated-pipe-wall-heat-transfer';
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.wall.' + SHP + '.v1', NB = ' ', D = H.D, MAXL = 10;
+    function mi(name) { return D.mats.map(function (m) { return m.n; }).indexOf(name); }
+    function sideDef(n, T, F, C1, v, L, E) { var o = {}; o['s' + n + 'T'] = T; o['s' + n + 'F'] = F; o['s' + n + 'H'] = 10; o['s' + n + 'C'] = C1; o['s' + n + 'V'] = v; o['s' + n + 'D'] = 100; o['s' + n + 'A'] = 100; o['s' + n + 'B'] = 50; o['s' + n + 'Do'] = 200; o['s' + n + 'Ac'] = 5000; o['s' + n + 'P'] = 300; o['s' + n + 'L'] = L; o['s' + n + 'Th'] = 30; o['s' + n + 'Arr'] = 'A'; o['s' + n + 'NL'] = 5; o['s' + n + 'ST'] = 300; o['s' + n + 'SL'] = 300; o['s' + n + 'E'] = E; o['s' + n + 'Rs'] = null; return o; }
+    var DEF = Object.assign({ u: 'si', shape: 'cyl', D1: 102, Ar: 1, Lp: 200, layers: [[mi('Steel, carbon'), 3, 50], [mi('Rock wool'), 20, 0.04], [mi('Polyvinylchloride (PVC)'), 1, 0.17]] },
+        sideDef(1, 90, 0, 'pipe', 0.3, 200, 0), sideDef(2, 10, 15, 'cyl', 3, 1, 0.79));
+    /* a house wall in winter, and a tank of hot liquid */
+    if (SHP === 'plane') { Object.assign(DEF, { shape: 'plane', Ar: 10, layers: [[mi('Gypsum plaster board'), 12.5, 1], [mi('Rock wool'), 100, 1], [mi('Brickwork'), 110, 1]] }, sideDef(1, 20, 15, 'vplate', 0.3, 2.5, 0.9), sideDef(2, -5, 15, 'plate', 4, 5, 0.9)); }
+    if (SHP === 'sph') { Object.assign(DEF, { shape: 'sph', D1: 2000, layers: [[mi('Steel, carbon'), 10, 1], [mi('Rock wool'), 80, 1], [mi('Steel, stainless'), 1, 1]] }, sideDef(1, 80, -1, 'pipe', 0.3, 1, 0), sideDef(2, 10, 15, 'sphere', 3, 1, 0.3)); }
+    DEF.layers.forEach(function (l) { var m = D.mats[l[0]]; if (m) { l[2] = m.k; } });
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var FLOPT = '<option value="-2">Vacuum, no convection</option><option value="-1">In direct contact with a heater or cooler</option><option value="-3">Your own convection coefficient</option>'
+        + '<optgroup label="Liquids">' + H.FLUIDS.map(function (f, i) { return f[1] === 'L' ? '<option value="' + i + '">' + esc(f[0]) + '</option>' : ''; }).join('') + '</optgroup>'
+        + '<optgroup label="Gases">' + H.FLUIDS.map(function (f, i) { return f[1] === 'G' ? '<option value="' + i + '">' + esc(f[0]) + '</option>' : ''; }).join('') + '</optgroup>';
+    var COPT = [['in', 'Flow inside a passage'], ['out', 'Forced flow outside'], ['free', 'Free convection']].map(function (g) {
+        return '<optgroup label="' + g[1] + '">' + H.CONV.map(function (c) { return c[1] === g[0] ? '<option value="' + c[0] + '">' + esc(c[2]) + '</option>' : ''; }).join('') + '</optgroup>';
+    }).join('');
+    [1, 2].forEach(function (n) { $('s' + n + 'F').innerHTML = FLOPT; $('s' + n + 'C').innerHTML = COPT; });
+    $('inNl').innerHTML = Array.apply(null, Array(MAXL)).map(function (x, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('');
+    var MATOPT = D.matGroups.map(function (g) { return '<optgroup label="' + esc(g) + '">' + D.mats.map(function (m, i) { return m.group === g && m.k > 0 ? '<option value="' + i + '">' + esc(m.n + (m.rho ? ', ' + num(m.rho, 0) + ' kg/m³' : '')) + '</option>' : ''; }).join('') + '</optgroup>'; }).join('') + '<option value="-1">Your own</option>';
+
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; S.shape = SHP;
+    if (!Array.isArray(S.layers) || !S.layers.length || S.layers.length > MAXL) { S.layers = DEF.layers.map(function (l) { return l.slice(); }); }
+    S.layers = S.layers.map(function (l) { l = Array.isArray(l) ? l : [-1, 10, 1]; return [l[0] >= -1 && l[0] < D.mats.length ? l[0] | 0 : -1, fin(l[1]) && l[1] >= 0 && l[1] <= 1e6 ? l[1] : 10, fin(l[2]) && l[2] > 0 && l[2] <= 1e4 ? l[2] : 1]; });
+    C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return x === Infinity ? '∞' : '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 1) + NB + C.unit('temp') : '–'; }
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); fillLayers(); } showRows(); }
+    U.bind(S, changed, after);
+    function wallD2() { return S.D1 + 2 * S.layers.reduce(function (s, l) { return s + l[1]; }, 0); }
+    /* sizes a side takes from the wall itself */
+    function autoD(n) { var c = S['s' + n + 'C']; if (S.shape === 'plane') { return null; } if (n === 1) { return c === 'pipe' || c === 'annulus' ? S.D1 : null; } return ['cyl', 'sphere', 'hcyl', 'fsphere', 'bank', 'vcyl', 'annulus'].indexOf(c) >= 0 ? wallD2() : null; }
+    function showRows() {
+        $('d1Row').hidden = S.shape === 'plane'; $('areaRow').hidden = S.shape !== 'plane'; $('lenRow').hidden = S.shape !== 'cyl';
+        [1, 2].forEach(function (n) {
+            var p = 's' + n, f = S[p + 'F'], c = S[p + 'C'], fl = f >= 0, kind = (H.CONV.filter(function (x) { return x[0] === c; })[0] || [])[1];
+            $(p + 'HRow').hidden = f !== -3; $(p + 'CRow').hidden = !fl;
+            $(p + 'VRow').hidden = !fl || kind === 'free';
+            var useD = ['pipe', 'cyl', 'square', 'hexagon', 'sphere', 'bank', 'hcyl', 'fsphere', 'vcyl', 'annulus'].indexOf(c) >= 0;
+            $(p + 'DRow').hidden = !fl || !useD;
+            var ad = autoD(n), el = $(p + 'D'); el.disabled = ad !== null;
+            if (ad !== null) { el.value = trim(C.fromSI('len', ad), C.units === 'imp' ? 3 : 1); }
+            $(p + 'DHint').textContent = ad !== null ? 'Taken from the wall' : c === 'square' || c === 'hexagon' ? 'Across the flats' : '';
+            $(p + 'ABRow').hidden = !fl || c !== 'rect'; $(p + 'AnRow').hidden = !fl || c !== 'annulus'; $(p + 'AcRow').hidden = !fl || c !== 'duct';
+            var useL = ['pipe', 'rect', 'annulus', 'duct', 'plate', 'vplate', 'vcyl', 'tilt', 'hup', 'hdown'].indexOf(c) >= 0;
+            $(p + 'LRow').hidden = !fl || !useL;
+            $(p + 'LLabel').textContent = kind === 'in' ? 'Length of the passage' : c === 'plate' ? 'Length of the plate along the flow' : c === 'hup' || c === 'hdown' ? 'Area ÷ perimeter of the plate' : 'Height';
+            $(p + 'LHint').textContent = kind === 'in' ? 'For the entry effect' : c === 'hup' || c === 'hdown' ? 'A square of side a gives a ÷ 4' : '';
+            $(p + 'ThRow').hidden = !fl || c !== 'tilt'; $(p + 'BkRow').hidden = !fl || c !== 'bank'; $(p + 'SRow').hidden = !fl || c !== 'bank';
+            $(p + 'RRow').hidden = !(S[p + 'E'] > 0);
+            $(p + 'VHint').textContent = c === 'bank' ? 'Before the bank' : kind === 'in' ? 'Mean speed in the passage' : '';
+        });
+    }
+    function fillLayers() {
+        $('inNl').value = String(S.layers.length);
+        $('layerTable').innerHTML = '<thead><tr><th>Layer</th><th>Material</th><th>Thickness (' + esc(C.unit('len')) + ')</th><th>Conductivity (' + esc(C.unit('cond')) + ')</th></tr></thead><tbody>' + S.layers.map(function (l, i) {
+            var n = 'Layer ' + (i + 1);
+            return '<tr><td>' + (i + 1) + '</td><td><select class="form-select form-select-sm tp-c-mat" id="lm' + i + '" aria-label="' + n + ', material">' + MATOPT + '</select></td>'
+                + '<td><input type="number" class="form-control form-control-sm tp-c-num" id="lb' + i + '" step="any" inputmode="decimal" aria-label="' + n + ', thickness"></td>'
+                + '<td><input type="number" class="form-control form-control-sm tp-c-num" id="lk' + i + '" step="any" inputmode="decimal" aria-label="' + n + ', conductivity"></td></tr>';
+        }).join('') + '</tbody>';
+        S.layers.forEach(function (l, i) {
+            $('lm' + i).value = String(l[0]); $('lb' + i).value = trim(C.fromSI('len', l[1]), C.units === 'imp' ? 4 : 2); $('lk' + i).value = trim(C.fromSI('cond', l[2]), 4);
+            $('lm' + i).addEventListener('change', function () { l[0] = +this.value; var m = D.mats[l[0]]; if (m && m.k > 0) { l[2] = m.k; $('lk' + i).value = trim(C.fromSI('cond', l[2]), 4); } changed(); });
+            $('lb' + i).addEventListener('input', function () { var x = C.toSI('len', parseFloat(this.value)); if (!fin(x) || x < 0 || x > 1e6) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); l[1] = x; showRows(); changed(); });
+            $('lk' + i).addEventListener('input', function () { var x = C.toSI('cond', parseFloat(this.value)); if (!fin(x) || x <= 0 || x > 1e4) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); l[2] = x; l[0] = -1; $('lm' + i).value = '-1'; changed(); });
+        });
+    }
+    $('inNl').addEventListener('change', function () { var n = +this.value; while (S.layers.length < n) { S.layers.push([mi('Glass wool'), 50, (D.mats[mi('Glass wool')] || { k: 0.04 }).k]); } S.layers.length = n; fillLayers(); showRows(); changed(); });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
+    C.fold(['s1D', 's2D'], { list: false });
+    C.shareButtons(shareLink);
+
+    function sideIn(n, override) {
+        var p = 's' + n, f = S[p + 'F'], c = S[p + 'C'], ad = autoD(n), Dm = (ad !== null ? ad : S[p + 'D']) / 1000;
+        var conv = f === -2 ? { conf: 'vacuum' } : f === -1 ? { conf: 'contact' } : f === -3 ? { conf: 'own', h: S[p + 'H'] } : {
+            conf: c, f: f, p: 101325, v: S[p + 'V'], D: Dm, L: S[p + 'L'], a: S[p + 'A'] / 1000, b: S[p + 'B'] / 1000, Ac: S[p + 'Ac'] * 1e-6, P: S[p + 'P'] / 1000, theta: S[p + 'Th'],
+            ST: S[p + 'ST'] / 1000, SL: S[p + 'SL'] / 1000, NL: S[p + 'NL'], arr: S[p + 'Arr'] };
+        if (c === 'annulus' && f >= 0) { var other = S[p + 'Do'] / 1000; conv.d1 = Dm; conv.d2 = other; conv.inner = n === 2; }
+        if (override && override.D !== undefined && ad !== null) { conv.D = override.D; if (c === 'annulus') { conv.d1 = override.D; } }
+        return { conv: conv, rad: { e: S[p + 'E'], Tsur: S[p + 'Rs'] } };
+    }
+    function solve(lastB) {
+        var ins = insLayer(), layers = S.layers.map(function (l, i) { return { b: (i === ins && lastB !== undefined ? lastB : l[1]) / 1000, k: l[2] }; });
+        var D2 = S.D1 / 1000 + 2 * layers.reduce(function (s, l) { return s + l.b; }, 0);
+        return H.wall({ shape: S.shape, D1: S.D1 / 1000, layers: layers, T1: S.s1T, T2: S.s2T, side1: sideIn(1), side2: sideIn(2, autoD(2) !== null ? { D: D2 } : null) });
+    }
+    function insLayer() { var j = 0; S.layers.forEach(function (l, i) { if (l[2] < S.layers[j][2]) { j = i; } }); return j; }
+    function perUnit() { return S.shape === 'plane' ? ['flux', 'per square metre'] : S.shape === 'cyl' ? ['wm', 'per metre'] : ['w', 'through the sphere']; }
+    function blank(msg) {
+        $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the inputs'; $('facts').innerHTML = ''; $('note').textContent = msg;
+        $('tFig').innerHTML = ''; $('insFig').innerHTML = ''; ['resTable', 'sideTable', 'wallTable'].forEach(function (id) { $(id).innerHTML = ''; });
+        $('barPlace').textContent = 'Heat transfer'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
+    }
+    function render() {
+        [1, 2].forEach(function (n) { if ($('s' + n + 'Rs')) { C.auto('s' + n + 'Rs', S['s' + n + 'T'], 1); } });
+        [1, 2].forEach(function (n) { var f = S['s' + n + 'F'], pr = f >= 0 ? H.fluid(f, S['s' + n + 'T']) : null; $('s' + n + 'FHint').textContent = pr ? 'At ' + tmp(S['s' + n + 'T']) + ': density ' + show('dens', pr.rho, 4) + ', Pr ' + sig(pr.Pr, 3) + '. ' + H.rangeNote(f, S['s' + n + 'T']) : ''; });
+        $('d1Hint').textContent = S.shape === 'plane' ? '' : 'Outside diameter ' + show('len', wallD2(), 4);
+        if (S.s1T === S.s2T) { X = null; blank('Give the two media different temperatures.'); return; }
+        var o = solve();
+        if (o.err) { X = null; blank(o.err); return; }
+        X = { o: o };
+        var pu = perUnit(), tot = S.shape === 'plane' ? o.Q * S.Ar : S.shape === 'cyl' ? o.Q * S.Lp : o.Q;
+        $('status').className = 'badge ' + (o.it >= 199 ? 'text-bg-warning' : 'text-bg-success'); $('status').textContent = o.it >= 199 ? 'Did not settle' : (o.Q >= 0 ? 'Heat flows outward' : 'Heat flows inward');
+        $('placeName').textContent = (S.shape === 'sph' ? 'Q ' : 'q ') + show(pu[0], o.Q, 4);
+        $('placeSub').textContent = (S.shape === 'plane' ? 'Flat wall' : S.shape === 'cyl' ? 'Pipe Ø' + show('len', S.D1, 4) : 'Sphere Ø' + show('len', S.D1, 4)) + ', ' + S.layers.length + ' layer' + (S.layers.length > 1 ? 's' : '') + ', ' + tmp(S.s1T) + ' to ' + tmp(S.s2T);
+        var F = [['Heat flow ' + pu[1], show(pu[0], o.Q, 4), S.shape === 'plane' ? 'Total ' + show('w', tot, 4) + ' for ' + show('m2', S.Ar, 3) : S.shape === 'cyl' ? 'Total ' + show('w', tot, 4) + ' for ' + show('m', S.Lp, 4) : 'From the inside to the outside'],
+            ['Overall coefficient, U', show('htc', o.U1, 4), 'On the inside area. Outside ' + show('htc', o.U2, 4)],
+            ['Inside face', tmp(o.Ts1), 'Medium ' + tmp(S.s1T)], ['Outside face', tmp(o.Ts2), 'Medium ' + tmp(S.s2T)],
+            ['Coefficient inside, hc + hr', show('htc', o.s1.hc + o.s1.hr, 4), 'Radiation ' + show('htc', o.s1.hr, 3)], ['Coefficient outside, hc + hr', show('htc', o.s2.hc + o.s2.hr, 4), 'Radiation ' + show('htc', o.s2.hr, 3)]];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var shares = [['the inside film', o.R1], ['the wall', o.Rw], ['the outside film', o.R2]].sort(function (a, b) { return b[1] - a[1]; });
+        $('note').textContent = 'Most of the resistance, ' + sig(shares[0][1] / o.Rt * 100, 3) + ' %, is in ' + shares[0][0] + '. ' + shares[1][0].charAt(0).toUpperCase() + shares[1][0].slice(1) + ' takes ' + sig(shares[1][1] / o.Rt * 100, 3) + ' % and ' + shares[2][0] + ' ' + sig(shares[2][1] / o.Rt * 100, 3) + ' %.'
+            + (S.shape === 'cyl' && X.crit ? '' : '');
+        var rows = [];
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Heat flow ' + pu[1], show(pu[0], o.Q, 5), '');
+        if (S.shape !== 'sph') { rw('Total heat flow', show('w', tot, 5), S.shape === 'plane' ? show('m2', S.Ar, 4) : show('m', S.Lp, 4)); }
+        rw('Heat flux at the inside and outside faces', show('flux', o.q1, 4) + ', ' + show('flux', o.q2, 4), '');
+        rw('Overall coefficient U, on the inside and outside area', show('htc', o.U1, 4) + ', ' + show('htc', o.U2, 4), '');
+        if (S.shape === 'cyl') { rw('Overall coefficient per metre of pipe', show('cond', o.UA, 4), 'W per metre and kelvin'); }
+        if (S.shape === 'sph') { rw('Overall conductance of the sphere', show('wk', o.UA, 4), ''); }
+        rw('Resistance of the wall alone, on the inside area', show('rth', o.Rwall, 4), '');
+        rw('Total resistance, on the inside area', show('rth', o.Rt * o.A1, 4), 'R = 1 ÷ U');
+        rw('Face temperatures, inside and outside', tmp(o.Ts1) + ', ' + tmp(o.Ts2), '');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        function sideRows(s, n) {
+            var c = s.cv, p = c.props, a = [];
+            if (c.conf === 'vacuum' || c.conf === 'contact' || c.conf === 'own') { return [[c.conf === 'vacuum' ? 'Vacuum: no convection' : c.conf === 'contact' ? 'Direct contact: no film' : 'Your coefficient', show('htc', c.h, 4)]]; }
+            a.push(['Flow', (H.CONV.filter(function (x) { return x[0] === c.conf; })[0] || ['', '', ''])[2] + (c.regime ? ', ' + c.regime.toLowerCase() : '')]);
+            a.push(['Properties at', tmp(c.Tdef) + (p ? ': k ' + show('cond', p.k, 4) + ', ν ' + show('nu', p.nu, 4) : '')]);
+            if (fin(c.Re)) { a.push(['Reynolds number', sig(c.Re, 4)]); }
+            if (fin(c.Ra)) { a.push(['Rayleigh number', sig(c.Ra, 4)]); }
+            a.push(['Prandtl number', sig(c.Pr, 4)]); a.push(['Nusselt number', sig(c.Nu, 4) + ' on ' + show('len', c.Lc * 1000, 4)]);
+            if (fin(c.Vmax)) { a.push(['Speed between the tubes', show('vel', c.Vmax, 4)]); }
+            if (c.thin) { a.push(['Note', 'The cylinder is thin for its height. The plate formula underestimates']); }
+            a.push(['Convection, hc', show('htc', c.h, 4)]); a.push(['Radiation, hr', show('htc', s.hr, 4)]);
+            return a;
+        }
+        var a1 = sideRows(o.s1, 1), a2 = sideRows(o.s2, 2), nmax = Math.max(a1.length, a2.length), i;
+        var html = '<thead><tr><th></th><th>Inside (left)</th><th></th><th>Outside (right)</th></tr></thead><tbody>';
+        for (i = 0; i < nmax; i++) { html += '<tr><th scope="row">' + esc(a1[i] ? a1[i][0] : '') + '</th><td>' + esc(a1[i] ? a1[i][1] : '') + '</td><th scope="row">' + esc(a2[i] ? a2[i][0] : '') + '</th><td>' + esc(a2[i] ? a2[i][1] : '') + '</td></tr>'; }
+        $('sideTable').innerHTML = html + '</tbody>';
+        $('wallTable').innerHTML = '<thead><tr><th>Layer</th><th>Material</th><th>Thickness</th><th>Conductivity</th><th>Resistance, inside area</th><th>Temperature in, out</th></tr></thead><tbody>' + o.layers.map(function (l, j) {
+            var m = D.mats[S.layers[j][0]];
+            return '<tr><td>' + (j + 1) + '</td><td>' + esc(m ? m.n : 'Your own') + '</td><td class="calc-num">' + esc(show('len', l.b * 1000, 4)) + '</td><td class="calc-num">' + esc(show('cond', l.k, 4)) + '</td><td class="calc-num">' + esc(show('rth', o.Rl[j] * o.A1, 4)) + '</td><td class="calc-num">' + esc(tmp(o.temps[j]) + ', ' + tmp(o.temps[j + 1])) + '</td></tr>';
+        }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Heat transfer'; $('barValue').textContent = (S.shape === 'sph' ? 'Q ' : 'q ') + show(pu[0], o.Q, 4) + ' · U ' + show('htc', o.U1, 4) + ' · faces ' + tmp(o.Ts1) + ', ' + tmp(o.Ts2);
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function figures() {
+        if (!X) { return; }
+        var box = $('tFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, o = X.o;
+        var tb = o.rs[o.rs.length - 1] - o.rs[0], f = function (m) { return C.fromSI('len', m * 1000); }, tt = function (t) { return C.fromSI('temp', t); }, pts = [], j, k, ser = [];
+        o.layers.forEach(function (l, j2) {
+            var ri = o.rs[j2], ro = o.rs[j2 + 1], Ti = o.temps[j2], To = o.temps[j2 + 1], seg = [];
+            for (k = 0; k <= 20; k++) {
+                var r = ri + (ro - ri) * k / 20, T = S.shape === 'cyl' ? Ti - (Ti - To) * Math.log(r / ri) / Math.log(ro / ri) : S.shape === 'sph' ? Ti - (Ti - To) * (1 / ri - 1 / r) / (1 / ri - 1 / ro) : Ti - (Ti - To) * (r - ri) / (ro - ri);
+                seg.push([f(r - o.rs[0]), tt(T)]);
+            }
+            ser.push({ pts: seg, cls: 'tp-s' + (j2 % 4 + 1) });
+        });
+        var pad = tb * 0.25;
+        ser.push({ pts: [[f(-pad), tt(S.s1T)], [f(-pad * 0.35), tt(S.s1T)], [0, tt(o.Ts1)]], cls: 'pl-curve2' }, { pts: [[f(tb), tt(o.Ts2)], [f(tb + pad * 0.35), tt(S.s2T)], [f(tb + pad), tt(S.s2T)]], cls: 'pl-curve2' });
+        var leg = '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + o.layers.map(function (l, j2) { var m = D.mats[S.layers[j2][0]]; return '<span><span class="sm-ln tp-k' + (j2 % 4 + 1) + '"></span> ' + esc(m ? m.n : 'Layer ' + (j2 + 1)) + '</span>'; }).join('') + '<span><span class="sm-ln tp-kd"></span> Film of the medium</span></figcaption>';
+        $('tFig').innerHTML = CH.chart({ W: Wf, H: 260, series: ser, name: 'Temperature through the wall', unit: C.unit('temp'), xName: 'From the inside face (' + C.unit('len') + ')', xmin: f(-pad), xmax: f(tb + pad), vmin0: false,
+            dots: [[0, tt(o.Ts1), 'Inside face ' + tmp(o.Ts1)], [f(tb), tt(o.Ts2), 'Outside face ' + tmp(o.Ts2)]] }) + leg;
+        var li = insLayer(), bl = S.layers[li][1], bmax = Math.max(bl * 3, 20), pq = [], pu = perUnit();
+        for (j = 0; j <= 40; j++) { var b = bmax * j / 40, r = solve(b); if (!r.err) { pq.push([C.fromSI('len', b), C.fromSI(pu[0], r.Q)]); } }
+        var m = D.mats[S.layers[li][0]];
+        $('insFig').innerHTML = CH.chart({ W: Wf, H: 260, series: [{ pts: pq, cls: 'pl-curve' }], name: 'Heat flow against the insulation', unit: C.unit(pu[0]), xName: 'Thickness of ' + (m ? m.n.charAt(0).toLowerCase() + m.n.slice(1) : 'layer ' + (li + 1)) + ' (' + C.unit('len') + ')', xmin: 0, xmax: C.fromSI('len', bmax),
+            dots: [[C.fromSI('len', bl), C.fromSI(pu[0], o.Q), 'This wall: ' + show(pu[0], o.Q, 4)]] }) + '';
+    }
+    U.fill(S); fillLayers(); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pipe Pressure Drop Calculator – Calculate Twice</title>
+    <meta name="description" content="Up to ten pipes in series: velocity, Reynolds number and friction in each, Crane fitting losses, energy and hydraulic grade lines, lowest pressure.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/pipe-pressure-drop.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Pipe Pressure Drop Calculator – Calculate Twice">
+    <meta property="og:description" content="Up to ten pipes in series: velocity, Reynolds number and friction in each, Crane fitting losses, energy and hydraulic grade lines, lowest pressure.">
+    <meta property="og:url" content="https://www.calculatetwice.com/pipe-pressure-drop.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pipe Pressure Drop Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Up to ten pipes in series: velocity, Reynolds number and friction in each, Crane fitting losses, energy and hydraulic grade lines, lowest pressure.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/pipe-pressure-drop.html#app", "name": "Pipe Pressure Drop", "url": "https://www.calculatetwice.com/pipe-pressure-drop.html", "description": "Up to ten pipes in series: velocity, Reynolds number and friction in each, Crane fitting losses, energy and hydraulic grade lines, lowest pressure.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Pipe Pressure Drop", "item": "https://www.calculatetwice.com/pipe-pressure-drop.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#pipeline">Pipe Pressure Drop</a>
+        <a href="#liquid">Liquid</a>
+        <a href="#tank">Tank and Outlet</a>
+        <a href="#pipes">Pipes</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="pipeline">
+        <h1 class="mb-3">Pipe Pressure Drop</h1>
+        <p>Work out the steady flow from a tank through a line of pipes of different bores, lengths and heights, with the losses at each change of bore and in each fitting. See the flow, the speed and friction in each pipe, the head lost, the energy and pressure lines along the line, and the lowest pressure.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The pipeline calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Pipe Pressure Drop</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#pipes" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="headFig"></figure>
+                <figure class="mb-0" id="pressFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="liquid">
+        <h2 class="border-top pt-4 mt-5">Liquid</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inFl">Liquid</label>
+            <select class="form-select" id="inFl" data-k="fl" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="tRow">
+            <label for="inT">Temperature<span class="calc-hint">Sets the density and viscosity</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="T" data-kind="temp" data-min="-30" data-max="150" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow1">
+            <label for="inRho">Density, and kinematic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRho" data-k="rho" data-kind="dens" data-min="1" data-max="30000" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens">kg/m³</span></div><div class="input-group"><input type="number" class="form-control" id="inNu" data-k="nu" data-kind="nu" data-min="1e-9" data-max="1" step="any" inputmode="decimal" aria-label="Kinematic viscosity"><span class="input-group-text" data-unit="nu">mm²/s</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow2">
+            <label for="inK">Bulk modulus<span class="calc-hint">How hard the liquid is to squeeze. Water about 2.2 GPa</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inK" data-k="K" data-kind="gpa" data-min="1e6" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa">GPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inG">Acceleration of gravity<span class="calc-hint">9.807 m/s² standard</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inG" data-k="g" data-kind="accel" data-min="0.1" data-max="100" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="accel">m/s²</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The liquid</span>
+            <span class="small" id="liqOut"></span>
+        </div>
+    </section>
+
+
+    <section id="tank">
+        <h2 class="border-top pt-4 mt-5">Tank and Outlet</h2>
+        <div class="calc-row">
+            <label for="inH">Level in the tank above the outlet, H</label>
+            <div class="input-group"><input type="number" class="form-control" id="inH" data-k="H" data-kind="m" data-min="-1e4" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDp">Pressure above the level, less the pressure at the outlet<span class="calc-hint">Zero for an open tank running out to the air</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDp" data-k="dp" data-kind="pa" data-min="-1e8" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa">kPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP2">Pressure at the outlet, gauge<span class="calc-hint">Zero when it runs out to the air. Sets the pressures along the line</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP2" data-k="p2" data-kind="pa" data-min="-1e5" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa">kPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inV0">Speed of the liquid arriving at the inlet, v0<span class="calc-hint">Zero for a large tank</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inV0" data-k="v0" data-kind="vel" data-min="0" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inZi">Loss coefficient of the inlet into the first pipe, ζi<span class="calc-hint">0.5 sharp-edged, 0.05 to 0.2 rounded, 0.8 pushed into the tank</span></label>
+            <input type="number" class="form-control" id="inZi" data-k="zi" data-min="0" data-max="100" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inMat">Pipe material</label>
+            <select class="form-select" id="inMat" data-k="mat" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="kRow">
+            <label for="inK2">Mean roughness, k</label>
+            <div class="input-group"><input type="number" class="form-control" id="inK2" data-k="k" data-kind="mmd" data-min="0" data-max="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inMeth">Friction factor λ by</label>
+            <select class="form-select" id="inMeth" data-k="meth"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inRe">Critical Reynolds number</label>
+            <input type="number" class="form-control" id="inRe" data-k="ReCr" data-min="500" data-max="1e5" data-d="0" step="any" inputmode="numeric">
+        </div>
+    </section>
+
+    <section id="pipes">
+        <h2 class="border-top pt-4 mt-5">Pipes</h2>
+        <p class="small text-body-secondary">In order from the tank to the outlet. For each: its length L, bore d, how far it climbs along its length (less than zero going down), the loss coefficients of its bends, valves and fittings added up, ζ, and the total angle of the cone that joins it to the pipe before (180° for a sudden step).</p>
+        <div class="calc-row">
+            <label for="inNp">Number of pipes</label>
+            <select class="form-select" id="inNp"></select>
+        </div>
+        <div id="pipeRows"></div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="partTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The energy at the tank, v0² ÷ (2 g) + Δp ÷ (ρ g) + H, pays for the speed of the outlet jet and every loss on the way. The same flow passes each pipe, so each speed is the outlet speed times the outlet area over the pipe's own area, and vo = √(2 g E ÷ (1 + Σ (ζ + ζt + λ L ÷ d)(So ÷ S)²)).</li>
+            <li>The friction factor of each pipe comes from its own Reynolds number and relative roughness. The page finds the outlet speed whose losses use up exactly the head available, by halving an interval, so the friction factors always match the speeds. Where the head falls between the laminar and turbulent results, the pipe at the critical Reynolds number takes the friction that balances it.</li>
+            <li>Where the bore changes, the loss follows Crane's formulas for a sudden or conical change: a contraction loses 0.8 sin(θ ÷ 2)(1 − β²) up to 45° and 0.5 (1 − β²) √sin(θ ÷ 2) beyond, an expansion 2.6 sin(θ ÷ 2)(1 − β²)² up to 45° and (1 − β²)² beyond, with β the ratio of the smaller to the larger bore.</li>
+            <li>The energy line falls by the losses along the line. Below it by the speed head lies the hydraulic grade line, and the pressure in the pipe is ρ g times the height of the grade line above the pipe, plus the outlet pressure. Where the pipe rises above the grade line the pressure falls below the outlet's, and a pipe that climbs too high may draw air or boil.</li>
+            <li>The results are for steady flow of a liquid that does not foam or carry solids, in pipes running full. Loss coefficients and roughness are typical values. Real fittings and worn pipes can change the answers a good deal.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Friction factors from the formulas of Colebrook and White and the others listed. Losses at changes of bore from Crane's Technical Paper 410. The energy equation of the hydraulics textbooks.</li>
+            <li>Typical roughness of pipe materials, and densities and viscosities of common liquids, from the engineering handbooks.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Head and Speed</h3>
+<dl class="eq-list">
+<dt>Energy at the inlet</dt><dd><span class="eq"><var>E</var> = <span class="eq-fr"><span><var>v</var><span class="eq-ss"><sup>2</sup><sub>0</sub></span></span><span>2<var>g</var></span></span> + <span class="eq-fr"><span>Δ<var>p</var></span><span><var>ρ</var> <var>g</var></span></span> + <var>H</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy at the inlet, as a head</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>0</sub></span></th><td>Speed of the level in the tank</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure above the level less that at the outlet</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Level above the outlet</td><td>m</td></tr></tbody></table></dd>
+<dt>Speed at the outlet</dt><dd><span class="eq"><var>E</var> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + Σ<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>ζ</var><sub>j</sub> + <var>ζ</var><sub>lj</sub> + <var>λ</var><sub>j</sub> <span class="eq-fr"><span><var>L</var><sub>j</sub></span><span><var>d</var><sub>j</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>S</var><sub>o</sub></span><span><var>S</var><sub>j</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="eq-fr"><span><var>v</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span></span><span>2<var>g</var></span></span></span><span class="eq-note">Over the pipes <span class="eq"><var>j</var></span> in turn, solved for <span class="eq"><var>v</var><sub>o</sub></span> by halving. Where the flow sits between laminar and turbulent, the pipes at the critical Reynolds number take the friction that balances the head.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy at the inlet, as a head</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>j</sub></span></th><td>Loss coefficient at the start of pipe <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>lj</sub></span></th><td>Local losses along pipe <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>j</sub></span></th><td>Friction factor of pipe <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>j</sub></span></th><td>Length of pipe <span class="eq"><var>j</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>j</sub></span></th><td>Bore of pipe <span class="eq"><var>j</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>o</sub></span></th><td>Area of the outlet</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>j</sub></span></th><td>Area of pipe <span class="eq"><var>j</var></span></td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>o</sub></span></th><td>Speed at the outlet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Number of a pipe in the line</td><td>–</td></tr></tbody></table></dd>
+<dt>Speed in each pipe</dt><dd><span class="eq"><span class="eq-one"><var>v</var><sub>j</sub> = <var>v</var><sub>o</sub> <span class="eq-fr"><span><var>S</var><sub>o</sub></span><span><var>S</var><sub>j</sub></span></span></span><span class="eq-one"><var>S</var><sub>j</sub> = <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>j</sub></span></span><span>4</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>j</sub></span></th><td>Speed in pipe <span class="eq"><var>j</var></span></td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>o</sub></span></th><td>Speed at the outlet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>o</sub></span></th><td>Area of the outlet</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>j</sub></span></th><td>Area of pipe <span class="eq"><var>j</var></span></td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>j</sub></span></th><td>Bore of pipe <span class="eq"><var>j</var></span></td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Along the Line</h3>
+<dl class="eq-list">
+<dt>Losses in each pipe</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>ij</sub> = (<var>ζ</var><sub>j</sub> + <var>ζ</var><sub>lj</sub>)<span class="eq-fr"><span><var>v</var><span class="eq-ss"><sup>2</sup><sub>j</sub></span></span><span>2<var>g</var></span></span></span><span class="eq-one"><var>h</var><sub>fj</sub> = <var>λ</var><sub>j</sub> <span class="eq-fr"><span><var>L</var><sub>j</sub></span><span><var>d</var><sub>j</sub></span></span><span class="eq-fr"><span><var>v</var><span class="eq-ss"><sup>2</sup><sub>j</sub></span></span><span>2<var>g</var></span></span></span></span><span class="eq-note">At its start and along it. <span class="eq"><var>ζ</var><sub>j</sub></span> is the inlet for the first pipe and the change of size for the others.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>ij</sub></span></th><td>Loss at the start of pipe <span class="eq"><var>j</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>j</sub></span></th><td>Loss coefficient at the start of pipe <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>lj</sub></span></th><td>Local losses along pipe <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>j</sub></span></th><td>Speed in pipe <span class="eq"><var>j</var></span></td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fj</sub></span></th><td>Friction loss along pipe <span class="eq"><var>j</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>j</sub></span></th><td>Friction factor of pipe <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>j</sub></span></th><td>Length of pipe <span class="eq"><var>j</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>j</sub></span></th><td>Bore of pipe <span class="eq"><var>j</var></span></td><td>m</td></tr></tbody></table></dd>
+<dt>Energy line</dt><dd><span class="eq"><var>E</var><sub>x</sub> = <var>E</var> − Σ<var>h</var></span><span class="eq-note">The losses so far</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var><sub>x</sub></span></th><td>Energy line at a point</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy at the inlet, as a head</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>A loss so far</td><td>m</td></tr></tbody></table></dd>
+<dt>Pressure</dt><dd><span class="eq"><var>p</var> = <var>p</var><sub>2</sub> + <var>ρ</var> <var>g</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>E</var><sub>x</sub> − <span class="eq-fr"><span><var>v</var><span class="eq-ss"><sup>2</sup><sub>j</sub></span></span><span>2<var>g</var></span></span> − <var>z</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">At the start and end of each pipe, <span class="eq"><var>z</var></span> its height against the outlet from the rises</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure in the pipe</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure at the outlet</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>x</sub></span></th><td>Energy line at a point</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>j</sub></span></th><td>Speed in pipe <span class="eq"><var>j</var></span></td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Height of the point against the outlet</td><td>m</td></tr></tbody></table></dd>
+<dt>Flow, head lost and efficiency</dt><dd><span class="eq"><span class="eq-one"><var>Q</var> = <var>v</var><sub>o</sub> <var>S</var><sub>o</sub></span><span class="eq-one"><var>h</var><sub>z</sub> = Σ(<var>h</var><sub>ij</sub> + <var>h</var><sub>fj</sub>)</span><span class="eq-one"><var>η</var> = <span class="eq-fr"><span><var>E</var> − <var>h</var><sub>z</sub></span><span><var>E</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>o</sub></span></th><td>Speed at the outlet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>o</sub></span></th><td>Area of the outlet</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>z</sub></span></th><td>Head lost</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>ij</sub></span></th><td>Loss at the start of pipe <span class="eq"><var>j</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>fj</sub></span></th><td>Friction loss along pipe <span class="eq"><var>j</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy at the inlet, as a head</td><td>m</td></tr></tbody></table></dd>
+<dt>Power</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>in</sub> = <var>Q</var> <var>ρ</var> <var>g</var> <var>E</var></span><span class="eq-one"><var>P</var><sub>j</sub> = <span class="eq-fr"><span><var>ρ</var> <var>Q</var> <var>v</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span></span><span>2</span></span></span><span class="eq-one"><var>P</var><sub>l</sub> = <var>P</var><sub>in</sub> − <var>P</var><sub>j</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>in</sub></span></th><td>Power in, from the height and pressure</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy at the inlet, as a head</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>j</sub></span></th><td>Power in the jet</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>o</sub></span></th><td>Speed at the outlet</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>l</sub></span></th><td>Power lost</td><td>W</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Friction Factor</h3>
+<dl class="eq-list">
+<dt>Reynolds number</dt><dd><span class="eq"><var>Re</var> = <span class="eq-fr"><span><var>v</var> <var>d</var></span><span><var>ν</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed in the pipe</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>m²/s</td></tr></tbody></table></dd>
+<dt>Laminar</dt><dd><span class="eq"><var>λ</var> = <span class="eq-fr"><span>64</span><span><var>Re</var></span></span></span><span class="eq-note">Below the critical Reynolds number <span class="eq"><var>Re</var><sub>c</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var><sub>c</sub></span></th><td>Critical Reynolds number, 2320 unless you change it</td><td>–</td></tr></tbody></table></dd>
+<dt>Colebrook and White</dt><dd><span class="eq"><span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> = −2<span class="eq-fn">log</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>2.51</span><span><var>Re</var><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> + <span class="eq-fr"><span><var>k</var></span><span>3.7<var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Repeated until it settles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Roughness of the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Churchill</dt><dd><span class="eq"><span class="eq-one"><var>λ</var> = 8<span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>8</span><span><var>Re</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">12</sup></span> + <span class="eq-fr"><span>1</span><span>(<var>A</var> + <var>B</var>)<sup>1.5</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/12</sup></span></span><span class="eq-one"><var>A</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>2.457 <span class="eq-fn">ln</span> <span class="eq-fr"><span>1</span><span>(7/<var>Re</var>)<sup>0.9</sup> + 0.27<var>k</var>/<var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">16</sup></span></span><span class="eq-one"><var>B</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>37,530</span><span><var>Re</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">16</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Term of Churchill&#x27;s formula</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Term of Churchill&#x27;s formula</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Roughness of the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Altshul</dt><dd><span class="eq"><var>λ</var> = 0.11<span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>68</span><span><var>Re</var></span></span> + <span class="eq-fr"><span><var>k</var></span><span><var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">0.25</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Roughness of the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Blasius and Nikuradse</dt><dd><span class="eq"><var>λ</var> = <span class="eq-fr"><span>0.3164</span><span><var>Re</var><sup>0.25</sup></span></span></span><span class="eq-note">From <span class="eq"><var>Re</var></span> = 80,000, <span class="eq">1/<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span> = 2<span class="eq-fn">log</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>Re</var><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> − 0.8</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr></tbody></table></dd>
+<dt>Konakov</dt><dd><span class="eq"><var>λ</var> = (1.8<span class="eq-fn">log</span> <var>Re</var> − 1.5)<sup>−2</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr></tbody></table></dd>
+<dt>von Kármán, fully rough</dt><dd><span class="eq"><var>λ</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>2<span class="eq-fn">log</span> <span class="eq-fr"><span>3.7<var>d</var></span><span><var>k</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">−2</sup></span></span><span class="eq-note">A smooth pipe uses Colebrook and White</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Roughness of the wall</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Local Losses</h3>
+<dl class="eq-list">
+<dt>Inlet from the tank</dt><dd><span class="eq-say"><span class="eq"><var>ζ</var><sub>i</sub></span> = 0.5 sharp, from a table by <span class="eq"><var>r</var>/<var>d</var></span> for a rounded edge (0.5 to 0.018), <span class="eq">0.5 − 0.3 <span class="eq-fn">min</span>(1, <var>b</var>/(0.1<var>d</var>))</span> chamfered, 0.8 for a pipe pushed in</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ζ</var><sub>i</sub></span></th><td>Loss coefficient of the inlet</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of the rounded inlet edge</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Size of the chamfer</td><td>m</td></tr></tbody></table></dd>
+<dt>Bend (Weisbach)</dt><dd><span class="eq"><var>ζ</var><sub>b</sub> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>0.131 + 0.16<span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>d</var></span><span><var>R</var><sub>b</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">3.5</sup></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="eq-fr"><span><var>φ</var></span><span>90°</span></span></span><span class="eq-note">The friction along the bend is in its length</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ζ</var><sub>b</sub></span></th><td>Loss coefficient of a bend</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>b</sub></span></th><td>Radius of the bend</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the bend</td><td>°</td></tr></tbody></table></dd>
+<dt>Contraction</dt><dd><span class="eq"><var>ζ</var> = 0.8 <span class="eq-fn">sin</span> <span class="eq-fr"><span><var>θ</var></span><span>2</span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>S</var><sub>2</sub></span><span><var>S</var><sub>1</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">For a cone of <span class="eq"><var>θ</var></span> up to 45°, above it <span class="eq">0.5(1 − <var>S</var><sub>2</sub>/<var>S</var><sub>1</sub>)<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fn">sin</span>(<var>θ</var>/2)</span></span></span>. For the speed in <span class="eq"><var>S</var><sub>2</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Loss coefficient of a change of size</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Total angle of the cone</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Area after the change</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Area before the change</td><td>m²</td></tr></tbody></table></dd>
+<dt>Expansion</dt><dd><span class="eq"><var>ζ</var> = 2.6 <span class="eq-fn">sin</span> <span class="eq-fr"><span><var>θ</var></span><span>2</span></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>S</var><sub>1</sub></span><span><var>S</var><sub>2</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>S</var><sub>2</sub></span><span><var>S</var><sub>1</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span></span><span class="eq-note">For a cone of <span class="eq"><var>θ</var></span> up to 45°, above it <span class="eq">(1 − <var>S</var><sub>1</sub>/<var>S</var><sub>2</sub>)<sup>2</sup>(<var>S</var><sub>2</sub>/<var>S</var><sub>1</sub>)<sup>2</sup></span>. For the speed in <span class="eq"><var>S</var><sub>2</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Loss coefficient of a change of size</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Total angle of the cone</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Area before the change</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Area after the change</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Liquid</h3>
+<dl class="eq-list">
+<dt>Density of the liquid</dt><dd><span class="eq"><var>ρ</var> = <span class="eq-fr"><span><var>ρ</var><sub>20</sub></span><span>1 + 10<sup>−3</sup> <var>β</var><sub>v</sub>(<var>T</var> − 20)</span></span></span><span class="eq-note">Water <span class="eq"><var>ρ</var> = 1000 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>, seawater <span class="eq"><var>ρ</var> = 1026.985 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>. Or your own values.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>v</sub></span></th><td>Volume expansion of the liquid</td><td>10⁻³/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr></tbody></table></dd>
+<dt>Viscosity of the liquid</dt><dd><span class="eq"><span class="eq-one"><var>μ</var> = <var>μ</var><sub>20</sub> <span class="eq-fn">e</span><sup><var>b</var>(293/(<var>T</var> + 273) − 1)</sup></span><span class="eq-one"><var>ν</var> = <span class="eq-fr"><span><var>μ</var></span><span><var>ρ</var></span></span></span></span><span class="eq-note">Water, seawater and glycerine from a table by the temperature. The engine oils by <span class="eq"><span class="eq-fn">log</span> <span class="eq-fn">log</span>(<var>ν</var> + 0.7) = <var>A</var><sub>v</sub> − <var>B</var><sub>v</sub> <span class="eq-fn">log</span>(<var>T</var> + 273.15)</span>, with ν in mm²/s and <span class="eq"><var>A</var><sub>v</sub></span> and <span class="eq"><var>B</var><sub>v</sub></span> from the viscosity at 40 and 100 °C (ASTM D341). Or your own value.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>20</sub></span></th><td>Dynamic viscosity at 20 °C</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Exponent of the fall of viscosity with temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>m²/s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>v</sub></span></th><td>Constant of the viscosity line of an oil</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var><sub>v</sub></span></th><td>Slope of the viscosity line of an oil</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same tank and pipes. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pipe-with-nozzle.html">Pipe With Nozzle</a><span class="text-body-secondary">One pipe with its inlet, bends, valves and outlet.</span></li>
+            <li><a href="water-hammer.html">Water Hammer</a><span class="text-body-secondary">The pressure surge when a valve shuts.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#pipeline" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-engine.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="fluid-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Pipeline. The calculation is in fluid-engine.js (m, Pa, m³/s, W), the form handling in fluid-ui.js, the charts in
+   ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, F = window.FLUID, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !F || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.pipeline.v1', NB = ' ', MAXP = 10;
+    var DEF = { u: 'si', fl: 0, T: 20, rho: 1000, nu: 1e-6, K: 2.2e9, g: 9.80665, H: 10, dp: 0, p2: 0, v0: 0, zi: 0.5, mat: 2, k: 0.00007, meth: 'D', ReCr: 2300,
+        parts: [[3, 0.12, 0, 0, 180], [8, 0.12, -2, 0.3, 180], [10, 0.12, -3, 0.6, 180], [2, 0.24, 0, 0, 180], [5, 0.16, -1, 0.5, 30]] };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    U.fluidOptions($('inFl'));
+    $('inMat').innerHTML = F.ROUGH.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0]) + '</option>'; }).join('') + '<option value="-1">Your own roughness</option>';
+    $('inMeth').innerHTML = F.LAMBDA.map(function (l) { return '<option value="' + l[0] + '">' + esc(l[1]) + '</option>'; }).join('');
+    $('inNp').innerHTML = Array.apply(null, Array(MAXP)).map(function (x, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('');
+    var S = C.load(KEY, DEF, fromQuery);
+    if (!F.LAMBDA.some(function (l) { return l[0] === S.meth; })) { S.meth = 'D'; }
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF);
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    if (!Array.isArray(S.parts) || !S.parts.length || S.parts.length > MAXP) { S.parts = DEF.parts.map(function (p) { return p.slice(); }); }
+    S.parts = S.parts.map(function (p, i) { var q = Array.isArray(p) ? p : [], d = DEF.parts[Math.min(i, DEF.parts.length - 1)]; return [inR(q[0], 1e-4, 1e7, d[0]), inR(q[1], 1e-5, 100, d[1]), inR(q[2], -1e5, 1e5, d[2]), inR(q[3], 0, 1e4, d[3]), inR(q[4], 1, 180, d[4])]; });
+    C.units = S.u; C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+    function sig(x, n) { if (!isFinite(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function len(v) { return show('m', v, 4); }
+    function flow(v) { return show('flow', v, 4); }
+    function prs(v) { return show('pa', v, 4); }
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); fillParts(); } showRows(); }
+    U.bind(S, changed, after);
+    function showRows() { $('tRow').hidden = S.fl < 0; $('ownRow1').hidden = S.fl >= 0; $('ownRow2').hidden = S.fl >= 0; $('kRow').hidden = S.mat >= 0; }
+    var COLS = [['L', 'm', 1e-4, 1e7, 'Length'], ['d', 'mmd', 1e-5, 100, 'Bore'], ['rise', 'm', -1e5, 1e5, 'Climb'], ['ζ', null, 0, 1e4, 'Losses ζ'], ['θ', null, 1, 180, 'Cone into it']];
+    function fillParts() {
+        $('inNp').value = String(S.parts.length);
+        var hdr = '<div class="calc-row"><span class="calc-label"></span><div class="fl-parts5 small text-body-secondary">' + COLS.map(function (c, j) { var u = c[1] ? C.unit(c[1]) : j === 4 ? '°' : ''; return '<span>' + esc(c[4]) + (u ? ' (' + esc(u) + ')' : '') + '</span>'; }).join('') + '</div></div>';
+        $('pipeRows').innerHTML = hdr + S.parts.map(function (p, i) {
+            return '<div class="calc-row wd-sub"><span class="calc-label">Pipe ' + (i + 1) + '</span><div class="fl-parts5">' + COLS.map(function (c, j) {
+                if (i === 0 && j === 4) { return '<span class="small text-body-secondary align-self-center">From the tank</span>'; }
+                var u = c[1] ? C.unit(c[1]) : j === 4 ? '°' : '';
+                return '<input type="number" class="form-control" id="p' + i + '_' + j + '" step="any" inputmode="decimal" aria-label="Pipe ' + (i + 1) + ', ' + c[4].toLowerCase() + (u ? ' in ' + u : '') + '" title="' + esc(c[4] + (u ? ' (' + u + ')' : '')) + '">';
+            }).join('') + '</div></div>';
+        }).join('');
+        S.parts.forEach(function (p, i) {
+            COLS.forEach(function (c, j) {
+                var el = $('p' + i + '_' + j); if (!el) { return; }
+                el.value = trim(c[1] ? C.fromSI(c[1], p[j]) : p[j], c[1] === 'mmd' ? (imp() ? 3 : 1) : 4);
+                el.addEventListener('input', function () {
+                    var x = parseFloat(this.value), si = c[1] ? C.toSI(c[1], x) : x;
+                    if (!fin(x) || si < c[2] || si > c[3]) { this.classList.add('is-invalid'); return; }
+                    this.classList.remove('is-invalid'); S.parts[i][j] = si; changed();
+                });
+            });
+        });
+    }
+    $('inNp').addEventListener('change', function () { var k = +this.value; while (S.parts.length < k) { S.parts.push(S.parts[S.parts.length - 1].slice()); } S.parts = S.parts.slice(0, k); fillParts(); changed(); });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#pipeline'; }
+    C.shareButtons(shareLink);
+    function kNow() { return S.mat >= 0 ? F.ROUGH[S.mat][1] / 1000 : S.k; }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="' + (x[2] ? 'sm-sw ' : 'sm-ln ') + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function render() {
+        var L = U.liquid(S);
+        $('liqOut').textContent = 'Density ' + show('dens', L.rho, 4) + ' · kinematic viscosity ' + show('nu', L.nu, 4);
+        var o = { H: S.H, dp: S.dp, p2: S.p2, v0: S.v0, ReCr: S.ReCr, method: S.meth, zi: S.zi, rho: L.rho, g: S.g, nu: L.nu,
+            parts: S.parts.map(function (p) { return { L: p[0], d: p[1], rise: p[2], z: p[3], k: kNow(), th: p[4] }; }) };
+        var r = F.pipeline(o); X = { r: r, L: L };
+        if (r.err) { $('status').textContent = 'No flow'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('note').textContent = r.err; $('resTable').innerHTML = ''; $('partTable').innerHTML = ''; $('headFig').innerHTML = ''; $('pressFig').innerHTML = ''; return; }
+        var pAbsMin = r.pMin + 101325, vac = pAbsMin < 0.1 * 101325;
+        $('status').textContent = vac ? 'Pressure too low' : 'Flows'; $('status').className = 'badge ' + (vac ? 'text-bg-danger' : 'text-bg-success');
+        var Ltot = S.parts.reduce(function (s, p) { return s + p[0]; }, 0);
+        $('placeName').textContent = 'Q ' + flow(r.Q); $('placeSub').textContent = S.parts.length + ' pipes, ' + len(Ltot) + ' long · ' + U.liquidName(S);
+        var Fct = [['Flow, Q', flow(r.Q), imp() ? sig(r.Q * 35.3147, 4) + ' ft³/s' : sig(r.Q * 3600, 4) + ' m³/h', null], ['Speed at the outlet, vo', show('vel', r.vo, 4), 'Bore ' + show('mmd', S.parts[S.parts.length - 1][1], 4), null],
+            ['Head lost, hz', len(r.hz), 'Of ' + len(r.E) + ' available', null], ['Efficiency', sig(r.eta * 100, 3) + ' %', 'Of the head reaching the jet', null],
+            ['Lowest pressure in the line', prs(r.pMin), 'Gauge. ' + prs(pAbsMin) + ' absolute at sea level', vac ? false : null], ['Power lost', show('watt', r.Pz, 4), 'In the jet ' + show('watt', r.Po, 4), null]];
+        $('facts').innerHTML = Fct.map(function (f) { return '<div class="' + (f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = 'The line carries ' + flow(r.Q) + ', losing ' + len(r.hz) + ' of its ' + len(r.E) + ' of head.' + (r.transition ? ' The head falls between laminar and turbulent flow, so the flow sits at the critical Reynolds number with the friction between the two that uses up the head.' : '') + (vac ? ' The pressure falls close to a vacuum where the pipe climbs above the grade line: the liquid will boil or draw air there, and the flow will be less than shown.' : '');
+        var rows = [];
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Energy at the inlet, E', len(r.E), 'v0² ÷ (2 g) + Δp ÷ (ρ g) + H');
+        rw('Flow, Q', flow(r.Q), 'Mass flow ' + show('mass', r.Q * L.rho, 4) + '/s');
+        rw('Power in, from the height and the pressure', show('watt', r.Ph, 4) + ', ' + show('watt', r.Pp, 4), r.Pv > 0 ? 'and from the arriving speed ' + show('watt', r.Pv, 4) : '');
+        rw('Power lost, and in the jet', show('watt', r.Pz, 4) + ', ' + show('watt', r.Po, 4), '');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('partTable').innerHTML = '<thead><tr><th>Pipe</th><th>Speed</th><th>Re</th><th>λ</th><th>ζ at the joint</th><th>Lost at the joint and fittings</th><th>Lost to friction</th><th>Pressure at start and end</th></tr></thead><tbody>'
+            + r.rows.map(function (q, i) { return '<tr><td>' + (i + 1) + '</td><td class="calc-num">' + esc(show('vel', q.v, 3)) + '</td><td class="calc-num">' + esc(sig(q.Re, 3)) + '</td><td class="calc-num">' + esc(sig(q.lam, 3)) + '</td><td class="calc-num">' + esc(sig(q.zt, 3)) + '</td><td class="calc-num">' + esc(len(q.hIn)) + '</td><td class="calc-num">' + esc(len(q.hF)) + '</td><td class="calc-num">' + esc(prs(q.pS) + ', ' + prs(q.pE)) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Pipeline'; $('barValue').textContent = 'Q ' + flow(r.Q) + ' · vo ' + show('vel', r.vo, 3) + ' · lost ' + len(r.hz) + ' · lowest ' + prs(r.pMin);
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function figures() {
+        var box = $('headFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, r = X.r, L = X.L;
+        var e = [], h = [], z = [], p = [], xm = r.line[r.line.length - 1].x;
+        r.line.forEach(function (q, i) {
+            var k = Math.floor(i / 3), v = r.rows[k].v, hv = v * v / (2 * S.g);
+            e.push([C.fromSI('m', q.x), C.fromSI('m', q.E)]); h.push([C.fromSI('m', q.x), C.fromSI('m', q.E - hv)]); z.push([C.fromSI('m', q.x), C.fromSI('m', q.z)]); p.push([C.fromSI('m', q.x), C.fromSI('pa', q.p)]);
+        });
+        e.unshift([0, C.fromSI('m', r.E)]);
+        $('headFig').innerHTML = CH.chart({ W: Math.min(Wf, 520), H: 270, series: [{ pts: e, cls: 'pl-curve' }, { pts: h, cls: 'fl-curve-p' }, { pts: z, cls: 'fl-curve-z' }], name: 'Heights along the line, above the outlet', unit: C.unit('m'), xName: 'Distance from the tank (' + C.unit('m') + ')', xmin: 0, xmax: C.fromSI('m', xm), vmin0: false })
+            + legend([['fl-ln-e', 'Energy line'], ['fl-ln-p', 'Grade line (pressure)'], ['fl-ln-z', 'The pipe']]);
+        $('pressFig').innerHTML = CH.chart({ W: Math.min(Wf, 520), H: 270, series: [{ pts: p, cls: 'fl-curve-p' }], name: 'Pressure in the pipe, gauge', unit: C.unit('pa'), xName: 'Distance from the tank (' + C.unit('m') + ')', xmin: 0, xmax: C.fromSI('m', xm),
+            hline: { v: C.fromSI('pa', -0.9 * 101325), label: 'Near vacuum' } })
+            + '';
+    }
+    U.fill(S); showRows(); fillParts(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X && !X.r.err) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

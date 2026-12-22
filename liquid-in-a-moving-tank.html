@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquid in a Moving Tank Calculator – Calculate Twice</title>
+    <meta name="description" content="Liquid in a tank accelerating or rotating: free surface tilt or paraboloid, floor pressure, wall forces and the spill point.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/liquid-in-a-moving-tank.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Liquid in a Moving Tank Calculator – Calculate Twice">
+    <meta property="og:description" content="Liquid in a tank accelerating or rotating: free surface tilt or paraboloid, floor pressure, wall forces and the spill point.">
+    <meta property="og:url" content="https://www.calculatetwice.com/liquid-in-a-moving-tank.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Liquid in a Moving Tank Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Liquid in a tank accelerating or rotating: free surface tilt or paraboloid, floor pressure, wall forces and the spill point.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/liquid-in-a-moving-tank.html#app", "name": "Liquid in a Moving Tank", "url": "https://www.calculatetwice.com/liquid-in-a-moving-tank.html", "description": "Liquid in a tank accelerating or rotating: free surface tilt or paraboloid, floor pressure, wall forces and the spill point.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Liquid in a Moving Tank", "item": "https://www.calculatetwice.com/liquid-in-a-moving-tank.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#liquid-in-a-moving-tank">Liquid in a Moving Tank</a>
+        <a href="#liquid">Liquid</a>
+        <a href="#accel">Tank Accelerating</a>
+        <a href="#rotation">Tank Turning</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="liquid-in-a-moving-tank">
+        <h1 class="mb-3">Liquid in a Moving Tank</h1>
+        <p>Work out the shape of the surface and the pressures in a tank of liquid that accelerates or brakes along its length, as on a truck, or turns about its upright axis, as in a mixer or centrifuge. See the tilt or hollow of the surface, the levels at the walls, the pressure on the floor, and whether it spills.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The hydrostatics calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Liquid in a Moving Tank</span>
+                <span class="badge" id="status" hidden></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#accel" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="accFig"></figure>
+                <figure class="mb-0" id="rotFig"></figure>
+
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="liquid">
+        <h2 class="border-top pt-4 mt-5">Liquid</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inFl">Liquid</label>
+            <select class="form-select" id="inFl" data-k="fl" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="tRow">
+            <label for="inT">Temperature<span class="calc-hint">Sets the density and viscosity</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="T" data-kind="temp" data-min="-30" data-max="150" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow1">
+            <label for="inRho">Density, and kinematic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRho" data-k="rho" data-kind="dens" data-min="1" data-max="30000" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens">kg/m³</span></div><div class="input-group"><input type="number" class="form-control" id="inNu" data-k="nu" data-kind="nu" data-min="1e-9" data-max="1" step="any" inputmode="decimal" aria-label="Kinematic viscosity"><span class="input-group-text" data-unit="nu">mm²/s</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow2">
+            <label for="inK">Bulk modulus<span class="calc-hint">How hard the liquid is to squeeze. Water about 2.2 GPa</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inK" data-k="K" data-kind="gpa" data-min="1e6" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa">GPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inG">Acceleration of gravity<span class="calc-hint">9.807 m/s² standard</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inG" data-k="g" data-kind="accel" data-min="0.1" data-max="100" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="accel">m/s²</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The liquid</span>
+            <span class="small" id="liqOut"></span>
+        </div>
+    </section>
+
+
+    <section id="accel">
+        <h2 class="border-top pt-4 mt-5">Tank Accelerating</h2>
+        <div class="calc-row">
+            <label for="inL">Length of the tank, L, and its height</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inL" data-k="L" data-kind="m" data-min="1e-6" data-max="1e5" step="any" inputmode="decimal" aria-label="Length of the tank"><span class="input-group-text" data-unit="m">m</span></div><div class="input-group"><input type="number" class="form-control" id="inHt" data-k="Ht" data-kind="m" data-min="0" data-max="1e5" step="any" inputmode="decimal" aria-label="Height of the tank"><span class="input-group-text" data-unit="m">m</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inH0">Liquid level at rest, h0</label>
+            <div class="input-group"><input type="number" class="form-control" id="inH0" data-k="h0" data-kind="m" data-min="1e-6" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inAcc">Acceleration along the length, a<span class="calc-hint">Braking is the same with the tank turned round</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAcc" data-k="acc" data-kind="accel" data-min="0" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="accel">m/s²</span></div>
+        </div>
+    </section>
+
+    <section id="rotation">
+        <h2 class="border-top pt-4 mt-5">Tank Turning</h2>
+        <div class="calc-row">
+            <label for="inD">Diameter of the tank, D, and its height</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inD" data-k="D" data-kind="m" data-min="1e-6" data-max="1e5" step="any" inputmode="decimal" aria-label="Diameter of the tank"><span class="input-group-text" data-unit="m">m</span></div><div class="input-group"><input type="number" class="form-control" id="inHr" data-k="Hr" data-kind="m" data-min="0" data-max="1e5" step="any" inputmode="decimal" aria-label="Height of the tank"><span class="input-group-text" data-unit="m">m</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inH0r">Liquid level at rest, h0</label>
+            <div class="input-group"><input type="number" class="form-control" id="inH0r" data-k="h0r" data-kind="m" data-min="1e-6" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Speed of the tank, n</label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" data-k="n" data-min="0" data-max="1e6" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inR">Radius for the results, r<span class="calc-hint">Where the slope and height of the surface are given</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inR" data-k="r" data-kind="m" data-min="0" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>In a tank accelerating at a, the surface tilts at tan α = a ÷ g, rising at the back by L tan α ÷ 2 and falling at the front by as much, until the front of the floor runs dry. The pressure on the floor at the back is ρ g times the depth there.</li>
+            <li>In a tank turning at ω, the surface hollows into a paraboloid, z = z0 + ω² r² ÷ (2 g). It rises at the wall and falls at the centre by ω² R² ÷ (4 g) each, keeping the volume, until the centre of the floor runs dry. The surface slopes at tan β = ω² r ÷ g, and the pressure on the floor is ρ g times the depth of liquid above it.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The hydrostatic formulas of the fluid mechanics textbooks, and the second moments of area of the common shapes.</li>
+            <li>Densities, viscosities and bulk moduli of common liquids at 20 °C from the engineering handbooks, with their change with temperature.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Accelerating Along Its Length</h3>
+<dl class="eq-list">
+<dt>Tilt of the surface</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">tan</span> <var>α</var> = <span class="eq-fr"><span><var>a</var></span><span><var>g</var></span></span></span><span class="eq-one">Δ<var>h</var> = <span class="eq-fr"><span><var>L</var></span><span>2</span></span> <span class="eq-fn">tan</span> <var>α</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Tilt of the surface</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Acceleration of the tank</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq">Δ<var>h</var></span></th><td>Rise of the surface at the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the tank</td><td>m</td></tr></tbody></table></dd>
+<dt>Levels at the back and front</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>b</sub> = <var>h</var><sub>0</sub> + Δ<var>h</var></span><span class="eq-one"><var>h</var><sub>f</sub> = <var>h</var><sub>0</sub> − Δ<var>h</var></span></span><span class="eq-note">When <span class="eq">Δ<var>h</var></span> ≤ <span class="eq"><var>h</var><sub>0</sub></span>. Otherwise the front runs dry over <span class="eq"><var>L</var> − <var>x</var></span>, with <span class="eq"><var>x</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2<var>h</var><sub>0</sub> <var>L</var>/<span class="eq-fn">tan</span> <var>α</var></span></span></span>, <span class="eq"><var>h</var><sub>b</sub> = <var>x</var> <span class="eq-fn">tan</span> <var>α</var></span> and <span class="eq"><var>h</var><sub>f</sub></span> = 0.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>b</sub></span></th><td>Level at the back</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>0</sub></span></th><td>Level at rest</td><td>m</td></tr><tr><th scope="row"><span class="eq">Δ<var>h</var></span></th><td>Rise of the surface at the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>f</sub></span></th><td>Level at the front</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the tank</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Length still wet</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Tilt of the surface</td><td>°</td></tr></tbody></table></dd>
+<dt>Pressure on the floor</dt><dd><span class="eq"><span class="eq-one"><var>p</var><sub>b</sub> = <var>ρ</var> <var>g</var> <var>h</var><sub>b</sub></span><span class="eq-one"><var>p</var><sub>f</sub> = <var>ρ</var> <var>g</var> <var>h</var><sub>f</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>b</sub></span></th><td>Pressure on the floor at the back</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>b</sub></span></th><td>Level at the back</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>f</sub></span></th><td>Pressure on the floor at the front</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>f</sub></span></th><td>Level at the front</td><td>m</td></tr></tbody></table></dd>
+<dt>Net push on the end walls, per metre of width</dt><dd><span class="eq"><var>F</var><sub>x</sub> = <span class="eq-fr"><span><var>ρ</var> <var>g</var>(<var>h</var><span class="eq-ss"><sup>2</sup><sub>b</sub></span> − <var>h</var><span class="eq-ss"><sup>2</sup><sub>f</sub></span>)</span><span>2</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>x</sub></span></th><td>Net push on the end walls, per metre of width</td><td>N/m</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>b</sub></span></th><td>Level at the back</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>f</sub></span></th><td>Level at the front</td><td>m</td></tr></tbody></table></dd>
+<dt>Spills</dt><dd><span class="eq-say">When <span class="eq"><var>h</var><sub>b</sub></span> &gt; <span class="eq"><var>H</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>b</sub></span></th><td>Level at the back</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Height of the tank</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Turning About Its Axis</h3>
+<dl class="eq-list">
+<dt>Angular speed and rise</dt><dd><span class="eq"><span class="eq-one"><var>ω</var> = <span class="eq-fr"><span>π <var>n</var></span><span>30</span></span></span><span class="eq-one">Δ<var>h</var> = <span class="eq-fr"><span><var>ω</var><sup>2</sup> <var>R</var><sup>2</sup></span><span>4<var>g</var></span></span></span></span><span class="eq-note"><span class="eq"><var>R</var> = <var>D</var>/2</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed of rotation</td><td>rpm</td></tr><tr><th scope="row"><span class="eq">Δ<var>h</var></span></th><td>Rise of the surface at the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the tank</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the tank</td><td>m</td></tr></tbody></table></dd>
+<dt>Levels at the wall and centre</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>w</sub> = <var>h</var><sub>0</sub> + Δ<var>h</var></span><span class="eq-one"><var>h</var><sub>c</sub> = <var>h</var><sub>0</sub> − Δ<var>h</var></span></span><span class="eq-note">When <span class="eq">Δ<var>h</var></span> ≤ <span class="eq"><var>h</var><sub>0</sub></span>. Otherwise the centre runs dry inside <span class="eq"><var>r</var><sub>0</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>R</var><sup>2</sup> − 2<var>R</var><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>g</var> <var>h</var><sub>0</sub></span></span>/<var>ω</var></span></span></span>, <span class="eq"><var>h</var><sub>c</sub></span> = 0 and <span class="eq"><var>h</var><sub>w</sub> = <var>ω</var><sup>2</sup>(<var>R</var><sup>2</sup> − <var>r</var><span class="eq-ss"><sup>2</sup><sub>0</sub></span>)/(2<var>g</var>)</span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>w</sub></span></th><td>Level at the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>0</sub></span></th><td>Level at rest</td><td>m</td></tr><tr><th scope="row"><span class="eq">Δ<var>h</var></span></th><td>Rise of the surface at the wall</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>c</sub></span></th><td>Level at the centre</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>0</sub></span></th><td>Radius of the dry centre</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the tank</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Depth at a radius</dt><dd><span class="eq"><var>z</var> = <var>h</var><sub>c</sub> + <span class="eq-fr"><span><var>ω</var><sup>2</sup> <var>r</var><sup>2</sup></span><span>2<var>g</var></span></span></span><span class="eq-note">With a dry centre, <span class="eq"><var>z</var> = <var>ω</var><sup>2</sup>(<var>r</var><sup>2</sup> − <var>r</var><span class="eq-ss"><sup>2</sup><sub>0</sub></span>)/(2<var>g</var>)</span> outside <span class="eq"><var>r</var><sub>0</sub></span> and 0 inside</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Depth of the liquid at the radius <span class="eq"><var>r</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>c</sub></span></th><td>Level at the centre</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius looked at</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>0</sub></span></th><td>Radius of the dry centre</td><td>m</td></tr></tbody></table></dd>
+<dt>Slope of the surface at a radius</dt><dd><span class="eq"><span class="eq-fn">tan</span> <var>θ</var> = <span class="eq-fr"><span><var>ω</var><sup>2</sup> <var>r</var></span><span><var>g</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Slope of the surface at the radius <span class="eq"><var>r</var></span></td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius looked at</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Pressure on the floor</dt><dd><span class="eq"><var>p</var> = <var>ρ</var> <var>g</var> <var>z</var></span><span class="eq-note">At the wall, at <span class="eq"><var>r</var></span> and at the centre</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure on the floor</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Depth of the liquid at the radius <span class="eq"><var>r</var></span></td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius looked at</td><td>m</td></tr></tbody></table></dd>
+<dt>Speed at which it spills</dt><dd><span class="eq"><var>ω</var><sub>s</sub> = <span class="eq-fr"><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">4<var>g</var>(<var>H</var> − <var>h</var><sub>0</sub>)</span></span></span><span><var>R</var></span></span></span><span class="eq-note">While the centre stays wet, <span class="eq"><var>H</var></span> ≤ <span class="eq">2<var>h</var><sub>0</sub></span>. Above that <span class="eq"><var>ω</var><sub>s</sub> = (<var>H</var>/<var>R</var>)<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>g</var>/<var>h</var><sub>0</sub></span></span></span>. In rpm, <span class="eq">30<var>ω</var><sub>s</sub>/π</span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var><sub>s</sub></span></th><td>Angular speed at which it spills</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Height of the tank</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>0</sub></span></th><td>Level at rest</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the tank</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Liquid</h3>
+<dl class="eq-list">
+<dt>Density of the liquid</dt><dd><span class="eq"><var>ρ</var> = <span class="eq-fr"><span><var>ρ</var><sub>20</sub></span><span>1 + 10<sup>−3</sup> <var>β</var><sub>v</sub>(<var>T</var> − 20)</span></span></span><span class="eq-note">Water <span class="eq"><var>ρ</var> = 1000 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>, seawater <span class="eq"><var>ρ</var> = 1026.985 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>. Or your own values.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>v</sub></span></th><td>Volume expansion of the liquid</td><td>10⁻³/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr></tbody></table></dd>
+<dt>Viscosity of the liquid</dt><dd><span class="eq"><span class="eq-one"><var>μ</var> = <var>μ</var><sub>20</sub> <span class="eq-fn">e</span><sup><var>b</var>(293/(<var>T</var> + 273) − 1)</sup></span><span class="eq-one"><var>ν</var> = <span class="eq-fr"><span><var>μ</var></span><span><var>ρ</var></span></span></span></span><span class="eq-note">Water, seawater and glycerine from a table by the temperature. The engine oils by <span class="eq"><span class="eq-fn">log</span> <span class="eq-fn">log</span>(<var>ν</var> + 0.7) = <var>A</var><sub>v</sub> − <var>B</var><sub>v</sub> <span class="eq-fn">log</span>(<var>T</var> + 273.15)</span>, with ν in mm²/s and <span class="eq"><var>A</var><sub>v</sub></span> and <span class="eq"><var>B</var><sub>v</sub></span> from the viscosity at 40 and 100 °C (ASTM D341). Or your own value.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>20</sub></span></th><td>Dynamic viscosity at 20 °C</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Exponent of the fall of viscosity with temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>m²/s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>v</sub></span></th><td>Constant of the viscosity line of an oil</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var><sub>v</sub></span></th><td>Slope of the viscosity line of an oil</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same liquid, plate and tanks. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="force-on-a-submerged-plate.html">Force on a Submerged Plate</a><span class="text-body-secondary">The force of a liquid on a plate, and where it acts.</span></li>
+            <li><a href="flow-through-an-opening.html">Flow Through an Opening</a><span class="text-body-secondary">Flow out of an opening and the time to empty.</span></li>
+            <li><a href="thin-cylinder.html">Thin Cylinder</a><span class="text-body-secondary">The tank wall under the liquid's pressure.</span></li>
+            <li><a href="rectangular-plate.html">Rectangular Plate</a><span class="text-body-secondary">Stress and deflection of a plate under pressure.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#liquid-in-a-moving-tank" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-engine.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="fluid-draw.js?v=88a6b61527"></script>
+<script>
+var PART = 'tank';
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydrostatics. The calculation is in fluid-engine.js (m, Pa, kg), the form handling in fluid-ui.js, the drawings in
+   fluid-draw.js; this script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, F = window.FLUID, U = window.FUI, DR = window.FLDRAW;
+    if (!C || !F || !U || !DR) { document.getElementById('libAlert').hidden = false; return; }
+    /* the page is one part: 'plate', the force on a plate under the liquid, or 'tank', a tank accelerating or turning */
+    var P_ = typeof PART === 'string' ? PART : 'plate', SLUG = document.querySelector('main section').id;
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.hydro.v1.' + P_, NB = ' ';
+    var DEF = { u: 'si', fl: 0, T: 20, rho: 1000, nu: 1e-6, K: 2.2e9, g: 9.80665,
+        shape: 'rect', h: 3, a: 1, b: 0.9, b2: 3, delta: 45, dp: 0, L: 1, Ht: 1, h0: 0.5, acc: 5, D: 1, Hr: 1, h0r: 0.5, n: 50, r: 0.02 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    U.fluidOptions($('inFl'));
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si';
+    U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    function sig(x, n) { if (!isFinite(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function len(v) { return show('m', v, 4); }
+    function frc(v) { var x = C.fromSI('force', v); return Math.abs(x) >= 1e5 ? sig(x / 1000, 4) + NB + (imp() ? 'kip' : 'kN') : sig(x, 4) + NB + C.unit('force'); }
+    function prs(v) { return show('pa', v, 4); }
+    function deg(v) { return sig(v, 3) + '°'; }
+
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); } showRows(); }
+    U.bind(S, changed, after);
+    function showRows() {
+        $('tRow').hidden = S.fl < 0; $('ownRow1').hidden = S.fl >= 0; $('ownRow2').hidden = S.fl >= 0;
+        if (P_ !== 'plate') { return; }
+        $('b2Row').hidden = S.shape !== 'trap'; $('bBox').hidden = S.shape === 'circle';
+        $('aLabel').firstChild.textContent = S.shape === 'circle' ? 'Diameter, d' : S.shape === 'trap' ? 'Height a, down the slope, and width at the top, b' : 'Height a, down the slope, and width b';
+    }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
+    C.shareButtons(shareLink);
+
+    var L = null, X = null;
+    function figures() {
+        var box = $(P_ === 'tank' ? 'accFig' : 'plateFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        var p = X.p;
+        if (P_ === 'tank') { tankFigs(Wf); return; }
+        $('plateFig').innerHTML = DR.plane({ W: Math.min(Wf, 480), H: 290, h: S.h, a: S.a, delta: S.delta, shape: S.shape, yG: p.yG, yP: p.yP, t: { F: 'F ' + frc(p.F), h: 'h ' + len(S.h) } })
+            + legend([['fl-sw-water', 'Liquid', true], ['fl-sw-press', 'Pressure on the plate', true]]) + '';
+        $('faceFig').innerHTML = DR.shape({ W: Math.min(Wf, 300), H: 200, shape: S.shape, a: S.a, b: S.b, b2: S.b2, t: { a: (S.shape === 'circle' ? 'd ' : 'a ') + len(S.a), b: 'b ' + len(S.b), b2: 'b2 ' + len(S.b2) } })
+            + '';
+    }
+    function tankFigs(Wf) {
+        $('accFig').innerHTML = DR.accel({ W: Math.min(Wf, 480), H: 250, L: S.L, Ht: S.Ht, h0: S.h0, r: X.a, t: { a: 'a ' + show('accel', S.acc, 3), hr: len(X.a.hRear), al: 'α ' + deg(X.a.alpha), h0: 'h0 ' + len(S.h0), Ht: 'H ' + len(S.Ht), L: 'L ' + len(S.L) } })
+            + '';
+        $('rotFig').innerHTML = DR.rotate({ W: Math.min(Wf, 480), H: 260, D: S.D, Ht: S.Hr, h0: S.h0r, r: X.r, rr: S.r, t: { hw: len(X.r.hWall), hc: len(X.r.hCentre), h0: 'h0 ' + len(S.h0r), Ht: 'H ' + len(S.Hr), D: 'D ' + len(S.D) } })
+            + '';
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="' + (x[2] ? 'sm-sw ' : 'sm-ln ') + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function render() {
+        L = U.liquid(S);
+        $('liqOut').textContent = 'Density ' + show('dens', L.rho, 4) + ' · kinematic viscosity ' + show('nu', L.nu, 4) + ' · dynamic ' + show('mu', L.mu, 4) + ' · bulk modulus ' + show('gpa', L.K, 3) + ' · speed of sound ' + show('vel', L.a, 4);
+        var p = F.plane({ shape: S.shape, h: S.h, a: S.a, b: S.b, b2: S.b2, delta: S.delta, dp: S.dp, rho: L.rho, g: S.g });
+        var a = F.accel({ L: S.L, h0: S.h0, H: S.Ht, acc: S.acc, rho: L.rho, g: S.g });
+        var r = F.rotate({ D: S.D, h0: S.h0r, H: S.Hr, n: S.n, r: S.r, rho: L.rho, g: S.g });
+        X = { p: p, a: a, r: r };
+        var warn = [];
+        if (a.spill) { warn.push('The accelerating tank spills over at the back.'); }
+        if (r.spill) { warn.push('The turning tank spills over at the wall.'); }
+        $('status').hidden = false; $('status').textContent = P_ !== 'tank' ? 'Hydrostatic force' : warn.length ? 'Spills' : 'Stays in'; $('status').className = 'badge ' + (P_ !== 'tank' ? 'text-bg-primary' : warn.length ? 'text-bg-warning' : 'text-bg-success');
+        $('placeName').textContent = P_ === 'tank' ? 'Tilt ' + deg(a.alpha) + ', wall rise ' + len(r.hWall - S.h0r) : 'F ' + frc(p.F); $('placeSub').textContent = U.liquidName(S) + ', density ' + show('dens', L.rho, 4);
+        var Fct = [
+            ['Force on the plate, F', frc(p.F), 'Area ' + show('m2', p.S, 4), null],
+            ['Depth of the centre of pressure, hP', p.hP === null ? 'None' : len(p.hP), p.hP === null ? 'No net force, a couple of ' + show('moment', p.MG, 4) : 'Centroid at ' + len(p.hG), null],
+            ['Tilt of the surface, accelerating', deg(a.alpha), 'Rises ' + len(a.hRear - S.h0) + ' at the back', a.spill ? false : null],
+            ['Pressure on the floor at the back', prs(a.pRear), a.dry > 0 ? 'Front ' + len(a.dry) + ' of the floor dry' : 'At the front ' + prs(a.pFront), null],
+            ['Rise at the wall, turning', len(r.hWall - S.h0r), r.r0 > 0 ? 'Centre dry to r ' + len(r.r0) : 'Falls ' + len(S.h0r - r.hCentre) + ' at the centre', r.spill ? false : null],
+            ['Pressure on the floor at the wall', prs(r.pWall), 'At the centre ' + prs(r.pCentre), null]];
+        Fct = P_ === 'tank' ? Fct.slice(2) : Fct.slice(0, 2);
+        $('facts').innerHTML = Fct.map(function (f) { return '<div class="' + (f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = P_ === 'tank' ? 'Accelerating, the surface tilts by ' + deg(a.alpha) + '. Turning, it rises ' + len(r.hWall - S.h0r) + ' at the wall.' + (warn.length ? ' ' + warn.join(' ') : '') : p.hP === null ? 'The pressures on the plate cancel to no net force and leave a couple of ' + show('moment', p.MG, 4) + ' about its centroid, so there is no centre of pressure.' + (warn.length ? ' ' + warn.join(' ') : '') : 'The plate carries ' + frc(p.F) + ' at a depth of ' + len(p.hP) + (p.horiz ? ', lying flat so the centre of pressure is its centroid.' : ', ' + len(Math.max(0, p.hP - p.hG)) + ' below its centroid.') + (warn.length ? ' ' + warn.join(' ') : '');
+        var rows = [];
+        function hd(t) { rows.push({ head: t }); }
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        if (P_ === 'plate') {
+        hd('Plate under the liquid');
+        rw('Area, S', show('m2', p.S, 4), ''); rw('Second moment about the centroid, IG', imp() ? sig(p.I * 115.86176, 4) + NB + 'ft⁴' : sig(p.I, 4) + NB + 'm⁴', '');
+        if (!p.horiz) { rw('Distance down the slope to the top edge, y', len(p.y0), 'From the line where the plate\'s plane meets the surface'); rw('Distance to the centroid, yG', len(p.yG), ''); rw('Distance to the centre of pressure, yP', p.yP === null ? 'None' : len(p.yP), ''); }
+        rw('Depth of the centroid, hG', len(p.hG), ''); rw('Depth of the centre of pressure, hP', p.hP === null ? 'None' : len(p.hP), p.hP === null ? 'No net force' : '');
+        if (!p.horiz) { rw('Moment about the centroid', show('moment', p.MG, 4), 'ρ g cos δ IG'); }
+        rw('Pressure at the centroid', prs(S.dp + L.rho * S.g * p.hG), 'Δp + ρ g hG'); rw('Force, F', frc(p.F), '');
+        } else {
+        hd('Tank accelerating');
+        rw('Tilt of the surface, α', deg(a.alpha), 'tan α = a ÷ g'); rw('Level at the back and at the front', len(a.hRear) + ', ' + len(a.hFront), a.dry > 0 ? 'The front ' + len(a.dry) + ' of the floor runs dry' : 'From ' + len(S.h0) + ' at rest');
+        rw('Pressure on the floor at the back, A', prs(a.pRear), 'At the front ' + prs(a.pFront));
+        rw('Net push of the liquid on the end walls', imp() ? sig(a.Fx * 0.06852177, 4) + NB + 'lbf/ft' : sig(a.Fx, 4) + NB + 'N/m', 'For each unit of the tank\'s width. The mass of liquid times a');
+        rw('Spills?', a.spill ? 'Yes, over the back wall' : 'No', S.Ht > 0 ? 'Tank ' + len(S.Ht) + ' high' : 'No height given');
+        hd('Tank turning');
+        rw('Angular speed, ω', sig(r.w, 4) + NB + 'rad/s', num(S.n, 1) + ' rpm');
+        rw('Level at the wall and at the centre', len(r.hWall) + ', ' + len(r.hCentre), r.r0 > 0 ? 'The centre of the floor dry out to ' + len(r.r0) : 'Each ω² R² ÷ (4 g) = ' + len(r.dh) + ' from rest');
+        rw('Slope and height of the surface at r', deg(r.angle) + ', ' + len(r.zr), 'At r = ' + len(Math.min(S.r, S.D / 2)));
+        rw('Pressure on the floor at the wall, at r and at the centre', prs(r.pWall) + ', ' + prs(r.pr) + ', ' + prs(r.pCentre), '');
+        rw('Speed at which it spills', S.Hr > S.h0r ? num(r.nSpill, 1) + ' rpm' : '–', 'While the centre stays wet');
+        }
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return q.head ? '<tr class="sm-group"><th colspan="3">' + esc(q.head) + '</th></tr>' : '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = P_ === 'tank' ? 'Tank' : 'Plate'; $('barValue').textContent = P_ === 'tank' ? 'α ' + deg(a.alpha) + ' · wall rise ' + len(r.hWall - S.h0r) : 'F ' + frc(p.F) + (p.hP === null ? ' · a couple' : ' at hP ' + len(p.hP));
+        $('calcBar').hidden = false;
+        figures();
+    }
+    U.fill(S); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roller Chain Drive Calculator – Calculate Twice</title>
+    <meta name="description" content="Rated and design power, safety factors, joint pressure, chain length, centre distance and sprockets for ASME, ISO and DIN chains.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/roller-chain-drive.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Roller Chain Drive Calculator – Calculate Twice">
+    <meta property="og:description" content="Rated and design power, safety factors, joint pressure, chain length, centre distance and sprockets for ASME, ISO and DIN chains.">
+    <meta property="og:url" content="https://www.calculatetwice.com/roller-chain-drive.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Roller Chain Drive Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Rated and design power, safety factors, joint pressure, chain length, centre distance and sprockets for ASME, ISO and DIN chains.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/roller-chain-drive.html#app", "name": "Roller Chain Drive", "url": "https://www.calculatetwice.com/roller-chain-drive.html", "description": "Rated and design power, safety factors, joint pressure, chain length, centre distance and sprockets for ASME, ISO and DIN chains.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Roller Chain Drive", "item": "https://www.calculatetwice.com/roller-chain-drive.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#roller-chain-drive">Roller Chain Drive</a>
+        <a href="#drive">Drive</a>
+        <a href="#chain">Chain</a>
+        <a href="#service">Service</a>
+        <a href="#checks">Checks</a>
+        <a href="#compare">Compare Chain Sizes</a>
+        <a href="#power">Power and Forces</a>
+        <a href="#factors">Correction Factors</a>
+        <a href="#geometry">Chain Length and Centres</a>
+        <a href="#sprockets">Sprocket Dimensions</a>
+        <a href="#chaindims">Chain Dimensions</a>
+        <a href="#running">Lubrication and Mass</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="roller-chain-drive">
+        <h1 class="mb-3">Roller Chain Drive</h1>
+        <p>Check a roller chain drive between two sprockets: the chain's rated power against the design power, safety factor against breaking, pressure in the joints, the highest speed, the number of links and the sprocket sizes. Includes ASME, ISO and DIN chains, and a comparison of every size of the chain type.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The chain tables did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#chain" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="cd-figs">
+                <figure class="ev-fig mb-0"><div id="driveFig" role="img" aria-label="Drawing of the drive"></div></figure>
+                <figure class="cd-chainfig mb-0"><div id="chainFig"></div></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw cd-sw-steel"></span>Sprockets and plates</li>
+                <li><span class="sm-ln cd-ln-pitch"></span>Pitch circles</li>
+                <li><span class="sm-ln cd-ln-chain"></span>Chain, every link</li>
+                <li><span class="sm-ln cd-ln-hidden"></span>Rollers behind the plates</li>
+            </ul>
+            <p class="mb-0 mt-2" id="driveNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="drive">
+        <h2 class="border-top pt-4 mt-5">Drive</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Power to transmit<span class="calc-hint">At the driving sprocket. Roller chains usually carry 0.2 to 300 kW (0.3 to 400 hp)</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN1">Driving sprocket speed<span class="calc-hint">The motor or gearbox output shaft</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN1" min="1" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="z2mLabel">Driven sprocket<span class="calc-hint">Set its teeth from the speed you want, or give the teeth and the speed follows</span></span>
+            <div class="btn-group" role="group" aria-labelledby="z2mLabel">
+                <input type="radio" class="btn-check" name="z2m" id="z2Speed" autocomplete="off"><label class="btn btn-outline-secondary" for="z2Speed">From the speed</label>
+                <input type="radio" class="btn-check" name="z2m" id="z2Set" autocomplete="off"><label class="btn btn-outline-secondary" for="z2Set">Set the teeth</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowN2">
+            <label for="inN2">Driven sprocket speed wanted<span class="calc-hint" id="n2Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN2" min="1" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inZ1">Teeth on the driving sprocket<span class="calc-hint" id="z1Hint"></span></label>
+            <input type="number" class="form-control" id="inZ1" min="7" max="150" step="1" inputmode="numeric">
+        </div>
+        <div class="calc-row" id="rowZ2">
+            <label for="inZ2">Teeth on the driven sprocket<span class="calc-hint" id="z2Hint"></span></label>
+            <input type="number" class="form-control" id="inZ2" min="7" max="150" step="1" inputmode="numeric">
+        </div>
+        <div class="calc-row" id="rowOdd">
+            <span class="calc-label" id="teethLabel">Teeth on the driven sprocket<span class="calc-hint">Found from the speed ratio</span></span>
+            <div class="btn-group" role="group" aria-labelledby="teethLabel">
+                <input type="radio" class="btn-check" name="teeth" id="toOdd" autocomplete="off"><label class="btn btn-outline-secondary" for="toOdd">Odd only</label>
+                <input type="radio" class="btn-check" name="teeth" id="toAny" autocomplete="off"><label class="btn btn-outline-secondary" for="toAny">Odd or even</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inC">Centre distance wanted<span class="calc-hint" id="cHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inC" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cd">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="linksLabel">Number of links<span class="calc-hint">An odd number needs a cranked link, which takes 20% off the breaking force</span></span>
+            <div class="btn-group" role="group" aria-labelledby="linksLabel">
+                <input type="radio" class="btn-check" name="links" id="leEven" autocomplete="off"><label class="btn btn-outline-secondary" for="leEven">Even only</label>
+                <input type="radio" class="btn-check" name="links" id="leAny" autocomplete="off"><label class="btn btn-outline-secondary" for="leAny">Even or odd</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inX">Links, if you have a set number<span class="calc-hint" id="xHint"></span></label>
+            <input type="number" class="form-control" id="inX" min="0" step="1" inputmode="numeric" placeholder="Auto">
+        </div>
+    </section>
+
+    <section id="chain">
+        <h2 class="border-top pt-4 mt-5">Chain</h2>
+        <div class="calc-row">
+            <label for="selType">Chain type<span class="calc-hint" id="typeHint"></span></label>
+            <select class="form-select" id="selType">
+                <option value="A">Standard roller chains, ASME B29.1</option>
+                <option value="B">Heavy roller chains, ASME B29.1</option>
+                <option value="C">Double pitch roller chains, ASME B29.3</option>
+                <option value="D">European roller chains, B series, ISO 606 and DIN 8187</option>
+                <option value="E">American standard roller chains, A series, ISO 606 and DIN 8188</option>
+                <option value="F">Double pitch roller chains, ISO 1275 and DIN 8181</option>
+                <option value="G">Bush chains for low speeds, DIN 8164</option>
+                <option value="H">Gall chains, DIN 8150</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selChain">Chain size<span class="calc-hint">The size, then the number of strands</span></label>
+            <select class="form-select" id="selChain"></select>
+        </div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Size automatically<span class="calc-hint">The smallest chain that carries the power for the life wanted</span></span>
+            <div class="calc-btns"><button type="button" class="btn btn-primary w-100" id="btnLightest">Use the smallest chain that passes</button><a class="btn btn-primary w-100" href="#compare">Compare all sizes</a></div>
+        </div>
+    </section>
+
+    <section id="service">
+        <h2 class="border-top pt-4 mt-5">Service</h2>
+        <div class="calc-row">
+            <label for="selDriving">Driving machine<span class="calc-hint">Sets the service factor K3, with the driven machine</span></label>
+            <select class="form-select" id="selDriving">
+                <option value="0">A, smooth: electric motor with low or medium starting torque</option>
+                <option value="1">B, moderate shocks: high-torque motor, engine of 2 to 6 cylinders</option>
+                <option value="2">C, heavy shocks: engine of 1 or 2 cylinders</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selDriven">Driven machine</label>
+            <select class="form-select" id="selDriven">
+                <option value="0">A, smooth: office machines, dosing, small generators</option>
+                <option value="1">B, light duty: bulk conveyors, blowers, mixers, machine tools</option>
+                <option value="2">C, medium duty: piston pumps, presses, unit conveyors, screens</option>
+                <option value="3">D, heavy duty: hammer mills, hoists, mining machines, rolling mills</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selLub">Lubrication<span class="calc-hint">How well the drive will be lubricated in service</span></label>
+            <select class="form-select" id="selLub">
+                <option value="0">A, as recommended and always kept up</option>
+                <option value="1">B, adequate, in clean surroundings</option>
+                <option value="2">C, adequate, in dirty surroundings</option>
+                <option value="3">D, none</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inTemp">Temperature around the drive<span class="calc-hint">Up to 80 °C (175 °F) needs no correction</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inTemp" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selHours">Running each day<span class="calc-hint">Sets K7</span></label>
+            <select class="form-select" id="selHours">
+                <option value="0">Up to 8 hours</option>
+                <option value="1">Up to 16 hours</option>
+                <option value="2">24 hours</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inLife">Chain life wanted<span class="calc-hint">Ratings are usually for 15,000 hours</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLife" min="100" step="100" inputmode="numeric"><span class="input-group-text">hours</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="methodLabel">Correction factors<span class="calc-hint">ISO 10823 corrects for ratio, centres, lubrication and temperature as well as shock. ASME B29.1M uses the service factor only</span></span>
+            <div class="btn-group" role="group" aria-labelledby="methodLabel">
+                <input type="radio" class="btn-check" name="method" id="mIso" autocomplete="off"><label class="btn btn-outline-secondary" for="mIso">ISO 10823</label>
+                <input type="radio" class="btn-check" name="method" id="mAsme" autocomplete="off"><label class="btn btn-outline-secondary" for="mAsme">ASME B29.1M</label>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <p>Each check for the chain chosen. A drive is fit for use when all of them pass.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="compare">
+        <h2 class="border-top pt-4 mt-5">Compare Chain Sizes</h2>
+        <p id="cmpNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-rows" id="cmpTable"></table>
+        </div>
+    </section>
+
+    <section id="power">
+        <h2 class="border-top pt-4 mt-5">Power and Forces</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="powerTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="factors">
+        <h2 class="border-top pt-4 mt-5">Correction Factors</h2>
+        <p>The design power is the power to transmit times these factors. Leave a box blank to use the worked-out value. A factor that the method in Service does not use stays at 1 unless you enter a value.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table cd-ktable" data-all>
+                <thead><tr><th scope="col">Factor</th><th scope="col">Worked out</th><th scope="col">Your value</th><th scope="col">Used</th></tr></thead>
+                <tbody>
+                    <tr><th scope="row" class="fw-medium">K1 Teeth<span class="sm-sub" id="kf0"></span></th><td id="kp0"></td><td class="cd-k"><input type="number" class="form-control form-control-sm" id="k0" min="0.01" max="20" step="any" placeholder="Auto" inputmode="decimal" aria-label="Your value for K1, teeth"></td><td id="ku0" class="fw-semibold"></td></tr>
+                    <tr><th scope="row" class="fw-medium">K2 Speed ratio<span class="sm-sub" id="kf1"></span></th><td id="kp1"></td><td class="cd-k"><input type="number" class="form-control form-control-sm" id="k1" min="0.01" max="20" step="any" placeholder="Auto" inputmode="decimal" aria-label="Your value for K2, speed ratio"></td><td id="ku1" class="fw-semibold"></td></tr>
+                    <tr><th scope="row" class="fw-medium">K3 Service factor<span class="sm-sub" id="kf2"></span></th><td id="kp2"></td><td class="cd-k"><input type="number" class="form-control form-control-sm" id="k2" min="0.01" max="20" step="any" placeholder="Auto" inputmode="decimal" aria-label="Your value for K3, service factor"></td><td id="ku2" class="fw-semibold"></td></tr>
+                    <tr><th scope="row" class="fw-medium">K4 Centre distance<span class="sm-sub" id="kf3"></span></th><td id="kp3"></td><td class="cd-k"><input type="number" class="form-control form-control-sm" id="k3" min="0.01" max="20" step="any" placeholder="Auto" inputmode="decimal" aria-label="Your value for K4, centre distance"></td><td id="ku3" class="fw-semibold"></td></tr>
+                    <tr><th scope="row" class="fw-medium">K5 Lubrication<span class="sm-sub" id="kf4"></span></th><td id="kp4"></td><td class="cd-k"><input type="number" class="form-control form-control-sm" id="k4" min="0.01" max="20" step="any" placeholder="Auto" inputmode="decimal" aria-label="Your value for K5, lubrication"></td><td id="ku4" class="fw-semibold"></td></tr>
+                    <tr><th scope="row" class="fw-medium">K6 Temperature<span class="sm-sub" id="kf5"></span></th><td id="kp5"></td><td class="cd-k"><input type="number" class="form-control form-control-sm" id="k5" min="0.01" max="20" step="any" placeholder="Auto" inputmode="decimal" aria-label="Your value for K6, temperature"></td><td id="ku5" class="fw-semibold"></td></tr>
+                    <tr><th scope="row" class="fw-medium">K7 Running hours<span class="sm-sub" id="kf6"></span></th><td id="kp6"></td><td class="cd-k"><input type="number" class="form-control form-control-sm" id="k6" min="0.01" max="20" step="any" placeholder="Auto" inputmode="decimal" aria-label="Your value for K7, running hours"></td><td id="ku6" class="fw-semibold"></td></tr>
+                </tbody>
+                <tfoot><tr><th scope="row">All factors together</th><td></td><td></td><td id="kProd" class="fw-semibold"></td></tr></tfoot>
+            </table>
+        </div>
+        <p class="small text-body-secondary mt-2 mb-0">K1 is 1 under both methods, because the rating equations already allow for the teeth. Use it only to compare with a chain maker's rating chart.</p>
+    </section>
+
+    <section id="geometry">
+        <h2 class="border-top pt-4 mt-5">Chain Length and Centres</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="geoTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="sprockets">
+        <h2 class="border-top pt-4 mt-5">Sprocket Dimensions</h2>
+        <p>The middle of each range in ISO 606. Sprocket makers' standard sprockets are usually a better choice where they exist.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="sprTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="chaindims">
+        <h2 class="border-top pt-4 mt-5">Chain Dimensions</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="chainTable" data-all></table>
+        </div>
+        <p class="small mt-2 mb-0"><a href="roller-chain-sizes.html">See every size in a table</a></p>
+    </section>
+
+    <section id="running">
+        <h2 class="border-top pt-4 mt-5">Lubrication and Mass</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="runTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The driven sprocket gets z1 × n1 ÷ n2 teeth, made odd if you choose, unless you set its teeth yourself. The actual ratio and driven speed come from the two tooth counts. Pitch diameter is p ÷ sin(180° ÷ z).</li>
+            <li>The number of links is 2C ÷ p + (z1 + z2) ÷ 2 + (p ÷ C) × ((z2 − z1) ÷ 2π)², made even if you choose. The actual centre distance is then worked back from the whole number of links.</li>
+            <li>Rated power is the lower of two limits for one strand, from the American Chain Association power equations, with z and n for the smaller sprocket and p in inches. Link plate fatigue: a × z<sup>e1</sup> × n<sup>e2</sup> × p<sup>e3 − e4·p</sup>. Roller and bush impact: 1000 × Kr × (z ÷ n)<sup>e5</sup> × p<sup>e6</sup> × (15,000 ÷ life)<sup>e7</sup>. Two to six strands carry 1.7, 2.5, 3.3, 3.9 and 4.6 times as much.</li>
+            <li>Design power is the power times the correction factors K1 to K7. It must not be more than the rated power.</li>
+            <li>Static safety factor is the breaking force ÷ the total pull, which is the pull from the power, 1000 P ÷ v with v the mean chain speed z·p·n, plus the centrifugal pull q v². Dynamic safety factor also divides by the service factor. The safety factor required comes from tables by pitch and by chain speed (static) or sprocket speed (dynamic).</li>
+            <li>Joint pressure is the total pull ÷ the bearing area of the pins. The allowed pressure comes from a table by teeth and chain speed, corrected for the ratio, the centre distance and the service factor.</li>
+            <li>The highest speed comes from a limit on the small sprocket's speed for the pitch, teeth and pull, times a speed factor of 0.3 + 0.5 p with p in inches, at most 0.6, for standard chains, 0.3 for double pitch chains and 0.15 for bush and Gall chains.</li>
+            <li>Sprocket dimensions are the middle of the ranges in ISO 606. Masses treat the sprockets as steel, with a rim and a hub joined by a web a quarter of the chain's width, on shafts sized from the torque.</li>
+            <li>The ratings are for 15,000 hours, up to 80 °C and good lubrication. Chain makers' ratings differ, so check the final choice against the maker's catalogue.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Chain sizes, breaking forces and masses: ASME B29.1 and B29.3, ISO 606, ISO 1275, DIN 8187, DIN 8188, DIN 8181, DIN 8164, DIN 8150 and BS 228.</li>
+            <li>Power ratings: the ANSI and American Chain Association power equations.</li>
+            <li>Correction factors: ISO 10823 and ASME B29.1M.</li>
+            <li>Sprocket tooth form: ISO 606.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Speeds, Teeth and Torque</h3>
+<dl class="eq-list">
+<dt>Teeth on the driven sprocket</dt><dd><span class="eq"><var>z</var><sub>2</sub> = <var>z</var><sub>1</sub> <span class="eq-fr"><span><var>n</var><sub>1</sub></span><span><var>n</var><sub>2</sub></span></span></span><span class="eq-note">Made odd (the odd one of the two whole numbers either side) or rounded to the nearest. Not used when you set <span class="eq"><var>z</var><sub>2</sub></span> yourself.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Driving sprocket speed, entered in Drive</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>2</sub></span></th><td>Driven sprocket speed wanted, entered in Drive</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Speed ratio wanted</dt><dd><span class="eq"><var>i</var><sub>w</sub> = <span class="eq-fr"><span><var>n</var><sub>1</sub></span><span><var>n</var><sub>2</sub></span></span></span><span class="eq-note">Or <span class="eq"><var>z</var><sub>2</sub>/<var>z</var><sub>1</sub></span> when you set <span class="eq"><var>z</var><sub>2</sub></span> yourself</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var><sub>w</sub></span></th><td>Speed ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Driving sprocket speed, entered in Drive</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>2</sub></span></th><td>Driven sprocket speed wanted, entered in Drive</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr></tbody></table></dd>
+<dt>Speed ratio, actual</dt><dd><span class="eq"><var>i</var> = <span class="eq-fr"><span><var>z</var><sub>2</sub></span><span><var>z</var><sub>1</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Speed ratio, actual</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr></tbody></table></dd>
+<dt>Driven speed, actual</dt><dd><span class="eq"><var>n</var><sub>2</sub> = <span class="eq-fr"><span><var>n</var><sub>1</sub></span><span><var>i</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>2</sub></span></th><td>Driven sprocket speed, actual</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Driving sprocket speed, entered in Drive</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Speed ratio, actual</td><td>–</td></tr></tbody></table></dd>
+<dt>Power at the driven sprocket</dt><dd><span class="eq"><var>P</var><sub>2</sub> = <var>η</var> <var>P</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>2</sub></span></th><td>Power at the driven sprocket</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Chain efficiency, from the constants by chain type</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power to transmit, at the driving sprocket, entered in Drive</td><td>kW</td></tr></tbody></table></dd>
+<dt>Torque, driving and driven</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>1</sub> = <span class="eq-fr"><span>9550 <var>P</var></span><span><var>n</var><sub>1</sub></span></span></span><span class="eq-one"><var>T</var><sub>2</sub> = <span class="eq-fr"><span>9550 <var>P</var><sub>2</sub></span><span><var>n</var><sub>2</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Torque at the driving sprocket</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power to transmit, at the driving sprocket, entered in Drive</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Driving sprocket speed, entered in Drive</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Torque at the driven sprocket</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>2</sub></span></th><td>Power at the driven sprocket</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>2</sub></span></th><td>Driven sprocket speed, actual</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Smaller sprocket</dt><dd><span class="eq"><span class="eq-one"><var>z</var><sub>s</sub> = <span class="eq-fn">min</span>(<var>z</var><sub>1</sub>, <var>z</var><sub>2</sub>)</span><span class="eq-one"><var>n</var><sub>s</sub> = <span class="eq-fn">max</span>(<var>n</var><sub>1</sub>, <var>n</var><sub>2</sub>)</span></span><span class="eq-note">Its teeth and speed, used by the power ratings</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>s</sub></span></th><td>Teeth on the smaller sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>s</sub></span></th><td>Speed of the smaller sprocket</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Driving sprocket speed, entered in Drive</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>2</sub></span></th><td>Driven sprocket speed, actual</td><td>rpm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chain Length and Centres</h3>
+<dl class="eq-list">
+<dt>Pitch diameter</dt><dd><span class="eq"><var>D</var><sub>p</sub> = <span class="eq-fr"><span><var>p</var></span><span><span class="eq-fn">sin</span>(180°/<var>z</var>)</span></span></span><span class="eq-note"><span class="eq"><var>D</var><sub>p1</sub></span> with <span class="eq"><var>z</var><sub>1</sub></span>, and <span class="eq"><var>D</var><sub>p2</sub></span> with <span class="eq"><var>z</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>p</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth on the sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>p1</sub></span></th><td>Pitch diameter of the driving sprocket</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>p2</sub></span></th><td>Pitch diameter of the driven sprocket</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr></tbody></table></dd>
+<dt>Number of links for the centre distance wanted</dt><dd><span class="eq"><var>X</var><sub>c</sub> = <span class="eq-fr"><span>2<var>C</var></span><span><var>p</var></span></span> + <span class="eq-fr"><span><var>z</var><sub>1</sub> + <var>z</var><sub>2</sub></span><span>2</span></span> + <span class="eq-fr"><span><var>p</var></span><span><var>C</var></span></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>z</var><sub>2</sub> − <var>z</var><sub>1</sub></span><span>2π</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span></span><span class="eq-note">Made even or rounded to give <span class="eq"><var>X</var></span>, unless you enter <span class="eq"><var>X</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>X</var><sub>c</sub></span></th><td>Number of links for the centre distance wanted, before rounding</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Centre distance wanted, entered in Drive</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>X</var></span></th><td>Number of links</td><td>–</td></tr></tbody></table></dd>
+<dt>Actual centre distance</dt><dd><span class="eq"><var>C</var><sub>a</sub> = <span class="eq-fr"><span><var>p</var></span><span>4</span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>u</var> + <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>u</var><sup>2</sup> − 2(<var>z</var><sub>2</sub> − <var>z</var><sub>1</sub>)<sup>2</sup>/π<sup>2</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">With <span class="eq"><var>u</var> = <var>X</var> − (<var>z</var><sub>1</sub> + <var>z</var><sub>2</sub>)/2</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>a</sub></span></th><td>Actual centre distance, from the whole number of links</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Links less the mean number of teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>X</var></span></th><td>Number of links</td><td>–</td></tr></tbody></table></dd>
+<dt>Chain length</dt><dd><span class="eq"><var>L</var> = <var>X</var> <var>p</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Chain length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>X</var></span></th><td>Number of links</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Centre distance, best and range</dt><dd><span class="eq"><span class="eq-one"><var>C</var><sub>r</sub> = 40<var>p</var></span><span class="eq-one"><var>C</var><sub>min</sub> = 0.7(<var>D</var><sub>p1</sub> + <var>D</var><sub>p2</sub>)</span><span class="eq-one"><var>C</var><sub>max</sub> = 160<var>p</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>r</sub></span></th><td>Best centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smallest centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>p1</sub></span></th><td>Pitch diameter of the driving sprocket</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>p2</sub></span></th><td>Pitch diameter of the driven sprocket</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>max</sub></span></th><td>Largest centre distance</td><td>mm</td></tr></tbody></table></dd>
+<dt>Maximum sag in the slack side</dt><dd><span class="eq"><var>y</var> = 0.02 <var>C</var><sub>a</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Maximum sag in the slack side</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>a</sub></span></th><td>Actual centre distance, from the whole number of links</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chain Speed</h3>
+<dl class="eq-list">
+<dt>Chain speed</dt><dd><span class="eq"><var>v</var> = <span class="eq-fr"><span><var>z</var><sub>1</sub> <var>p</var> <var>n</var><sub>1</sub></span><span>60,000</span></span></span><span class="eq-note">The mean speed</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Driving sprocket speed, entered in Drive</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Highest and lowest speed as links seat</dt><dd><span class="eq"><span class="eq-one"><var>v</var><sub>h</sub> = <span class="eq-fr"><span>π <var>D</var><sub>p1</sub> <var>n</var><sub>1</sub></span><span>60,000</span></span></span><span class="eq-one"><var>v</var><sub>l</sub> = <var>v</var><sub>h</sub> <span class="eq-fn">cos</span>(180°/<var>z</var><sub>1</sub>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>h</sub></span></th><td>Highest chain speed as links seat</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>p1</sub></span></th><td>Pitch diameter of the driving sprocket</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Driving sprocket speed, entered in Drive</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>l</sub></span></th><td>Lowest chain speed as links seat</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr></tbody></table></dd>
+<dt>Speed variation</dt><dd><span class="eq">Δ<var>v</var> = <span class="eq-fr"><span><var>v</var><sub>h</sub> − <var>v</var><sub>l</sub></span><span><var>v</var></span></span> × 100%</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>v</var></span></th><td>Speed variation</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>h</sub></span></th><td>Highest chain speed as links seat</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>l</sub></span></th><td>Lowest chain speed as links seat</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Driving sprocket teeth, guide</dt><dd><span class="eq"><var>z</var><sub>r</sub> = <span class="eq-fr"><span>32 − 2.5<var>i</var> + <var>z</var><sub>v</sub></span><span>2</span></span></span><span class="eq-note">Then the next odd number from <span class="eq"><var>z</var><sub>r</sub> − 1</span> when teeth are made odd, otherwise rounded. <span class="eq"><var>z</var><sub>v</sub></span> is from a table by <span class="eq"><var>v</var></span>, 13 teeth at 1 m/s to 25 at 20 m/s.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>r</sub></span></th><td>Driving sprocket teeth, guide</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Speed ratio, actual</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>v</sub></span></th><td>Teeth for the chain speed, from a table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Fewest teeth for the pitch</dt><dd><span class="eq"><var>z</var><sub>min</sub> = 9 + 0.2<var>p</var></span><span class="eq-note">Rounded down</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>min</sub></span></th><td>Fewest teeth for the pitch</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Design Power</h3>
+<dl class="eq-list">
+<dt>Design power</dt><dd><span class="eq"><var>P</var><sub>d</sub> = <var>P</var> <var>K</var><sub>1</sub> <var>K</var><sub>2</sub> <var>K</var><sub>3</sub> <var>K</var><sub>4</sub> <var>K</var><sub>5</sub> <var>K</var><sub>6</sub> <var>K</var><sub>7</sub></span><span class="eq-note">A factor that the method does not use is 1. ISO 10823 uses <span class="eq"><var>K</var><sub>2</sub></span> to <span class="eq"><var>K</var><sub>7</sub></span>. ASME B29.1M uses <span class="eq"><var>K</var><sub>3</sub></span> and <span class="eq"><var>K</var><sub>7</sub></span>. <span class="eq"><var>K</var><sub>1</sub></span> is 1 under both.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>d</sub></span></th><td>Design power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power to transmit, at the driving sprocket, entered in Drive</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>1</sub></span></th><td>Correction factor for the teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>2</sub></span></th><td>Correction factor for the speed ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Service factor for shocks</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>4</sub></span></th><td>Correction factor for the centre distance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>5</sub></span></th><td>Correction factor for lubrication</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>6</sub></span></th><td>Correction factor for temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>7</sub></span></th><td>Correction factor for running hours</td><td>–</td></tr></tbody></table></dd>
+<dt><span class="eq"><var>K</var><sub>1</sub></span> teeth</dt><dd><span class="eq-say">From a table by <span class="eq"><var>z</var><sub>s</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>1</sub></span></th><td>Correction factor for the teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>s</sub></span></th><td>Teeth on the smaller sprocket</td><td>–</td></tr></tbody></table></dd>
+<dt><span class="eq"><var>K</var><sub>2</sub></span> speed ratio</dt><dd><span class="eq-say">From a table by <span class="eq"><var>i</var></span>, or by <span class="eq">1/<var>i</var></span> when <span class="eq"><var>i</var></span> is below 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>2</sub></span></th><td>Correction factor for the speed ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Speed ratio, actual</td><td>–</td></tr></tbody></table></dd>
+<dt><span class="eq"><var>K</var><sub>3</sub></span> service factor</dt><dd><span class="eq-say">From a table by the driving and the driven machine</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Service factor for shocks</td><td>–</td></tr></tbody></table></dd>
+<dt><span class="eq"><var>K</var><sub>4</sub></span> centre distance</dt><dd><span class="eq-say">From a table by <span class="eq"><var>C</var><sub>a</sub>/<var>p</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>4</sub></span></th><td>Correction factor for the centre distance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>a</sub></span></th><td>Actual centre distance, from the whole number of links</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt><span class="eq"><var>K</var><sub>5</sub></span> lubrication</dt><dd><span class="eq-say">1, 1.5, 2.5 or 5 for lubrication A, B, C or D</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>5</sub></span></th><td>Correction factor for lubrication</td><td>–</td></tr></tbody></table></dd>
+<dt><span class="eq"><var>K</var><sub>6</sub></span> temperature</dt><dd><span class="eq-say">1 up to 90 °C, rising to 1.5 at 500 °C</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>6</sub></span></th><td>Correction factor for temperature</td><td>–</td></tr></tbody></table></dd>
+<dt><span class="eq"><var>K</var><sub>7</sub></span> running hours</dt><dd><span class="eq-say">1, 1.1 or 1.2 for up to 8, up to 16 or 24 hours a day</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>7</sub></span></th><td>Correction factor for running hours</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Rated Power</h3>
+<dl class="eq-list">
+<dt>Link plate fatigue limit, one strand</dt><dd><span class="eq"><var>P</var><sub>L</sub> = 0.7457 <var>a</var> <var>z</var><span class="eq-ss"><sup><var>e</var><sub>1</sub></sup><sub>s</sub></span> <var>n</var><span class="eq-ss"><sup><var>e</var><sub>2</sub></sup><sub>s</sub></span> <var>p</var>′<sup><var>e</var><sub>3</sub> − <var>e</var><sub>4</sub> <var>p</var>′</sup></span><span class="eq-note"><span class="eq"><var>p</var>′ = <var>p</var>/25.4</span>, the pitch in inches, or <span class="eq"><var>p</var>/50.8</span> for double pitch chains. 0.7457 turns horsepower into kW.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>L</sub></span></th><td>Link plate fatigue limit of one strand</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Link plate coefficient, from the chain table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>s</sub></span></th><td>Teeth on the smaller sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>1</sub></span></th><td>Exponent of the teeth in the link plate limit, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>s</sub></span></th><td>Speed of the smaller sprocket</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>2</sub></span></th><td>Exponent of the speed in the link plate limit, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var>′</span></th><td>Pitch for the power equations</td><td>in</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>3</sub></span></th><td>Pitch exponent in the link plate limit, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>4</sub></span></th><td>Pitch term of the pitch exponent in the link plate limit, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Roller and bush impact limit, one strand</dt><dd><span class="eq"><var>P</var><sub>B</sub> = 745.7 <var>K</var><sub>r</sub> <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>z</var><sub>s</sub></span><span><var>n</var><sub>s</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi"><var>e</var><sub>5</sub></sup></span> <var>p</var>′<sup><var>e</var><sub>6</sub></sup> <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>15,000</span><span><var>L</var><sub>h</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi"><var>e</var><sub>7</sub></sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>B</sub></span></th><td>Roller and bush impact limit of one strand</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>r</sub></span></th><td>Roller and bush coefficient, from the chain table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>s</sub></span></th><td>Teeth on the smaller sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>s</sub></span></th><td>Speed of the smaller sprocket</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>5</sub></span></th><td>Exponent of teeth over speed in the bush limit, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var>′</span></th><td>Pitch for the power equations</td><td>in</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>6</sub></span></th><td>Pitch exponent in the bush limit, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>h</sub></span></th><td>Chain life wanted, entered in Service</td><td>h</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>7</sub></span></th><td>Life exponent in the bush limit, from the constants by chain type</td><td>–</td></tr></tbody></table></dd>
+<dt>Strand factor</dt><dd><span class="eq-say"><span class="eq"><var>k</var><sub>s</sub></span> = 1, 1.7, 2.5, 3.3, 3.9, 4.6 or 6 for <span class="eq"><var>j</var></span> = 1, 2, 3, 4, 5, 6 or 8 strands</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>s</sub></span></th><td>Strand factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Number of strands, from the chain table</td><td>–</td></tr></tbody></table></dd>
+<dt>Rated power</dt><dd><span class="eq"><var>P</var><sub>R</sub> = <var>k</var><sub>s</sub> <span class="eq-fn">min</span>(<var>P</var><sub>L</sub>, <var>P</var><sub>B</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>R</sub></span></th><td>Rated power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>s</sub></span></th><td>Strand factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>L</sub></span></th><td>Link plate fatigue limit of one strand</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>B</sub></span></th><td>Roller and bush impact limit of one strand</td><td>kW</td></tr></tbody></table></dd>
+<dt>Rating used</dt><dd><span class="eq"><var>U</var> = <span class="eq-fr"><span><var>P</var><sub>d</sub></span><span><var>P</var><sub>R</sub></span></span> × 100%</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Rating used</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>d</sub></span></th><td>Design power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>R</sub></span></th><td>Rated power</td><td>kW</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Forces and Safety Factors</h3>
+<dl class="eq-list">
+<dt>Chain pull from the power</dt><dd><span class="eq"><var>F</var><sub>t</sub> = <span class="eq-fr"><span>1000 <var>P</var></span><span><var>v</var></span></span></span><span class="eq-note">Also the load on the shafts and bearings</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>t</sub></span></th><td>Chain pull from the power</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power to transmit, at the driving sprocket, entered in Drive</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Centrifugal pull</dt><dd><span class="eq"><var>F</var><sub>c</sub> = <var>q</var> <var>v</var><sup>2</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Centrifugal pull</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Mass per metre of chain, from the chain table</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Total pull on the chain</dt><dd><span class="eq"><var>F</var> = <var>F</var><sub>t</sub> + <var>F</var><sub>c</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total pull on the chain</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>t</sub></span></th><td>Chain pull from the power</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Centrifugal pull</td><td>N</td></tr></tbody></table></dd>
+<dt>Breaking force</dt><dd><span class="eq-say"><span class="eq"><var>F</var><sub>B</sub></span> from the chain table, times 0.8 for an odd number of links (the cranked link)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>B</sub></span></th><td>Breaking force</td><td>N</td></tr></tbody></table></dd>
+<dt>Static safety factor</dt><dd><span class="eq"><var>S</var><sub>s</sub> = <span class="eq-fr"><span><var>F</var><sub>B</sub></span><span><var>F</var></span></span></span><span class="eq-note">At least <span class="eq"><var>S</var><sub>s,min</sub></span>, from a table by <span class="eq"><var>p</var></span> and <span class="eq"><var>v</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>s</sub></span></th><td>Static safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>B</sub></span></th><td>Breaking force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total pull on the chain</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>s,min</sub></span></th><td>Least static safety factor, from a table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Dynamic safety factor</dt><dd><span class="eq"><var>S</var><sub>d</sub> = <span class="eq-fr"><span><var>F</var><sub>B</sub></span><span><var>K</var><sub>3</sub> <var>F</var></span></span></span><span class="eq-note">At least <span class="eq"><var>S</var><sub>d,min</sub></span>, from a table by <span class="eq"><var>p</var></span> and <span class="eq"><var>n</var><sub>s</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>d</sub></span></th><td>Dynamic safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>B</sub></span></th><td>Breaking force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Service factor for shocks</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total pull on the chain</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>d,min</sub></span></th><td>Least dynamic safety factor, from a table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>s</sub></span></th><td>Speed of the smaller sprocket</td><td>rpm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Joint Pressure</h3>
+<dl class="eq-list">
+<dt>Joint pressure</dt><dd><span class="eq"><var>p</var><sub>j</sub> = <span class="eq-fr"><span><var>F</var></span><span><var>A</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>j</sub></span></th><td>Joint pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total pull on the chain</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Joint bearing area of all strands, pin diameter × bush length, from the chain table</td><td>mm²</td></tr></tbody></table></dd>
+<dt>Allowed joint pressure</dt><dd><span class="eq"><var>p</var><sub>a</sub> = <span class="eq-fr"><span><var>p</var><sub>0</sub> <var>k</var><sub>t</sub> <var>k</var><sub>f</sub></span><span><var>K</var><sub>3</sub></span></span></span><span class="eq-note"><span class="eq"><var>p</var><sub>0</sub></span> from a table by <span class="eq"><var>z</var><sub>s</sub></span> and <span class="eq"><var>v</var></span>. <span class="eq"><var>k</var><sub>f</sub></span> from a table by the ratio (as 1 or more) and <span class="eq"><var>C</var><sub>a</sub>/<var>p</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Allowed joint pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>0</sub></span></th><td>Allowed joint pressure before the corrections, from a table</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>t</sub></span></th><td>Joint pressure factor for the chain type, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>f</sub></span></th><td>Joint pressure factor for the ratio and centres, from a table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Service factor for shocks</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>s</sub></span></th><td>Teeth on the smaller sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>a</sub></span></th><td>Actual centre distance, from the whole number of links</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Highest Speed</h3>
+<dl class="eq-list">
+<dt>Highest speed of the driving sprocket</dt><dd><span class="eq"><span class="eq-one"><var>n</var><sub>max</sub> = 1000<span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>82.5</span><span><var>c</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/(1.59 <span class="eq-fn">log</span> <var>p</var><sub>i</sub> + 1.873)</sup></span></span><span class="eq-one"><var>c</var> = 7.95<sup><var>p</var><sub>i</sub></sup> 1.0278<sup><var>z</var><sub>1</sub></sup> 1.323<sup>0.00022481 <var>F</var><sub>t</sub></sup></span></span><span class="eq-note"><span class="eq"><var>p</var><sub>i</sub> = <var>p</var>/25.4</span>, the pitch in inches. log is to base 10.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>max</sub></span></th><td>Highest speed of the driving sprocket</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Term of the pitch, teeth and pull in the highest speed</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>i</sub></span></th><td>Pitch in inches</td><td>in</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>t</sub></span></th><td>Chain pull from the power</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Highest chain speed</dt><dd><span class="eq"><var>v</var><sub>max</sub> = <span class="eq-fr"><span><var>k</var><sub>v</sub> <var>n</var><sub>max</sub> <var>z</var><sub>1</sub> <var>p</var></span><span>60,000</span></span></span><span class="eq-note"><span class="eq"><var>k</var><sub>v</sub></span> is in the constants by chain type below</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>max</sub></span></th><td>Highest chain speed allowed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>v</sub></span></th><td>Speed factor for the chain type, from the constants by chain type</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>max</sub></span></th><td>Highest speed of the driving sprocket</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Teeth on the driving sprocket, entered in Drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Lubrication</h3>
+<dl class="eq-list">
+<dt>Lubrication, best and needed</dt><dd><span class="eq"><span class="eq-one"><var>v</var><sub>A</sub> = 1 − <span class="eq-fr"><span>0.72(<var>z</var><sub>s</sub> − 4)</span><span>44</span></span></span><span class="eq-one"><var>v</var><sub>B</sub> = 2.5 − <span class="eq-fr"><span>1.88(<var>z</var><sub>s</sub> − 4)</span><span>44</span></span></span><span class="eq-one"><var>v</var><sub>C</sub> = 12.5 − <span class="eq-fr"><span>9.5(<var>z</var><sub>s</sub> − 4)</span><span>44</span></span></span></span><span class="eq-note">Best: oil drip below <span class="eq"><var>v</var><sub>A</sub></span>, an oil bath with a splash ring up to <span class="eq"><var>v</var><sub>B</sub></span>, pressure feed up to <span class="eq"><var>v</var><sub>C</sub></span> and oil mist above. Needed: one step down from the best, with grease by hand below oil drip.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>A</sub></span></th><td>Highest chain speed for oil drip</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>s</sub></span></th><td>Teeth on the smaller sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>B</sub></span></th><td>Highest chain speed for an oil bath</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>C</sub></span></th><td>Highest chain speed for pressure feed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Oil grade</dt><dd><span class="eq-say">From a table by <span class="eq"><var>p</var></span> and the temperature around the drive</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Sprocket Dimensions</h3>
+<dl class="eq-list">
+<dt>Tip diameter</dt><dd><span class="eq"><span class="eq-one"><var>D</var><sub>a,min</sub> = <var>D</var><sub>p</sub> + <var>p</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span>1.6</span><span><var>z</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> − <var>d</var><sub>1</sub></span><span class="eq-one"><var>D</var><sub>a,max</sub> = <var>D</var><sub>p</sub> + 1.25<var>p</var> − <var>d</var><sub>1</sub></span></span><span class="eq-note"><span class="eq"><var>D</var><sub>a</sub></span> is the middle of the two</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>a,min</sub></span></th><td>Smallest tip diameter in ISO 606</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>p</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth on the sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Roller diameter, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>a,max</sub></span></th><td>Largest tip diameter in ISO 606</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>a</sub></span></th><td>Tip diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Root diameter</dt><dd><span class="eq"><var>D</var><sub>f</sub> = <var>D</var><sub>p</sub> − <var>d</var><sub>1</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>f</sub></span></th><td>Root diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>p</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Roller diameter, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Roller seat radius</dt><dd><span class="eq"><span class="eq-one"><var>R</var><sub>1,min</sub> = 0.505 <var>d</var><sub>1</sub></span><span class="eq-one"><var>R</var><sub>1,max</sub> = 0.505 <var>d</var><sub>1</sub> + 0.069 <span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>d</var><sub>1</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>R</var><sub>1</sub></span> is the middle of the two</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>1,min</sub></span></th><td>Smallest roller seat radius in ISO 606</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Roller diameter, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1,max</sub></span></th><td>Largest roller seat radius in ISO 606</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1</sub></span></th><td>Roller seat radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Tooth flank radius</dt><dd><span class="eq"><span class="eq-one"><var>R</var><sub>2,min</sub> = 0.12 <var>d</var><sub>1</sub>(<var>z</var> + 2)</span><span class="eq-one"><var>R</var><sub>2,max</sub> = 0.008 <var>d</var><sub>1</sub>(<var>z</var><sup>2</sup> + 180)</span></span><span class="eq-note"><span class="eq"><var>R</var><sub>2</sub></span> is the middle of the two</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>2,min</sub></span></th><td>Smallest tooth flank radius in ISO 606</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Roller diameter, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth on the sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2,max</sub></span></th><td>Largest tooth flank radius in ISO 606</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Tooth flank radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Roller seat angle</dt><dd><span class="eq"><span class="eq-one"><var>α</var><sub>min</sub> = 120° − <span class="eq-fr"><span>90°</span><span><var>z</var></span></span></span><span class="eq-one"><var>α</var><sub>max</sub> = 140° − <span class="eq-fr"><span>90°</span><span><var>z</var></span></span></span></span><span class="eq-note"><span class="eq"><var>α</var></span> is the middle of the two</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>min</sub></span></th><td>Smallest roller seat angle in ISO 606</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth on the sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>max</sub></span></th><td>Largest roller seat angle in ISO 606</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Roller seat angle</td><td>°</td></tr></tbody></table></dd>
+<dt>Tooth width</dt><dd><span class="eq"><var>b</var><sub>f</sub> = <var>k</var><sub>b</sub> <var>b</var><sub>1</sub></span><span class="eq-note"><span class="eq"><var>k</var><sub>b</sub></span> = 0.93, 0.91, 0.88 or 0.85 for <span class="eq"><var>j</var></span> = 1, 2, 3 or 4 and more strands with a pitch under 12.7 mm, and 0.95, 0.93, 0.93 or 0.90 from 12.7 mm</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>b</var><sub>f</sub></span></th><td>Tooth width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>b</sub></span></th><td>Tooth width factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>1</sub></span></th><td>Inner width between plates, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Number of strands, from the chain table</td><td>–</td></tr></tbody></table></dd>
+<dt>Tooth side relief</dt><dd><span class="eq"><var>b</var><sub>a</sub> = 0.13<var>p</var></span><span class="eq-note"><span class="eq">0.06<var>p</var></span> for chains 081, 083, 084 and 41</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>b</var><sub>a</sub></span></th><td>Tooth side relief</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Tooth side radius</dt><dd><span class="eq"><var>r</var><sub>x</sub> = <var>p</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var><sub>x</sub></span></th><td>Tooth side radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Largest hub diameter</dt><dd><span class="eq"><var>D</var><sub>g</sub> = <var>p</var> <span class="eq-fn">cot</span>(180°/<var>z</var>) − 1.04<var>h</var> − 0.76</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>g</sub></span></th><td>Largest hub diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pitch, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Teeth on the sprocket</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Plate height, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Shaft, estimated</dt><dd><span class="eq"><var>d</var> = <span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">16,000 <var>T</var>/(π <var>τ</var>)</span></span></span><span class="eq-note"><span class="eq"><var>T</var></span> is <span class="eq"><var>T</var><sub>1</sub></span> or <span class="eq"><var>T</var><sub>2</sub></span>, and <span class="eq"><var>τ</var></span> = 20 MPa</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter, estimated</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque on the shaft</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress allowed for the shaft estimate, 20</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Torque at the driving sprocket</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Torque at the driven sprocket</td><td>N·m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chain Dimensions</h3>
+<dl class="eq-list">
+<dt>Width over the outer plates</dt><dd><span class="eq"><var>B</var> = (<var>j</var> − 1)<var>p</var><sub>t</sub> + <var>b</var><sub>2</sub> + 2<var>s</var><sub>2</sub></span><span class="eq-note">Not worked out for Gall chains</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width over the outer plates</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Number of strands, from the chain table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>t</sub></span></th><td>Transverse pitch between strands, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>2</sub></span></th><td>Width over the inner link, from the chain table</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>2</sub></span></th><td>Outer plate thickness, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Masses</h3>
+<dl class="eq-list">
+<dt>Sprocket volume</dt><dd><span class="eq"><var>V</var> = <span class="eq-fr"><span>π</span><span>4</span></span>[<var>D</var><span class="eq-ss"><sup>2</sup><sub>f</sub></span> <var>W</var> − (<var>D</var><span class="eq-ss"><sup>2</sup><sub>r</sub></span> − <var>D</var><span class="eq-ss"><sup>2</sup><sub>h</sub></span>)(<var>W</var> − <var>w</var>) − <var>d</var><sup>2</sup> <var>W</var>]</span><span class="eq-note">A rim and a hub <span class="eq"><var>w</var></span> thick joined by a web <span class="eq"><var>w</var></span> wide, with <span class="eq"><var>W</var> = <var>l</var><sub>2</sub></span>, <span class="eq"><var>w</var> = <var>W</var>/4</span>, <span class="eq"><var>D</var><sub>h</sub> = <var>d</var> + 2<var>w</var></span> and <span class="eq"><var>D</var><sub>r</sub> = <var>D</var><sub>f</sub> − 2<var>w</var></span>. The web term counts only when <span class="eq"><var>D</var><sub>h</sub> &lt; <var>D</var><sub>r</sub></span>, and the bore only when <span class="eq"><var>d</var> &lt; 0.5<var>D</var><sub>f</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Volume of a sprocket</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>f</sub></span></th><td>Root diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Sprocket width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>r</sub></span></th><td>Inner diameter of the rim</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>h</sub></span></th><td>Outer diameter of the hub</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Thickness of the rim and hub, and width of the web</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter, estimated</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>2</sub></span></th><td>Pin length of the connecting link, from the chain table</td><td>mm</td></tr></tbody></table></dd>
+<dt>Sprocket mass</dt><dd><span class="eq"><var>m</var><sub>1</sub>, <var>m</var><sub>2</sub> = 10<sup>−9</sup> <var>ρ</var> <var>V</var></span><span class="eq-note">With the <span class="eq"><var>D</var><sub>f</sub></span> and <span class="eq"><var>d</var></span> of each sprocket</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>1</sub></span></th><td>Mass of the driving sprocket</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>2</sub></span></th><td>Mass of the driven sprocket</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the sprockets, steel at 7800</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Volume of a sprocket</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>f</sub></span></th><td>Root diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter, estimated</td><td>mm</td></tr></tbody></table></dd>
+<dt>Chain mass</dt><dd><span class="eq"><var>m</var><sub>c</sub> = <span class="eq-fr"><span><var>q</var> <var>L</var></span><span>1000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Chain mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Mass per metre of chain, from the chain table</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Chain length</td><td>mm</td></tr></tbody></table></dd>
+<dt>Total mass</dt><dd><span class="eq"><var>m</var> = <var>m</var><sub>1</sub> + <var>m</var><sub>2</sub> + <var>m</var><sub>c</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Total mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>1</sub></span></th><td>Mass of the driving sprocket</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>2</sub></span></th><td>Mass of the driven sprocket</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Chain mass</td><td>kg</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Checks</h3>
+<dl class="eq-list">
+<dt>Speed ratio wanted</dt><dd><span class="eq">0.1 ≤ <var>i</var><sub>w</sub> ≤ 8</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var><sub>w</sub></span></th><td>Speed ratio wanted</td><td>–</td></tr></tbody></table></dd>
+<dt>Teeth on the driven sprocket</dt><dd><span class="eq">7 ≤ <var>z</var><sub>2</sub> ≤ 120</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>2</sub></span></th><td>Teeth on the driven sprocket</td><td>–</td></tr></tbody></table></dd>
+<dt>Centre distance</dt><dd><span class="eq"><var>C</var><sub>a</sub> ≥ <var>C</var><sub>min</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>a</sub></span></th><td>Actual centre distance, from the whole number of links</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Smallest centre distance</td><td>mm</td></tr></tbody></table></dd>
+<dt>Chain speed</dt><dd><span class="eq"><var>v</var> ≤ <var>v</var><sub>max</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Chain speed, the mean</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>max</sub></span></th><td>Highest chain speed allowed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Design power</dt><dd><span class="eq"><var>P</var><sub>d</sub> ≤ <var>P</var><sub>R</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>d</sub></span></th><td>Design power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>R</sub></span></th><td>Rated power</td><td>kW</td></tr></tbody></table></dd>
+<dt>Static safety factor against breaking</dt><dd><span class="eq"><var>S</var><sub>s</sub> ≥ <var>S</var><sub>s,min</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>s</sub></span></th><td>Static safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>s,min</sub></span></th><td>Least static safety factor, from a table</td><td>–</td></tr></tbody></table></dd>
+<dt>Dynamic safety factor against breaking</dt><dd><span class="eq"><var>S</var><sub>d</sub> ≥ <var>S</var><sub>d,min</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>d</sub></span></th><td>Dynamic safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>d,min</sub></span></th><td>Least dynamic safety factor, from a table</td><td>–</td></tr></tbody></table></dd>
+<dt>Pressure in the joints</dt><dd><span class="eq"><var>p</var><sub>j</sub> ≤ <var>p</var><sub>a</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>j</sub></span></th><td>Joint pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Allowed joint pressure</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Constants by Chain Type</h3>
+<div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table eq-table">
+<thead><tr><th scope="col">Chain type</th><th scope="col"><span class="eq"><var>e</var><sub>1</sub></span></th><th scope="col"><span class="eq"><var>e</var><sub>2</sub></span></th><th scope="col"><span class="eq"><var>e</var><sub>3</sub></span></th><th scope="col"><span class="eq"><var>e</var><sub>4</sub></span></th><th scope="col"><span class="eq"><var>e</var><sub>5</sub></span></th><th scope="col"><span class="eq"><var>e</var><sub>6</sub></span></th><th scope="col"><span class="eq"><var>e</var><sub>7</sub></span></th><th scope="col"><span class="eq"><var>η</var></span></th><th scope="col"><span class="eq"><var>k</var><sub>t</sub></span></th><th scope="col"><span class="eq"><var>k</var><sub>v</sub></span></th></tr></thead><tbody>
+<tr><th scope="row" class="fw-medium">Standard roller chains, ASME B29.1</th><td>1</td><td>0.96</td><td>3</td><td>0.07</td><td>1.5</td><td>0.8</td><td>0.4</td><td>98%</td><td>1</td><td><span class="eq"><span class="eq-fn">min</span>(0.6, 0.3 + 0.5<var>p</var><sub>i</sub>)</span></td></tr>
+<tr><th scope="row" class="fw-medium">Heavy roller chains, ASME B29.1</th><td>1.02</td><td>0.96</td><td>3</td><td>0.07</td><td>1.5</td><td>0.8</td><td>0.4</td><td>98%</td><td>1</td><td><span class="eq"><span class="eq-fn">min</span>(0.6, 0.3 + 0.5<var>p</var><sub>i</sub>)</span></td></tr>
+<tr><th scope="row" class="fw-medium">Double pitch roller chains, ASME B29.3</th><td>1.08</td><td>0.9</td><td>3</td><td>0.07</td><td>1.5</td><td>0.8</td><td>0.4</td><td>98%</td><td>1</td><td>0.3</td></tr>
+<tr><th scope="row" class="fw-medium">European roller chains, B series</th><td>1.06</td><td>0.9</td><td>3.25</td><td>0.11</td><td>1.6</td><td>0.38</td><td>0.4</td><td>98%</td><td>1</td><td><span class="eq"><span class="eq-fn">min</span>(0.6, 0.3 + 0.5<var>p</var><sub>i</sub>)</span></td></tr>
+<tr><th scope="row" class="fw-medium">American standard roller chains, A series</th><td>1.02</td><td>0.88</td><td>3.25</td><td>0.11</td><td>1.6</td><td>0.38</td><td>0.4</td><td>98%</td><td>1</td><td><span class="eq"><span class="eq-fn">min</span>(0.6, 0.3 + 0.5<var>p</var><sub>i</sub>)</span></td></tr>
+<tr><th scope="row" class="fw-medium">Double pitch roller chains, ISO 1275</th><td>1.06</td><td>0.9</td><td>3.25</td><td>0.11</td><td>1.6</td><td>0.38</td><td>0.4</td><td>98%</td><td>0.8</td><td>0.3</td></tr>
+<tr><th scope="row" class="fw-medium">Bush chains for low speeds</th><td>0.78</td><td>1.05</td><td>3.25</td><td>0.04</td><td>2</td><td>0.14</td><td>0.4</td><td>97%</td><td>0.8</td><td>0.15</td></tr>
+<tr><th scope="row" class="fw-medium">Gall chains</th><td>1.06</td><td>0.9</td><td>3.25</td><td>0.11</td><td>1.6</td><td>0.38</td><td>0.4</td><td>97%</td><td>0.8</td><td>0.15</td></tr>
+</tbody></table></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same drive. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="roller-chain-sizes.html">Roller Chain Sizes</a><span class="text-body-secondary">Pitch, roller, width, breaking force and weight of ASME, ISO and DIN roller chains.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#roller-chain-drive" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="chain-data.js?v=88a6b61527"></script>
+<script src="chain-engine.js?v=88a6b61527"></script>
+<script src="chain-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Roller Chain Drive. The calculation is in chain-engine.js (worked in SI units); this script reads the settings,
+   shows the results in the reader's units and draws the drive. Shared code: calc-core.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.CHAIN, CD = window.CHAINDRAW, $ = C.$, esc = C.esc, num = C.num, show = C.show;
+    if (!E || !C || !CD) { $('libAlert').hidden = false; return; }
+    var KEY = 'ct.drive.v1';
+    var DEF = { u: 'si', P: 30, n1: 970, n2: 390, z1: 21, zs: 'speed', z2: 43, C: 1000, to: true, le: true, X: 0, t: 'A', ch: '80 - 2', dr: 0, dn: 1, lu: 0, te: 20, li: 15000, h: 0, m: 'iso', K: [0, 0, 0, 0, 0, 0, 0] };
+    var RANGE = { P: [0.01, 5000], n1: [1, 20000], n2: [1, 20000], z1: [7, 150], z2: [7, 150], C: [20, 50000], X: [0, 5000], te: [-60, 600], li: [100, 200000] };
+    var K_NAMES = ['K1 Teeth', 'K2 Speed ratio', 'K3 Service (shock)', 'K4 Centre distance', 'K5 Lubrication', 'K6 Temperature', 'K7 Running hours'];
+    var DRIVING = ['A, smooth', 'B, moderate shocks', 'C, heavy shocks'], DRIVEN = ['A, smooth', 'B, light duty', 'C, medium duty', 'D, heavy duty'];
+    var LUB = ['A, as recommended', 'B, adequate and clean', 'C, adequate but dirty', 'D, none'], HOURS = ['up to 8', 'up to 16', '24'];
+
+    function inRange(k, v) { var r = RANGE[k]; return isFinite(v) && (!r || (v >= r[0] && v <= r[1])); }
+    function fromQuery(q) {
+        if (!q.has('ch') && !q.has('p')) { return null; }
+        var o = {}, f = function (k, key, int) { var v = parseFloat(q.get(key)); if (q.has(key) && inRange(k, v)) { o[k] = int ? Math.round(v) : v; } };
+        f('P', 'p'); f('n1', 'n1'); f('n2', 'n2'); f('z1', 'z1', true); f('z2', 'z2', true);
+        if (q.has('zs')) { o.zs = q.get('zs') === 'set' ? 'set' : 'speed'; } f('C', 'c'); f('X', 'x', true); f('te', 'te'); f('li', 'li');
+        if (q.has('u')) { o.u = q.get('u') === 'imp' ? 'imp' : 'si'; }
+        if (q.has('to')) { o.to = q.get('to') !== '0'; }
+        if (q.has('le')) { o.le = q.get('le') !== '0'; }
+        if (q.has('t') && E.TYPES.some(function (t) { return t.id === q.get('t'); })) { o.t = q.get('t'); }
+        if (q.has('ch')) { o.ch = q.get('ch'); }
+        [['dr', 3], ['dn', 4], ['lu', 4], ['h', 3]].forEach(function (a) { var v = parseInt(q.get(a[0]), 10); if (q.has(a[0]) && v >= 0 && v < a[1]) { o[a[0]] = v; } });
+        if (q.has('m')) { o.m = q.get('m') === 'asme' ? 'asme' : 'iso'; }
+        if (q.has('k')) { var k = q.get('k').split(',').map(Number); if (k.length === 7 && k.every(function (x) { return isFinite(x) && x >= 0 && x <= 20; })) { o.K = k; } }
+        return o;
+    }
+    var S = C.load(KEY, DEF, fromQuery);
+    if (!inRange('z2', S.z2)) { S.z2 = DEF.z2; } S.z2 = Math.round(S.z2); if (S.zs !== 'set') { S.zs = 'speed'; }
+    if (!E.findChain(S.t, S.ch)) { S.t = DEF.t; S.ch = DEF.ch; }
+    C.units = S.u;
+
+    function shareLink() {
+        return C.link({ u: S.u, p: +S.P.toFixed(4), n1: S.n1, n2: S.n2, z1: S.z1, zs: S.zs, z2: S.z2, c: +S.C.toFixed(2), to: S.to ? 1 : 0, le: S.le ? 1 : 0, x: S.X, t: S.t, ch: S.ch,
+            dr: S.dr, dn: S.dn, lu: S.lu, te: +S.te.toFixed(2), li: S.li, h: S.h, m: S.m, k: S.K.join(',') }) + '#roller-chain-drive';
+    }
+    function inputs() {
+        return { P: S.P, n1: S.n1, n2: S.n2, z1: S.z1, z2: S.zs === 'set' ? S.z2 : 0, C: S.C, teethOdd: S.to, linksEven: S.le, X: S.X, type: S.t, chain: S.ch,
+            driving: S.dr, driven: S.dn, lub: S.lu, temp: S.te, life: S.li, hours: S.h, method: S.m, K: S.K.map(function (x) { return x > 0 ? x : null; }) };
+    }
+    function name(c) { return c.no.replace(/\s*-\s*/g, '-'); }
+    function trim(v, d) { return String(+(+v).toFixed(d)); }
+
+    /* ── Inputs ── */
+    var FIELDS = [['inP', 'P', 'pow', 3], ['inN1', 'n1', null, 1], ['inN2', 'n2', null, 2], ['inZ1', 'z1', null, 0], ['inZ2', 'z2', null, 0], ['inC', 'C', 'cd', 2], ['inX', 'X', null, 0], ['inTemp', 'te', 'temp', 1], ['inLife', 'li', null, 0]];
+    function fillInputs() {
+        C.units = S.u;
+        FIELDS.forEach(function (f) {
+            var el = $(f[0]), v = S[f[1]];
+            if (f[1] === 'X' && !v) { el.value = ''; return; }
+            el.value = trim(f[2] ? C.fromSI(f[2], v) : v, f[3]);
+            el.classList.remove('is-invalid');
+        });
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = S.u === 'si'; $('unitImp').checked = S.u === 'imp';
+        $('toOdd').checked = S.to; $('toAny').checked = !S.to;
+        $('z2Speed').checked = S.zs !== 'set'; $('z2Set').checked = S.zs === 'set'; showZ2();
+        $('leEven').checked = S.le; $('leAny').checked = !S.le;
+        $('mIso').checked = S.m === 'iso'; $('mAsme').checked = S.m === 'asme';
+        $('selType').value = S.t; fillChains();
+        $('selDriving').value = S.dr; $('selDriven').value = S.dn; $('selLub').value = S.lu; $('selHours').value = S.h;
+        S.K.forEach(function (k, j) { $('k' + j).value = k > 0 ? trim(k, 3) : ''; });
+    }
+    function fillChains() {
+        var sel = $('selChain'), list = E.chainsOf(S.t);
+        var opt = function (c) { return '<option value="' + esc(c.no) + '">' + esc(name(c)) + '  (' + num(c.p, c.p % 1 ? 2 : 0) + ' mm pitch' + (c.n > 1 ? ', ' + c.n + ' strands' : '') + ')</option>'; };
+        var strands = list.map(function (c) { return c.n; }).filter(function (n, i, a) { return a.indexOf(n) === i; }).sort(function (x, y) { return x - y; });
+        sel.innerHTML = strands.length < 2 ? list.map(opt).join('') : strands.map(function (n) {    /* grouped by the number of strands */
+            return '<optgroup label="' + (n === 1 ? 'One strand' : n + ' strands') + '">' + list.filter(function (c) { return c.n === n; }).map(opt).join('') + '</optgroup>';
+        }).join('');
+        if (!E.findChain(S.t, S.ch)) { S.ch = list[0].no; }
+        sel.value = S.ch;
+    }
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    FIELDS.forEach(function (f) {
+        var el = $(f[0]);
+        el.addEventListener('input', function () {
+            var raw = el.value.trim(), v = parseFloat(raw);
+            if (f[1] === 'X' && raw === '') { el.classList.remove('is-invalid'); S.X = 0; changed(); return; }
+            if (!isFinite(v)) { el.classList.add('is-invalid'); return; }
+            var si = f[2] ? C.toSI(f[2], v) : v;
+            if (f[1] === 'z1' || f[1] === 'z2' || f[1] === 'X') { si = Math.round(si); }
+            if (!inRange(f[1], si)) { el.classList.add('is-invalid'); return; }
+            el.classList.remove('is-invalid');
+            S[f[1]] = si; changed();
+        });
+        el.addEventListener('change', function () { if (el.classList.contains('is-invalid')) { fillInputs(); } });
+    });
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['toOdd', 'toAny'], function (id) { S.to = id === 'toOdd'; });
+    function showZ2() { var set = S.zs === 'set'; $('rowN2').hidden = set; $('rowOdd').hidden = set; $('rowZ2').hidden = !set; }
+    radio(['z2Speed', 'z2Set'], function (id) {
+        var R = E.calc(inputs());
+        if (id === 'z2Set' && S.zs !== 'set') { S.z2 = R.z2; $('inZ2').value = String(S.z2); }
+        if (id === 'z2Speed' && S.zs === 'set') { S.n2 = +R.n2.toFixed(2); $('inN2').value = trim(S.n2, 2); }
+        S.zs = id === 'z2Set' ? 'set' : 'speed'; showZ2();
+    });
+    radio(['leEven', 'leAny'], function (id) { S.le = id === 'leEven'; });
+    radio(['mIso', 'mAsme'], function (id) { S.m = id === 'mAsme' ? 'asme' : 'iso'; });
+    $('selType').addEventListener('change', function () { S.t = this.value; fillChains(); changed(); });
+    $('selChain').addEventListener('change', function () { S.ch = this.value; changed(); });
+    [['selDriving', 'dr'], ['selDriven', 'dn'], ['selLub', 'lu'], ['selHours', 'h']].forEach(function (a) { $(a[0]).addEventListener('change', function () { S[a[1]] = +this.value; changed(); }); });
+    for (var j = 0; j < 7; j++) {
+        (function (j) {
+            $('k' + j).addEventListener('input', function () {
+                var raw = this.value.trim(), v = parseFloat(raw);
+                if (raw === '') { S.K[j] = 0; this.classList.remove('is-invalid'); changed(); return; }
+                if (!isFinite(v) || v <= 0 || v > 20) { this.classList.add('is-invalid'); return; }
+                this.classList.remove('is-invalid'); S.K[j] = v; changed();
+            });
+        })(j);
+    }
+    $('btnLightest').addEventListener('click', function () {
+        var best = E.lightest(E.compare(inputs()));
+        if (!best) { C.toast('No size of this type passes. Try another chain type, more teeth or a longer centre distance.'); return; }
+        S.ch = best.chain.no; $('selChain').value = S.ch; S.X = 0; $('inX').value = ''; changed();
+        C.toast('Chain ' + name(best.chain) + ' chosen.');
+    });
+    $('cmpTable').addEventListener('click', function (e) {
+        var tr = e.target.closest('tr[data-n]');
+        if (!tr) { return; }
+        S.ch = tr.getAttribute('data-n'); $('selChain').value = S.ch; changed();
+        document.getElementById('roller-chain-drive').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('cmpTable').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-n]')) { e.preventDefault(); e.target.click(); } });
+    C.shareButtons(shareLink);
+
+    /* ── Tables ── */
+    function keyRows(rows) {
+        return '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr><th colspan="3" class="pt-3 border-0 text-uppercase small text-body-secondary">' + esc(r.head) + '</th></tr>'; }
+            return '<tr' + (r[3] ? ' class="table-danger"' : '') + '><th scope="row">' + esc(r[0]) + '</th><td class="calc-num fw-semibold">' + r[1] + '</td><td class="text-body-secondary">' + (r[2] || '') + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function passCell(ok) { return ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>'; }
+    var FMT = {
+        ratio: function (R, c) { return [num(c.value, 2), '0.1 to 8']; },
+        teeth: function (R, c) { return [String(c.value), '7 to 120']; },
+        centres: function (R, c) { return [show('cd', c.value), R.Cvalid ? 'At least ' + show('cd', R.Cmin, 0) : 'The chain is too short for the sprockets']; },
+        speed: function (R, c) { return [show('speed', c.value), 'Up to ' + show('speed', c.limit)]; },
+        power: function (R, c) { return [show('pow', c.value), 'Up to ' + show('pow', c.limit) + ' rated']; },
+        'static': function (R, c) { return [num(c.value, 1), 'At least ' + num(c.limit, 1)]; },
+        dynamic: function (R, c) { return [num(c.value, 1), 'At least ' + num(c.limit, 1)]; },
+        joint: function (R, c) { return [show('press', c.value), 'Up to ' + show('press', c.limit)]; }
+    };
+    function checks(R) {
+        $('checkTable').innerHTML = '<thead><tr><th scope="col">Check</th><th scope="col">This drive</th><th scope="col">Limit</th><th scope="col">Result</th></tr></thead><tbody>' +
+            R.checks.map(function (c) { var f = FMT[c.id](R, c); return '<tr' + (c.ok ? '' : ' class="table-danger"') + '><th scope="row" class="fw-medium">' + esc(c.label) + '</th><td>' + f[0] + '</td><td class="text-body-secondary">' + f[1] + '</td><td>' + passCell(c.ok) + '</td></tr>'; }).join('') + '</tbody>';
+    }
+    function power(R) {
+        var T = R.type, ch = R.chain;
+        $('powerTable').innerHTML = keyRows([
+            ['Power at the driving sprocket', show('pow', R.input.P), 'As entered'],
+            ['Power at the driven sprocket', show('pow', R.P2), num(T.eff, 0) + '% chain efficiency'],
+            ['Torque, driving and driven', show('torque', R.T1) + ' · ' + show('torque', R.T2), 'At ' + num(R.input.n1, 0) + ' and ' + num(R.n2, 1) + ' rpm'],
+            ['Design power', show('pow', R.Pd), 'Power × K1 to K7 = ' + num(R.K.reduce(function (a, b) { return a * b; }, 1), 3)],
+            { head: 'Rated power of the chain' },
+            ['Link plate fatigue limit', show('pow', R.Plink), 'One strand, at ' + R.zs + ' teeth and ' + num(R.ns, 0) + ' rpm'],
+            ['Roller and bush impact limit', show('pow', R.Pbush), 'One strand, for ' + num(R.input.life, 0) + ' hours of life'],
+            ['Strand factor', num(R.msf, 2), ch.n + (ch.n > 1 ? ' strands' : ' strand')],
+            ['Rated power', show('pow', R.Prated), 'Set by ' + R.limitBy],
+            ['Rating used', num(R.use * 100, 0) + '%', 'Design power ÷ rated power', R.use > 1],
+            { head: 'Forces' },
+            ['Chain pull from the power', show('force', R.Fu), 'Load on the shafts and bearings'],
+            ['Centrifugal pull', show('force', R.Fc), show('qm', ch.q) + ' at ' + show('speed', R.v)],
+            ['Total pull on the chain', show('force', R.Fr), ''],
+            ['Breaking force', show('force', R.FB), R.oddF < 1 ? 'Reduced by ' + num((1 - R.oddF) * 100, 0) + '% for the cranked link of an odd number of links' : 'From the chain table']
+        ]);
+    }
+    function factors(R) {
+        var I = R.input, why = [
+            R.zs + ' teeth on the smaller sprocket',
+            'Ratio ' + num(R.i < 1 ? 1 / R.i : R.i, 2),
+            'Driving ' + DRIVING[I.driving] + ', driven ' + DRIVEN[I.driven],
+            num(R.Cp, 1) + ' pitches between centres',
+            'Lubrication ' + LUB[I.lub],
+            show('temp', I.temp),
+            HOURS[I.hours] + ' hours a day'
+        ];
+        for (var j = 0; j < 7; j++) {
+            $('kf' + j).textContent = why[j];
+            $('kp' + j).innerHTML = num(R.Kprop[j], 3) + (R.Kauto[j] ? '' : '<span class="sm-sub">Not used by this method</span>');
+            $('k' + j).placeholder = 'Auto ' + num(R.Kauto[j] ? R.Kprop[j] : 1, 3);
+            $('ku' + j).textContent = num(R.K[j], 3);
+        }
+        $('kProd').textContent = num(R.K.reduce(function (a, b) { return a * b; }, 1), 3);
+    }
+    function geometry(R) {
+        var I = R.input, p = R.chain.p;
+        $('geoTable').innerHTML = keyRows([
+            ['Teeth, driving and driven', I.z1 + ' · ' + R.z2, R.z2set ? 'Driven teeth set by you' : num(I.z1, 0) + ' × ' + num(R.iReq, 3) + ' = ' + num(R.z2calc, 2) + (I.teethOdd ? ', made odd' : ', rounded')],
+            R.z2set ? ['Speed ratio', num(R.i, 3), 'Driven speed ' + num(R.n2, 1) + ' rpm'] : ['Speed ratio, wanted and actual', num(R.iReq, 3) + ' · ' + num(R.i, 3), 'Driven speed ' + num(R.n2, 1) + ' rpm'],
+            ['Pitch diameters', show('len', R.Dp1) + ' · ' + show('len', R.Dp2), 'Pitch ÷ sin(180° ÷ teeth)'],
+            ['Centre distance wanted', show('cd', I.C), 'About 40 pitches is best: ' + show('cd', R.Crec, 0) + '. Range ' + show('cd', R.Cmin, 0) + ' to ' + show('cd', R.Cmax, 0)],
+            ['Number of links', String(R.X), (I.X > 0 ? 'As entered. ' : '') + 'For the centre distance wanted: ' + num(R.Xcalc, 2) + (I.linksEven ? ', made even' : ', rounded')],
+            ['Actual centre distance', R.Cvalid ? show('cd', R.Cact) : '–', R.Cvalid ? num(R.Cp, 2) + ' pitches' : 'Too few links for these sprockets', !R.Cvalid],
+            ['Chain length', show('len', R.L, 0), R.X + ' × ' + show('len', p, C.units === 'imp' ? 3 : 2)],
+            ['Maximum sag in the slack side', show('len', R.sag), '2% of the centre distance'],
+            ['Chain speed', show('speed', R.v), 'Varies from ' + show('speed', R.vLow) + ' to ' + show('speed', R.vHigh) + ' as links seat'],
+            ['Speed variation', num(R.vVar, 2) + '%', 'Chordal action of the driving sprocket. Less with more teeth'],
+            ['Driving sprocket teeth, guide', String(R.z1rec), 'For this speed and ratio. At least ' + R.z1min + ' for this pitch']
+        ]);
+    }
+    function compare(rows, R, best) {
+        var head = '<thead><tr><th scope="col">Chain</th><th scope="col">Links</th><th scope="col">Speed</th><th scope="col">Rating used</th><th scope="col">Static safety factor</th><th scope="col">Dynamic safety factor</th><th scope="col">Joint safety factor</th><th scope="col">Mass</th><th scope="col">Result</th></tr></thead>';
+        var SHORT = { ratio: 'ratio', teeth: 'teeth', centres: 'centres', speed: 'speed', power: 'power', 'static': 'static', dynamic: 'dynamic', joint: 'joints' };
+        function cell(txt, ok) { return '<td' + (ok ? '' : ' class="sm-fail-cell"') + '>' + txt + '</td>'; }
+        function okOf(r, id) { for (var i = 0; i < r.checks.length; i++) { if (r.checks[i].id === id) { return r.checks[i].ok; } } return true; }
+        $('cmpTable').innerHTML = head + '<tbody>' + rows.map(function (r) {
+            var me = r.chain.no === R.chain.no, lightest = best && r.chain.no === best.chain.no;
+            return '<tr data-n="' + esc(r.chain.no) + '" tabindex="0"' + (me ? ' class="table-primary" aria-current="true"' : '') + '>' +
+                '<th scope="row" class="fw-medium">' + esc(name(r.chain)) + (lightest ? ' <span class="badge text-bg-success ms-1">Lightest</span>' : '') + '<span class="sm-sub">' + show('len', r.chain.p, C.units === 'imp' ? 3 : 2) + ' · ' + (r.chain.n > 1 ? r.chain.n + ' strands' : 'one strand') + '</span></th>' +
+                '<td>' + r.X + '</td>' +
+                cell(show('speed', r.v), okOf(r, 'speed')) +
+                cell(num(r.use * 100, 0) + '%', okOf(r, 'power')) +
+                cell(num(r.SB, 1) + '<span class="sm-sub">At least ' + num(r.SBmin, 1) + '</span>', okOf(r, 'static')) +
+                cell(num(r.SD, 1) + '<span class="sm-sub">At least ' + num(r.SDmin, 1) + '</span>', okOf(r, 'dynamic')) +
+                cell(num(r.SP, 2), okOf(r, 'joint')) +
+                '<td>' + show('mass', r.mass) + '</td>' +
+                '<td class="cd-wrap">' + (r.ok ? '<span class="sm-pass">Passes</span>' : '<span class="sm-fail">Fails</span><span class="sm-sub">' + r.fails.map(function (f) { return SHORT[f.id]; }).join(', ') + '</span>') + '</td></tr>';
+        }).join('') + '</tbody>';
+        var n = rows.filter(function (r) { return r.ok; }).length;
+        $('cmpNote').textContent = n ? n + ' of ' + rows.length + ' sizes of ' + R.type.name.toLowerCase() + ' pass for this drive. Select a row to use that chain.' :
+            'No size of ' + R.type.name.toLowerCase() + ' passes for this drive. Try another chain type, more teeth on the driving sprocket or a longer centre distance.';
+    }
+    function sprockets(R) {
+        var a = R.s1, b = R.s2, L = function (v) { return show('len', v); }, Lr = function (lo, hi) { return show('len', lo) + ' to ' + show('len', hi); };
+        var rows = [
+            ['Teeth', 'z', String(a.z), String(b.z), ''],
+            ['Pitch diameter', 'Dp', L(a.Dp), L(b.Dp), ''],
+            ['Tip diameter', 'Da', L(a.Da), L(b.Da), 'Middle of ' + Lr(a.DaMin, a.DaMax) + ' · ' + Lr(b.DaMin, b.DaMax)],
+            ['Root diameter', 'Df', L(a.Df), L(b.Df), 'Pitch diameter less the roller diameter'],
+            ['Roller seat radius', 'R1', L(a.R1), L(b.R1), 'Middle of ' + Lr(a.R1min, a.R1max)],
+            ['Tooth flank radius', 'R2', L(a.R2), L(b.R2), 'Middle of ' + Lr(a.R2min, a.R2max) + ' · ' + Lr(b.R2min, b.R2max)],
+            ['Roller seat angle', 'α', num(a.a, 1) + '°', num(b.a, 1) + '°', 'Middle of ' + num(a.aMin, 1) + '° to ' + num(a.aMax, 1) + '° · ' + num(b.aMin, 1) + '° to ' + num(b.aMax, 1) + '°'],
+            ['Tooth width', 'bf', L(R.bf), L(R.bf), 'For an inner width of ' + L(R.chain.b1)],
+            ['Tooth side relief', 'ba', L(R.ba), L(R.ba), 'ISO 606: ' + num(R.ba / R.chain.p, 2) + ' of the pitch'],
+            ['Tooth side radius', 'rx', L(R.rx), L(R.rx), 'ISO 606: equal to the pitch'],
+            ['Largest hub diameter', 'Dg', L(a.Dg), L(b.Dg), 'Clears the link plates: p cot(180° ÷ z) − 1.04 h − 0.76 mm'],
+            ['Shaft, estimated', 'd', L(R.shaft1), L(R.shaft2), 'From the torque at 20 MPa shear, for the sprocket mass only']
+        ];
+        $('sprTable').innerHTML = '<thead><tr><th scope="col">Dimension</th><th scope="col">Symbol</th><th scope="col">Driving</th><th scope="col">Driven</th><th scope="col">Note</th></tr></thead><tbody>' +
+            rows.map(function (r) { return '<tr><th scope="row" class="fw-medium">' + r[0] + '</th><td class="sm-dim">' + r[1] + '</td><td class="fw-semibold">' + r[2] + '</td><td class="fw-semibold">' + r[3] + '</td><td class="text-body-secondary">' + r[4] + '</td></tr>'; }).join('') + '</tbody>';
+    }
+    function chainDims(R) {
+        var c = R.chain, L = function (v) { return show('len', v, C.units === 'imp' ? 3 : 2); };
+        $('chainTable').innerHTML = keyRows([
+            ['Chain', esc(name(c)), esc(R.type.name + ', ' + R.type.std)],
+            ['Pitch, p', L(c.p), c.n > 1 ? c.n + ' strands' : 'One strand'],
+            ['Roller diameter, d1', L(c.d3), ''],
+            ['Pin diameter, d2', L(c.d1), ''],
+            ['Inner width between plates, b1', L(c.b1), ''],
+            ['Width over the inner link, b2', L(c.b2), ''],
+            ['Plate height, h', L(c.g), ''],
+            ['Plate thickness, inner and outer', L(c.s1) + ' · ' + L(c.s2), ''],
+            ['Width over the outer plates, B', isFinite(CD.overall(c, R.type)) ? L(CD.overall(c, R.type)) : '–', isFinite(CD.overall(c, R.type)) ? 'From b2, s2 and pt' : 'Not worked out for gall chains'],
+            ['Transverse pitch between strands, pt', c.e ? L(c.e) : '–', ''],
+            ['Pin length, riveted and connecting link', L(c.l1) + ' · ' + L(c.l2), ''],
+            ['Breaking force', show('force', c.FB), 'Minimum value from the standard'],
+            ['Mass', show('qm', c.q), ''],
+            ['Joint bearing area', show('area', c.f), 'Pin diameter × bush length, all strands']
+        ]);
+    }
+    function running(R) {
+        var I = R.input;
+        $('runTable').innerHTML = keyRows([
+            ['Lubrication, best', esc(R.lubeBest), 'For ' + show('speed', R.v) + ' and ' + R.zs + ' teeth'],
+            ['Lubrication needed', esc(R.lubeLeast), R.lubeWarn ? '<span class="sm-fail">The lubrication set in Service is not enough at this speed</span>' : ''],
+            ['Oil grade', R.oil ? esc(R.oil) : '–', R.oil ? 'For ' + show('temp', I.temp) + ' around the drive' : 'Outside −10 to 60 °C: ask the chain maker'],
+            { head: 'Masses, steel sprockets' },
+            ['Driving sprocket', show('mass', R.m1), 'Rim and hub joined by a web, on a ' + show('len', R.shaft1, C.units === 'imp' ? 2 : 0) + ' shaft'],
+            ['Driven sprocket', show('mass', R.m2), 'On a ' + show('len', R.shaft2, C.units === 'imp' ? 2 : 0) + ' shaft'],
+            ['Chain', show('mass', R.mChain), R.X + ' links'],
+            ['Total', show('mass', R.mass), 'A good figure to compare chains by']
+        ]);
+    }
+
+    /* ── The drive drawing: sprockets to scale with every roller of the chain on its path ── */
+    function drawDrive(R) {
+        var box = $('driveFig'), W = Math.round(Math.max(300, Math.min(1100, box.clientWidth || 900)));
+        if (!R.Cvalid) { box.innerHTML = '<p class="text-body-secondary small mb-0">With ' + R.X + ' links the chain is too short to go round these sprockets.</p>'; return; }
+        var ch = R.chain, p = ch.p, a = R.s1, b = R.s2, ra1 = a.Da / 2, ra2 = b.Da / 2, Cc = R.Cact;
+        var spanX = ra1 + Cc + ra2, maxR = Math.max(ra1, ra2), top = 12, bottom = 78, pad = 12;
+        var sc = Math.min((W - 2 * pad) / spanX, (W < 576 ? 230 : 330) / (2 * maxR));
+        var H = Math.round(2 * maxR * sc + top + bottom), cy = top + maxR * sc;
+        var x1 = W / 2 - (spanX / 2 - ra1) * sc, x2 = x1 + Cc * sc;
+        /* the labels under the sprockets: where the two would run into each other the speed drops to a line of its own */
+        var labs = [[x1, 'Driving', a.z, R.input.n1, R.Dp1], [x2, 'Driven', b.z, R.n2, R.Dp2]].map(function (c) {
+            return { x: c[0], t1: c[1] + ', ' + c[2] + ' teeth', t2: 'Pitch Ø' + show('len', c[4]), t3: num(c[3], c[3] < 100 ? 1 : 0) + ' rpm' };
+        });
+        function halfW(t) { return t.length * 3.6 + 4; }
+        function labAt(l, hw) { return Math.max(hw, Math.min(W - hw, l.x)); }
+        var hw2 = labs.map(function (l) { return Math.max(halfW(l.t1), halfW(l.t2 + ', ' + l.t3)); });
+        var three = labAt(labs[0], hw2[0]) + hw2[0] + 6 > labAt(labs[1], hw2[1]) - hw2[1];
+        if (three) { H += 15; }
+        function f(v) { return +v.toFixed(1); }
+        function sprocket(cx, s, shaft, label, rpm) {
+            /* the tooth form: a roller seat of radius R1 over the seat angle at each pitch point, flanks out to a short tip land */
+            var z = s.z, h = Math.PI / z, rp = s.Dp / 2 * sc, rt = s.Da / 2 * sc, r1 = s.R1 * sc, half = s.a / 2 * Math.PI / 180, w = 0.12 * h, pts = [];
+            for (var k = 0; k < z; k++) {
+                var t = 2 * h * k - Math.PI / 2, px = cx + rp * Math.cos(t), py = cy + rp * Math.sin(t);
+                for (var j = 0; j <= 6; j++) { var u = t + Math.PI + half - j * half / 3; pts.push(f(px + r1 * Math.cos(u)) + ',' + f(py + r1 * Math.sin(u))); }
+                [t + h - w, t + h + w].forEach(function (q) { pts.push(f(cx + rt * Math.cos(q)) + ',' + f(cy + rt * Math.sin(q))); });
+            }
+            var hub = Math.min(s.Df / 2 * 0.8, shaft * 0.9) * sc, bore = shaft / 2 * sc;
+            var tip = esc(label + ' sprocket\n' + z + ' teeth, ' + num(rpm, rpm < 100 ? 1 : 0) + ' rpm\nPitch diameter ' + show('len', s.Dp) + '\nTip diameter ' + show('len', s.Da));
+            return '<g data-tip="' + tip + '"><polygon points="' + pts.join(' ') + '" class="cd-body"/>' +
+                (hub > bore + 2 ? '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(hub) + '" class="cd-body"/>' : '') +
+                '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(Math.max(1.5, bore)) + '" class="cd-bore"/>' +
+                '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(rp) + '" class="cd-pitch"/></g>';
+        }
+        /* the chain's path: the outer tangents of the two pitch circles and the arcs between them */
+        var r1 = R.Dp1 / 2 * sc, r2 = R.Dp2 / 2 * sc, dd = x2 - x1, beta = Math.asin(Math.max(-1, Math.min(1, (r2 - r1) / dd)));
+        var straight = dd * Math.cos(beta), arc2 = r2 * (Math.PI + 2 * beta), arc1 = r1 * (Math.PI - 2 * beta), total = 2 * straight + arc1 + arc2;
+        var ux = -Math.sin(beta), uy = Math.cos(beta);                 /* the normal to the top run, with y upwards */
+        function at(sd) {
+            var s = ((sd % total) + total) % total, ang;
+            if (s < straight) { var q = s / straight; return [x1 + r1 * ux + q * (dd + (r2 - r1) * ux), cy - (r1 * uy + q * (r2 - r1) * uy)]; }
+            s -= straight;
+            if (s < arc2) { ang = Math.PI / 2 + beta - s / r2; return [x2 + r2 * Math.cos(ang), cy - r2 * Math.sin(ang)]; }
+            s -= arc2;
+            if (s < straight) { var q2 = s / straight; return [x2 + r2 * ux - q2 * (dd + (r2 - r1) * ux), cy + (r2 * uy - q2 * (r2 - r1) * uy)]; }
+            s -= straight;
+            ang = -Math.PI / 2 - beta - s / r1; return [x1 + r1 * Math.cos(ang), cy - r1 * Math.sin(ang)];
+        }
+        var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">';
+        o += '<line x1="' + f(x1 - ra1 * sc - 6) + '" y1="' + f(cy) + '" x2="' + f(x2 + ra2 * sc + 6) + '" y2="' + f(cy) + '" class="cd-centre"/>';
+        [[x1, ra1], [x2, ra2]].forEach(function (c) { o += '<line x1="' + f(c[0]) + '" y1="' + f(cy - c[1] * sc - 6) + '" x2="' + f(c[0]) + '" y2="' + f(cy + c[1] * sc + 6) + '" class="cd-centre"/>'; });
+        o += sprocket(x1, a, R.shaft1, 'Driving', R.input.n1) + sprocket(x2, b, R.shaft2, 'Driven', R.n2);
+        var step = total / R.X, ctip = esc(name(ch) + ' chain, ' + R.X + ' links\n' + show('len', R.L, 0) + ' long, ' + show('mass', R.mChain) + '\n' + show('speed', R.v));
+        if (step >= 4) {
+            var rollers = [], links = [];
+            for (var k = 0; k < R.X; k++) { rollers.push(at(k * step)); }
+            links = rollers.map(function (q) { return f(q[0]) + ',' + f(q[1]); });
+            o += '<g data-tip="' + ctip + '"><polygon points="' + links.join(' ') + '" class="cd-plate" stroke-width="' + f(Math.max(1.5, ch.g * sc * 0.8)) + '"/>';
+            var rr = Math.max(1.2, ch.d3 / 2 * sc), rp = ch.d1 / 2 * sc;
+            rollers.forEach(function (q) { o += '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + f(rr) + '" class="cd-roller"/>' + (rp >= 1 ? '<circle cx="' + f(q[0]) + '" cy="' + f(q[1]) + '" r="' + f(rp) + '" class="cd-pin"/>' : ''); });
+            o += '</g>';
+        } else {
+            var path = [];
+            for (var s2 = 0; s2 < total; s2 += 2) { var q3 = at(s2); path.push(f(q3[0]) + ',' + f(q3[1])); }
+            o += '<polygon points="' + path.join(' ') + '" class="cd-plate" stroke-width="2.5" data-tip="' + ctip + '"/>';
+        }
+        /* the centre distance, then the labels under each sprocket, kept inside the drawing */
+        var yd = cy + maxR * sc + 52 + (three ? 15 : 0);
+        o += '<line x1="' + f(x1) + '" y1="' + f(yd - 13) + '" x2="' + f(x1) + '" y2="' + f(yd + 5) + '" class="cd-ext"/><line x1="' + f(x2) + '" y1="' + f(yd - 13) + '" x2="' + f(x2) + '" y2="' + f(yd + 5) + '" class="cd-ext"/>';
+        o += '<line x1="' + f(x1) + '" y1="' + f(yd) + '" x2="' + f(x2) + '" y2="' + f(yd) + '" class="cd-dim"/>';
+        [x1, x2].forEach(function (x) { o += '<line x1="' + f(x - 4) + '" y1="' + f(yd + 4) + '" x2="' + f(x + 4) + '" y2="' + f(yd - 4) + '" class="cd-dim"/>'; });
+        function lx(x, text) { var hw = text.length * 3.6 + 4; return f(Math.max(hw, Math.min(W - hw, x))); }
+        var dtext = 'Centre distance ' + show('cd', Cc);
+        o += '<text x="' + lx((x1 + x2) / 2, dtext) + '" y="' + f(yd + 17) + '" text-anchor="middle" class="cd-t cd-tb cd-bg">' + dtext + '</text>';
+        labs.forEach(function (l) {
+            var y = cy + maxR * sc + 18, rows = three ? [l.t1, l.t2, l.t3] : [l.t1, l.t2 + ', ' + l.t3];
+            var xc = f(labAt(l, Math.max.apply(null, rows.map(halfW))));
+            rows.forEach(function (t, k) { o += '<text x="' + xc + '" y="' + f(y + 15 * k) + '" text-anchor="middle" class="cd-t ' + (k === 0 ? 'cd-tb ' : '') + 'cd-bg">' + t + '</text>'; });
+        });
+        box.innerHTML = o + '</svg>';
+        box.setAttribute('aria-label', 'Drawing of the drive: a ' + a.z + ' tooth sprocket and a ' + b.z + ' tooth sprocket, ' + show('cd', Cc) + ' apart, joined by a ' + name(ch) + ' chain of ' + R.X + ' links.');
+    }
+
+    /* ── The chain detail: the side view over three pitches and the section across the chain through a pin, drawn by
+       chain-draw.js as on the Roller Chain Sizes page, each view filling the width at its own scale ── */
+    function drawChain(R) {
+        var box = $('chainFig'), W = Math.round(Math.max(240, Math.min(460, box.clientWidth || 320))), unit = C.unit('len');
+        var a = CD.side(R.chain, R.type, W, 'cd'), b = CD.section(R.chain, R.type, W);
+        box.innerHTML = '<p class="cd-figt">Side view, dimensions in ' + esc(unit === 'in' ? 'inches' : unit) + '</p>' + a.svg +
+            '<p class="cd-figt mt-3">Section through a pin</p>' + b.svg;
+    }
+    function drawFigs(R) { drawDrive(R); drawChain(R); }
+
+    /* ── The result panel ── */
+    function plate(R, best) {
+        var ch = R.chain, chk = {};
+        R.checks.forEach(function (c) { chk[c.id] = c.ok; });
+        $('placeName').textContent = 'Chain ' + name(ch);
+        $('placeSub').textContent = R.type.name + ', ' + R.type.std + ' · ' + show('len', ch.p, C.units === 'imp' ? 3 : 2) + ' pitch' + (ch.n > 1 ? ' · ' + ch.n + ' strands' : '');
+        $('status').className = 'badge ' + (R.ok ? 'text-bg-success' : 'text-bg-danger');
+        $('status').textContent = R.ok ? 'Passes' : 'Fails';
+        var facts = [
+            ['Rating used', num(R.use * 100, 0) + '%', show('pow', R.Pd) + ' of ' + show('pow', R.Prated), chk.power],
+            ['Chain speed', show('speed', R.v), 'Up to ' + show('speed', R.vMax), chk.speed],
+            ['Static safety factor', num(R.SB, 1), 'At least ' + num(R.SBmin, 1), chk['static']],
+            ['Dynamic safety factor', num(R.SD, 1), 'At least ' + num(R.SDmin, 1), chk.dynamic],
+            ['Joint pressure', show('press', R.pj), 'Up to ' + show('press', R.pAllow), chk.joint],
+            ['Centre distance', R.Cvalid ? show('cd', R.Cact) : '–', R.X + ' links, ' + show('len', R.L, 0) + ' of chain', chk.centres]
+        ];
+        $('facts').innerHTML = facts.map(function (x) { return '<div class="' + (x[3] ? 'sm-ok' : 'sm-bad') + '"><dt>' + x[0] + '</dt><dd>' + x[1] + '<small>' + x[2] + (x[3] ? '' : ' · fails') + '</small></dd></div>'; }).join('');
+        drawFigs(R);
+        var tail = best ? (best.chain.no === ch.no ? ' It is the lightest size of this type that passes.' : ' The lightest size of this type that passes is ' + name(best.chain) + ', at ' + show('mass', best.mass) + ' for the whole drive.')
+            : ' No size of this type passes for this drive.';
+        $('driveNote').textContent = R.ok
+            ? 'Chain ' + name(ch) + ' suits this drive, using ' + num(R.use * 100, 0) + '% of its rating. Lubricate by ' + R.lubeBest.toLowerCase() + ' (' + R.lubeLeast.toLowerCase() + ' at the least).' + tail
+            : 'Chain ' + name(ch) + ' does not suit this drive. It fails on ' + R.fails.map(function (c) { return c.label.toLowerCase(); }).join(', ') + '.' + tail;
+        $('btnLightest').disabled = !best || best.chain.no === ch.no;
+    }
+    function hints(R) {
+        var I = R.input;
+        $('z1Hint').textContent = 'About ' + R.z1rec + ' for this speed and ratio, and at least ' + R.z1min + ' for this pitch. An odd number wears more evenly';
+        $('n2Hint').textContent = 'Gives ' + R.z2 + ' teeth on the driven sprocket and ' + num(R.n2, 1) + ' rpm';
+        $('z2Hint').textContent = 'Driven speed ' + num(R.n2, 1) + ' rpm, ratio ' + num(R.i, 3) + '. An odd number wears more evenly';
+        $('cHint').textContent = 'About 40 pitches is best, ' + show('cd', R.Crec, 0) + ' for this chain. At least ' + show('cd', R.Cmin, 0);
+        $('xHint').textContent = 'Found from the centre distance';
+        $('typeHint').textContent = R.type.note;
+        $('inX').placeholder = 'Auto ' + R.Xprop;
+    }
+
+    function render() {
+        var inp = inputs(), R = E.calc(inp), rows = E.compare(inp), best = E.lightest(rows);
+        plate(R, best); checks(R); power(R); factors(R); geometry(R); compare(rows, R, best); sprockets(R); chainDims(R); running(R); hints(R);
+        last = R;
+    }
+    var last = null, lastW = 0;
+    fillInputs();
+    render();
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('driveFig').clientWidth + 'x' + $('chainFig').clientWidth; if (w !== lastW) { lastW = w; if (last) { drawFigs(last); } } }).observe($('stage')); }
+    if (window.MutationObserver) { new MutationObserver(function () { if (last) { drawFigs(last); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] }); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thin Sphere and Dome Calculator – Calculate Twice</title>
+    <meta name="description" content="Membrane stresses in thin spheres, heads, bowls and domes under pressure, liquid, self-weight or snow load: deformation and safety factor.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/thin-sphere-and-dome.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Thin Sphere and Dome Calculator – Calculate Twice">
+    <meta property="og:description" content="Membrane stresses in thin spheres, heads, bowls and domes under pressure, liquid, self-weight or snow load: deformation and safety factor.">
+    <meta property="og:url" content="https://www.calculatetwice.com/thin-sphere-and-dome.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thin Sphere and Dome Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Membrane stresses in thin spheres, heads, bowls and domes under pressure, liquid, self-weight or snow load: deformation and safety factor.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/thin-sphere-and-dome.html#app", "name": "Thin Sphere and Dome", "url": "https://www.calculatetwice.com/thin-sphere-and-dome.html", "description": "Membrane stresses in thin spheres, heads, bowls and domes under pressure, liquid, self-weight or snow load: deformation and safety factor.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Thin Sphere and Dome", "item": "https://www.calculatetwice.com/thin-sphere-and-dome.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#thin-sphere-and-dome">Thin Sphere and Dome</a>
+        <a href="#shell">Shell and Load</a>
+        <a href="#material">Materials</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="thin-sphere-and-dome">
+        <h1 class="mb-3">Thin Sphere and Dome</h1>
+        <p>Stresses and deformation of a thin sphere or a part of one: a spherical vessel, a head, a dome or a bowl. Pick the load, from pressure to liquid filling, its own weight, a load along the shell or a snow-like load, and see the meridional and circumferential stresses along the shell, how much it grows and turns, and its safety factor against yield.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The shell calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Thin shell</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#shell" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs mb-3">
+                <figure class="mb-0" id="view3d"></figure>
+                <figure class="mb-0" id="viewTop"></figure>
+            </div>
+            <div class="bm-figs">
+                <figure class="mb-0" id="shFig"></figure>
+                <figure class="mb-0" id="stFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="shNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="shell">
+        <h2 class="border-top pt-4 mt-5">Shell and Load</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inCase">Load<span class="calc-hint">The ends are free to move, so the shell carries the load by membrane stresses alone. Where an end is held or closed, Held Edges and Ring Loads and Shell Heads work out the bending there</span></label>
+            <select class="form-select" id="inCase"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inT">Wall thickness, t</label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div id="geoRows"></div>
+        <div id="loadRows"></div>
+        <div class="calc-row">
+            <span class="calc-label">The shell</span>
+            <span class="small" id="geoOut"></span>
+        </div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Materials</h2>
+        <div class="calc-row">
+            <label for="inMat">Material</label>
+            <select class="form-select" id="inMat"></select>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inE">Elastic modulus and Poisson's ratio</label>
+            <div class="cm-grid">
+                <div class="input-group"><input type="number" class="form-control" id="inE" min="0" step="any" inputmode="decimal" aria-label="Elastic modulus"><span class="input-group-text" data-unit="stress">MPa</span></div>
+                <input type="number" class="form-control" id="inNu" min="0" step="any" inputmode="decimal" aria-label="Poisson's ratio">
+            </div>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inSy">Yield strength and density</label>
+            <div class="cm-grid">
+                <div class="input-group"><input type="number" class="form-control" id="inSy" min="0" step="any" inputmode="decimal" aria-label="Yield strength"><span class="input-group-text" data-unit="stress">MPa</span></div>
+                <div class="input-group"><input type="number" class="form-control" id="inRho" min="0" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens">kg/m³</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inSF">Safety factor required against yield<span class="calc-hint">On the von Mises stress of the two membrane stresses</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSF" min="0" step="any" inputmode="decimal"></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A thin shell, with a radius at least ten times its thickness, carries a load spread over it by stresses in its surface: σ1 along the meridian and σ2 round the circumference. They come from the balance of a ring of the shell, as σ2 = q R ÷ t for a cylinder under pressure and q R ÷ (2 t) for a sphere.</li>
+            <li>The change of radius is R (σ2 − ν σ1) ÷ E. The change of height and the rotation of the meridian follow from the strains along the meridian.</li>
+            <li>These are the membrane results, which hold away from places where the shell is held, joined or changes shape. There bending stresses are added. Shells Joined Together, Shell Heads and Held Edges and Ring Loads work them out.</li>
+            <li>The safety factor compares the yield strength with the von Mises stress √(σ1² − σ1 σ2 + σ2²), at the worst place along the shell.</li>
+            <li>A cylinder or sphere under external pressure, or a cone in compression, can buckle long before it yields. This page does not check that.</li>
+            <li>Openings, nozzles and supports raise the stresses near them and are not included. A pressure vessel must also meet the design code in force where it is used.</li>
+
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The formulas for thin shells of revolution under axisymmetric loads in Roark's Formulas for Stress and Strain and Timoshenko's Theory of Plates and Shells.</li>
+            <li>Typical values for common steels, cast irons, aluminium alloys and bronzes.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. The formulas are those of Roark&#x27;s Formulas for Stress and Strain. Lengths are in mm and stresses in MPa, and imperial values are turned into these units first. A positive change of radius is outwards.</p>
+<h3 class="h6 mt-4">Shape</h3>
+<dl class="eq-list">
+<dt>Radius and height at a point</dt><dd><span class="eq"><span class="eq-one"><var>R</var> = <var>R</var><sub>2</sub> <span class="eq-fn">sin</span> <var>θ</var></span><span class="eq-one"><var>y</var> = <var>R</var><sub>2</sub>(1 − <span class="eq-fn">cos</span> <var>θ</var>)</span></span><span class="eq-note"><span class="eq"><var>θ</var></span> runs from the pole, or <span class="eq"><var>θ</var><sub>0</sub></span>, to the edge in 80 steps</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Height of the point above the pole</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>0</sub></span></th><td>Angle of the lower edge of a band</td><td>°</td></tr></tbody></table></dd>
+<dt>Surface area</dt><dd><span class="eq"><var>A</var> = 2π <var>R</var><sub>2</sub> <var>y</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Surface area of the shell</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Height of the point above the pole</td><td>mm</td></tr></tbody></table></dd>
+<dt>Weight density and speed</dt><dd><span class="eq"><span class="eq-one"><var>γ</var> = 10<sup>−9</sup> <var>ρ</var> <var>g</var></span><span class="eq-one"><var>γ</var><sub>L</sub> = 10<sup>−9</sup> <var>ρ</var><sub>L</sub> <var>g</var></span><span class="eq-one"><var>ω</var> = <span class="eq-fr"><span>π <var>n</var></span><span>30</span></span></span></span><span class="eq-note">The factors turn kg/m³ into N/mm³</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Weight density of the material</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the material</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>L</sub></span></th><td>Weight density of the liquid</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>L</sub></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Speed of rotation</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed of rotation</td><td>rpm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Internal or external pressure</h3>
+<dl class="eq-list">
+<dt>Stresses</dt><dd><span class="eq"><var>σ</var><sub>1</sub> = <var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>q</var> <var>R</var><sub>2</sub></span><span>2<var>t</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional stress, along the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential stress, round the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr></tbody></table></dd>
+<dt>Change of radius</dt><dd><span class="eq">Δ<var>R</var> = <span class="eq-fr"><span><var>q</var> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span>(1 − <var>ν</var>)<span class="eq-fn">sin</span> <var>θ</var></span><span>2<var>E</var> <var>t</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr></tbody></table></dd>
+<dt>Change of height</dt><dd><span class="eq">Δ<var>y</var> = <span class="eq-fr"><span><var>q</var> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span>(1 − <var>ν</var>)(1 − <span class="eq-fn">cos</span> <var>θ</var>)</span><span>2<var>E</var> <var>t</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>y</var></span></th><td>Change of the height or length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Filled with liquid, below the surface</h3>
+<dl class="eq-list">
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>γ</var><sub>L</sub> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span></span><span>6<var>t</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3<var>d</var></span><span><var>R</var><sub>2</sub></span></span> − 1 + <span class="eq-fr"><span>2<span class="eq-fn">cos</span><sup>2</sup> <var>θ</var></span><span>1 + <span class="eq-fn">cos</span> <var>θ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>γ</var><sub>L</sub> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span></span><span>6<var>t</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3<var>d</var></span><span><var>R</var><sub>2</sub></span></span> − 5 + <span class="eq-fr"><span>2<span class="eq-fn">cos</span> <var>θ</var>(3 + 2<span class="eq-fn">cos</span> <var>θ</var>)</span><span>1 + <span class="eq-fn">cos</span> <var>θ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span><span class="eq-note">Where <span class="eq"><var>y</var></span> &lt; <span class="eq"><var>d</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional stress, along the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>L</sub></span></th><td>Weight density of the liquid</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Depth of the liquid</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential stress, round the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Height of the point above the pole</td><td>mm</td></tr></tbody></table></dd>
+<dt>Change of radius</dt><dd><span class="eq">Δ<var>R</var> = <span class="eq-fr"><span><var>γ</var><sub>L</sub> <var>R</var><span class="eq-ss"><sup>3</sup><sub>2</sub></span> <span class="eq-fn">sin</span> <var>θ</var></span><span>6<var>E</var> <var>t</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>3(1 − <var>ν</var>)<span class="eq-fr"><span><var>d</var></span><span><var>R</var><sub>2</sub></span></span> − 5 + <var>ν</var> + <span class="eq-fr"><span>2<span class="eq-fn">cos</span> <var>θ</var>(3 + (2 − <var>ν</var>)<span class="eq-fn">cos</span> <var>θ</var>)</span><span>1 + <span class="eq-fn">cos</span> <var>θ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>L</sub></span></th><td>Weight density of the liquid</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Depth of the liquid</td><td>mm</td></tr></tbody></table></dd>
+<dt>Rotation of the meridian</dt><dd><span class="eq"><var>ψ</var> = −<span class="eq-fr"><span><var>γ</var><sub>L</sub> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span> <span class="eq-fn">sin</span> <var>θ</var></span><span><var>E</var> <var>t</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>L</sub></span></th><td>Weight density of the liquid</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Filled with liquid, above the surface</h3>
+<dl class="eq-list">
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>P</var><sub>L</sub></span><span>2π <var>R</var><sub>2</sub> <var>t</var> <span class="eq-fn">sin</span><sup>2</sup> <var>θ</var></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = −<var>σ</var><sub>1</sub></span><span class="eq-one"><var>P</var><sub>L</sub> = <var>γ</var><sub>L</sub> π <var>d</var><sup>2</sup><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>R</var><sub>2</sub> − <span class="eq-fr"><span><var>d</var></span><span>3</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span><span class="eq-note">Where <span class="eq"><var>y</var></span> ≥ <span class="eq"><var>d</var></span>. The change of height is the stretch of the meridian added up from the bottom, <span class="eq">Δ<var>y</var> = ∫(<var>R</var><sub>2</sub> <var>ε</var><sub>1</sub> − <span class="eq-fn">cos</span> <var>φ</var> <var>d</var><var>u</var>/<var>d</var><var>φ</var>)/<span class="eq-fn">sin</span> <var>φ</var> <var>d</var><var>φ</var></span> with <span class="eq"><var>u</var> = <var>R</var><sub>2</sub> <span class="eq-fn">sin</span> <var>φ</var> <var>ε</var><sub>2</sub></span>, by Gauss–Legendre in pieces that end at the liquid surface.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional stress, along the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>L</sub></span></th><td>Weight of the liquid</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential stress, round the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>L</sub></span></th><td>Weight density of the liquid</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Depth of the liquid</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Height of the point above the pole</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>y</var></span></th><td>Change of the height or length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>1</sub></span></th><td>Meridional strain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle along the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Growth of the radius at angle <span class="eq"><var>φ</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>2</sub></span></th><td>Circumferential strain</td><td>–</td></tr></tbody></table></dd>
+<dt>Change of radius</dt><dd><span class="eq">Δ<var>R</var> = −<span class="eq-fr"><span><var>P</var><sub>L</sub>(1 + <var>ν</var>)</span><span>2π <var>E</var> <var>t</var> <span class="eq-fn">sin</span> <var>θ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>L</sub></span></th><td>Weight of the liquid</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Its own weight, held at the edge</h3>
+<dl class="eq-list">
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>γ</var> <var>R</var><sub>2</sub></span><span>1 + <span class="eq-fn">cos</span> <var>θ</var></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = −<var>γ</var> <var>R</var><sub>2</sub><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>1</span><span>1 + <span class="eq-fn">cos</span> <var>θ</var></span></span> − <span class="eq-fn">cos</span> <var>θ</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional stress, along the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Weight density of the material</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential stress, round the shell</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Change of radius</dt><dd><span class="eq">Δ<var>R</var> = −<span class="eq-fr"><span><var>γ</var> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span> <span class="eq-fn">sin</span> <var>θ</var></span><span><var>E</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>1 + <var>ν</var></span><span>1 + <span class="eq-fn">cos</span> <var>θ</var></span></span> − <span class="eq-fn">cos</span> <var>θ</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Weight density of the material</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Change of height</dt><dd><span class="eq">Δ<var>y</var> = <span class="eq-fr"><span><var>γ</var> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span></span><span><var>E</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fn">sin</span><sup>2</sup> <var>θ</var> + (1 + <var>ν</var>)<span class="eq-fn">ln</span> <span class="eq-fr"><span>2</span><span>1 + <span class="eq-fn">cos</span> <var>θ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>y</var></span></th><td>Change of the height or length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Weight density of the material</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Rotation of the meridian</dt><dd><span class="eq"><var>ψ</var> = −<span class="eq-fr"><span><var>γ</var> <var>R</var><sub>2</sub>(2 + <var>ν</var>)<span class="eq-fn">sin</span> <var>θ</var></span><span><var>E</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Weight density of the material</td><td>N/mm³</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Load along the shell only, a band of the sphere</h3>
+<dl class="eq-list">
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>P</var></span><span>2π <var>R</var><sub>2</sub> <var>t</var> <span class="eq-fn">sin</span><sup>2</sup> <var>θ</var></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = −<var>σ</var><sub>1</sub></span></span><span class="eq-note">Height <span class="eq"><var>y</var> = <var>R</var><sub>2</sub>(<span class="eq-fn">cos</span> <var>θ</var><sub>0</sub> − <span class="eq-fn">cos</span> <var>θ</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional stress, along the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Load in all, along the shell</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential stress, round the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Height of the point above the pole</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>0</sub></span></th><td>Angle of the lower edge of a band</td><td>°</td></tr></tbody></table></dd>
+<dt>Change of radius</dt><dd><span class="eq">Δ<var>R</var> = −<span class="eq-fr"><span><var>P</var>(1 + <var>ν</var>)</span><span>2π <var>E</var> <var>t</var> <span class="eq-fn">sin</span> <var>θ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Load in all, along the shell</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr></tbody></table></dd>
+<dt>Change of height</dt><dd><span class="eq">Δ<var>y</var> = <span class="eq-fr"><span><var>P</var>(1 + <var>ν</var>)</span><span>2π <var>E</var> <var>t</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fn">ln</span> <span class="eq-fn">tan</span> <span class="eq-fr"><span><var>θ</var></span><span>2</span></span> − <span class="eq-fn">ln</span> <span class="eq-fn">tan</span> <span class="eq-fr"><span><var>θ</var><sub>0</sub></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>y</var></span></th><td>Change of the height or length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Load in all, along the shell</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>0</sub></span></th><td>Angle of the lower edge of a band</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Load on the projected area, as snow</h3>
+<dl class="eq-list">
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>q</var> <var>R</var><sub>2</sub></span><span>2<var>t</var></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>q</var> <var>R</var><sub>2</sub> <span class="eq-fn">cos</span> 2<var>θ</var></span><span>2<var>t</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional stress, along the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential stress, round the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr></tbody></table></dd>
+<dt>Change of radius</dt><dd><span class="eq">Δ<var>R</var> = <span class="eq-fr"><span><var>q</var> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span> <span class="eq-fn">sin</span> <var>θ</var></span><span>2<var>E</var> <var>t</var></span></span>(<span class="eq-fn">cos</span> 2<var>θ</var> − <var>ν</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Change of height</dt><dd><span class="eq">Δ<var>y</var> = <span class="eq-fr"><span><var>q</var> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span></span><span>2<var>E</var> <var>t</var></span></span>(2(1 − <span class="eq-fn">cos</span><sup>3</sup> <var>θ</var>) + (1 + <var>ν</var>)(1 − <span class="eq-fn">cos</span> <var>θ</var>))</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>y</var></span></th><td>Change of the height or length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Rotation of the meridian</dt><dd><span class="eq"><var>ψ</var> = −<span class="eq-fr"><span><var>q</var> <var>R</var><sub>2</sub>(3 + <var>ν</var>)<span class="eq-fn">sin</span> <var>θ</var> <span class="eq-fn">cos</span> <var>θ</var></span><span><var>E</var> <var>t</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Mean radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the point from the axis</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Checks</h3>
+<dl class="eq-list">
+<dt>von Mises stress</dt><dd><span class="eq"><var>σ</var><sub>v</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>σ</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span> − <var>σ</var><sub>1</sub> <var>σ</var><sub>2</sub> + <var>σ</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span></span></span></span><span class="eq-note">At points along the meridian. The largest sets the safety factor.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>v</sub></span></th><td>von Mises stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional stress, along the shell</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential stress, round the shell</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety factor against yield</dt><dd><span class="eq"><var>S</var> = <span class="eq-fr"><span><var>σ</var><sub>y</sub></span><span><var>σ</var><sub>v,max</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Safety factor against yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Yield strength of the material</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>v,max</sub></span></th><td>Largest von Mises stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Mass of the shell</dt><dd><span class="eq"><var>m</var> = 10<sup>−9</sup> <var>A</var> <var>t</var> <var>ρ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the shell</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Surface area of the shell</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the material</td><td>kg/m³</td></tr></tbody></table></dd>
+<dt>Thin wall</dt><dd><span class="eq-say">The membrane formulas need <span class="eq"><var>R</var>/<var>t</var></span> ≥ 10. A smaller ratio is marked.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same shell and load. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="thin-cylinder.html">Thin Cylinder</a><span class="text-body-secondary">Pressure vessels, pipes and tank shells.</span></li><li><a href="thin-cone-and-hopper.html">Thin Cone and Hopper</a><span class="text-body-secondary">Hoppers, conical bottoms, reducers and roofs.</span></li><li><a href="rotating-ring-and-cylinder.html">Rotating Ring and Cylinder</a><span class="text-body-secondary">Drums, rims and bowls spinning about their axis.</span></li><li><a href="thick-walled-sphere.html">Thick-Walled Sphere</a><span class="text-body-secondary">When the wall is thick, the stress changes through it.</span></li><li><a href="shell-head.html">Shell Head</a><span class="text-body-secondary">Bending where a shell is closed by a flat plate or a spherical head.</span></li><li><a href="shells-joined-together.html">Shells Joined Together</a><span class="text-body-secondary">Bending where cylinders, cones and spheres meet.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#thin-sphere-and-dome" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="shells-engine.js?v=88a6b61527"></script>
+<script src="shells-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+var PART = 'press', PSHAPE = 'sphere', PSLUG = 'thin-sphere-and-dome';
+document.addEventListener('DOMContentLoaded', function () {
+/* Thin Shells. The calculation is in shells-engine.js (any consistent units; here mm, N, MPa), the drawing in
+   shells-draw.js, the charts in ballistics-draw.js; this script reads the settings, shows the results in the reader's units
+   and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.SHELLS, DR = window.SHDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    /* four pages share this script: a cylinder, a cone and a sphere under pressure and other loads, each on its own page,
+       and any of the three spinning about its axis */
+    var SPIN = typeof PART === 'string' && PART === 'spin', FIX = !SPIN && typeof PSHAPE === 'string' ? PSHAPE : null;
+    var SLUG = typeof PSLUG === 'string' ? PSLUG : SPIN ? 'rotating-ring-and-cylinder' : 'thin-cylinders';
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.thinshell.v1' + (SPIN ? '.spin' : FIX ? '.' + FIX : ''), NB = ' ', PI = Math.PI, G = 9.80665, D2R = PI / 180;
+    function only(list) { return list.filter(function (c) { return (c.id === 'spin') === SPIN; }); }
+    var SHAPES = ['cyl', 'cone', 'sphere'], CASES = { cyl: only(E.THIN.cyl), cone: only(E.THIN.cone), sphere: only(E.THIN.sphere) };
+    var DEF = { u: 'si', shape: FIX || 'cyl', c: { cyl: SPIN ? 0 : 2, cone: 0, sphere: 0 }, t: 10, cyl: { R: 500, L: 2000 }, cone: { R: 500, a: 30, r: 100 }, sphere: { R2: 1000, th: 90, th0: 20 },
+        q: 1, P: 200000, n: 1500, rhoL: 1000, d: 600, mat: 0, own: false, E: 210000, nu: 0.3, Sy: 235, rho: 7850, SF: 1.5 };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si'; s.shape = FIX || (SHAPES.indexOf(s.shape) >= 0 ? s.shape : 'cyl');
+        var c = s.c && typeof s.c === 'object' ? s.c : {};
+        s.c = { cyl: inR(c.cyl, 0, CASES.cyl.length - 1, DEF.c.cyl) | 0, cone: inR(c.cone, 0, CASES.cone.length - 1, 0) | 0, sphere: inR(c.sphere, 0, CASES.sphere.length - 1, 0) | 0 };
+        s.t = inR(s.t, 1e-4, 1e5, 10);
+        var y = s.cyl && typeof s.cyl === 'object' ? s.cyl : {}, k = s.cone && typeof s.cone === 'object' ? s.cone : {}, p = s.sphere && typeof s.sphere === 'object' ? s.sphere : {};
+        s.cyl = { R: inR(y.R, 1e-3, 1e7, 500), L: inR(y.L, 1e-3, 1e8, 2000) };
+        s.cone = { R: inR(k.R, 1e-3, 1e7, 500), a: inR(k.a, 0.5, 89.5, 30), r: inR(k.r, 0, 1e7, 100) }; s.cone.r = Math.min(s.cone.r, s.cone.R * 0.99);
+        s.sphere = { R2: inR(p.R2, 1e-3, 1e7, 1000), th: inR(p.th, 1, 179, 90), th0: inR(p.th0, 0.1, 178, 20) }; s.sphere.th0 = Math.min(s.sphere.th0, s.sphere.th - 0.5);
+        s.q = inR(s.q, -1e5, 1e5, 1); s.P = inR(s.P, -1e12, 1e12, 200000); s.n = inR(s.n, 0, 1e6, 1500); s.rhoL = inR(s.rhoL, 1, 1e5, 1000); s.d = inR(s.d, 0, 1e8, 600);
+        s.mat = inR(s.mat, 0, E.MATS.length - 1, 0) | 0; s.own = s.own === true;
+        var m = E.MATS[s.mat];
+        s.E = s.own ? inR(s.E, 1, 1e7, m[2]) : m[2]; s.nu = s.own ? inR(s.nu, 0, 0.5, m[5]) : m[5]; s.Sy = s.own ? inR(s.Sy, 0.01, 1e5, m[4]) : m[4]; s.rho = s.own ? inR(s.rho, 1, 1e5, m[1]) : m[1];
+        s.SF = inR(s.SF, 0.1, 100, 1.5);
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+    function cs() { return S.c[S.shape]; }
+    function cid() { return CASES[S.shape][cs()].id; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(9, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function sigz(x, n) { var t = sig(x, n); return t.indexOf('.') >= 0 && !/e/.test(t) ? t.replace(/\.?0+$/, '') : t; }
+    function show(kind, v, n) { return sigz(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function echo(kind, v) { return nzn(C.fromSI(kind, v), imp() ? 4 : 2) + NB + C.unit(kind); }
+    function stTxt(v) { return show('stress', v, 4); }
+    function lenTxt(v) { return show('len', v, 4); }
+    function dispTxt(v) { return show('len', v, 3); }
+    function spd(x) { return fin(x) ? sigz(x, 4) + NB + 'rpm' : '–'; }
+    function sfTxt(x) { return fin(x) ? num(x, x < 10 ? 2 : 1) : '–'; }
+
+    /* ── Inputs ── */
+    var queued = false, R = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind) { var el = $(id); if (!el || document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(kind ? C.fromSI(kind, v) : v, d); }
+    function row(id, label, hint, unitKind, unitText) {
+        return '<div class="calc-row"><label for="' + id + '">' + esc(label) + (hint ? '<span class="calc-hint">' + esc(hint) + '</span>' : '') + '</label><div class="input-group"><input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal">'
+            + (unitKind || unitText ? '<span class="input-group-text">' + esc(unitKind ? C.unit(unitKind) : unitText) + '</span>' : '') + '</div></div>';
+    }
+    var LD = imp() ? 4 : 1;
+    function buildGeo() {
+        LD = imp() ? 4 : 1;
+        var h = '', g = S[S.shape], id = cid();
+        if (S.shape === 'cyl') {
+            h = row('gR', 'Mean radius, R', 'To the middle of the wall', 'len') + row('gL', 'Length, L', id === 'linear' ? 'The pressure rises from nothing at the free top end to q at the bottom' : id === 'weight' ? 'It hangs from its top edge. The bottom is free' : '', 'len');
+        } else if (S.shape === 'cone') {
+            h = row('gR', 'Mean radius at the edge, R', 'The wide end. The apex points down', 'len') + row('gA', 'Half angle of the cone, α', 'From the axis to the wall', null, '°')
+                + (id === 'edge' ? row('gr', 'Radius at the small end, r', 'The cone is cut off there. The load runs along the wall between the ends', 'len') : '');
+        } else {
+            h = row('gR2', 'Mean radius of the sphere, R2', '', 'len') + row('gTh', 'Angle from the axis to the edge, θ', '90° for a hemisphere. The bowl hangs from its edge', null, '°')
+                + (id === 'edge' ? row('gTh0', 'Angle to the inner edge, θ0', 'A band of the sphere from θ0 to θ. The load runs along the wall', null, '°') : '');
+        }
+        $('geoRows').innerHTML = h;
+        if ($('gR')) { setVal('gR', g.R, LD, 'len'); bindNum($('gR'), 1e-3, 1e7, function (v) { S[S.shape].R = v; }, 'len'); }
+        if ($('gL')) { setVal('gL', g.L, LD, 'len'); bindNum($('gL'), 1e-3, 1e8, function (v) { S.cyl.L = v; }, 'len'); }
+        if ($('gA')) { setVal('gA', g.a, 2); bindNum($('gA'), 0.5, 89.5, function (v) { S.cone.a = v; }); }
+        if ($('gr')) { setVal('gr', g.r, LD, 'len'); bindNum($('gr'), 1e-3, 1e7, function (v) { S.cone.r = v; }, 'len'); }
+        if ($('gR2')) { setVal('gR2', g.R2, LD, 'len'); bindNum($('gR2'), 1e-3, 1e7, function (v) { S.sphere.R2 = v; }, 'len'); }
+        if ($('gTh')) { setVal('gTh', g.th, 2); bindNum($('gTh'), 1, 179, function (v) { S.sphere.th = v; }); }
+        if ($('gTh0')) { setVal('gTh0', g.th0, 2); bindNum($('gTh0'), 0.1, 178, function (v) { S.sphere.th0 = v; }); }
+        var l = '';
+        if (id === 'axial') { l = row('lP', 'Axial load in all, P', 'Pulling the cylinder along its axis. Below zero it pushes', 'force'); }
+        else if (id === 'radial' || id === 'capped' || id === 'pressure') { l = row('lQ', 'Pressure, q', 'Internal. Below zero for external pressure', 'press'); }
+        else if (id === 'linear') { l = row('lQ', 'Pressure at the bottom, q', 'It falls in a straight line to nothing at the top', 'press'); }
+        else if (id === 'snow') { l = row('lQ', 'Load on the projected area, w', 'Per area seen from above, as snow or a granular fill', 'press'); }
+        else if (id === 'edge') { l = row('lP', 'Load along the wall in all, P', 'Spread round the edge and carried along the meridian', 'force'); }
+        else if (id === 'spin') { l = row('lN', 'Speed, n', '', null, 'rpm'); }
+        else if (id === 'liquid') { l = row('lD', 'Depth of the liquid, d', 'From the bottom up', 'len') + row('lRho', 'Density of the liquid', 'Water about 1000 kg/m³', 'dens'); }
+        else if (id === 'weight') { l = '<div class="calc-row"><span class="calc-label">Load</span><span class="small text-body-secondary">Its own weight, from the density of the material below.</span></div>'; }
+        $('loadRows').innerHTML = l;
+        if ($('lP')) { setVal('lP', S.P, imp() ? 1 : 0, 'force'); bindNum($('lP'), -1e12, 1e12, function (v) { S.P = v; }, 'force'); }
+        if ($('lQ')) { setVal('lQ', S.q, imp() ? 2 : 4, 'press'); bindNum($('lQ'), -1e5, 1e5, function (v) { S.q = v; }, 'press'); }
+        if ($('lN')) { setVal('lN', S.n, 1); bindNum($('lN'), 0, 1e6, function (v) { S.n = v; }); }
+        if ($('lD')) { setVal('lD', S.d, LD, 'len'); bindNum($('lD'), 0, 1e8, function (v) { S.d = v; }, 'len'); }
+        if ($('lRho')) { setVal('lRho', S.rhoL, imp() ? 2 : 0, 'dens'); bindNum($('lRho'), 1, 1e5, function (v) { S.rhoL = v; }, 'dens'); }
+    }
+    function fillCases() {
+        $('inCase').innerHTML = CASES[S.shape].map(function (c, i) { return '<option value="' + i + '">' + esc(c.name) + '</option>'; }).join('');
+        $('inCase').value = String(cs());
+    }
+    function fillMat() {
+        $('inMat').innerHTML = E.MATS.map(function (m, i) { return '<option value="' + i + '">' + esc(m[0] + ', yield ' + C.show('stress', m[4], imp() ? 1 : 0)) + '</option>'; }).join('');
+        $('inMat').value = String(S.mat);
+        setVal('inE', S.E, imp() ? 1 : 0, 'stress'); setVal('inNu', S.nu, 3); setVal('inSy', S.Sy, imp() ? 3 : 1, 'stress'); setVal('inRho', S.rho, imp() ? 2 : 0, 'dens');
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        if ($('shCyl')) { $('shCyl').checked = S.shape === 'cyl'; $('shCone').checked = S.shape === 'cone'; $('shSph').checked = S.shape === 'sphere'; }
+        fillCases(); setVal('inT', S.t, imp() ? 4 : 2, 'len'); buildGeo(); fillMat(); setVal('inSF', S.SF, 2);
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    if ($('shCyl')) radio(['shCyl', 'shCone', 'shSph'], function (id) { S.shape = id === 'shCone' ? 'cone' : id === 'shSph' ? 'sphere' : 'cyl'; fillCases(); buildGeo(); });
+    $('inCase').addEventListener('change', function () { S.c[S.shape] = +this.value; buildGeo(); changed(); });
+    bindNum($('inT'), 1e-4, 1e5, function (v) { S.t = v; }, 'len');
+    $('inMat').addEventListener('change', function () { S.mat = +this.value; S.own = false; var m = E.MATS[S.mat]; S.E = m[2]; S.nu = m[5]; S.Sy = m[4]; S.rho = m[1]; fillMat(); changed(); });
+    bindNum($('inE'), 1, 1e7, function (v) { S.E = v; S.own = true; }, 'stress');
+    bindNum($('inNu'), 0, 0.5, function (v) { S.nu = v; S.own = true; });
+    bindNum($('inSy'), 0.01, 1e5, function (v) { S.Sy = v; S.own = true; }, 'stress');
+    bindNum($('inRho'), 1, 1e5, function (v) { S.rho = v; S.own = true; }, 'dens');
+    bindNum($('inSF'), 0.1, 100, function (v) { S.SF = v; });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
+    if (SPIN) { $('inCase').closest('.calc-row').hidden = true; }
+    C.shareButtons(shareLink);
+
+    /* ── The calculation: the shell at points along its meridian, from the bottom (pole or apex) to the edge ── */
+    function solve() {
+        var c = E.THIN[S.shape].indexOf(CASES[S.shape][cs()]), id = cid(), N = 80, g = S[S.shape], base = { t: S.t, E: S.E, nu: S.nu, q: S.q, g: S.rho * G * 1e-9, m: S.rho * 1e-12, w: S.n * PI / 30, gL: S.rhoL * G * 1e-9, d: S.d, P: S.P };
+        var pts = [], k, o, z, r, I;
+        for (k = 0; k <= N; k++) {
+            if (S.shape === 'cyl') {
+                z = g.L * k / N; r = g.R;
+                I = Object.assign({}, base, { R: g.R, l: g.L, y: id === 'linear' ? g.L - z : id === 'weight' ? z : g.L, p: S.P / (2 * PI * g.R) });
+                o = E.thinCyl(c, I);
+            } else if (S.shape === 'cone') {
+                var a = g.a * D2R, r0 = id === 'edge' ? g.r : g.R / N * 0.5;
+                r = r0 + (g.R - r0) * k / N; z = (r - (id === 'edge' ? g.r : 0)) / Math.tan(a);    /* a truncated cone measured from its lower edge */
+                I = Object.assign({}, base, { R: r, y: z, a: a, r: id === 'edge' ? g.r : 0 });
+                o = E.thinCone(c, I);
+            } else {
+                var th0 = id === 'edge' ? g.th0 * D2R : g.th * D2R / N * 0.5, th = th0 + (g.th * D2R - th0) * k / N;
+                I = Object.assign({}, base, { R2: g.R2, th: th, th0: id === 'edge' ? g.th0 * D2R : 0 });
+                o = E.thinSphere(c, I); r = o.R; z = g.R2 * ((id === 'edge' ? Math.cos(g.th0 * D2R) : 1) - Math.cos(th));   /* a band measured from its lower edge */
+            }
+            o.r = r; o.z = z; o.vm = Math.sqrt(o.s1 * o.s1 - o.s1 * o.s2 + o.s2 * o.s2);
+            pts.push(o);
+        }
+        /* the change of length of a cylinder under a pressure rising from its free end: the whole length, not the free end alone */
+        if (S.shape === 'cyl' && id === 'linear') { pts[N].dy = E.thinCyl(c, Object.assign({}, base, { R: g.R, l: g.L, y: g.L, p: S.P / (2 * PI * g.R) })).dy; }
+        var top = pts[N], worst = pts.reduce(function (a, b) { return b.vm > a.vm ? b : a; }, pts[0]);
+        var big1 = pts.reduce(function (a, b) { return Math.abs(b.s1) > Math.abs(a.s1) ? b : a; }, pts[0]), big2 = pts.reduce(function (a, b) { return Math.abs(b.s2) > Math.abs(a.s2) ? b : a; }, pts[0]);
+        var radius = S.shape === 'cyl' ? g.R : S.shape === 'cone' ? g.R : g.R2, Rt = radius / S.t;
+        return { pts: pts, top: top, worst: worst, big1: big1, big2: big2, SF: worst.vm > 0 ? S.Sy / worst.vm : Infinity, mass: top.area * S.t * S.rho * 1e-9, Rt: Rt, height: top.z };
+    }
+
+    /* ── Results ── */
+    function where(o, key) {
+        if (key) { var v = R.pts.map(function (p) { return p[key]; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v); if (hi - lo <= 1e-9 * Math.max(Math.abs(hi), Math.abs(lo), 1e-30)) { return 'The same all along'; } }
+        return 'At ' + lenTxt(o.z) + (cid() === 'edge' ? ' from the lower edge' : ' from the bottom');
+    }
+    function checks() {
+        var L = [{ n: 'Thin wall, radius at least 10 × thickness', v: num(R.Rt, 1), l: 'At least 10', ok: R.Rt >= 10 },
+            { n: 'Safety factor against yield, von Mises', v: sfTxt(R.SF), l: 'At least ' + nzn(S.SF, 2), ok: R.SF >= S.SF }];
+        return L;
+    }
+    function plate(list) {
+        var ok = list.every(function (x) { return x.ok; });
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        var g = S[S.shape], nm = { cyl: 'Cylinder', cone: 'Cone', sphere: S.sphere.th === 90 ? 'Hemisphere' : 'Sphere' }[S.shape];
+        $('placeName').textContent = nm + (S.shape === 'cyl' ? ' R ' + lenTxt(g.R) : S.shape === 'cone' ? ' R ' + lenTxt(g.R) + ', α ' + nzn(g.a, 2) + '°' : ' R2 ' + lenTxt(g.R2)) + ' × t ' + lenTxt(S.t);
+        $('placeSub').textContent = CASES[S.shape][cs()].name + ' · ' + E.MATS[S.mat][0].replace(/,.*$/, '') + (S.own ? ', own values' : '');
+        var F = [
+            ['Meridional stress σ1, largest', stTxt(R.big1.s1), where(R.big1, 's1'), null],
+            ['Circumferential stress σ2, largest', stTxt(R.big2.s2), where(R.big2, 's2'), null],
+            ['von Mises stress, largest', stTxt(R.worst.vm), where(R.worst, 'vm'), null],
+            ['Safety factor against yield', sfTxt(R.SF), 'Yield ' + echo('stress', S.Sy) + ', wanted ' + nzn(S.SF, 2), R.SF >= S.SF],
+            ['Change of radius at the edge', dispTxt(R.top.dR), 'Edge rotation ' + sig(R.top.psi * 180 / PI, 3) + '°', null],
+            SPIN ? ['Highest speed for the safety factor required', spd(S.n * Math.sqrt(R.SF / S.SF)), 'It yields at ' + spd(S.n * Math.sqrt(R.SF)), R.SF >= S.SF]
+                : ['Mass of the shell', C.show('mass', R.mass, 2), 'R ÷ t ' + num(R.Rt, 1), R.Rt >= 10 ? null : false]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('shNote').textContent = (ok ? 'The shell passes: ' : 'The shell fails: ') + 'the von Mises stress reaches ' + stTxt(R.worst.vm) + ' ' + where(R.worst, 'vm').toLowerCase() + ', a safety factor of ' + sfTxt(R.SF) + ' against yield.'
+            + (R.Rt < 10 ? ' The wall is thick for its radius, so the thin-shell formulas lose accuracy. Use the thick-walled page.' : '');
+        $('barPlace').textContent = nm; $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · σ1 ' + stTxt(R.big1.s1) + ' · σ2 ' + stTxt(R.big2.s2) + ' · safety factor ' + sfTxt(R.SF);
+        $('calcBar').hidden = false;
+    }
+    function tables(list) {
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + list.map(function (x) {
+            return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') + '</tbody>';
+        var rows = [], t = R.top, id = cid();
+        function hd(x) { rows.push({ head: x }); }
+        function rw(a, b, n) { rows.push([a, b, n || '']); }
+        hd('At the edge');
+        rw('Meridional stress, σ1', stTxt(t.s1), 'Along the meridian');
+        rw('Circumferential stress, σ2', stTxt(t.s2), 'Round the shell');
+        rw('Change of radius, ΔR', dispTxt(t.dR), 'R (σ2 − ν σ1) ÷ E. Above zero it grows');
+        rw('Change of height, Δy', dispTxt(t.dy), S.shape === 'cyl' ? 'Over the length' : id === 'edge' ? 'Of the top edge, from the lower edge' : 'Of the edge, from the bottom');
+        rw('Rotation of the meridian, ψ', sig(t.psi * 180 / PI, 4) + '°', sig(t.psi, 4) + ' rad');
+        if (t.dR2 !== undefined) { rw('Change of the sphere radius, ΔR2', dispTxt(t.dR2), ''); }
+        hd('Along the shell');
+        rw('Largest meridional stress', stTxt(R.big1.s1), where(R.big1, 's1'));
+        rw('Largest circumferential stress', stTxt(R.big2.s2), where(R.big2, 's2'));
+        if (t.s1max !== undefined) { rw('Largest stresses below the liquid surface', stTxt(t.s1max) + ', ' + stTxt(t.s2max), 'σ1 and σ2'); }
+        rw('Largest von Mises stress', stTxt(R.worst.vm), where(R.worst, 'vm') + '. Safety factor ' + sfTxt(R.SF));
+        if (SPIN) {
+            hd('Speed');
+            rw('Speed', spd(S.n), 'Angular speed ' + sigz(S.n * PI / 30, 4) + ' rad/s');
+            rw('Rim speed at the largest radius', show('speed', S.n * PI / 30 * Math.max.apply(null, R.pts.map(function (o) { return o.r; })) / 1000, 4), '');
+            rw('Speed at which it yields', spd(S.n * Math.sqrt(R.SF)), 'The stresses grow with the square of the speed');
+            rw('Highest speed for the safety factor required', spd(S.n * Math.sqrt(R.SF / S.SF)), 'Safety factor ' + nzn(S.SF, 2) + ' against yield');
+        }
+        hd('Shell');
+        rw(id === 'edge' ? 'Height between the edges' : 'Height from the bottom to the edge', lenTxt(R.height), id === 'edge' ? '' : S.shape === 'cone' ? 'Apex at the bottom' : S.shape === 'sphere' ? 'Pole at the bottom' : '');
+        rw('Surface area', show('area', R.top.area, 4), 'Mass ' + C.show('mass', R.mass, 2));
+        if (t.PL !== undefined) { rw('Weight of the liquid', show('force', t.PL, 4), ''); }
+        rw('Radius to thickness', num(R.Rt, 1), 'Thin shell formulas hold from about 10');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+        void id;
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function SHAPE_NAME() { return S.shape === 'cyl' ? 'cylinder' : S.shape === 'cone' ? 'cone' : 'spherical shell'; }
+    function figures() {
+        var box = $('shFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        var pts = R.pts, mer = pts.map(function (o) { return [o.r, o.z]; }), dmax = Math.max.apply(null, pts.map(function (o) { return Math.abs(o.dR); })), rmax = Math.max.apply(null, mer.map(function (p) { return p[0]; }));
+        var k = dmax > 0 ? 0.08 * rmax / dmax : 0, def = k ? pts.map(function (o) { return [o.r + k * o.dR, o.z]; }) : null, id = cid(), g = S[S.shape];
+        if (S.shape === 'cone' && id !== 'edge') { mer.unshift([0, 0]); if (def) { def.unshift([0, 0]); } }
+        if (S.shape === 'sphere' && id !== 'edge') { mer.unshift([0, 0]); if (def) { def.unshift([0, 0]); } }
+        var sc = Math.min((Math.min(Wf, 560) - 200) / (2 * rmax), 220 / Math.max(R.height, rmax * 0.2));
+        /* the shell as it looks: in three dimensions and from above */
+        var vparts = [{ mer: mer, t: S.t }], wv = Math.min(Wf, 520), rtop = 0;
+        mer.forEach(function (p) { rtop = Math.max(rtop, p[0]); });
+        $('view3d').innerHTML = DR.solid({ W: wv, H: 260, elev: 25, parts: vparts }) + '';
+        $('viewTop').innerHTML = DR.solid({ W: wv, H: 260, elev: 90, parts: vparts, dims: { D: 'Ø ' + lenTxt(2 * rtop + S.t) } }) + '';
+        $('shFig').innerHTML = DR.thin({ W: Math.min(Wf, 560), H: 300, shape: S.shape, load: id, mer: mer, def: def, tpx: S.t * sc, liquid: id === 'liquid' ? S.d : 0, band: id === 'edge',
+            supportTop: id === 'weight' || id === 'liquid' || id === 'snow' || (id === 'edge' && S.shape !== 'cyl'),
+            lab: { R: 'R ' + lenTxt(S.shape === 'sphere' ? R.top.r : g.R), H: lenTxt(R.height), t: 't ' + lenTxt(S.t), a: S.shape === 'cone' ? 'α ' + nzn(g.a, 2) + '°' : S.shape === 'sphere' ? 'R2 ' + lenTxt(g.R2) : '', d: id === 'liquid' ? 'd ' + lenTxt(S.d) : '' } })
+            + '';
+        var lu = C.unit('len'), su = C.unit('stress');
+        function ser(fn) { return pts.map(function (o) { return [C.fromSI('len', o.z), fn(o)]; }); }
+        $('stFig').innerHTML = CH.chart({ W: Math.min(Wf, 560), H: 280, series: [{ pts: ser(function (o) { return C.fromSI('stress', o.s1); }), cls: 'bl-curveB' }, { pts: ser(function (o) { return C.fromSI('stress', o.s2); }), cls: 'pl-curve' }],
+            name: 'Membrane stresses', unit: su, xName: 'Height from the bottom (' + lu + ')', xmin: C.fromSI('len', pts[0].z), xmax: C.fromSI('len', R.height) })
+            + legend([['bl-ln-b', 'Meridional σ1'], ['', 'Circumferential σ2']]);
+    }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), pts = R.pts, lu = C.unit('len');
+        function ser(fn) { return pts.map(function (o) { return [C.fromSI('len', o.z), fn(o)]; }); }
+        var x0 = C.fromSI('len', pts[0].z), x1 = C.fromSI('len', R.height);
+        var list = [
+            [{ series: [{ pts: ser(function (o) { return C.fromSI('len', o.dR); }), cls: 'pl-curve' }], name: 'Change of radius', unit: lu, xName: 'Height from the bottom (' + lu + ')', xmin: x0, xmax: x1 }, null],
+            [{ series: [{ pts: ser(function (o) { return C.fromSI('stress', o.vm); }), cls: 'pl-curve' }], name: 'von Mises stress', unit: C.unit('stress'), xName: 'Height from the bottom (' + lu + ')', xmin: x0, xmax: x1,
+                hline: { v: C.fromSI('stress', S.Sy / S.SF), label: 'Yield ÷ ' + nzn(S.SF, 2) } }, null]];
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x) { x[0].W = W2; x[0].H = 230; return '<figure class="mb-0">' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + '</figure>'; }).join('');
+    }
+    function render() {
+        R = solve();
+        if (!fin(R.worst.vm) || !fin(R.top.dR)) { $('status').textContent = 'Check the sizes'; $('status').className = 'badge text-bg-danger'; $('shNote').textContent = 'These sizes give no result.'; return; }
+        var list = checks();
+        $('geoOut').textContent = 'Height ' + lenTxt(R.height) + ' · radius at the edge ' + lenTxt(R.top.r) + ' · R ÷ t ' + num(R.Rt, 1) + ' · area ' + show('area', R.top.area, 4);
+        plate(list); tables(list); figures(); charts();
+    }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

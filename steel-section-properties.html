@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel Section Properties Calculator – Calculate Twice</title>
+    <meta name="description" content="Area, mass, second moments, section moduli and radii of gyration of AISC, DIN, Euronorm, AS/NZS 3679 and GB/T steel sections.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/steel-section-properties.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Steel Section Properties Calculator – Calculate Twice">
+    <meta property="og:description" content="Area, mass, second moments, section moduli and radii of gyration of AISC, DIN, Euronorm, AS/NZS 3679 and GB/T steel sections.">
+    <meta property="og:url" content="https://www.calculatetwice.com/steel-section-properties.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Steel Section Properties Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Area, mass, second moments, section moduli and radii of gyration of AISC, DIN, Euronorm, AS/NZS 3679 and GB/T steel sections.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/steel-section-properties.html#app", "name": "Steel Section Properties", "url": "https://www.calculatetwice.com/steel-section-properties.html", "description": "Area, mass, second moments, section moduli and radii of gyration of AISC, DIN, Euronorm, AS/NZS 3679 and GB/T steel sections.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Steel Section Properties", "item": "https://www.calculatetwice.com/steel-section-properties.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#steel-section-properties">Steel Section Properties</a>
+        <a href="#section">Section</a>
+        <a href="#finder">Find the Lightest</a>
+        <a href="#results">Results</a>
+        <a href="#sizes">All Sizes</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="steel-section-properties">
+        <h1 class="mb-3">Steel Section Properties</h1>
+        <p>Look up the properties of standard hot-rolled steel sections: American, European, Australian and Chinese beams, columns, channels, angles and tees. See the area, mass, second moments of area, section moduli and radii of gyration about both axes, find the lightest section that meets a value you need, and compare every size in the family.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The section tables did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Steel section</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#section" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <p class="small text-body-secondary mb-1 d-print-none">Point to a dot on the chart for its size. Click it to show that size.</p>
+            <div class="bm-figs">
+                <figure class="mb-0" id="secFig"></figure>
+                <figure class="mb-0" id="famFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="section">
+        <h2 class="border-top pt-4 mt-5">Section</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inFam">Family<span class="calc-hint">The standard each table follows is given with it</span></label>
+            <select class="form-select" id="inFam"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inSize">Size</label>
+            <select class="form-select" id="inSize"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Step through the sizes</span>
+            <div class="d-grid gap-2 cm-grid">
+                <button type="button" class="btn btn-outline-secondary" id="prevBtn">Smaller</button>
+                <button type="button" class="btn btn-outline-secondary" id="nextBtn">Larger</button>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="logLabel">Chart scales<span class="calc-hint">Logarithmic scales spread the small sizes out, and turn each series into a nearly straight line</span></span>
+            <div class="btn-group" role="group" aria-labelledby="logLabel">
+                <input type="radio" class="btn-check" name="logsc" id="inLin" autocomplete="off"><label class="btn btn-outline-secondary" for="inLin">Linear</label>
+                <input type="radio" class="btn-check" name="logsc" id="inLog" autocomplete="off"><label class="btn btn-outline-secondary" for="inLog">Logarithmic</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="finder">
+        <h2 class="border-top pt-4 mt-5">Find the Lightest</h2>
+        <p>Give a property you need, and see the lightest section of each family that has at least that much.</p>
+        <div class="calc-row">
+            <label for="inFq">Property needed</label>
+            <select class="form-select" id="inFq"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inFv">At least<span class="calc-hint" id="fvHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inFv" min="0" step="any" inputmode="decimal"><span class="input-group-text" id="fvUnit"></span></div>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="findTable"></table></div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table></div>
+    </section>
+
+    <section id="sizes">
+        <h2 class="border-top pt-4 mt-5">All Sizes</h2>
+        <p class="small text-body-secondary" id="sizesNote"></p>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="sizeTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The area A and the second moments of area I and section moduli W about the strong axis x and the weak axis y come from the tables of each standard. American tables call the section modulus S and the radius of gyration r.</li>
+            <li>The radius of gyration is i = √(I ÷ A). A column buckles about the axis with the minimum radius of gyration, so that is the one its slenderness is worked out from.</li>
+            <li>An angle bends and buckles most easily about an inclined axis, not about the axes parallel to its legs. Its minimum second moment of area, marked ≈, is worked out from the shape of the section without its root and toe radii and scaled to the tabled values, so it is close but not exact. An equal angle has the same values about both legs.</li>
+            <li>The mass per length is the area times 7850 kg/m³, the density of structural steel. The height and width of the rolled sections, marked ≈, are worked back from the tabled area and moments, as the tables give no sizes.</li>
+            <li>The section moduli are for the outer fibre. For a channel, a tee or an angle, whose centroid is off the middle, the tables give the smaller modulus, to the fibre furthest from the axis.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>W, S and C shapes and angles from the ANSI/AISC tables of hot-rolled shapes, converted to millimetres.</li>
+            <li>I sections from DIN 1025-1, IPE beams from Euronorm 19-57, HEA and HEB beams from DIN 1025-3 and DIN 1025-2, U channels from DIN 1026, angles from DIN 1028 and DIN 1029 and tees from DIN 1024.</li>
+            <li>Universal beams (UB) and columns (UC), taper flange beams (TFB), universal bearing piles (UBP), parallel flange channels (PFC) and equal (EA) and unequal (UA) angles from AS/NZS 3679.1, and welded beams (WB) and columns (WC) from AS/NZS 3679.2. I-beams, channels and equal and unequal angles from GB/T 706, and HW, HM and HN H sections from GB/T 11263. Their properties are worked out here from the standard dimensions, with the root radii, the toe radii and the flange slopes (1 in 6 for the GB I-beams, 1 in 10 for the GB channels, 8° for the taper flange beams). The welded sections are worked out without their fillet welds, as in the published tables. They agree with the published tables to within about half a percent. Check the values against the current standard or the maker's table for final work.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. The area and moments come from the tables of the standard.</p>
+<h3 class="h6 mt-4">Section</h3>
+<dl class="eq-list">
+<dt>Mass per length</dt><dd><span class="eq"><var>m</var> = 10<sup>−6</sup><var>A</var> <var>ρ</var></span><span class="eq-note"><span class="eq"><var>ρ</var></span> = 7850 kg/m³</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass per length</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of steel</td><td>kg/m³</td></tr></tbody></table></dd>
+<dt>Radii of gyration</dt><dd><span class="eq"><span class="eq-one"><var>i</var><sub>x</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>I</var><sub>x</sub></span><span><var>A</var></span></span></span></span></span><span class="eq-one"><var>i</var><sub>y</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>I</var><sub>y</sub></span><span><var>A</var></span></span></span></span></span><span class="eq-one"><var>i</var><sub>min</sub> = <span class="eq-fn">min</span>(<var>i</var><sub>x</sub>, <var>i</var><sub>y</sub>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>i</var><sub>x</sub></span></th><td>Radius of gyration about x</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>x</sub></span></th><td>Second moment about the strong axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>y</sub></span></th><td>Radius of gyration about y</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>y</sub></span></th><td>Second moment about the weak axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>min</sub></span></th><td>Least radius of gyration</td><td>mm</td></tr></tbody></table></dd>
+<dt>Angles, inclined axis</dt><dd><span class="eq"><span class="eq-one"><var>I</var><sub>v</sub> = <var>I</var><sub>min,s</sub><span class="eq-fr"><span><var>I</var><sub>x</sub> + <var>I</var><sub>y</sub></span><span><var>I</var><sub>x,s</sub> + <var>I</var><sub>y,s</sub></span></span></span><span class="eq-one"><var>i</var><sub>v</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>I</var><sub>v</sub></span><span><var>A</var></span></span></span></span></span></span><span class="eq-note"><span class="eq"><var>I</var><sub>min,s</sub></span>, <span class="eq"><var>I</var><sub>x,s</sub></span>, <span class="eq"><var>I</var><sub>y,s</sub></span> of the drawn outline, scaled to the tabled values</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var><sub>v</sub></span></th><td>Least second moment, inclined axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>min,s</sub></span></th><td>Least second moment of the outline</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>x</sub></span></th><td>Second moment about the strong axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>y</sub></span></th><td>Second moment about the weak axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>x,s</sub></span></th><td>Second moment of the outline about x</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>y,s</sub></span></th><td>Second moment of the outline about y</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>v</sub></span></th><td>Least radius of gyration, inclined axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area</td><td>mm²</td></tr></tbody></table></dd>
+<dt>Moments of the outline</dt><dd><span class="eq"><span class="eq-one"><var>I</var><sub>xx</sub> = <span class="eq-fr"><span>1</span><span>12</span></span>Σ(<var>y</var><span class="eq-ss"><sup>2</sup><sub>k</sub></span> + <var>y</var><sub>k</sub> <var>y</var><sub>k+1</sub> + <var>y</var><span class="eq-ss"><sup>2</sup><sub>k+1</sub></span>)<var>c</var><sub>k</sub></span><span class="eq-one"><var>c</var><sub>k</sub> = <var>x</var><sub>k</sub> <var>y</var><sub>k+1</sub> − <var>x</var><sub>k+1</sub><var>y</var><sub>k</sub></span></span><span class="eq-note">And <span class="eq"><var>I</var><sub>yy</sub></span> and <span class="eq"><var>I</var><sub>xy</sub></span> alike, moved to the centroid</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var><sub>xx</sub></span></th><td>Second moment of the outline about the origin</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>y</var><sub>k</sub></span></th><td>Corner <span class="eq"><var>k</var></span> of the outline, up</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>y</var><sub>k+1</sub></span></th><td>Next corner, up</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>k</sub></span></th><td>Cross product of corners <span class="eq"><var>k</var></span> and <span class="eq"><var>k</var> + 1</span></td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>k</sub></span></th><td>Corner <span class="eq"><var>k</var></span> of the outline, across</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>k+1</sub></span></th><td>Next corner, across</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>yy</sub></span></th><td>Second moment of the outline about the origin, y axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>xy</sub></span></th><td>Product of inertia</td><td>mm⁴</td></tr></tbody></table></dd>
+<dt>Principal moments</dt><dd><span class="eq"><var>I</var><sub>min</sub> = <span class="eq-fr"><span><var>I</var><sub>x</sub> + <var>I</var><sub>y</sub></span><span>2</span></span> − <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>I</var><sub>x</sub> − <var>I</var><sub>y</sub></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> + <var>I</var><span class="eq-ss"><sup>2</sup><sub>xy</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var><sub>min</sub></span></th><td>Least principal second moment</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>x</sub></span></th><td>Second moment about the strong axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>y</sub></span></th><td>Second moment about the weak axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>xy</sub></span></th><td>Product of inertia</td><td>mm⁴</td></tr></tbody></table></dd>
+<dt>Tee, weak axis</dt><dd><span class="eq"><span class="eq-one"><var>I</var><sub>y</sub> = <var>I</var><sub>y,s</sub><span class="eq-fr"><span><var>I</var><sub>x</sub></span><span><var>I</var><sub>x,s</sub></span></span></span><span class="eq-one"><var>W</var><sub>y</sub> = <span class="eq-fr"><span>2<var>I</var><sub>y</sub></span><span><var>b</var></span></span></span></span><span class="eq-note">From the shape when the table does not give it</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var><sub>y</sub></span></th><td>Second moment about the weak axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>y,s</sub></span></th><td>Second moment of the outline about y</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>x</sub></span></th><td>Second moment about the strong axis</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>x,s</sub></span></th><td>Second moment of the outline about x</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>y</sub></span></th><td>Section modulus about y</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Width</td><td>mm</td></tr></tbody></table></dd>
+<dt>Sizes drawn</dt><dd><span class="eq-say">Height and width from the standard, or worked back from the tabled area and moments</span></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same section. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="beam-deflection.html">Beam Deflection</a><span class="text-body-secondary">Bending, shear and deflection of a beam of one of these sections.</span></li>
+            <li><a href="column-buckling.html">Column Buckling</a><span class="text-body-secondary">The load a column of one of these sections carries before it buckles.</span></li>
+            <li><a href="rectangular-block-volume-and-inertia.html">Rectangular Block Volume and Inertia</a><span class="text-body-secondary">Mass and inertia of a plate or bar.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#steel-section-properties" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="beam-engine.js?v=88a6b61527"></script>
+<script src="beam-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Steel Section Properties. The tables are in beam-engine.js (rows of name, A mm², Ix mm⁴, Wx mm³, Iy mm⁴, Wy mm³), the
+   section drawing in beam-draw.js and the chart in ballistics-draw.js. Lengths here are in mm. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.BEAM, DR = window.BEAMDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !E.FAMILIES || !DR || !DR.section || !DR.outline || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, KEY = 'ct.steelsec.v1', NB = ' ', RHO = 7850;
+    var FAM = E.FAMILIES, KIND = { W: 'ib', S: 'ib', I: 'ib', IPE: 'ib', HEA: 'ib', HEB: 'ib', C: 'ub', U: 'ub', L: 'leq', LE: 'leq', LU: 'lun', LN: 'lun', T: 'tb', UB: 'ib', UC: 'ib', PFC: 'ub', TFB: 'ib', WB: 'ib', WC: 'ib', UBP: 'ib', EA: 'leq', UA: 'lun', GI: 'ib', GC: 'ub', GLE: 'leq', GLU: 'lun', HW: 'ib', HM: 'ib', HN: 'ib' };
+    var ANGLE = { L: 1, LU: 1, LE: 1, LN: 1, GLE: 1, GLU: 1, EA: 1, UA: 1 };
+    /* the reader's units: [unit, factor from mm-based SI] */
+    var UN = {
+        si: { A: ['cm²', 1e-2], I: ['cm⁴', 1e-4], W: ['cm³', 1e-3], i: ['cm', 0.1], m: ['kg/m', 1], d: ['mm', 1] },
+        imp: { A: ['in²', 1 / 645.16], I: ['in⁴', 1 / 416231.4256], W: ['in³', 1 / 16387.064], i: ['in', 1 / 25.4], m: ['lb/ft', 0.67196897], d: ['in', 1 / 25.4] }
+    };
+    var FQ = [['Wx', 'Section modulus about x, Wx', 'W'], ['Ix', 'Second moment of area about x, Ix', 'I'], ['Wy', 'Section modulus about y, Wy', 'W'], ['Iy', 'Second moment of area about y, Iy', 'I'],
+        ['imin', 'Minimum radius of gyration, i min', 'i'], ['A', 'Area, A', 'A']];
+    function famIx(id) { for (var k = 0; k < FAM.length; k++) { if (FAM[k].id === id) { return k; } } return -1; }
+    function startSize(id, name) { var s = E.sizes(id), k = s.indexOf(name); return k >= 0 ? k : 0; }
+    var DEF = { u: 'si', fam: 'IPE', size: startSize('IPE', 'IPE 200'), fq: 'Wx', fv: 200000, lg: true };
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    var S = C.load(KEY, DEF, fromQuery);
+    S.u = S.u === 'imp' ? 'imp' : 'si';
+    if (famIx(S.fam) < 0) { S.fam = DEF.fam; }
+    if (!(fin(S.size) && S.size >= 0 && S.size < E.sizes(S.fam).length)) { S.size = S.fam === DEF.fam ? DEF.size : 0; } S.size = S.size | 0;
+    if (!FQ.some(function (q) { return q[0] === S.fq; })) { S.fq = DEF.fq; }
+    if (!(fin(S.fv) && S.fv > 0 && S.fv < 1e14)) { S.fv = DEF.fv; }
+    S.lg = S.lg !== false;
+    C.save(KEY, S);
+    function un(k) { return UN[S.u][k]; }
+    function cv(k, v) { return v * un(k)[1]; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(6, n - 1 - Math.floor(Math.log10(a)))); return C.num(x, d); }
+    function show(k, v, n) { return fin(v) ? sig(cv(k, v), n || 4) + NB + un(k)[0] : '–'; }
+    function bare(k, v, n) { return fin(v) ? sig(cv(k, v), n || 4) : '–'; }
+    function trim(x) { return fin(x) ? String(+(+x).toPrecision(6)) : ''; }
+
+    /* ── The properties of one size ── */
+    /* the second moments of a drawn outline about its centroid, for the inclined axes of angles */
+    function polyI(rings) {
+        var A = 0, Sx = 0, Sy = 0, Ixx = 0, Iyy = 0, Ixy = 0;
+        rings.forEach(function (r) {
+            for (var k = 0; k < r.length; k++) {
+                var p = r[k], q = r[(k + 1) % r.length], c = p[0] * q[1] - q[0] * p[1];
+                A += c / 2; Sx += (p[0] + q[0]) * c / 6; Sy += (p[1] + q[1]) * c / 6;
+                Ixx += (p[1] * p[1] + p[1] * q[1] + q[1] * q[1]) * c / 12; Iyy += (p[0] * p[0] + p[0] * q[0] + q[0] * q[0]) * c / 12;
+                Ixy += (p[0] * q[1] + 2 * p[0] * p[1] + 2 * q[0] * q[1] + q[0] * p[1]) * c / 24;
+            }
+        });
+        if (A < 0) { A = -A; Sx = -Sx; Sy = -Sy; Ixx = -Ixx; Iyy = -Iyy; Ixy = -Ixy; }
+        if (!(A > 0)) { return null; }
+        var cx = Sx / A, cy = Sy / A, ix = Ixx - A * cy * cy, iy = Iyy - A * cx * cx, ixy = Ixy - A * cx * cy;
+        var m = (ix + iy) / 2, rr = Math.sqrt((ix - iy) * (ix - iy) / 4 + ixy * ixy);
+        return { Ix: ix, Iy: iy, Imin: m - rr, Imax: m + rr };
+    }
+    var cache = {};
+    function props(id, i) {
+        var key = id + ':' + i; if (cache[key]) { return cache[key]; }
+        var f = FAM[famIx(id)], r = E.TABLES.profiles[f.table][i];
+        if (!r) { return null; }
+        var o = { name: r[0], A: r[1], Ix: r[2], Wx: r[3], Iy: r[4], Wy: r[5], m: r[1] * 1e-6 * RHO, est: {} };
+        var dw = E.drawOf(id, i), pg = null;
+        if (dw) { var rings = DR.outline(dw.id, dw.dims); pg = rings && rings.length ? polyI(rings) : null; o.draw = dw; }
+        if (dw) {
+            var xs = [], ys = []; DR.outline(dw.id, dw.dims).forEach(function (q) { q.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
+            o.b = Math.max.apply(null, xs) - Math.min.apply(null, xs); o.h = Math.max.apply(null, ys) - Math.min.apply(null, ys); o.dimApprox = dw.approx; o.dimStd = !!r[6];
+        }
+        if (ANGLE[id] && o.Iy === null) { o.Iy = o.Ix; o.Wy = o.Wx; o.est.same = true; }
+        if (id === 'T' && o.Iy === null && pg && pg.Ix > 0) {
+            /* a tee's weak axis is not tabled: from the drawn shape, scaled by the tabled strong axis */
+            o.Iy = pg.Iy * o.Ix / pg.Ix; var half = o.b / 2; o.Wy = half > 0 ? o.Iy / half : null; o.est.Iy = true;
+        }
+        o.ix = Math.sqrt(o.Ix / o.A); o.iy = fin(o.Iy) ? Math.sqrt(o.Iy / o.A) : null;
+        if (ANGLE[id] && pg && pg.Ix + pg.Iy > 0) { o.Iv = pg.Imin * (o.Ix + o.Iy) / (pg.Ix + pg.Iy); o.imin = Math.sqrt(o.Iv / o.A); o.est.v = true; }
+        else { o.imin = fin(o.iy) ? Math.min(o.ix, o.iy) : o.ix; }
+        cache[key] = o;
+        return o;
+    }
+    function val(o, q) { return q === 'imin' ? o.imin : o[q]; }
+
+    /* ── Inputs ── */
+    var groups = [['American, ANSI/AISC', ['W', 'S', 'C', 'L', 'LU']], ['European, DIN and Euronorm', ['I', 'IPE', 'HEA', 'HEB', 'U', 'LE', 'LN', 'T']], ['Australian, AS/NZS 3679.1 and 3679.2', ['UB', 'UC', 'WB', 'WC', 'TFB', 'UBP', 'PFC', 'EA', 'UA']],
+        ['Chinese, GB/T 706 and GB/T 11263', ['GI', 'GC', 'GLE', 'GLU', 'HW', 'HM', 'HN']]];
+    $('inFam').innerHTML = groups.map(function (g) {
+        return '<optgroup label="' + esc(g[0]) + '">' + g[1].map(function (id) { var f = FAM[famIx(id)]; return f ? '<option value="' + id + '">' + esc(f.name + ' · ' + f.std) + '</option>' : ''; }).join('') + '</optgroup>';
+    }).join('');
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function fillSizes() {
+        $('inSize').innerHTML = E.sizes(S.fam).map(function (n, i) { return '<option value="' + i + '">' + esc(n) + '</option>'; }).join('');
+        $('inSize').value = String(S.size);
+    }
+    function fillFinder() {
+        $('inFq').innerHTML = FQ.map(function (q) { return '<option value="' + q[0] + '">' + esc(q[1]) + '</option>'; }).join('');
+        $('inFq').value = S.fq;
+        var k = FQ.filter(function (q) { return q[0] === S.fq; })[0][2];
+        $('fvUnit').textContent = un(k)[0]; $('inFv').value = trim(cv(k, S.fv)); $('inFv').classList.remove('is-invalid');
+    }
+    function fillInputs() {
+        $('unitSI').checked = S.u === 'si'; $('unitImp').checked = S.u === 'imp';
+        $('inFam').value = S.fam; fillSizes(); fillFinder(); $('inLog').checked = S.lg; $('inLin').checked = !S.lg;
+    }
+    ['unitSI', 'unitImp'].forEach(function (id) { $(id).addEventListener('change', function () { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); changed(); }); });
+    $('inFam').addEventListener('change', function () {
+        /* the size nearest in mass in the new family */
+        var m0 = props(S.fam, S.size).m; S.fam = this.value;
+        var n = E.sizes(S.fam).length, best = 0, bd = Infinity;
+        for (var i = 0; i < n; i++) { var d = Math.abs(Math.log(props(S.fam, i).m / m0)); if (d < bd) { bd = d; best = i; } }
+        S.size = best; fillSizes(); changed();
+    });
+    $('inSize').addEventListener('change', function () { S.size = +this.value; changed(); });
+    ['inLog', 'inLin'].forEach(function (id) { $(id).addEventListener('change', function () { S.lg = $('inLog').checked; C.save(KEY, S); figures(FAM[famIx(S.fam)], props(S.fam, S.size)); }); });
+    /* the tables run largest first for some families and smallest first for others: step by mass */
+    function order() { var n = E.sizes(S.fam).length, ix = []; for (var i = 0; i < n; i++) { ix.push(i); } return ix.sort(function (a, b) { return props(S.fam, a).m - props(S.fam, b).m; }); }
+    function step(d) { var o = order(), k = o.indexOf(S.size) + d; if (k >= 0 && k < o.length) { S.size = o[k]; $('inSize').value = String(S.size); changed(); } }
+    $('prevBtn').addEventListener('click', function () { step(-1); });
+    $('nextBtn').addEventListener('click', function () { step(1); });
+    $('inFq').addEventListener('change', function () {
+        var was = FQ.filter(function (q) { return q[0] === S.fq; })[0][2]; S.fq = this.value;
+        var now = FQ.filter(function (q) { return q[0] === S.fq; })[0][2];
+        if (was !== now) { var p = props(S.fam, S.size), v = val(p, S.fq); S.fv = fin(v) && v > 0 ? v : S.fv; }
+        fillFinder(); changed();
+    });
+    $('inFv').addEventListener('input', function () {
+        var k = FQ.filter(function (q) { return q[0] === S.fq; })[0][2], x = parseFloat(this.value);
+        if (!fin(x) || x <= 0) { this.classList.add('is-invalid'); return; }
+        this.classList.remove('is-invalid'); S.fv = x / un(k)[1]; changed();
+    });
+    function pick(id, i, stay) { S.fam = id; S.size = i; $('inFam').value = id; fillSizes(); changed(); if (!stay) { $('steel-section-properties').scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
+    /* a Show button, a size in the table, or a dot on the chart (which leaves the page where it is) */
+    document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-pick]');
+        if (!b) { return; }
+        var a = b.getAttribute('data-pick').split(':'); if (famIx(a[0]) >= 0) { pick(a[0], +a[1], !!b.closest('#famFig')); }
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#steel-section-properties'; }
+    C.shareButtons(shareLink);
+
+    /* ── Results ── */
+    function lenTxt(v) { return show('d', v, 4); }
+    function render() {
+        var f = FAM[famIx(S.fam)], p = props(S.fam, S.size), ang = !!ANGLE[S.fam];
+        $('status').className = 'badge text-bg-primary'; $('status').textContent = f.std;
+        $('placeName').textContent = p.name; $('placeSub').textContent = f.name + ', ' + show('m', p.m, 4);
+        var F = [['Area, A', show('A', p.A, 4), 'Mass ' + show('m', p.m, 4)],
+            ['Strong axis, Ix', show('I', p.Ix, 4), 'Wx ' + show('W', p.Wx, 4)],
+            ['Weak axis, Iy', show('I', p.Iy, 4) + (p.est.Iy ? ' ≈' : ''), p.est.same ? 'The same as about x' : 'Wy ' + show('W', p.Wy, 4) + (p.est.Iy ? ' ≈' : '')],
+            ['Radii of gyration', 'ix ' + show('i', p.ix, 4), 'iy ' + show('i', p.iy, 4)],
+            [ang ? 'Minimum radius, inclined axis' : 'Minimum radius of gyration', show('i', p.imin, 4) + (p.est.v ? ' ≈' : ''), ang ? 'Iv ≈ ' + show('I', p.Iv, 3) : p.imin === p.ix ? 'About x' : 'About y'],
+            ['Height and width', p.h ? (p.dimApprox ? '≈ ' : '') + bare('d', p.h, 4) + ' × ' + bare('d', p.b, 4) + NB + un('d')[0] : '–', p.dimApprox ? 'Worked back from the table' : p.dimStd ? 'From the standard' : 'From the name']];
+        $('facts').innerHTML = F.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '<small>' + esc(x[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = p.name + ' (' + f.name + ', ' + f.std + ') weighs ' + show('m', p.m, 4) + '. About its strong axis it has a section modulus of ' + show('W', p.Wx, 4)
+            + ', and as a column it buckles first about ' + (ang ? 'its inclined axis' : p.imin === p.ix ? 'x' : 'y') + ', with a radius of gyration of ' + show('i', p.imin, 3) + (p.est.v ? ' or so' : '') + '.';
+        results(f, p, ang); finder(); sizes(f); figures(f, p);
+        $('barPlace').textContent = p.name; $('barValue').textContent = 'A ' + show('A', p.A, 4) + ' · ' + show('m', p.m, 4) + ' · Wx ' + show('W', p.Wx, 4) + ' · i min ' + show('i', p.imin, 3);
+        $('calcBar').hidden = false;
+    }
+    function results(f, p, ang) {
+        var rows = [];
+        function hd(x) { rows.push({ head: x }); }
+        function rw(a, b, n) { rows.push([a, b, n || '']); }
+        hd('Section');
+        rw('Designation', p.name, f.name + ', ' + f.std);
+        rw('Area, A', show('A', p.A, 5), show('A', p.A, 5).indexOf('cm') >= 0 ? sig(p.A, 5) + ' mm²' : '');
+        rw('Mass per length', show('m', p.m, 4), 'At 7850 kg/m³');
+        if (p.h) { rw('Height and width', (p.dimApprox ? '≈ ' : '') + lenTxt(p.h) + ' × ' + lenTxt(p.b), p.dimApprox ? 'Worked back from the tabled area and moments' : p.dimStd ? 'From the standard' : 'From the designation'); }
+        hd('About the strong axis, x');
+        rw('Second moment of area, Ix', show('I', p.Ix, 5), '');
+        rw('Section modulus, Wx', show('W', p.Wx, 5), S.u === 'imp' ? 'Sx in American tables' : '');
+        rw('Radius of gyration, ix = √(Ix ÷ A)', show('i', p.ix, 4), S.u === 'imp' ? 'rx in American tables' : '');
+        hd('About the weak axis, y');
+        rw('Second moment of area, Iy', show('I', p.Iy, 5) + (p.est.Iy ? ' ≈' : ''), p.est.same ? 'An equal angle: the same as about x' : p.est.Iy ? 'From the shape, scaled to the tabled Ix' : '');
+        rw('Section modulus, Wy', show('W', p.Wy, 5) + (p.est.Iy ? ' ≈' : ''), p.est.same ? 'The same as about x' : '');
+        rw('Radius of gyration, iy', show('i', p.iy, 4) + (p.est.Iy ? ' ≈' : ''), '');
+        if (ang) {
+            hd('About the inclined axis, v');
+            rw('Minimum second moment of area, Iv', '≈ ' + show('I', p.Iv, 4), 'From the shape, scaled to the tabled values');
+            rw('Minimum radius of gyration, iv', '≈ ' + show('i', p.imin, 4), 'For the slenderness of a single angle as a column');
+        } else {
+            rw('Minimum radius of gyration', show('i', p.imin, 4), p.imin === p.ix ? 'About x' : 'About y');
+        }
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function finder() {
+        var q = FQ.filter(function (x) { return x[0] === S.fq; })[0], rows = [];
+        $('fvHint').textContent = 'Of ' + q[1].replace(/,.*$/, '').toLowerCase();
+        groups.forEach(function (g) {
+            g[1].forEach(function (id) {
+                var fi = famIx(id); if (fi < 0) { return; }
+                var n = E.sizes(id).length, best = null;
+                for (var i = 0; i < n; i++) { var o = props(id, i), v = val(o, S.fq); if (fin(v) && v >= S.fv * (1 - 1e-9) && (!best || o.m < best.o.m)) { best = { o: o, i: i, v: v }; } }
+                rows.push({ f: FAM[fi], id: id, b: best });
+            });
+        });
+        var found = rows.filter(function (r) { return r.b; }), lightest = found.reduce(function (a, r) { return !a || r.b.o.m < a.b.o.m ? r : a; }, null);
+        $('findTable').innerHTML = '<thead><tr><th>Family</th><th>Lightest size</th><th>Mass</th><th>' + esc(q[1].replace(/,.*$/, '')) + '</th><th></th></tr></thead><tbody>' + rows.map(function (r) {
+            if (!r.b) { return '<tr><td>' + esc(r.f.name + ' · ' + r.f.std) + '</td><td colspan="4" class="text-body-secondary">None in the table is large enough</td></tr>'; }
+            var est = (S.fq === 'imin' && r.b.o.est.v) || ((S.fq === 'Iy' || S.fq === 'Wy') && r.b.o.est.Iy);
+            return '<tr' + (r === lightest ? ' class="table-success"' : '') + '><td>' + esc(r.f.name + ' · ' + r.f.std) + '</td><td>' + esc(r.b.o.name) + (r === lightest ? ' <span class="badge text-bg-success">Lightest</span>' : '') + '</td><td class="calc-num">' + esc(show('m', r.b.o.m, 4))
+                + '</td><td class="calc-num">' + (est ? '≈ ' : '') + esc(show(q[2], r.b.v, 4)) + '</td><td><button type="button" class="btn btn-sm btn-outline-secondary" data-pick="' + r.id + ':' + r.b.i + '">Show</button></td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function sizes(f) {
+        var ang = !!ANGLE[S.fam], o = order();
+        $('sizesNote').textContent = f.name + ', ' + f.std + ': ' + o.length + ' sizes, lightest first. Choose a size to show it above.';
+        $('sizeTable').innerHTML = '<thead><tr><th>Size</th><th>Mass (' + esc(un('m')[0]) + ')</th><th>A (' + esc(un('A')[0]) + ')</th><th>Ix (' + esc(un('I')[0]) + ')</th><th>Wx (' + esc(un('W')[0]) + ')</th><th>ix (' + esc(un('i')[0]) + ')</th><th>Iy (' + esc(un('I')[0]) + ')</th><th>Wy (' + esc(un('W')[0]) + ')</th><th>iy (' + esc(un('i')[0]) + ')</th>'
+            + (ang ? '<th>iv ≈ (' + esc(un('i')[0]) + ')</th>' : '') + '</tr></thead><tbody>' + o.map(function (i) {
+                var p = props(S.fam, i), e = p.est.Iy ? ' ≈' : '';
+                return '<tr' + (i === S.size ? ' class="table-active"' : '') + '><td><button type="button" class="btn btn-link btn-sm p-0 text-start" data-pick="' + S.fam + ':' + i + '"' + (i === S.size ? ' aria-current="true"' : '') + '>' + esc(p.name) + '</button></td><td class="calc-num">' + bare('m', p.m, 4) + '</td><td class="calc-num">' + bare('A', p.A, 4)
+                    + '</td><td class="calc-num">' + bare('I', p.Ix, 4) + '</td><td class="calc-num">' + bare('W', p.Wx, 4) + '</td><td class="calc-num">' + bare('i', p.ix, 3) + '</td><td class="calc-num">' + bare('I', p.Iy, 4) + e + '</td><td class="calc-num">' + bare('W', p.Wy, 4) + e
+                    + '</td><td class="calc-num">' + bare('i', p.iy, 3) + e + '</td>' + (ang ? '<td class="calc-num">' + bare('i', p.imin, 3) + '</td>' : '') + '</tr>';
+            }).join('') + '</tbody>';
+    }
+    /* the series a size belongs to, so that the chart joins only like with like: American shapes by their nominal depth, angles
+       by their legs, the narrow small channels apart from the rest, the wide tees apart from the narrow. [key, name] */
+    function seriesOf(id, name) {
+        var m;
+        if (id === 'W' || id === 'S' || id === 'C') { m = name.match(/^[A-Z]+\s*(\d+)/); return m ? [id + m[1], id + m[1] + ' series'] : [id, '']; }
+        if (id === 'L' || id === 'LU') { m = name.replace(/\s*×\s*[^×]+$/, ''); return [m, m + ' angles']; }
+        if (id === 'LE') { m = name.split('x')[0]; return [m, m + ' × ' + m + ' angles']; }
+        if (id === 'LN') { m = name.split('x').slice(0, 2).join(' × '); return [m, m + ' angles']; }
+        if (id === 'U') { return /x/.test(name) || name === 'U 60' ? ['n', 'narrow small channels'] : ['u', 'channels']; }
+        if (id === 'T') { return /^TB/.test(name) ? ['tb', 'wide tees, TB'] : ['t', 'tees, T']; }
+        if (id === 'UB' || id === 'UC' || id === 'WB' || id === 'WC' || id === 'UBP') { m = name.match(/^(\d+)/); return [m[1], m[1] + id + ' series']; }
+        if (id === 'EA') { m = name.match(/^(\d+)×/); return [m[1], m[1] + ' × ' + m[1] + ' angles']; }
+        if (id === 'UA') { m = name.match(/^(\d+×\d+)×/); return [m[1], m[1].replace('×', ' × ') + ' angles']; }
+        if (id === 'GI' || id === 'GC') { m = name.match(/([abc])$/); return m ? [m[1], 'the ' + m[1] + ' sizes'] : ['a', 'the a sizes']; }
+        if (id === 'GLE') { m = name.match(/∠(\d+)/); return [m[1], '∠' + m[1] + ' angles']; }
+        if (id === 'GLU') { m = name.match(/∠(\d+×\d+)/); return [m[1], '∠' + m[1] + ' angles']; }
+        return [id, ''];
+    }
+    function figures(f, p) {
+        var box = $('secFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        if (p.draw) {
+            var rg = DR.outline(p.draw.id, p.draw.dims), gx = [], gy = [];
+            rg.forEach(function (r) { r.forEach(function (q) { gx.push(q[0]); gy.push(q[1]); }); });
+            var fmt = function (v) { return sig(cv('d', v), 3); };
+            var sv = { id: p.draw.id, dims: p.draw.dims, weak: false, schematic: false, approx: p.draw.approx, fmt: fmt, noLoad: true,
+                wTxt: fmt(Math.max.apply(null, gx) - Math.min.apply(null, gx)), hTxt: fmt(Math.max.apply(null, gy) - Math.min.apply(null, gy)),
+                tip: p.name + ', ' + f.std + (p.draw.approx ? ', with the sizes worked out from the table values' : '') };
+            $('secFig').innerHTML = DR.section(sv) + '';
+        } else { $('secFig').innerHTML = '<p class="small text-body-secondary mb-0">No drawing for this size.</p>'; }
+        /* the family: section modulus against mass, each series a line of its own; the series of this size in colour, with a dot
+           at each size and both axes, the others thin and grey. Every dot names its size, and a click on it shows that size. */
+        var o = order(), groups = {}, keys = [], xs = [], mine = seriesOf(S.fam, p.name), lg = S.lg;
+        o.forEach(function (i) {
+            var q = props(S.fam, i), k = seriesOf(S.fam, q.name);
+            if (!groups[k[0]]) { groups[k[0]] = { name: k[1], list: [] }; keys.push(k[0]); }
+            groups[k[0]].list.push({ i: i, q: q }); xs.push(cv('m', q.m));
+        });
+        var many = keys.length > 1, series = [], dots = [], g = groups[mine[0]].list;
+        var pt = function (q, k) { return [cv('m', q.m), cv('W', q[k])]; }, tip = function (q, k) { return q.name + ': ' + k + ' ' + show('W', q[k], 4) + (k === 'Wy' && q.est.Iy ? ' ≈' : '') + ', ' + show('m', q.m, 4); };
+        keys.forEach(function (k) {
+            if (k === mine[0]) { return; }
+            series.push({ pts: groups[k].list.map(function (r) { return pt(r.q, 'Wx'); }), cls: 'ss-other', tip: groups[k].name });
+            groups[k].list.forEach(function (r) { dots.push(pt(r.q, 'Wx').concat([tip(r.q, 'Wx'), 'ss-dot0', 2, 'data-pick="' + S.fam + ':' + r.i + '"'])); });
+        });
+        var wy = g.filter(function (r) { return fin(r.q.Wy) && !r.q.est.same; });
+        if (wy.length) {
+            series.push({ pts: wy.map(function (r) { return pt(r.q, 'Wy'); }), cls: 'tp-s2' });
+            wy.forEach(function (r) { dots.push(pt(r.q, 'Wy').concat([tip(r.q, 'Wy'), 'ss-dot2', 3, 'data-pick="' + S.fam + ':' + r.i + '"'])); });
+        }
+        series.push({ pts: g.map(function (r) { return pt(r.q, 'Wx'); }), cls: 'tp-s1' });
+        g.forEach(function (r) { dots.push(pt(r.q, 'Wx').concat([tip(r.q, 'Wx'), 'ss-dot1', 3, 'data-pick="' + S.fam + ':' + r.i + '"'])); });
+        dots.push([cv('m', p.m), cv('W', p.Wx), p.name + ': Wx ' + show('W', p.Wx, 4) + ', ' + show('m', p.m, 4), 'pl-dot', 4.5]);
+        var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), pad = (x1 - x0) * 0.04 || 1;
+        var leg = [['tp-k1', 'Wx, strong axis' + (many && mine[1] ? ', ' + mine[1] : '')]];
+        if (wy.length) { leg.push(['tp-k2', 'Wy, weak axis' + (p.est.Iy ? ' ≈' : '')]); }
+        if (many) { leg.push(['ss-k0', 'Wx of the other series']); }
+        $('famFig').innerHTML = CH.chart({ W: Wf, H: 280, series: series, name: 'Section modulus against mass', unit: un('W')[0], xName: 'Mass (' + un('m')[0] + ')' + (lg ? ', logarithmic scales' : ''),
+            xmin: lg ? x0 / 1.12 : Math.max(0, x0 - pad), xmax: lg ? x1 * 1.12 : x1 + pad, xlog: lg, ylog: lg, dots: dots })
+            + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + leg.map(function (l) { return '<span><span class="sm-ln ' + l[0] + '"></span> ' + esc(l[1]) + '</span>'; }).join('')
+            + '<span><span class="sm-sw ss-sw-dot"></span> ' + esc(p.name) + '</span></figcaption>';
+    }
+    fillInputs(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; figures(FAM[famIx(S.fam)], props(S.fam, S.size)); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

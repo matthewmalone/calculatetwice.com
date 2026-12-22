@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press Fit Calculator – Calculate Twice</title>
+    <meta name="description" content="ISO 286 and ANSI B4.1 interference fits: contact pressure, slip and strength checks, press-on and press-off force, working temperature.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/press-fit.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Press Fit Calculator – Calculate Twice">
+    <meta property="og:description" content="ISO 286 and ANSI B4.1 interference fits: contact pressure, slip and strength checks, press-on and press-off force, working temperature.">
+    <meta property="og:url" content="https://www.calculatetwice.com/press-fit.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Press Fit Calculator – Calculate Twice">
+    <meta name="twitter:description" content="ISO 286 and ANSI B4.1 interference fits: contact pressure, slip and strength checks, press-on and press-off force, working temperature.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/press-fit.html#app", "name": "Press Fit", "url": "https://www.calculatetwice.com/press-fit.html", "description": "ISO 286 and ANSI B4.1 interference fits: contact pressure, slip and strength checks, press-on and press-off force, working temperature.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Press Fit", "item": "https://www.calculatetwice.com/press-fit.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#press-fit">Press Fit</a>
+        <a href="#load">Loads</a>
+        <a href="#materials">Materials</a>
+        <a href="#joint">Joint</a>
+        <a href="#sizes">Sizes</a>
+        <a href="#fit">Fit</a>
+        <a href="#assembly">Assembly</a>
+        <a href="#extra">Extra Radial Load</a>
+        <a href="#temperature">Working Temperature</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="press-fit">
+        <h1 class="mb-3">Press Fit</h1>
+        <p>Design a press fit of a hub on a shaft, pressed on cold, with an ISO 286 or ANSI B4.1 fit. See whether it holds the torque and axial force at its loosest and stays within the strength of hub and shaft at its tightest, the forces to press it on and off, and the fit at working temperature.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The fit calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Interference fit</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#sizes" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="cd-figs fr-figs">
+                <figure class="wd-fig mb-0"><div id="jointFig"></div></figure>
+                <figure class="wd-fig mb-0"><div id="zoneFig"></div></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2" id="legend">
+                <li><span class="sm-sw wd-sw-part"></span>Shaft</li><li><span class="sm-sw fr-sw-hub"></span>Hub, cut along its axis</li>
+                <li><span class="sm-sw fr-sw-hole"></span>Hole limits</li>
+                <li><span class="sm-sw fr-sw-shaft"></span>Shaft limits</li>
+                <li><span class="sm-sw fr-sw-range"></span>Interference of the fit</li>
+                <li><span class="sm-ln fr-ln-req"></span>Minimum interference required to hold the load</li>
+                <li><span class="sm-ln fr-ln-max"></span>Maximum interference allowable for the strength of the parts</li>
+            </ul>
+            <p class="mb-0 mt-2" id="fitNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Power</label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Speed<span class="calc-hint" id="torqueHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inFa">Axial force<span class="calc-hint">Add 20 to 25% for a repeated load and 40 to 50% for a reversing one</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inFa" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selSrc">Driven by</label>
+            <select class="form-select" id="selSrc">
+                <option value="1">Electric motor or turbine: smooth</option>
+                <option value="2">Hydraulic motor: light shocks</option>
+                <option value="3">Combustion engine: medium shocks</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selLoad">Driven machine</label>
+            <select class="form-select" id="selLoad">
+                <option value="1">Steady: generator, conveyor, fan, mixer</option>
+                <option value="2">Light shocks: gear or rotary pump</option>
+                <option value="3">Moderate shocks: machine tool, crane slew, piston pump</option>
+                <option value="4">Heavy shocks: press, shears, rolling mill, crusher</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="dirLabel">Torque</span>
+            <div class="btn-group" role="group" aria-labelledby="dirLabel">
+                <input type="radio" class="btn-check" name="dir" id="dirOne" autocomplete="off"><label class="btn btn-outline-secondary" for="dirOne">One way</label>
+                <input type="radio" class="btn-check" name="dir" id="dirRev" autocomplete="off"><label class="btn btn-outline-secondary" for="dirRev">Reversing</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selStarts">Starts over its life</label>
+            <select class="form-select" id="selStarts">
+                <option value="1">Up to 1,000</option>
+                <option value="2">Up to 10,000</option>
+                <option value="3">Up to 100,000</option>
+                <option value="4">Up to 1,000,000</option>
+                <option value="5">Up to 10,000,000</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inD0">Shaft bore<span class="calc-hint">For a hollow shaft</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD0" min="0" step="any" inputmode="decimal" placeholder="None"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSfT">Safety factor required, shaft in torsion<span class="calc-hint" id="dminHint">Usually 1.5 to 3</span></label>
+            <input type="number" class="form-control" id="inSfT" min="1" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="materials">
+        <h2 class="border-top pt-4 mt-5">Materials</h2>
+        <div class="calc-row">
+            <label for="selMs">Shaft<span class="calc-hint" id="msHint"></span></label>
+            <select class="form-select" id="selMs"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inRms">Shaft tensile strength, Rm</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRms" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selMh">Hub<span class="calc-hint" id="mhHint"></span></label>
+            <select class="form-select" id="selMh"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inRmh">Hub tensile strength, Rm</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRmh" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="moLabel">Other values<span class="calc-hint">Typical values follow from Rm and the material. Shown under Results</span></span>
+            <div class="btn-group" role="group" aria-labelledby="moLabel">
+                <input type="radio" class="btn-check" name="mo" id="moAuto" autocomplete="off"><label class="btn btn-outline-secondary" for="moAuto">Typical</label>
+                <input type="radio" class="btn-check" name="mo" id="moOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="moOwn">Your own</label>
+            </div>
+        </div>
+        <div id="matRows"></div>
+    </section>
+
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Joint</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="oilLabel">Contact surfaces</span>
+            <div class="btn-group" role="group" aria-labelledby="oilLabel">
+                <input type="radio" class="btn-check" name="oil" id="oilDry" autocomplete="off"><label class="btn btn-outline-secondary" for="oilDry">Degreased</label>
+                <input type="radio" class="btn-check" name="oil" id="oilWet" autocomplete="off"><label class="btn btn-outline-secondary" for="oilWet">Oiled</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selPlat">Plating</label>
+            <select class="form-select" id="selPlat">
+                <option value="1">None</option>
+                <option value="2">Soft: cadmium, copper or zinc</option>
+                <option value="3">Hard: chromium or nickel</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inMu">Friction coefficient, μ<span class="calc-hint" id="muHint">From the materials, surfaces and assembly</span></label>
+            <input type="number" class="form-control" id="inMu" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inKs">Service factor<span class="calc-hint" id="ksHint">From the drive, the load and the starts</span></label>
+            <input type="number" class="form-control" id="inKs" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inSfG">Safety factor required against slipping<span class="calc-hint">Usually 1.2 to 2</span></label>
+            <input type="number" class="form-control" id="inSfG" min="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inSfS">Safety factor required, strength of hub and shaft<span class="calc-hint">Usually 1.2 to 2.5. A little lower is fair, as the tightest fit is checked</span></label>
+            <input type="number" class="form-control" id="inSfS" min="1" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="sizes">
+        <h2 class="border-top pt-4 mt-5">Sizes</h2>
+        <div class="calc-row">
+            <label for="inD">Shaft diameter, d<span class="calc-hint" id="dHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDh">Hub outside diameter, D<span class="calc-hint" id="DHint">Usually 2 to 2.4 d for steel, 2.2 to 2.6 d for cast iron and light alloys</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDh" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inL">Length of the fit, L<span class="calc-hint">Usually 0.6 to 1.2 d for a steel hub, 1.2 to 1.5 d for cast iron and light alloys. More where the shaft bends</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inL" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRaS">Shaft roughness, Ra<span class="calc-hint" id="raHint">The usual finish for the size</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inRaS" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="ra">µm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRaH">Hub bore roughness, Ra</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRaH" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="ra">µm</span></div>
+        </div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Find designs<span class="calc-hint">The smallest shaft for each listed fit, with a hub and length in the usual proportions</span></span>
+            <div><button type="button" class="btn btn-primary w-100" id="btnSuggest">Find sizes</button></div>
+        </div>
+        <div class="table-responsive" id="suggestWrap" hidden>
+            <table class="table table-sm table-hover align-middle mb-0 sm-table" id="suggestTable"></table>
+        </div>
+    </section>
+
+    <section id="fit">
+        <h2 class="border-top pt-4 mt-5">Fit</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="stdLabel">Limits from</span>
+            <div class="btn-group fr-three" role="group" aria-labelledby="stdLabel">
+                <input type="radio" class="btn-check" name="std" id="stdIso" autocomplete="off"><label class="btn btn-outline-secondary" for="stdIso">ISO 286</label>
+                <input type="radio" class="btn-check" name="std" id="stdAnsi" autocomplete="off"><label class="btn btn-outline-secondary" for="stdAnsi">ANSI B4.1</label>
+                <input type="radio" class="btn-check" name="std" id="stdOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="stdOwn">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="sysLabel">System</span>
+            <div class="btn-group" role="group" aria-labelledby="sysLabel">
+                <input type="radio" class="btn-check" name="sys" id="sysHole" autocomplete="off"><label class="btn btn-outline-secondary" for="sysHole">Hole basis</label>
+                <input type="radio" class="btn-check" name="sys" id="sysShaft" autocomplete="off"><label class="btn btn-outline-secondary" for="sysShaft">Shaft basis</label>
+            </div>
+        </div>
+        <div id="isoRows">
+            <div class="calc-row">
+                <label for="selPref">Preferred fit<span class="calc-hint">The starred fits are the first choice</span></label>
+                <select class="form-select" id="selPref"></select>
+            </div>
+            <div class="calc-row">
+                <span class="calc-label">Hole and shaft zones<span class="calc-hint">Any ISO 286 zones. Red where the size is outside the zone's range</span></span>
+                <div class="d-flex gap-2 fr-zones">
+                    <select class="form-select" id="selHoleL" aria-label="Hole deviation letter"></select>
+                    <select class="form-select" id="selHoleIT" aria-label="Hole tolerance grade"></select>
+                    <span class="align-self-center">/</span>
+                    <select class="form-select" id="selShaftL" aria-label="Shaft deviation letter"></select>
+                    <select class="form-select" id="selShaftIT" aria-label="Shaft tolerance grade"></select>
+                </div>
+            </div>
+        </div>
+        <div class="calc-row" id="ansiRow">
+            <label for="selAnsi">Class<span class="calc-hint">LN are locational interference fits. FN 1 to FN 5 are force and shrink fits from light to heavy</span></label>
+            <select class="form-select" id="selAnsi"></select>
+        </div>
+        <div id="ownRows">
+            <div class="calc-row">
+                <label for="inES">Hole, upper limit ES</label>
+                <div class="input-group"><input type="number" class="form-control" id="inES" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um">µm</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inEI">Hole, lower limit EI</label>
+                <div class="input-group"><input type="number" class="form-control" id="inEI" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um">µm</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="ines">Shaft, upper limit es</label>
+                <div class="input-group"><input type="number" class="form-control" id="ines" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um">µm</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inei">Shaft, lower limit ei</label>
+                <div class="input-group"><input type="number" class="form-control" id="inei" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um">µm</span></div>
+            </div>
+        </div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Size automatically<span class="calc-hint" id="findNote">Picks the first preferred fit that works, then the tightest listed one. Failing those, designs its own limits</span></span>
+            <div><button type="button" class="btn btn-primary w-100" id="btnFindFit">Use a fit that passes</button></div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="fitTable"></table>
+        </div>
+    </section>
+
+    <section id="assembly">
+        <h2 class="border-top pt-4 mt-5">Assembly</h2>
+        <div id="pressRows">
+            <div class="calc-row">
+                <label for="selPressCase">Press force for<span class="calc-hint">The tightest fit needs the maximum force</span></label>
+                <select class="form-select" id="selPressCase">
+                    <option value="1">The loosest fit</option>
+                    <option value="2">The middle fit</option>
+                    <option value="3">The tightest fit</option>
+                </select>
+            </div>
+        </div>
+        <div id="shrinkRows">
+            <div class="calc-row">
+                <label for="selShrinkCase">Temperatures for<span class="calc-hint">The tightest fit needs the most heating or cooling</span></label>
+                <select class="form-select" id="selShrinkCase">
+                    <option value="1">The loosest fit</option>
+                    <option value="2">The middle fit</option>
+                    <option value="3">The tightest fit</option>
+                </select>
+            </div>
+            <div class="calc-row">
+                <label for="inC">Clearance to slide on<span class="calc-hint" id="cHint">0.001 d</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inC" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inTs">Shaft temperature while the hub is heated</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTs" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inTh">Hub temperature while the shaft is cooled</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTh" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inAh">Expansion of the hub, heating<span class="calc-hint" id="ahHint">The material's value</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inAh" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expan">×10⁻⁶/°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inAs">Expansion of the shaft, heating<span class="calc-hint" id="asHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inAs" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expan">×10⁻⁶/°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inAsc">Expansion of the shaft, cooling<span class="calc-hint" id="ascHint">Lower than for heating</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inAsc" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expan">×10⁻⁶/°C</span></div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="mountTable"></table>
+        </div>
+    </section>
+
+    <section id="extra">
+        <h2 class="border-top pt-4 mt-5">Extra Radial Load</h2>
+        <p class="small text-body-secondary mb-2">A radial force or bending moment through the hub shifts the contact pressure to one side. The total stays the same, so the fit still holds, but the peak must stay within the allowable pressure for the parts and the low side should keep some pressure.</p>
+        <div class="calc-row">
+            <label for="inFR">Radial force</label>
+            <div class="input-group"><input type="number" class="form-control" id="inFR" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inM">Bending moment</label>
+            <div class="input-group"><input type="number" class="form-control" id="inM" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment">N·m</span></div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="extraTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="temperature">
+        <h2 class="border-top pt-4 mt-5">Working Temperature</h2>
+        <p class="small text-body-secondary mb-2">The sizes and material values above are at 20 °C. Warm, the stiffness falls, and parts of different materials grow apart or together.</p>
+        <div class="calc-row">
+            <label for="inTserv">Working temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTserv" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="tempMat"></table>
+        </div>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle mb-0 sm-table" id="tempTable" data-all></table>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <p class="small text-body-secondary">For the loosest, middle and tightest fit the limits allow. The loosest decides whether the fit holds, the tightest whether the parts are strong enough.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The torque from power and speed, raised by the service factor, and the axial force give the force the fit must carry at its surface: F = √((2 T ÷ d)² + Fa²).</li>
+            <li>The hub and shaft are thick-walled cylinders (Lamé). The pressure p from an interference δ is δ ÷ (d ((Cs − νs) ÷ Es + (Ch + νh) ÷ Eh)), with Ch = (D² + d²) ÷ (D² − d²) and Cs = (d² + d0²) ÷ (d² − d0²).</li>
+            <li>Pressing smooths the surface peaks, so part of the interference is lost: 1.2 (Ks Ra shaft + Kh Ra hub), the figure for cold pressing in the GOST tolerance textbooks. DIN 7190-1:2017 takes 0.4 for pressing as well as shrinking, and the 2001 edition 0.8. Ks and Kh, about 2 to 5, turn Ra into the peak height Rz.</li>
+            <li>The fit holds while the friction force π μ p d L exceeds the load by the safety factor asked for, at the loosest fit. The hub and shaft are strong enough while the equivalent stress (von Mises) at the bore of the hub, √(Ch² + Ch + 1) p, and in the shaft stays below the allowable stress, at the tightest fit. The allowable stress is the yield strength, or half the tensile strength for cast iron.</li>
+            <li>The press force is π d L μ p, and pressing off takes some 20 to 25 % more.</li>
+            <li>An extra radial force or moment changes the pressure by Δp = (2 FR ÷ (d L) + 12 M ÷ (d L²)) ÷ π on each side.</li>
+            <li>At the working temperature, Young's modulus, expansion and allowable stress are taken for the material group at that temperature, and the interference changes by d ΔT (αs − αh).</li>
+            <li>The shaft is also checked in torsion, with the shock and start-up factors of the drive.</li>
+            <li>The results assume a plain hub of even wall over the length of the fit, at an even temperature. Hubs with webs, keyways or uneven walls, and fits near the end of a shaft, behave differently. Friction varies widely, so test a fit that must carry its full load before relying on it.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Fits: tolerance grades and fundamental deviations of ISO 286-1 and ISO 286-2, and the preferred interference and force fits of ANSI B4.1.</li>
+            <li>Method: the usual machine design treatment of interference fits (Lamé's thick cylinders), in the manner of DIN 7190.</li>
+            <li>Friction coefficients, surface smoothing and material values are typical figures from machine design handbooks. Use values from tests or the material's data sheet for final work.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in mm, interferences in µm, forces in N, torques in N·m, stresses and pressures in MPa, and imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Loads and Materials</h3>
+<dl class="eq-list">
+<dt>Torque from the power</dt><dd><span class="eq"><var>T</var> = <span class="eq-fr"><span>30,000<var>P</var></span><span>π <var>n</var></span></span></span><span class="eq-note">Or the torque you give</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Load and service factors</dt><dd><span class="eq-say"><span class="eq"><var>K</var><sub>a</sub></span> from a table by the kind of load and the driving machine, <span class="eq"><var>K</var><sub>f</sub></span> by the starts and the direction. <span class="eq"><var>K</var><sub>s</sub></span> the product of two tables, by the load and machine and by the starts and direction.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Factor of the starts and direction</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>s</sub></span></th><td>Service factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Material strengths</dt><dd><span class="eq"><span class="eq-one"><var>R</var><sub>e</sub> = <var>r</var><sub>e</sub> <var>R</var><sub>m</sub></span><span class="eq-one"><var>τ</var><sub>A</sub> = <var>r</var><sub>τ</sub> <var>R</var><sub>e</sub></span><span class="eq-one"><var>σ</var><sub>A</sub> = <var>R</var><sub>e</sub></span></span><span class="eq-note"><span class="eq"><var>σ</var><sub>A</sub> = <var>R</var><sub>m</sub>/2</span> for cast iron. Or your own values.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>e</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>e</sub></span></th><td>Ratio of yield to tensile strength</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>A</sub></span></th><td>Allowed shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>τ</sub></span></th><td>Ratio of the allowed shear stress to yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>A</sub></span></th><td>Allowed stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Allowed pressure</dt><dd><span class="eq"><var>p</var><sub>A</sub> = <span class="eq-fr"><span><var>p</var><sub>A0</sub> + (<var>R</var><sub>m</sub> − <var>R</var><sub>m0</sub>)/<var>k</var></span><span><var>K</var><sub>s</sub></span></span></span><span class="eq-note"><span class="eq"><var>K</var><sub>s</sub></span> only when a power is given. <span class="eq"><var>k</var></span> = 6, 5 or 4 by the ratio of <span class="eq"><var>p</var><sub>A0</sub></span> to <span class="eq"><var>R</var><sub>m0</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>A</sub></span></th><td>Allowed pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>A0</sub></span></th><td>Allowed pressure of the material, from its table</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m0</sub></span></th><td>Tensile strength the table&#x27;s pressure is for</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Divisor of the strength&#x27;s share</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>s</sub></span></th><td>Service factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Smallest shaft for the torque</dt><dd><span class="eq"><var>d</var><sub>min</sub> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>16,000<var>T</var> <var>K</var><sub>a</sub> <var>s</var><sub>T</sub></span><span>π <var>τ</var><sub>A</sub> <var>K</var><sub>f</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/3</sup></span></span><span class="eq-note">A hollow shaft repeats <span class="eq"><var>d</var> = (<var>d</var><sub>f</sub>/(1 − (<var>d</var><sub>0</sub>/<var>d</var>)<sup>4</sup>))<sup>1/3</sup></span>, <span class="eq"><var>d</var><sub>f</sub> = 16,000<var>T</var> <var>K</var><sub>a</sub> <var>s</var><sub>T</sub>/(π <var>τ</var><sub>A</sub> <var>K</var><sub>f</sub>)</span>, until it settles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>min</sub></span></th><td>Smallest shaft for the torque</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>T</sub></span></th><td>Safety factor wanted in torsion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>A</sub></span></th><td>Allowed shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Factor of the starts and direction</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>f</sub></span></th><td>Term of the hollow shaft</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>0</sub></span></th><td>Bore of a hollow shaft</td><td>mm</td></tr></tbody></table></dd>
+<dt>Shear stress in the shaft</dt><dd><span class="eq"><var>τ</var> = <span class="eq-fr"><span>16,000<var>T</var> <var>K</var><sub>a</sub> <var>d</var></span><span>π(<var>d</var><sup>4</sup> − <var>d</var><span class="eq-ss"><sup>4</sup><sub>0</sub></span>)<var>K</var><sub>f</sub></span></span></span><span class="eq-note">Safety factor <span class="eq"><var>τ</var><sub>A</sub>/<var>τ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress in the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>0</sub></span></th><td>Bore of a hollow shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Factor of the starts and direction</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>A</sub></span></th><td>Allowed shear stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Torque with the service factor</dt><dd><span class="eq"><var>T</var><sub>S</sub> = <var>T</var> <var>K</var><sub>s</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>S</sub></span></th><td>Torque with the service factor</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>s</sub></span></th><td>Service factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Force to carry</dt><dd><span class="eq"><var>F</var><sub>S</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>2000<var>T</var><sub>S</sub></span><span><var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> + <var>F</var><span class="eq-ss"><sup>2</sup><sub>a</sub></span></span></span></span><span class="eq-note">The torque at the shaft surface and the axial force together</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>S</sub></span></th><td>Force to carry at the joint</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>S</sub></span></th><td>Torque with the service factor</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial force</td><td>N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Fit</h3>
+<dl class="eq-list">
+<dt>Shape factors (Lamé)</dt><dd><span class="eq"><span class="eq-one"><var>C</var><sub>s</sub> = <span class="eq-fr"><span><var>d</var><sup>2</sup> + <var>d</var><span class="eq-ss"><sup>2</sup><sub>0</sub></span></span><span><var>d</var><sup>2</sup> − <var>d</var><span class="eq-ss"><sup>2</sup><sub>0</sub></span></span></span></span><span class="eq-one"><var>C</var><sub>h</sub> = <span class="eq-fr"><span><var>D</var><sup>2</sup> + <var>d</var><sup>2</sup></span><span><var>D</var><sup>2</sup> − <var>d</var><sup>2</sup></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>s</sub></span></th><td>Shape factor of the shaft</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>0</sub></span></th><td>Bore of a hollow shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Shape factor of the hub</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter of the hub</td><td>mm</td></tr></tbody></table></dd>
+<dt>Compliance of the joint</dt><dd><span class="eq"><var>K</var> = <span class="eq-fr"><span><var>C</var><sub>s</sub> − <var>ν</var><sub>s</sub></span><span><var>E</var><sub>s</sub></span></span> + <span class="eq-fr"><span><var>C</var><sub>h</sub> + <var>ν</var><sub>h</sub></span><span><var>E</var><sub>h</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Compliance of the joint</td><td>1/MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>s</sub></span></th><td>Shape factor of the shaft</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>s</sub></span></th><td>Poisson&#x27;s ratio of the shaft</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>s</sub></span></th><td>Young&#x27;s modulus of the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Shape factor of the hub</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>h</sub></span></th><td>Poisson&#x27;s ratio of the hub</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Young&#x27;s modulus of the hub</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Smoothing of the surfaces</dt><dd><span class="eq"><var>u</var> = 1.2(<var>K</var><sub>S</sub> <var>R</var><sub>aS</sub> + <var>K</var><sub>H</sub> <var>R</var><sub>aH</sub>)</span><span class="eq-note">Pressing. Shrinking takes 0.4 (DIN 7190-1). <span class="eq"><var>K</var><sub>S</sub></span> and <span class="eq"><var>K</var><sub>H</sub></span> 2 to 5 by the roughness, <span class="eq"><var>R</var><sub>a</sub></span> from a table by <span class="eq"><var>d</var></span> unless you give it.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Smoothing of the surfaces</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>S</sub></span></th><td>Smoothing factor of the shaft</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>aS</sub></span></th><td>Roughness of the shaft</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>H</sub></span></th><td>Smoothing factor of the hub</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>aH</sub></span></th><td>Roughness of the hub</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>a</sub></span></th><td>Roughness</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Friction coefficient</dt><dd><span class="eq-say"><span class="eq"><var>μ</var></span> from tables by the materials, the mounting, the lubrication and the roughness, or your own. Plated surfaces take 0.45, 0.65 or 0.7.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Friction coefficient</td><td>–</td></tr></tbody></table></dd>
+<dt>Least pressure for the load</dt><dd><span class="eq"><var>p</var><sub>min</sub> = <span class="eq-fr"><span><var>s</var><sub>G</sub> <var>F</var><sub>S</sub></span><span>π <var>μ</var> <var>d</var> <var>L</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>min</sub></span></th><td>Least pressure for the load</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>G</sub></span></th><td>Safety factor wanted against slip</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>S</sub></span></th><td>Force to carry at the joint</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the joint</td><td>mm</td></tr></tbody></table></dd>
+<dt>Highest pressure the parts allow</dt><dd><span class="eq"><var>p</var><sub>max</sub> = <span class="eq-fn">min</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>σ</var><sub>As</sub></span><span><var>s</var><sub>S</sub>(<var>C</var><sub>s</sub> + 1)</span></span>, <span class="eq-fr"><span><var>σ</var><sub>Ah</sub></span><span><var>s</var><sub>S</sub><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>C</var><span class="eq-ss"><sup>2</sup><sub>h</sub></span> + <var>C</var><sub>h</sub> + 1</span></span></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">A solid shaft allows <span class="eq"><var>σ</var><sub>As</sub>/<var>s</var><sub>S</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>max</sub></span></th><td>Highest pressure the parts allow</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>As</sub></span></th><td>Allowed stress of the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>S</sub></span></th><td>Safety factor wanted in strength</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>s</sub></span></th><td>Shape factor of the shaft</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>Ah</sub></span></th><td>Allowed stress of the hub</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Shape factor of the hub</td><td>–</td></tr></tbody></table></dd>
+<dt>Interferences needed and allowed</dt><dd><span class="eq"><span class="eq-one"><var>δ</var><sub>n</sub> = 1000<var>p</var><sub>min</sub> <var>d</var> <var>K</var> + <var>u</var></span><span class="eq-one"><var>δ</var><sub>a</sub> = 1000<var>p</var><sub>max</sub> <var>d</var> <var>K</var> + <var>u</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>n</sub></span></th><td>Interference needed</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>min</sub></span></th><td>Least pressure for the load</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Compliance of the joint</td><td>1/MPa</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Smoothing of the surfaces</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>a</sub></span></th><td>Interference allowed</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>max</sub></span></th><td>Highest pressure the parts allow</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Interferences of the fit</dt><dd><span class="eq"><span class="eq-one"><var>δ</var><sub>min</sub> = <var>e</var><sub>i</sub> − <var>E</var><sub>S</sub></span><span class="eq-one"><var>δ</var><sub>max</sub> = <var>e</var><sub>s</sub> − <var>E</var><sub>I</sub></span></span><span class="eq-note">From the ISO 286 or ANSI B4.1 tables, or your own limits. The mean between them is also worked.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>min</sub></span></th><td>Least interference of the fit</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>i</sub></span></th><td>Lower deviation of the shaft</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>S</sub></span></th><td>Upper deviation of the hole</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>max</sub></span></th><td>Largest interference of the fit</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>s</sub></span></th><td>Upper deviation of the shaft</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>I</sub></span></th><td>Lower deviation of the hole</td><td>µm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">At Each Interference</h3>
+<dl class="eq-list">
+<dt>Pressure for an interference</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span><var>δ</var> − <var>u</var></span><span>1000<var>d</var> <var>K</var></span></span></span><span class="eq-note">For the least, mean and largest interference. Zero when <span class="eq"><var>δ</var></span> ≤ <span class="eq"><var>u</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Interference</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Smoothing of the surfaces</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Compliance of the joint</td><td>1/MPa</td></tr></tbody></table></dd>
+<dt>Friction force and safety factor</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>f</sub> = π <var>μ</var> <var>d</var> <var>L</var> <var>p</var></span><span class="eq-one"><var>S</var><sub>G</sub> = <span class="eq-fr"><span><var>F</var><sub>f</sub></span><span><var>F</var><sub>S</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>f</sub></span></th><td>Friction force of the joint</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the joint</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>G</sub></span></th><td>Safety factor against slip</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>S</sub></span></th><td>Force to carry at the joint</td><td>N</td></tr></tbody></table></dd>
+<dt>Growth of the hub</dt><dd><span class="eq">Δ<var>D</var> = <span class="eq-fr"><span>1000<var>p</var> <var>D</var>(<var>C</var><sub>h</sub> − 1)</span><span><var>E</var><sub>h</sub></span></span></span><span class="eq-note">µm</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>D</var></span></th><td>Growth of the hub&#x27;s outside diameter</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter of the hub</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Shape factor of the hub</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Young&#x27;s modulus of the hub</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Stresses in the hub</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>ho</sub> = <var>p</var>(<var>C</var><sub>h</sub> − 1)</span><span class="eq-one"><var>σ</var><sub>hi</sub> = <var>p</var><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>C</var><span class="eq-ss"><sup>2</sup><sub>h</sub></span> + <var>C</var><sub>h</sub> + 1</span></span></span></span><span class="eq-note">At the outside and the bore. Safety factor <span class="eq"><var>σ</var><sub>Ah</sub></span> over the larger.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ho</sub></span></th><td>Stress at the outside of the hub</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Shape factor of the hub</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>hi</sub></span></th><td>Stress at the bore of the hub</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>Ah</sub></span></th><td>Allowed stress of the hub</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Stresses in the shaft</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>so</sub> = <var>p</var><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>C</var><span class="eq-ss"><sup>2</sup><sub>s</sub></span> − <var>C</var><sub>s</sub> + 1</span></span></span><span class="eq-one"><var>σ</var><sub>si</sub> = <var>p</var>(<var>C</var><sub>s</sub> + 1)</span></span><span class="eq-note">At the surface and the bore, <span class="eq"><var>σ</var><sub>si</sub> = <var>p</var></span> for a solid shaft. Safety factor <span class="eq"><var>σ</var><sub>As</sub></span> over the larger.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>so</sub></span></th><td>Stress at the shaft surface</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>s</sub></span></th><td>Shape factor of the shaft</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>si</sub></span></th><td>Stress at the shaft&#x27;s bore</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>As</sub></span></th><td>Allowed stress of the shaft</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Shrink of a hollow shaft&#x27;s bore</dt><dd><span class="eq">Δ<var>d</var><sub>0</sub> = <span class="eq-fr"><span>1000<var>p</var> <var>d</var><sub>0</sub>(<var>C</var><sub>s</sub> + 1)</span><span><var>E</var><sub>s</sub></span></span></span><span class="eq-note">µm</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>d</var><sub>0</sub></span></th><td>Shrink of the shaft&#x27;s bore</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>0</sub></span></th><td>Bore of a hollow shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>s</sub></span></th><td>Shape factor of the shaft</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>s</sub></span></th><td>Young&#x27;s modulus of the shaft</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety factor in pressure</dt><dd><span class="eq"><var>S</var><sub>p</sub> = <span class="eq-fr"><span><var>p</var><sub>A</sub></span><span><var>p</var><sub>δmax</sub></span></span></span><span class="eq-note">At the largest interference</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>p</sub></span></th><td>Safety factor in pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>A</sub></span></th><td>Allowed pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>δmax</sub></span></th><td>Pressure at the largest interference</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Extra radial force and bending moment</dt><dd><span class="eq">Δ<var>p</var> = <span class="eq-fr"><span>2<var>F</var><sub>R</sub></span><span>π <var>d</var> <var>L</var></span></span> + <span class="eq-fr"><span>12,000<var>M</var></span><span>π <var>d</var> <var>L</var><sup>2</sup></span></span></span><span class="eq-note">Added to and taken from <span class="eq"><var>p</var></span>. The highest is held to the lower of <span class="eq"><var>σ</var><sub>Ah</sub>/<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>C</var><span class="eq-ss"><sup>2</sup><sub>h</sub></span> + <var>C</var><sub>h</sub> + 1</span></span></span> and the shaft&#x27;s limit, the lowest to a quarter of the least pressure.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure added by the radial force and moment</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>R</sub></span></th><td>Radial force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the joint</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Bending moment</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>Ah</sub></span></th><td>Allowed stress of the hub</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Shape factor of the hub</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Pressing</h3>
+<dl class="eq-list">
+<dt>Force to press in</dt><dd><span class="eq"><var>F</var><sub>p</sub> = π <var>d</var> <var>L</var> <var>μ</var> <var>p</var></span><span class="eq-note">At the least, mean or largest interference, as chosen</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>p</sub></span></th><td>Force to press in</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the joint</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">At the Service Temperature</h3>
+<dl class="eq-list">
+<dt>Material values at the service temperature</dt><dd><span class="eq-say"><span class="eq"><var>E</var></span> from the modulus at 20 °C less the fall in each band of temperature for the material group, <span class="eq"><var>α</var></span> from its value at 100 °C by bands, and the allowed stress by a table of shares, or your own</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Coefficient of expansion</td><td>10⁻⁶/K</td></tr></tbody></table></dd>
+<dt>Interference at temperature</dt><dd><span class="eq"><var>δ</var><sub>T</sub> = <var>δ</var> − <var>u</var> + <span class="eq-fr"><span><var>d</var>(<var>T</var><sub>v</sub> − 20)(<var>α</var><sub>s</sub> − <var>α</var><sub>h</sub>)</span><span>1000</span></span></span><span class="eq-note">Then the pressure, forces and stresses as above with the values at temperature</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>T</sub></span></th><td>Interference at the service temperature</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Interference</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Smoothing of the surfaces</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>v</sub></span></th><td>Service temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>s</sub></span></th><td>Expansion of the shaft</td><td>10⁻⁶/K</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>h</sub></span></th><td>Expansion of the hub</td><td>10⁻⁶/K</td></tr></tbody></table></dd>
+<dt>Growth of the hub at temperature</dt><dd><span class="eq">Δ<var>D</var><sub>T</sub> = <span class="eq-fr"><span>1000<var>p</var> <var>D</var>(<var>C</var><sub>h</sub> − 1)</span><span><var>E</var><sub>h</sub></span></span> + <span class="eq-fr"><span><var>D</var>(<var>T</var><sub>v</sub> − 20)<var>α</var><sub>h</sub></span><span>1000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>D</var><sub>T</sub></span></th><td>Growth of the hub at temperature</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the joint</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter of the hub</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>h</sub></span></th><td>Shape factor of the hub</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>h</sub></span></th><td>Young&#x27;s modulus of the hub</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>v</sub></span></th><td>Service temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>h</sub></span></th><td>Expansion of the hub</td><td>10⁻⁶/K</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same fit and loads. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="shrink-fit.html">Shrink Fit</a><span class="text-body-secondary">A hub heated, or a shaft cooled, to fit.</span></li><li><a href="clamped-hub.html">Clamped Hub</a><span class="text-body-secondary">A split or slotted hub clamped on a shaft by bolts: length, bolt preload and thread size.</span></li><li><a href="iso-fit-tolerances.html">ISO Fit Tolerances</a><span class="text-body-secondary">The limits and clearance or interference of the ISO 286 fits.</span></li><li><a href="thick-walled-cylinder.html">Thick-Walled Cylinder</a><span class="text-body-secondary">The same thick-wall theory, with pressure in the bore or outside.</span></li></ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#press-fit" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fric-engine.js?v=88a6b61527"></script>
+<script src="fric-draw.js?v=88a6b61527"></script>
+<script>
+var PART = 'press';
+/* Shared by the Press Fit, Shrink Fit and Clamped Hub pages: the load and material inputs, kept in SI (kW, rpm, N, mm, MPa). */
+window.FRICUI = (function () {
+    'use strict';
+    var C = window.CORE, E = window.SHAFTFRIC;
+    if (!C || !E) { return null; }
+    var $ = C.$, esc = C.esc;
+    var MATS = E.TABLES.mat.map(function (r) { return r.n; });
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    var OWN = [['E', 'Young\'s modulus, E', 'stress', 0], ['nu', 'Poisson\'s ratio, ν', null, 3], ['a', 'Expansion, heating', 'expan', 2], ['sA', 'Allowable stress', 'stress', 0],
+        ['tA', 'Allowable shear stress', 'stress', 0], ['pA', 'Allowable contact pressure', 'stress', 0]];
+    /* the typical values for a material, as the engine finds them */
+    function typical(g, Rm, P, Ks) {
+        var m = E.material(g, Rm, 'si');
+        return { E: m.E, nu: m.nu, a: m.a, sA: E.sigmaA(m), tA: m.tA, pA: Math.round(m.pA0 / (P > 0 ? Ks : 1)), Re: m.Re, type: m.type };
+    }
+    function validCommon(s, D) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.P = inR(s.P, 0, 1e6, D.P); s.n = inR(s.n, 0.01, 1e6, D.n); s.Fa = inR(s.Fa, 0, 1e9, D.Fa);
+        s.src = inR(s.src, 1, 3, 1) | 0; s.load = inR(s.load, 1, 4, 1) | 0; s.dir = inR(s.dir, 1, 2, 1) | 0; s.starts = inR(s.starts, 1, 5, 3) | 0;
+        s.d0 = inR(s.d0, 0, 1e5, 0); s.sfT = inR(s.sfT, 1, 20, D.sfT);
+        ['ms', 'mh'].forEach(function (k) {
+            var m = s[k] && typeof s[k] === 'object' ? s[k] : {}, d = D[k], g = inR(m.g, 1, 9, d.g) | 0, row = E.TABLES.mat[g - 1];
+            s[k] = { g: g, Rm: inR(m.Rm, 20, 3000, row.si.Rm) };
+        });
+        s.mo = s.mo === true;
+        var own = s.own && typeof s.own === 'object' ? s.own : {};
+        s.own = {};
+        ['ms', 'mh'].forEach(function (k) {
+            var t = typical(s[k].g, s[k].Rm, 0, 1), o = own[k] && typeof own[k] === 'object' ? own[k] : {};
+            s.own[k] = {};
+            OWN.forEach(function (r) { s.own[k][r[0]] = inR(o[r[0]], r[0] === 'nu' ? 0.05 : 0.001, r[0] === 'nu' ? 0.5 : 1e7, t[r[0]]); });
+        });
+        return s;
+    }
+    /* the engine's shared inputs */
+    function engineCommon(S) {
+        var st = { u: 'si', P: S.P, n: S.n, Fa: S.Fa, src: S.src, load: S.load, dir: S.dir, starts: S.starts, d0: S.d0, sfT: S.sfT,
+            shaft: { g: S.ms.g, Rm: S.ms.Rm }, hub: { g: S.mh.g, Rm: S.mh.Rm } };
+        if (S.mo) {
+            ['ms', 'mh'].forEach(function (k) {
+                var o = S.own[k], key = k === 'ms' ? 'shaft' : 'hub';
+                st[key].own = { E: o.E, nu: o.nu, a: o.a, sA: o.sA, tA: o.tA, pA: o.pA };
+            });
+        }
+        return st;
+    }
+    function make(S, changed, bindNum) {
+        function imp() { return S.u === 'imp'; }
+        var last = null;
+        function fillMat(G) {
+            if (G) { last = G; } else { G = last; }
+            var C0 = G ? G.C : null, Ks = C0 ? C0.Ks : 1;
+            var rows = OWN.map(function (r) {
+                var cells = ['ms', 'mh'].map(function (k) {
+                    var t = typical(S[k].g, S[k].Rm, S.P, Ks), v = S.mo ? S.own[k][r[0]] : t[r[0]], x = r[2] ? C.fromSI(r[2], v) : v;
+                    var id = 'mo' + k + r[0];
+                    var inp = '<input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal" value="' + esc(trim(x, r[2] === 'stress' && imp() ? 2 : r[3])) + '"' + (S.mo ? '' : ' disabled') + ' aria-label="' + esc((k === 'ms' ? 'Shaft, ' : 'Hub, ') + r[1]) + '">';
+                    return r[2] ? '<div class="input-group">' + inp + '<span class="input-group-text">' + esc(C.unit(r[2])) + '</span></div>' : inp;
+                }).join('');
+                return '<div class="calc-row wd-sub"><label for="moms' + r[0] + '">' + esc(r[1]) + '</label><div class="cm-grid">' + cells + '</div></div>';
+            }).join('');
+            $('matRows').innerHTML = '<div class="calc-row cm-head" aria-hidden="true"><span></span><div class="cm-grid"><span>Shaft</span><span>Hub</span></div></div>' + rows;
+            if (S.mo) {
+                OWN.forEach(function (r) { ['ms', 'mh'].forEach(function (k) { bindNum($('mo' + k + r[0]), r[0] === 'nu' ? 0.05 : 0.001, r[0] === 'nu' ? 0.5 : 1e7, function (x) { S.own[k][r[0]] = x; }, r[2]); }); });
+            }
+            ['ms', 'mh'].forEach(function (k) {
+                var row = E.TABLES.mat[S[k].g - 1], lo = row.si.RmMin, hi = row.si.RmMax;
+                $(k + 'Hint').textContent = 'Rm usually ' + C.show('stress', lo, imp() ? 0 : 0) + ' to ' + C.show('stress', hi, 0) + (row.cast ? '. Cast iron is held to half its Rm' : '');
+            });
+        }
+        function fill() {
+            $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+            $('inP').value = trim(C.fromSI('pow', S.P), 3); $('inN').value = trim(S.n, 2); $('inFa').value = trim(C.fromSI('force', S.Fa), 1);
+            $('selSrc').value = String(S.src); $('selLoad').value = String(S.load); $('dirOne').checked = S.dir === 1; $('dirRev').checked = S.dir === 2; $('selStarts').value = String(S.starts);
+            $('inD0').value = S.d0 > 0 ? trim(C.fromSI('len', S.d0), imp() ? 4 : 2) : ''; $('inSfT').value = trim(S.sfT, 2);
+            $('selMs').value = String(S.ms.g); $('selMh').value = String(S.mh.g);
+            $('inRms').value = trim(C.fromSI('stress', S.ms.Rm), imp() ? 1 : 0); $('inRmh').value = trim(C.fromSI('stress', S.mh.Rm), imp() ? 1 : 0);
+            $('moAuto').checked = !S.mo; $('moOwn').checked = S.mo;
+        }
+        function bind(onUnits) {
+            var opts = MATS.map(function (n, i) { return '<option value="' + (i + 1) + '">' + esc(n) + '</option>'; }).join('');
+            $('selMs').innerHTML = opts; $('selMh').innerHTML = opts;
+            ['unitSI', 'unitImp'].forEach(function (id) { $(id).addEventListener('change', function () { S.u = id === 'unitImp' ? 'imp' : 'si'; onUnits(); changed(); }); });
+            bindNum($('inP'), 0, 1e6, function (x) { S.P = x; }, 'pow'); bindNum($('inN'), 0.01, 1e6, function (x) { S.n = x; });
+            bindNum($('inFa'), 0, 1e9, function (x) { S.Fa = x; }, 'force');
+            bindNum($('inD0'), 0, 1e5, function (x) { S.d0 = x === null ? 0 : x; }, 'len', true); bindNum($('inSfT'), 1, 20, function (x) { S.sfT = x; });
+            [['selSrc', 'src'], ['selLoad', 'load'], ['selStarts', 'starts']].forEach(function (p) { $(p[0]).addEventListener('change', function () { S[p[1]] = +this.value; changed(); }); });
+            ['dirOne', 'dirRev'].forEach(function (id) { $(id).addEventListener('change', function () { S.dir = id === 'dirRev' ? 2 : 1; changed(); }); });
+            [['selMs', 'ms', 'inRms'], ['selMh', 'mh', 'inRmh']].forEach(function (p) {
+                $(p[0]).addEventListener('change', function () {
+                    S[p[1]].g = +this.value;
+                    var row = E.TABLES.mat[S[p[1]].g - 1];
+                    if (S[p[1]].Rm < row.si.RmMin || S[p[1]].Rm > row.si.RmMax) { S[p[1]].Rm = row.si.Rm; $(p[2]).value = trim(C.fromSI('stress', S[p[1]].Rm), imp() ? 1 : 0); }
+                    resetOwn(p[1]); if (S.mo) { fillMat(); } changed();
+                });
+                bindNum($(p[2]), 20, 3000, function (x) { S[p[1]].Rm = x; if (!S.mo) { resetOwn(p[1]); } }, 'stress');
+            });
+            ['moAuto', 'moOwn'].forEach(function (id) { $(id).addEventListener('change', function () { var was = S.mo; S.mo = id === 'moOwn'; if (S.mo && !was) { resetOwn('ms'); resetOwn('mh'); } fillMat(); changed(); }); });
+        }
+        function resetOwn(k) { var t = typical(S[k].g, S[k].Rm, S.P, 1); OWN.forEach(function (r) { S.own[k][r[0]] = t[r[0]]; }); }
+        return { fill: fill, fillMat: fillMat, bind: bind };
+    }
+    return { validCommon: validCommon, engineCommon: engineCommon, make: make, typical: typical, MATS: MATS, OWN: OWN };
+})();
+document.addEventListener('DOMContentLoaded', function () {
+/* Press Fit and Shrink Fit. The calculation is in fric-engine.js (worked here in mm, N, N·m, MPa, °C
+   and µm) and the drawings in fric-draw.js; this script reads the settings, shows the results in the reader's units
+   and keeps the settings. The load and material inputs are shared with the Clamped Hub page (FRICUI). */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.SHAFTFRIC, DR = window.FRICDRAW, UI = window.FRICUI;
+    if (!C || !E || !DR || !UI) { document.getElementById('libAlert').hidden = false; return; }
+    /* two pages share this script: the press fit and the shrink fit */
+    var MT = typeof PART === 'string' && PART === 'press' ? 1 : 2, SLUG = MT === 1 ? 'press-fit' : 'shrink-fit';
+    var $ = C.$, esc = C.esc, num = C.num, show = C.show, KEY = 'ct.ifit.' + (MT === 1 ? 'press' : 'shrink') + '.v1';
+    var DEF = { u: 'si', P: 30, n: 1000, Fa: 500, src: 1, load: 1, dir: 1, starts: 3, d0: 0, sfT: 1.7, ms: { g: 2, Rm: 600 }, mh: { g: 2, Rm: 600 }, mo: false, own: {},
+        mount: MT, oil: 1, plat: 1, mu: null, Ks: null, sfG: 1.5, sfS: 1.4, d: 40, D: 90, L: 50, RaS: null, RaH: null,
+        std: 'iso', sys: 1, hl: 'H', hit: 7, sl: 's', sit: 6, ak: 4, dev: [25, 0, 59, 43],
+        pc: 3, sc: 3, c: null, Ts: 20, Th: 20, aH: null, aS: null, aSc: null, FR: 0, M: 0, Tserv: 20 };
+    /* a pressed fit holds by less friction than a shrunk one, so its example carries a lighter drive */
+    if (MT === 1) { DEF.P = 15; }
+    var HOLES = E.TABLES.isoHoleList, SHAFTS = E.TABLES.isoShaftList;
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    function validState(s) {
+        UI.validCommon(s, DEF);
+        s.mount = MT; s.oil = s.oil === 2 ? 2 : 1; s.plat = inR(s.plat, 1, 3, 1) | 0;
+        s.mu = opt(s.mu, 0.01, 1); s.Ks = opt(s.Ks, 0.5, 10); s.sfG = inR(s.sfG, 1, 20, DEF.sfG); s.sfS = inR(s.sfS, 1, 20, DEF.sfS);
+        s.d = inR(s.d, 0.5, 5000, DEF.d); s.D = inR(s.D, 0.6, 20000, DEF.D); s.L = inR(s.L, 0.1, 20000, DEF.L);
+        s.RaS = opt(s.RaS, 0.01, 100); s.RaH = opt(s.RaH, 0.01, 100);
+        s.std = ['iso', 'ansi', 'own'].indexOf(s.std) >= 0 ? s.std : 'iso'; s.sys = s.sys === 2 ? 2 : 1;
+        if (!HOLES.some(function (r) { return r[0] === s.hl; })) { s.hl = DEF.hl; }
+        if (!SHAFTS.some(function (r) { return r[0] === s.sl; })) { s.sl = DEF.sl; }
+        s.hit = inR(s.hit, 1, 18, DEF.hit) | 0; s.sit = inR(s.sit, 1, 18, DEF.sit) | 0; s.ak = inR(s.ak, 1, 8, DEF.ak) | 0;
+        s.dev = Array.isArray(s.dev) && s.dev.length === 4 && s.dev.every(fin) ? s.dev : DEF.dev.slice();
+        s.pc = inR(s.pc, 1, 3, 3) | 0; s.sc = inR(s.sc, 1, 3, 3) | 0; s.c = opt(s.c, 0, 100);
+        s.Ts = inR(s.Ts, -200, 1000, 20); s.Th = inR(s.Th, -200, 1000, 20); s.aH = opt(s.aH, 0.1, 100); s.aS = opt(s.aS, 0.1, 100); s.aSc = opt(s.aSc, 0.1, 100);
+        s.FR = inR(s.FR, 0, 1e9, 0); s.M = inR(s.M, 0, 1e9, 0); s.Tserv = inR(s.Tserv, -200, 1000, DEF.Tserv);
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+    function fitObj() {
+        return S.std === 'ansi' ? { std: 'ansi', k: S.ak } : S.std === 'own' ? { std: 'own', dev: S.dev.slice() } : { std: 'iso', hole: [S.hl, S.hit], shaft: [S.sl, S.sit] };
+    }
+    function fitName() {
+        if (S.std === 'ansi') { return E.prefList('ansi', S.sys)[S.ak - 1].name; }
+        if (S.std === 'own') { return 'own limits'; }
+        return S.hl + S.hit + '/' + S.sl + S.sit;
+    }
+    function engineState() {
+        var st = UI.engineCommon(S);
+        Object.assign(st, { system: S.sys, mount: S.mount, oil: S.oil, plat: S.plat, mu: S.mu || 0, sfG: S.sfG, sfS: S.sfS, Ks: S.Ks || 0,
+            d: S.d, D: S.D, L: S.L, RaS: S.RaS || 0, RaH: S.RaH || 0, fit: fitObj(), c: S.c, aH: S.aH || 0, aS: S.aS || 0, aSc: S.aSc || 0,
+            Tshaft: S.Ts, Thub: S.Th, pressFit: S.pc, shrinkFit: S.sc, FR: S.FR, M: S.M, Tserv: S.Tserv });
+        return st;
+    }
+    function geomError(G) {
+        if (!(S.d0 < S.d)) { return ['inD0', 'The bore of the shaft must be smaller than the shaft.']; }
+        if (!(S.d < S.D)) { return ['inDh', 'The hub must be larger than the shaft.']; }
+        if (!G.fitOK) { return [S.std === 'ansi' ? 'selAnsi' : 'selHoleL', S.std === 'ansi' ? 'ANSI B4.1 fits run to 19.69 in (500 mm), and FN 3 from 0.95 in (24 mm).' : 'This zone is not defined for a ' + show('len', S.d, imp() ? 3 : 1) + ' shaft in ISO 286. Choose another letter or grade.']; }
+        return null;
+    }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return num(x, imp() ? (a < 1 ? 4 : 3) : (a < 10 ? 2 : a < 100 ? 1 : 0)) + ' ' + C.unit('len'); }
+    function dTxt(v) { return 'Ø' + trim(C.fromSI('len', v), imp() ? 4 : 2) + ' ' + C.unit('len'); }
+    /* a size with its deviations, for the drawings: deviations given in µm, shown in the reader's length unit */
+    function devL(um) { if (!fin(um)) { return ''; } if (Math.abs(um) < 1e-9) { return '0'; } var x = C.fromSI('len', um / 1000); return (x > 0 ? '+' : '−') + trim(Math.abs(x), imp() ? 4 : 3); }
+    function bare(v) { return trim(C.fromSI('len', v), imp() ? 4 : 2); }
+    function tolLab(t, up, lo) { return fin(up) && fin(lo) ? { t: t, up: devL(up), lo: devL(lo) } : { t: t }; }
+    function umTxt(v) { return imp() ? num(C.fromSI('um', v), 5) + ' in' : num(v, Math.abs(v) < 10 ? 1 : 0) + ' µm'; }
+    function umSigned(v) { var t = umTxt(v); return (v > 0 ? '+' : '') + t; }
+    function stTxt(v) { var x = C.fromSI('stress', v), a = Math.abs(x); return num(x, imp() ? (a < 1 ? 3 : a < 10 ? 2 : 1) : (a < 10 ? 1 : 0)) + ' ' + C.unit('stress'); }
+    function fTxt(v) { var x = C.fromSI('force', v), a = Math.abs(x); return num(x, a < 100 ? 1 : 0) + ' ' + C.unit('force'); }
+    function mTxt(v) { var x = C.fromSI('moment', v); return num(x, Math.abs(x) < 10 ? 2 : 1) + ' ' + C.unit('moment'); }
+    function tTxt(v) { return num(C.fromSI('temp', v), 0) + ' ' + C.unit('temp'); }
+    function sfTxt(x) { return x === null || !fin(x) ? '–' : x > 99.95 ? 'over 100' : num(x, 2); }
+
+    /* ── Inputs ── */
+    var queued = false, G = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, blank) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim();
+            if (t === '' && blank) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            var x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (!fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    var ui = UI.make(S, changed, bindNum);
+    function fillZones() {
+        $('selHoleL').innerHTML = HOLES.map(function (r) { return '<option' + (r[0] === S.hl ? ' selected' : '') + '>' + r[0] + '</option>'; }).join('');
+        $('selShaftL').innerHTML = SHAFTS.map(function (r) { return '<option' + (r[0] === S.sl ? ' selected' : '') + '>' + r[0] + '</option>'; }).join('');
+        function its(list, l, cur) { var r = list.filter(function (x) { return x[0] === l; })[0], o = ''; for (var i = r[1]; i <= r[2]; i++) { o += '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + i + '</option>'; } return o; }
+        var hr = HOLES.filter(function (x) { return x[0] === S.hl; })[0], sr = SHAFTS.filter(function (x) { return x[0] === S.sl; })[0];
+        S.hit = Math.max(hr[1], Math.min(hr[2], S.hit)); S.sit = Math.max(sr[1], Math.min(sr[2], S.sit));
+        $('selHoleIT').innerHTML = its(HOLES, S.hl, S.hit); $('selShaftIT').innerHTML = its(SHAFTS, S.sl, S.sit);
+        var list = E.prefList('iso', S.sys), cur = -1;
+        list.forEach(function (f, i) { if (f.hole[0] === S.hl && f.hole[1] === S.hit && f.shaft[0] === S.sl && f.shaft[1] === S.sit) { cur = i; } });
+        $('selPref').innerHTML = (cur < 0 ? '<option value="-1" selected>Not on the list</option>' : '') + list.map(function (f, i) { return '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + f.name + (f.star ? ' *' : '') + '</option>'; }).join('');
+        $('selAnsi').innerHTML = E.prefList('ansi', S.sys).map(function (f, i) { return '<option value="' + (i + 1) + '"' + (i + 1 === S.ak ? ' selected' : '') + '>' + f.name + '</option>'; }).join('');
+    }
+    function fillOwnDev() { ['inES', 'inEI', 'ines', 'inei'].forEach(function (id, i) { $(id).value = trim(C.fromSI('um', S.dev[i]), imp() ? 5 : 1); }); }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        ui.fill(); ui.fillMat(G);
+        $('oilDry').checked = S.oil === 1; $('oilWet').checked = S.oil === 2; $('selPlat').value = String(S.plat);
+        $('inMu').value = S.mu ? trim(S.mu, 3) : ''; $('inKs').value = S.Ks ? trim(S.Ks, 2) : ''; $('inSfG').value = trim(S.sfG, 2); $('inSfS').value = trim(S.sfS, 2);
+        var dl = imp() ? 4 : 2;
+        $('inD').value = trim(C.fromSI('len', S.d), dl); $('inDh').value = trim(C.fromSI('len', S.D), dl); $('inL').value = trim(C.fromSI('len', S.L), dl);
+        $('inRaS').value = S.RaS ? trim(C.fromSI('ra', S.RaS), imp() ? 0 : 2) : ''; $('inRaH').value = S.RaH ? trim(C.fromSI('ra', S.RaH), imp() ? 0 : 2) : '';
+        $('stdIso').checked = S.std === 'iso'; $('stdAnsi').checked = S.std === 'ansi'; $('stdOwn').checked = S.std === 'own'; $('sysHole').checked = S.sys === 1; $('sysShaft').checked = S.sys === 2;
+        fillZones(); fillOwnDev();
+        $('selPressCase').value = String(S.pc); $('selShrinkCase').value = String(S.sc);
+        $('inC').value = S.c !== null ? trim(C.fromSI('len', S.c), imp() ? 5 : 3) : '';
+        $('inTs').value = trim(C.fromSI('temp', S.Ts), 0); $('inTh').value = trim(C.fromSI('temp', S.Th), 0);
+        $('inAh').value = S.aH ? trim(C.fromSI('expan', S.aH), 2) : ''; $('inAs').value = S.aS ? trim(C.fromSI('expan', S.aS), 2) : ''; $('inAsc').value = S.aSc ? trim(C.fromSI('expan', S.aSc), 2) : '';
+        $('inFR').value = trim(C.fromSI('force', S.FR), 1); $('inM').value = trim(C.fromSI('moment', S.M), 2); $('inTserv').value = trim(C.fromSI('temp', S.Tserv), 0);
+        showRows();
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function showRows() {
+        $('isoRows').hidden = S.std !== 'iso'; $('ansiRow').hidden = S.std !== 'ansi'; $('ownRows').hidden = S.std !== 'own';
+        $('pressRows').hidden = S.mount !== 1; $('shrinkRows').hidden = S.mount !== 2;
+    }
+    ui.bind(function () { fillInputs(); });
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['oilDry', 'oilWet'], function (id) { S.oil = id === 'oilWet' ? 2 : 1; });
+    radio(['stdIso', 'stdAnsi', 'stdOwn'], function (id) {
+        var was = S.std;
+        S.std = id === 'stdAnsi' ? 'ansi' : id === 'stdOwn' ? 'own' : 'iso';
+        if (S.std === 'own' && was !== 'own' && G && G.fitOK) { S.dev = [G.ES, G.EI, G.es, G.ei]; fillOwnDev(); }
+        showRows();
+    });
+    radio(['sysHole', 'sysShaft'], function (id) {
+        var sys = id === 'sysShaft' ? 2 : 1;
+        if (sys === S.sys) { return; }
+        S.sys = sys;
+        /* carry the fit over: H7/s6 becomes S7/h6 where the list has it, otherwise the first starred fit */
+        var list = E.prefList('iso', sys), want = sys === 2 ? [S.sl.toUpperCase(), S.hit, 'h', S.sit] : ['H', S.hit, S.hl.toLowerCase(), S.sit];
+        var f = list.filter(function (x) { return x.hole[0] === want[0] && x.hole[1] === want[1] && x.shaft[0] === want[2] && x.shaft[1] === want[3]; })[0]
+            || list.filter(function (x) { return x.hole[0] === want[0] && x.shaft[0] === want[2]; })[0] || list.filter(function (x) { return x.star; })[0];
+        S.hl = f.hole[0]; S.hit = f.hole[1]; S.sl = f.shaft[0]; S.sit = f.shaft[1];
+        fillZones();
+    });
+    $('selPlat').addEventListener('change', function () { S.plat = +this.value; changed(); });
+    bindNum($('inMu'), 0.01, 1, function (x) { S.mu = x; }, null, true); bindNum($('inKs'), 0.5, 10, function (x) { S.Ks = x; }, null, true);
+    bindNum($('inSfG'), 1, 20, function (x) { S.sfG = x; }); bindNum($('inSfS'), 1, 20, function (x) { S.sfS = x; });
+    bindNum($('inD'), 0.5, 5000, function (x) { S.d = x; }, 'len'); bindNum($('inDh'), 0.6, 20000, function (x) { S.D = x; }, 'len'); bindNum($('inL'), 0.1, 20000, function (x) { S.L = x; }, 'len');
+    bindNum($('inRaS'), 0.01, 100, function (x) { S.RaS = x; }, 'ra', true); bindNum($('inRaH'), 0.01, 100, function (x) { S.RaH = x; }, 'ra', true);
+    $('selPref').addEventListener('change', function () {
+        var f = E.prefList('iso', S.sys)[+this.value];
+        if (f) { S.hl = f.hole[0]; S.hit = f.hole[1]; S.sl = f.shaft[0]; S.sit = f.shaft[1]; fillZones(); changed(); }
+    });
+    $('selHoleL').addEventListener('change', function () { S.hl = this.value; fillZones(); changed(); });
+    $('selShaftL').addEventListener('change', function () { S.sl = this.value; fillZones(); changed(); });
+    $('selHoleIT').addEventListener('change', function () { S.hit = +this.value; fillZones(); changed(); });
+    $('selShaftIT').addEventListener('change', function () { S.sit = +this.value; fillZones(); changed(); });
+    $('selAnsi').addEventListener('change', function () { S.ak = +this.value; changed(); });
+    ['inES', 'inEI', 'ines', 'inei'].forEach(function (id, i) { bindNum($(id), -1e5, 1e5, function (x) { S.dev[i] = x; }, 'um'); });
+    $('selPressCase').addEventListener('change', function () { S.pc = +this.value; changed(); });
+    $('selShrinkCase').addEventListener('change', function () { S.sc = +this.value; changed(); });
+    bindNum($('inC'), 0, 100, function (x) { S.c = x; }, 'len', true);
+    bindNum($('inTs'), -200, 1000, function (x) { S.Ts = x; }, 'temp'); bindNum($('inTh'), -200, 1000, function (x) { S.Th = x; }, 'temp');
+    bindNum($('inAh'), 0.1, 100, function (x) { S.aH = x; }, 'expan', true); bindNum($('inAs'), 0.1, 100, function (x) { S.aS = x; }, 'expan', true); bindNum($('inAsc'), 0.1, 100, function (x) { S.aSc = x; }, 'expan', true);
+    bindNum($('inFR'), 0, 1e9, function (x) { S.FR = x; }, 'force'); bindNum($('inM'), 0, 1e9, function (x) { S.M = x; }, 'moment');
+    bindNum($('inTserv'), -200, 1000, function (x) { S.Tserv = x; }, 'temp');
+    $('btnFindFit').addEventListener('click', function () {
+        var st = engineState(), o = E.interference(st), f = E.designFit(st, o);
+        if (f.std === 'own') { S.std = 'own'; S.dev = f.dev.map(function (v) { return Math.round(v * 10) / 10; }); C.toast('No listed fit works here, so limits were designed for it'); }
+        else if (f.std === 'ansi') { S.std = 'ansi'; S.ak = f.k; C.toast('ANSI ' + f.name + ' chosen'); }
+        else { S.std = 'iso'; S.hl = f.hole[0]; S.hit = f.hole[1]; S.sl = f.shaft[0]; S.sit = f.shaft[1]; C.toast(f.name + ' chosen'); }
+        fillInputs(); changed();
+    });
+    var SUG = [];
+    $('btnSuggest').addEventListener('click', function () {
+        SUG = E.suggest(engineState());
+        $('suggestWrap').hidden = false;
+        if (!SUG.length) { $('suggestTable').innerHTML = '<tbody><tr><td>No size up to 15 times the smallest shaft works with the listed fits. Try a stronger hub, a shrink fit or more friction.</td></tr></tbody>'; return; }
+        var lu = C.unit('len');
+        $('suggestTable').innerHTML = '<thead><tr><th>Fit</th><th>d<span class="d-block small fw-normal text-body-secondary">' + lu + '</span></th><th>D<span class="d-block small fw-normal text-body-secondary">' + lu + '</span></th><th>L<span class="d-block small fw-normal text-body-secondary">' + lu + '</span></th><th></th></tr></thead><tbody>'
+            + SUG.map(function (s, i) {
+                var k = imp() ? 4 : 1;
+                return '<tr><td>' + esc(s.fit.name) + (s.fit.star ? ' *' : '') + '</td><td class="calc-num">' + esc(trim(C.fromSI('len', s.d), k)) + '</td><td class="calc-num">' + esc(trim(C.fromSI('len', s.D), k)) + '</td><td class="calc-num">' + esc(trim(C.fromSI('len', s.L), k)) + '</td><td><button type="button" class="btn btn-sm btn-link p-0" data-sug="' + i + '">Use</button></td></tr>';
+            }).join('') + '</tbody>';
+    });
+    $('suggestTable').addEventListener('click', function (e) {
+        var b = e.target.closest('[data-sug]'); if (!b) { return; }
+        var s = SUG[+b.getAttribute('data-sug')];
+        S.d = s.d; S.D = s.D; S.L = s.L; S.RaS = null; S.RaH = null;
+        if (s.fit.std === 'ansi') { S.std = 'ansi'; S.ak = s.fit.k; } else { S.std = 'iso'; S.hl = s.fit.hole[0]; S.hit = s.fit.hole[1]; S.sl = s.fit.shaft[0]; S.sit = s.fit.shaft[1]; }
+        fillInputs(); changed();
+        C.toast('Ø' + trim(C.fromSI('len', s.d), imp() ? 4 : 1) + ' ' + s.fit.name + ' in use');
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
+    C.fold(UI.OWN.map(function (r) { return 'moms' + r[0]; }).concat(UI.OWN.map(function (r) { return 'momh' + r[0]; })), { title: 'Material values used' });
+    C.shareButtons(shareLink);
+
+    /* ── Results ── */
+    function checks(ge) {
+        var list = [], o = G;
+        function add(name, val, lim, ok, note) { list.push({ name: name, val: val, lim: lim, ok: ok, note: !!note }); }
+        if (o.FS > 0) { add('Holds at the loosest fit', sfTxt(o.min.sfG), 'Safety factor at least ' + num(S.sfG, 2), o.min.sfG >= S.sfG); }
+        add('Hub strength at the tightest fit', sfTxt(o.max.sfHub), 'Safety factor at least ' + num(S.sfS, 2), o.max.sfHub >= S.sfS);
+        add('Shaft strength at the tightest fit', sfTxt(o.max.sfShaft), 'Safety factor at least ' + num(S.sfS, 2), o.max.sfShaft >= S.sfS);
+        if (o.C.T > 0) { add('Shaft in torsion', sfTxt(o.tor.sf), 'Safety factor at least ' + num(S.sfT, 2), o.tor.sf >= S.sfT); }
+        add('Contact pressure at the tightest fit', stTxt(o.max.p), 'Up to ' + stTxt(o.pA) + ' without the surfaces yielding. Above it the fit settles a little', o.sfPress >= 1, true);
+        if (S.FR > 0 || S.M > 0) {
+            add('Peak pressure with the extra load', stTxt(o.extra.max.pmax), 'At most ' + stTxt(o.extra.pmaxA), o.extra.max.sf >= 1);
+            add('Low side pressure with the extra load', stTxt(o.extra.min.pmin), 'At least ' + stTxt(o.extra.pminA) + ', a quarter of the loosest fit\'s', o.extra.min.pmin >= o.extra.pminA, true);
+        }
+        if (o.hot && Math.abs(S.Tserv - 20) > 0.5) {
+            if (o.FS > 0) { add('Holds at ' + tTxt(S.Tserv), sfTxt(o.hot.min.sfG), 'Safety factor at least ' + num(S.sfG, 2), o.hot.min.sfG >= S.sfG); }
+            add('Hub and shaft at ' + tTxt(S.Tserv), sfTxt(Math.min(o.hot.max.sfHub, o.hot.max.sfShaft)), 'Safety factor at least ' + num(S.sfS, 2), Math.min(o.hot.max.sfHub, o.hot.max.sfShaft) >= S.sfS);
+        }
+        if (S.mount === 2) { add('Hub heating', tTxt(o.TH), 'Steel below about 200 °C in oil and 350 °C in a furnace, to keep its temper', o.TH <= 350, true); }
+        return list;
+    }
+    function plate(list, ge) {
+        var o = G, fails = list.filter(function (x) { return !x.ok && !x.note; });
+        $('status').textContent = ge ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes';
+        $('status').className = 'badge ' + (ge || fails.length ? 'text-bg-danger' : 'text-bg-success');
+        $('placeName').textContent = 'Ø' + trim(C.fromSI('len', S.d), imp() ? 4 : 2) + ' ' + fitName();
+        $('placeSub').textContent = 'Hub ' + dTxt(S.D) + ' × ' + lenTxt(S.L) + ' · ' + (S.mount === 1 ? 'pressed on' : 'shrunk on') + ' · ' + E.TABLES.mat[S.ms.g - 1].n.toLowerCase() + ' shaft, ' + E.TABLES.mat[S.mh.g - 1].n.toLowerCase() + ' hub';
+        var F = [
+            ['Safety factor against slipping', o.FS > 0 ? sfTxt(o.min.sfG) : '–', 'At the loosest fit. At least ' + num(S.sfG, 2), o.FS > 0 ? o.min.sfG >= S.sfG : null],
+            ['Hub safety factor', sfTxt(o.max.sfHub), 'At the tightest fit. At least ' + num(S.sfS, 2), o.max.sfHub >= S.sfS],
+            ['Shaft safety factor', sfTxt(o.max.sfShaft), 'At the tightest fit. At least ' + num(S.sfS, 2), o.max.sfShaft >= S.sfS],
+            ['Interference', umTxt(o.dMin).replace(/ .*/, '') + ' to ' + umTxt(o.dMax), 'Minimum required ' + umTxt(o.dReq) + '. Maximum allowed ' + umTxt(o.dAllow), o.dMin >= o.dReq && o.dMax <= o.dAllow],
+            S.mount === 1 ? ['Press force', fTxt(o.Fp), (['Loosest', 'Middle', 'Tightest'][S.pc - 1]) + ' fit', null] : ['Heat the hub to', tTxt(o.TH), 'Or cool the shaft to ' + tTxt(o.TSc), null],
+            ['Contact pressure', stTxt(o.min.p).replace(/ .*/, '') + ' to ' + stTxt(o.max.p), 'Loosest to tightest fit', null]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note;
+        if (ge) { note = ge[1]; }
+        else if (fails.length) {
+            note = 'The fit fails ' + (fails.length === 1 ? 'one check' : fails.length + ' checks') + ': ' + fails.map(function (x) { return x.name.toLowerCase(); }).join(', ') + '.';
+            if (o.dReq > o.dAllow) { note += ' The minimum interference required to hold this load is more than the maximum the parts allow. Make the shaft or hub larger, the fit longer, use stronger materials or a shrink fit.'; }
+            else { note += ' A fit between ' + umTxt(o.dReq) + ' and ' + umTxt(o.dAllow) + ' of interference would pass. Find a fit picks one.'; }
+        } else { note = 'The fit passes every check. Its interference of ' + umTxt(o.dMin) + ' to ' + umTxt(o.dMax) + ' sits between the minimum required of ' + umTxt(o.dReq) + ' and the maximum allowable of ' + umTxt(o.dAllow) + '.'; }
+        $('fitNote').textContent = note;
+        $('barPlace').textContent = 'Ø' + trim(C.fromSI('len', S.d), imp() ? 4 : 1) + ' ' + fitName();
+        $('barValue').textContent = (ge ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes') + ' · slip ' + (o.FS > 0 ? sfTxt(o.min.sfG) : '–') + ' · hub ' + sfTxt(o.max.sfHub) + ' · shaft ' + sfTxt(o.max.sfShaft);
+        $('calcBar').hidden = false;
+    }
+    function rowsTable(id, cols, rows) {
+        $(id).innerHTML = '<thead><tr><th></th>' + cols.map(function (c) { return '<th class="text-end">' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="' + (cols.length + 1) + '">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row" class="fw-normal">' + esc(r[0]) + '</th>' + r.slice(1).map(function (v) { return '<td class="calc-num text-end">' + esc(v) + '</td>'; }).join('') + '</tr>';
+        }).join('') + '</tbody>';
+    }
+    function tables(list) {
+        var o = G, Cm = o.C, K = ['min', 'mean', 'max'], COLS = ['Loosest', 'Middle', 'Tightest'];
+        function row(name, fn) { return [name].concat(K.map(function (k) { return fn(o[k], k); })); }
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + list.map(function (x) {
+            return '<tr><td>' + esc(x.name) + '</td><td class="calc-num">' + esc(x.val) + '</td><td class="text-body-secondary">' + esc(x.lim) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : x.note ? '<span class="text-warning-emphasis fw-semibold">Note</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') + '</tbody>';
+        rowsTable('resTable', COLS, [
+            { head: 'Fit' }, row('Interference', function (x) { return umTxt(x.delta); }), row('Less what assembly loses', function (x) { return umTxt(x.eff); }),
+            row('Contact pressure', function (x) { return stTxt(x.p); }), row('Friction force', function (x) { return fTxt(x.Ff); }), row('Safety factor against slipping', function (x) { return sfTxt(x.sfG); }),
+            { head: 'Hub' }, row('Growth of its outside', function (x) { return umTxt(x.dD); }), row('Stress at the bore (von Mises)', function (x) { return stTxt(x.hubIn); }),
+            row('Stress outside', function (x) { return stTxt(x.hubOut); }), row('Safety factor', function (x) { return sfTxt(x.sfHub); }),
+            { head: 'Shaft' }].concat(S.d0 > 0 ? [row('Shrink of its bore', function (x) { return umTxt(x.dd0); })] : []).concat([
+            row(S.d0 > 0 ? 'Stress at the bore' : 'Stress', function (x) { return stTxt(x.shaftIn); }), row('Stress outside', function (x) { return stTxt(x.shaftOut); }), row('Safety factor', function (x) { return sfTxt(x.sfShaft); })]));
+        /* the fit */
+        var fr = [['Hole limits', umSigned(o.ES) + ' / ' + umSigned(o.EI), S.std === 'iso' ? S.hl + S.hit : ''], ['Shaft limits', umSigned(o.es) + ' / ' + umSigned(o.ei), S.std === 'iso' ? S.sl + S.sit : ''],
+            ['Interference of the fit', umTxt(o.dMin) + ' to ' + umTxt(o.dMax), 'Loosest to tightest'],
+            ['Minimum required interference', umTxt(o.dReq), 'Holds the load without slipping at the loosest fit, safety factor ' + num(S.sfG, 2)], ['Maximum allowable interference', umTxt(o.dAllow), 'Hub and shaft stay within their strength, safety factor ' + num(S.sfS, 2)],
+            ['Lost on assembly', umTxt(o.u), (S.mount === 1 ? 'Surface peaks smoothed by pressing' : 'Surface peaks settling') + '. Ra ' + num(C.fromSI('ra', o.RaS), imp() ? 0 : 2) + ' / ' + num(C.fromSI('ra', o.RaH), imp() ? 0 : 2) + ' ' + C.unit('ra')],
+            ['Friction coefficient', num(o.mu, 2), S.mu ? 'Your own' : 'From the materials and surfaces'], ['Service factor', num(o.Ks, 1), S.Ks ? 'Your own' : 'From the drive, load and starts'],
+            ['Load on the fit', fTxt(o.FS), 'Torque ' + mTxt(Cm.T) + ' × ' + num(o.Ks, 1) + ', axial ' + fTxt(S.Fa)]];
+        $('fitTable').innerHTML = '<tbody>' + fr.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        /* assembly */
+        var mr = S.mount === 1
+            ? [['Press force', fTxt(o.Fp), (['Loosest', 'Middle', 'Tightest'][S.pc - 1]) + ' fit, μ ' + num(o.mu, 2) + '. Oiled surfaces press easier but hold less'], ['Force to press off', fTxt(o.Fp * 1.2) + ' to ' + fTxt(o.Fp * 1.25), 'About 20 to 25% more'], ['Pressing speed', 'At most 2 mm/s', 'Oil steel parts to stop seizing']]
+            : [['Heat the hub to', tTxt(o.TH), 'With the shaft at ' + tTxt(S.Ts) + '. Clearance ' + lenTxt(o.c)], ['Or cool the shaft to', tTxt(o.TSc), 'With the hub at ' + tTxt(S.Th) + '. Dry ice reaches ' + tTxt(-78) + ', liquid nitrogen ' + tTxt(-196)],
+                ['Expansion used', num(C.fromSI('expan', o.aH), 2) + ' / ' + num(C.fromSI('expan', o.aS), 2) + ' / ' + num(C.fromSI('expan', o.aSc), 2) + ' ' + C.unit('expan'), 'Hub heating / shaft heating / shaft cooling']];
+        $('mountTable').innerHTML = '<tbody>' + mr.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('cHint').textContent = '0.001 d'; $('inC').placeholder = 'Auto ' + trim(C.fromSI('len', S.c ? 0.001 * S.d : o.c), imp() ? 5 : 3);
+        $('ahHint').textContent = 'The material\'s value'; $('inAh').placeholder = 'Auto ' + num(C.fromSI('expan', E.material(S.mh.g, S.mh.Rm, 'si').a), 2);
+        $('asHint').textContent = 'The material\'s value'; $('inAs').placeholder = 'Auto ' + num(C.fromSI('expan', E.material(S.ms.g, S.ms.Rm, 'si').a), 2);
+        $('ascHint').textContent = 'Lower than for heating'; $('inAsc').placeholder = 'Auto ' + num(C.fromSI('expan', E.material(S.ms.g, S.ms.Rm, 'si').aC), 2);
+        /* extra load */
+        if (S.FR > 0 || S.M > 0) {
+            rowsTable('extraTable', COLS, [['Change in pressure, ±', '', stTxt(o.dp), ''], row('Contact pressure', function (x) { return stTxt(x.p); }),
+                [ 'Highest pressure'].concat(K.map(function (k) { return stTxt(o.extra[k].pmax); })), ['Allowed highest', '', stTxt(o.extra.pmaxA), ''],
+                ['Safety factor'].concat(K.map(function (k) { return sfTxt(o.extra[k].sf); })), ['Lowest pressure'].concat(K.map(function (k) { return stTxt(o.extra[k].pmin); })),
+                ['Wanted lowest', stTxt(o.extra.pminA), '', '']]);
+        } else { $('extraTable').innerHTML = '<tbody><tr><td class="text-body-secondary">Give a radial force or bending moment to check the pressure under it.</td></tr></tbody>'; }
+        /* working temperature */
+        var h = o.hot, ms = E.material(S.ms.g, S.ms.Rm, 'si');
+        rowsTable('tempMat', ['Shaft, 20 °C', 'Shaft, hot', 'Hub, 20 °C', 'Hub, hot'].map(function (t) { return imp() ? t.replace('20 °C', '68 °F') : t; }).map(function (t) { return t.replace('hot', tTxt(S.Tserv)); }), [
+            ['Young\'s modulus', stTxt(Cm.ms.E), stTxt(+h.ES.toPrecision(4)), stTxt(Cm.mh.E), stTxt(+h.EH.toPrecision(4))],
+            ['Expansion (' + C.unit('expan') + ')', num(C.fromSI('expan', h.aS20), 2), num(C.fromSI('expan', h.aS), 2), num(C.fromSI('expan', h.aH20), 2), num(C.fromSI('expan', h.aH), 2)],
+            ['Allowable stress', stTxt(o.sAs), stTxt(h.sAs), stTxt(o.sAh), stTxt(h.sAh)]]);
+        rowsTable('tempTable', COLS, [
+            ['Interference, hot'].concat(K.map(function (k) { return umTxt(h[k].delta); })), ['Contact pressure'].concat(K.map(function (k) { return stTxt(h[k].p); })),
+            ['Friction force'].concat(K.map(function (k) { return fTxt(h[k].Ff); })), ['Safety factor against slipping'].concat(K.map(function (k) { return sfTxt(h[k].sfG); })),
+            ['Hub safety factor'].concat(K.map(function (k) { return sfTxt(h[k].sfHub); })), ['Shaft safety factor'].concat(K.map(function (k) { return sfTxt(h[k].sfShaft); }))]);
+        /* hints */
+        $('torqueHint').textContent = 'Torque ' + mTxt(Cm.T);
+        $('dminHint').textContent = 'Usually 1.5 to 3. The shaft needs at least ' + dTxt(Cm.dmin);
+        $('dHint').textContent = 'At least ' + dTxt(Cm.dmin) + ' for torsion. 20 to 30% more if the shaft also bends';
+        $('muHint').textContent = 'From the materials, surfaces and assembly'; $('inMu').placeholder = 'Auto ' + num(S.mu ? E.frictionA(true, S.ms.g, S.mh.g, S.oil, S.mount, S.plat, o.RaS, o.RaH) : o.mu, 2);
+        $('ksHint').textContent = 'From the drive, the load and the starts'; $('inKs').placeholder = 'Auto ' + num(Cm.Ks, 1);
+        var r0 = E.roughness(true, S.d);
+        $('raHint').textContent = 'The usual finish for the size'; $('inRaS').placeholder = 'Auto ' + num(C.fromSI('ra', r0[0]), imp() ? 0 : 1); $('inRaH').placeholder = 'Auto ' + num(C.fromSI('ra', r0[1]), imp() ? 0 : 1);
+    }
+    function drawFigs() {
+        var o = G;
+        /* the shaft and the hub apart, each with its own size and tolerance: the shaft Ø40 s6, the hub bore Ø40 H7 */
+        var iso = S.std === 'iso', ok = fin(o.ES) && fin(o.es);
+        $('jointFig').innerHTML = DR.parts({ d: S.d, D: S.D, L: S.L, d0: S.d0, tipHub: 'Hub ' + dTxt(S.D) + ' × ' + lenTxt(S.L), tipShaft: 'Shaft ' + dTxt(S.d),
+            lab: { shaft: tolLab('Ø' + bare(S.d) + (iso ? ' ' + S.sl + S.sit : ''), ok ? o.es : NaN, ok ? o.ei : NaN), bore: tolLab('Bore Ø' + bare(S.d) + (iso ? ' ' + S.hl + S.hit : ''), ok ? o.ES : NaN, ok ? o.EI : NaN),
+                D: 'Outside Ø' + bare(S.D), L: 'L ' + bare(S.L), bore0: 'Bore Ø' + bare(S.d0) } }, $('jointFig'));
+        $('zoneFig').innerHTML = DR.zones({ ES: o.ES, EI: o.EI, es: o.es, ei: o.ei, dMin: o.dMin, dMax: o.dMax, dReq: o.dReq, dAllow: o.dAllow,
+            hole: S.std === 'iso' ? S.hl + S.hit : 'Hole', shaft: S.std === 'iso' ? S.sl + S.sit : 'Shaft', um: umTxt }, $('zoneFig'));
+    }
+    function render() {
+        document.querySelectorAll('#calcForm [data-geom]').forEach(function (el) { el.classList.remove('is-invalid'); delete el.dataset.geom; });
+        G = E.interference(engineState());
+        var ge = geomError(G);
+        if (ge && $(ge[0])) { $(ge[0]).classList.add('is-invalid'); $(ge[0]).dataset.geom = '1'; }
+        if (!S.mo) { ui.fillMat(G); }
+        var list = checks(ge);
+        plate(list, ge); tables(list); drawFigs();
+        var sh = S.std === 'iso' && !E.isoOK(S.d, S.hl, S.hit), ss = S.std === 'iso' && !E.isoOK(S.d, S.sl, S.sit);
+        $('selHoleL').classList.toggle('text-danger', sh); $('selHoleIT').classList.toggle('text-danger', sh);
+        $('selShaftL').classList.toggle('text-danger', ss); $('selShaftIT').classList.toggle('text-danger', ss);
+    }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (G) { drawFigs(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

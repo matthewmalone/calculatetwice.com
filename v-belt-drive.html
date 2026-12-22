@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Belt Drive Calculator – Calculate Twice</title>
+    <meta name="description" content="Number of belts, pulley sizes, belt length, centre distance, tension and shaft load for ISO, DIN and ANSI/RMA V-belts.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/v-belt-drive.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="V-Belt Drive Calculator – Calculate Twice">
+    <meta property="og:description" content="Number of belts, pulley sizes, belt length, centre distance, tension and shaft load for ISO, DIN and ANSI/RMA V-belts.">
+    <meta property="og:url" content="https://www.calculatetwice.com/v-belt-drive.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="V-Belt Drive Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Number of belts, pulley sizes, belt length, centre distance, tension and shaft load for ISO, DIN and ANSI/RMA V-belts.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/v-belt-drive.html#app", "name": "V-Belt Drive", "url": "https://www.calculatetwice.com/v-belt-drive.html", "description": "Number of belts, pulley sizes, belt length, centre distance, tension and shaft load for ISO, DIN and ANSI/RMA V-belts.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "V-Belt Drive", "item": "https://www.calculatetwice.com/v-belt-drive.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#v-belt-drive">V-Belt Drive</a>
+        <a href="#drive">Drive</a>
+        <a href="#belt">Belt</a>
+        <a href="#pulleys">Pulleys and Centres</a>
+        <a href="#service">Service</a>
+        <a href="#checks">Checks</a>
+        <a href="#compare">Compare Belt Sections</a>
+        <a href="#power">Power and Forces</a>
+        <a href="#geometry">Pulleys, Length and Centres</a>
+        <a href="#dims">Belt and Groove Dimensions</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="v-belt-drive">
+        <h1 class="mb-3">V-Belt Drive</h1>
+        <p>Design a V-belt drive between two pulleys: the number of belts, the pulley sizes, belt length and centre distance, the belt tension and the load on the shafts. Includes ISO and DIN metric belts and ANSI/RMA inch belts, with a comparison of every section.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The belt tables did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#belt" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="cd-figs">
+                <figure class="ev-fig mb-0"><div id="driveFig" role="img" aria-label="Drawing of the drive"></div></figure>
+                <div class="cd-chainfig" id="grooveFig" role="img" aria-label="Section through the pulley grooves"></div>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw cd-sw-steel"></span>Pulleys</li>
+                <li><span class="sm-ln cd-ln-pitch"></span>Pitch circles</li>
+                <li><span class="sm-ln vb-ln-belt"></span><span id="lgBelt">Belt</span></li>
+            </ul>
+            <p class="mb-0 mt-2" id="driveNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="drive">
+        <h2 class="border-top pt-4 mt-5">Drive</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Power to transmit<span class="calc-hint">At the driving pulley. V-belt drives usually carry 0.5 to 500 kW (0.7 to 700 hp)</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN1">Driving pulley speed<span class="calc-hint">The motor shaft, usually 400 to 3000 rpm</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN1" min="1" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="rowN2">
+            <label for="inN2">Driven pulley speed wanted<span class="calc-hint" id="n2Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN2" min="1" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+    </section>
+
+    <section id="belt">
+        <h2 class="border-top pt-4 mt-5">Belt</h2>
+        <div class="calc-row">
+            <label for="selType">Belt section<span class="calc-hint" id="typeHint"></span></label>
+            <select class="form-select" id="selType"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inK">Number of belts<span class="calc-hint" id="kHint"></span></label>
+            <input type="number" class="form-control" id="inK" min="1" max="30" step="1" inputmode="numeric" placeholder="Auto">
+        </div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Size automatically<span class="calc-hint">The smallest drive with the belt section above</span></span>
+            <div class="calc-btns"><button type="button" class="btn btn-primary w-100" id="btnLightest">Use the smallest drive that passes</button><a class="btn btn-primary w-100" href="#compare">Compare all sections</a></div>
+        </div>
+    </section>
+
+    <section id="pulleys">
+        <h2 class="border-top pt-4 mt-5">Pulleys and Centres</h2>
+        <div class="calc-row">
+            <label for="inD1">Driving pulley pitch diameter<span class="calc-hint" id="d1Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD1" min="1" step="any" inputmode="decimal" list="dpList"><span class="input-group-text" data-unit="len">mm</span></div>
+            <datalist id="dpList"></datalist>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="d2Label">Driven pulley<span class="calc-hint" id="d2Hint"></span></span>
+            <div class="btn-group" role="group" aria-labelledby="d2Label">
+                <input type="radio" class="btn-check" name="d2m" id="d2Std" autocomplete="off"><label class="btn btn-outline-secondary" for="d2Std">Standard size</label>
+                <input type="radio" class="btn-check" name="d2m" id="d2Exact" autocomplete="off"><label class="btn btn-outline-secondary" for="d2Exact">Exact for the speed</label>
+                <input type="radio" class="btn-check" name="d2m" id="d2Own" autocomplete="off"><label class="btn btn-outline-secondary" for="d2Own">Set the size</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowD2">
+            <label for="inD2">Driven pulley pitch diameter<span class="calc-hint" id="d2OwnHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD2" min="1" step="any" inputmode="decimal" list="dpList"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inC">Centre distance wanted<span class="calc-hint" id="cHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inC" min="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cd">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="lLabel">Belt length<span class="calc-hint" id="lHint"></span></span>
+            <div class="btn-group" role="group" aria-labelledby="lLabel">
+                <input type="radio" class="btn-check" name="lm" id="lStd" autocomplete="off"><label class="btn btn-outline-secondary" for="lStd">Standard length</label>
+                <input type="radio" class="btn-check" name="lm" id="lExact" autocomplete="off"><label class="btn btn-outline-secondary" for="lExact">Exact for the centres</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="service">
+        <h2 class="border-top pt-4 mt-5">Service</h2>
+        <div class="calc-row">
+            <label for="selDriving">Driving machine<span class="calc-hint">Sets the service factor c2, with the driven machine and the hours</span></label>
+            <select class="form-select" id="selDriving">
+                <option value="1">A, smooth: electric motor with normal starting, turbine</option>
+                <option value="2">B, uneven: high-torque motor, engine</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selDriven">Driven machine</label>
+            <select class="form-select" id="selDriven">
+                <option value="1">Light shocks: fans, centrifugal pumps, belt conveyors, lathes</option>
+                <option value="2">Medium shocks: milling machines, piston pumps, generators, elevators</option>
+                <option value="3">Heavy shocks: presses, screw conveyors, one or two cylinder compressors</option>
+                <option value="4">Very heavy shocks: hoists, crushers, hammer mills, excavators</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selHours">Running each day</label>
+            <select class="form-select" id="selHours">
+                <option value="1">Up to 8 hours</option>
+                <option value="2">Up to 16 hours</option>
+                <option value="3">More than 16 hours</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inSlip">Belt slip<span class="calc-hint" id="slipHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSlip" min="0" max="10" step="any" inputmode="decimal" placeholder="Auto"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inEff">Efficiency<span class="calc-hint" id="effHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inEff" min="50" max="100" step="any" inputmode="decimal" placeholder="Auto"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inCs">Tension margin<span class="calc-hint" id="csHint"></span></label>
+            <input type="number" class="form-control" id="inCs" min="1" max="2" step="any" inputmode="decimal" placeholder="Auto">
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <p>Each check for the drive. It is fit for use when all of them pass.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="compare">
+        <h2 class="border-top pt-4 mt-5">Compare Belt Sections</h2>
+        <p id="cmpNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-rows" id="cmpTable"></table>
+        </div>
+    </section>
+
+    <section id="power">
+        <h2 class="border-top pt-4 mt-5">Power and Forces</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="powerTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="geometry">
+        <h2 class="border-top pt-4 mt-5">Pulleys, Length and Centres</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="geoTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="dims">
+        <h2 class="border-top pt-4 mt-5">Belt and Groove Dimensions</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="dimTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The driven pulley is the driving pulley × the speed ratio, made a little smaller for the belt's slip, then taken to the nearest standard size if you choose.</li>
+            <li>Belt length is 2C + π(D1 + D2) ÷ 2 + (D2 − D1)² ÷ 4C, on the pitch line. With a standard length, the centre distance is worked back from it. The wrap on the small pulley is 2 acos((D2 − D1) ÷ 2C).</li>
+            <li>The power one belt can carry is taken at the small pulley. For ISO and DIN belts it comes from the power tables of the standards, by speed and pitch diameter, for a ratio of 1 and for 3 or more. For ANSI/RMA belts it comes from the RMA power equations with the speed ratio factor.</li>
+            <li>That power is multiplied by the wrap factor c1 = 1.25 (1 − 0.2<sup>β/180</sup>) and the length factor c3, and divided by the service factor c2. The number of belts is the power ÷ the power per belt, rounded up. Ten or fewer is usual.</li>
+            <li>The pull from the power is 1000 P ÷ v. The belts are tensioned so that they do not slip: the static tension is (m + 1) ÷ 2(m − 1) × margin × pull + the centrifugal pull q v² per belt, where m = e<sup>μ′β</sup> and μ′ is the friction coefficient made larger by the wedge of the groove.</li>
+            <li>Slip and efficiency follow from the ratio of pull to tension. The load on the shafts comes from the tight and slack sides of the belts and the angle between them.</li>
+            <li>Pulley masses treat the pulleys as cast iron, with a rim and a hub joined by a web, on shafts sized from the torque. Belt makers' own ratings are often higher than those of the standards, so check the final design against the belt maker's catalogue.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Metric belts: ISO 4184, DIN 7753 (narrow SPZ, SPA, SPB, SPC) and DIN 2215 (classical Z to E), with their power tables, standard lengths and pulley diameters.</li>
+            <li>Inch belts: ANSI/RMA IP-22 (narrow 3V, 5V, 8V), IP-20 (classical A to D and the cogged AX to CX) and IP-23 (light duty 3L to 5L), with the RMA power equations and speed ratio factors.</li>
+            <li>Service factors, groove sizes and the length factors: the same standards and DIN 2211.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, power in kW, forces in N and speeds in rpm. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Pulleys and Belt</h3>
+<dl class="eq-list">
+<dt>Driven pulley</dt><dd><span class="eq"><var>d</var><sub>2</sub> = <span class="eq-fr"><span><var>d</var><sub>1</sub> <var>i</var></span><span>1 + <var>s</var><sub>l</sub>/100</span></span></span><span class="eq-note">Or the nearest standard, then <span class="eq"><var>n</var><sub>2</sub> = <var>n</var><sub>1</sub> <var>d</var><sub>1</sub>/(<var>d</var><sub>2</sub>(1 + <var>s</var><sub>l</sub>/100))</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Diameter of the driven pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Diameter of the driving pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Speed ratio wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>l</sub></span></th><td>Slip</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>2</sub></span></th><td>Speed of the driven pulley</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Speed of the driving pulley</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Length and centres</dt><dd><span class="eq-say">The length from the centres wanted, then the nearest standard length and the centres for it</span></dd>
+<dt>Flexing</dt><dd><span class="eq"><var>f</var><sub>b</sub> = <span class="eq-fr"><span>2000<var>v</var></span><span><var>L</var></span></span></span><span class="eq-note">Per second, at most the limit of the section</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>b</sub></span></th><td>Flexing frequency</td><td>1/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Belt speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Belt length</td><td>mm</td></tr></tbody></table></dd>
+<dt>Centre distance range</dt><dd><span class="eq"><span class="eq-one"><var>C</var><sub>min</sub> = 0.6(<var>d</var><sub>1</sub> + <var>d</var><sub>2</sub>)</span><span class="eq-one"><var>C</var><sub>max</sub> = 2(<var>d</var><sub>1</sub> + <var>d</var><sub>2</sub>)</span></span><span class="eq-note">Best about <span class="eq"><var>d</var><sub>1</sub> + <var>d</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>min</sub></span></th><td>Least centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Diameter of the driving pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Diameter of the driven pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>max</sub></span></th><td>Largest centre distance</td><td>mm</td></tr></tbody></table></dd>
+<dt>Belt length</dt><dd><span class="eq"><var>L</var> = 2<var>C</var> + <span class="eq-fr"><span>π(<var>d</var><sub>1</sub> + <var>d</var><sub>2</sub>)</span><span>2</span></span> + <span class="eq-fr"><span>(<var>d</var><sub>2</sub> − <var>d</var><sub>1</sub>)<sup>2</sup></span><span>4<var>C</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Belt length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Diameter of the driving pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Diameter of the driven pulley</td><td>mm</td></tr></tbody></table></dd>
+<dt>Centre distance for a length</dt><dd><span class="eq"><span class="eq-one"><var>C</var> = <span class="eq-fr"><span><var>a</var> + <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>a</var><sup>2</sup> − 2(<var>d</var><sub>2</sub> − <var>d</var><sub>1</sub>)<sup>2</sup></span></span></span><span>4</span></span></span><span class="eq-one"><var>a</var> = <var>L</var> − <span class="eq-fr"><span>π(<var>d</var><sub>1</sub> + <var>d</var><sub>2</sub>)</span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Auxiliary length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Diameter of the driven pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Diameter of the driving pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Belt length</td><td>mm</td></tr></tbody></table></dd>
+<dt>Wrap</dt><dd><span class="eq"><span class="eq-one"><var>β</var><sub>1</sub> = 2<span class="eq-fn">acos</span><span class="eq-fr"><span><var>d</var><sub>2</sub> − <var>d</var><sub>1</sub></span><span>2<var>C</var></span></span></span><span class="eq-one"><var>β</var><sub>2</sub> = 360° − <var>β</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>β</var><sub>1</sub></span></th><td>Wrap on the driving pulley</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Diameter of the driven pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Diameter of the driving pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>2</sub></span></th><td>Wrap on the driven pulley</td><td>°</td></tr></tbody></table></dd>
+<dt>Belt speed</dt><dd><span class="eq"><var>v</var> = <span class="eq-fr"><span>π <var>d</var><sub>1</sub> <var>n</var><sub>1</sub></span><span>60000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Belt speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Diameter of the driving pulley</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Speed of the driving pulley</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Torques</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>1</sub> = <span class="eq-fr"><span>9550<var>P</var></span><span><var>n</var><sub>1</sub></span></span></span><span class="eq-one"><var>T</var><sub>2</sub> = <span class="eq-fr"><span>9550<var>P</var><sub>2</sub></span><span><var>n</var><sub>2</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Torque at the driving pulley</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>1</sub></span></th><td>Speed of the driving pulley</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Torque at the driven pulley</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>2</sub></span></th><td>Power at the driven pulley</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>2</sub></span></th><td>Speed of the driven pulley</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Pulley mass</dt><dd><span class="eq"><var>m</var><sub>p</sub> = <var>ρ</var><sub>p</sub><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>π <var>D</var><sup>2</sup> <var>W</var></span><span>4</span></span> − <span class="eq-fr"><span>π(<var>D</var> − 2<var>s</var>)<sup>2</sup>(<var>W</var> − <var>s</var>)</span><span>4</span></span> + <span class="eq-fr"><span>π(<var>d</var><sub>s</sub> + 2<var>s</var>)<sup>2</sup>(<var>W</var> − <var>s</var>)</span><span>4</span></span> − <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>s</sub></span> <var>W</var></span><span>4</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">A rim and a hub joined by a web, cast iron 7250 kg/m³, the shaft from its torque at 20 MPa shear</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>p</sub></span></th><td>Mass of a pulley</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>p</sub></span></th><td>Density of the pulley</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter of the pulley</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Face width of the pulley</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Wall thickness</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>s</sub></span></th><td>Shaft diameter</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Power</h3>
+<dl class="eq-list">
+<dt>Power of one belt, ISO sections</dt><dd><span class="eq-say"><span class="eq"><var>P</var><sub>0</sub></span> from the power tables of ISO 4184 and DIN 7753 / DIN 2215 by the small pulley&#x27;s diameter and speed, between the tables for ratios 1 and 3. Past the speeds listed, from the next equation.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Power of one belt</td><td>kW</td></tr></tbody></table></dd>
+<dt>Power past the table</dt><dd><span class="eq"><var>P</var><sub>0</sub> = <var>d</var> <var>n</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>c</var><sub>0</sub> − <span class="eq-fr"><span><var>c</var><sub>1</sub></span><span><var>d</var></span></span> − <var>c</var><sub>2</sub>(<var>d</var> <var>n</var>)<sup>2</sup> − <var>c</var><sub>3</sub> <span class="eq-fn">log</span>(<var>d</var> <var>n</var>)<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> + <var>c</var><sub>4</sub> <var>n</var></span><span class="eq-note">Fitted to each power table of the ISO sections</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Power of one belt</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Small pulley datum diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed of the small pulley</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>0</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>1</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>2</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>3</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>4</sub></span></th><td>Constant of the section</td><td>–</td></tr></tbody></table></dd>
+<dt>Power of one belt, RMA narrow</dt><dd><span class="eq"><var>P</var><sub>0</sub> = 0.7457<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>d</var> <var>r</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>c</var><sub>0</sub> − <span class="eq-fr"><span><var>c</var><sub>1</sub></span><span><var>d</var></span></span> − <var>c</var><sub>2</sub>(<var>d</var> <var>r</var>)<sup>2</sup> − <var>c</var><sub>3</sub> <span class="eq-fn">log</span>(<var>d</var> <var>r</var>)<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> + <var>K</var><sub>sr</sub><var>r</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note"><span class="eq"><var>d</var></span> the small pitch diameter in inches, <span class="eq"><var>r</var></span> the faster speed in thousands of rpm, <span class="eq"><var>K</var><sub>sr</sub></span> by the ratio. Classical sections add <span class="eq"><var>c</var><sub>4</sub> <var>r</var>(1 − 1/<var>K</var><sub>sr</sub>)</span> in place of <span class="eq"><var>K</var><sub>sr</sub><var>r</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Power of one belt</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Small pitch diameter</td><td>in</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Faster speed</td><td>1000 rpm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>0</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>1</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>2</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>3</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>sr</sub></span></th><td>Speed ratio factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>4</sub></span></th><td>Constant of the section</td><td>–</td></tr></tbody></table></dd>
+<dt>Arc of contact factor</dt><dd><span class="eq"><var>c</var><sub>1</sub> = 1.25(1 − 0.2<sup><var>β</var>/180°</sup>)</span><span class="eq-note">For each pulley</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>1</sub></span></th><td>Arc of contact factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Wrap on the small pulley</td><td>rad</td></tr></tbody></table></dd>
+<dt>Rated power of one belt</dt><dd><span class="eq"><var>P</var><sub>R</sub> = <span class="eq-fr"><span><var>P</var><sub>0</sub> <var>c</var><sub>1</sub> <var>c</var><sub>3</sub></span><span><var>c</var><sub>2</sub></span></span></span><span class="eq-note"><span class="eq"><var>c</var><sub>2</sub></span> the service factor by the driving and driven machines and the hours a day, <span class="eq"><var>c</var><sub>3</sub></span> the length factor of the section</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>R</sub></span></th><td>Rated power of one belt</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Power of one belt</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>1</sub></span></th><td>Arc of contact factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>3</sub></span></th><td>Length factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>2</sub></span></th><td>Service factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Number of belts</dt><dd><span class="eq"><var>k</var> = <span class="eq-fr"><span><var>P</var></span><span><var>P</var><sub>R</sub></span></span></span><span class="eq-note">Rounded up, at each pulley, the driven one with <span class="eq"><var>P</var><sub>2</sub> = <var>P</var> <var>η</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Number of belts</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>R</sub></span></th><td>Rated power of one belt</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>2</sub></span></th><td>Power at the driven pulley</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Forces</h3>
+<dl class="eq-list">
+<dt>Effective pull</dt><dd><span class="eq"><var>F</var><sub>u</sub> = <span class="eq-fr"><span>1000<var>P</var></span><span><var>v</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Effective pull</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Belt speed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Friction</dt><dd><span class="eq"><span class="eq-one"><var>μ</var>′ = <span class="eq-fr"><span><var>μ</var><sub>0</sub></span><span><span class="eq-fn">sin</span>(<var>α</var>/2) + <var>μ</var><sub>0</sub> <span class="eq-fn">cos</span>(<var>α</var>/2)</span></span></span><span class="eq-one"><var>μ</var><sub>0</sub> = 0.35 + 0.012<var>v</var></span><span class="eq-one"><var>m</var> = <span class="eq-fn">e</span><sup><var>μ</var>′<var>β</var></sup></span></span><span class="eq-note"><span class="eq"><var>α</var></span> the groove angle of the small pulley, <span class="eq"><var>β</var></span> its wrap in radians</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var>′</span></th><td>Friction in the groove</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>0</sub></span></th><td>Friction of the belt</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Groove angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Belt speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Tension ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Wrap on the small pulley</td><td>rad</td></tr></tbody></table></dd>
+<dt>From the mass at speed</dt><dd><span class="eq"><var>F</var><sub>c</sub> = <var>q</var> <var>v</var><sup>2</sup> <var>k</var></span><span class="eq-note"><span class="eq"><var>q</var></span> the mass of the belt per metre</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Pull from the mass at speed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Mass of a belt per metre</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Belt speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Number of belts</td><td>–</td></tr></tbody></table></dd>
+<dt>Static tension</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>o</sub> = <span class="eq-fr"><span><var>m</var> + 1</span><span>2(<var>m</var> − 1)</span></span><var>c</var><sub>s</sub> <var>F</var><sub>u</sub> + <var>F</var><sub>c</sub></span><span class="eq-one"><var>c</var><sub>s</sub> = 1 + <span class="eq-fr"><span><var>s</var><sub>d</sub> + <var>s</var><sub>n</sub></span><span>20</span></span></span></span><span class="eq-note"><span class="eq"><var>c</var><sub>s</sub></span> by the driving and driven machines, unless given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>o</sub></span></th><td>Static tension</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Tension ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>s</sub></span></th><td>Tension factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Effective pull</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Pull from the mass at speed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>d</sub></span></th><td>Driving machine class, 1 to 4</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>n</sub></span></th><td>Driven machine class, 1 to 4</td><td>–</td></tr></tbody></table></dd>
+<dt>Strand forces</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>1</sub> = <var>F</var><sub>o</sub> + <span class="eq-fr"><span><var>F</var><sub>u</sub></span><span>2</span></span></span><span class="eq-one"><var>F</var><sub>2</sub> = <var>F</var><sub>o</sub> − <span class="eq-fr"><span><var>F</var><sub>u</sub></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>1</sub></span></th><td>Tight strand</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>o</sub></span></th><td>Static tension</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Effective pull</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>2</sub></span></th><td>Slack strand</td><td>N</td></tr></tbody></table></dd>
+<dt>Shaft load</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>r</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>F</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span> + <var>F</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span> − 2<var>F</var><sub>1</sub> <var>F</var><sub>2</sub> <span class="eq-fn">cos</span> <var>β</var></span></span></span><span class="eq-one"><var>F</var><sub>rs</sub> = 2<var>F</var><sub>o</sub> <span class="eq-fn">sin</span><span class="eq-fr"><span><var>β</var></span><span>2</span></span></span></span><span class="eq-note">Running, and at rest</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Shaft load running</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>1</sub></span></th><td>Tight strand</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>2</sub></span></th><td>Slack strand</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Wrap on the small pulley</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>rs</sub></span></th><td>Shaft load at rest</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>o</sub></span></th><td>Static tension</td><td>N</td></tr></tbody></table></dd>
+<dt>Slip and efficiency</dt><dd><span class="eq-say">From the share <span class="eq"><var>F</var><sub>u</sub>/(2<var>F</var><sub>o</sub>)</span> by the usual curves, unless given. The slip changes the driven pulley and the tension, so the calculation is repeated until it settles.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Effective pull</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>o</sub></span></th><td>Static tension</td><td>N</td></tr></tbody></table></dd>
+<dt>Tension check</dt><dd><span class="eq"><span class="eq-one"><var>x</var> = <span class="eq-fr"><span><var>c</var><sub>x</sub> <var>L</var></span><span><span class="eq-fn">sin</span>(<var>β</var>/2)</span></span></span><span class="eq-one"><var>y</var> = <span class="eq-fr"><span><var>c</var><sub>y</sub> <var>L</var> + π <var>h</var> <var>β</var>/360</span><span><span class="eq-fn">sin</span>(<var>β</var>/2)</span></span></span></span><span class="eq-note">Travel of the centres to fit and to tension the belts, <span class="eq"><var>c</var><sub>x</sub></span>, <span class="eq"><var>c</var><sub>y</sub></span> of the section, <span class="eq"><var>h</var></span> the belt height</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Travel to tension</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>x</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Belt length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Wrap on the small pulley</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Travel to fit</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>y</sub></span></th><td>Constant of the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Belt height</td><td>mm</td></tr></tbody></table></dd>
+<dt>Belt mass</dt><dd><span class="eq"><var>m</var><sub>b</sub> = <span class="eq-fr"><span><var>L</var> <var>q</var> <var>k</var></span><span>1000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>b</sub></span></th><td>Mass of the belts</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Belt length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Mass of a belt per metre</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Number of belts</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same drive. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="v-belt-sizes.html">V-Belt Sizes</a><span class="text-body-secondary">Sections, pulley grooves and standard lengths of ISO, DIN and ANSI/RMA V-belts.</span></li>
+            <li><a href="roller-chain-drive.html">Roller Chain Drive</a><span class="text-body-secondary">Check a roller chain drive: power rating, safety factors, chain length and sprocket sizes.</span></li>
+            <li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups in lap joints and beams welded to a base.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#v-belt-drive" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="vbelt-data.js?v=88a6b61527"></script>
+<script src="vbelt-engine.js?v=88a6b61527"></script>
+<script src="vbelt-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* V-Belt Drive. The calculation is in vbelt-engine.js (worked in SI units); this script reads the settings, shows the
+   results in the reader's units and draws the drive and the pulley grooves. Shared code: calc-core.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.VBELT;
+    if (!C || !E) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, show = C.show, KEY = 'ct.vbelt.v1', D = E.DATA;
+    var DEF = { u: 'si', P: 15, n1: 1460, n2: 730, t: 'ISO-SPB', K: 0, d1: 200, d2s: true, d2o: false, d2: 400, C: 650, ls: true, dr: 1, dn: 2, h: 2, sl: 0, ef: 0, cs: 0 };
+    var RANGE = { P: [0.01, 5000], n1: [10, 20000], n2: [1, 20000], K: [0, 30], d1: [10, 5000], d2: [10, 5000], C: [20, 50000], sl: [0, 10], ef: [50, 100], cs: [1, 2] };
+    var DRIVING = ['A, smooth', 'B, uneven'], DRIVEN = ['light shocks', 'medium shocks', 'heavy shocks', 'very heavy shocks'], HOURS = ['up to 8', 'up to 16', 'more than 16'];
+
+    function inRange(k, v) { var r = RANGE[k]; return isFinite(v) && (!r || (v >= r[0] && v <= r[1])); }
+    function fromQuery(q) {
+        if (!q.has('t') || !E.BY_ID[q.get('t')]) { return null; }
+        var o = { t: q.get('t') }, f = function (k, key, int) { var v = parseFloat(q.get(key)); if (q.has(key) && inRange(k, v)) { o[k] = int ? Math.round(v) : v; } };
+        f('P', 'p'); f('n1', 'n1'); f('n2', 'n2'); f('K', 'k', true); f('d1', 'd1'); f('d2', 'd2'); f('C', 'c'); f('sl', 'sl'); f('ef', 'ef'); f('cs', 'cs');
+        if (q.has('u')) { o.u = q.get('u') === 'imp' ? 'imp' : 'si'; }
+        if (q.has('d2s')) { o.d2s = q.get('d2s') !== '0'; }
+        if (q.has('d2o')) { o.d2o = q.get('d2o') === '1'; }
+        if (q.has('ls')) { o.ls = q.get('ls') !== '0'; }
+        [['dr', 2], ['dn', 4], ['h', 3]].forEach(function (a) { var v = parseInt(q.get(a[0]), 10); if (q.has(a[0]) && v >= 1 && v <= a[1]) { o[a[0]] = v; } });
+        return o;
+    }
+    var S = C.load(KEY, DEF, fromQuery);
+    if (!E.BY_ID[S.t]) { S.t = DEF.t; }
+    Object.keys(RANGE).forEach(function (k) { if (!(S[k] === 0 && /^(K|sl|ef|cs)$/.test(k)) && !inRange(k, S[k])) { S[k] = DEF[k]; } });
+    C.units = S.u;
+    C.save(KEY, S);
+
+    function shareLink() {
+        return C.link({ u: S.u, p: +S.P.toFixed(4), n1: S.n1, n2: S.n2, t: S.t, k: S.K, d1: +S.d1.toFixed(3), d2s: S.d2s ? 1 : 0, d2o: S.d2o ? 1 : 0, d2: +S.d2.toFixed(3), c: +S.C.toFixed(2), ls: S.ls ? 1 : 0,
+            dr: S.dr, dn: S.dn, h: S.h, sl: S.sl, ef: S.ef, cs: S.cs }) + '#v-belt-drive';
+    }
+    function inputs(over) {
+        var o = { type: S.t, P: S.P, n1: S.n1, n2: S.n2, d1: S.d1, d2std: S.d2s, d2set: S.d2o ? S.d2 : 0, C: S.C, lstd: S.ls, driving: S.dr, driven: S.dn, hours: S.h,
+            slip: S.sl > 0 ? S.sl : null, eff: S.ef > 0 ? S.ef : null, cs: S.cs > 0 ? S.cs : null, k: S.K > 0 ? S.K : null };
+        if (over) { Object.keys(over).forEach(function (k) { o[k] = over[k]; }); }
+        return o;
+    }
+    function T() { return E.BY_ID[S.t]; }
+    function trim(v, d) { return String(+(+v).toFixed(d)); }
+    function L(v, d) { return show('len', v, d === undefined ? (C.units === 'imp' ? 2 : 1) : d); }
+    function Lc(v) { return show('cd', v, C.units === 'imp' ? 2 : 0); }
+    function secName(t) { return t.sec + (t.fam === 'iso' ? '' : ' (inch)'); }
+
+    /* ── Inputs ── */
+    var FIELDS = [['inP', 'P', 'pow', 3], ['inN1', 'n1', null, 1], ['inN2', 'n2', null, 2], ['inK', 'K', null, 0], ['inD1', 'd1', 'len', 3], ['inD2', 'd2', 'len', 3], ['inC', 'C', 'cd', 2], ['inSlip', 'sl', null, 3], ['inEff', 'ef', null, 2], ['inCs', 'cs', null, 3]];
+    var AUTO = { K: 1, sl: 1, ef: 1, cs: 1 };
+    function fillInputs() {
+        C.units = S.u;
+        FIELDS.forEach(function (f) {
+            var el = $(f[0]), v = S[f[1]];
+            if (AUTO[f[1]] && !v) { el.value = ''; } else { el.value = trim(f[2] ? C.fromSI(f[2], v) : v, f[3] + (f[2] && f[2] !== 'pow' && S.u === 'imp' ? 1 : 0)); }
+            el.classList.remove('is-invalid');
+        });
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = S.u === 'si'; $('unitImp').checked = S.u === 'imp';
+        $('d2Std').checked = S.d2s && !S.d2o; $('d2Exact').checked = !S.d2s && !S.d2o; $('d2Own').checked = S.d2o; showD2(); $('lStd').checked = S.ls; $('lExact').checked = !S.ls;
+        $('selDriving').value = S.dr; $('selDriven').value = S.dn; $('selHours').value = S.h;
+        fillTypes(); fillDiams();
+    }
+    function fillTypes() {
+        var groups = [];
+        D.types.forEach(function (t) { var g = groups[groups.length - 1]; if (!g || g.name !== t.group) { groups.push({ name: t.group, list: [t] }); } else { g.list.push(t); } });
+        $('selType').innerHTML = groups.map(function (g) {
+            return '<optgroup label="' + esc(g.name) + '">' + g.list.map(function (t) { return '<option value="' + t.id + '">' + esc(t.sec + ', ' + t.std) + '</option>'; }).join('') + '</optgroup>';
+        }).join('');
+        $('selType').value = S.t;
+    }
+    function fillDiams() {
+        $('dpList').innerHTML = T().diams.map(function (d) { return '<option value="' + trim(C.fromSI('len', d[1]), S.u === 'imp' ? 3 : 1) + '"></option>'; }).join('');
+    }
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    FIELDS.forEach(function (f) {
+        var el = $(f[0]);
+        el.addEventListener('input', function () {
+            var raw = el.value.trim(), v = parseFloat(raw);
+            if (AUTO[f[1]] && raw === '') { el.classList.remove('is-invalid'); S[f[1]] = 0; changed(); return; }
+            if (!isFinite(v)) { el.classList.add('is-invalid'); return; }
+            var si = f[2] ? C.toSI(f[2], v) : v;
+            if (f[1] === 'K') { si = Math.round(si); }
+            if (!inRange(f[1], si) || (f[1] === 'K' && si < 1)) { el.classList.add('is-invalid'); return; }
+            el.classList.remove('is-invalid');
+            S[f[1]] = si; changed();
+        });
+        el.addEventListener('change', function () { if (el.classList.contains('is-invalid')) { fillInputs(); } });
+    });
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    function showD2() { $('rowD2').hidden = !S.d2o; $('rowN2').hidden = S.d2o; }
+    function leaveOwn() { if (S.d2o) { S.n2 = +(S.n1 * S.d1 / S.d2).toFixed(2); S.d2o = false; } }
+    radio(['d2Std', 'd2Exact', 'd2Own'], function (id) {
+        var R = E.calc(inputs());
+        if (id === 'd2Own' && !S.d2o) { S.d2 = +R.d2.toFixed(3); $('inD2').value = String(+C.fromSI('len', S.d2).toFixed(3)); }
+        if (id !== 'd2Own' && S.d2o) { S.n2 = +R.n2.toFixed(2); $('inN2').value = String(S.n2); }
+        S.d2o = id === 'd2Own'; if (!S.d2o) { S.d2s = id === 'd2Std'; }
+        showD2();
+    });
+    radio(['lStd', 'lExact'], function (id) { S.ls = id === 'lStd'; });
+    $('selType').addEventListener('change', function () { pickType(this.value, true); });
+    [['selDriving', 'dr'], ['selDriven', 'dn'], ['selHours', 'h']].forEach(function (a) { $(a[0]).addEventListener('change', function () { S[a[1]] = +this.value; changed(); }); });
+    /* a new section: start from its lightest drive, or failing that its smallest standard pulley */
+    function pickType(id, design) {
+        if (design) { leaveOwn(); }
+        S.t = id; $('selType').value = id; fillDiams();
+        var b = design ? E.lightest(inputs({ k: null }), id) : null, t = T();
+        if (b) { S.d1 = b.d1; S.C = b.C; S.K = 0; }
+        else if (design || S.d1 < t.dmin) { S.d1 = t.diams.filter(function (d) { return d[1] >= t.dmin * 0.999; })[0][1]; S.C = S.d1 * (1 + S.n1 / S.n2); }
+        fillInputs(); changed();
+    }
+    $('btnLightest').addEventListener('click', function () {
+        var b = E.lightest(inputs({ k: null }));
+        if (!b) { C.toast('No drive with this section passes. Try another section or a lower speed.'); return; }
+        leaveOwn(); S.d1 = b.d1; S.C = b.C; S.K = 0; fillInputs(); changed();
+        C.toast('Driving pulley ' + L(b.d1, C.units === 'imp' ? 2 : 0) + ', ' + b.R.k + (b.R.k > 1 ? ' belts.' : ' belt.'));
+    });
+    $('cmpTable').addEventListener('click', function (e) {
+        var tr = e.target.closest('tr[data-t]');
+        if (!tr) { return; }
+        pickType(tr.getAttribute('data-t'), true);
+        document.getElementById('v-belt-drive').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $('cmpTable').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('tr[data-t]')) { e.preventDefault(); e.target.click(); } });
+    C.shareButtons(shareLink);
+
+    /* ── Tables ── */
+    function keyRows(rows) {
+        return '<tbody>' + rows.filter(Boolean).map(function (r) {
+            if (r.head) { return '<tr><th colspan="3" class="pt-3 border-0 text-uppercase small text-body-secondary">' + esc(r.head) + '</th></tr>'; }
+            return '<tr' + (r[3] ? ' class="table-danger"' : '') + '><th scope="row">' + esc(r[0]) + '</th><td class="calc-num fw-semibold">' + r[1] + '</td><td class="text-body-secondary">' + (r[2] || '') + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function passCell(ok) { return ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>'; }
+    var FMT = {
+        centres: function (R, c) { return [R.Cvalid ? Lc(c.value) : '–', R.Cvalid ? 'At least ' + Lc(c.limit) + ', 0.6 × (D1 + D2)' : 'The belt is too short for the pulleys']; },
+        wrap: function (R, c) { return [num(c.value, 1) + '°', 'At least 90°, better 120° or more']; },
+        dmin: function (R, c) { return [L(c.value), 'At least ' + L(c.limit) + ' for ' + R.type.sec]; },
+        speed: function (R, c) { return [show('speed', c.value), 'Up to ' + show('speed', c.limit, C.units === 'imp' ? 0 : 0)]; },
+        flex: function (R, c) { return [num(c.value, 1) + ' /s', 'Up to ' + num(c.limit, 0) + ' /s']; },
+        belts: function (R, c) { return [isFinite(c.value) ? String(c.value) : '–', S.K > 0 ? 'At least ' + num(c.limit, 2) + ' needed' : 'Up to 10 is usual']; },
+        ratio: function (R, c) { return [num(c.value, 3), '0.1 to 10']; }
+    };
+    function checks(R) {
+        $('checkTable').innerHTML = '<thead><tr><th scope="col">Check</th><th scope="col">This drive</th><th scope="col">Limit</th><th scope="col">Result</th></tr></thead><tbody>' +
+            R.checks.map(function (c) { var f = FMT[c.id](R, c); return '<tr' + (c.ok ? '' : ' class="table-danger"') + '><th scope="row" class="fw-medium">' + esc(c.label) + '</th><td>' + f[0] + '</td><td class="text-body-secondary">' + f[1] + '</td><td>' + passCell(c.ok) + '</td></tr>'; }).join('') + '</tbody>';
+    }
+    function power(R) {
+        var t = R.type, sm = R.small === 1 ? 'driving' : 'driven';
+        $('powerTable').innerHTML = keyRows([
+            ['Power at the driving pulley', show('pow', S.P), 'As entered'],
+            ['Power at the driven pulley', show('pow', R.P2), num(R.eff, 1) + '% efficiency'],
+            ['Torque, driving and driven', show('moment', R.T1) + ' · ' + show('moment', R.T2), 'At ' + num(S.n1, 0) + ' and ' + num(R.n2, 1) + ' rpm'],
+            { head: 'Power per belt' },
+            ['Basic rating of one belt', show('pow', R.P0), 'At the ' + sm + ' pulley: ' + L(R.ds, C.units === 'imp' ? 2 : 0) + ' at ' + num(R.nFast, 0) + ' rpm, ratio ' + num(R.ratio, 2) + (t.fam === 'iso' ? ', from the ' + t.std + ' tables' : ', from the RMA equation')],
+            ['Wrap factor c1, driving and driven', num(R.c1[0], 3) + ' · ' + num(R.c1[1], 3), 'For ' + num(R.b1, 1) + '° and ' + num(R.b2, 1) + '° of wrap'],
+            ['Service factor c2', num(R.c2, 2), 'Driving ' + DRIVING[S.dr - 1] + ', ' + DRIVEN[S.dn - 1] + ', ' + HOURS[S.h - 1] + ' hours a day'],
+            ['Length factor c3', num(R.c3, 3), 'For a ' + Lc(R.L) + ' belt'],
+            ['Power per belt, driving and driven', show('pow', R.PR[0]) + ' · ' + show('pow', R.PR[1]), 'Basic rating × c1 × c3 ÷ c2'],
+            ['Belts needed, exactly', num(R.kExact[0], 2) + ' · ' + num(R.kExact[1], 2), 'Power ÷ power per belt'],
+            ['Number of belts', isFinite(R.k) ? String(R.k) : '–', S.K > 0 ? 'As entered' : 'Rounded up', R.k < Math.max(R.kExact[0], R.kExact[1]) - 1e-9],
+            { head: 'Forces' },
+            ['Pull from the power', show('force', R.Fu), '1000 P ÷ v, all belts'],
+            ['Centrifugal pull', show('force', R.Fc), show('qm', t.q) + ' per belt at ' + show('speed', R.v)],
+            ['Static tension', show('force', R.Fo) + ' · ' + show('force', R.Fo / R.k) + ' a belt', 'Tension when fitted, margin ' + num(R.cs, 2)],
+            ['Tight side and slack side', show('force', R.F1) + ' · ' + show('force', R.F2), 'In service, all belts'],
+            ['Load on each shaft, running', show('force', R.Fr), 'For the bearings and the shafts'],
+            ['Load on each shaft, at rest', show('force', R.Frs), 'From the static tension'],
+            ['Friction coefficient μ, in the groove μ′, and m', num(R.f0, 3) + ' · ' + num(R.f, 3) + ' · ' + num(R.m, 2), 'm = e^(μ′β) for the ' + num(R.aS, 0) + '° groove'],
+            ['Slip', num(R.slip, 2) + '%', S.sl > 0 ? 'As entered. Worked out ' + num(R.slipAuto, 2) + '%' : 'From pull ÷ 2 × tension = ' + num(R.Fi, 3)],
+            ['Efficiency', num(R.eff, 1) + '%', S.ef > 0 ? 'As entered. Worked out ' + num(R.effAuto, 1) + '%' : 'Highest near pull ÷ 2 × tension = 0.55']
+        ]);
+    }
+    function geometry(R) {
+        var t = R.type;
+        $('geoTable').innerHTML = keyRows([
+            ['Speed ratio, wanted and actual', num(R.iReq, 3) + ' · ' + num(R.i, 3), 'Driven speed ' + num(R.n2, 1) + ' rpm'],
+            ['Pitch diameters, driving and driven', L(R.d1) + ' · ' + L(R.d2), S.d2o ? 'Driven: set by you, ' + num(R.slip, 2) + '% slip' : S.d2s ? 'Driven: nearest standard to ' + L(R.d2exact) : 'Driven: exact for the speed, with ' + num(R.slip, 2) + '% slip'],
+            ['Outside diameters', L(R.Da[0]) + ' · ' + L(R.Da[1]), 'Pitch diameter + 2b'],
+            ['Groove angles', num(R.alpha[0], 0) + '° · ' + num(R.alpha[1], 0) + '°', 'Wider grooves on larger pulleys'],
+            ['Centre distance wanted', Lc(S.C), 'Best about D1 + D2 = ' + Lc(R.Copt) + '. Range ' + Lc(R.Cmin) + ' to ' + Lc(R.Cmax)],
+            ['Belt length', Lc(R.L), S.ls ? (R.Lstd ? 'Standard ' + R.Lstd[0] + (t.inch ? ' in' : ' mm') + '. For the centres wanted ' + Lc(R.Lcalc) : '') : 'Exact for the centres. Shortest for these pulleys ' + Lc(R.Lmin)],
+            ['Actual centre distance', R.Cvalid ? Lc(R.C) : '–', S.ls ? 'From the standard length' : 'As entered', !R.Cvalid],
+            ['Wrap, driving and driven', num(R.b1, 1) + '° · ' + num(R.b2, 1) + '°', ''],
+            ['Belt speed', show('speed', R.v), 'Up to ' + show('speed', t.vmax, 0) + ' for ' + t.sec + '. Best near 25 m/s (5000 ft/min)'],
+            ['Belt flexing', num(R.fs, 1) + ' /s', 'Two bends a turn. Up to ' + num(t.fmax, 0) + ' /s'],
+            ['Take-up to tension the belts', '+ ' + L(R.x), 'Move a pulley out by at least this'],
+            ['Take-up to fit the belts', '− ' + L(R.y), 'Move a pulley in by at least this'],
+            { head: 'Mass' },
+            ['Pulleys, driving and driven', show('mass', R.mp[0]) + ' · ' + show('mass', R.mp[1]), 'Cast iron, on ' + L(R.shaft[0], C.units === 'imp' ? 2 : 0) + ' and ' + L(R.shaft[1], C.units === 'imp' ? 2 : 0) + ' shafts'],
+            ['Belts', show('mass', R.mb), (isFinite(R.k) ? R.k : '–') + ' × ' + Lc(R.L)],
+            ['Total', show('mass', R.mass), 'A good figure to compare designs by']
+        ]);
+    }
+    function dims(R) {
+        var t = R.type, b = t.belt, g = t.groove, d = function (v) { return v ? L(v, C.units === 'imp' ? 3 : 1) : '–'; };
+        $('dimTable').innerHTML = keyRows([
+            { head: 'Belt, ' + t.sec + ' ' + t.std },
+            ['Top width, bo', d(b.bo), ''],
+            b.bw ? ['Pitch width, bw', d(b.bw), 'At the pitch line'] : null,
+            ['Height, h', d(b.h), ''],
+            b.hw ? ['Top to pitch line, hw', d(b.hw), ''] : null,
+            ['Mass', show('qm', t.q), ''],
+            { head: 'Pulley groove' },
+            ['Groove top width, b1', d(g.b1), ''],
+            ['Groove depth, t', d(g.t), 'From the outside diameter'],
+            ['Outside to pitch line, b', d(g.b), ''],
+            ['Groove pitch, e', d(g.e), 'Centre to centre'],
+            ['Edge to first groove, f', d(g.f), ''],
+            ['Pulley width, w', d(R.width), R.k > 1 ? '2f + (k − 1) e for ' + R.k + ' grooves' : '2f'],
+            ['Smallest pitch diameter', d(t.dmin), 'For ' + t.sec]
+        ]);
+    }
+    function compare(rows) {
+        var best = null;
+        rows.forEach(function (r) { if (r.best && (!best || r.best.R.mass < best.best.R.mass)) { best = r; } });
+        $('cmpNote').textContent = 'The lightest drive with each ' + (T().fam === 'iso' ? 'ISO and DIN' : 'ANSI/RMA') + ' section for this power and speed: each standard driving pulley in turn, at a centre distance of D1 + D2 and the nearest standard belt. Choose a row to use it.'
+            + (best ? ' The lightest is ' + secName(best.type) + ', at ' + show('mass', best.best.R.mass) + '.' : '');
+        $('cmpTable').innerHTML = '<thead><tr><th scope="col">Section</th><th scope="col">Pulleys</th><th scope="col">Belts</th><th scope="col">Belt speed</th><th scope="col">Length</th><th scope="col">Shaft load</th><th scope="col">Mass</th></tr></thead><tbody>' +
+            rows.map(function (r) {
+                var me = r.type.id === S.t, lightest = best && r.type.id === best.type.id, b = r.best;
+                if (!b) { return '<tr' + (me ? ' class="table-primary"' : '') + ' data-t="' + r.type.id + '" tabindex="0"><th scope="row">' + esc(r.type.sec) + '<span class="sm-sub">' + esc(r.type.std) + '</span></th><td colspan="6" class="text-body-secondary">No standard drive passes</td></tr>'; }
+                var R = b.R;
+                return '<tr' + (me ? ' class="table-primary"' : '') + ' data-t="' + r.type.id + '" tabindex="0"><th scope="row">' + esc(r.type.sec) + (lightest ? ' <span class="badge text-bg-success">Lightest</span>' : '') + '<span class="sm-sub">' + esc(r.type.std) + '</span></th>'
+                    + '<td>' + L(R.d1, C.units === 'imp' ? 2 : 0) + ' · ' + L(R.d2, C.units === 'imp' ? 2 : 0) + '</td><td>' + R.k + '</td><td>' + show('speed', R.v) + '</td><td>' + Lc(R.L) + '</td><td>' + show('force', R.Fr) + '</td><td class="fw-semibold">' + show('mass', R.mass) + '</td></tr>';
+            }).join('') + '</tbody>';
+    }
+
+    /* ── The drive drawing: pulleys to scale with the belts on their pitch circles ── */
+    function f(v) { return +v.toFixed(1); }
+    function drawDrive(R) {
+        var box = $('driveFig'), W = Math.round(Math.max(300, Math.min(1100, box.clientWidth || 900)));
+        if (!R.Cvalid) { box.innerHTML = '<p class="text-body-secondary small mb-0">This belt is too short to go round these pulleys.</p>'; return; }
+        var ra1 = R.Da[0] / 2, ra2 = R.Da[1] / 2, Cc = R.C, spanX = ra1 + Cc + ra2, maxR = Math.max(ra1, ra2), top = 14, bottom = 78, pad = 12;
+        var sc = Math.min((W - 2 * pad) / spanX, (W < 576 ? 220 : 300) / (2 * maxR)), H = Math.round(2 * maxR * sc + top + bottom), cy = top + maxR * sc;
+        var x1 = W / 2 - (spanX / 2 - ra1) * sc, x2 = x1 + Cc * sc, t = R.type;
+        var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg">';
+        o += '<line x1="' + f(x1 - ra1 * sc - 6) + '" y1="' + f(cy) + '" x2="' + f(x2 + ra2 * sc + 6) + '" y2="' + f(cy) + '" class="cd-centre"/>';
+        function pulley(cx, Da, dp, shaft, label, rpm, alpha) {
+            var ro = Da / 2 * sc, rg = Math.max(ro - t.groove.t * sc, ro * 0.6), hub = Math.min(rg * 0.55, shaft * 0.95 * sc), bore = Math.min(shaft / 2 * sc, rg * 0.45);   /* a shaft too big for the pulley is drawn inside it */
+            var tip = esc(label + ' pulley\nPitch diameter ' + show('len', dp) + '\nOutside diameter ' + show('len', Da) + '\n' + num(rpm, rpm < 100 ? 1 : 0) + ' rpm, ' + alpha + '° grooves');
+            return '<g data-tip="' + tip + '"><circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(ro) + '" class="cd-body"/>' +
+                '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(rg) + '" class="vb-groove"/>' +
+                (hub > bore + 2 ? '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(hub) + '" class="cd-body"/>' : '') +
+                '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(Math.max(1.5, bore)) + '" class="cd-bore"/>' +
+                '<circle cx="' + f(cx) + '" cy="' + f(cy) + '" r="' + f(dp / 2 * sc) + '" class="cd-pitch"/></g>';
+        }
+        o += pulley(x1, R.Da[0], R.d1, R.shaft[0], 'Driving', S.n1, R.alpha[0]) + pulley(x2, R.Da[1], R.d2, R.shaft[1], 'Driven', R.n2, R.alpha[1]);
+        /* the belt sits in the groove: its top level with the rim (or as far below it as the section says), its depth h
+           down into the groove; the band follows the outer tangents of the circles through its middle */
+        var bh = t.belt.h || 0.7 * t.groove.t, btop = (t.belt.hw ? t.groove.b - t.belt.hw : 0), r1 = (R.Da[0] / 2 - btop - bh / 2) * sc, r2 = (R.Da[1] / 2 - btop - bh / 2) * sc;
+        var dd = x2 - x1, beta = Math.asin(Math.max(-1, Math.min(1, (r2 - r1) / dd))), ux = -Math.sin(beta), uy = Math.cos(beta);
+        var a1 = [x1 + r1 * ux, cy - r1 * uy], a2 = [x2 + r2 * ux, cy - r2 * uy], b2 = [x2 + r2 * ux, cy + r2 * uy], b1 = [x1 + r1 * ux, cy + r1 * uy];
+        var big2 = r2 > r1 ? 1 : 0, bw = Math.max(2, bh * sc);
+        var path = 'M' + f(a1[0]) + ' ' + f(a1[1]) + 'L' + f(a2[0]) + ' ' + f(a2[1]) + 'A' + f(r2) + ' ' + f(r2) + ' 0 ' + big2 + ' 1 ' + f(b2[0]) + ' ' + f(b2[1]) + 'L' + f(b1[0]) + ' ' + f(b1[1]) + 'A' + f(r1) + ' ' + f(r1) + ' 0 ' + (1 - big2) + ' 1 ' + f(a1[0]) + ' ' + f(a1[1]) + 'Z';
+        var btip = esc(R.k + ' × ' + t.sec + ' belt' + (R.k > 1 ? 's' : '') + ', ' + show('cd', R.L, C.units === 'imp' ? 1 : 0) + ' long\n' + show('speed', R.v) + '\nStatic tension ' + show('force', R.Fo / R.k) + ' a belt');
+        o += '<path d="' + path + '" class="vb-belt" stroke-width="' + f(bw) + '" data-tip="' + btip + '"/>';
+        /* how many belts run side by side, named on the top strand */
+        var bm = [(a1[0] + a2[0]) / 2, (a1[1] + a2[1]) / 2], bn = R.k + ' × ' + t.sec + ' belt' + (R.k > 1 ? 's' : '') + ' side by side';
+        if (R.k === 1) { bn = 'One ' + t.sec + ' belt'; }
+        /* along the strand, just outside the belt */
+        var sa = Math.atan2(a2[1] - a1[1], a2[0] - a1[0]) * 180 / Math.PI, tpx = bm[0] + ux * (bw / 2 + 5), tpy = bm[1] - uy * (bw / 2 + 5);
+        o += '<text x="' + f(tpx) + '" y="' + f(tpy) + '" text-anchor="middle" transform="rotate(' + f(sa) + ' ' + f(tpx) + ' ' + f(tpy) + ')" class="cd-t cd-tb cd-bg">' + esc(bn) + '</text>';
+        /* the wrap on the small pulley */
+        var sx = R.small === 1 ? x1 : x2, sr = (R.small === 1 ? r1 : r2) + bw / 2 + 8;
+        var wa = R.small === 1 ? Math.PI - beta : beta, mid = R.small === 1 ? Math.PI : 0, half = (R.bs / 2) * Math.PI / 180;
+        var p0 = [sx + sr * Math.cos(mid - half), cy - sr * Math.sin(mid - half)], p1 = [sx + sr * Math.cos(mid + half), cy - sr * Math.sin(mid + half)];
+        void wa;
+        o += '<path d="M' + f(p0[0]) + ' ' + f(p0[1]) + 'A' + f(sr) + ' ' + f(sr) + ' 0 ' + (R.bs > 180 ? 1 : 0) + ' ' + (R.small === 1 ? 0 : 1) + ' ' + f(p1[0]) + ' ' + f(p1[1]) + '" class="vb-wrap"/>';
+        var wt = 'β ' + num(R.bs, 0) + '°', tw = wt.length * 7 + 4, q45 = Math.SQRT1_2 * (sr + 4);
+        var lxw = R.small === 1 ? Math.max(tw, sx - q45) : Math.min(W - tw, sx + q45), lyw = Math.max(12, cy - q45 - 2);
+        o += '<text x="' + f(lxw) + '" y="' + f(lyw) + '" class="cd-t cd-bg"' + (R.small === 1 ? ' text-anchor="end"' : '') + '>' + wt + '</text>';
+        /* centre distance, then labels under each pulley */
+        var yd = cy + maxR * sc + 50;
+        o += '<line x1="' + f(x1) + '" y1="' + f(yd - 13) + '" x2="' + f(x1) + '" y2="' + f(yd + 5) + '" class="cd-ext"/><line x1="' + f(x2) + '" y1="' + f(yd - 13) + '" x2="' + f(x2) + '" y2="' + f(yd + 5) + '" class="cd-ext"/>';
+        o += '<line x1="' + f(x1) + '" y1="' + f(yd) + '" x2="' + f(x2) + '" y2="' + f(yd) + '" class="cd-dim"/>';
+        [x1, x2].forEach(function (x) { o += '<line x1="' + f(x - 4) + '" y1="' + f(yd + 4) + '" x2="' + f(x + 4) + '" y2="' + f(yd - 4) + '" class="cd-dim"/>'; });
+        function lx(x, text) { var hw = text.length * 3.6 + 4; return f(Math.max(hw, Math.min(W - hw, x))); }
+        var dtext = 'Centre distance ' + show('cd', Cc, C.units === 'imp' ? 2 : 0);
+        o += '<text x="' + lx((x1 + x2) / 2, dtext) + '" y="' + f(yd - 5) + '" text-anchor="middle" class="cd-t cd-bg">' + dtext + '</text>';
+        var l1 = 'Driving ' + L(R.d1, C.units === 'imp' ? 2 : 0) + ', ' + num(S.n1, 0) + ' rpm', l2 = 'Driven ' + L(R.d2, C.units === 'imp' ? 2 : 0) + ', ' + num(R.n2, R.n2 < 100 ? 1 : 0) + ' rpm';
+        var ly = cy + maxR * sc + 22;
+        o += '<text x="' + lx(x1, l1) + '" y="' + f(ly) + '" text-anchor="middle" class="cd-t cd-tb">' + esc(l1) + '</text>';
+        o += '<text x="' + lx(x2, l2) + '" y="' + f(ly) + '" text-anchor="middle" class="cd-t cd-tb">' + esc(l2) + '</text>';
+        box.innerHTML = o + '</svg>';
+    }
+    /* ── The grooves in section, with the belts in them (vbelt-draw.js) ── */
+    function drawGroove(R) {
+        var box = $('grooveFig'), cs = window.getComputedStyle(box), inner = box.clientWidth - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0);
+        var W = Math.round(Math.max(240, Math.min(520, inner || 320)));
+        box.innerHTML = window.VBDRAW ? window.VBDRAW.groove(R.type, { W: W, k: R.k, alpha: R.alpha, width: R.width, label: 'Driving pulley' }) : '';
+    }
+    function drawFigs(R) { drawDrive(R); drawGroove(R); var lg = $('lgBelt'); if (lg) { lg.textContent = R.k > 1 ? R.k + ' belts side by side' : 'Belt'; } }
+
+    /* ── The result panel ── */
+    function plate(R) {
+        var t = R.type, chk = {};
+        if (!R.Cvalid || !isFinite(R.k)) {
+            $('placeName').textContent = t.sec + ' belts'; $('placeSub').textContent = t.std;
+            $('status').className = 'badge text-bg-danger'; $('status').textContent = 'No drive';
+            $('facts').innerHTML = ['Belts', 'Power per belt', 'Belt speed', 'Wrap', 'Centre distance', 'Shaft load'].map(function (x) { return '<div class="sm-bad"><dt>' + x + '</dt><dd>–<small>No drive</small></dd></div>'; }).join('');
+            $('driveFig').innerHTML = '<p class="text-body-secondary small mb-0">The nearest standard belt is too short to go round these pulleys.</p>'; $('grooveFig').innerHTML = '';
+            $('driveNote').textContent = 'The nearest standard ' + t.sec + ' belt is too short for these pulleys at this centre distance. Choose a longer centre distance, smaller pulleys, or the exact belt length.';
+            $('barPlace').textContent = t.sec; $('barValue').innerHTML = '<span class="sm-fail">no drive</span>';
+            return;
+        }
+        R.checks.forEach(function (c) { chk[c.id] = c.ok; });
+        $('placeName').textContent = R.k + ' × ' + t.sec + ' belt' + (R.k > 1 ? 's' : '');
+        $('placeSub').textContent = t.std + ' · ' + Lc(R.L) + ' long · ratio ' + num(R.i, 2);
+        $('status').className = 'badge ' + (R.ok ? 'text-bg-success' : 'text-bg-danger');
+        $('status').textContent = R.ok ? 'Passes' : 'Fails';
+        var kx = Math.max(R.kExact[0], R.kExact[1]);
+        var facts = [
+            ['Belts', String(R.k), num(kx, 2) + ' needed, ' + num(R.k > 0 ? kx / R.k * 100 : 0, 0) + '% used', chk.belts],
+            ['Power per belt', show('pow', Math.min(R.PR[0], R.PR[1])), 'Rating ' + show('pow', R.P0) + ' before factors', true],
+            ['Belt speed', show('speed', R.v), 'Up to ' + show('speed', t.vmax, 0), chk.speed],
+            ['Wrap', num(R.bs, 0) + '°', 'On the small pulley, at least 90°', chk.wrap],
+            ['Centre distance', R.Cvalid ? Lc(R.C) : '–', 'Belt ' + Lc(R.L), chk.centres],
+            ['Shaft load', show('force', R.Fr), 'At rest ' + show('force', R.Frs), true]
+        ];
+        $('facts').innerHTML = facts.map(function (x) { return '<div class="' + (x[3] ? 'sm-ok' : 'sm-bad') + '"><dt>' + x[0] + '</dt><dd>' + x[1] + '<small>' + x[2] + (x[3] ? '' : ' · fails') + '</small></dd></div>'; }).join('');
+        drawFigs(R);
+        var sug = E.suggest(S.P, S.n1, t.fam);
+        $('driveNote').textContent = (R.ok
+            ? 'The drive needs ' + R.k + ' ' + t.sec + ' belt' + (R.k > 1 ? 's' : '') + ' of ' + Lc(R.L) + ', each carrying up to ' + show('pow', Math.min(R.PR[0], R.PR[1])) + '. Tension each belt to ' + show('force', R.Fo / R.k) + ' when fitting.'
+            : 'This drive does not suit: it fails on ' + R.fails.map(function (c) { return c.label.toLowerCase(); }).join(', ') + '.')
+            + (sug && sug.id !== t.id ? ' For this power and speed the tables suggest ' + sug.sec + '.' : '');
+        $('barPlace').textContent = R.k + ' × ' + t.sec;
+        $('barValue').innerHTML = show('speed', R.v) + ' · ' + (R.ok ? '<span class="sm-pass">passes</span>' : '<span class="sm-fail">fails</span>');
+    }
+    function hints(R) {
+        var t = R.type, sug = E.suggest(S.P, S.n1, t.fam), other = E.suggest(S.P, S.n1, t.fam === 'iso' ? 'rma' : 'iso');
+        $('n2Hint').textContent = 'Ratio ' + num(R.iReq, 3) + '. 0.1 to 10, best up to 7';
+        $('typeHint').textContent = 'Suggested for this power and speed: ' + sug.sec + ' (' + sug.std + ') or ' + other.sec + ' (' + other.std + ')';
+        var kNeed = Math.max(1, Math.ceil(Math.max(R.kExact[0], R.kExact[1]) - 1e-9));
+        $('kHint').textContent = 'The number needed';
+        $('inK').placeholder = isFinite(kNeed) ? 'Auto ' + kNeed : 'Auto';
+        $('d1Hint').textContent = 'At least ' + L(t.dmin, C.units === 'imp' ? 2 : 0) + ' for ' + t.sec + '. Standard sizes are listed. Larger pulleys need fewer belts';
+        $('d2OwnHint').textContent = 'Driven speed ' + num(R.n2, 1) + ' rpm with ' + num(R.slip, 2) + '% slip, ratio ' + num(R.i, 3);
+        $('d2Hint').textContent = S.d2o ? 'Size set by you. The driven speed follows' : S.d2s ? 'Nearest standard: ' + L(R.d2) + ' (exact ' + L(R.d2exact) + ')' : 'Exactly ' + L(R.d2) + '. Nearest standard ' + L(R.d2std ? R.d2std[1] : R.d2);
+        $('cHint').textContent = 'Best about ' + Lc(R.Copt) + ', D1 + D2. Range ' + Lc(R.Cmin) + ' to ' + Lc(R.Cmax);
+        $('lHint').textContent = S.ls && R.Lstd ? 'Standard ' + R.Lstd[0] + (t.inch ? ' in' : ' mm') + ', the nearest to ' + Lc(R.Lcalc) : 'Calculated ' + Lc(R.L);
+        $('slipHint').textContent = 'Usually about 1%'; $('inSlip').placeholder = 'Auto ' + num(R.slipAuto, 2);
+        $('effHint').textContent = 'Usually 95 to 97%'; $('inEff').placeholder = 'Auto ' + num(R.effAuto, 1);
+        $('csHint').textContent = 'Extra tension against slip. Usually 1.1 to 1.3'; $('inCs').placeholder = 'Auto ' + num(1 + (S.dr + S.dn) / 20, 2);
+    }
+
+    var last = null, lastW = '';
+    function render() {
+        var R = E.calc(inputs()), fam = R.type.fam, rows = E.compare(inputs({ k: null }), fam);
+        plate(R); checks(R); power(R); geometry(R); dims(R); compare(rows); hints(R);
+        last = R;
+    }
+    fillInputs();
+    render();
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('driveFig').clientWidth + 'x' + $('grooveFig').clientWidth; if (w !== lastW) { lastW = w; if (last) { drawFigs(last); } } }).observe($('stage')); }
+    if (window.MutationObserver) { new MutationObserver(function () { if (last) { drawFigs(last); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-bs-theme'] }); }
+})();
+});
+</script>
+</body>
+</html>

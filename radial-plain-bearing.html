@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radial Plain Bearing Calculator – Calculate Twice</title>
+    <meta name="description" content="Hydrodynamic journal bearings to ISO 7902: minimum film thickness, eccentricity, friction power, temperature, oil flow and clearance.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/radial-plain-bearing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Radial Plain Bearing Calculator – Calculate Twice">
+    <meta property="og:description" content="Hydrodynamic journal bearings to ISO 7902: minimum film thickness, eccentricity, friction power, temperature, oil flow and clearance.">
+    <meta property="og:url" content="https://www.calculatetwice.com/radial-plain-bearing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Radial Plain Bearing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Hydrodynamic journal bearings to ISO 7902: minimum film thickness, eccentricity, friction power, temperature, oil flow and clearance.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/radial-plain-bearing.html#app", "name": "Radial Plain Bearing", "url": "https://www.calculatetwice.com/radial-plain-bearing.html", "description": "Hydrodynamic journal bearings to ISO 7902: minimum film thickness, eccentricity, friction power, temperature, oil flow and clearance.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Radial Plain Bearing", "item": "https://www.calculatetwice.com/radial-plain-bearing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#radial-plain-bearing">Radial Plain Bearing</a>
+        <a href="#load">Load and Speed</a>
+        <a href="#bearing">Bearing</a>
+        <a href="#materials">Materials</a>
+        <a href="#clearance">Clearance</a>
+        <a href="#oil">Oil</a>
+        <a href="#cooling">Cooling</a>
+        <a href="#limits">Limits</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="radial-plain-bearing">
+        <h1 class="mb-3">Radial Plain Bearing</h1>
+        <p>Design or check a hydrodynamic journal bearing in steady running to ISO 7902, with a full or partial bush carrying a radial load. See the minimum oil film thickness, the eccentricity and attitude of the shaft, the friction and heat, the bearing temperature and oil flow, and whether the film stays clear of mixed friction and turbulence.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The plain bearing calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Radial plain bearing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#bearing" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="endFig"></figure>
+                <figure class="mb-0" id="viscFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="pbNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load and Speed</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inF">Radial load on the bearing, F</label>
+            <div class="input-group"><input type="number" class="form-control" id="inF" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inNJ">Speed of the shaft, nJ<span class="calc-hint">Turns a minute</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inNJ" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inNB">Speed of the bush and of the load, nB and nF<span class="calc-hint">Both usually zero. A load that turns with the shaft, as from an out-of-balance rotor, has nF = nJ and leaves no film speed: nJ + nB − 2 nF</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inNB" step="any" inputmode="decimal" aria-label="Speed of the bush, nB"><span class="input-group-text">rpm</span></div><div class="input-group"><input type="number" class="form-control" id="inNF" step="any" inputmode="decimal" aria-label="Speed of the load, nF"><span class="input-group-text">rpm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Speeds</span>
+            <span class="small" id="speedOut"></span>
+        </div>
+    </section>
+
+    <section id="bearing">
+        <h2 class="border-top pt-4 mt-5">Bearing</h2>
+        <div class="calc-row">
+            <label for="inD">Bore of the bush D, and its width B<span class="calc-hint" id="bdHint">B ÷ D from 0.25 to 1.5 is covered. About 0.5 to 1 is usual</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inD" min="0" step="any" inputmode="decimal" aria-label="Bore of the bush, D"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inB" min="0" step="any" inputmode="decimal" aria-label="Width of the bush, B"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDo">Outside of the bush, and of the housing<span class="calc-hint">For a press fit, for the heat-emitting area of a round housing, and for the drawing</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inDo" min="0" step="any" inputmode="decimal" aria-label="Outside diameter of the bush"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inDH" min="0" step="any" inputmode="decimal" aria-label="Outside diameter of the housing"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inOm">Bush<span class="calc-hint">A full bush, or a part bush centred on the load</span></label>
+            <select class="form-select" id="inOm"><option value="0">Full, 360°</option><option value="1">Part bush, 180°</option><option value="2">Part bush, 150°</option><option value="3">Part bush, 120°</option><option value="4">Part bush, 90°</option></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="unlLabel">Friction<span class="calc-hint">Oil also fills the unloaded part of the gap and shears there</span></span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="unlLabel">
+                <input type="radio" class="btn-check" name="unl" id="unlOn" autocomplete="off"><label class="btn btn-outline-secondary" for="unlOn">Loaded and unloaded part</label>
+                <input type="radio" class="btn-check" name="unl" id="unlOff" autocomplete="off"><label class="btn btn-outline-secondary" for="unlOff">Loaded part only</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="materials">
+        <h2 class="border-top pt-4 mt-5">Materials</h2>
+        <div class="calc-row">
+            <label for="inMJ">Shaft</label>
+            <select class="form-select" id="inMJ"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inMB">Bush<span class="calc-hint">The bush and the shaft expand by different amounts as they warm, which changes the clearance</span></label>
+            <select class="form-select" id="inMB"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inMH">Housing</label>
+            <select class="form-select" id="inMH"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inGrp">Lining of the bush<span class="calc-hint">Sets the allowed specific load plim (ISO 7902-3)</span></label>
+            <select class="form-select" id="inGrp"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Expansion</span>
+            <span class="small" id="matOut"></span>
+        </div>
+    </section>
+
+    <section id="clearance">
+        <h2 class="border-top pt-4 mt-5">Clearance</h2>
+        <div class="calc-row">
+            <label for="inPm">Relative clearance, ψ = (D − DJ) ÷ D</label>
+            <select class="form-select" id="inPm"><option value="iso">Recommended by ISO 7902-3, from the bore and sliding speed</option><option value="form">From the usual formula, with the speed and allowed load</option><option value="own">Your own value</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="psiRow">
+            <label for="inPsi">Mean relative clearance, ψ<span class="calc-hint">In thousandths (‰): 1.2 means a clearance of 0.0012 D</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inPsi" min="0" step="any" inputmode="decimal"><span class="input-group-text">‰</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inItB">Tolerance grade of the bore and of the shaft<span class="calc-hint">ISO 286. The clearance ranges from the tightest to the loosest pair</span></label>
+            <div class="cm-grid"><select class="form-select" id="inItB" aria-label="Tolerance grade of the bore"></select><select class="form-select" id="inItJ" aria-label="Tolerance grade of the shaft"></select></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="clLabel">Work with<span class="calc-hint">Check the tightest clearance for temperature and the loosest for the film</span></span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="clLabel">
+                <input type="radio" class="btn-check" name="cl" id="clMean" autocomplete="off"><label class="btn btn-outline-secondary" for="clMean">Mean</label>
+                <input type="radio" class="btn-check" name="cl" id="clMin" autocomplete="off"><label class="btn btn-outline-secondary" for="clMin">Tightest</label>
+                <input type="radio" class="btn-check" name="cl" id="clMax" autocomplete="off"><label class="btn btn-outline-secondary" for="clMax">Loosest</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inFit">Bush pressed into the housing<span class="calc-hint">A press fit squeezes the bore and takes away clearance</span></label>
+            <select class="form-select" id="inFit"><option value="none">No, or not tight</option><option value="p6">Yes, H7/p6</option><option value="r6">Yes, H7/r6</option><option value="s6">Yes, H7/s6</option><option value="u6">Yes, H7/u6</option><option value="own">Yes, your own interference</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="dltRow">
+            <label for="inDlt">Mean interference on the outside of the bush, δ</label>
+            <div class="input-group"><input type="number" class="form-control" id="inDlt" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The clearance</span>
+            <span class="small" id="clOut"></span>
+        </div>
+    </section>
+
+    <section id="oil">
+        <h2 class="border-top pt-4 mt-5">Oil</h2>
+        <div class="calc-row">
+            <label for="inLm">Oil given by</label>
+            <select class="form-select" id="inLm"><option value="iso">ISO viscosity grade and index</option><option value="list">A common oil</option><option value="own">Its viscosity at two temperatures</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="isoRow">
+            <label for="inVG">ISO VG grade, and viscosity index<span class="calc-hint">The grade is the viscosity at 40 °C in mm²/s. A higher index thins less with heat</span></label>
+            <div class="cm-grid"><select class="form-select" id="inVG" aria-label="ISO viscosity grade"></select><select class="form-select" id="inVI" aria-label="Viscosity index"><option value="0">VI 0</option><option value="50">VI 50</option><option value="95">VI 95</option></select></div>
+        </div>
+        <div class="calc-row wd-sub" id="listRow">
+            <label for="inLub">Oil</label>
+            <select class="form-select" id="inLub"></select>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow1">
+            <label for="inT1">First point: temperature and dynamic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inT1" step="any" inputmode="decimal" aria-label="Temperature at the first point"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inE1" min="0" step="any" inputmode="decimal" aria-label="Dynamic viscosity at the first point"><span class="input-group-text" data-vu="1">Pa·s</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow2">
+            <label for="inT2">Second point: temperature and dynamic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inT2" step="any" inputmode="decimal" aria-label="Temperature at the second point"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inE2" min="0" step="any" inputmode="decimal" aria-label="Dynamic viscosity at the second point"><span class="input-group-text" data-vu="1">Pa·s</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRho">Density at 20 °C, and its change with temperature<span class="calc-hint" id="betaHint">The second box takes the usual value for this density</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRho" min="0" step="any" inputmode="decimal" aria-label="Density at 20 °C"><span class="input-group-text" data-unit="dens">kg/m³</span></div><div class="input-group"><input type="number" class="form-control" id="inBeta" min="0" step="any" inputmode="decimal" aria-label="Thermal expansion of the oil, β"><span class="input-group-text">×10⁻³/K</span></div></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The oil</span>
+            <span class="small" id="oilOut"></span>
+        </div>
+    </section>
+
+    <section id="cooling">
+        <h2 class="border-top pt-4 mt-5">Cooling</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="coolLabel">Heat carried away by</span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="coolLabel">
+                <input type="radio" class="btn-check" name="cool" id="coolConv" autocomplete="off"><label class="btn btn-outline-secondary" for="coolConv">The housing, to the air</label>
+                <input type="radio" class="btn-check" name="cool" id="coolOil" autocomplete="off"><label class="btn btn-outline-secondary" for="coolOil">The oil flowing through</label>
+            </div>
+        </div>
+        <div id="convRows">
+            <div class="calc-row">
+                <label for="inTamb">Temperature of the air around</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTamb" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inMount">Bearing housing<span class="calc-hint">Sets the area that gives off the heat</span></label>
+                <select class="form-select" id="inMount"><option value="cyl">Round housing, the outside diameter above, 1.2 B wide</option><option value="ped">Pedestal bearing, as high as the housing diameter</option><option value="mach">Built into the machine</option></select>
+            </div>
+            <div class="calc-row">
+                <label for="inA">Heat-emitting area<span class="calc-hint" id="aHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inA" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-au="1">m²</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inW">Speed of the air past the housing<span class="calc-hint">Still air about 0.5 m/s near a running machine</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inW" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vel">m/s</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inKA">Heat transfer coefficient, kA<span class="calc-hint" id="kaHint"></span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inKA" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-hu="1">W/(m²·K)</span></div>
+            </div>
+        </div>
+        <div id="oilRows">
+            <div class="calc-row">
+                <label for="inTen">Oil temperature at the inlet</label>
+                <div class="input-group"><input type="number" class="form-control" id="inTen" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inPen">Feed pressure<span class="calc-hint">Usually 0.05 to 0.2 MPa</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inPen" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press">MPa</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inHole">Oil feed</label>
+                <select class="form-select" id="inHole"><option value="A">One hole where the gap is widest</option><option value="B">One hole at right angles to the load</option><option value="C">Two holes at right angles to the load</option><option value="D">A groove right round</option><option value="E">A groove part way round, ahead of the load</option></select>
+            </div>
+            <div class="calc-row">
+                <label for="inDL">Diameter of the hole, or width of the groove</label>
+                <div class="input-group"><input type="number" class="form-control" id="inDL" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+            </div>
+            <div class="calc-row" id="arcRow">
+                <label for="inA1">Groove from and to, measured from the widest gap</label>
+                <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inA1" step="any" inputmode="decimal" aria-label="Start of the groove"><span class="input-group-text">°</span></div><div class="input-group"><input type="number" class="form-control" id="inA2" step="any" inputmode="decimal" aria-label="End of the groove"><span class="input-group-text">°</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="limits">
+        <h2 class="border-top pt-4 mt-5">Limits</h2>
+        <div class="calc-row">
+            <label for="inPlim">Allowed specific load, plim<span class="calc-hint" id="plimHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inPlim" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inHm">Minimum allowed film thickness, hlim</label>
+            <select class="form-select" id="inHm"><option value="iso">ISO 7902-3 Table 2, from the bore and sliding speed</option><option value="surf">From the surfaces, tilt and bending</option><option value="own">Your own value</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="hlRow">
+            <label for="inHl">hlim</label>
+            <div class="input-group"><input type="number" class="form-control" id="inHl" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um">µm</span></div>
+        </div>
+        <div id="surfRows">
+            <div class="calc-row wd-sub">
+                <label for="inRzB">Peak-to-valley height Rz of the bore and of the shaft</label>
+                <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRzB" min="0" step="any" inputmode="decimal" aria-label="Rz of the bore"><span class="input-group-text" data-unit="um">µm</span></div><div class="input-group"><input type="number" class="form-control" id="inRzJ" min="0" step="any" inputmode="decimal" aria-label="Rz of the shaft"><span class="input-group-text" data-unit="um">µm</span></div></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inPart">Largest particle the filter passes, and tilt of the shaft</label>
+                <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inPart" min="0" step="any" inputmode="decimal" aria-label="Largest particle"><span class="input-group-text" data-unit="um">µm</span></div><div class="input-group"><input type="number" class="form-control" id="inTilt" min="0" step="any" inputmode="decimal" aria-label="Tilt of the shaft in the bush"><span class="input-group-text">°</span></div></div>
+            </div>
+            <div class="calc-row wd-sub">
+                <label for="inBend">Bending of the shaft over the width, and waviness of the bore</label>
+                <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inBend" min="0" step="any" inputmode="decimal" aria-label="Bending over the width"><span class="input-group-text" data-unit="um">µm</span></div><div class="input-group"><input type="number" class="form-control" id="inWave" min="0" step="any" inputmode="decimal" aria-label="Waviness of the bore"><span class="input-group-text" data-unit="um">µm</span></div></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inTlim">Highest allowed bearing temperature<span class="calc-hint" id="tlimHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inTlim" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="checkTable"></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The shaft turning in an oil-filled gap drags oil into the narrowing part of the gap, which builds a pressure that floats the shaft. The film speed is ωJ + ωB − 2 ωF, from the speeds of shaft, bush and load.</li>
+            <li>The Sommerfeld number So = F ψ² ÷ (D B η ω) gathers load, clearance, viscosity and speed. From it, the width ratio B ÷ D and the angle the bush covers, the tables of ISO 7902-2 give the relative eccentricity ε, the attitude angle β between the load and the line of centres, the friction μ ÷ ψ and the flow of oil from the pressure Q3*. Between the tabled points the page uses a monotone cubic through the logarithm of So, and goes straight between two tabled width ratios.</li>
+            <li>The minimum film thickness is hmin = ½ D ψ (1 − ε). The friction power is Pf = μ F ω D ÷ 2.</li>
+            <li>The viscosity follows the Walther line of ASTM D341 through two points, log log (ν + 0.7) straight against log T. The density falls with temperature by its coefficient β, and the specific heat rises with it.</li>
+            <li>The clearance used is the mean, tightest or loosest of the tolerance zones, changed by the different expansion of bush and shaft, (αB − αJ)(T − 20 °C) ψ, and by a press fit, which closes the bore by 2 p ÷ (E (1 − (D ÷ Do)²)).</li>
+            <li>Cooled by the housing, the bearing settles where the friction power equals kA A (T − Tair). Cooled by the oil, the oil warms from the inlet by Pf ÷ (ρ c Q), with the flow Q from the pressure in the film and from the feed pressure (ISO 7902-2), and the bearing runs at the mean of inlet and outlet. The page solves either balance exactly.</li>
+            <li>The film must stay thicker than hlim, the bearing cooler than its limit, the mean pressure F ÷ (B D) below plim, and the Reynolds number below 41.3 ÷ √ψ, past which the film turns turbulent. Below the speed for mixed friction the film is too thin to carry the shaft.</li>
+            <li>The results are for steady running with a full film, rigid parts and one temperature for the whole film. Bending and heat distortion of the bush, and starting and stopping, are left out, so keep a margin on the minimum film and the temperature, and check a bearing that matters against the maker's data.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Bearing characteristics from ISO 7902-2 for full and part bushes. Limits for film thickness, specific load and temperature, and the recommended clearance, from ISO 7902-3. The clearance from the tolerance grades of ISO 286.</li>
+            <li>Oil viscosity from ISO 3448 for the grades and indexes, the Walther line of ASTM D341, and typical values for common oils by type and grade.</li>
+            <li>Material values and the usual formulas for heat transfer from the bearing housing, from the machine design literature on plain bearings (DIN 31652).</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm and loads in N unless the list says otherwise. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Oil</h3>
+<dl class="eq-list">
+<dt>Viscosity line</dt><dd><span class="eq"><span class="eq-fn">log</span> <span class="eq-fn">log</span>(<var>ν</var> + 0.7) = <var>A</var> − <var>B</var> <span class="eq-fn">log</span> <var>T</var></span><span class="eq-note">Walther, ASTM D341, through two known points, <span class="eq"><var>T</var></span> in K</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>mm²/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Constant of the line</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Slope of the line</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Density and dynamic viscosity</dt><dd><span class="eq"><span class="eq-one"><var>ρ</var> = <span class="eq-fr"><span><var>ρ</var><sub>20</sub></span><span>1 + (<var>t</var> − 20)<var>β</var>/1000</span></span></span><span class="eq-one"><var>η</var> = 10<sup>−6</sup><var>ρ</var> <var>ν</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the oil</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Expansion of the oil</td><td>10⁻³/K</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>mm²/s</td></tr></tbody></table></dd>
+<dt>Specific heat</dt><dd><span class="eq"><var>c</var><sub>p</sub> = 4.588<var>t</var> − 0.005024<var>ρ</var><span class="eq-ss"><sup>2</sup><sub>20</sub></span> + 7.115<var>ρ</var><sub>20</sub> − 619.646</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat of the oil</td><td>J/(kg K)</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Clearance</h3>
+<dl class="eq-list">
+<dt>Recommended relative clearance</dt><dd><span class="eq"><var>ψ</var> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>0.8<var>v</var><sup>0.25</sup> + <span class="eq-fr"><span>4.5</span><span><var>D</var><sup>0.25</sup></span></span> − 1.2<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="eq-fr"><span>1.25</span><span><var>p</var><span class="eq-ss"><sup>0.15</sup><sub>lim</sub></span></span></span> × 10<sup>−3</sup></span><span class="eq-note">Or from ISO 7902-3 table 5 by the diameter and the sliding speed</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Sliding speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>lim</sub></span></th><td>Allowed specific load</td><td>MPa</td></tr></tbody></table></dd>
+<dt>With heat</dt><dd><span class="eq"><var>ψ</var><sub>T</sub> = <var>ψ</var> + 10<sup>−6</sup>(<var>α</var><sub>B</sub> − <var>α</var><sub>J</sub>)(<var>T</var><sub>eff</sub> − 20) + Δ<var>ψ</var><sub>P</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var><sub>T</sub></span></th><td>Relative clearance at the temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>B</sub></span></th><td>Expansion of the bush</td><td>10⁻⁶/K</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>J</sub></span></th><td>Expansion of the journal</td><td>10⁻⁶/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>eff</sub></span></th><td>Effective temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq">Δ<var>ψ</var><sub>P</sub></span></th><td>Change from the pressed bush</td><td>–</td></tr></tbody></table></dd>
+<dt>Pressed bush</dt><dd><span class="eq"><span class="eq-one">Δ<var>ψ</var><sub>P</sub> = −<span class="eq-fr"><span><var>p</var><sub>f</sub></span><span><var>E</var><sub>B</sub></span></span><span class="eq-fr"><span>2</span><span>1 − (<var>D</var>/<var>D</var><sub>o</sub>)<sup>2</sup></span></span></span><span class="eq-one"><var>p</var><sub>f</sub> = <span class="eq-fr"><span><var>E</var><sub>H</sub> <var>E</var><sub>B</sub></span><span><var>E</var><sub>B</sub>(<var>C</var><sub>H</sub> + <var>ν</var><sub>H</sub>) + <var>E</var><sub>H</sub>(<var>C</var><sub>B</sub> − <var>ν</var><sub>B</sub>)</span></span><span class="eq-fr"><span><var>δ</var></span><span><var>D</var><sub>o</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>C</var><sub>B</sub> = ((<var>D</var><sub>o</sub>/<var>D</var>)<sup>2</sup> + 1)/((<var>D</var><sub>o</sub>/<var>D</var>)<sup>2</sup> − 1)</span> and <span class="eq"><var>C</var><sub>H</sub></span> alike with <span class="eq"><var>D</var><sub>H</sub>/<var>D</var><sub>o</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>ψ</var><sub>P</sub></span></th><td>Change from the pressed bush</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>f</sub></span></th><td>Fit pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>B</sub></span></th><td>Young&#x27;s modulus of the bush</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>o</sub></span></th><td>Outside diameter of the bush</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>H</sub></span></th><td>Young&#x27;s modulus of the housing</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>H</sub></span></th><td>Factor of the housing</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>H</sub></span></th><td>Poisson&#x27;s ratio of the housing</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>B</sub></span></th><td>Factor of the bush</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>B</sub></span></th><td>Poisson&#x27;s ratio of the bush</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Interference</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>H</sub></span></th><td>Outside diameter of the housing</td><td>mm</td></tr></tbody></table></dd>
+<dt>Clearance from the tolerances</dt><dd><span class="eq"><span class="eq-one"><var>ψ</var><sub>min</sub> = <span class="eq-fr"><span><var>D</var><sub>min</sub> − <var>D</var><sub>J,max</sub></span><span><var>D</var></span></span></span><span class="eq-one"><var>ψ</var><sub>max</sub> = <span class="eq-fr"><span><var>D</var><sub>max</sub> − <var>D</var><sub>J,min</sub></span><span><var>D</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var><sub>min</sub></span></th><td>Least relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>min</sub></span></th><td>Least bore</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>J,max</sub></span></th><td>Largest journal</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>max</sub></span></th><td>Largest relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>max</sub></span></th><td>Largest bore</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>J,min</sub></span></th><td>Least journal</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Film</h3>
+<dl class="eq-list">
+<dt>Hydrodynamic speed</dt><dd><span class="eq"><var>ω</var><sub>h</sub> = <span class="eq-fr"><span>π(<var>n</var><sub>J</sub> + <var>n</var><sub>B</sub> − 2<var>n</var><sub>F</sub>)</span><span>30</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var><sub>h</sub></span></th><td>Hydrodynamic speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>J</sub></span></th><td>Speed of the journal</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>B</sub></span></th><td>Speed of the bush</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>F</sub></span></th><td>Speed of the load</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Sommerfeld number</dt><dd><span class="eq"><var>So</var> = <span class="eq-fr"><span><var>F</var> <var>ψ</var><span class="eq-ss"><sup>2</sup><sub>T</sub></span></span><span><var>D</var> <var>B</var> <var>η</var> <var>ω</var><sub>h</sub></span></span></span><span class="eq-note"><span class="eq"><var>D</var></span> and <span class="eq"><var>B</var></span> in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>So</var></span></th><td>Sommerfeld number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>T</sub></span></th><td>Relative clearance at the temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>h</sub></span></th><td>Hydrodynamic speed</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Characteristics</dt><dd><span class="eq-say"><span class="eq"><var>ε</var></span>, <span class="eq"><var>β</var></span>, <span class="eq"><var>f</var>/<var>ψ</var></span> and <span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span></span> from the tables of ISO 7902-2 by <span class="eq"><var>So</var></span>, <span class="eq"><var>B</var>/<var>D</var></span> and the angle of the bush, a shape-keeping cubic on log scales, straight between the tables of <span class="eq"><var>B</var>/<var>D</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Relative eccentricity</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Attitude angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span></span></th><td>Specific flow from the turning</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>So</var></span></th><td>Sommerfeld number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Least film</dt><dd><span class="eq"><var>h</var><sub>min</sub> = <span class="eq-fr"><span><var>D</var> <var>ψ</var><sub>T</sub>(1 − <var>ε</var>)</span><span>2</span></span></span><span class="eq-note"><span class="eq"><var>D</var></span> in mm, times 1000 for µm</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>min</sub></span></th><td>Least film</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>T</sub></span></th><td>Relative clearance at the temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Relative eccentricity</td><td>–</td></tr></tbody></table></dd>
+<dt>Friction</dt><dd><span class="eq"><span class="eq-one"><var>f</var> = <span class="eq-fr"><span><var>f</var></span><span><var>ψ</var></span></span><var>ψ</var><sub>T</sub></span><span class="eq-one"><var>P</var><sub>f</sub> = <var>f</var> <var>F</var><span class="eq-fr"><span><var>D</var></span><span>2</span></span><var>ω</var><sub>h</sub></span><span class="eq-one"><var>M</var><sub>f</sub> = <span class="eq-fr"><span><var>f</var> <var>F</var> <var>D</var></span><span>2000</span></span></span></span><span class="eq-note"><span class="eq"><var>P</var><sub>f</sub></span> in W with <span class="eq"><var>D</var></span> in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>T</sub></span></th><td>Relative clearance at the temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>h</sub></span></th><td>Hydrodynamic speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>f</sub></span></th><td>Friction torque</td><td>N m</td></tr></tbody></table></dd>
+<dt>Mean pressure and sliding speed</dt><dd><span class="eq"><span class="eq-one"><var>p</var> = <span class="eq-fr"><span><var>F</var></span><span><var>B</var> <var>D</var></span></span></span><span class="eq-one"><var>v</var> = <span class="eq-fr"><span>π <var>D</var>|<var>n</var><sub>J</sub> − <var>n</var><sub>B</sub>|</span><span>60000</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Mean pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Sliding speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>J</sub></span></th><td>Speed of the journal</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>B</sub></span></th><td>Speed of the bush</td><td>rpm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Oil Flow</h3>
+<dl class="eq-list">
+<dt>From the turning</dt><dd><span class="eq"><var>Q</var><sub>3</sub> = <var>D</var><sup>3</sup> <var>ψ</var><sub>T</sub> <var>ω</var><sub>h</sub> <var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>3</sub></span></th><td>Flow from the turning</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>T</sub></span></th><td>Relative clearance at the temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>h</sub></span></th><td>Hydrodynamic speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><span class="eq-ss"><sup>*</sup><sub>3</sub></span></span></th><td>Specific flow from the turning</td><td>–</td></tr></tbody></table></dd>
+<dt>From the feed pressure</dt><dd><span class="eq"><var>Q</var><sub>p</sub> = <span class="eq-fr"><span><var>D</var><sup>3</sup> <var>ψ</var><span class="eq-ss"><sup>3</sup><sub>T</sub></span> <var>p</var><sub>en</sub></span><span><var>η</var></span></span><var>q</var><span class="eq-ss"><sup>*</sup><sub>p</sub></span></span><span class="eq-note"><span class="eq"><var>q</var><span class="eq-ss"><sup>*</sup><sub>p</sub></span></span> by ISO 7902-2 for a hole opposite or at the load, two holes, a groove across or part way round</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>p</sub></span></th><td>Flow from the feed pressure</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>T</sub></span></th><td>Relative clearance at the temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>en</sub></span></th><td>Feed pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>q</var><span class="eq-ss"><sup>*</sup><sub>p</sub></span></span></th><td>Specific flow from the feed</td><td>–</td></tr></tbody></table></dd>
+<dt>Total</dt><dd><span class="eq"><var>Q</var> = <var>Q</var><sub>3</sub> + <var>Q</var><sub>p</sub></span><span class="eq-note">In m³/s, shown in L/min</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Oil flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>3</sub></span></th><td>Flow from the turning</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>p</sub></span></th><td>Flow from the feed pressure</td><td>m³/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Heat Balance</h3>
+<dl class="eq-list">
+<dt>Cooled by the housing</dt><dd><span class="eq"><var>T</var><sub>B</sub> = <var>T</var><sub>amb</sub> + <span class="eq-fr"><span><var>P</var><sub>f</sub></span><span><var>k</var><sub>A</sub> <var>A</var></span></span></span><span class="eq-note">Solved for the temperature by halving. <span class="eq"><var>A</var></span> from the housing, <span class="eq"><var>k</var><sub>A</sub></span> from the air speed.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>B</sub></span></th><td>Bearing temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>amb</sub></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Heat transfer coefficient</td><td>W/(m² K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Constant of the line</td><td>–</td></tr></tbody></table></dd>
+<dt>Cooled by the oil</dt><dd><span class="eq"><var>T</var><sub>eff</sub> = <var>T</var><sub>en</sub> + <span class="eq-fr"><span><var>P</var><sub>f</sub></span><span>2<var>ρ</var> <var>c</var><sub>p</sub> <var>Q</var></span></span></span><span class="eq-note">Outlet <span class="eq"><var>T</var><sub>ex</sub> = 2<var>T</var><sub>eff</sub> − <var>T</var><sub>en</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>eff</sub></span></th><td>Effective temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>en</sub></span></th><td>Feed temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the oil</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat of the oil</td><td>J/(kg K)</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Oil flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>ex</sub></span></th><td>Outlet temperature</td><td>°C</td></tr></tbody></table></dd>
+<dt>Area of a round housing</dt><dd><span class="eq"><var>A</var> = <span class="eq-fr"><span>π</span><span>2</span></span>(<var>D</var><span class="eq-ss"><sup>2</sup><sub>H</sub></span> − <var>D</var><sup>2</sup>) + π <var>D</var><sub>H</sub> 1.2<var>B</var></span><span class="eq-note">In m². A pedestal <span class="eq">π <var>D</var><sub>H</sub>(1.2<var>B</var> + <var>D</var><sub>H</sub>/2)</span>, in the machine <span class="eq">17<var>D</var><var>B</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Constant of the line</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>H</sub></span></th><td>Outside diameter of the housing</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width</td><td>mm</td></tr></tbody></table></dd>
+<dt>Air</dt><dd><span class="eq"><var>k</var><sub>A</sub> = 7 + 12<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>w</var></span></span></span><span class="eq-note">For air faster than 1.2 m/s, else from 12 still</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Heat transfer coefficient</td><td>W/(m² K)</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Air speed</td><td>m/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Checks</h3>
+<dl class="eq-list">
+<dt>Reynolds number of the gap</dt><dd><span class="eq"><span class="eq-one"><var>Re</var> = <span class="eq-fr"><span>π <var>D</var> <var>n</var> <var>ψ</var> <var>D</var>/2</span><span>60<var>ν</var></span></span></span><span class="eq-one"><var>Re</var><sub>lim</sub> = <span class="eq-fr"><span>41.3</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>ψ</var></span></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number of the gap</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed of the journal against the bush</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>mm²/s</td></tr><tr><th scope="row"><span class="eq"><var>Re</var><sub>lim</sub></span></th><td>Reynolds number where turbulence starts</td><td>–</td></tr></tbody></table></dd>
+<dt>Least film allowed</dt><dd><span class="eq"><var>h</var><sub>lim</sub> = <var>R</var><sub>zB</sub> + <var>R</var><sub>zJ</sub> + <var>d</var><sub>p</sub> + <span class="eq-fr"><span><var>B</var> <span class="eq-fn">tan</span> <var>γ</var></span><span>2</span></span> + <span class="eq-fr"><span><var>f</var><sub>b</sub></span><span>2</span></span> + <var>w</var><sub>w</sub></span><span class="eq-note">Or from ISO 7902-3 table 2</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>lim</sub></span></th><td>Least film allowed</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>zB</sub></span></th><td>Roughness of the bush</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>zJ</sub></span></th><td>Roughness of the journal</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>p</sub></span></th><td>Largest particle let through</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Tilt</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>b</sub></span></th><td>Bending</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>w</var><sub>w</sub></span></th><td>Waviness</td><td>µm</td></tr></tbody></table></dd>
+<dt>Speed of mixed friction</dt><dd><span class="eq"><var>n</var><sub>tr</sub> = 0.208 × 10<sup>−8</sup><span class="eq-fr"><span>60<var>F</var></span><span><var>B</var> <var>D</var><sup>2</sup> <var>η</var></span></span></span><span class="eq-note"><span class="eq"><var>B</var></span> and <span class="eq"><var>D</var></span> in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>tr</sub></span></th><td>Speed below which friction is mixed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr></tbody></table></dd>
+<dt>Speed of turbulence</dt><dd><span class="eq"><var>n</var><sub>turb</sub> = <span class="eq-fr"><span>60 × 26.292<var>η</var></span><span><var>ρ</var> <var>D</var><sup>2</sup> <var>ψ</var><sup>1.5</sup></span></span></span><span class="eq-note">Where <span class="eq"><var>Re</var></span> reaches <span class="eq"><var>Re</var><sub>lim</sub></span>, <span class="eq"><var>D</var></span> in m</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>turb</sub></span></th><td>Speed above which the film is turbulent</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Dynamic viscosity</td><td>Pa s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the oil</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Relative clearance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number of the gap</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var><sub>lim</sub></span></th><td>Reynolds number where turbulence starts</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same bearing, oil and cooling. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="axial-plain-bearing.html">Axial Plain Bearing</a><span class="text-body-secondary">A thrust bearing on tilting or fixed pads.</span></li>
+            <li><a href="rolling-bearing.html">Rolling Bearing</a><span class="text-body-secondary">Ball and roller bearings from the catalogues.</span></li>
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">The shaft and the loads on its bearings.</span></li>
+            <li><a href="press-fit.html">Press Fit</a><span class="text-body-secondary">Pressing the bush into its housing.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#radial-plain-bearing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="plainr-engine.js?v=88a6b61527"></script>
+<script src="fric-engine.js?v=88a6b61527"></script>
+<script src="plainb-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Radial Plain Bearing. The calculation is in plainr-engine.js (mm, N, rpm, °C, Pa·s, MPa, W), the ISO 286 tolerances in
+   fric-engine.js, the drawing in plainb-draw.js, the charts in ballistics-draw.js; this script reads the settings, shows the
+   results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.PLAINR, FR = window.SHAFTFRIC, DR = window.PBDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !FR || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.plainr.v1', NB = ' ', T = E.T;
+    var LUBS = T.lub.filter(function (l) { return /^(SAE|ISO|\d+W)/.test(l.g); });
+    var IT = [5, 6, 7, 8, 9, 10, 11];
+    var DEF = { u: 'si', F: 36000, nJ: 300, nB: 0, nF: 0, D: 105, B: 60, Do: 110, DH: 195, om: 0, unl: true,
+        mJ: 0, mB: 0, mH: 1, grp: 1, plim: null,
+        pm: 'iso', psi: 1.2, itB: 7, itJ: 6, cl: 'mean', fit: 'none', dlt: 0.0475,
+        lm: 'iso', vg: 15, vi: 95, lub: 0, T1: 40, e1: 0.29, T2: 100, e2: 0.025, rho: 900, beta: null,
+        cool: 'conv', Tamb: 20, mount: 'cyl', A: null, w: 1.2, kA: null, Ten: 40, pen: 0.15, hole: 'A', dL: 7, a1: 0, a2: 60,
+        hm: 'iso', hl: 5, RzB: 3.2, RzJ: 3.2, part: 1, tilt: 0.001, bend: 0.5, wave: 0.5, Tlim: null };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    function one(x, list, d) { return list.indexOf(x) >= 0 ? x : d; }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.F = inR(s.F, 1e-6, 1e10, 36000); s.nJ = inR(s.nJ, -1e6, 1e6, 300); s.nB = inR(s.nB, -1e6, 1e6, 0); s.nF = inR(s.nF, -1e6, 1e6, 0);
+        s.D = inR(s.D, 0.1, 1e5, 105); s.B = inR(s.B, 0.01, 1e5, 60); s.Do = inR(s.Do, 0.1, 1e5, 110); s.DH = inR(s.DH, 0.1, 1e6, 195);
+        s.om = inR(s.om, 0, 4, 0) | 0; s.unl = s.unl !== false;
+        s.mJ = inR(s.mJ, 0, T.mat1.length - 1, 0) | 0; s.mB = inR(s.mB, 0, T.mat2.length - 1, 0) | 0; s.mH = inR(s.mH, 0, T.mat1.length - 1, 1) | 0;
+        s.grp = inR(s.grp, 0, T.plim.length - 1, 1) | 0; s.plim = opt(s.plim, 0.001, 1e4);
+        s.pm = one(s.pm, ['iso', 'form', 'own'], 'iso'); s.psi = inR(s.psi, 0.01, 100, 1.2); s.itB = one(s.itB, IT, 7); s.itJ = one(s.itJ, IT, 6);
+        s.cl = one(s.cl, ['mean', 'min', 'max'], 'mean'); s.fit = one(s.fit, ['none', 'p6', 'r6', 's6', 'u6', 'own'], 'none'); s.dlt = inR(s.dlt, 0, 100, 0.0475);
+        s.lm = one(s.lm, ['iso', 'list', 'own'], 'iso'); s.vg = inR(s.vg, 0, T.vg.length - 1, 15) | 0; s.vi = one(s.vi, [0, 50, 95], 95); s.lub = inR(s.lub, 0, LUBS.length - 1, 0) | 0;
+        s.T1 = inR(s.T1, -60, 400, 40); s.e1 = inR(s.e1, 1e-6, 1e5, 0.29); s.T2 = inR(s.T2, -60, 400, 100); s.e2 = inR(s.e2, 1e-6, 1e5, 0.025);
+        s.rho = inR(s.rho, 100, 3000, 900); s.beta = opt(s.beta, 0, 10);
+        s.cool = s.cool === 'oil' ? 'oil' : 'conv'; s.Tamb = inR(s.Tamb, -100, 300, 20); s.mount = one(s.mount, ['cyl', 'ped', 'mach'], 'cyl'); s.A = opt(s.A, 1e-6, 1e4);
+        s.w = inR(s.w, 0, 200, 1.2); s.kA = opt(s.kA, 0.1, 1e4); s.Ten = inR(s.Ten, -50, 300, 40); s.pen = inR(s.pen, 0, 100, 0.15); s.hole = one(s.hole, ['A', 'B', 'C', 'D', 'E'], 'A');
+        s.dL = inR(s.dL, 0.01, 1e4, 7); s.a1 = inR(s.a1, -360, 360, 0); s.a2 = inR(s.a2, -360, 360, 60);
+        s.hm = one(s.hm, ['iso', 'surf', 'own'], 'iso'); s.hl = inR(s.hl, 0.01, 1e4, 5);
+        ['RzB', 'RzJ', 'part', 'bend', 'wave'].forEach(function (k) { s[k] = inR(s[k], 0, 1e4, DEF[k]); }); s.tilt = inR(s.tilt, 0, 10, 0.001);
+        s.Tlim = opt(s.Tlim, -50, 1000);
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } if (a >= 1e9 || a < 1e-9) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return nzn(x, imp() ? (a < 1 ? 4 : 3) : (a < 10 ? 3 : 2)) + NB + C.unit('len'); }
+    function umTxt(v) { return imp() ? sig(v / 25400, 3) + NB + 'in' : sig(v, 3) + NB + 'µm'; }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 1) + NB + C.unit('temp') : '–'; }
+    function dtm(v) { return num(C.fromSI('dtemp', v), 1) + NB + C.unit('dtemp'); }
+    function prs(v) { return show('press', v, 4); }
+    function frc(v) { return show('force', v, 4); }
+    function rpm(v) { return fin(v) ? nzn(v, Math.abs(v) < 10 ? 2 : Math.abs(v) < 100 ? 1 : 0) + NB + 'rpm' : '–'; }
+    function permil(x) { return nzn(x * 1000, 4) + NB + '‰'; }
+    /* units this page needs that calc-core does not have */
+    function visc(v) { return sig(v * 1000, 4) + NB + (imp() ? 'cP' : 'mPa·s'); }
+    function kinv(v) { return sig(v, 4) + NB + (imp() ? 'cSt' : 'mm²/s'); }
+    function watt(v) { return imp() ? sig(v / 745.7, 3) + NB + 'hp' : (Math.abs(v) >= 1e4 ? sig(v / 1000, 4) + NB + 'kW' : sig(v, 4) + NB + 'W'); }
+    function flow(v) { return imp() ? sig(v * 0.264172, 3) + NB + 'gal/min' : sig(v, 3) + NB + 'L/min'; }
+    function areaTxt(v) { return imp() ? sig(v * 10.7639, 3) + NB + 'ft²' : sig(v, 3) + NB + 'm²'; }
+    function htc(v) { return imp() ? sig(v * 0.17611, 3) + NB + 'Btu/(h·ft²·°F)' : sig(v, 3) + NB + 'W/(m²·K)'; }
+    function shc(v) { return imp() ? sig(v / 4186.8, 3) + NB + 'Btu/(lb·°F)' : num(v, 0) + NB + 'J/(kg·K)'; }
+    function mom(v) { return show('moment', v, 4); }
+
+    /* ── Inputs ── */
+    var queued = false, R = null, I = null, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, nullable, k) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (k) { si = x / k; }
+            if (t === '' && nullable) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind, k) { var el = $(id); if (document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(k ? v * k : kind ? C.fromSI(kind, v) : v, d); }
+    /* reader's units for the values calc-core does not convert: viscosity (Pa·s shown in mPa·s or cP), area, heat transfer */
+    var KA = function () { return imp() ? 10.7639 : 1; }, KH = function () { return imp() ? 0.17611 : 1; };
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        document.querySelectorAll('[data-vu]').forEach(function (el) { el.textContent = imp() ? 'cP' : 'mPa·s'; });
+        document.querySelectorAll('[data-au]').forEach(function (el) { el.textContent = imp() ? 'ft²' : 'm²'; });
+        document.querySelectorAll('[data-hu]').forEach(function (el) { el.textContent = imp() ? 'Btu/(h·ft²·°F)' : 'W/(m²·K)'; });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        setVal('inF', S.F, imp() ? 1 : 0, 'force'); setVal('inNJ', S.nJ, 2); setVal('inNB', S.nB, 2); setVal('inNF', S.nF, 2);
+        setVal('inD', S.D, imp() ? 4 : 3, 'len'); setVal('inB', S.B, imp() ? 4 : 3, 'len'); setVal('inDo', S.Do, imp() ? 4 : 3, 'len'); setVal('inDH', S.DH, imp() ? 4 : 2, 'len');
+        $('inOm').value = String(S.om); $('unlOn').checked = S.unl; $('unlOff').checked = !S.unl;
+        function matOpts(list) { return list.map(function (m, i) { return '<option value="' + i + '">' + esc(m[0]) + '</option>'; }).join(''); }
+        $('inMJ').innerHTML = matOpts(T.mat1); $('inMB').innerHTML = matOpts(T.mat2); $('inMH').innerHTML = matOpts(T.mat1);
+        $('inMJ').value = String(S.mJ); $('inMB').value = String(S.mB); $('inMH').value = String(S.mH);
+        $('inGrp').innerHTML = T.plim.map(function (g, i) { return '<option value="' + i + '">' + esc(g[0] + ', plim ' + prs(g[1])) + '</option>'; }).join(''); $('inGrp').value = String(S.grp);
+        $('inPm').value = S.pm; setVal('inPsi', S.psi, 4);
+        var its = IT.map(function (g) { return '<option value="' + g + '">IT' + g + '</option>'; }).join('');
+        $('inItB').innerHTML = its; $('inItJ').innerHTML = its; $('inItB').value = String(S.itB); $('inItJ').value = String(S.itJ);
+        $('clMean').checked = S.cl === 'mean'; $('clMin').checked = S.cl === 'min'; $('clMax').checked = S.cl === 'max';
+        $('inFit').value = S.fit; setVal('inDlt', S.dlt, imp() ? 5 : 4, 'len');
+        $('inLm').value = S.lm;
+        $('inVG').innerHTML = T.vg.map(function (g, i) { return '<option value="' + i + '">ISO VG ' + g + '</option>'; }).join(''); $('inVG').value = String(S.vg); $('inVI').value = String(S.vi);
+        $('inLub').innerHTML = LUBS.map(function (l, i) { return '<option value="' + i + '">' + esc(l.n + ' ' + l.g + ' (about ISO VG ' + l.vg + ', VI ' + l.vi + ')') + '</option>'; }).join(''); $('inLub').value = String(S.lub);
+        setVal('inT1', S.T1, 1, 'temp'); setVal('inT2', S.T2, 1, 'temp'); setVal('inE1', S.e1, 3, null, 1000); setVal('inE2', S.e2, 3, null, 1000);
+        setVal('inRho', S.rho, imp() ? 2 : 0, 'dens'); setVal('inBeta', S.beta, 3);
+        $('coolConv').checked = S.cool === 'conv'; $('coolOil').checked = S.cool === 'oil';
+        setVal('inTamb', S.Tamb, 1, 'temp'); $('inMount').value = S.mount; setVal('inA', S.A, 4, null, KA()); setVal('inW', S.w, 2, 'vel'); setVal('inKA', S.kA, 2, null, KH());
+        setVal('inTen', S.Ten, 1, 'temp'); setVal('inPen', S.pen, imp() ? 1 : 3, 'press'); $('inHole').value = S.hole; setVal('inDL', S.dL, imp() ? 4 : 2, 'len'); setVal('inA1', S.a1, 1); setVal('inA2', S.a2, 1);
+        setVal('inPlim', S.plim, imp() ? 0 : 2, 'press');
+        $('inHm').value = S.hm; setVal('inHl', S.hl, imp() ? 6 : 2, 'um');
+        ['RzB', 'RzJ', 'part', 'bend', 'wave'].forEach(function (k) { setVal('in' + k.charAt(0).toUpperCase() + k.slice(1), S[k], imp() ? 6 : 2, 'um'); });
+        setVal('inTilt', S.tilt, 4); setVal('inTlim', S.Tlim, 1, 'temp');
+        showRows();
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function showRows() {
+        $('psiRow').hidden = S.pm !== 'own'; $('dltRow').hidden = S.fit !== 'own';
+        $('isoRow').hidden = S.lm !== 'iso'; $('listRow').hidden = S.lm !== 'list'; $('ownRow1').hidden = S.lm !== 'own'; $('ownRow2').hidden = S.lm !== 'own';
+        $('convRows').hidden = S.cool !== 'conv'; $('oilRows').hidden = S.cool !== 'oil'; $('arcRow').hidden = S.hole !== 'E';
+        $('hlRow').hidden = S.hm !== 'own'; $('surfRows').hidden = S.hm !== 'surf';
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); showRows(); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['unlOn', 'unlOff'], function (id) { S.unl = id === 'unlOn'; });
+    radio(['clMean', 'clMin', 'clMax'], function (id) { S.cl = { clMean: 'mean', clMin: 'min', clMax: 'max' }[id]; });
+    radio(['coolConv', 'coolOil'], function (id) { S.cool = id === 'coolOil' ? 'oil' : 'conv'; });
+    function sel(id, fn) { $(id).addEventListener('change', function () { fn(this.value); showRows(); changed(); }); }
+    sel('inOm', function (v) { S.om = +v; }); sel('inMJ', function (v) { S.mJ = +v; }); sel('inMB', function (v) { S.mB = +v; }); sel('inMH', function (v) { S.mH = +v; });
+    sel('inGrp', function (v) { S.grp = +v; S.plim = null; setVal('inPlim', null); });
+    sel('inPm', function (v) { if (v === 'own' && X) { S.psi = +(X.psiNom * 1000).toFixed(3); setVal('inPsi', S.psi, 4); } S.pm = v; });
+    sel('inItB', function (v) { S.itB = +v; }); sel('inItJ', function (v) { S.itJ = +v; });
+    sel('inFit', function (v) { if (v === 'own' && X && X.dlt > 0) { S.dlt = +X.dlt.toFixed(4); setVal('inDlt', S.dlt, imp() ? 5 : 4, 'len'); } S.fit = v; });
+    sel('inLm', function (v) {
+        /* carry the oil over as two points when switching to your own */
+        if (v === 'own' && X) { var L = X.L, a = E.oil(L, 40), b = E.oil(L, 100); S.T1 = 40; S.e1 = +a.eta.toPrecision(4); S.T2 = 100; S.e2 = +b.eta.toPrecision(4); S.rho = +L.rho20.toFixed(1); fillInputs(); }
+        S.lm = v;
+    });
+    sel('inVG', function (v) { S.vg = +v; }); sel('inVI', function (v) { S.vi = +v; }); sel('inLub', function (v) { S.lub = +v; });
+    sel('inMount', function (v) { S.mount = v; S.A = null; setVal('inA', null); }); sel('inHole', function (v) { S.hole = v; }); sel('inHm', function (v) { S.hm = v; });
+    bindNum($('inF'), 1e-6, 1e10, function (v) { S.F = v; }, 'force');
+    bindNum($('inNJ'), -1e6, 1e6, function (v) { S.nJ = v; }); bindNum($('inNB'), -1e6, 1e6, function (v) { S.nB = v; }); bindNum($('inNF'), -1e6, 1e6, function (v) { S.nF = v; });
+    bindNum($('inD'), 0.1, 1e5, function (v) { S.D = v; }, 'len'); bindNum($('inB'), 0.01, 1e5, function (v) { S.B = v; }, 'len');
+    bindNum($('inDo'), 0.1, 1e5, function (v) { S.Do = v; }, 'len'); bindNum($('inDH'), 0.1, 1e6, function (v) { S.DH = v; }, 'len');
+    bindNum($('inPsi'), 0.01, 100, function (v) { S.psi = v; });
+    bindNum($('inDlt'), 0, 100, function (v) { S.dlt = v; }, 'len');
+    bindNum($('inT1'), -60, 400, function (v) { S.T1 = v; }, 'temp'); bindNum($('inT2'), -60, 400, function (v) { S.T2 = v; }, 'temp');
+    bindNum($('inE1'), 1e-6, 1e5, function (v) { S.e1 = v; }, null, false, 1000); bindNum($('inE2'), 1e-6, 1e5, function (v) { S.e2 = v; }, null, false, 1000);
+    bindNum($('inRho'), 100, 3000, function (v) { S.rho = v; }, 'dens'); bindNum($('inBeta'), 0, 10, function (v) { S.beta = v; }, null, true);
+    bindNum($('inTamb'), -100, 300, function (v) { S.Tamb = v; }, 'temp');
+    $('inA').addEventListener('input', function () { var t = this.value.trim(), x = parseFloat(t); if (t === '') { this.classList.remove('is-invalid'); S.A = null; changed(); return; } if (!fin(x) || x <= 0) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.A = x / KA(); changed(); });
+    bindNum($('inW'), 0, 200, function (v) { S.w = v; }, 'vel');
+    $('inKA').addEventListener('input', function () { var t = this.value.trim(), x = parseFloat(t); if (t === '') { this.classList.remove('is-invalid'); S.kA = null; changed(); return; } if (!fin(x) || x <= 0) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.kA = x / KH(); changed(); });
+    bindNum($('inTen'), -50, 300, function (v) { S.Ten = v; }, 'temp'); bindNum($('inPen'), 0, 100, function (v) { S.pen = v; }, 'press');
+    bindNum($('inDL'), 0.01, 1e4, function (v) { S.dL = v; }, 'len'); bindNum($('inA1'), -360, 360, function (v) { S.a1 = v; }); bindNum($('inA2'), -360, 360, function (v) { S.a2 = v; });
+    bindNum($('inPlim'), 0.001, 1e4, function (v) { S.plim = v; }, 'press', true);
+    bindNum($('inHl'), 0.01, 1e4, function (v) { S.hl = v; }, 'um');
+    ['RzB', 'RzJ', 'part', 'bend', 'wave'].forEach(function (k) { bindNum($('in' + k.charAt(0).toUpperCase() + k.slice(1)), 0, 1e4, function (v) { S[k] = v; }, 'um'); });
+    bindNum($('inTilt'), 0, 10, function (v) { S.tilt = v; });
+    bindNum($('inTlim'), -50, 1000, function (v) { S.Tlim = v; }, 'temp', true);
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#radial-plain-bearing'; }
+    C.shareButtons(shareLink);
+
+    /* ── The calculation ── */
+    /* width of an ISO 286 tolerance grade for a size, µm */
+    function itWidth(D, g) { var h = FR.isoHole(D, 'H', g); if (h) { return h[0] - h[1]; } var i = 0.45 * Math.pow(D, 1 / 3) + 0.001 * D; return { 5: 7, 6: 10, 7: 16, 8: 25, 9: 40, 10: 64, 11: 100 }[g] * i; }
+    function fitDelta(Do, k) { var h = FR.isoHole(Do, 'H', 7), s = FR.isoShaft(Do, k, 6); return h && s ? ((s[0] + s[1]) / 2 - (h[0] + h[1]) / 2) / 1000 : null; }
+    function oilNow() {
+        var L;
+        if (S.lm === 'iso') { var p = E.isoPoints(S.vg, S.vi, 0.5); L = { rho20: S.rho, T1: p.T1, v1: p.v1, T2: p.T2, v2: p.v2 }; }
+        else if (S.lm === 'list') {
+            var l = LUBS[S.lub], b0 = E.betaOf(l.rho), r20 = E.rho20Of(l.Tr, l.rho, b0);
+            L = { rho20: r20, T1: l.T1, T2: l.T2 }; L.beta = b0;
+            L.v1 = l.e1 / E.density(l.T1, r20, b0) * 1e6; L.v2 = l.e2 / E.density(l.T2, r20, b0) * 1e6;
+            return L;
+        } else { L = { rho20: S.rho, T1: S.T1, T2: S.T2 }; }
+        L.beta = S.beta === null ? E.betaOf(L.rho20) : S.beta;
+        if (S.lm === 'own') { L.v1 = S.e1 / E.density(S.T1, L.rho20, L.beta) * 1e6; L.v2 = S.e2 / E.density(S.T2, L.rho20, L.beta) * 1e6; }
+        return L;
+    }
+    /* everything the engine needs, and what goes into it */
+    function prepare(over) {
+        var s = Object.assign({}, S, over || {}), x = {};
+        var v = Math.PI * s.D / 1000 * Math.abs(s.nJ - s.nB) / 60,   /* the journal sliding against the bush */ mJ = T.mat1[s.mJ], mB = T.mat2[s.mB], mH = T.mat1[s.mH];
+        x.plim = s.plim === null ? T.plim[s.grp][1] : s.plim;
+        x.psiNom = s.pm === 'iso' ? E.psiISO(s.D, v) : s.pm === 'form' ? E.psiFormula(s.D, v, x.plim) : s.psi / 1000;
+        x.itB = itWidth(s.D, s.itB); x.itJ = itWidth(s.D, s.itJ);
+        x.cl = E.clearance(s.D, x.psiNom, x.itB, x.itJ);
+        var psi = s.cl === 'min' ? x.cl.psiMin : s.cl === 'max' ? x.cl.psiMax : x.cl.psiMean;
+        x.dlt = s.fit === 'none' ? 0 : s.fit === 'own' ? s.dlt : fitDelta(s.Do, s.fit) || 0;
+        x.pf = x.dlt > 0 && s.Do > s.D && s.DH > s.Do ? E.pressFit(s.D, s.Do, s.DH, x.dlt, mB[1], mB[2], mH[1], mH[2]) : null;
+        x.L = oilNow();
+        x.A = s.A === null ? E.areaOf(s.mount, s.D, s.B, s.DH) : s.A; x.kA = s.kA === null ? E.kAOf(s.w) : s.kA;
+        x.hlim = s.hm === 'iso' ? E.hlimISO(s.D, v) : s.hm === 'surf' ? E.hlimSurf(s, s.B) : s.hl;
+        x.Tlim = s.Tlim === null ? (s.cool === 'oil' ? 100 : 90) : s.Tlim;
+        x.v = v;
+        var inp = { F: s.F, nJ: s.nJ, nB: s.nB, nF: s.nF, D: s.D, B: s.B, psi: Math.max(1e-5, psi), dPsiP: x.pf ? x.pf.dPsi : 0, aB: mB[3], aJ: mJ[3], omega: E.OMEGAS[s.om], unloaded: s.unl, L: x.L,
+            cool: s.cool, Tamb: s.Tamb, kA: x.kA, A: x.A, Ten: s.Ten, pen: s.pen, hole: s.hole, dL: s.dL, bG: s.hole === 'D' || s.hole === 'E' ? s.dL : 0, a1: s.a1 * Math.PI / 180, a2: s.a2 * Math.PI / 180,
+            plim: x.plim, hlim: x.hlim, Tlim: x.Tlim };
+        return { x: x, I: inp };
+    }
+
+    /* ── Results ── */
+    function checkList() {
+        var s = R.s, L = [], ad = [];
+        L.push({ n: 'Mean pressure, F ÷ (B D)', v: prs(R.p), l: 'At most ' + prs(X.plim), ok: R.checks.p });
+        L.push({ n: 'Minimum oil film, hmin', v: umTxt(s.hmin), l: 'At least ' + umTxt(X.hlim), ok: R.checks.h });
+        L.push({ n: S.cool === 'oil' ? 'Bearing temperature, mean of the oil' : 'Bearing temperature', v: tmp(R.Tbear), l: 'At most ' + tmp(X.Tlim), ok: R.checks.T });
+        L.push({ n: 'Laminar film, Reynolds number', v: sig(s.Re, 3), l: 'At most ' + sig(s.ReLim, 4), ok: R.checks.Re });
+        L.push({ n: 'Speed above mixed friction', v: rpm(Math.abs(S.nJ + S.nB - 2 * S.nF)), l: 'Above ' + rpm(R.nMixed), ok: Math.abs(S.nJ + S.nB - 2 * S.nF) > R.nMixed });
+        ad.push({ n: 'Sommerfeld number', v: sig(s.So, 3), l: 'Usually 1 to 15', ok: R.checks.So });
+        ad.push({ n: 'Relative eccentricity, ε', v: num(s.eps, 3), l: 'Usually 0.7 to 0.96: lower may whirl, higher runs too close', ok: R.checks.eps });
+        return { L: L, ad: ad };
+    }
+    function plate(c) {
+        var bad = c.L.filter(function (x) { return !x.ok; }), ok = !bad.length, s = R.s;
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        $('placeName').textContent = 'Ø' + nzn(C.fromSI('len', S.D), imp() ? 3 : 2) + ' × ' + lenTxt(S.B) + (S.om ? ', ' + E.OMEGAS[S.om] + '° part bush' : '');
+        $('placeSub').textContent = 'F ' + frc(S.F) + ' · ' + rpm(S.nJ) + ' · ' + oilName() + ' · ' + (S.cool === 'oil' ? 'oil-cooled' : 'cooled by the housing');
+        var F = [
+            ['Minimum oil film, hmin', umTxt(s.hmin), 'At least ' + umTxt(X.hlim), R.checks.h],
+            [S.cool === 'oil' ? 'Bearing temperature' : 'Bearing temperature', tmp(R.Tbear), 'At most ' + tmp(X.Tlim) + (S.cool === 'oil' ? '. Oil out ' + tmp(R.Tex) : ''), R.checks.T],
+            ['Mean pressure', prs(R.p), 'At most ' + prs(X.plim), R.checks.p],
+            ['Friction power', watt(s.Pf), 'Torque ' + mom(s.Mf) + ', μ ' + sig(s.f, 3), null],
+            ['Eccentricity, ε', num(s.eps, 3), 'So ' + sig(s.So, 3) + ', attitude ' + num(s.beta, 1) + '°', R.checks.eps && R.checks.So ? null : false],
+            S.cool === 'oil' ? ['Oil flow', flow(R.q.Q), 'From the pressure ' + flow(R.q.Q3) + ', from the feed ' + flow(R.q.Qp), null] : ['Relative clearance, ψ', permil(s.psi), 'Clearance ' + umTxt(s.psi * S.D * 1000), null]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1].replace(/·/g, '·⁠')) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note = ok ? 'The bearing passes every check. ' : 'The bearing fails on ' + bad.map(function (x) { return x.n.toLowerCase().replace(/,.*/, ''); }).join(', ') + '. ';
+        note += 'It settles at ' + tmp(R.Tbear) + ' with a film of ' + umTxt(s.hmin) + ' at its thinnest, the shaft ' + num(s.eps * 100, 0) + ' % of the way across the clearance.';
+        if (!R.checks.h) { note += ' For a thicker film: a more viscous oil, a wider or larger bush, a smaller clearance, or better cooling.'; }
+        if (!R.checks.T) { note += ' To run cooler: more clearance, a thinner oil, a larger housing, more air, or oil flowing through.'; }
+        if (s.outside) { note += ' The Sommerfeld number lies outside the ISO tables, so the results are extended beyond them.'; }
+        $('pbNote').textContent = note;
+        $('barPlace').textContent = 'Radial plain bearing';
+        $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · hmin ' + umTxt(s.hmin) + ' · ' + tmp(R.Tbear) + ' · ' + prs(R.p) + ' · ' + watt(s.Pf);
+        $('calcBar').hidden = false;
+    }
+    function oilName() {
+        if (S.lm === 'iso') { return 'ISO VG ' + T.vg[S.vg] + ', VI ' + S.vi; }
+        if (S.lm === 'list') { var l = LUBS[S.lub]; return l.n.toLowerCase() + ' ' + l.g; }
+        return 'oil ' + visc(S.e1) + ' at ' + tmp(S.T1);
+    }
+    function outputs() {
+        var wH = (S.nJ + S.nB - 2 * S.nF) * Math.PI / 30;
+        $('speedOut').textContent = 'Sliding speed ' + C.show('vel', X.v, imp() ? 1 : 2) + ' · film speed ' + rpm(S.nJ + S.nB - 2 * S.nF) + ', ω ' + num(Math.abs(wH), 2) + ' rad/s';
+        $('bdHint').textContent = 'B ÷ D ' + num(S.B / S.D, 3) + '. The ISO tables cover 0.25 to 1.5, and 0.5 to 1 is usual';
+        var mJ = T.mat1[S.mJ], mB = T.mat2[S.mB];
+        $('matOut').textContent = 'Shaft ' + C.show('expan', mJ[3], 1) + ', bush ' + C.show('expan', mB[3], 1) + '. The clearance changes by ' + sig((mB[3] - mJ[3]) * 1e-3, 3) + ' ‰ for each 100 °C';
+        var c = X.cl;
+        $('clOut').textContent = 'ψ ' + permil(c.psiMin) + ' to ' + permil(c.psiMax) + ' (mean ' + permil(c.psiMean) + ') · bore ' + lenTxt(c.Dmin) + ' to ' + lenTxt(c.Dmax) + ', shaft ' + lenTxt(c.DJmin) + ' to ' + lenTxt(c.DJmax)
+            + ' · IT' + S.itB + ' ' + umTxt(X.itB) + ', IT' + S.itJ + ' ' + umTxt(X.itJ) + (X.pf ? ' · the press fit, δ ' + lenTxt(X.dlt) + ', closes it by ' + permil(-X.pf.dPsi) : '');
+        var L = X.L, a = E.oil(L, 40), b = E.oil(L, 100), vi = E.viscIndex(a.nu, b.nu);
+        $('oilOut').textContent = 'At 40 °C ' + kinv(a.nu) + ', ' + visc(a.eta) + '. At 100 °C ' + kinv(b.nu) + ', ' + visc(b.eta) + (vi !== null && isFinite(vi) ? ' · viscosity index about ' + vi : '') + ' · β ' + num(L.beta, 2) + ' ×10⁻³/K';
+        $('betaHint').textContent = 'The second box takes the usual value for this density';
+        $('inBeta').placeholder = 'Auto ' + num(E.betaOf(S.rho), 2);
+        $('inA').placeholder = 'Auto ' + trim(E.areaOf(S.mount, S.D, S.B, S.DH) * KA(), 4); $('aHint').textContent = 'For the housing chosen';
+        $('inKA').placeholder = 'Auto ' + trim(E.kAOf(S.w) * KH(), 1); $('kaHint').textContent = 'At this air speed: 12 in still air, 7 + 12 √w above 1.2 m/s';
+        $('inPlim').placeholder = 'Auto ' + trim(C.fromSI('press', T.plim[S.grp][1]), 2); $('plimHint').textContent = 'The lining\'s value. Up to ' + prs(T.plim[S.grp][2]) + ' briefly';
+        $('inTlim').placeholder = 'Auto ' + trim(C.fromSI('temp', S.cool === 'oil' ? 100 : 90), 0); $('tlimHint').textContent = S.cool === 'oil' ? 'With the oil flowing through. ' + tmp(115) + ' at most (ISO 7902-3)' : 'Cooled by the housing. ' + tmp(110) + ' at most (ISO 7902-3)';
+    }
+    function tables(c) {
+        var row = function (x) { return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>'; };
+        var adv = function (x) { return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Within</span>' : '<span class="text-body-secondary">Outside</span>') + '</td></tr>'; };
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + c.L.map(row).join('') + '<tr class="sm-group"><th colspan="4">Advice</th></tr>' + c.ad.map(adv).join('') + '</tbody>';
+        var s = R.s, rows = [];
+        function hd(t) { rows.push({ head: t }); }
+        function rw(a, b, n) { rows.push([a, b, n || '']); }
+        hd('Load and speed');
+        rw('Mean pressure, F ÷ (B D)', prs(R.p), 'Allowed ' + prs(X.plim));
+        rw('Sliding speed', C.show('vel', X.v, imp() ? 1 : 2), 'Journal against the bush, ' + rpm(Math.abs(S.nJ - S.nB)));
+        rw('Film speed, ω = ωJ + ωB − 2 ωF', num(Math.abs(s.wH), 3) + NB + 'rad/s', rpm(S.nJ + S.nB - 2 * S.nF));
+        hd('Clearance');
+        rw('Relative clearance used, ψ', permil(s.psi), (S.cl === 'mean' ? 'Mean' : S.cl === 'min' ? 'Tightest' : 'Loosest') + ' ' + permil(S.cl === 'min' ? X.cl.psiMin : S.cl === 'max' ? X.cl.psiMax : X.cl.psiMean) + ' when cold' + (X.pf ? ', less ' + permil(-X.pf.dPsi) + ' for the press fit' : ''));
+        rw('Change with heat', (s.dPsiT >= 0 ? '+' : '') + permil(s.dPsiT), 'At ' + tmp(R.Teff) + ', from the different expansion of bush and shaft');
+        rw('Diametral clearance in running', umTxt(s.psi * S.D * 1000), 'Radial ' + umTxt(s.psi * S.D * 500));
+        if (X.pf) { rw('Press fit: pressure on the bush', prs(X.pf.p), 'Mean interference ' + lenTxt(X.dlt)); }
+        hd('Oil film');
+        rw('Sommerfeld number, So', sig(s.So, 4), 'F ψ² ÷ (D B η ω)');
+        rw('Relative eccentricity, ε', num(s.eps, 4), 'From ISO 7902-2, ' + E.OMEGAS[S.om] + '° bush, B ÷ D ' + num(S.B / S.D, 3));
+        rw('Minimum film, hmin', umTxt(s.hmin), '½ D ψ (1 − ε). Allowed ' + umTxt(X.hlim));
+        rw('Attitude angle, β', num(s.beta, 2) + '°', 'Between the load and the line of centres');
+        rw('Friction coefficient, μ ÷ ψ and μ', sig(s.fpsi, 4) + ', ' + sig(s.f, 4), S.unl ? 'With the unloaded part' : 'Loaded part only');
+        rw('Friction power and torque', watt(s.Pf) + ', ' + mom(s.Mf), 'μ F ω D ÷ 2');
+        hd('Heat');
+        if (S.cool === 'oil') {
+            rw('Oil in and out', tmp(S.Ten) + ', ' + tmp(R.Tex), 'Warms by ' + dtm(R.Tex - S.Ten));
+            rw('Bearing (mean oil) temperature', tmp(R.Teff), 'Allowed ' + tmp(X.Tlim));
+            rw('Oil flow from the pressure, Q3', flow(R.q.Q3), 'Q3* ' + sig(s.Q3s, 4));
+            rw('Oil flow from the feed, Qp', flow(R.q.Qp), 'Qp* ' + sig(R.q.qp, 4) + ' at ' + prs(S.pen));
+            rw('Oil flow in all, Q', flow(R.q.Q), 'Carries ' + watt(R.Pth));
+        } else {
+            rw('Bearing temperature', tmp(R.Teff), 'Allowed ' + tmp(X.Tlim));
+            rw('Heat-emitting area and coefficient', areaTxt(X.A) + ', ' + htc(X.kA), 'Air at ' + tmp(S.Tamb));
+        }
+        hd('Oil at the bearing temperature');
+        rw('Dynamic viscosity, η', visc(s.oil.eta), 'Kinematic ' + kinv(s.oil.nu));
+        rw('Density and specific heat', show('dens', s.oil.rho, 4) + ', ' + shc(s.oil.cp), '');
+        hd('Limits of the film');
+        rw('Reynolds number', sig(s.Re, 4), 'Turbulent above ' + sig(s.ReLim, 4));
+        rw('Speed for mixed friction', rpm(R.nMixed), 'The film thins to the surfaces below this');
+        rw('Speed for turbulence', rpm(R.nTurb), 'Above this the film turns turbulent');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="' + (x[2] ? 'sm-sw ' : 'sm-ln ') + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function tAxis(t0, t1, fn) { var pts = []; for (var k = 0; k <= 60; k++) { var t = t0 + (t1 - t0) * k / 60; pts.push([C.fromSI('temp', t), fn(t)]); } return pts; }
+    function figures() {
+        var box = $('endFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, s = R.s;
+        $('endFig').innerHTML = DR.radial({ W: Math.min(Wf, 560), D: S.D, Do: S.Do, DH: S.DH, eps: s.eps, beta: s.beta, omega: E.OMEGAS[S.om], hole: S.cool === 'oil' ? S.hole : 'A', a1: S.a1, a2: S.a2, dL: S.dL,
+            B: S.B, t: { F: 'F ' + frc(S.F), n: rpm(S.nJ), h: 'hmin ' + umTxt(s.hmin), beta: 'β ' + num(s.beta, 1) + '°', D: 'Ø' + lenTxt(S.D) + ' bush bore', Do: 'Ø' + lenTxt(S.Do) + ' bush outside', DH: 'Ø' + lenTxt(S.DH) + ' housing', B: 'B ' + lenTxt(S.B) } })
+            + legend([['pb-sw-bush', 'Bush', true], ['pb-sw-oil', 'Oil', true], ['pb-sw-press', 'Oil pressure', true]])
+            + '';
+        var t0 = Math.max(-20, R.Teff - 45), t1 = R.Teff + 35;
+        $('viscFig').innerHTML = CH.chart({ W: Math.min(Wf, 520), H: 280, series: [{ pts: tAxis(t0, t1, function (t) { return E.oil(X.L, t).eta * 1000; }), cls: 'pl-curve' }],
+            name: 'Viscosity of the oil', unit: imp() ? 'cP' : 'mPa·s', xName: 'Temperature (' + C.unit('temp') + ')', xmin: C.fromSI('temp', t0), xmax: C.fromSI('temp', t1),
+            dots: [[C.fromSI('temp', R.Teff), s.oil.eta * 1000, 'At ' + tmp(R.Teff) + ': ' + visc(s.oil.eta)]] })
+            + '';
+    }
+    function sweep(over) { var p = prepare(over); return E.solve(p.I); }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), list = [], k;
+        var psi0 = R.s.psi * 1000, a = Math.max(0.3, psi0 * 0.4), b = Math.max(psi0 * 2.2, 2.5), hs = [], ts = [], pf = [];
+        for (k = 0; k <= 40; k++) {
+            var ps = a + (b - a) * k / 40, o = sweep({ pm: 'own', psi: ps, cl: 'mean', itB: S.itB, itJ: S.itJ });
+            if (!o.err) { hs.push([ps, C.fromSI('um', o.s.hmin)]); ts.push([ps, C.fromSI('temp', o.Tbear)]); }
+        }
+        list.push([{ series: [{ pts: hs, cls: 'pl-curve' }], name: 'Minimum oil film against the clearance', unit: C.unit('um'), xName: 'Mean relative clearance, ψ (‰)', xmin: a, xmax: b,
+            hline: { v: C.fromSI('um', X.hlim), label: 'hlim' }, dots: [[psi0, C.fromSI('um', R.s.hmin), 'This bearing: ' + umTxt(R.s.hmin)]] }, null]);
+        list.push([{ series: [{ pts: ts, cls: 'pl-curve' }], name: 'Bearing temperature against the clearance', unit: C.unit('temp'), xName: 'Mean relative clearance, ψ (‰)', xmin: a, xmax: b, vmin0: false,
+            hline: { v: C.fromSI('temp', X.Tlim), label: 'Allowed' }, dots: [[psi0, C.fromSI('temp', R.Tbear), 'This bearing: ' + tmp(R.Tbear)]] }, null]);
+        var n0 = Math.abs(S.nJ), na = Math.max(1, n0 * 0.1), nb = n0 * 3, hn = [], pn = [];
+        for (k = 0; k <= 40; k++) {
+            var n = na + (nb - na) * k / 40, o2 = sweep({ nJ: n * (S.nJ < 0 ? -1 : 1), pm: 'own', psi: X.psiNom * 1000 });
+            if (!o2.err) { hn.push([n, C.fromSI('um', o2.s.hmin)]); pn.push([n, imp() ? o2.s.Pf / 745.7 : o2.s.Pf]); }
+        }
+        list.push([{ series: [{ pts: hn, cls: 'pl-curve' }], name: 'Minimum oil film against the speed', unit: C.unit('um'), xName: 'Speed of the shaft (rpm)', xmin: na, xmax: nb,
+            hline: { v: C.fromSI('um', X.hlim), label: 'hlim' }, dots: [[n0, C.fromSI('um', R.s.hmin), 'This bearing: ' + umTxt(R.s.hmin)]] }, null]);
+        list.push([{ series: [{ pts: pn, cls: 'pl-curve' }], name: 'Friction power against the speed', unit: imp() ? 'hp' : 'W', xName: 'Speed of the shaft (rpm)', xmin: na, xmax: nb,
+            dots: [[n0, imp() ? R.s.Pf / 745.7 : R.s.Pf, 'This bearing: ' + watt(R.s.Pf)]] }, null]);
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x, i) {
+            var full = n2 === 2 && i === list.length - 1 && list.length % 2 === 1;
+            x[0].W = full ? Wb : W2; x[0].H = 240;
+            return '<figure class="mb-0"' + (full ? ' style="grid-column: 1 / -1"' : '') + '>' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + '</figure>';
+        }).join('');
+    }
+    function blank(msg) {
+        $('status').textContent = 'Check the inputs'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('pbNote').textContent = msg;
+        ['checkTable', 'resTable'].forEach(function (id) { $(id).innerHTML = ''; }); $('charts').innerHTML = ''; $('endFig').innerHTML = ''; $('viscFig').innerHTML = '';
+        $('barPlace').textContent = 'Radial plain bearing'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
+    }
+    function render() {
+        var p = prepare(); X = p.x; I = p.I;
+        if (S.Do <= S.D || S.DH <= S.Do) { R = null; outputs(); blank('The bush must be larger outside than its bore, and the housing larger than the bush.'); return; }
+        if (S.lm === 'own' && Math.abs(S.T1 - S.T2) < 1) { R = null; outputs(); blank('Give the viscosity at two different temperatures.'); return; }
+        if (S.lm === 'own' && (S.T1 - S.T2) * (S.e1 - S.e2) >= 0) { R = null; outputs(); blank('The viscosity has to fall as the oil warms: give the higher viscosity at the lower temperature.'); return; }
+        R = E.solve(I);
+        outputs();
+        if (R.err) { var m = R.err; R = null; blank(m); return; }
+        var c = checkList();
+        plate(c); tables(c); figures(); charts();
+    }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

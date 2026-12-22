@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Aerodynamics Calculator – Calculate Twice</title>
+    <meta name="description" content="Aerodynamic drag, rolling resistance and grade force on road vehicles: wheel and engine power, energy use, range, top speed and acceleration.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/vehicle-aerodynamics.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Vehicle Aerodynamics Calculator – Calculate Twice">
+    <meta property="og:description" content="Aerodynamic drag, rolling resistance and grade force on road vehicles: wheel and engine power, energy use, range, top speed and acceleration.">
+    <meta property="og:url" content="https://www.calculatetwice.com/vehicle-aerodynamics.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vehicle Aerodynamics Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Aerodynamic drag, rolling resistance and grade force on road vehicles: wheel and engine power, energy use, range, top speed and acceleration.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/vehicle-aerodynamics.html#app", "name": "Vehicle Aerodynamics", "url": "https://www.calculatetwice.com/vehicle-aerodynamics.html", "description": "Aerodynamic drag, rolling resistance and grade force on road vehicles: wheel and engine power, energy use, range, top speed and acceleration.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Vehicle Aerodynamics", "item": "https://www.calculatetwice.com/vehicle-aerodynamics.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#vehicle-aerodynamics">Vehicle Aerodynamics</a>
+        <a href="#air">Air</a>
+        <a href="#vehicle">Vehicle</a>
+        <a href="#motion">Speed and Road</a>
+        <a href="#results">Results</a>
+        <a href="#speeds">Against Speed</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="vehicle-aerodynamics">
+        <h1 class="mb-3">Vehicle Aerodynamics</h1>
+        <p>Work out the forces a road vehicle overcomes at a steady speed, air drag, rolling resistance and slope, and the power at the wheels and the engine or motor. See the energy and the fuel or charge used per distance, the range, the top speed and the time to reach a speed, for a typical vehicle or your own.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The vehicle calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Vehicle</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#vehicle" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="pFig"></figure>
+                <figure class="mb-0" id="aFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="air">
+        <h2 class="border-top pt-4 mt-5">Air</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inAlt">Height above sea level</label>
+            <div class="input-group"><input type="number" class="form-control" id="inAlt" data-k="alt" data-kind="alt" data-min="-500" data-max="9000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="alt">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inT">Temperature of the air</label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="t" data-kind="temp" data-min="-60" data-max="60" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP0">Pressure at sea level<span class="calc-hint">101.325 kPa for the standard atmosphere</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP0" data-k="p0" data-kind="pa" data-min="80000" data-max="110000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa">kPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inRm">Density of the air<span class="calc-hint" id="rhoHint"></span></label>
+            <select class="form-select" id="inRm" data-k="rm">
+                <option value="calc">From the height, temperature and pressure</option>
+                <option value="own">Your own value</option>
+            </select>
+        </div>
+        <div class="calc-row" id="rhoRow">
+            <label for="inRho">Your density of the air</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRho" data-k="rho" data-kind="dens" data-min="0.01" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dens">kg/m³</span></div>
+        </div>
+    </section>
+
+    <section id="vehicle">
+        <h2 class="border-top pt-4 mt-5">Vehicle</h2>
+        <div class="calc-row">
+            <label for="inVeh">Typical vehicle<span class="calc-hint">Sets the values below. Change any of them for your own</span></label>
+            <select class="form-select" id="inVeh" data-k="veh" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="inW">Width and height<span class="calc-hint" id="whHint"></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inW" data-k="w" data-kind="m" data-min="0.05" data-max="10" step="any" inputmode="decimal" aria-label="Width"><span class="input-group-text" data-unit="m">m</span></div><div class="input-group"><input type="number" class="form-control" id="inH" data-k="h" data-kind="m" data-min="0.05" data-max="10" step="any" inputmode="decimal" aria-label="Height"><span class="input-group-text" data-unit="m">m</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inCs">Share of width × height that faces the air, cs<span class="calc-hint" id="sHint">About 0.85 to 0.97 for cars and trucks, 0.7 for motorcycles and bicycles</span></label>
+            <input type="number" class="form-control" id="inCs" data-k="cs" data-min="0.05" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inCx">Drag coefficient, cx<span class="calc-hint">About 0.25 to 0.35 for cars, 0.6 for trucks, 0.9 for an upright rider</span></label>
+            <input type="number" class="form-control" id="inCx" data-k="cx" data-min="0.01" data-max="3" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inM0">Mass empty, and the load<span class="calc-hint" id="mHint"></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inM0" data-k="m0" data-kind="mass" data-min="1" data-max="1e6" step="any" inputmode="decimal" aria-label="Mass empty"><span class="input-group-text" data-unit="mass">kg</span></div><div class="input-group"><input type="number" class="form-control" id="inM1" data-k="m1" data-kind="mass" data-min="0" data-max="1e6" step="any" inputmode="decimal" aria-label="Load, people and goods"><span class="input-group-text" data-unit="mass">kg</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inD">Wheel diameter, over the tyre</label>
+            <div class="input-group"><input type="number" class="form-control" id="inD" data-k="D" data-kind="len" data-min="50" data-max="5000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSrc">Energy from</label>
+            <select class="form-select" id="inSrc" data-k="src">
+                <option value="P">Petrol</option>
+                <option value="D">Diesel</option>
+                <option value="E">Battery, electric motor</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inEkg" id="ekgLabel">Energy in 1 kg of fuel<span class="calc-hint" id="ekgHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inEkg" data-k="ekg" data-kind="kwhkg" data-min="0.001" data-max="50" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kwhkg">kWh/kg</span></div>
+        </div>
+        <div class="calc-row" id="densRow">
+            <label for="inDens">Density of the fuel<span class="calc-hint">Petrol about 0.73 kg/L, diesel 0.84 kg/L</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDens" data-k="dens" data-kind="kgl" data-min="0.1" data-max="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kgl">kg/L</span></div>
+        </div>
+        <div class="calc-row" id="tankRow">
+            <label for="inTank">Fuel tank</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTank" data-k="tank" data-kind="vol" data-min="1e-5" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vol">L</span></div>
+        </div>
+        <div class="calc-row" id="battRow">
+            <label for="inBatt">Battery, usable energy</label>
+            <div class="input-group"><input type="number" class="form-control" id="inBatt" data-k="batt" data-min="0.001" data-max="10000" step="any" inputmode="decimal"><span class="input-group-text">kWh</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Maximum power of the engine or motor</label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" data-k="P" data-kind="pow" data-min="0.01" data-max="10000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inEe" id="eeLabel">Efficiency of the engine, ηe<span class="calc-hint" id="eeHint"></span></label>
+            <input type="number" class="form-control" id="inEe" data-k="etaE" data-min="0.01" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inEg">Efficiency of the drive to the wheels, ηg<span class="calc-hint">Gearbox, axles and bearings: about 0.9 to 0.97, or 0.95 to 0.99 for a direct electric drive</span></label>
+            <input type="number" class="form-control" id="inEg" data-k="etaG" data-min="0.01" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inAm">Maximum acceleration the tyres allow<span class="calc-hint">About 2 to 8 m/s² for road vehicles. Limits only the time from rest</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAm" data-k="amax" data-kind="accel" data-min="0.01" data-max="50" step="any" inputmode="decimal"><span class="input-group-text" data-unit="accel">m/s²</span></div>
+        </div>
+    </section>
+
+    <section id="motion">
+        <h2 class="border-top pt-4 mt-5">Speed and Road</h2>
+        <div class="calc-row">
+            <label for="inV">Speed</label>
+            <div class="input-group"><input type="number" class="form-control" id="inV" data-k="v" data-kind="kmh" data-min="0.1" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kmh">km/h</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Speed to set</span>
+            <div><button type="button" class="btn btn-outline-secondary w-100" id="vmaxBtn">The top speed</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSurf">Road and tyre<span class="calc-hint">Sets the rolling resistance below</span></label>
+            <select class="form-select" id="inSurf" data-k="surf" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="inXi">Rolling resistance lever, ξ<span class="calc-hint" id="xiHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inXi" data-k="xi" data-kind="len" data-min="0.01" data-max="200" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSl">Slope, up positive, down negative<span class="calc-hint" id="slHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSl" data-k="slope" data-min="-45" data-max="45" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Slope to set</span>
+            <div class="calc-btns calc-btns-col"><button type="button" class="btn btn-outline-secondary" id="sl0Btn">Level</button><button type="button" class="btn btn-outline-secondary" id="slRBtn">Down, rolls on with the drive off</button><button type="button" class="btn btn-outline-secondary" id="slABtn">Down, holds this speed with the drive off</button></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="speeds">
+        <h2 class="border-top pt-4 mt-5">Against Speed</h2>
+        <p class="mb-3">The forces that hold the vehicle back, and the fuel or charge it uses over a distance, at steady speeds on this road.</p>
+        <div class="bm-figs">
+            <figure class="mb-0" id="fFig"></figure>
+            <figure class="mb-0" id="cFig"></figure>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The air pressure falls with height as p = p0 (1 − 0.0065 h ÷ (t + 0.0065 h + 273.15))^5.257, and the density of dry air is ρ = p M ÷ (R T), with M = 0.0289647 kg/mol and R = 8.314462 J/(mol·K).</li>
+            <li>Air drag is Fa = ½ ρ cx S v², with S the frontal area, taken as a share cs of the width times the height, and v the speed through still air.</li>
+            <li>Rolling resistance is Fr = m g cos α × ξ ÷ (D ÷ 2): the tyre's lever arm ξ over the wheel radius is the familiar rolling coefficient, about 0.01 to 0.015 for car tyres on asphalt. The slope adds Fu = m g sin α, and takes it away downhill.</li>
+            <li>The power at the wheels is (Fa + Fr + Fu) v, and the engine or motor gives that over the efficiency of the drive. The energy per distance is the force at the wheels over the efficiency of the engine and of the drive. The fuel is that energy over the net heating value of a kilogram of fuel and its density. No energy is recovered going downhill or braking.</li>
+            <li>The top speed is where the power needed reaches the maximum power. The time from rest assumes the maximum power at every speed, as with a perfect gearbox, with the acceleration capped by the grip of the tyres. Gear changes and the inertia of the wheels and engine are left out, so real times are longer.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The typical vehicles are representative of production vehicles of each kind, from makers' published sizes, masses, drag coefficients, power and performance. The efficiencies are estimates from published consumption and range.</li>
+            <li>The barometric formula and the composition of dry air, from the International Standard Atmosphere, ISO 2533.</li>
+            <li>Rolling resistance lever arms of tyres and wheels on common surfaces, from vehicle engineering handbooks.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Air and Vehicle</h3>
+<dl class="eq-list">
+<dt>Air pressure and density</dt><dd><span class="eq"><span class="eq-one"><var>p</var> = <var>p</var><sub>0</sub><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span>0.0065<var>h</var></span><span><var>t</var> + 0.0065<var>h</var> + 273.15</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">5.257</sup></span></span><span class="eq-one"><var>ρ</var> = <span class="eq-fr"><span>0.0289647<var>p</var></span><span>8.314462(<var>t</var> + 273.15)</span></span></span></span><span class="eq-note">At the height and temperature, <span class="eq"><var>p</var><sub>0</sub></span> at sea level</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Air pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>0</sub></span></th><td>Pressure at sea level</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Height above sea level</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Air density</td><td>kg/m³</td></tr></tbody></table></dd>
+<dt>Frontal area</dt><dd><span class="eq"><var>S</var> = <var>w</var> <var>h</var><sub>v</sub> <var>k</var><sub>S</sub></span><span class="eq-note"><span class="eq"><var>k</var><sub>S</sub></span> the area factor of the shape</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Frontal area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Width</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>v</sub></span></th><td>Height of the vehicle</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>S</sub></span></th><td>Area factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Mass</dt><dd><span class="eq"><var>m</var> = <var>m</var><sub>0</sub> + <var>m</var><sub>1</sub></span><span class="eq-note">The vehicle and its load</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>0</sub></span></th><td>Empty mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>1</sub></span></th><td>Load</td><td>kg</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Resistance</h3>
+<dl class="eq-list">
+<dt>Air drag</dt><dd><span class="eq"><var>F</var><sub>a</sub> = <span class="eq-fr"><span>1</span><span>2</span></span><var>ρ</var> <var>c</var><sub>x</sub> <var>S</var> <var>v</var><sup>2</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Air drag</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Air density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>x</sub></span></th><td>Drag coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Frontal area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Rolling resistance</dt><dd><span class="eq"><var>F</var><sub>r</sub> = <var>m</var> <var>g</var> <span class="eq-fn">cos</span> <var>α</var><span class="eq-fr"><span><var>ξ</var></span><span><var>D</var>/2</span></span></span><span class="eq-note"><span class="eq"><var>ξ</var></span> the lever arm of the road and tyre</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Rolling resistance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Slope</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>ξ</var></span></th><td>Rolling lever arm</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Wheel diameter</td><td>m</td></tr></tbody></table></dd>
+<dt>Slope</dt><dd><span class="eq"><var>F</var><sub>u</sub> = <var>m</var> <var>g</var> <span class="eq-fn">sin</span> <var>α</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Force down the slope</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Slope</td><td>°</td></tr></tbody></table></dd>
+<dt>Total, torque and wheel speed</dt><dd><span class="eq"><span class="eq-one"><var>F</var> = <var>F</var><sub>a</sub> + <var>F</var><sub>r</sub> + <var>F</var><sub>u</sub></span><span class="eq-one"><var>M</var> = <span class="eq-fr"><span><var>F</var> <var>D</var></span><span>2</span></span></span><span class="eq-one"><var>n</var> = <span class="eq-fr"><span><var>v</var></span><span>π <var>D</var></span></span></span></span><span class="eq-note"><span class="eq"><var>n</var></span> in turns a second, times 60 for rpm</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total resistance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Air drag</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Rolling resistance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Force down the slope</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque at the wheels</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Wheel diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Wheel speed</td><td>1/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Power and Energy</h3>
+<dl class="eq-list">
+<dt>Power</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>w</sub> = <var>F</var> <var>v</var></span><span class="eq-one"><var>P</var><sub>e</sub> = <span class="eq-fr"><span><var>P</var><sub>w</sub></span><span><var>η</var><sub>G</sub></span></span></span></span><span class="eq-note">At the wheels and from the engine or motor</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>w</sub></span></th><td>Power at the wheels</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total resistance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>e</sub></span></th><td>Power of the engine or motor</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>G</sub></span></th><td>Efficiency of the drive</td><td>–</td></tr></tbody></table></dd>
+<dt>Energy per 100 km</dt><dd><span class="eq"><span class="eq-one"><var>E</var><sub>w</sub> = <span class="eq-fr"><span><var>F</var></span><span>36</span></span></span><span class="eq-one"><var>E</var><sub>e</sub> = <span class="eq-fr"><span><var>E</var><sub>w</sub></span><span><var>η</var><sub>E</sub> <var>η</var><sub>G</sub></span></span></span></span><span class="eq-note">In kWh, with the force driving the vehicle</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var><sub>w</sub></span></th><td>Energy at the wheels per 100 km</td><td>kWh</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total resistance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>e</sub></span></th><td>Energy from the source per 100 km</td><td>kWh</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>E</sub></span></th><td>Efficiency of the engine or motor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>G</sub></span></th><td>Efficiency of the drive</td><td>–</td></tr></tbody></table></dd>
+<dt>Fuel per 100 km</dt><dd><span class="eq"><var>V</var><sub>f</sub> = <span class="eq-fr"><span><var>E</var><sub>e</sub></span><span><var>e</var><sub>f</sub> <var>ρ</var><sub>f</sub></span></span></span><span class="eq-note">In litres, <span class="eq"><var>e</var><sub>f</sub></span> the energy of the fuel per kg</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>f</sub></span></th><td>Fuel per 100 km</td><td>L</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>e</sub></span></th><td>Energy from the source per 100 km</td><td>kWh</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>f</sub></span></th><td>Energy of the fuel</td><td>kWh/kg</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>f</sub></span></th><td>Density of the fuel</td><td>kg/L</td></tr></tbody></table></dd>
+<dt>Range</dt><dd><span class="eq"><span class="eq-one"><var>R</var> = 100<span class="eq-fr"><span><var>C</var><sub>b</sub></span><span><var>E</var><sub>e</sub></span></span></span><span class="eq-one"><var>R</var> = 100<span class="eq-fr"><span><var>V</var><sub>t</sub></span><span><var>V</var><sub>f</sub></span></span></span></span><span class="eq-note">A battery of <span class="eq"><var>C</var><sub>b</sub></span> kWh, or a tank of <span class="eq"><var>V</var><sub>t</sub></span> litres</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Range</td><td>km</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>b</sub></span></th><td>Battery</td><td>kWh</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>e</sub></span></th><td>Energy from the source per 100 km</td><td>kWh</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>t</sub></span></th><td>Tank</td><td>L</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>f</sub></span></th><td>Fuel per 100 km</td><td>L</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Top Speed and Acceleration</h3>
+<dl class="eq-list">
+<dt>Top speed</dt><dd><span class="eq-say">Where the power needed <span class="eq"><var>P</var><sub>e</sub></span> reaches the power available, found by halving</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>e</sub></span></th><td>Power of the engine or motor</td><td>W</td></tr></tbody></table></dd>
+<dt>Acceleration from rest</dt><dd><span class="eq"><var>a</var> = <span class="eq-fn">min</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>P</var> <var>η</var><sub>G</sub>/<var>v</var> − <var>F</var></span><span><var>m</var></span></span>, <var>a</var><sub>max</sub><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Stepped in time at full power, the grip capping the acceleration</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Acceleration</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power available</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>G</sub></span></th><td>Efficiency of the drive</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Total resistance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>max</sub></span></th><td>Grip limit</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Rolling on with no drive</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">sin</span> <var>α</var> + <var>k</var> <span class="eq-fn">cos</span> <var>α</var> = <var>c</var></span><span class="eq-one"><var>k</var> = <span class="eq-fr"><span><var>ξ</var></span><span><var>D</var>/2</span></span></span><span class="eq-one"><var>c</var> = −<span class="eq-fr"><span><var>ρ</var> <var>c</var><sub>x</sub> <var>S</var> <var>v</var><sup>2</sup></span><span>2<var>m</var> <var>g</var></span></span></span></span><span class="eq-note">The slope where the vehicle keeps its speed, <span class="eq"><var>c</var></span> = 0 without the air</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Slope</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Rolling coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Air term</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ξ</var></span></th><td>Rolling lever arm</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Wheel diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Air density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>x</sub></span></th><td>Drag coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Frontal area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same vehicle, speed and road. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="external-ballistics.html">External Ballistics</a><span class="text-body-secondary">Drag on a body in flight, and the air it flies through.</span></li>
+            <li><a href="flywheel.html">Flywheel</a><span class="text-body-secondary">Energy stored in a spinning wheel.</span></li>
+            <li><a href="roller-chain-drive.html">Roller Chain Drive</a><span class="text-body-secondary">The chain to carry the power to a driven wheel.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#vehicle-aerodynamics" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="vehicle-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Vehicle Aerodynamics. The forces, power, energy and acceleration are in vehicle-engine.js (SI), the form
+   handling in fluid-ui.js and the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, V = window.VEH, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !V || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.aero.v1', NB = ' ';
+    var VKEYS = ['w', 'h', 'cs', 'cx', 'm0', 'D', 'src', 'ekg', 'dens', 'tank', 'batt', 'P', 'etaE', 'etaG'];
+    function fromVehicle(S, i, road) {
+        var r = V.VEHICLES[i]; if (!r) { return; }
+        S.w = r[1]; S.h = r[2]; S.cs = r[3]; S.m0 = r[4]; S.cx = r[5]; S.D = r[6] * 1000;
+        if (road) { S.surf = r[7]; S.xi = V.SURFACES[r[7]][1] * 1000; }
+        S.src = r[8]; S.ekg = r[9]; if (r[8] !== 'E') { S.dens = r[10]; S.tank = r[11] / 1000; } else { S.batt = r[11]; }
+        S.etaE = r[12]; S.etaG = r[13]; S.P = r[14];
+    }
+    var DEF = { u: 'si', alt: 0, t: 20, p0: 101325, rm: 'calc', rho: 1.204, veh: 2, m1: 90, amax: 6, v: 90, slope: 0, tank: 0.065, batt: 85, dens: 0.84 };
+    fromVehicle(DEF, 2, true);
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    $('inVeh').innerHTML = V.VEHICLES.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0]) + '</option>'; }).join('') + '<option value="-1">Your own vehicle</option>';
+    $('inSurf').innerHTML = V.SURFACES.map(function (r, i) { return '<option value="' + i + '">' + esc(r[0]) + ', ' + num(r[1] * 1000, 1) + ' mm</option>'; }).join('') + '<option value="-1">Your own lever arm</option>';
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    if (S.veh >= 0) { fromVehicle(S, S.veh, false); }
+    C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function spd(v) { var x = C.fromSI('kmh', v); return (Math.abs(x) >= 100 ? num(x, 0) : String(+x.toFixed(1))) + NB + C.unit('kmh'); }
+    function secs(t) { return !fin(t) ? '–' : t < 120 ? sig(t, 3) + ' s' : t < 7200 ? sig(t / 60, 3) + ' min' : sig(t / 3600, 3) + ' h'; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) {
+        if (k === 'veh' && S.veh >= 0) { fromVehicle(S, S.veh, true); }
+        if (VKEYS.indexOf(k) >= 0) { S.veh = -1; }
+        if (k === 'src') { if (S.src === 'P') { S.ekg = 12.1; S.dens = 0.73; S.etaE = 0.32; } else if (S.src === 'D') { S.ekg = 11.8; S.dens = 0.84; S.etaE = 0.36; } else { S.ekg = 0.15; S.etaE = 0.9; } }
+        if (k === 'surf' && S.surf >= 0) { S.xi = V.SURFACES[S.surf][1] * 1000; }
+        if (k === 'xi') { S.surf = -1; }
+        if (k === 'u' || k === 'veh' || k === 'src' || k === 'surf' || VKEYS.indexOf(k) >= 0) { C.units = S.u; U.fill(S); }
+        showRows();
+    }
+    U.bind(S, changed, after);
+    function showRows() {
+        var E = S.src === 'E';
+        $('rhoRow').hidden = S.rm !== 'own'; $('densRow').hidden = E; $('tankRow').hidden = E; $('battRow').hidden = !E;
+        $('ekgLabel').firstChild.textContent = E ? 'Energy in 1 kg of battery' : 'Energy in 1 kg of fuel';
+        $('ekgHint').textContent = E ? 'Lithium-ion about 0.14 to 0.2 kWh/kg, lithium iron phosphate 0.12 to 0.16, lead-acid 0.035 to 0.045' : 'Net heating value, petrol about 11.9 to 12.3 kWh/kg, diesel 11.8 to 12';
+        $('eeLabel').firstChild.textContent = E ? 'Efficiency of the motor and its controller, ηe' : 'Efficiency of the engine, ηe';
+        $('eeHint').textContent = E ? 'About 0.85 to 0.92, with the battery losses' : 'About 0.25 to 0.4 on average over a journey';
+    }
+    $('vmaxBtn').addEventListener('click', function () { if (X && fin(X.vm) && X.vm > 0) { S.v = Math.min(1000, +(X.vm * 3.6).toFixed(2)); U.fill(S); changed(); } });
+    $('sl0Btn').addEventListener('click', function () { S.slope = 0; U.fill(S); changed(); });
+    $('slRBtn').addEventListener('click', function () { var a = V.coastSlope(opts(), S.v / 3.6, false); if (fin(a)) { S.slope = +a.toFixed(4); U.fill(S); changed(); } });
+    $('slABtn').addEventListener('click', function () { var a = V.coastSlope(opts(), S.v / 3.6, true); if (fin(a) && a >= -45) { S.slope = +a.toFixed(4); U.fill(S); changed(); } else { C.toast('The road would have to be steeper than 45° to hold this speed.'); } });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#vehicle-aerodynamics'; }
+    C.shareButtons(shareLink);
+    function airNow() { var a = V.air(S.alt, S.t, S.p0); return { p: a.p, rho: S.rm === 'own' ? S.rho : a.rho, calc: a.rho }; }
+    function opts(slope) { var a = airNow(); return { rho: a.rho, cx: S.cx, S: S.w * S.h * S.cs, m: S.m0 + S.m1, xi: S.xi / 1000, D: S.D / 1000, slope: slope === undefined ? S.slope : slope, etaE: S.etaE, etaG: S.etaG, P: S.P * 1000, amax: S.amax, src: S.src, ekg: S.ekg, dens: S.dens, cap: S.src === 'E' ? S.batt : S.tank * 1000 }; }
+    function vehName() { return S.veh >= 0 ? V.VEHICLES[S.veh][0] : 'Your own vehicle'; }
+    /* fuel or charge per distance, and its US miles per gallon */
+    function use(st) { return S.src === 'E' ? show('e100', st.Ee, 4) : show('l100', st.fuel, 4); }
+    function mpg(st) { return S.src === 'E' ? '' : st.fuel > 1e-9 ? sig(235.2146 / st.fuel, 3) + ' mpg (US)' : ''; }
+    function render() {
+        var a = airNow(), o = opts(), v = S.v / 3.6, st = V.state(o, v), vm = V.vmax(o), ac = V.accel(o, v), E = S.src === 'E';
+        X = { o: o, v: v, st: st, vm: vm, ac: ac };
+        $('rhoHint').textContent = 'Worked out: ' + show('dens', a.calc, 4) + ' at ' + show('pa', a.p, 4);
+        $('whHint').textContent = 'Frontal area ' + show('m2', o.S, 3) + ', cx S ' + show('m2', o.S * S.cx, 3);
+        $('mHint').textContent = 'In all ' + show('mass', o.m, 4) + (E ? '' : ', with fuel of ' + show('mass', st.massSrc, 3) + ' in a full tank');
+        $('xiHint').textContent = 'A rolling coefficient of ' + sig(o.xi / (o.D / 2), 3) + ' on this wheel';
+        $('slHint').textContent = 'A grade of ' + sig(Math.tan(S.slope * Math.PI / 180) * 100, 3) + ' %';
+        var over = st.Pe > o.P * 1.0000001, coast = st.F <= 0;
+        $('status').className = 'badge ' + (over ? 'text-bg-danger' : coast ? 'text-bg-info' : 'text-bg-success');
+        $('status').textContent = over ? 'Beyond the power' : coast ? 'Rolls on with the drive off' : sig(100 * st.Pe / o.P, 3) + ' % of the power';
+        $('placeName').textContent = show('pow', Math.max(st.Pe, 0) / 1000, 4);
+        $('placeSub').textContent = vehName() + ' at ' + spd(S.v) + (S.slope ? ', ' + (S.slope > 0 ? 'up ' : 'down ') + sig(Math.abs(Math.tan(S.slope * Math.PI / 180) * 100), 3) + ' %' : ', level road');
+        var F = [['Power needed', show('pow', Math.max(st.Pe, 0) / 1000, 4), 'At the wheels ' + show('pow', st.Pw / 1000, 4)],
+            ['Driving resistance', show('force', st.F, 4), 'Air ' + sig(C.fromSI('force', st.Fa), 3) + ', rolling ' + sig(C.fromSI('force', st.Fr), 3) + ', slope ' + sig(C.fromSI('force', st.Fu), 3)],
+            [E ? 'Charge used' : 'Fuel used', coast ? 'None' : use(st), coast ? 'Downhill with the drive off' : E ? 'Energy from the battery' : mpg(st)],
+            ['Range', st.range === Infinity ? 'No limit' : show('km', st.range, 4), E ? 'On ' + num(S.batt, 1) + ' kWh' : 'On a tank of ' + show('vol', S.tank, 3)],
+            ['Top speed', fin(vm) ? spd(vm * 3.6) : 'Over 7,000 km/h', 'At ' + show('pow', S.P, 4) + ' on this road'],
+            ['Time from rest', secs(ac.t), fin(ac.t) ? 'To ' + spd(S.v) + ', ideal' : 'Speed not reached']];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var big = st.Fa > st.Fr ? 'Air drag is the larger part, ' + sig(100 * st.Fa / (st.Fa + st.Fr), 3) + ' % of the air and rolling resistance' : 'Rolling resistance is the larger part, ' + sig(100 * st.Fr / (st.Fa + st.Fr), 3) + ' % of the air and rolling resistance';
+        $('note').textContent = over ? 'The vehicle cannot hold ' + spd(S.v) + ' here: it needs ' + show('pow', st.Pe / 1000, 4) + ' but has ' + show('pow', S.P, 4) + '. ' + big + '.' : coast ? 'Downhill the slope pulls harder than the air and the tyres hold back, so the vehicle needs no drive and would speed up unless braked.' : big + '.';
+        var rows = [];
+        function rw(n, val, c) { rows.push([n, val, c || '']); }
+        rw('Air pressure', show('pa', a.p, 5), S.alt ? 'At ' + show('alt', S.alt, 4) : 'At sea level');
+        rw('Air density, ρ', show('dens', a.rho, 4), S.rm === 'own' ? 'Your value' : 'p M ÷ (R T)');
+        rw('Frontal area, S', show('m2', o.S, 4), 'cs w h');
+        rw('Drag area, cx S', show('m2', o.S * S.cx, 4), '');
+        rw('Mass, m', show('mass', o.m, 5), 'Empty and load');
+        rw('Air drag, Fa', show('force', st.Fa, 5), '½ ρ cx S v²');
+        rw('Rolling resistance, Fr', show('force', st.Fr, 5), 'm g cos α ξ ÷ (D ÷ 2). Coefficient ' + sig(o.xi / (o.D / 2), 3));
+        rw('Slope force, Fu', show('force', st.Fu, 5), 'm g sin α');
+        rw('Driving resistance, F', show('force', st.F, 5), 'Fa + Fr + Fu');
+        rw('Torque at the driven wheels', show('moment', st.M, 4), 'F D ÷ 2');
+        rw('Wheel speed', sig(st.n * 60, 4) + ' rpm', '');
+        rw('Power at the wheels, Pw', show('pow', st.Pw / 1000, 5), 'F v');
+        rw('Power of the engine or motor, Pe', show('pow', st.Pe / 1000, 5), 'Pw ÷ ηg. ' + sig(100 * st.Pe / o.P, 3) + ' % of the maximum');
+        rw('Energy at the wheels per distance', show('e100', st.Ew, 4), 'F × distance');
+        rw(E ? 'Energy from the battery per distance' : 'Energy in the fuel per distance', show('e100', st.Ee, 4), 'Over ηe ηg = ' + sig(S.etaE * S.etaG, 3));
+        if (!E) { rw('Fuel per distance', coast ? '0' : show('l100', st.fuel, 4), mpg(st)); }
+        rw(E ? 'Battery mass' : 'Mass of a full tank of fuel', show('mass', st.massSrc, 4), E ? 'Usable energy ÷ energy per kg' : '');
+        rw('Range', st.range === Infinity ? 'No limit' : show('km', st.range, 5), 'At this speed and slope');
+        rw('Top speed', fin(vm) ? show('kmh', vm * 3.6, 5) : '–', 'Where Pe reaches ' + show('pow', S.P, 4));
+        if (S.veh >= 0 && V.VEHICLES[S.veh][16]) { rw('Published top speed of such a vehicle', show('kmh', V.VEHICLES[S.veh][16], 4), 'For comparison'); }
+        rw('Time from rest to ' + spd(S.v), secs(ac.t), 'Ideal: full power, grip up to ' + show('accel', S.amax, 3));
+        var t100 = V.accel(o, 100 / 3.6).t;
+        rw('Time from rest to 100 km/h' + (C.units === 'imp' ? ' (62 mph)' : ''), secs(t100), S.veh >= 0 && V.VEHICLES[S.veh][15] ? 'Published for such a vehicle: ' + num(V.VEHICLES[S.veh][15], 1) + ' s' : 'Ideal');
+        var c0 = V.coastSlope(o, v, false), c1 = V.coastSlope(o, v, true);
+        rw('Slope to roll on with the drive off', fin(c0) ? sig(c0, 4) + '°' : '–', fin(c0) ? sig(Math.tan(c0 * Math.PI / 180) * 100, 3) + ' % grade' : '');
+        rw('Slope to hold ' + spd(S.v) + ' with the drive off', fin(c1) ? sig(c1, 4) + '°' : 'Steeper than vertical', fin(c1) ? sig(Math.tan(c1 * Math.PI / 180) * 100, 3) + ' % grade' : '');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Vehicle'; $('barValue').textContent = show('pow', Math.max(st.Pe, 0) / 1000, 4) + ' · ' + (coast ? 'coasting' : use(st)) + ' · top ' + (fin(vm) ? spd(vm * 3.6) : '–');
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function figures() {
+        if (!X) { return; }
+        var box = $('pFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, o = X.o, k;
+        var vTop = Math.max(fin(X.vm) ? X.vm * 1.15 : 0, X.v * 1.3, 5 / 3.6), vk = Math.min(vTop * 3.6, 1200), pp = [], fa = [], fr = [], fu = [], ft = [], cu = [];
+        for (k = 0; k <= 80; k++) {
+            var kmh = vk * k / 80, s = V.state(o, Math.max(kmh / 3.6, 1e-6)), x = C.fromSI('kmh', kmh);
+            pp.push([x, C.fromSI('pow', Math.max(s.Pe, 0) / 1000)]); fa.push([x, C.fromSI('force', s.Fa)]); fr.push([x, C.fromSI('force', s.Fr)]); fu.push([x, C.fromSI('force', s.Fu)]); ft.push([x, C.fromSI('force', s.F)]);
+            if (k > 0) { cu.push([x, S.src === 'E' ? C.fromSI('e100', s.Ee) : C.fromSI('l100', s.fuel)]); }
+        }
+        var xn = 'Speed (' + C.unit('kmh') + ')';
+        $('pFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pp, cls: 'tp-s1' }], name: 'Power needed at steady speed', unit: C.unit('pow'), xName: xn, xmin: 0, xmax: C.fromSI('kmh', vk),
+            hline: { v: C.fromSI('pow', S.P), label: 'Maximum power' }, dots: [[C.fromSI('kmh', S.v), C.fromSI('pow', Math.max(X.st.Pe, 0) / 1000), spd(S.v) + ': ' + show('pow', Math.max(X.st.Pe, 0) / 1000, 4)]] })
+            + legend([['tp-k1', 'Engine or motor']]);
+        var ap = X.ac.pts.map(function (p) { return [p[0], C.fromSI('kmh', p[1] * 3.6)]; }), tEnd = ap.length ? ap[ap.length - 1][0] : 1;
+        $('aFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: ap, cls: 'tp-s2' }], name: 'Speed from rest at full power', unit: C.unit('kmh'), xName: 'Time (s)', xmin: 0, xmax: Math.max(tEnd, 0.1),
+            hline: fin(X.vm) ? { v: C.fromSI('kmh', X.vm * 3.6), label: 'Top speed' } : null, dots: fin(X.ac.t) ? [[X.ac.t, C.fromSI('kmh', S.v), secs(X.ac.t) + ' to ' + spd(S.v)]] : [] })
+            + legend([['tp-k2', 'Ideal, with no gear changes']]);
+        $('fFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: ft, cls: 'tp-s1' }, { pts: fa, cls: 'tp-s2' }, { pts: fr, cls: 'tp-s3' }, { pts: fu, cls: 'tp-s4' }], name: 'Driving resistance', unit: C.unit('force'), xName: xn, xmin: 0, xmax: C.fromSI('kmh', vk), vmin0: S.slope >= 0,
+            dots: [[C.fromSI('kmh', S.v), C.fromSI('force', X.st.F), show('force', X.st.F, 4)]] }) + legend([['tp-k1', 'Total'], ['tp-k2', 'Air'], ['tp-k3', 'Rolling'], ['tp-k4', 'Slope']]);
+        $('cFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: cu, cls: 'tp-s1' }], name: S.src === 'E' ? 'Energy from the battery per distance' : 'Fuel per distance', unit: S.src === 'E' ? C.unit('e100') : C.unit('l100'), xName: xn, xmin: 0, xmax: C.fromSI('kmh', vk),
+            dots: X.st.F > 0 ? [[C.fromSI('kmh', S.v), S.src === 'E' ? C.fromSI('e100', X.st.Ee) : C.fromSI('l100', X.st.fuel), use(X.st)]] : [] }) + legend([['tp-k1', 'At steady speed']]);
+    }
+    U.fill(S); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; figures(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

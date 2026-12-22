@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tolerance Stack-Up at Temperature Calculator</title>
+    <meta name="description" content="Worst case and RSS stack-up of a chain of different metals at working temperature, against limits that grow with their material.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/tolerance-stack-up-at-temperature.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Tolerance Stack-Up at Temperature Calculator">
+    <meta property="og:description" content="Worst case and RSS stack-up of a chain of different metals at working temperature, against limits that grow with their material.">
+    <meta property="og:url" content="https://www.calculatetwice.com/tolerance-stack-up-at-temperature.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tolerance Stack-Up at Temperature Calculator">
+    <meta name="twitter:description" content="Worst case and RSS stack-up of a chain of different metals at working temperature, against limits that grow with their material.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/tolerance-stack-up-at-temperature.html#app", "name": "Tolerance Stack-Up at Temperature", "url": "https://www.calculatetwice.com/tolerance-stack-up-at-temperature.html", "description": "Worst case and RSS stack-up of a chain of different metals at working temperature, against limits that grow with their material.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Tolerance Stack-Up at Temperature", "item": "https://www.calculatetwice.com/tolerance-stack-up-at-temperature.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#tolerance-stack-up-at-temperature">Stack-Up at Temperature</a>
+        <a href="#chain">Dimensional Chain</a>
+        <a href="#limits">Wanted Closed Size</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="tolerance-stack-up-at-temperature">
+        <h1 class="mb-3">Tolerance Stack-Up at Temperature</h1>
+        <p>See how a chain of dimensions changes when an assembly works hot or cold: each part grows by the expansion of its own metal, so the closed size, such as a bearing end float or a gap between a steel shaft and an aluminium housing, moves from its limits at 20 °C. Worst case and root sum of squares, at 20 °C and at the working temperature.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Tolerance Stack-Up at Temperature</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#chain" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs"><figure class="mb-0" id="fig1"></figure><figure class="mb-0" id="fig2"></figure></div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="chain">
+        <h2 class="border-top pt-4 mt-5">Dimensional Chain</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inNp">Number of dimensions<span class="calc-hint" id="inNpHint">Up to twenty, besides the closed size</span></label>
+            <select class="form-select" id="inNp"></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 sk-ptable" id="partTable"></table></div>
+        <p class="small text-body-secondary mt-2 mb-0" id="partNote">An increasing dimension makes the closed size larger as it grows. A decreasing one makes it smaller. Deviations are from the nominal size: the upper one above the lower. The material sets the coefficient of expansion at the working temperature. Choose Your own to give a coefficient.</p>
+        <div class="calc-row">
+            <label for="inT">Working temperature, T<span class="calc-hint" id="inTHint">The sizes are taken as made at 20 °C</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="T" data-kind="temp" data-min="-200" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+    <section id="limits">
+        <h2 class="border-top pt-4 mt-5">Wanted Closed Size</h2>
+        <div class="calc-row">
+            <label for="inZm">Material between the faces of the closed size<span class="calc-hint" id="inZmHint">Sets how the limits grow with temperature</span></label>
+            <select class="form-select" id="inZm" data-k="zm" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="zaRow">
+            <label for="inZa">Its coefficient of expansion<span class="calc-hint" id="inZaHint">Used when the material is your own</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inZa" data-k="za" data-kind="expan" data-min="0" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expan">10⁻⁶/°C</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inLL">Lower limit at 20 °C, LL<span class="calc-hint" id="inLLHint">Smallest the closed size may be</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLL" data-k="LL" data-kind="len" data-min="-1000000.0" data-max="1000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inUL">Upper limit at 20 °C, UL<span class="calc-hint" id="inULHint">Largest the closed size may be</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inUL" data-k="UL" data-kind="len" data-min="-1000000.0" data-max="1000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inYl">Statistical limits for a yield of<span class="calc-hint" id="inYlHint">Range that holds this share of products</span></label>
+            <select class="form-select" id="inYl" data-k="yl" data-num></select>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="zTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Every size and tolerance is taken as made and measured at 20 °C. At the working temperature T each limit of each dimension becomes L × (1 + α (T − 20 °C)), with α the mean coefficient of expansion of its material from 20 °C to T.</li>
+            <li>For the listed metals, α at T comes from the coefficient of the group between 20 and 100 °C and how it changes with temperature, the same model as the thermal expansion page. It is an estimate for the group, so use the value of the actual material where it matters.</li>
+            <li>The closed size at T is then found from the grown dimensions by the worst case and by the root sum of squares, as at 20 °C. Its wanted limits grow with the material between its faces, so a gap measured in an aluminium housing is judged against limits that grow like aluminium.</li>
+            <li>Parts of one metal in a closed loop grow in proportion, and the closed size grows by the same proportion. Parts of different metals, a steel shaft in an aluminium housing, change the closed size far more.</li>
+            <li>The parts are taken at one uniform temperature. In a machine that warms up, a shaft is often hotter than its housing, which this does not cover.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Tolerance analysis by the worst case and root sum of squares methods. Mean coefficients of expansion of metal groups and their change with temperature from engineering handbooks.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm. Inch values are turned into mm first.</p>
+<h3 class="h6 mt-4">At the Working Temperature</h3>
+<dl class="eq-list">
+<dt>Growth of each part</dt><dd><span class="eq"><var>f</var><sub>i</sub> = 1 + 10<sup>−6</sup>(<var>t</var> − 20)<var>α</var><sub>i</sub></span><span class="eq-note"><span class="eq"><var>α</var><sub>i</sub></span> the mean coefficient of its metal from 20 °C to <span class="eq"><var>t</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>i</sub></span></th><td>Growth factor of part <span class="eq"><var>i</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Working temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>i</sub></span></th><td>Mean coefficient of expansion of part <span class="eq"><var>i</var></span></td><td>10⁻⁶/°C</td></tr></tbody></table></dd>
+<dt>Sizes when hot or cold</dt><dd><span class="eq"><span class="eq-one"><var>l</var><sub>min</sub>′ = <var>f</var><sub>i</sub> <var>l</var><sub>min</sub></span><span class="eq-one"><var>l</var><sub>max</sub>′ = <var>f</var><sub>i</sub> <var>l</var><sub>max</sub></span><span class="eq-one"><var>n</var>′ = <var>f</var><sub>i</sub> <var>n</var></span></span><span class="eq-note">Then the chain as at 20 °C</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>l</var><sub>min</sub>′</span></th><td>Least size at temperature</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>i</sub></span></th><td>Growth factor of part <span class="eq"><var>i</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>min</sub></span></th><td>Least size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>max</sub>′</span></th><td>Largest size at temperature</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>max</sub></span></th><td>Largest size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var>′</span></th><td>Nominal size at temperature</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Nominal size of a part</td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean coefficient of a metal</dt><dd><span class="eq-say"><span class="eq"><var>α</var></span> from its value from 20 to 100 °C, raised or lowered by the steps of its group of metals for each 100 °C, as on the Thermal Expansion page</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Coefficient of expansion</td><td>10⁻⁶/°C</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chain</h3>
+<dl class="eq-list">
+<dt>Limits of each part</dt><dd><span class="eq"><span class="eq-one"><var>l</var><sub>max</sub> = <var>n</var> + <var>d</var><sub>u</sub></span><span class="eq-one"><var>l</var><sub>min</sub> = <var>n</var> + <var>d</var><sub>l</sub></span><span class="eq-one"><var>m</var> = <span class="eq-fr"><span><var>l</var><sub>max</sub> + <var>l</var><sub>min</sub></span><span>2</span></span></span><span class="eq-one"><var>T</var> = |<var>d</var><sub>u</sub> − <var>d</var><sub>l</sub>|</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>l</var><sub>max</sub></span></th><td>Largest size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Nominal size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>u</sub></span></th><td>Upper deviation of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>min</sub></span></th><td>Least size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>l</sub></span></th><td>Lower deviation of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mean size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tolerance of a part</td><td>mm</td></tr></tbody></table></dd>
+<dt>Nominal closed size</dt><dd><span class="eq"><var>Z</var><sub>n</sub> = Σ <var>s</var><sub>i</sub> <var>k</var><sub>i</sub> <var>n</var><sub>i</sub></span><span class="eq-note"><span class="eq"><var>s</var><sub>i</sub></span> = +1 for a dimension that makes the closed size larger, −1 for one that makes it smaller</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var><sub>n</sub></span></th><td>Nominal closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>i</sub></span></th><td>Direction of part <span class="eq"><var>i</var></span>, +1 or −1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Nominal size of part <span class="eq"><var>i</var></span></td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean closed size</dt><dd><span class="eq"><var>Z</var><sub>m</sub> = Σ <var>s</var><sub>i</sub> <var>k</var><sub>i</sub> <var>m</var><sub>i</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var><sub>m</sub></span></th><td>Mean closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>i</sub></span></th><td>Direction of part <span class="eq"><var>i</var></span>, +1 or −1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>i</sub></span></th><td>Mean size of part <span class="eq"><var>i</var></span></td><td>mm</td></tr></tbody></table></dd>
+<dt>Worst case</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>Z</sub> = Σ <var>k</var><sub>i</sub> <var>T</var><sub>i</sub></span><span class="eq-one"><var>Z</var><sub>min</sub> = <var>Z</var><sub>m</sub> − <span class="eq-fr"><span><var>T</var><sub>Z</sub></span><span>2</span></span></span><span class="eq-one"><var>Z</var><sub>max</sub> = <var>Z</var><sub>m</sub> + <span class="eq-fr"><span><var>T</var><sub>Z</sub></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>Z</sub></span></th><td>Worst case tolerance of the closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>i</sub></span></th><td>Tolerance of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>min</sub></span></th><td>Least closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>m</sub></span></th><td>Mean closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>max</sub></span></th><td>Largest closed size</td><td>mm</td></tr></tbody></table></dd>
+<dt>Root sum of squares</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>Z</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">Σ <var>k</var><sub>i</sub> <var>σ</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span></span></span><span class="eq-one"><var>σ</var><sub>i</sub> = <span class="eq-fr"><span><var>T</var><sub>i</sub></span><span>6</span></span></span></span><span class="eq-note">Each part made centred at ±3σ over its tolerance. The limits are <span class="eq"><var>Z</var><sub>m</sub> ± <var>z</var><var>σ</var><sub>Z</sub></span> for the yield chosen.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>Z</sub></span></th><td>Standard deviation of the closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>i</sub></span></th><td>Standard deviation of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>i</sub></span></th><td>Tolerance of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>m</sub></span></th><td>Mean closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Number of σ for the yield chosen</td><td>–</td></tr></tbody></table></dd>
+<dt>Yield and rejects</dt><dd><span class="eq"><var>y</var> = <var>Φ</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>U</var><sub>L</sub> − <var>Z</var><sub>m</sub></span><span><var>σ</var><sub>Z</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> + <var>Φ</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>Z</var><sub>m</sub> − <var>L</var><sub>L</sub></span><span><var>σ</var><sub>Z</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> − 1</span><span class="eq-note"><span class="eq"><var>Φ</var></span> the normal distribution, from an error function good to 1.2 × 10⁻⁷. Rejects in parts per million <span class="eq">10<sup>6</sup>(1 − <var>y</var>)</span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Φ</var></span></th><td>Normal distribution function</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>L</sub></span></th><td>Upper limit wanted</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>m</sub></span></th><td>Mean closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>Z</sub></span></th><td>Standard deviation of the closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>L</sub></span></th><td>Lower limit wanted</td><td>mm</td></tr></tbody></table></dd>
+<dt>Share of each part</dt><dd><span class="eq"><span class="eq-one"><var>w</var><sub>WC</sub> = <span class="eq-fr"><span><var>k</var><sub>i</sub> <var>T</var><sub>i</sub></span><span><var>T</var><sub>Z</sub></span></span></span><span class="eq-one"><var>w</var><sub>RSS</sub> = <span class="eq-fr"><span><var>k</var><sub>i</sub> <var>σ</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span><span><var>σ</var><span class="eq-ss"><sup>2</sup><sub>Z</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>w</var><sub>WC</sub></span></th><td>Share of a part in the worst case tolerance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>i</sub></span></th><td>Tolerance of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>Z</sub></span></th><td>Worst case tolerance of the closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>w</var><sub>RSS</sub></span></th><td>Share of a part in the variance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>i</sub></span></th><td>Standard deviation of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>Z</sub></span></th><td>Standard deviation of the closed size</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same values. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="tolerance-stack-up.html">Tolerance Stack-Up</a><span class="text-body-secondary">The chain at 20 °C, with a design of its tolerances.</span></li>
+            <li><a href="thermal-expansion.html">Thermal Expansion</a><span class="text-body-secondary">How the coefficient of a metal changes with temperature.</span></li>
+            <li><a href="six-sigma-tolerance-analysis.html">Six Sigma Tolerance Analysis</a><span class="text-body-secondary">Process capability of each dimension.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#tolerance-stack-up-at-temperature" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="thermal-data.js?v=88a6b61527"></script>
+<script src="thermal-engine.js?v=88a6b61527"></script>
+<script src="stack-engine.js?v=88a6b61527"></script>
+<script src="stack-ui.js?v=88a6b61527"></script>
+<script src="stack-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Tolerance Stack-Up at Temperature. The analysis is in stack-engine.js (with the expansion model of thermal-engine.js), the table in stack-ui.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, K = window.STACK, SU = window.SUI, D = window.STACKDRAW, U = window.FUI;
+    if (!C || !K || !SU || !D || !U || !window.THERMAL) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.stackt.v1', NB = ' ', Y = K.YIELDS, LET = SU.LET;
+    /* metals: [name, α 20–100 °C (10⁻⁶/°C), group of the expansion model] */
+    var MAT = [['Grey cast iron', 10.8, 21], ['Ductile cast iron, ferritic', 11.2, 23], ['Ductile cast iron, pearlitic', 10.6, 24], ['Compacted graphite cast iron', 11.0, 26],
+        ['Carbon steel, under 0.3 % C', 12.0, 1], ['Carbon steel, 0.3 to 0.6 % C', 11.1, 2], ['Alloy steel, nickel', 11.5, 4], ['Alloy steel, molybdenum', 12.0, 7], ['Alloy steel, manganese', 12.0, 8],
+        ['Alloy steel, chromium under 3 %', 11.3, 5], ['Alloy steel, chromium 3 to 9 %', 11.0, 12], ['Stainless steel, ferritic and martensitic', 10.5, 17], ['Stainless steel, austenitic', 16.0, 19],
+        ['Aluminium alloy', 23.1, 31], ['Copper alloy', 16.8, 33], ['Tin bronze', 17.5, 33], ['Brass', 19.0, 34], ['Nickel alloy', 13.0, 35], ['Cobalt alloy', 13.0, 42], ['Titanium alloy', 9.0, 37], ['Magnesium alloy', 26.0, 39]];
+    var MOPT = MAT.map(function (m, i) { return [i, m[0]]; }).concat([[-1, 'Your own']]);
+    var ROWS = [{ nm: 'Housing, bore depth', d: 1, n: 58.4, up: 0.1, lo: 0, m: 13, a: 23.1 }, { nm: 'Bearing width', d: -1, n: 20, up: 0, lo: -0.12, m: 4, a: 12 },
+        { nm: 'Spacer', d: -1, n: 18, up: 0, lo: -0.05, m: 4, a: 12 }, { nm: 'Bearing width', d: -1, n: 20, up: 0, lo: -0.12, m: 4, a: 12 }];
+    var DEF = { u: 'si', rows: ROWS, T: 120, zm: 13, za: 23.1, LL: 0.3, UL: 0.8, yl: 5 };
+    var COLS = [{ k: 'nm', type: 'text', head: 'Name' }, { k: 'd', type: 'dir', head: 'Direction' },
+        { k: 'n', type: 'len', head: function () { return 'Nominal (' + C.unit('len') + ')'; }, min: 0, max: 1e6 },
+        { k: 'up', type: 'dev', head: function () { return 'Upper deviation (' + C.unit('len') + ')'; }, min: -1000, max: 1000 },
+        { k: 'lo', type: 'dev', head: function () { return 'Lower deviation (' + C.unit('len') + ')'; }, min: -1000, max: 1000 },
+        { k: 'm', type: 'select', head: 'Material', opts: MOPT, w: 'tp-c-mat' },
+        { k: 'a', type: 'num', kind: 'expan', head: function () { return 'Own α (' + C.unit('expan') + ')'; }, min: 0, max: 100, dec: 3 }];
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    $('inYl').innerHTML = Y.map(function (y, i) { return '<option value="' + i + '">' + esc(y[0]) + '</option>'; }).join('');
+    $('inZm').innerHTML = MOPT.map(function (m) { return '<option value="' + m[0] + '">' + esc(m[1]) + '</option>'; }).join('');
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    S.rows = SU.validRows(S.rows, COLS, ROWS, 2, 20);
+    C.save(KEY, S);
+    var u = function () { return C.unit('len'); }, L = SU.len;
+    function tmp(t) { return C.units === 'imp' ? num(t * 1.8 + 32, 0) + ' °F' : num(t, 0) + ' °C'; }
+    function al(a) { return num(C.fromSI('expan', a), C.units === 'imp' ? 2 : 1) + NB + C.unit('expan'); }
+    /* α of a row at the working temperature */
+    function alpha(m, own) { return m < 0 ? own : K.alphaAt(MAT[m][2], MAT[m][1], S.T); }
+    function parts() { return S.rows.map(function (r) { return { n: r.n, d: r.d, up: r.up, lo: r.lo, k: 1, a: alpha(r.m, r.a) }; }); }
+    function chainText() { return 'Z = ' + S.rows.map(function (r, i) { return (i === 0 ? (r.d < 0 ? '−' : '') : (r.d < 0 ? ' − ' : ' + ')) + LET[i]; }).join(''); }
+    function build() {
+        SU.count($('inNp'), 2, 20, S.rows.length);
+        SU.table({ el: $('partTable'), rows: S.rows, cols: COLS, changed: function (k, i) {
+            if (k === 'm' && S.rows[i].m >= 0) { S.rows[i].a = MAT[S.rows[i].m][1]; var e = document.getElementById('sk' + i + '_6'); if (e) { e.value = String(+C.fromSI('expan', S.rows[i].a).toFixed(3)); } }
+            own(); changed();
+        } });
+        own();
+    }
+    /* the own coefficient only where Your own is chosen */
+    function own() { S.rows.forEach(function (r, i) { var e = document.getElementById('sk' + i + '_6'); if (e) { e.disabled = r.m >= 0; } }); }
+    $('inNp').addEventListener('change', function () {
+        var n = +this.value;
+        while (S.rows.length < n) { S.rows.push({ nm: '', d: -1, n: 10, up: 0, lo: -0.1, m: 4, a: 12 }); }
+        S.rows.length = n; build(); changed();
+    });
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); build(); } if (k === 'zm' && S.zm >= 0) { S.za = MAT[S.zm][1]; U.fill(S); } }
+    U.bind(S, changed, after);
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#tolerance-stack-up-at-temperature'; }
+    C.shareButtons(shareLink);
+    function pct(x) { if (!fin(x)) { return '–'; } if (x >= 100) { return '100'; } if (x > 99.9999) { return '> 99.9999'; } return num(x, x >= 99.99 ? 4 : x >= 99 ? 3 : 2); }
+    function ppm(x) { return fin(x) ? (x >= 10 ? num(x, 0) : x >= 0.01 ? num(x, 2) : x > 0 ? '< 0.01' : '0') : '–'; }
+    function sgn(mm) { return (mm >= 0 ? '+' : '−') + L(Math.abs(mm)); }
+    function render() {
+        $('zaRow').hidden = S.zm >= 0; $('inZa').disabled = S.zm >= 0;
+        var P = parts(), a0 = K.analyse(P), w = K.atTemp(P, S.T), a1 = w.a, zl = Y[S.yl][2], az = S.zm >= 0 ? alpha(S.zm, 0) : S.za, fz = 1 + (S.T - 20) * az * 1e-6;
+        var LL1 = S.LL * fz, UL1 = S.UL * fz, lim = S.UL > S.LL, y0 = K.yieldOf(S.LL, S.UL, a0.mean, a0.s), y1 = K.yieldOf(LL1, UL1, a1.mean, a1.s);
+        var in0 = lim && a0.min >= S.LL - 1e-9 && a0.max <= S.UL + 1e-9, in1 = lim && a1.min >= LL1 - 1e-9 && a1.max <= UL1 + 1e-9, st1 = lim && a1.mean - zl * a1.s >= LL1 - 1e-9 && a1.mean + zl * a1.s <= UL1 + 1e-9;
+        $('status').className = 'badge ' + (!lim ? 'text-bg-warning' : in1 ? 'text-bg-success' : st1 ? 'text-bg-primary' : 'text-bg-danger');
+        $('status').textContent = !lim ? 'Check the limits' : in1 ? 'Passes at ' + tmp(S.T) : st1 ? 'Passes statistically at ' + tmp(S.T) : 'Fails at ' + tmp(S.T);
+        $('placeName').textContent = 'Z at ' + tmp(S.T) + ': ' + L(a1.min) + ' to ' + L(a1.max) + NB + u();
+        $('placeSub').textContent = chainText();
+        var F = [['Worst case at 20 °C', L(a0.min) + ' to ' + L(a0.max) + NB + u(), 'Mean ' + L(a0.mean)],
+            ['Worst case at ' + tmp(S.T), L(a1.min) + ' to ' + L(a1.max) + NB + u(), 'Mean moves ' + sgn(a1.mean - a0.mean)],
+            ['Yield at ' + tmp(S.T), lim ? pct(y1.y) + ' %' : '–', lim ? ppm(y1.ppm) + ' rejects per million. At 20 °C ' + pct(y0.y) + ' %' : ''],
+            ['Wanted at ' + tmp(S.T), L(LL1) + ' to ' + L(UL1) + NB + u(), 'At 20 °C ' + L(S.LL) + ' to ' + L(S.UL)]];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var dm = (a1.mean - a0.mean) - ((LL1 + UL1) / 2 - (S.LL + S.UL) / 2);
+        $('note').textContent = !lim ? 'The lower limit must be below the upper limit.' : 'From 20 °C to ' + tmp(S.T) + ' the mean of the closed size moves ' + sgn(a1.mean - a0.mean) + NB + u() + ', and ' + sgn(dm) + NB + u() + ' against its own wanted limits. '
+            + (in1 ? 'Every product still meets the limits at ' + tmp(S.T) + '.' : 'By the worst case it can leave the limits at ' + tmp(S.T) + '. By the root sum of squares ' + pct(y1.y) + ' % of products are within.') + (in0 ? '' : ' At 20 °C the worst case is already outside the limits.');
+        $('barPlace').textContent = 'Z at ' + tmp(S.T); $('barValue').textContent = 'WC ' + L(a1.min) + ' to ' + L(a1.max) + NB + u() + ' · yield ' + (lim ? pct(y1.y) + ' %' : '–');
+        $('calcBar').hidden = false;
+        var lu = esc(u());
+        $('zTable').innerHTML = '<thead><tr><th>Closed size Z (' + lu + ')</th><th class="text-end">At 20 °C</th><th class="text-end">At ' + esc(tmp(S.T)) + '</th><th class="text-end">Change</th></tr></thead><tbody>'
+            + [['Wanted lower limit, LL', S.LL, LL1], ['Wanted upper limit, UL', S.UL, UL1], ['Nominal', a0.Zn, w.parts.reduce(function (s, p) { return s + p.d * p.n; }, 0)], ['Mean', a0.mean, a1.mean], ['Worst case, minimum', a0.min, a1.min], ['Worst case, maximum', a0.max, a1.max],
+                ['Standard deviation, σ', a0.s, a1.s], ['Statistical, minimum at ±' + num(zl, zl % 1 ? 1 : 0) + ' σ', a0.mean - zl * a0.s, a1.mean - zl * a1.s], ['Statistical, maximum at ±' + num(zl, zl % 1 ? 1 : 0) + ' σ', a0.mean + zl * a0.s, a1.mean + zl * a1.s]]
+                .map(function (r) { var dd = r[0].indexOf('σ,') >= 0 || r[0].indexOf('deviation') >= 0 ? SU.devDec() : undefined; return '<tr><td>' + esc(r[0]) + '</td><td class="calc-num text-end">' + L(r[1], dd) + '</td><td class="calc-num text-end">' + L(r[2], dd) + '</td><td class="calc-num text-end">' + SU.dev(r[2] - r[1]) + '</td></tr>'; }).join('')
+            + '<tr><td>Yield</td><td class="calc-num text-end">' + (lim ? pct(y0.y) + ' %' : '–') + '</td><td class="calc-num text-end">' + (lim ? pct(y1.y) + ' %' : '–') + '</td><td></td></tr><tr><td>Rejects per million</td><td class="calc-num text-end">' + (lim ? ppm(y0.ppm) : '–') + '</td><td class="calc-num text-end">' + (lim ? ppm(y1.ppm) : '–') + '</td><td></td></tr></tbody>';
+        $('resTable').innerHTML = '<thead><tr><th></th><th>Name</th><th>Material</th><th class="text-end">α to ' + esc(tmp(S.T)) + '</th><th class="text-end">Minimum at 20 °C</th><th class="text-end">Maximum at 20 °C</th><th class="text-end">Minimum at ' + esc(tmp(S.T)) + '</th><th class="text-end">Maximum at ' + esc(tmp(S.T)) + '</th><th class="text-end">Growth</th></tr><tr><th></th><th colspan="8" class="small text-body-secondary fw-normal">Sizes in ' + lu + '</th></tr></thead><tbody>'
+            + P.map(function (p, i) { var q0 = K.part(p), q1 = K.part(w.parts[i]), r = S.rows[i]; return '<tr><th scope="row">' + (p.d < 0 ? '−' : '+') + LET[i] + '</th><td>' + esc(r.nm) + '</td><td>' + esc(r.m >= 0 ? MAT[r.m][0] : 'Your own') + '</td><td class="calc-num text-end">' + esc(al(p.a)) + '</td><td class="calc-num text-end">' + L(q0.min) + '</td><td class="calc-num text-end">' + L(q0.max) + '</td><td class="calc-num text-end">' + L(q1.min) + '</td><td class="calc-num text-end">' + L(q1.max) + '</td><td class="calc-num text-end">' + SU.dev(q1.mean - q0.mean) + '</td></tr>'; }).join('')
+            + '<tr><th></th><td colspan="2">Closed size, its material</td><td class="calc-num text-end">' + esc(al(az)) + '</td><td colspan="5"></td></tr></tbody>';
+        var W1 = $('fig1').parentNode.clientWidth || 800, two = window.matchMedia('(min-width: 768px)').matches, W = two ? Math.floor((W1 - 24) / 2) : W1;
+        $('fig1').innerHTML = D.chain({ W: W, rows: S.rows.map(function (r, i) { return { label: (r.d < 0 ? '−' : '+') + LET[i], text: SU.lenS(r.n) + ' ' + SU.devS(r.up) + '/' + SU.devS(r.lo), d: r.d, n: r.n }; }), z: { label: 'Z', text: SU.lenS(a0.Zn) + ' ' + SU.devS(a0.up) + '/' + SU.devS(a0.lo) }, sub: 'At 20 °C' });
+        $('fig2').innerHTML = D.dist({ W: W, curves: [{ m: a1.mean, s: a1.s, cls: 'sk-c3', sw: 'sk-l3', name: 'At ' + tmp(S.T) + ', RSS' }, { m: a0.mean, s: a0.s, cls: 'sk-c2', sw: 'sk-l2', name: 'At 20 °C, RSS' }],
+            bands: [{ a: a1.min, b: a1.max, cls: 'sk-b3', sw: 'sk-l3', name: 'At ' + tmp(S.T) + ', worst case' }, { a: a0.min, b: a0.max, cls: 'sk-b2', sw: 'sk-l2', name: 'At 20 °C, worst case' }],
+            LL: lim ? LL1 : NaN, UL: lim ? UL1 : NaN, fmt: function (v) { return SU.lenS(v); }, k: C.units === 'imp' ? 1 / 25.4 : 1, title: 'Closed size Z (' + u() + '), limits at ' + tmp(S.T) });
+    }
+    U.fill(S); build(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; render(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

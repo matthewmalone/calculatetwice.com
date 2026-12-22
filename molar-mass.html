@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molar Mass Calculator – Calculate Twice</title>
+    <meta name="description" content="Molar mass from a chemical formula: mass and mole fractions, mixtures, gas constant, ratio of specific heats and ideal gas density.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/molar-mass.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Molar Mass Calculator – Calculate Twice">
+    <meta property="og:description" content="Molar mass from a chemical formula: mass and mole fractions, mixtures, gas constant, ratio of specific heats and ideal gas density.">
+    <meta property="og:url" content="https://www.calculatetwice.com/molar-mass.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Molar Mass Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Molar mass from a chemical formula: mass and mole fractions, mixtures, gas constant, ratio of specific heats and ideal gas density.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/molar-mass.html#app", "name": "Molar Mass", "url": "https://www.calculatetwice.com/molar-mass.html", "description": "Molar mass from a chemical formula: mass and mole fractions, mixtures, gas constant, ratio of specific heats and ideal gas density.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Molar Mass", "item": "https://www.calculatetwice.com/molar-mass.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#molar-mass-calculator">Molar Mass</a>
+        <a href="#substance">Substance</a>
+        <a href="#amount">Amount and Conditions</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="molar-mass-calculator">
+        <h1 class="mb-3">Molar Mass</h1>
+        <p>Work out the molar mass of a compound or mixture from its chemical formula, such as C2H5OH or CuSO4·5H2O, or several formulas joined by + with their shares by mass or by volume. See the share of each element, the gas constant, the ratio of specific heats and the density as an ideal gas.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The molar mass calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Molar mass</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#substance" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <figure class="mb-0 mt-2" id="elFig"></figure>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="substance">
+        <h2 class="border-top pt-4 mt-5">Substance</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inEx">Start from an example<span class="calc-hint">Fills in the formulas and shares below</span></label>
+            <select class="form-select" id="inEx"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inFm">Formulas, joined by +<span class="calc-hint">Such as CH4, C2H5OH, Ca(OH)2, CuSO4·5H2O or N2+O2+Ar+CO2. Capitals matter: Co is cobalt, CO is carbon monoxide</span></label>
+            <input type="text" class="form-control" id="inFm" spellcheck="false" autocapitalize="off" aria-describedby="fmMsg">
+        </div>
+        <div class="calc-row wd-sub" id="frRow">
+            <label for="inFr">Shares of each, in the same order<span class="calc-hint">Any total. They are scaled to 100 %</span></label>
+            <input type="text" class="form-control" id="inFr" spellcheck="false" inputmode="decimal">
+        </div>
+        <div class="calc-row wd-sub" id="fkRow">
+            <span class="calc-label" id="fkLabel">The shares are</span>
+            <div class="btn-group" role="group" aria-labelledby="fkLabel">
+                <input type="radio" class="btn-check" name="frac" id="frMass" value="mass" data-k="frac" autocomplete="off"><label class="btn btn-outline-secondary" for="frMass">By mass</label>
+                <input type="radio" class="btn-check" name="frac" id="frMole" value="mole" data-k="frac" autocomplete="off"><label class="btn btn-outline-secondary" for="frMole">By volume (moles)</label>
+            </div>
+        </div>
+        <p class="small text-danger mb-0" id="fmMsg" aria-live="polite"></p>
+    </section>
+
+    <section id="amount">
+        <h2 class="border-top pt-4 mt-5">Amount and Conditions</h2>
+        <div class="calc-row">
+            <label for="inMass">Mass of the substance<span class="calc-hint">For the amount in moles and the number of molecules</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inMass" data-k="m" data-kind="mass" data-min="1e-30" data-max="1e15" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass">kg</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Pressure, absolute<span class="calc-hint">For the density as a gas. 101.325 kPa is one standard atmosphere</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" data-k="p" data-kind="pa" data-min="1" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa">kPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inT">Temperature<span class="calc-hint">0 °C for normal conditions, 15 °C or 20 °C for the usual standard ones</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="T" data-kind="temp" data-min="-273.14" data-max="1e4" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <h3 class="h6 mt-3">By element</h3>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="elTable"></table></div>
+        <div id="cmpWrap">
+            <h3 class="h6 mt-4">By component</h3>
+            <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="cmpTable"></table></div>
+        </div>
+        <h3 class="h6 mt-4">The substance</h3>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The molar mass of a compound is the sum of the atomic masses of the atoms in its formula. Brackets multiply what they hold, as in Ca(OH)2, and a dot joins the parts of a hydrate, as in CuSO4·5H2O. A * or a full stop may be typed for the dot. The molar mass in kg/kmol is the same number as in g/mol and in lb/lbmol.</li>
+            <li>For a mixture given by mass shares wi, 1 ÷ M = Σ wi ÷ Mi. Given by volume, which for gases is the same as by moles, M = Σ yi Mi. Each share is turned into the other with the molar masses of the components.</li>
+            <li>The share of an element by mass is the mass of its atoms in one kmol divided by the molar mass. Its share by atoms counts the atoms only, whatever their mass.</li>
+            <li>The specific gas constant is R = R0 ÷ M, with R0 = 8314.46 J/(kmol·K). The ratio of specific heats κ is estimated from the atoms in a molecule, 5/3 for one, 7/5 for two and 4/3 for more, and for a mixture from its mass-weighted specific heats. It is a guide for gases near room temperature. The Ideal Gas Process page has measured values for the listed gases.</li>
+            <li>The density shown is that of the substance as an ideal gas, ρ = p M ÷ (R0 T). It holds for gases and vapours well away from condensing. A liquid or solid is far denser. The amount in a mass is n = m ÷ M, and one kmol holds 6.022 × 10²⁶ molecules.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Atomic masses of the elements from the IUPAC standard atomic weights, taking the middle of the range for elements whose weight varies in nature.</li>
+            <li>The gas constant and the Avogadro constant from the 2018 CODATA recommended values. The relations for mixtures from the engineering thermodynamics textbooks of Moran and Shapiro and of Çengel.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Substance</h3>
+<dl class="eq-list">
+<dt>Molar mass</dt><dd><span class="eq"><var>M</var> = Σ <var>ν</var><sub>e</sub> <var>A</var><sub>e</sub></span><span class="eq-note">Over the elements of the formula, with brackets and hydrates multiplied out</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>e</sub></span></th><td>Atoms of element <span class="eq"><var>e</var></span> in one molecule</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>e</sub></span></th><td>Atomic mass of element <span class="eq"><var>e</var></span></td><td>kg/kmol</td></tr></tbody></table></dd>
+<dt>Shares of each element</dt><dd><span class="eq"><span class="eq-one"><var>w</var><sub>e</sub> = <span class="eq-fr"><span><var>ν</var><sub>e</sub> <var>A</var><sub>e</sub></span><span><var>M</var></span></span></span><span class="eq-one"><var>a</var><sub>e</sub> = <span class="eq-fr"><span><var>ν</var><sub>e</sub></span><span>Σ<var>ν</var><sub>e</sub></span></span></span></span><span class="eq-note">By mass and by atoms</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>w</var><sub>e</sub></span></th><td>Share of element <span class="eq"><var>e</var></span> by mass</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>e</sub></span></th><td>Atoms of element <span class="eq"><var>e</var></span> in one molecule</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>e</sub></span></th><td>Atomic mass of element <span class="eq"><var>e</var></span></td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub></span></th><td>Share of element <span class="eq"><var>e</var></span> by atoms</td><td>–</td></tr></tbody></table></dd>
+<dt>Ratio of specific heats, estimated</dt><dd><span class="eq-say"><span class="eq"><var>κ</var></span> = 5/3 for one atom a molecule, 7/5 for two, 4/3 for three or more</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Ratio of specific heats</td><td>–</td></tr></tbody></table></dd>
+<dt>Specific gas constant and heats</dt><dd><span class="eq"><span class="eq-one"><var>R</var> = <span class="eq-fr"><span><var>R</var><sub>0</sub></span><span><var>M</var></span></span></span><span class="eq-one"><var>c</var><sub>p</sub> = <span class="eq-fr"><span><var>κ</var> <var>R</var></span><span><var>κ</var> − 1</span></span></span><span class="eq-one"><var>c</var><sub>v</sub> = <span class="eq-fr"><span><var>R</var></span><span><var>κ</var> − 1</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Specific gas constant</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>0</sub></span></th><td>Universal gas constant, 8314.46</td><td>J/(kmol·K)</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat at constant pressure</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Ratio of specific heats</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>v</sub></span></th><td>Specific heat at constant volume</td><td>J/(kg·K)</td></tr></tbody></table></dd>
+<dt>Mixture</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fr"><span>1</span><span><var>M</var></span></span> = Σ<span class="eq-fr"><span><var>w</var><sub>i</sub></span><span><var>M</var><sub>i</sub></span></span></span><span class="eq-one"><var>κ</var> = <span class="eq-fr"><span>Σ<var>w</var><sub>i</sub> <var>c</var><sub>pi</sub></span><span>Σ<var>w</var><sub>i</sub> <var>c</var><sub>vi</sub></span></span></span></span><span class="eq-note">Mole shares <span class="eq"><var>x</var><sub>i</sub></span> turn into mass shares <span class="eq"><var>w</var><sub>i</sub> = <var>x</var><sub>i</sub> <var>M</var><sub>i</sub>/Σ<var>x</var><sub>j</sub> <var>M</var><sub>j</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>w</var><sub>i</sub></span></th><td>Mass share of substance <span class="eq"><var>i</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>i</sub></span></th><td>Molar mass of substance <span class="eq"><var>i</var></span></td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Ratio of specific heats</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>pi</sub></span></th><td>Specific heat <span class="eq"><var>c</var><sub>p</sub></span> of substance <span class="eq"><var>i</var></span></td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>vi</sub></span></th><td>Specific heat <span class="eq"><var>c</var><sub>v</sub></span> of substance <span class="eq"><var>i</var></span></td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub></span></th><td>Mole share of substance <span class="eq"><var>i</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>j</sub></span></th><td>Mole share of each substance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>j</sub></span></th><td>Molar mass of each substance</td><td>kg/kmol</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Amount and Conditions</h3>
+<dl class="eq-list">
+<dt>Density as an ideal gas</dt><dd><span class="eq"><var>ρ</var> = <span class="eq-fr"><span><var>p</var> <var>M</var></span><span><var>R</var><sub>0</sub> <var>T</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density as an ideal gas</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>0</sub></span></th><td>Universal gas constant, 8314.46</td><td>J/(kmol·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Volume of one kilomole</dt><dd><span class="eq"><var>V</var><sub>m</sub> = <span class="eq-fr"><span><var>R</var><sub>0</sub> <var>T</var></span><span><var>p</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>m</sub></span></th><td>Volume of one kilomole</td><td>m³/kmol</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>0</sub></span></th><td>Universal gas constant, 8314.46</td><td>J/(kmol·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Amount and molecules</dt><dd><span class="eq"><span class="eq-one"><var>n</var> = <span class="eq-fr"><span><var>m</var></span><span><var>M</var></span></span></span><span class="eq-one"><var>N</var> = <var>n</var> <var>N</var><sub>A</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Amount</td><td>kmol</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of molecules</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>A</sub></span></th><td>Avogadro constant, 6.02214076 × 10²⁶</td><td>1/kmol</td></tr></tbody></table></dd>
+<dt>Mass of one molecule</dt><dd><span class="eq"><var>m</var><sub>1</sub> = <span class="eq-fr"><span><var>M</var></span><span><var>N</var><sub>A</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>1</sub></span></th><td>Mass of one molecule</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/kmol</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>A</sub></span></th><td>Avogadro constant, 6.02214076 × 10²⁶</td><td>1/kmol</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same formulas and shares. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="ideal-gas-process.html">Ideal Gas Process</a><span class="text-body-secondary">Work and heat as a gas is compressed, heated or expands.</span></li>
+            <li><a href="heat-and-energy.html">Heat and Energy</a><span class="text-body-secondary">Heat to warm a body, melt or boil it, and fuel to supply it.</span></li>
+            <li><a href="density-conversion.html">Density Conversion</a><span class="text-body-secondary">Gas densities in other units.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#molar-mass-calculator" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Molar Mass. The atomic masses are in heat-data.js, the mixture rules in heat-engine.js and the form handling in
+   fluid-ui.js. Molar masses in kg/kmol, pressures in Pa, temperatures in °C, masses in kg. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, D = window.HEAT_DATA;
+    if (!C || !H || !H.mixture || !H.kappaFromAtoms || !U || !D || !D.els) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, KEY = 'ct.molar.v1', NB = ' ', R0 = 8314.46261815324, NA = 6.02214076e26;
+    var EL = {}, ORDER = {};
+    D.els.forEach(function (e, i) { EL[e.sym] = e; ORDER[e.sym] = i; });
+    var EX = [
+        ['Dry air, by mass', 'N2+O2+Ar+CO2', '75.518, 23.135, 1.288, 0.059', 'mass'],
+        ['Water', 'H2O', '', 'mass'],
+        ['Carbon dioxide', 'CO2', '', 'mass'],
+        ['Methane', 'CH4', '', 'mass'],
+        ['Propane', 'C3H8', '', 'mass'],
+        ['Natural gas, an example by volume', 'CH4+C2H6+C3H8+N2+CO2', '94, 3.5, 0.5, 1.2, 0.8', 'mole'],
+        ['Ammonia', 'NH3', '', 'mass'],
+        ['Ethanol', 'C2H5OH', '', 'mass'],
+        ['Sulphuric acid', 'H2SO4', '', 'mass'],
+        ['Calcium hydroxide', 'Ca(OH)2', '', 'mass'],
+        ['Copper sulphate pentahydrate', 'CuSO4·5H2O', '', 'mass'],
+        ['Sucrose', 'C12H22O11', '', 'mass'],
+        ['Iron oxide (rust)', 'Fe2O3', '', 'mass']
+    ];
+    var DEF = { u: 'si', fm: 'N2+O2+Ar+CO2', fr: '75.518, 23.135, 1.288, 0.059', frac: 'mass', m: 1, p: 101325, T: 0 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    if (typeof S.fm !== 'string' || S.fm.length > 400) { S.fm = DEF.fm; } if (typeof S.fr !== 'string' || S.fr.length > 400) { S.fr = DEF.fr; }
+    C.save(KEY, S);
+    function sig(x, n) {
+        if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; }
+        if (a >= 1e9 || a < 1e-4) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (d) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]; }); }
+        var dd = Math.max(0, n - 1 - Math.floor(Math.log10(a))); return C.num(x, Math.min(dd, 8));
+    }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function pct(x, n) { return sig(x * 100, n || 4) + NB + '%'; }
+    function cnt(x) { return Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : sig(x, 4); }
+
+    /* a formula into its atoms: { M, n, el: { symbol: count } } or { err } */
+    function parse(s) {
+        s = String(s || '').replace(/\s+/g, '');
+        if (!s) { return { err: 'Give a formula.' }; }
+        var parts = s.split(/[·*.]/), out = { M: 0, n: 0, el: {} }, i;
+        for (i = 0; i < parts.length; i++) {
+            if (!parts[i]) { return { err: 'There is a dot with nothing after it in “' + s + '”.' }; }
+            var m = parts[i].match(/^(\d*)(.*)$/), mult = m[1] ? +m[1] : 1, r = group(m[2]);
+            if (r.err) { return r; }
+            if (!(mult > 0)) { return { err: 'A part of “' + s + '” is taken zero times.' }; }
+            Object.keys(r).forEach(function (k) { out.el[k] = (out.el[k] || 0) + mult * r[k]; });
+        }
+        Object.keys(out.el).forEach(function (k) { out.M += out.el[k] * EL[k].A; out.n += out.el[k]; });
+        if (!(out.M > 0)) { return { err: '“' + s + '” has no atoms in it.' }; }
+        return out;
+    }
+    function group(s) {
+        if (!s) { return { err: 'A part of the formula is empty.' }; }
+        var stack = [{}], k = 0, m;
+        function add(t, sym, c) { t[sym] = (t[sym] || 0) + c; }
+        while (k < s.length) {
+            var c = s[k];
+            if (c === '(' || c === '[') { stack.push({}); k++; continue; }
+            if (c === ')' || c === ']') {
+                if (stack.length < 2) { return { err: 'A bracket in “' + s + '” does not match.' }; }
+                m = s.slice(k + 1).match(/^\d*/); var mult = m[0] ? +m[0] : 1, g = stack.pop(), top = stack[stack.length - 1];
+                Object.keys(g).forEach(function (q) { add(top, q, g[q] * mult); }); k += 1 + m[0].length; continue;
+            }
+            m = s.slice(k).match(/^([A-Z][a-z]?)(\d*)/);
+            if (!m) { return { err: 'The formula has “' + s.slice(k, k + 3) + '” where an element should be. Elements start with a capital, as in Cl or Na.' }; }
+            var sym = m[1], n2 = m[2] ? +m[2] : 1;
+            if (!(sym in EL)) { return { err: 'There is no element “' + sym + '”. Check the capitals: a second letter is small, as in Cl.' }; }
+            add(stack[stack.length - 1], sym, n2); k += m[0].length;
+        }
+        if (stack.length !== 1) { return { err: 'A bracket in “' + s + '” does not match.' }; }
+        return stack[0];
+    }
+
+    $('inEx').innerHTML = '<option value="">Choose…</option>' + EX.map(function (e, i) { return '<option value="' + i + '">' + esc(e[0]) + ' · ' + esc(e[1]) + '</option>'; }).join('');
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); } }
+    U.bind(S, changed, after);
+    $('inFm').value = S.fm; $('inFr').value = S.fr;
+    $('inFm').addEventListener('input', function () { S.fm = this.value; $('inEx').value = ''; showRows(); changed(); });
+    $('inFr').addEventListener('input', function () { S.fr = this.value; $('inEx').value = ''; changed(); });
+    $('inEx').addEventListener('change', function () {
+        var e = EX[+this.value]; if (this.value === '' || !e) { return; }
+        S.fm = e[1]; S.fr = e[2]; S.frac = e[3]; $('inFm').value = S.fm; $('inFr').value = S.fr; U.fill(S); showRows(); changed();
+    });
+    function list() { return S.fm.split('+').map(function (x) { return x.trim(); }).filter(function (x) { return x; }); }
+    function showRows() { var many = list().length > 1; $('frRow').hidden = !many; $('fkRow').hidden = !many; }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#molar-mass-calculator'; }
+    C.shareButtons(shareLink);
+
+    function work() {
+        var fs = list(), parts = [], i;
+        if (!fs.length) { return { err: 'Give a formula, such as H2O or N2+O2.' }; }
+        if (fs.length > 20) { return { err: 'Give at most twenty formulas.' }; }
+        for (i = 0; i < fs.length; i++) { var r = parse(fs[i]); if (r.err) { return { err: (fs.length > 1 ? 'Formula ' + (i + 1) + ': ' : '') + r.err }; } r.f = fs[i]; r.kappa = H.kappaFromAtoms(r.n); r.x = 1; parts.push(r); }
+        if (fs.length > 1) {
+            var xs = S.fr.split(/[,;\s]+/).filter(function (x) { return x; }).map(Number);
+            if (xs.length !== fs.length || xs.some(function (x) { return !(x >= 0) || !isFinite(x); })) { return { err: 'Give one share, zero or more, for each of the ' + fs.length + ' formulas, in the same order, apart by commas.' }; }
+            xs.forEach(function (x, j) { parts[j].x = x; });
+        }
+        var mx = H.mixture(parts, fs.length > 1 ? S.frac : 'mass');
+        if (!mx) { return { err: 'The shares add up to nothing.' }; }
+        var sy = 0; parts.forEach(function (p, j) { p.w = mx.w[j]; p.yy = p.w / p.M; sy += p.yy; });
+        parts.forEach(function (p) { p.y = p.yy / sy; });
+        /* atoms of each element in one mean molecule, the mole shares weighting each component */
+        var el = {}; parts.forEach(function (p) { Object.keys(p.el).forEach(function (k) { el[k] = (el[k] || 0) + p.y * p.el[k]; }); });
+        var syms = Object.keys(el).filter(function (k) { return el[k] > 0; }).sort(function (a, b) { return ORDER[a] - ORDER[b]; });
+        var atoms = syms.reduce(function (a, k) { return a + el[k]; }, 0);
+        var rows = syms.map(function (k) { var e = EL[k], mk = el[k] * e.A; return { sym: k, name: e.name, A: e.A, n: el[k], mk: mk, wm: mk / mx.M, wa: el[k] / atoms }; });
+        rows.sort(function (a, b) { return b.wm - a.wm; });
+        return { M: mx.M, R: mx.R, cp: mx.cp, cv: mx.cv, kappa: mx.kappa, parts: parts, els: rows, atoms: atoms, many: fs.length > 1, name: fs.join(' + ') };
+    }
+    function blank(msg) {
+        X = null;
+        $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the inputs';
+        $('placeName').textContent = 'Molar mass'; $('placeSub').textContent = '';
+        $('facts').innerHTML = ''; $('elFig').innerHTML = ''; $('note').textContent = msg; $('fmMsg').textContent = msg;
+        $('inFm').classList.add('is-invalid');
+        ['elTable', 'cmpTable', 'resTable'].forEach(function (id) { $(id).innerHTML = ''; }); $('cmpWrap').hidden = true;
+        $('barPlace').textContent = 'Molar mass'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
+    }
+    function render() {
+        var g = work();
+        if (g.err) { blank(g.err); return; }
+        X = g; $('fmMsg').textContent = ''; $('inFm').classList.remove('is-invalid');
+        var Tk = S.T + 273.15, rho = S.p * g.M / (R0 * Tk), Vm = R0 * Tk / S.p, n = S.m / g.M;
+        var vmU = C.unit('m3') + '/' + C.unit('kmol'), vm = C.fromSI('m3', Vm) / C.fromSI('kmol', 1);
+        var cond = sig(C.fromSI('temp', S.T), 4) + NB + C.unit('temp') + ' and ' + show('pa', S.p, 5);
+        $('status').className = 'badge text-bg-success'; $('status').textContent = g.many ? 'Mixture of ' + g.parts.length : g.els.length === 1 ? 'Element' : 'Compound';
+        $('placeName').textContent = 'M ' + sig(g.M, 6) + NB + C.unit('molm');
+        $('placeSub').textContent = g.name.length > 60 ? g.name.slice(0, 57) + '…' : g.name;
+        var F = [['Molar mass', sig(g.M, 6) + NB + C.unit('molm'), 'The same number in g/mol'],
+            ['Gas constant R', show('cp', g.R, 5), 'R0 ÷ M'],
+            ['Ratio of specific heats', 'κ ' + sig(g.kappa, 4), 'An estimate from the atoms'],
+            ['Density as a gas', show('dens', rho, 4), 'At ' + cond],
+            ['Amount in ' + show('mass', S.m, 4), show('kmol', n, 4), sig(n * NA, 4) + ' molecules'],
+            [g.many ? 'Atoms in a mean molecule' : 'Atoms in a molecule', cnt(g.atoms), g.els.length + ' element' + (g.els.length > 1 ? 's' : '')]];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var top = g.els[0];
+        $('note').textContent = (g.many ? 'The mixture' : g.name) + ' has a molar mass of ' + sig(g.M, 6) + ' ' + C.unit('molm') + '. ' + top.name + ' makes up ' + pct(top.wm, 3) + ' of it by mass'
+            + (g.els.length > 1 ? ' and ' + pct(top.wa, 3) + ' of its atoms' : '') + '. As an ideal gas at ' + cond + ' it weighs ' + show('dens', rho, 4) + '.';
+        $('elTable').innerHTML = '<thead><tr><th>Element</th><th>Atomic mass</th><th>' + (g.many ? 'Atoms in a mean molecule' : 'Atoms in a molecule') + '</th><th>Mass in one ' + C.unit('kmol') + '</th><th>Share by mass</th><th>Share of atoms</th></tr></thead><tbody>'
+            + g.els.map(function (r) {
+                return '<tr><td>' + esc(r.name) + ' (' + esc(r.sym) + ')</td><td class="calc-num">' + esc(sig(r.A, 6)) + '</td><td class="calc-num">' + esc(cnt(r.n)) + '</td><td class="calc-num">' + esc(sig(r.mk, 6)) + NB + esc(C.unit('molm').split('/')[0]) + '</td><td class="calc-num">' + esc(pct(r.wm, 4)) + '</td><td class="calc-num">' + esc(pct(r.wa, 4)) + '</td></tr>';
+            }).join('') + '<tr class="fw-semibold"><td>Sum</td><td></td><td class="calc-num">' + esc(cnt(g.atoms)) + '</td><td class="calc-num">' + esc(sig(g.M, 6)) + NB + esc(C.unit('molm').split('/')[0]) + '</td><td class="calc-num">100 %</td><td class="calc-num">100 %</td></tr></tbody>';
+        $('cmpWrap').hidden = !g.many;
+        $('cmpTable').innerHTML = g.many ? '<thead><tr><th>Component</th><th>Molar mass</th><th>Atoms in a molecule</th><th>Share by mass</th><th>Share by volume (moles)</th><th>κ estimate</th></tr></thead><tbody>'
+            + g.parts.map(function (p) {
+                return '<tr><td>' + esc(p.f) + '</td><td class="calc-num">' + esc(sig(p.M, 6)) + NB + esc(C.unit('molm')) + '</td><td class="calc-num">' + esc(cnt(p.n)) + '</td><td class="calc-num">' + esc(pct(p.w, 4)) + '</td><td class="calc-num">' + esc(pct(p.y, 4)) + '</td><td class="calc-num">' + esc(sig(p.kappa, 4)) + '</td></tr>';
+            }).join('') + '</tbody>' : '';
+        var rows = [];
+        function rw(a, b, c) { rows.push([a, b, c || '']); }
+        rw('Molar mass, M', sig(g.M, 7) + NB + C.unit('molm'), g.many ? 'Of the mixture' : 'Sum of the atomic masses');
+        rw('Specific gas constant, R = R0 ÷ M', show('cp', g.R, 5), 'R0 = 8314.46 J/(kmol·K)');
+        rw('Specific heats cp and cv, estimated', show('cp', g.cp, 4) + ', ' + show('cp', g.cv, 4), 'As an ideal gas near room temperature');
+        rw('Ratio of specific heats, κ', sig(g.kappa, 4), g.many ? 'From the mass-weighted cp and cv' : g.atoms <= 1 ? 'One atom a molecule' : g.atoms === 2 ? 'Two atoms a molecule' : 'Three or more atoms a molecule');
+        rw('Density as an ideal gas', show('dens', rho, 5), 'At ' + cond);
+        rw('Volume of one ' + C.unit('kmol') + ' as an ideal gas', sig(vm, 5) + NB + vmU, 'At ' + cond);
+        rw('Amount in ' + show('mass', S.m, 4), show('kmol', n, 5), sig(n * 1000, 5) + ' mol');
+        rw('Molecules in ' + show('mass', S.m, 4), sig(n * NA, 5), 'Avogadro constant 6.022 × 10²³ per mol');
+        rw('Mass of one molecule', show('mass', g.M / NA, 5), 'M ÷ Avogadro constant');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Molar mass'; $('barValue').textContent = 'M ' + sig(g.M, 6) + ' ' + C.unit('molm') + ' · R ' + show('cp', g.R, 4) + ' · ρ ' + show('dens', rho, 4);
+        $('calcBar').hidden = false;
+        figure();
+    }
+    /* each element's share by mass and of the atoms, as two bars a row */
+    function figure() {
+        if (!X) { return; }
+        var box = $('elFig'), W = Math.max(280, Math.min(900, box.clientWidth || 700)), rows = X.els, rh = 34, top = 30, Hh = top + rows.length * rh + 6;
+        var nameW = 0; rows.forEach(function (r) { nameW = Math.max(nameW, (r.name.length + r.sym.length + 3) * 6.2); });
+        var L = Math.min(Math.max(70, nameW + 10), W * 0.42), R = 62, bw = W - L - R;
+        var mx = 0; rows.forEach(function (r) { mx = Math.max(mx, r.wm, r.wa); }); mx = Math.min(1, Math.ceil(mx * 10 + 1e-9) / 10) || 1;
+        var f = function (x) { return (Math.round(x * 10) / 10).toString(); }, s = '';
+        s += '<text x="' + f(L) + '" y="12" class="pl-ctitle">Share of each element</text>';
+        s += '<rect x="' + f(L) + '" y="19" width="10" height="7" class="mm-barM"></rect><text x="' + f(L + 14) + '" y="26" class="pl-ctxt">By mass</text>';
+        s += '<rect x="' + f(L + 72) + '" y="19" width="10" height="7" class="mm-barA"></rect><text x="' + f(L + 86) + '" y="26" class="pl-ctxt">Of the atoms</text>';
+        s += '<line x1="' + f(L) + '" y1="' + f(top) + '" x2="' + f(L) + '" y2="' + f(Hh - 4) + '" class="mm-axis"></line>';
+        rows.forEach(function (r, i) {
+            var y = top + i * rh + 6, wm = bw * r.wm / mx, wa = bw * r.wa / mx;
+            s += '<text x="' + f(L - 6) + '" y="' + f(y + 15) + '" text-anchor="end" class="pl-ctxt mm-name">' + esc(r.sym) + ' ' + esc(r.name) + '</text>';
+            s += '<rect x="' + f(L) + '" y="' + f(y + 2) + '" width="' + f(Math.max(0.8, wm)) + '" height="10" class="mm-barM"><title>' + esc(r.name + ': ' + pct(r.wm, 4) + ' by mass') + '</title></rect>';
+            s += '<rect x="' + f(L) + '" y="' + f(y + 14) + '" width="' + f(Math.max(0.8, wa)) + '" height="10" class="mm-barA"><title>' + esc(r.name + ': ' + pct(r.wa, 4) + ' of the atoms') + '</title></rect>';
+            s += '<text x="' + f(L + wm + 4) + '" y="' + f(y + 11) + '" class="pl-ctxt mm-val">' + esc(pct(r.wm, 3)) + '</text>';
+            s += '<text x="' + f(L + wa + 4) + '" y="' + f(y + 23) + '" class="pl-ctxt mm-val">' + esc(pct(r.wa, 3)) + '</text>';
+        });
+        box.innerHTML = '<svg class="mm-fig" viewBox="0 0 ' + W + ' ' + Hh + '" width="100%" style="max-width:' + W + 'px" role="img" aria-label="Share of each element by mass and of the atoms">' + s + '</svg>';
+    }
+    U.fill(S); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; figure(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

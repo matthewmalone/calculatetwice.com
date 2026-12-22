@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Hammer Calculator – Calculate Twice</title>
+    <meta name="description" content="Valve closure surge: wave speed in an elastic pipe, reflection time, Joukowsky and Michaud pressure rise and pipe wall stress.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/water-hammer.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Water Hammer Calculator – Calculate Twice">
+    <meta property="og:description" content="Valve closure surge: wave speed in an elastic pipe, reflection time, Joukowsky and Michaud pressure rise and pipe wall stress.">
+    <meta property="og:url" content="https://www.calculatetwice.com/water-hammer.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Water Hammer Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Valve closure surge: wave speed in an elastic pipe, reflection time, Joukowsky and Michaud pressure rise and pipe wall stress.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/water-hammer.html#app", "name": "Water Hammer", "url": "https://www.calculatetwice.com/water-hammer.html", "description": "Valve closure surge: wave speed in an elastic pipe, reflection time, Joukowsky and Michaud pressure rise and pipe wall stress.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Water Hammer", "item": "https://www.calculatetwice.com/water-hammer.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#water-hammer">Water Hammer</a>
+        <a href="#liquid">Liquid</a>
+        <a href="#pipe">Pipe and Valve</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="water-hammer">
+        <h1 class="mb-3">Water Hammer</h1>
+        <p>Work out the pressure surge when a valve at the end of a pipe closes and stops the flow: the speed of the pressure wave in the liquid and the pipe wall, the time it takes to run to the tank and back, the surge for a sudden or a gradual closure, and the stresses it adds to the pipe wall.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The water hammer calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Water hammer</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#pipe" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="pipeFig"></figure>
+                <figure class="mb-0" id="tcFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="liquid">
+        <h2 class="border-top pt-4 mt-5">Liquid</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inFl">Liquid</label>
+            <select class="form-select" id="inFl" data-k="fl" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="tRow">
+            <label for="inT">Temperature<span class="calc-hint">Sets the density and viscosity</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" data-k="T" data-kind="temp" data-min="-30" data-max="150" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow1">
+            <label for="inRho">Density, and kinematic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inRho" data-k="rho" data-kind="dens" data-min="1" data-max="30000" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens">kg/m³</span></div><div class="input-group"><input type="number" class="form-control" id="inNu" data-k="nu" data-kind="nu" data-min="1e-9" data-max="1" step="any" inputmode="decimal" aria-label="Kinematic viscosity"><span class="input-group-text" data-unit="nu">mm²/s</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="ownRow2">
+            <label for="inK">Bulk modulus<span class="calc-hint">How hard the liquid is to squeeze. Water about 2.2 GPa</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inK" data-k="K" data-kind="gpa" data-min="1e6" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa">GPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inG">Acceleration of gravity<span class="calc-hint">9.807 m/s² standard</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inG" data-k="g" data-kind="accel" data-min="0.1" data-max="100" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="accel">m/s²</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The liquid</span>
+            <span class="small" id="liqOut"></span>
+        </div>
+    </section>
+
+
+    <section id="pipe">
+        <h2 class="border-top pt-4 mt-5">Pipe and Valve</h2>
+        <div class="calc-row">
+            <label for="inMat">Pipe material</label>
+            <select class="form-select" id="inMat" data-k="mat" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="eRow">
+            <label for="inE">Modulus of elasticity of the pipe E, and its Poisson's ratio ν</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inE" data-k="E" data-kind="gpa" data-min="1e6" data-max="1e13" step="any" inputmode="decimal" aria-label="Modulus of elasticity, E"><span class="input-group-text" data-unit="gpa">GPa</span></div><div class="input-group"><input type="number" class="form-control" id="inPr" data-k="pr" data-min="0" data-max="0.5" step="any" inputmode="decimal" aria-label="Poisson's ratio, ν"></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inD">Bore of the pipe d, and its wall thickness t</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inD" data-k="d" data-kind="mmd" data-min="1e-5" data-max="100" step="any" inputmode="decimal" aria-label="Bore, d"><span class="input-group-text" data-unit="mmd">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inT2" data-k="t" data-kind="mmd" data-min="1e-6" data-max="10" step="any" inputmode="decimal" aria-label="Wall thickness, t"><span class="input-group-text" data-unit="mmd">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inL">Length of the pipe from the tank to the valve, L</label>
+            <div class="input-group"><input type="number" class="form-control" id="inL" data-k="L" data-kind="m" data-min="1e-3" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inV1">Speed of the flow before and after closing, v1 and v2<span class="calc-hint">v2 zero for a valve that shuts fully</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inV1" data-k="v1" data-kind="vel" data-min="-1000" data-max="1000" step="any" inputmode="decimal" aria-label="Speed before, v1"><span class="input-group-text" data-unit="vel">m/s</span></div><div class="input-group"><input type="number" class="form-control" id="inV2" data-k="v2" data-kind="vel" data-min="-1000" data-max="1000" step="any" inputmode="decimal" aria-label="Speed after, v2"><span class="input-group-text" data-unit="vel">m/s</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inTc">Closing time of the valve, tc</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTc" data-k="tc" data-min="0" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text">s</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inP0">Pressure in the pipe before closing, gauge<span class="calc-hint">Added to the surge for the stresses in the wall</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP0" data-k="p0" data-kind="pa" data-min="-1e5" data-max="1e10" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa">kPa</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>When the valve closes, the liquid next to it stops and its pressure rises. The rise runs back up the pipe as a wave at the speed of sound in the liquid, slowed by the stretch of the pipe wall: a = √(K ÷ ρ) ÷ √(1 + (K ÷ E) (d ÷ t) c), with c = 2 (t ÷ d)(1 + ν) + d ÷ (d + t) for a wall free to stretch along its length. For a thin wall c is close to 1.</li>
+            <li>The wave reaches the tank and comes back as a fall in pressure after the reflection time 2 L ÷ a. A valve that shuts within that time meets the full surge of Joukowsky, Δp = ρ a Δv.</li>
+            <li>A valve that shuts more slowly lets the relief arrive while it is still closing, and the surge falls to about Δp = 2 ρ L Δv ÷ tc (Michaud), the same whatever the wave speed.</li>
+            <li>The surge, added to the pressure before closing, stretches the wall: σ = p d ÷ (2 t) around the pipe and p d ÷ (4 t) along it.</li>
+            <li>The surge is worked out for a single pipe and a single closure. A long or branched line needs a transient analysis. The way a real valve closes can change the answer a good deal.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The formulas of Joukowsky and Michaud, and the wave speed in an elastic pipe as Wylie and Streeter give it. Elastic moduli and Poisson's ratios of pipe materials from the engineering handbooks.</li>
+            <li>Densities and bulk moduli of common liquids from the engineering handbooks, with the change of water's bulk modulus with temperature.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Wave</h3>
+<dl class="eq-list">
+<dt>Speed of sound in the liquid</dt><dd><span class="eq"><var>a</var><sub>0</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>K</var></span><span><var>ρ</var></span></span></span></span></span><span class="eq-note">Water&#x27;s <span class="eq"><var>K</var></span> from a table by temperature</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var><sub>0</sub></span></th><td>Speed of sound in the liquid</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Bulk modulus of the liquid</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr></tbody></table></dd>
+<dt>Wall factor (Lamé, free to stretch)</dt><dd><span class="eq"><var>c</var> = <span class="eq-fr"><span>2<var>t</var></span><span><var>d</var></span></span>(1 + <var>ν</var><sub>p</sub>) + <span class="eq-fr"><span><var>d</var></span><span><var>d</var> + <var>t</var></span></span></span><span class="eq-note">Tends to 1 for a thin wall</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Wall factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>p</sub></span></th><td>Poisson&#x27;s ratio of the pipe</td><td>–</td></tr></tbody></table></dd>
+<dt>Speed of the wave in the pipe</dt><dd><span class="eq"><var>a</var> = <span class="eq-fr"><span><var>a</var><sub>0</sub></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 + <span class="eq-fr"><span><var>K</var> <var>d</var> <var>c</var></span><span><var>E</var> <var>t</var></span></span></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Speed of the wave in the pipe</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>0</sub></span></th><td>Speed of sound in the liquid</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Bulk modulus of the liquid</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Wall factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus of the pipe</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>m</td></tr></tbody></table></dd>
+<dt>Reflection time</dt><dd><span class="eq"><var>T</var><sub>r</sub> = <span class="eq-fr"><span>2<var>L</var></span><span><var>a</var></span></span></span><span class="eq-note">And <span class="eq">2<var>L</var>/<var>a</var><sub>0</sub></span> if the pipe were rigid</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Reflection time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Speed of the wave in the pipe</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>0</sub></span></th><td>Speed of sound in the liquid</td><td>m/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Surge</h3>
+<dl class="eq-list">
+<dt>Change of speed</dt><dd><span class="eq">Δ<var>v</var> = <var>v</var><sub>1</sub> − <var>v</var><sub>2</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>v</var></span></th><td>Change of speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>1</sub></span></th><td>Speed before the valve moves</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>2</sub></span></th><td>Speed after</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Full surge (Joukowsky)</dt><dd><span class="eq">Δ<var>p</var><sub>J</sub> = <var>ρ</var> <var>a</var> Δ<var>v</var></span><span class="eq-note">When the valve closes within <span class="eq"><var>T</var><sub>r</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var><sub>J</sub></span></th><td>Full surge, Joukowsky</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Speed of the wave in the pipe</td><td>m/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>v</var></span></th><td>Change of speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Reflection time</td><td>s</td></tr></tbody></table></dd>
+<dt>Surge for a slower closing</dt><dd><span class="eq">Δ<var>p</var> = <span class="eq-fr"><span>2<var>ρ</var> <var>L</var> Δ<var>v</var></span><span><var>t</var><sub>c</sub></span></span></span><span class="eq-note">When <span class="eq"><var>t</var><sub>c</sub></span> &gt; <span class="eq"><var>T</var><sub>r</sub></span>. If the pipe were rigid, the same with <span class="eq"><var>a</var><sub>0</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Surge for this closing time</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq">Δ<var>v</var></span></th><td>Change of speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>c</sub></span></th><td>Closing time of the valve</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Reflection time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>0</sub></span></th><td>Speed of sound in the liquid</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Pressure at the valve</dt><dd><span class="eq"><var>p</var> = <var>p</var><sub>0</sub> + Δ<var>p</var></span><span class="eq-note">Also shown as a height of liquid, <span class="eq">Δ<var>p</var>/(<var>ρ</var> <var>g</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the valve</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>0</sub></span></th><td>Pressure in the pipe before</td><td>Pa</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Surge for this closing time</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665 unless you change it</td><td>m/s²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Wall and Energy</h3>
+<dl class="eq-list">
+<dt>Stresses in a thin wall</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>h</sub> = <span class="eq-fr"><span><var>p</var> <var>d</var></span><span>2<var>t</var></span></span></span><span class="eq-one"><var>σ</var><sub>l</sub> = <span class="eq-fr"><span><var>p</var> <var>d</var></span><span>4<var>t</var></span></span></span></span><span class="eq-note">When <span class="eq"><var>t</var>/<var>d</var></span> ≤ 0.1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>h</sub></span></th><td>Hoop stress</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the valve</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>l</sub></span></th><td>Stress along the pipe</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Stresses in a thick wall (Lamé, closed ends)</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>h</sub> = <var>p</var><span class="eq-fr"><span><var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> + <var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span><span><var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> − <var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span></span></span><span class="eq-one"><var>σ</var><sub>l</sub> = <var>p</var><span class="eq-fr"><span><var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span><span><var>r</var><span class="eq-ss"><sup>2</sup><sub>o</sub></span> − <var>r</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span></span></span></span><span class="eq-note">At the bore</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>h</sub></span></th><td>Hoop stress</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the valve</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>o</sub></span></th><td>Outside radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>i</sub></span></th><td>Bore radius</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>l</sub></span></th><td>Stress along the pipe</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Energy</dt><dd><span class="eq"><span class="eq-one"><var>E</var><sub>k</sub> = <span class="eq-fr"><span><var>m</var>(<var>v</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span> − <var>v</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span>)</span><span>2</span></span></span><span class="eq-one"><var>E</var><sub>w</sub> = <span class="eq-fr"><span><var>m</var> Δ<var>v</var><sup>2</sup></span><span>2</span></span></span><span class="eq-one"><var>m</var> = <var>ρ</var><span class="eq-fr"><span>π <var>d</var><sup>2</sup></span><span>4</span></span> <var>L</var></span></span><span class="eq-note">Taken from the liquid, and stored by the full surge</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var><sub>k</sub></span></th><td>Kinetic energy taken from the liquid</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of liquid in the pipe</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>1</sub></span></th><td>Speed before the valve moves</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>2</sub></span></th><td>Speed after</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>w</sub></span></th><td>Energy stored by the surge</td><td>J</td></tr><tr><th scope="row"><span class="eq">Δ<var>v</var></span></th><td>Change of speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the pipe</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Liquid</h3>
+<dl class="eq-list">
+<dt>Density of the liquid</dt><dd><span class="eq"><var>ρ</var> = <span class="eq-fr"><span><var>ρ</var><sub>20</sub></span><span>1 + 10<sup>−3</sup> <var>β</var><sub>v</sub>(<var>T</var> − 20)</span></span></span><span class="eq-note">Water <span class="eq"><var>ρ</var> = 1000 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>, seawater <span class="eq"><var>ρ</var> = 1026.985 − 0.0178|<var>T</var> − 4|<sup>1.7</sup></span>. Or your own values.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>20</sub></span></th><td>Density at 20 °C</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>v</sub></span></th><td>Volume expansion of the liquid</td><td>10⁻³/K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr></tbody></table></dd>
+<dt>Viscosity of the liquid</dt><dd><span class="eq"><span class="eq-one"><var>μ</var> = <var>μ</var><sub>20</sub> <span class="eq-fn">e</span><sup><var>b</var>(293/(<var>T</var> + 273) − 1)</sup></span><span class="eq-one"><var>ν</var> = <span class="eq-fr"><span><var>μ</var></span><span><var>ρ</var></span></span></span></span><span class="eq-note">Water, seawater and glycerine from a table by the temperature. The engine oils by <span class="eq"><span class="eq-fn">log</span> <span class="eq-fn">log</span>(<var>ν</var> + 0.7) = <var>A</var><sub>v</sub> − <var>B</var><sub>v</sub> <span class="eq-fn">log</span>(<var>T</var> + 273.15)</span>, with ν in mm²/s and <span class="eq"><var>A</var><sub>v</sub></span> and <span class="eq"><var>B</var><sub>v</sub></span> from the viscosity at 40 and 100 °C (ASTM D341). Or your own value.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Dynamic viscosity</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>20</sub></span></th><td>Dynamic viscosity at 20 °C</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Exponent of the fall of viscosity with temperature</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the liquid</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>m²/s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>v</sub></span></th><td>Constant of the viscosity line of an oil</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>B</var><sub>v</sub></span></th><td>Slope of the viscosity line of an oil</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same pipe and valve. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pipe-with-nozzle.html">Pipe With Nozzle</a><span class="text-body-secondary">The steady flow before the valve closes.</span></li>
+            <li><a href="thick-walled-cylinder.html">Thick-Walled Cylinder</a><span class="text-body-secondary">Stresses in a thick pipe under pressure.</span></li>
+            <li><a href="thin-cylinder.html">Thin Cylinder</a><span class="text-body-secondary">Stresses in a thin pipe or vessel.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#water-hammer" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-engine.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="fluid-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Water Hammer. The calculation is in fluid-engine.js (m, Pa, s), the form handling in fluid-ui.js, the drawing in fluid-draw.js,
+   the chart in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, F = window.FLUID, U = window.FUI, DR = window.FLDRAW, CH = window.BALLDRAW;
+    if (!C || !F || !U || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.hammer.v1', NB = ' ';
+    var DEF = { u: 'si', fl: 0, T: 20, rho: 1000, nu: 1e-6, K: 2.2e9, g: 9.80665, mat: 1, E: 60e9, pr: 0.3, d: 0.5, t: 0.02, L: 1000, v1: 2.3, v2: 0, tc: 2, p0: 0 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    U.fluidOptions($('inFl'));
+    $('inMat').innerHTML = F.PIPEMAT.map(function (m, i) { return '<option value="' + i + '">' + esc(m[0] + ', E ' + m[1] + ' GPa, ν ' + m[2]) + '</option>'; }).join('') + '<option value="-1">Your own modulus and Poisson\'s ratio</option>';
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    function sig(x, n) { if (!isFinite(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function prs(v) { return Math.abs(v) >= 1e6 ? show('mpa', v, 4) : show('pa', v, 4); }
+    function str(v) { return show('stress', v / 1e6, 4); }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); } showRows(); }
+    U.bind(S, changed, after);
+    function showRows() { $('tRow').hidden = S.fl < 0; $('ownRow1').hidden = S.fl >= 0; $('ownRow2').hidden = S.fl >= 0; $('eRow').hidden = S.mat >= 0; }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#water-hammer'; }
+    C.shareButtons(shareLink);
+    function eNow() { return S.mat >= 0 ? F.PIPEMAT[S.mat][1] * 1e9 : S.E; }
+    function prNow() { return S.mat >= 0 ? F.PIPEMAT[S.mat][2] : S.pr; }
+    function solve(L, over) { return F.hammer(Object.assign({ E: eNow(), nu: prNow(), d: S.d, t: S.t, L: S.L, v1: S.v1, v2: S.v2, tc: S.tc, K: L.K, rho: L.rho, p0: S.p0 }, over || {})); }
+    function render() {
+        var L = U.liquid(S), r = solve(L); X = { r: r, L: L };
+        $('liqOut').textContent = 'Density ' + show('dens', L.rho, 4) + ' · bulk modulus ' + show('gpa', L.K, 3) + ' · speed of sound ' + show('vel', L.a, 4);
+        $('status').textContent = r.sudden ? 'Sudden closure' : 'Gradual closure'; $('status').className = 'badge ' + (r.sudden ? 'text-bg-danger' : 'text-bg-warning');
+        $('placeName').textContent = 'Δp ' + prs(r.dp); $('placeSub').textContent = 'Ø' + show('mmd', S.d, 4) + ' × ' + show('mmd', S.t, 3) + ' pipe, ' + show('m', S.L, 4) + ' · ' + U.liquidName(S);
+        var Fct = [['Pressure surge, Δp', prs(r.dp), r.sudden ? 'Joukowsky, ρ a Δv' : 'Michaud, 2 ρ L Δv ÷ tc', null], ['Speed of the wave, a', show('vel', r.a, 4), 'In a rigid pipe ' + show('vel', r.a0, 4), null],
+            ['Reflection time, 2 L ÷ a', sig(r.T, 3) + NB + 's', 'Closing time ' + sig(S.tc, 3) + ' s', null], ['Pressure in the pipe', prs(r.p), 'Before closing ' + prs(S.p0), null],
+            ['Hoop stress in the wall', str(r.sc), r.thin ? 'p d ÷ (2 t)' : 'At the bore, Lamé', null], ['Stress along the pipe', str(r.sl), r.thin ? 'p d ÷ (4 t)' : 'Closed ends, Lamé', null]];
+        $('facts').innerHTML = Fct.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = (r.sudden ? 'The valve shuts within the reflection time of ' + sig(r.T, 3) + ' s, so it meets the full surge. ' : 'The valve shuts more slowly than the reflection time of ' + sig(r.T, 3) + ' s, which lowers the surge to ' + sig(r.dp / r.dpJ * 100, 3) + ' % of the full one. ')
+            + 'Closing over ' + sig(2 * S.L / r.a * 5, 3) + ' s or more, five reflection times, keeps the surge to a fifth of the full one or less.';
+        var rows = [];
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Change of speed, Δv', show('vel', r.dv, 4), '');
+        rw('Wall thickness ÷ bore', sig(S.t / S.d, 3), r.thin ? 'Thin wall' : 'Thick wall');
+        rw('Speed of the wave in the pipe, and in the liquid alone', show('vel', r.a, 4) + ', ' + show('vel', r.a0, 4), 'Modulus of the pipe ' + show('gpa', eNow(), 3) + ', Poisson\'s ratio ' + sig(prNow(), 3));
+        rw('Reflection time, in the pipe and if it were rigid', sig(r.T, 4) + ' s, ' + sig(r.T0, 4) + ' s', '');
+        rw('Full surge, Joukowsky, ρ a Δv', prs(r.dpJ), 'For a closure within ' + sig(r.T, 3) + ' s');
+        rw('Surge for this closing time', prs(r.dp), r.sudden ? 'Sudden' : 'Gradual, 2 ρ L Δv ÷ tc');
+        rw('Surge if the pipe were rigid', prs(r.dpRigid), '');
+        rw('Surge as a height of liquid', show('m', r.dp / (L.rho * S.g), 4), '');
+        rw('Pressure in the pipe at the valve', prs(r.p), 'The surge plus the pressure before');
+        rw('Hoop and longitudinal stress', str(r.sc) + ', ' + str(r.sl), r.thin ? 'Thin wall, p d ÷ 2t and p d ÷ 4t' : 'Thick wall, at the bore by Lamé');
+        rw('Kinetic energy taken from the liquid', show('energy', r.Ek, 4), '½ m (v1² − v2²)'); rw('Energy stored by the surge', show('energy', r.Ew, 4), '½ m Δv², in the liquid and the wall');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Water hammer'; $('barValue').textContent = 'Δp ' + prs(r.dp) + ' · a ' + show('vel', r.a, 4) + ' · 2L/a ' + sig(r.T, 3) + ' s';
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function figures() {
+        var box = $('pipeFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, r = X.r, L = X.L;
+        $('pipeFig').innerHTML = DR.hammer({ W: Math.min(Wf, 480), H: 180, t: { a: 'a ' + show('vel', r.a, 4), dp: 'Δp ' + prs(r.dp), L: 'L ' + show('m', S.L, 4), pipe: 'Bore d ' + show('mmd', S.d, 4) + ', wall t ' + show('mmd', S.t, 3) } })
+            + '';
+        var tb = Math.max(S.tc * 2, r.T * 6), pts = [], k;
+        for (k = 0; k <= 80; k++) { var tc = tb * k / 80, o = solve(L, { tc: tc }); pts.push([tc, C.fromSI('mpa', o.dp)]); }
+        $('tcFig').innerHTML = CH.chart({ W: Math.min(Wf, 520), H: 250, series: [{ pts: pts, cls: 'pl-curve' }], name: 'Surge against the closing time', unit: C.unit('mpa'), xName: 'Closing time (s)', xmin: 0, xmax: tb,
+            dots: [[S.tc, C.fromSI('mpa', r.dp), 'This valve: ' + prs(r.dp)]] }) + '';
+    }
+    U.fill(S); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

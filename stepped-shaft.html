@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stepped Shaft Calculator – Calculate Twice</title>
+    <meta name="description" content="Stepped shaft on two bearings: reactions, bending moment, deflection, slope, twist, notch stresses, static and fatigue safety factors, critical speed.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/stepped-shaft.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Stepped Shaft Calculator – Calculate Twice">
+    <meta property="og:description" content="Stepped shaft on two bearings: reactions, bending moment, deflection, slope, twist, notch stresses, static and fatigue safety factors, critical speed.">
+    <meta property="og:url" content="https://www.calculatetwice.com/stepped-shaft.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Stepped Shaft Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Stepped shaft on two bearings: reactions, bending moment, deflection, slope, twist, notch stresses, static and fatigue safety factors, critical speed.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/stepped-shaft.html#app", "name": "Stepped Shaft", "url": "https://www.calculatetwice.com/stepped-shaft.html", "description": "Stepped shaft on two bearings: reactions, bending moment, deflection, slope, twist, notch stresses, static and fatigue safety factors, critical speed.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Stepped Shaft", "item": "https://www.calculatetwice.com/stepped-shaft.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#shaft">Stepped Shaft</a>
+        <a href="#geometry">Shape and Bearings</a>
+        <a href="#raisers">Stress Raisers</a>
+        <a href="#loads">Loads</a>
+        <a href="#masses">Rotating Discs</a>
+        <a href="#material">Materials</a>
+        <a href="#fatigue">Loading and Fatigue</a>
+        <a href="#prelim">First Size</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#along">Along the Shaft</a>
+        <a href="#points">At the Steps and Raisers</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="shaft">
+        <h1 class="mb-3">Stepped Shaft</h1>
+        <p>Check a stepped shaft on two bearings. Give its sections, the bearings, the forces, moments and torques on it, any rotating discs, and its material, and see the bearing reactions, the bending moment, deflection and twist along it, the stress at every point with the stress raisers of fillets, holes, grooves, keyways, splines and press fits, the static and fatigue safety factor, and the critical speed.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The shaft calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Stepped Shaft</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#geometry" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="wd-fig sh-fig" id="shaftFig"></div>
+            <ul class="sm-legend small text-body-secondary mt-1" id="legend">
+                <li><span class="sm-sw wd-sw-part"></span>Shaft</li>
+                <li><span class="sm-ln wd-ln-load"></span>Loads</li>
+                <li><span class="sm-ln sh-ln-raiser"></span>Stress raisers</li>
+                <li><span class="sm-ln pl-ln-defl"></span>Deflected shape</li>
+            </ul>
+            <p class="mb-0 mt-2" id="shaftNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="geometry">
+        <h2 class="border-top pt-4 mt-5">Shape and Bearings</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <p class="small text-body-secondary mb-2">Sections from the left end, up to 20. Leave the right-hand diameters blank for a plain cylinder, and the bore blank for a solid shaft. R is the fillet at the right end of the section.</p>
+        <div id="secRows"></div>
+        <div class="calc-row d-print-none">
+            <span></span>
+            <div class="calc-btns">
+                <button type="button" class="btn btn-outline-primary" id="addSec">Add a section</button>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inR1">Left bearing, x<span class="calc-hint">From the left end of the shaft, to the middle of the bearing</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inR1" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inR2">Right bearing, x</label>
+            <div class="input-group"><input type="number" class="form-control" id="inR2" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="fixLabel">Axial load taken by<span class="calc-hint">The fixed bearing. The other floats</span></span>
+            <div class="btn-group" role="group" aria-labelledby="fixLabel">
+                <input type="radio" class="btn-check" name="fix" id="fixL" autocomplete="off"><label class="btn btn-outline-secondary" for="fixL">Left bearing</label>
+                <input type="radio" class="btn-check" name="fix" id="fixR" autocomplete="off"><label class="btn btn-outline-secondary" for="fixR">Right bearing</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selSurf">Surface finish<span class="calc-hint">Rougher surfaces lower the fatigue strength, more so for strong steels</span></label>
+            <select class="form-select" id="selSurf"></select>
+        </div>
+    </section>
+
+    <section id="raisers">
+        <h2 class="border-top pt-4 mt-5">Stress Raisers</h2>
+        <p class="small text-body-secondary mb-2">The fillets between sections are counted from their radii. Add cross holes, grooves, keyways, splines, press fits and threads here: up to 2 holes, 3 grooves and 5 of the others.</p>
+        <div id="raiserRows"></div>
+        <div class="calc-row d-print-none">
+            <label for="selAddRaiser">Add a stress raiser</label>
+            <div class="input-group">
+                <select class="form-select" id="selAddRaiser"></select>
+                <button type="button" class="btn btn-outline-primary" id="addRaiser">Add</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="loads">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <p class="small text-body-secondary mb-2">Each load acts at x from the left end. A radial force or bending moment at 0° acts in the XZ plane, the plane of the drawing. 90° turns it into the XY plane. A spread load runs from x over the length b. Gravity acts at 180°.</p>
+        <div id="loadRows"></div>
+        <div class="calc-row d-print-none">
+            <span></span>
+            <div><button type="button" class="btn btn-outline-primary w-100" id="addLoad">Add a load</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Running speed<span class="calc-hint">To check against the critical speed</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="deadLabel">Weight of the shaft<span class="calc-hint">For a horizontal shaft its own weight bends it</span></span>
+            <div class="btn-group" role="group" aria-labelledby="deadLabel">
+                <input type="radio" class="btn-check" name="dead" id="deadOn" autocomplete="off"><label class="btn btn-outline-secondary" for="deadOn">Include</label>
+                <input type="radio" class="btn-check" name="dead" id="deadOff" autocomplete="off"><label class="btn btn-outline-secondary" for="deadOff">Leave out</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="masses">
+        <h2 class="border-top pt-4 mt-5">Rotating Discs</h2>
+        <p class="small text-body-secondary mb-2">Gears, pulleys and couplings fixed to the shaft, for the critical speed. x is the left face of the disc.</p>
+        <div id="massRows"></div>
+        <div class="calc-row d-print-none">
+            <span></span>
+            <div><button type="button" class="btn btn-outline-primary w-100" id="addMass">Add a disc</button></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="mwLabel">Weight of the discs<span class="calc-hint">Leave it out for a vertical shaft</span></span>
+            <div class="btn-group" role="group" aria-labelledby="mwLabel">
+                <input type="radio" class="btn-check" name="mw" id="mwOn" autocomplete="off"><label class="btn btn-outline-secondary" for="mwOn">Loads the shaft</label>
+                <input type="radio" class="btn-check" name="mw" id="mwOff" autocomplete="off"><label class="btn btn-outline-secondary" for="mwOff">Leave out</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selK">Arrangement<span class="calc-hint">Sets the factor on the critical speed</span></label>
+            <select class="form-select" id="selK">
+                <option value="1">Shaft turning in its bearings, disc overhung (K 0.9)</option>
+                <option value="2">Shaft turning in its bearings, disc between them (K 1.0)</option>
+                <option value="3">Shaft standing still, only the discs turn (K 1.3)</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="kmLabel">Arrangement factor on the bending modes<span class="calc-hint" id="kmHint"></span></span>
+            <div class="btn-group" role="group" aria-labelledby="kmLabel">
+                <input type="radio" class="btn-check" name="km" id="kmOn" autocomplete="off"><label class="btn btn-outline-secondary" for="kmOn">Apply K</label>
+                <input type="radio" class="btn-check" name="km" id="kmOff" autocomplete="off"><label class="btn btn-outline-secondary" for="kmOff">Leave off</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Materials</h2>
+        <div class="calc-row">
+            <label for="selGroup">Material<span class="calc-hint" id="groupHint">Sets the stiffness, density and the share of Rm for each strength</span></label>
+            <select class="form-select" id="selGroup"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inRm">Ultimate tensile strength, Rm<span class="calc-hint" id="rmHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inRm" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="mvLabel">Other strengths<span class="calc-hint">Typical values follow from Rm and the material. Shown under Results</span></span>
+            <div class="btn-group" role="group" aria-labelledby="mvLabel">
+                <input type="radio" class="btn-check" name="mv" id="mvAuto" autocomplete="off"><label class="btn btn-outline-secondary" for="mvAuto">Typical</label>
+                <input type="radio" class="btn-check" name="mv" id="mvOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="mvOwn">Your own</label>
+            </div>
+        </div>
+        <div id="matRows"></div>
+    </section>
+
+    <section id="fatigue">
+        <h2 class="border-top pt-4 mt-5">Loading and Fatigue</h2>
+        <p class="small text-body-secondary mb-2">How each kind of load varies: static, repeated from zero to the most, or reversed from the most one way to the most the other. The peak factor covers starting and shock loads above the nominal.</p>
+        <div id="ltRows"></div>
+        <div class="calc-row">
+            <span class="calc-label" id="a0Label">Stress ratio factor, α0<span class="calc-hint" id="a0Hint">Weights torsion against bending in the equivalent stress</span></span>
+            <div class="btn-group" role="group" aria-labelledby="a0Label">
+                <input type="radio" class="btn-check" name="a0" id="a0Auto" autocomplete="off"><label class="btn btn-outline-secondary" for="a0Auto">From the loads</label>
+                <input type="radio" class="btn-check" name="a0" id="a0Own" autocomplete="off"><label class="btn btn-outline-secondary" for="a0Own">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inA0">α0</label>
+            <input type="number" class="form-control" id="inA0" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="fatCountLabel">Fatigue check counts<span class="calc-hint">Leave these in for a shaft under changing load</span></span>
+            <div class="calc-btns" role="group" aria-labelledby="fatCountLabel">
+                <input type="checkbox" class="btn-check" id="fSurf" autocomplete="off"><label class="btn btn-outline-secondary" for="fSurf">Surface</label>
+                <input type="checkbox" class="btn-check" id="fSize" autocomplete="off"><label class="btn btn-outline-secondary" for="fSize">Size</label>
+                <input type="checkbox" class="btn-check" id="fConc" autocomplete="off"><label class="btn btn-outline-secondary" for="fConc">Stress raisers</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inQs">Notch sensitivity, q<span class="calc-hint" id="qHint">The value for this material</span></label>
+            <input type="number" class="form-control" id="inQs" min="0" max="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inSfS">Safety factor required, static<span class="calc-hint">1.2 to 2.2 for ductile steels, 2 to 3.5 for forgings, castings and brittle materials</span></label>
+            <input type="number" class="form-control" id="inSfS" min="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inSfD">Safety factor required, fatigue<span class="calc-hint">1.3 to 1.5 for well known loads and materials, 1.5 to 1.8 usually, 1.8 to 2.5 for rough estimates</span></label>
+            <input type="number" class="form-control" id="inSfD" min="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="selYl">Deflection limit<span class="calc-hint">Between the bearings, as a share of their span</span></label>
+            <select class="form-select" id="selYl">
+                <option value="0.0003">0.0003 × span, general machinery</option>
+                <option value="0.00025">0.00025 × span</option>
+                <option value="0.0002">0.0002 × span, machine tools</option>
+            </select>
+        </div>
+    </section>
+
+    <section id="prelim">
+        <h2 class="border-top pt-4 mt-5">First Size</h2>
+        <p class="small text-body-secondary mb-2">A first guess at the smallest diameter from the power and speed alone, to start the design from.</p>
+        <div class="calc-row">
+            <label for="inPP">Power</label>
+            <div class="input-group"><input type="number" class="form-control" id="inPP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inPN">Speed</label>
+            <div class="input-group"><input type="number" class="form-control" id="inPN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selPL">Duty</label>
+            <select class="form-select" id="selPL">
+                <option value="1">Torsion only, steady: couplings</option>
+                <option value="2">Torsion and bending, steady: gears, sprockets, pulleys</option>
+                <option value="3">Torsion and bending, repeated: piston machines</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="selPM">Steel</label>
+            <select class="form-select" id="selPM">
+                <option value="1">Common structural steel (Rm about 500 MPa)</option>
+                <option value="2">Structural steel with higher strength (about 850 MPa)</option>
+                <option value="3">High-strength steel (about 1200 MPa)</option>
+            </select>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="preTable"></table>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="along">
+        <h2 class="border-top pt-4 mt-5">Along the Shaft</h2>
+        <p class="small text-body-secondary">Every value along the shaft. Where a value acts in two planes, the XZ plane (the plane of the drawing) is on the left, the XY plane in the middle and the two combined on the right, all on one scale. The dashed lines mark the bearings, R1 and R2.</p>
+        <div id="charts" class="sh-charts"></div>
+    </section>
+
+    <section id="points">
+        <h2 class="border-top pt-4 mt-5">At the Steps and Raisers</h2>
+        <p class="small text-body-secondary" id="pointNote">The values where the stress is highest: at each step in diameter, each stress raiser and each load. Total stresses, from both planes.</p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table pl-along" id="pointTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The shaft is cut into at least 5,000 slices, with more where loads, bearings or steps lie close together. Each slice has its area, second moment of area and section moduli for bending and torsion, from its outside and bore diameters, cones included. A groove cuts the section down to its root. A cross hole, keyway or spline takes a share off.</li>
+            <li>Loads are split into the XZ plane (0°) and the XY plane (90°). In each plane the reactions come from the balance of forces and moments about the bearings, and the shear force and bending moment at every slice from the loads beyond it. Slope and deflection are found by stepping along the shaft with the bending moment over E I, then turned and moved so the shaft passes through both bearings. The two planes add as vectors.</li>
+            <li>Torque runs from where it enters to where it leaves, and the twist adds up as T ÷ (G Ip) along the shaft. The axial force is carried to the fixed bearing.</li>
+            <li>Static safety factor: the bending, axial, shear and torsion stresses, each raised by its peak factor and divided by its yield strength, combine as 1 ÷ √((sb + sg)² + (st + ss)²).</li>
+            <li>Fatigue safety factor: each stress is split into a mean and an alternating part by how it varies. The alternating part is raised by the stress raisers, size and surface, the mean part weighted by the material's sensitivity to mean stress, and the sum divided by the fully reversed fatigue limit (the repeated limits shown with the material are for reference). The parts combine as for static safety factor.</li>
+            <li>Stress raisers use notch factors α from the shape, turned into fatigue factors β = 1 + q(α − 1) with the notch sensitivity q of the material. Keyways, splines, press fits and threads use tabled factors for the strength of the steel. Where two raisers overlap their factors multiply.</li>
+            <li>Critical speed: the first three bending modes of the shaft, from beam elements along it with the section of each part, the mass of the shaft and of each disc at its centre, and rigid bearings. Each mode is found by halving on the count of natural speeds below a trial speed, so none is missed. The running speed must stay below 0.8 of every mode, or pass quickly through it to above 1.25 of it. Bearing stiffness, damping and the gyroscopic effect of the discs are left out. Rayleigh's estimates are shown beside them, nc = 946 √(|Σ m y| ÷ Σ m y²) with y the signed deflection in mm under the weights: A from the discs alone, B with the shaft's own mass, C from the largest deflection alone, 946 ÷ √y. Rayleigh's static shape runs high where a disc overhangs.</li>
+            <li>Arrangement factor K: Rayleigh's estimates are always multiplied by K. The bending modes are multiplied by K only if you choose. The safer choice is the one that puts the running speed nearer a bending mode, because the check then has less margin to pass. Below the first mode the lower critical speed is the safer one, so applying K is safer with K 0.9 and leaving it off is safer with K 1.3. Above a mode the higher figure for that mode is the safer one, so the reverse holds. With K 1.0 both give the same result. The note under the choice says which is safer for the shaft entered.</li>
+            <li>Torque: carried from the loads to the left of each section. The torques on the shaft must add to zero. Any remainder fails the check and is taken at the right end.</li>
+            <li>A first size comes from d = 365 ∛(P ÷ (n τ)), with the allowed shear τ for the duty and the steel.</li>
+            <li>The shaft is treated as a beam on two short bearings, with each load at a point or spread over a length. Bearing clearance, the stiffness of the housings and the hub stiffening the shaft are left out. The notch factors are close estimates. For a highly loaded shaft, confirm the worst points with a full DIN 743 check or a test.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Method: the usual machine design methods for shafts, with notch, size and surface factors in the manner of DIN 743, and fatigue limits as shares of the tensile strength for each group of materials.</li>
+            <li>Notch factors for fillets, grooves and cross holes from Peterson's stress concentration formulas. Fatigue notch factors for keyways, splines, press fits and threads by tensile strength.</li>
+            <li>Material values are typical for each group. Use the figures from the material's data sheet for final work.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, forces in N, moments in N mm in the equations (the page shows N m), stresses in MPa. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Sections</h3>
+<dl class="eq-list">
+<dt>Slices</dt><dd><span class="eq-say">The shaft is cut into thin slices, enough that every step, load, bearing and stress raiser has one between it and the next</span></dd>
+<dt>Section of a slice</dt><dd><span class="eq"><span class="eq-one"><var>A</var> = <span class="eq-fr"><span>π(<var>D</var><sup>2</sup> − <var>d</var><sup>2</sup>)</span><span>4</span></span></span><span class="eq-one"><var>I</var> = <span class="eq-fr"><span>π(<var>D</var><sup>4</sup> − <var>d</var><sup>4</sup>)</span><span>64</span></span></span><span class="eq-one"><var>Z</var> = <span class="eq-fr"><span>2<var>I</var></span><span><var>D</var></span></span></span><span class="eq-one"><var>I</var><sub>p</sub> = 2<var>I</var></span><span class="eq-one"><var>Z</var><sub>p</sub> = <span class="eq-fr"><span>2<var>I</var><sub>p</sub></span><span><var>D</var></span></span></span></span><span class="eq-note">At a groove its root, at a keyway, spline or cross hole times the share the table leaves</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the slice</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore, or diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Section modulus in bending</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>p</sub></span></th><td>Polar second moment</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>p</sub></span></th><td>Section modulus in torsion</td><td>mm³</td></tr></tbody></table></dd>
+<dt>Mass</dt><dd><span class="eq"><var>m</var> = Σ <var>A</var> Δ<var>x</var> <var>ρ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the slice</td><td>mm²</td></tr><tr><th scope="row"><span class="eq">Δ<var>x</var></span></th><td>Length of a slice</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/mm³</td></tr></tbody></table></dd>
+<dt>First estimate</dt><dd><span class="eq"><var>d</var> = 365<span class="eq-rt eq-cube"><span class="visually-hidden">cube root of </span><span class="eq-ix" aria-hidden="true">3</span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>P</var></span><span><var>n</var> <var>τ</var></span></span></span></span></span><span class="eq-note"><span class="eq"><var>τ</var></span> by the load and the class</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore, or diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Allowed shear for the estimate</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Loads</h3>
+<dl class="eq-list">
+<dt>Bearing forces</dt><dd><span class="eq"><span class="eq-one"><var>R</var><sub>2</sub> = <span class="eq-fr"><span><var>M</var><sub>Σ</sub> − Σ <var>F</var>(<var>x</var> − <var>a</var><sub>1</sub>)</span><span><var>a</var><sub>2</sub> − <var>a</var><sub>1</sub></span></span></span><span class="eq-one"><var>R</var><sub>1</sub> = −(Σ <var>F</var> + <var>R</var><sub>2</sub>)</span></span><span class="eq-note">In each plane, with the point and spread loads, the weight of discs spread over their width, and the point moments</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Force at the second bearing</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>Σ</sub></span></th><td>Sum of the point moments</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Position along the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>1</sub></span></th><td>First bearing</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>2</sub></span></th><td>Second bearing</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1</sub></span></th><td>Force at the first bearing</td><td>N</td></tr></tbody></table></dd>
+<dt>Shear and moment</dt><dd><span class="eq"><span class="eq-one"><var>V</var>(<var>x</var>) = −Σ<sub>right</sub><var>F</var></span><span class="eq-one"><var>M</var>(<var>x</var>) = Σ<sub>right</sub><var>F</var>(<var>a</var> − <var>x</var>) − Σ<sub>right</sub><var>M</var><sub>p</sub></span></span><span class="eq-note">From the loads to the right, in each plane, then added as vectors</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Position along the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Bending moment</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Position of a load</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>p</sub></span></th><td>Point moment</td><td>N mm</td></tr></tbody></table></dd>
+<dt>Slope and deflection</dt><dd><span class="eq"><span class="eq-one"><var>θ</var> = ∫<span class="eq-fr"><span><var>M</var></span><span><var>E</var> <var>I</var></span></span><span class="eq-fn">d</span><var>x</var></span><span class="eq-one"><var>y</var> = ∫<var>θ</var><span class="eq-fn">d</span><var>x</var></span></span><span class="eq-note">By the trapezoid rule, set to nought at the bearings</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Slope</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Bending moment</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Position along the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Deflection</td><td>mm</td></tr></tbody></table></dd>
+<dt>Torque and twist</dt><dd><span class="eq"><var>φ</var> = ∫<span class="eq-fr"><span><var>T</var></span><span><var>G</var> <var>I</var><sub>p</sub></span></span><span class="eq-fn">d</span><var>x</var></span><span class="eq-note">The torques of the loads to the left, the axial forces held by the fixed bearing</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Twist</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Shear modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>p</sub></span></th><td>Polar second moment</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Position along the shaft</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Stresses</h3>
+<dl class="eq-list">
+<dt>Components</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>b</sub> = <span class="eq-fr"><span><var>M</var></span><span><var>Z</var></span></span></span><span class="eq-one"><var>τ</var><sub>s</sub> = <span class="eq-fr"><span><var>V</var></span><span><var>A</var></span></span></span><span class="eq-one"><var>σ</var><sub>n</sub> = <span class="eq-fr"><span><var>N</var></span><span><var>A</var></span></span></span><span class="eq-one"><var>τ</var><sub>t</sub> = <span class="eq-fr"><span><var>T</var></span><span><var>Z</var><sub>p</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>b</sub></span></th><td>Bending stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Bending moment</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Section modulus in bending</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>s</sub></span></th><td>Shear stress from the shear force</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the slice</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>n</sub></span></th><td>Axial stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Axial force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>t</sub></span></th><td>Torsional stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>p</sub></span></th><td>Section modulus in torsion</td><td>mm³</td></tr></tbody></table></dd>
+<dt>Equivalent stress</dt><dd><span class="eq"><var>σ</var><sub>eq</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(|<var>σ</var><sub>n</sub>| + <var>σ</var><sub>b</sub>)<sup>2</sup> + 3(<var>α</var><sub>0</sub>(|<var>τ</var><sub>t</sub>| + <var>τ</var><sub>s</sub>))<sup>2</sup></span></span></span><span class="eq-note"><span class="eq"><var>α</var><sub>0</sub></span> the factor for the kind of loading</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>eq</sub></span></th><td>Equivalent stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>n</sub></span></th><td>Axial stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>b</sub></span></th><td>Bending stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>0</sub></span></th><td>Factor of the kind of loading</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>t</sub></span></th><td>Torsional stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>s</sub></span></th><td>Shear stress from the shear force</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Static safety</dt><dd><span class="eq"><span class="eq-one"><var>S</var><sub>s</sub> = <span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>n</var><sub>B</sub> + <var>n</var><sub>C</sub>)<sup>2</sup> + (<var>n</var><sub>T</sub> + <var>n</var><sub>S</sub>)<sup>2</sup></span></span></span></span></span><span class="eq-one"><var>n</var><sub>B</sub> = <span class="eq-fr"><span><var>k</var><sub>peak</sub><var>σ</var><sub>b</sub></span><span><var>σ</var><sub>yb</sub></span></span></span></span><span class="eq-note">And alike for tension, shear and torsion against their yield strengths, <span class="eq"><var>k</var><sub>peak</sub></span> the peak load factor</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>s</sub></span></th><td>Static safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>B</sub></span></th><td>Use in bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>C</sub></span></th><td>Use in tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>T</sub></span></th><td>Use in torsion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>S</sub></span></th><td>Use in shear</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>peak</sub></span></th><td>Peak load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>b</sub></span></th><td>Bending stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>yb</sub></span></th><td>Yield strength in bending</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Fatigue</h3>
+<dl class="eq-list">
+<dt>Mean and amplitude</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>m</sub> = <span class="eq-fr"><span><var>σ</var>(1 + <var>κ</var>)</span><span>2</span></span></span><span class="eq-one"><var>σ</var><sub>a</sub> = <span class="eq-fr"><span><var>σ</var>(1 − <var>κ</var>)</span><span>2</span></span></span></span><span class="eq-note"><span class="eq"><var>κ</var></span> = 1 steady, 0 repeated, −1 reversed</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>A stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Kind of cycle</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Stress amplitude</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Each component</dt><dd><span class="eq"><var>n</var> = <span class="eq-fr"><span><var>β</var><sub>k</sub> <var>σ</var><sub>a</sub> + <var>ψ</var> <var>σ</var><sub>m</sub></span><span><var>σ</var><sub>C</sub></span></span></span><span class="eq-note"><span class="eq"><var>β</var><sub>k</sub></span> the notch factor over the surface and size factors, <span class="eq"><var>ψ</var></span> the sensitivity to the mean, <span class="eq"><var>σ</var><sub>C</sub></span> the fully reversed fatigue limit</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>k</sub></span></th><td>Notch factor over the surface and size factors</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Stress amplitude</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Sensitivity to the mean stress</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>C</sub></span></th><td>Fully reversed fatigue limit</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Fatigue safety</dt><dd><span class="eq"><var>S</var><sub>f</sub> = <span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>n</var><sub>B</sub> + <var>n</var><sub>C</sub>)<sup>2</sup> + (<var>n</var><sub>T</sub> + <var>n</var><sub>S</sub>)<sup>2</sup></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>f</sub></span></th><td>Fatigue safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>B</sub></span></th><td>Use in bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>C</sub></span></th><td>Use in tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>T</sub></span></th><td>Use in torsion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>S</sub></span></th><td>Use in shear</td><td>–</td></tr></tbody></table></dd>
+<dt>Notch factor</dt><dd><span class="eq"><var>β</var> = 1 + (<var>α</var> − 1)<var>q</var></span><span class="eq-note"><span class="eq"><var>q</var></span> the notch sensitivity by the strength and material group, or given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Fatigue notch factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Shape factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Notch sensitivity</td><td>–</td></tr></tbody></table></dd>
+<dt>Shape factor at a step</dt><dd><span class="eq"><var>α</var> = 1 + <span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>A</var><sub>n</sub><span class="eq-fr"><span><var>r</var></span><span><var>t</var></span></span> + 2<var>B</var><sub>n</sub><span class="eq-fr"><span><var>r</var></span><span><var>d</var></span></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + <span class="eq-fr"><span>2<var>r</var></span><span><var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> + <var>C</var><sub>n</sub><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>r</var></span><span><var>t</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi"><var>z</var></sup></span><span class="eq-fr"><span><var>d</var></span><span><var>D</var></span></span></span></span></span></span></span><span class="eq-note"><span class="eq"><var>t</var> = (<var>D</var> − <var>d</var>)/2</span>, <span class="eq"><var>A</var><sub>n</sub></span>, <span class="eq"><var>B</var><sub>n</sub></span>, <span class="eq"><var>C</var><sub>n</sub></span>, <span class="eq"><var>z</var></span> by tension, bending or torsion. A groove alike without the last term. A cross hole by its diameter ratio. Keyways, splines, press fits and threads from tables by <span class="eq"><var>R</var><sub>m</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Shape factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>n</sub></span></th><td>Constant of the shape factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Fillet radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Depth of the step</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>B</var><sub>n</sub></span></th><td>Constant of the shape factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore, or diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>n</sub></span></th><td>Constant of the shape factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Exponent of the shape factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Critical Speed</h3>
+<dl class="eq-list">
+<dt>Rayleigh</dt><dd><span class="eq"><var>n</var><sub>c</sub> = 946<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>|Σ <var>m</var> <var>y</var>|</span><span>Σ <var>m</var> <var>y</var><sup>2</sup></span></span></span></span></span><span class="eq-note"><span class="eq"><var>y</var></span> in mm under the weights, from the discs alone or with the shaft. From the largest deflection <span class="eq">946/<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>y</var><sub>max</sub></span></span></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>c</sub></span></th><td>Critical speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Deflection</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>y</var><sub>max</sub></span></th><td>Largest deflection under the weights</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bending modes</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">det</span>(<var>K</var> − <var>λ</var><var>M</var>) = 0</span><span class="eq-one"><var>n</var> = <span class="eq-fr"><span>30</span><span>π</span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span><span class="eq-note">Beam elements along the shaft with its consistent mass and the discs at their centres, rigid bearings. Each root found by halving on the count of negative pivots, so none is skipped.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Arrangement factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Eigenvalue</td><td>1/s²</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Bending moment</td><td>N mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Arrangement factor</dt><dd><span class="eq"><var>n</var><sub>c,K</sub> = <var>K</var> <var>n</var><sub>c</sub></span><span class="eq-note">Always on the Rayleigh speeds. On the bending modes when chosen.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>c,K</sub></span></th><td>Critical speed with the factor</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Arrangement factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>c</sub></span></th><td>Critical speed</td><td>rpm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same shaft and loads. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="radial-pin.html">Radial Pin</a><span class="text-body-secondary">A pin through a shaft and its hub, carrying torque.</span></li>
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">Preload, tightening torque and checks for yield, slip and fatigue of a preloaded bolted joint.</span></li>
+            <li><a href="roller-chain-drive.html">Roller Chain Drive</a><span class="text-body-secondary">Check a roller chain drive: power rating, safety factors, chain length and sprocket sizes.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#shaft" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="shaft.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Shaft. The calculation is in shaft.js (worked here in SI: mm, N, N·m, MPa) and the
+   drawings in shaft.js; this script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.SHAFT, DR = window.SHAFTDRAW;
+    if (!C || !E || !DR) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, show = C.show, KEY = 'ct.shaft.v3';
+    var RAISERS = { hole: 'Cross hole', neck: 'Groove', 2: 'Keyway, end mill', 3: 'Keyway, disc cutter', 4: 'Straight-sided splines', 5: 'Involute splines',
+        6: 'Press fit A', 7: 'Press fit B', 8: 'Press fit C', 9: 'Thread', 1: 'Your own factors' };
+    var RAISER_ORDER = ['hole', 'neck', 2, 3, 4, 5, 6, 7, 8, 9, 1];
+    var SURF = ['Polished (Ra 0.1)', 'Fine ground (Ra 0.2)', 'Ground (Ra 0.8)', 'Turned (Ra 1.6)', 'Rough machined (Ra 3.2)', 'As rolled or forged (Ra 25)', 'With mill scale', 'Corroded'];
+    var LT = ['Static', 'Repeated', 'Reversed'];
+    /* the charts: title, kind of value, the value in each result row, and whether it has the two planes (xz, xy) and
+       their combination (all) */
+    var GRAPHS = [null,
+        ['Deflection', 'len', 'y', true], ['Slope', 'deg', 'slope', true], ['Bending moment', 'moment', 'M', true], ['Shear force', 'force', 'V', true],
+        ['Bending stress', 'stress', 'sb', true], ['Shear stress', 'stress', 'ss', true], ['Torque', 'moment', 'T'], ['Torsion stress', 'stress', 'sT'],
+        ['Twist', 'deg', 'twist'], ['Axial force', 'force', 'N'], ['Axial stress', 'stress', 'sN'], ['Equivalent stress', 'stress', 'sEq'],
+        ['Static safety factor', 'sf', 'sfStatic'], ['Fatigue safety factor', 'sf', 'sfFatigue']];
+    var DEF = { u: 'si',
+        secs: [[60, 50, null, 0, null, 1.5], [140, 65, null, 0, null, 2], [70, 50, null, 0, null, 1.5], [80, 40, null, 0, null, 1]],
+        R1: 30, R2: 235, fix: 1, surf: 3,
+        raisers: [{ k: 2, X: 100, b: 50 }],
+        loads: [{ X: 125, F: 8000, Fa: 0, Fx: 0, Mt: 350, Mb: 0, Ma: 0, Q: 0, b: 0, Qa: 0 }, { X: 310, F: 0, Fa: 0, Fx: 0, Mt: -350, Mb: 0, Ma: 0, Q: 0, b: 0, Qa: 0 }],
+        n: 300, dead: true, masses: [{ X: 100, D: 200, d: 65, b: 50, rho: 7850, m: 0 }], mw: true, K: 2, km: true,
+        group: 2, Rm: 595, mo: false, mat: null,
+        lt: { B: 3, S: 3, T: 2, C: 1 }, pk: { B: 1.7, S: 1.7, T: 1.7, C: 1.7 }, a0a: true, a0: 0.85,
+        fl: { surf: true, size: true, conc: true }, q: 0, sfS: 1.5, sfD: 1.5, yl: 0.00025,
+        pre: { P: 11, n: 300, l: 2, m: 2 } };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        if (!Array.isArray(s.secs) || !s.secs.length || s.secs.length > 20) { s.secs = JSON.parse(JSON.stringify(DEF.secs)); }
+        s.secs = s.secs.map(function (r) {
+            r = Array.isArray(r) ? r : [];
+            return [inR(r[0], 0.001, 1e6, 10), inR(r[1], 0.001, 1e5, 20), fin(r[2]) && r[2] > 0 ? r[2] : null, inR(r[3], 0, 1e5, 0), fin(r[4]) && r[4] >= 0 ? r[4] : null, inR(r[5], 0, 1e4, 0)];
+        });
+        s.R1 = inR(s.R1, 0, 1e6, DEF.R1); s.R2 = inR(s.R2, 0, 1e6, DEF.R2); s.fix = s.fix === 2 ? 2 : 1; s.surf = inR(s.surf, 1, 8, 3) | 0;
+        s.raisers = (Array.isArray(s.raisers) ? s.raisers : []).filter(function (r) { return r && RAISERS[r.k] !== undefined; }).slice(0, 10).map(function (r) {
+            return { k: r.k === 'hole' || r.k === 'neck' ? r.k : r.k | 0, X: inR(r.X, 0, 1e6, 0), d: inR(r.d, 0, 1e5, 0), r: inR(r.r, 0, 1e4, 0), b: inR(r.b, 0, 1e6, 0),
+                c: inR(r.c, 1, 5, 1), bb: inR(r.bb, 1, 5, 1), bt: inR(r.bt, 1, 5, 1) };
+        });
+        var LK = ['X', 'F', 'Fa', 'Fx', 'Mt', 'Mb', 'Ma', 'Q', 'b', 'Qa'];
+        s.loads = (Array.isArray(s.loads) ? s.loads : []).slice(0, 10).map(function (l) { var o = {}; LK.forEach(function (k) { o[k] = inR(l && l[k], -1e12, 1e12, 0); }); o.b = Math.max(0, o.b); return o; });
+        s.masses = (Array.isArray(s.masses) ? s.masses : []).slice(0, 5).map(function (m) {
+            m = m || {};
+            return { X: inR(m.X, 0, 1e6, 0), D: inR(m.D, 0, 1e6, 100), d: inR(m.d, 0, 1e6, 0), b: inR(m.b, 0, 1e6, 20), rho: inR(m.rho, 1, 1e5, 7850), m: inR(m.m, 0, 1e9, 0) };
+        });
+        s.n = inR(s.n, 0, 1e6, DEF.n); s.dead = s.dead !== false; s.mw = s.mw !== false; s.K = inR(s.K, 1, 3, 2) | 0; s.km = s.km !== false;
+        s.group = inR(s.group, 1, 5, 2) | 0; s.Rm = inR(s.Rm, 50, 3000, DEF.Rm); s.mo = s.mo === true;
+        var base = E.material(s.group, s.Rm, 'si'), m0 = s.mat && typeof s.mat === 'object' ? s.mat : {};
+        s.mat = {};
+        Object.keys(base).forEach(function (k) { s.mat[k] = inR(m0[k], 0.001, 1e7, base[k]); });
+        ['lt', 'pk'].forEach(function (g) { var o = s[g] && typeof s[g] === 'object' ? s[g] : {}; s[g] = {}; ['B', 'S', 'T', 'C'].forEach(function (k) { s[g][k] = g === 'lt' ? inR(o[k], 1, 3, DEF.lt[k]) | 0 : inR(o[k], 0.1, 10, DEF.pk[k]); }); });
+        s.a0a = s.a0a !== false; s.a0 = inR(s.a0, 0, 3, 0.85);
+        var fl = s.fl && typeof s.fl === 'object' ? s.fl : {}; s.fl = { surf: fl.surf !== false, size: fl.size !== false, conc: fl.conc !== false };
+        s.q = inR(s.q, 0, 1, 0); s.sfS = inR(s.sfS, 1, 20, 1.5); s.sfD = inR(s.sfD, 1, 20, 1.5); s.yl = [0.0003, 0.00025, 0.0002].indexOf(s.yl) >= 0 ? s.yl : 0.00025;
+        var p = s.pre && typeof s.pre === 'object' ? s.pre : {}; s.pre = { P: inR(p.P, 0.001, 1e5, DEF.pre.P), n: inR(p.n, 0.1, 1e6, DEF.pre.n), l: inR(p.l, 1, 3, 2) | 0, m: inR(p.m, 1, 3, 2) | 0 };
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    /* ── Geometry and the engine's inputs ── */
+    function secs() {
+        var start = 0;
+        return S.secs.map(function (r) {
+            var o = { S: start, L: r[0], Da: r[1], Db: r[2] === null ? r[1] : r[2], da: r[3], db: r[4] === null ? r[3] : r[4], R: r[5] };
+            start += r[0]; return o;
+        });
+    }
+    function total() { return S.secs.reduce(function (a, r) { return a + r[0]; }, 0); }
+    function dAt(x) {
+        var list = secs(), s = list[list.length - 1];
+        for (var i = 0; i < list.length; i++) { if (x <= list[i].S + list[i].L + 1e-9) { s = list[i]; break; } }
+        return s.Da + (s.Db - s.Da) * Math.max(0, Math.min(1, (x - s.S) / s.L));
+    }
+    function boreAt(x) {
+        var list = secs(), s = list[list.length - 1];
+        for (var i = 0; i < list.length; i++) { if (x <= list[i].S + list[i].L + 1e-9) { s = list[i]; break; } }
+        return (s.da || 0) + ((s.db || 0) - (s.da || 0)) * Math.max(0, Math.min(1, (x - s.S) / s.L));
+    }
+    function matNow() { return S.mo ? S.mat : E.material(S.group, S.Rm, 'si'); }
+    function alfa0() { return S.a0a ? E.TABLES.alfa0[S.lt.T - 1][S.lt.B - 1] : S.a0; }
+    function engineState() {
+        var R = S.raisers;
+        return { u: 'si', secs: secs(), R1: S.R1, R2: S.R2, fixed: S.fix, surface: S.surf, group: S.group, mat: matNow(), q: S.q,
+            holes: R.filter(function (r) { return r.k === 'hole'; }).slice(0, 2).map(function (r) { return { X: r.X, d: r.d }; }),
+            necks: R.filter(function (r) { return r.k === 'neck'; }).slice(0, 3).map(function (r) { return { X: r.X, d: r.d, r: r.r }; }),
+            notches: R.filter(function (r) { return typeof r.k === 'number'; }).slice(0, 5).map(function (r) { return { type: r.k, X: r.X, b: r.b, bc: r.c, bb: r.bb, bt: r.bt }; }),
+            loads: S.loads, masses: S.masses.map(function (m) { return { X: m.X, D: m.D, d: m.d, b: m.b, rho: m.rho, m: m.m, auto: !(m.m > 0) }; }),
+            massWeight: S.mw, dead: S.dead, maxLoad: S.pk, ltype: S.lt, alfa0: alfa0(), flags: S.fl, K: [0.9, 1, 1.3][S.K - 1], Kmodes: S.km, safetyMax: 20 };
+    }
+    function geomError() {
+        var L = total(), i, r;
+        for (i = 0; i < S.secs.length; i++) {
+            r = S.secs[i];
+            var Db = r[2] === null ? r[1] : r[2], db = r[4] === null ? r[3] : r[4];
+            if (!(r[3] < r[1]) || !(db < Db)) { return ['sd' + i, 'The bore of section ' + (i + 1) + ' must be smaller than its outside.']; }
+        }
+        if (!(S.R1 < S.R2)) { return ['inR2', 'The right bearing must be to the right of the left one.']; }
+        if (!(S.R2 <= L)) { return ['inR2', 'The bearings must be on the shaft, within ' + lenTxt(L) + '.']; }
+        for (i = 0; i < S.loads.length; i++) { if (!(S.loads[i].X >= 0 && S.loads[i].X <= L)) { return ['lX' + i, 'Load ' + (i + 1) + ' must be on the shaft, within ' + lenTxt(L) + '.']; } }
+        for (i = 0; i < S.masses.length; i++) { if (!(S.masses[i].X >= 0 && S.masses[i].X + S.masses[i].b <= L + 1e-9)) { return ['mX' + i, 'Disc ' + (i + 1) + ' must sit on the shaft.']; } if (!(S.masses[i].d < S.masses[i].D)) { return ['md' + i, 'The bore of disc ' + (i + 1) + ' must be smaller than its outside.']; } }
+        for (i = 0; i < S.raisers.length; i++) {
+            r = S.raisers[i];
+            if (!(r.X > 0 && r.X < L)) { return ['rX' + i, 'Each stress raiser must be on the shaft, past its left end.']; }
+            if (r.k === 'neck' && !(r.d > 0 && r.d < dAt(r.X))) { return ['rd' + i, 'The root of a groove must be smaller than the shaft there.']; }
+            if (r.k === 'neck' && !(r.d > boreAt(r.X))) { return ['rd' + i, 'The root of a groove must be larger than the bore there, or it cuts through the wall.']; }
+            if (r.k === 'hole' && !(r.d > 0 && r.d < dAt(r.X))) { return ['rd' + i, 'A cross hole must be smaller than the shaft there.']; }
+            if (typeof r.k === 'number' && !(r.b > 0)) { return ['rb' + i, 'Give each keyway, spline, press fit or thread a length.']; }
+        }
+        return null;
+    }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function lenBare(v) { return trim(C.fromSI('len', v), imp() ? 4 : 2); }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); if (a < 1e-12) { return '0 ' + C.unit('len'); } return num(x, imp() ? (a < 0.01 ? 5 : a < 1 ? 4 : a < 10 ? 3 : 2) : (a < 0.01 ? 4 : a < 1 ? 3 : a < 10 ? 2 : a < 100 ? 1 : 0)) + ' ' + C.unit('len'); }
+    function stTxt(v) { var x = C.fromSI('stress', v), a = Math.abs(x); return num(x, imp() ? (a < 1 ? 3 : a < 10 ? 2 : 1) : (a < 10 ? 2 : a < 100 ? 1 : 0)) + ' ' + C.unit('stress'); }
+    /* 10,000 and over in kN, kN·m, kip or kip·ft */
+    function big(x, u) { if (Math.abs(x) < 1e4) { return [x, u]; } return [x / 1000, u === 'lbf' ? 'kip' : u === 'lbf·ft' ? 'kip·ft' : 'k' + u]; }
+    function fTxt(v) { var x = C.fromSI('force', v); if (Math.abs(x) < 0.005) { return '0 ' + C.unit('force'); } var b = big(x, C.unit('force')), a = Math.abs(b[0]); return num(b[0], a < 10 ? 2 : a < 100 ? 1 : 0) + ' ' + b[1]; }
+    function mTxt(v) { var b = big(C.fromSI('moment', v), C.unit('moment')), a = Math.abs(b[0]); return num(b[0], a < 10 ? 2 : a < 100 ? 1 : 0) + ' ' + b[1]; }
+    function qTxt(v) { var x = C.fromSI('fline', v), a = Math.abs(x); return num(x, a < 10 ? 2 : 1) + ' ' + C.unit('fline'); }
+    function sfTxt(x) { return !fin(x) ? '–' : x >= 19.995 ? '20 or more' : num(x, 2); }
+    function diaTxt(v) { return 'Ø' + lenBare(v) + ' ' + C.unit('len'); }
+    function degTxt(v) { return num(v, Math.abs(v) < 0.01 ? 4 : 3) + '°'; }
+    function valTxt(kind, v) { return kind === 'len' ? lenTxt(v) : kind === 'deg' ? degTxt(v) : kind === 'stress' ? stTxt(v) : kind === 'moment' ? mTxt(v) : kind === 'force' ? fTxt(v) : sfTxt(v); }
+
+    /* ── Inputs ── */
+    var queued = false, G = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, blank) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim();
+            if (t === '' && blank) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            var x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (!fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function inp(id, val, kind, label, ph) {
+        return '<input type="number" class="form-control form-control-sm" id="' + id + '" step="any" inputmode="decimal" value="' + esc(val) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' aria-label="' + esc(label) + '">';
+    }
+    /* each section can move one place towards either end of the shaft, or go, while more than one is left */
+    function secBtns(i) {
+        var n = S.secs.length, b = function (attr, txt, lab) { return ' · <button type="button" class="btn btn-link btn-sm p-0 align-baseline d-print-none" ' + attr + ' aria-label="' + lab + '">' + txt + '</button>'; };
+        return (i > 0 ? b('data-mv-s="' + i + '" data-dir="-1"', 'Move left', 'Move section ' + (i + 1) + ' left') : '')
+            + (i < n - 1 ? b('data-mv-s="' + i + '" data-dir="1"', 'Move right', 'Move section ' + (i + 1) + ' right') : '')
+            + (n > 1 ? b('data-del-s="' + i + '"', 'Remove', 'Remove section ' + (i + 1)) : '');
+    }
+    function buildSecs() {
+        var u = C.unit('len'), L = 0;
+        var rows = S.secs.map(function (r, i) {
+            var st = L; L += r[0];
+            return '<div class="calc-row"><label for="sL' + i + '">Section ' + (i + 1) + '<span class="calc-hint">From x = ' + esc(lenTxt(st)) + secBtns(i) + '</span></label><div class="cm-grid cm-6">'
+                + inp('sL' + i, lenBare(r[0]), 'Section ' + (i + 1) + ' length') + inp('sD' + i, lenBare(r[1]), 'Section ' + (i + 1) + ' outside diameter, left')
+                + inp('sD2' + i, r[2] === null ? '' : lenBare(r[2]), 'Section ' + (i + 1) + ' outside diameter, right', 'Same') + inp('sd' + i, r[3] ? lenBare(r[3]) : '', 'Section ' + (i + 1) + ' bore, left', 'None')
+                + inp('sd2' + i, r[4] === null ? '' : lenBare(r[4]), 'Section ' + (i + 1) + ' bore, right', 'Same') + inp('sR' + i, lenBare(r[5]), 'Section ' + (i + 1) + ' fillet radius') + '</div></div>';
+        }).join('');
+        $('secRows').innerHTML = '<div class="calc-row cm-head" aria-hidden="true"><span class="small text-body-secondary">Sizes in ' + esc(u) + '</span><div class="cm-grid cm-6"><span>Length</span><span>Outside Ø, left</span><span>Outside Ø, right</span><span>Bore, left</span><span>Bore, right</span><span>Fillet R</span></div></div>'
+            + rows + '<div class="calc-row"><span class="calc-label">Whole length</span><span class="calc-num">' + esc(lenTxt(L)) + '</span></div>';
+        S.secs.forEach(function (r, i) {
+            bindNum($('sL' + i), 0.001, 1e6, function (x) { S.secs[i][0] = x; }, 'len');
+            bindNum($('sD' + i), 0.001, 1e5, function (x) { S.secs[i][1] = x; }, 'len');
+            bindNum($('sD2' + i), 0.001, 1e5, function (x) { S.secs[i][2] = x; }, 'len', true);
+            bindNum($('sd' + i), 0, 1e5, function (x) { S.secs[i][3] = x === null ? 0 : x; }, 'len', true);
+            bindNum($('sd2' + i), 0, 1e5, function (x) { S.secs[i][4] = x; }, 'len', true);
+            bindNum($('sR' + i), 0, 1e4, function (x) { S.secs[i][5] = x; }, 'len');
+        });
+        $('addSec').disabled = S.secs.length >= 20;
+    }
+    /* one value in the answer column: a short name before it and its unit after */
+    function cell(id, pre, val, unit, label, ph) {
+        return '<div class="input-group input-group-sm">' + (pre ? '<span class="input-group-text">' + esc(pre) + '</span>' : '') + '<input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal" value="' + esc(val) + '"' + (ph ? ' placeholder="' + esc(ph) + '"' : '') + ' aria-label="' + esc(label) + '">' + (unit ? '<span class="input-group-text">' + esc(unit) + '</span>' : '') + '</div>';
+    }
+    function crow(forId, label, hint, cells, sub) {
+        return '<div class="calc-row' + (sub ? ' wd-sub' : '') + '"><label for="' + forId + '">' + label + (hint ? '<span class="calc-hint">' + hint + '</span>' : '') + '</label><div class="cm-grid' + (cells.length >= 3 ? ' cm-3' : '') + '">' + cells.join('') + '</div></div>';   /* fewer than three cells share the full width */
+    }
+    function delBtn(attr, i) { return '<button type="button" class="btn btn-link btn-sm p-0 align-baseline d-print-none" ' + attr + '="' + i + '">Remove</button>'; }
+    function buildRaisers() {
+        var lu = C.unit('len');
+        $('raiserRows').innerHTML = S.raisers.map(function (r, i) {
+            var c = [cell('rX' + i, 'x', lenBare(r.X), lu, RAISERS[r.k] + (r.k === 'hole' ? ', centre at x' : ', starts at x'))], hint = r.k === 'hole' ? 'Centre at x, hole diameter d' : r.k === 'neck' ? 'At x, root diameter d, root radius r' : 'Starts at x, over the length b';
+            if (r.k === 'hole') { c.push(cell('rd' + i, 'd', lenBare(r.d), lu, 'Hole diameter')); }
+            else if (r.k === 'neck') { c.push(cell('rd' + i, 'd', lenBare(r.d), lu, 'Root diameter'), cell('rr' + i, 'r', lenBare(r.r), lu, 'Root radius')); }
+            else { c.push(cell('rb' + i, 'b', lenBare(r.b), lu, 'Length')); }
+            var out = crow('rX' + i, esc(RAISERS[r.k]), esc(hint) + ' · ' + delBtn('data-del-r', i), c);
+            if (r.k === 1) { out += crow('rc' + i, 'Its fatigue notch factors, β', 'Tension, bending and torsion', [cell('rc' + i, 'σ', trim(r.c, 3), '', 'β tension'), cell('rbb' + i, 'b', trim(r.bb, 3), '', 'β bending'), cell('rbt' + i, 't', trim(r.bt, 3), '', 'β torsion')], true); }
+            return out;
+        }).join('') || '<div class="calc-row"><span class="calc-label">Stress raisers</span><span class="small text-body-secondary">None besides the fillets.</span></div>';
+        S.raisers.forEach(function (r, i) {
+            bindNum($('rX' + i), 0, 1e6, function (x) { S.raisers[i].X = x; }, 'len');
+            if ($('rd' + i)) { bindNum($('rd' + i), 0, 1e5, function (x) { S.raisers[i].d = x; }, 'len'); }
+            if ($('rr' + i)) { bindNum($('rr' + i), 0, 1e4, function (x) { S.raisers[i].r = x; }, 'len'); }
+            if ($('rb' + i)) { bindNum($('rb' + i), 0, 1e6, function (x) { S.raisers[i].b = x; }, 'len'); }
+            if ($('rc' + i)) { bindNum($('rc' + i), 1, 5, function (x) { S.raisers[i].c = x; }); bindNum($('rbb' + i), 1, 5, function (x) { S.raisers[i].bb = x; }); bindNum($('rbt' + i), 1, 5, function (x) { S.raisers[i].bt = x; }); }
+        });
+        var cnt = function (f) { return S.raisers.filter(f).length; };
+        $('selAddRaiser').innerHTML = RAISER_ORDER.filter(function (k) {
+            return k === 'hole' ? cnt(function (r) { return r.k === 'hole'; }) < 2 : k === 'neck' ? cnt(function (r) { return r.k === 'neck'; }) < 3 : cnt(function (r) { return typeof r.k === 'number'; }) < 5;
+        }).map(function (k) { return '<option value="' + k + '">' + esc(RAISERS[k]) + '</option>'; }).join('');
+        $('addRaiser').disabled = !$('selAddRaiser').options.length;
+    }
+    function buildLoads() {
+        var lu = C.unit('len'), fu = C.unit('force'), mu = C.unit('moment'), qu = C.unit('fline');
+        $('loadRows').innerHTML = S.loads.map(function (l, i) {
+            var n = 'Load ' + (i + 1);
+            return crow('lX' + i, '<span class="fw-semibold">' + n + '</span>', 'Where it acts · ' + delBtn('data-del-l', i), [cell('lX' + i, 'x', lenBare(l.X), lu, n + ' at x')])
+                + crow('lF' + i, 'Radial force, and its angle', '', [cell('lF' + i, 'F', trim(C.fromSI('force', l.F), 2), fu, n + ' radial force'), cell('lFa' + i, '', trim(l.Fa, 2), '°', n + ' radial force angle')], true)
+                + crow('lFx' + i, 'Axial force', '', [cell('lFx' + i, 'Fa', trim(C.fromSI('force', l.Fx), 2), fu, n + ' axial force')], true)
+                + crow('lMt' + i, 'Torque', '', [cell('lMt' + i, 'T', trim(C.fromSI('moment', l.Mt), 3), mu, n + ' torque')], true)
+                + crow('lMb' + i, 'Bending moment, and its angle', '', [cell('lMb' + i, 'M', trim(C.fromSI('moment', l.Mb), 3), mu, n + ' bending moment'), cell('lMa' + i, '', trim(l.Ma, 2), '°', n + ' bending moment angle')], true)
+                + crow('lQ' + i, 'Spread load, over a length, at an angle', '', [cell('lQ' + i, 'q', trim(C.fromSI('fline', l.Q), 3), qu, n + ' spread load'), cell('lb' + i, 'b', lenBare(l.b), lu, n + ' spread load length'), cell('lQa' + i, '', trim(l.Qa, 2), '°', n + ' spread load angle')], true);
+        }).join('') || '<div class="calc-row"><span class="calc-label">Loads</span><span class="small text-body-secondary">No loads yet.</span></div>';
+        S.loads.forEach(function (l, i) {
+            [['X', 'len', 0, 1e6], ['F', 'force', -1e12, 1e12], ['Fa', null, -3600, 3600], ['Fx', 'force', -1e12, 1e12], ['Mt', 'moment', -1e12, 1e12], ['Mb', 'moment', -1e12, 1e12], ['Ma', null, -3600, 3600], ['Q', 'fline', -1e9, 1e9], ['b', 'len', 0, 1e6], ['Qa', null, -3600, 3600]].forEach(function (k) {
+                bindNum($('l' + k[0] + i), k[2], k[3], function (x) { S.loads[i][k[0]] = x; }, k[1]);
+            });
+        });
+        $('addLoad').disabled = S.loads.length >= 10;
+    }
+    function buildMasses() {
+        var lu = C.unit('len');
+        $('massRows').innerHTML = S.masses.map(function (m, i) {
+            var n = 'Disc ' + (i + 1);
+            return crow('mX' + i, '<span class="fw-semibold">' + n + '</span>', 'Left face at x · <span id="mInfo' + i + '"></span> · ' + delBtn('data-del-m', i), [cell('mX' + i, 'x', lenBare(m.X), lu, n + ' left face at x')])
+                + crow('mD' + i, 'Outside diameter and bore', '', [cell('mD' + i, 'D', lenBare(m.D), lu, n + ' outside diameter'), cell('md' + i, 'd', lenBare(m.d), lu, n + ' bore')], true)
+                + crow('mb' + i, 'Width', '', [cell('mb' + i, 'b', lenBare(m.b), lu, n + ' width')], true)
+                + crow('mr' + i, 'Density, or its mass', 'The mass is worked out from the sizes', [cell('mr' + i, 'ρ', trim(C.fromSI('dens', m.rho), 1), C.unit('dens'), n + ' density'), cell('mm' + i, 'm', m.m > 0 ? trim(C.fromSI('mass', m.m), 3) : '', C.unit('mass'), n + ' mass', 'Auto')], true);
+        }).join('') || '<div class="calc-row"><span class="calc-label">Discs</span><span class="small text-body-secondary">No discs.</span></div>';
+        S.masses.forEach(function (m, i) {
+            bindNum($('mX' + i), 0, 1e6, function (x) { S.masses[i].X = x; }, 'len'); bindNum($('mD' + i), 0, 1e6, function (x) { S.masses[i].D = x; }, 'len');
+            bindNum($('md' + i), 0, 1e6, function (x) { S.masses[i].d = x; }, 'len'); bindNum($('mb' + i), 0, 1e6, function (x) { S.masses[i].b = x; }, 'len');
+            bindNum($('mr' + i), 1, 1e5, function (x) { S.masses[i].rho = x; }, 'dens'); bindNum($('mm' + i), 0, 1e9, function (x) { S.masses[i].m = x === null ? 0 : x; }, 'mass', true);
+        });
+        $('addMass').disabled = S.masses.length >= 5;
+    }
+    var MATROWS = [['Re', 'Yield strength, tension'], ['Reb', 'Yield strength, bending'], ['Res', 'Yield strength, shear'], ['ReC', 'Fatigue limit, tension, reversed'], ['RebC', 'Fatigue limit, bending, reversed'],
+        ['ResC', 'Fatigue limit, torsion, reversed'], ['RehC', 'Fatigue limit, tension, repeated'], ['RebhC', 'Fatigue limit, bending, repeated'], ['ReshC', 'Fatigue limit, torsion, repeated'],
+        ['E', 'Elastic modulus, E'], ['G', 'Shear modulus, G'], ['rho', 'Density']];
+    function buildMat() {
+        var m = matNow();
+        $('matRows').innerHTML = MATROWS.map(function (r) {
+            var kind = r[0] === 'rho' ? 'dens' : 'stress', v = C.fromSI(kind, m[r[0]]);
+            return '<div class="calc-row wd-sub"><label for="mt' + r[0] + '">' + esc(r[1]) + '</label><div class="input-group"><input type="number" class="form-control" id="mt' + r[0] + '" step="any" inputmode="decimal" value="' + esc(trim(v, imp() ? 2 : 0)) + '"' + (S.mo ? '' : ' disabled') + '><span class="input-group-text">' + esc(C.unit(kind)) + '</span></div></div>';
+        }).join('');
+        if (S.mo) { MATROWS.forEach(function (r) { bindNum($('mt' + r[0]), 0.001, 1e7, function (x) { S.mat[r[0]] = x; }, r[0] === 'rho' ? 'dens' : 'stress'); }); }
+        var g = E.MATS[S.group - 1];
+        $('rmHint').textContent = 'Usually ' + show('stress', g.rmin, imp() ? 1 : 0) + ' to ' + show('stress', g.rmax, imp() ? 1 : 0) + ' for ' + g.name.toLowerCase();
+    }
+    function buildLt() {
+        var rows = [['B', 'Bending'], ['S', 'Shear from radial forces'], ['T', 'Torsion'], ['C', 'Tension or compression']];
+        $('ltRows').innerHTML = '<div class="calc-row cm-head" aria-hidden="true"><span></span><div class="cm-grid"><span>How it varies</span><span>Peak factor</span></div></div>' + rows.map(function (r) {
+            return '<div class="calc-row"><label for="lt' + r[0] + '">' + esc(r[1]) + '</label><div class="cm-grid"><select class="form-select" id="lt' + r[0] + '" aria-label="' + esc(r[1]) + ', how it varies">' + LT.map(function (t, i) { return '<option value="' + (i + 1) + '"' + (S.lt[r[0]] === i + 1 ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>'
+                + '<input type="number" class="form-control" id="pk' + r[0] + '" step="any" inputmode="decimal" value="' + esc(trim(S.pk[r[0]], 3)) + '" aria-label="' + esc(r[1]) + ', peak factor"></div></div>';
+        }).join('');
+        rows.forEach(function (r) {
+            $('lt' + r[0]).addEventListener('change', function () { S.lt[r[0]] = +this.value; fillA0(); changed(); });
+            bindNum($('pk' + r[0]), 0.1, 10, function (x) { S.pk[r[0]] = x; });
+        });
+    }
+    function fillA0() { $('a0Auto').checked = S.a0a; $('a0Own').checked = !S.a0a; $('inA0').value = trim(alfa0(), 3); $('inA0').disabled = S.a0a; }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        buildSecs(); buildRaisers(); buildLoads(); buildMasses(); buildLt();
+        $('inR1').value = lenBare(S.R1); $('inR2').value = lenBare(S.R2); $('fixL').checked = S.fix === 1; $('fixR').checked = S.fix === 2; $('selSurf').value = String(S.surf);
+        $('inN').value = trim(S.n, 1); $('deadOn').checked = S.dead; $('deadOff').checked = !S.dead; $('mwOn').checked = S.mw; $('mwOff').checked = !S.mw; $('selK').value = String(S.K); $('kmOn').checked = S.km; $('kmOff').checked = !S.km;
+        $('selGroup').value = String(S.group); $('inRm').value = trim(C.fromSI('stress', S.Rm), imp() ? 2 : 0); $('mvAuto').checked = !S.mo; $('mvOwn').checked = S.mo; buildMat();
+        fillA0(); $('fSurf').checked = S.fl.surf; $('fSize').checked = S.fl.size; $('fConc').checked = S.fl.conc;
+        $('inQs').value = S.q > 0 ? trim(S.q, 3) : ''; $('inSfS').value = trim(S.sfS, 2); $('inSfD').value = trim(S.sfD, 2); $('selYl').value = String(S.yl);
+        $('inPP').value = trim(C.fromSI('pow', S.pre.P), 3); $('inPN').value = trim(S.pre.n, 1); $('selPL').value = String(S.pre.l); $('selPM').value = String(S.pre.m);
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function fillLists() {
+        $('selSurf').innerHTML = SURF.map(function (t, i) { return '<option value="' + (i + 1) + '">' + esc(t) + '</option>'; }).join('');
+        $('selGroup').innerHTML = E.MATS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + esc(m.name) + '</option>'; }).join('');
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['fixL', 'fixR'], function (id) { S.fix = id === 'fixR' ? 2 : 1; });
+    radio(['deadOn', 'deadOff'], function (id) { S.dead = id === 'deadOn'; });
+    radio(['mwOn', 'mwOff'], function (id) { S.mw = id === 'mwOn'; });
+    radio(['kmOn', 'kmOff'], function (id) { S.km = id === 'kmOn'; });
+    radio(['mvAuto', 'mvOwn'], function (id) { if (id === 'mvOwn' && !S.mo) { S.mat = E.material(S.group, S.Rm, 'si'); } S.mo = id === 'mvOwn'; buildMat(); });
+    radio(['a0Auto', 'a0Own'], function (id) { if (id === 'a0Own' && S.a0a) { S.a0 = alfa0(); } S.a0a = id === 'a0Auto'; fillA0(); });
+    bindNum($('inR1'), 0, 1e6, function (x) { S.R1 = x; }, 'len'); bindNum($('inR2'), 0, 1e6, function (x) { S.R2 = x; }, 'len');
+    bindNum($('inN'), 0, 1e6, function (x) { S.n = x; });
+    bindNum($('inRm'), 50, 3000, function (x) { S.Rm = x; if (!S.mo) { buildMat(); } }, 'stress');
+    bindNum($('inA0'), 0, 3, function (x) { S.a0 = x; });
+    bindNum($('inQs'), 0.001, 1, function (x) { S.q = x === null ? 0 : x; }, null, true);
+    bindNum($('inSfS'), 1, 20, function (x) { S.sfS = x; }); bindNum($('inSfD'), 1, 20, function (x) { S.sfD = x; });
+    bindNum($('inPP'), 0.001, 1e5, function (x) { S.pre.P = x; }, 'pow'); bindNum($('inPN'), 0.1, 1e6, function (x) { S.pre.n = x; });
+    function sel(id, fn) { $(id).addEventListener('change', function () { fn(this.value); changed(); }); }
+    sel('selSurf', function (x) { S.surf = +x; }); sel('selK', function (x) { S.K = +x; }); sel('selYl', function (x) { S.yl = +x; });
+    sel('selGroup', function (x) { S.group = +x; var g = E.MATS[S.group - 1]; if (S.Rm < g.rmin || S.Rm > g.rmax) { S.Rm = g.rm; $('inRm').value = trim(C.fromSI('stress', S.Rm), imp() ? 2 : 0); } buildMat(); });
+    sel('selPL', function (x) { S.pre.l = +x; }); sel('selPM', function (x) { S.pre.m = +x; });
+    [['fSurf', 'surf'], ['fSize', 'size'], ['fConc', 'conc']].forEach(function (p) { $(p[0]).addEventListener('change', function () { S.fl[p[1]] = this.checked; changed(); }); });
+    $('addSec').addEventListener('click', function () { var r = S.secs[S.secs.length - 1]; S.secs.push([r[0], r[2] === null ? r[1] : r[2], null, r[4] === null ? r[3] : r[4], null, r[5]]); buildSecs(); changed(); });
+    $('addRaiser').addEventListener('click', function () {
+        var v = $('selAddRaiser').value, k = v === 'hole' || v === 'neck' ? v : +v, L = total(), x = L / 2;
+        S.raisers.push({ k: k, X: x, d: k === 'hole' ? dAt(x) * 0.2 : k === 'neck' ? dAt(x) * 0.9 : 0, r: k === 'neck' ? dAt(x) * 0.05 : 0, b: typeof k === 'number' ? Math.min(L / 4, L - x) : 0, c: 1, bb: 1, bt: 1 });
+        buildRaisers(); changed();
+    });
+    $('addLoad').addEventListener('click', function () { S.loads.push({ X: total() / 2, F: 1000, Fa: 0, Fx: 0, Mt: 0, Mb: 0, Ma: 0, Q: 0, b: 0, Qa: 0 }); buildLoads(); changed(); });
+    $('addMass').addEventListener('click', function () { var L = total(); S.masses.push({ X: L / 2, D: Math.max.apply(null, S.secs.map(function (r) { return r[1]; })) * 2, d: dAt(L / 2), b: Math.min(20, L / 10), rho: 7850, m: 0 }); buildMasses(); changed(); });
+    document.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-del-r],[data-del-l],[data-del-m],[data-del-s],[data-mv-s]');
+        if (!t) { return; }
+        if (t.hasAttribute('data-del-s')) {
+            var k = +t.getAttribute('data-del-s');
+            if (S.secs.length > 1) { S.secs.splice(k, 1); buildSecs(); var f = $('sL' + Math.min(k, S.secs.length - 1)); if (f) { f.focus(); } }
+        }
+        if (t.hasAttribute('data-mv-s')) {
+            var a = +t.getAttribute('data-mv-s'), dir = +t.getAttribute('data-dir'), z = a + dir;
+            if (z >= 0 && z < S.secs.length) {
+                var tmp = S.secs[a]; S.secs[a] = S.secs[z]; S.secs[z] = tmp; buildSecs();
+                /* keep the focus with the section that moved */
+                var nb = document.querySelector('[data-mv-s="' + z + '"][data-dir="' + dir + '"]') || document.querySelector('[data-mv-s="' + z + '"]') || $('sL' + z);
+                if (nb) { nb.focus(); }
+            }
+        }
+        if (t.hasAttribute('data-del-r')) { S.raisers.splice(+t.getAttribute('data-del-r'), 1); buildRaisers(); }
+        if (t.hasAttribute('data-del-l')) { S.loads.splice(+t.getAttribute('data-del-l'), 1); buildLoads(); }
+        if (t.hasAttribute('data-del-m')) { S.masses.splice(+t.getAttribute('data-del-m'), 1); buildMasses(); }
+        changed();
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#shaft'; }
+    C.fold(MATROWS.map(function (r) { return 'mt' + r[0]; }), { title: 'Material values used' }); C.fold(['inA0'], { list: false });
+    C.shareButtons(shareLink);
+
+    /* ── Results ── */
+    function rowAt(x) { var best = G.rows[0]; G.rows.forEach(function (r) { if (Math.abs(r.x - x) < Math.abs(best.x - x)) { best = r; } }); return best; }
+    function checks() {
+        var L = total(), span = S.R2 - S.R1, list = [];
+        function add(name, val, lim, ok, note) { list.push({ name: name, val: val, lim: lim, ok: ok, note: !!note }); }
+        add('Static safety factor', sfTxt(G.sfStatic), 'At least ' + num(S.sfS, 2), G.sfStatic >= S.sfS);
+        add('Fatigue safety factor', sfTxt(G.sfDynamic), 'At least ' + num(S.sfD, 2), G.sfDynamic >= S.sfD);
+        add('Deflection', lenTxt(G.ymax), 'At most ' + lenTxt(S.yl * span) + ', ' + S.yl + ' × the span', G.ymax <= S.yl * span);
+        add('Twist', degTxt(G.twist), 'At most ' + degTxt(L / 1000 * 0.25) + ', 0.25° per metre', G.twist <= L / 1000 * 0.25);
+        if (S.n > 0 && G.nc1 > 0) { var cs = critCheck(); add('Running speed against critical speed', num(cs.r * 100, 0) + '% of mode ' + cs.k, 'Below 80% of a bending mode, or above 125% of it and passed through quickly', cs.ok); }
+        if (G.torqueLeft) { add('Torque balance', mTxt(G.torqueLeft), 'The torques on the shaft add to zero. The remainder is taken at the right end', false); }
+        var sl = Math.max(Math.abs(G.angle1), Math.abs(G.angle2));
+        add('Slope at the bearings', degTxt(sl), 'About 0.1° for ball and cylindrical roller bearings, 0.03° for tapered', sl <= 0.1, true);
+        return list;
+    }
+    /* the running speed against each bending mode: clear of every one by the 80% and 125% bounds; the nearest is the one shown */
+    function critCheck(modes) {
+        var M = modes || (G.modes && G.modes.length ? G.modes : [G.nc1]), best = 0, ok = true;
+        M.forEach(function (nc, k) { var r = S.n / nc; if (r >= 0.8 && r <= 1.25) { ok = false; } if (Math.abs(Math.log(r)) < Math.abs(Math.log(S.n / M[best]))) { best = k; } });
+        return { r: S.n / M[best], k: best + 1, ok: ok, gap: Math.abs(Math.log(S.n / M[best])) };   /* gap: how far, as a ratio, the running speed is from the nearest mode */
+    }
+    /* which way of using K is the safer for this shaft: the one that leaves the running speed nearer a bending mode */
+    function kmNote() {
+        var K = [0.9, 1, 1.3][S.K - 1], raw = G.modesRaw || [];
+        if (K === 1) { return 'K is 1 for this arrangement, so both give the same result.'; }
+        if (!(S.n > 0) || !raw.length) { return 'Below the critical speed the lower figure is the safer one. Applying K is then safer with K 0.9, and leaving it off is safer with K 1.3.'; }
+        var a = critCheck(raw.map(function (v) { return v * K; })), b = critCheck(raw);
+        if (Math.abs(a.gap - b.gap) < 1e-9) { return 'Both leave the running speed equally near a bending mode here.'; }
+        var t = (a.gap < b.gap ? 'Applying K' : 'Leaving it off') + ' is the safer choice for this shaft, as it puts the running speed nearer a bending mode.';
+        return a.ok !== b.ok ? t + ' The check ' + (a.ok ? 'passes with K applied and fails with it left off.' : 'fails with K applied and passes with it left off.') : t;
+    }
+    function plate(list) {
+        var ge = geomError(), fails = list.filter(function (x) { return !x.ok && !x.note; });
+        $('status').textContent = ge ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes';
+        $('status').className = 'badge ' + (ge || fails.length ? 'text-bg-danger' : 'text-bg-success');
+        var Dm = Math.max.apply(null, secs().map(function (s) { return Math.max(s.Da, s.Db); })), m = matNow();
+        $('placeName').textContent = 'Shaft ' + diaTxt(Dm) + ' × ' + lenTxt(total());
+        $('placeSub').textContent = secs().length + ' sections · ' + E.MATS[S.group - 1].name.toLowerCase() + ', Rm ' + stTxt(m.Rm);
+        var span = S.R2 - S.R1, F = [
+            ['Static safety factor', sfTxt(G.sfStatic), 'At least ' + num(S.sfS, 2) + ', at x = ' + lenTxt(G.xStatic), G.sfStatic >= S.sfS],
+            ['Fatigue safety factor', sfTxt(G.sfDynamic), 'At least ' + num(S.sfD, 2) + ', at x = ' + lenTxt(G.xDynamic), G.sfDynamic >= S.sfD],
+            ['Maximum deflection', lenTxt(G.ymax), 'Limit ' + lenTxt(S.yl * span), G.ymax <= S.yl * span],
+            ['Twist', degTxt(G.twist), 'Limit ' + degTxt(total() / 1000 * 0.25), G.twist <= total() / 1000 * 0.25],
+            ['Critical speed', num(G.nc1, 0) + ' rpm', S.n > 0 ? 'Running at ' + num(S.n / G.nc1 * 100, 0) + '% of the first bending mode' : 'First bending mode', S.n > 0 ? critCheck().ok : null],
+            ['Mass', show('mass', G.mass, G.mass < 10 ? 2 : 1), 'Of the shaft', null]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note = ge ? ge[1] : fails.length ? 'The shaft fails ' + (fails.length === 1 ? 'one check' : fails.length + ' checks') + ': ' + fails.map(function (x) { return x.name.toLowerCase(); }).join(', ') + '.' : 'The shaft passes every check.';
+        if (!ge) { note += ' The lowest fatigue safety factor is at x = ' + lenTxt(G.xDynamic) + ', where the shaft is ' + diaTxt(dAt(G.xDynamic)) + '.'; }
+        $('shaftNote').textContent = note;
+        $('barPlace').textContent = 'Shaft';
+        $('barValue').textContent = (ge ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes') + ' · static ' + sfTxt(G.sfStatic) + ' · fatigue ' + sfTxt(G.sfDynamic) + ' · y ' + lenTxt(G.ymax);
+        $('calcBar').hidden = false;
+    }
+    function checkTable(list) {
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + list.map(function (x) {
+            return '<tr><td>' + esc(x.name) + '</td><td class="calc-num">' + esc(x.val) + '</td><td class="text-body-secondary">' + esc(x.lim) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : x.note ? '<span class="text-warning-emphasis fw-semibold">Note</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function tables() {
+        var rows = [], P = G.prep, m = matNow();
+        function head(t) { rows.push({ head: t }); }
+        function row(a, b, c) { rows.push([a, b, c || '']); }
+        head('Bearings');
+        [[1, G.Ry1, G.Rz1, G.Rx1, G.angle1, S.R1], [2, G.Ry2, G.Rz2, G.Rx2, G.angle2, S.R2]].forEach(function (b) {
+            row((b[0] === 1 ? 'Left' : 'Right') + ' bearing, radial', fTxt(Math.sqrt(b[1] * b[1] + b[2] * b[2])), 'XZ ' + fTxt(b[2]) + ', XY ' + fTxt(b[1]) + '. At x = ' + lenTxt(b[5]));
+            row((b[0] === 1 ? 'Left' : 'Right') + ' bearing, axial', fTxt(Math.abs(b[3])), 'Slope there ' + degTxt(b[4]));
+        });
+        head('Deflection');
+        row('Maximum deflection', lenTxt(G.ymax), 'At x = ' + lenTxt(G.xYmax));
+        row('Maximum twist', degTxt(G.twist), 'Over the whole shaft');
+        head('Stresses');
+        row('Bending', stTxt(G.sBend), 'Maximum, from both planes');
+        row('Shear', stTxt(Math.abs(G.sShear)), 'From the radial forces');
+        row('Torsion', stTxt(Math.abs(G.sTor)), '');
+        row('Tension or compression', stTxt(Math.abs(G.sTens)), G.sTens < 0 ? 'Compression' : G.sTens > 0 ? 'Tension' : '');
+        row('Equivalent', stTxt(G.sRed), 'α0 ' + num(alfa0(), 2) + '. Safety factor against Rm ' + sfTxt(m.Rm / G.sRed));
+        head('Safety factor');
+        row('Static', sfTxt(G.sfStatic), 'At x = ' + lenTxt(G.xStatic));
+        row('Fatigue', sfTxt(G.sfDynamic), 'At x = ' + lenTxt(G.xDynamic));
+        row('Factors', 'q ' + num(P.q, 2), 'Surface ' + num(P.surf, 2) + ', mean stress sensitivity ' + num(P.psiB, 2) + ' bending, ' + num(P.psiT, 2) + ' torsion');
+        head('Critical speed');
+        (G.modes || []).forEach(function (v, k) { row(['First', 'Second', 'Third'][k] + ' bending mode', num(v, 0) + ' rpm', k === 0 ? 'Beam elements, with the shaft and disc masses, rigid bearings' + (S.K !== 2 ? (S.km ? '. Arrangement factor ' + [0.9, 1, 1.3][S.K - 1] : '. Arrangement factor left off') : '') : ''); });
+        row('Discs only (A)', G.ncA > 0 ? num(G.ncA, 0) + ' rpm' : '–', 'Rayleigh, from the discs alone');
+        row('With the shaft (B)', num(G.ncB, 0) + ' rpm', 'Rayleigh, with the mass of the shaft');
+        row('From the maximum deflection (C)', num(G.ncC, 0) + ' rpm', '946 ÷ √y');
+        head('Material');
+        row(E.MATS[S.group - 1].name, 'Rm ' + stTxt(m.Rm), 'Yield ' + stTxt(m.Re) + ', fatigue limit in bending ' + stTxt(m.RebC) + ' reversed, ' + stTxt(m.RebhC) + ' repeated');
+        row('Mass', show('mass', G.mass, G.mass < 10 ? 2 : 1), 'Density ' + show('dens', m.rho, imp() ? 1 : 0));
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+        /* hot spots: each step, raiser and load; the worst row within a short window round it */
+        var L = total(), pts = [];
+        secs().slice(1).forEach(function (s, i) { pts.push([s.S, 'Step ' + (i + 1) + '–' + (i + 2)]); });
+        S.raisers.forEach(function (r) { pts.push([r.k === 'hole' ? r.X : r.X + (r.k === 'neck' ? 0 : r.b / 2), RAISERS[r.k]]); });
+        S.loads.forEach(function (l, i) { pts.push([l.X, 'Load ' + (i + 1)]); });
+        pts.sort(function (a, b) { return a[0] - b[0]; });
+        var body = pts.map(function (p) {
+            var w = Math.max(L * 0.006, 0.5), best = null;
+            G.rows.forEach(function (r) { if (Math.abs(r.x - p[0]) <= w && (!best || r.sfFatigue < best.sfFatigue - 1e-9 || (Math.abs(r.sfFatigue - best.sfFatigue) <= 1e-9 && r.beta.b > best.beta.b))) { best = r; } });
+            best = best || rowAt(p[0]);
+            return '<tr><th scope="row" class="fw-normal">' + esc(p[1]) + '</th><td class="calc-num">' + esc(trim(C.fromSI('len', best.x), imp() ? 3 : 1)) + '</td><td class="calc-num">' + esc(num(C.fromSI('moment', best.all.M), 1)) + '</td><td class="calc-num">' + esc(num(C.fromSI('stress', best.all.sb), imp() ? 2 : 1)) + '</td><td class="calc-num">' + esc(num(C.fromSI('stress', best.sT), imp() ? 2 : 1)) + '</td><td class="calc-num">' + esc(num(best.beta.b, 2)) + '</td><td class="calc-num">' + esc(sfTxt(best.sfStatic)) + '</td><td class="calc-num">' + esc(sfTxt(best.sfFatigue)) + '</td></tr>';
+        }).join('');
+        $('pointTable').innerHTML = '<thead><tr><th>Where</th><th>x<span class="d-block small fw-normal text-body-secondary">' + esc(C.unit('len')) + '</span></th><th>M<span class="d-block small fw-normal text-body-secondary">' + esc(C.unit('moment')) + '</span></th><th>σb<span class="d-block small fw-normal text-body-secondary">' + esc(C.unit('stress')) + '</span></th><th>τt<span class="d-block small fw-normal text-body-secondary">' + esc(C.unit('stress')) + '</span></th><th>β bending</th><th>Static</th><th>Fatigue</th></tr></thead><tbody>' + body + '</tbody>';
+        /* first size */
+        var d = E.prelim(S.pre.P, S.pre.n, S.pre.l, S.pre.m), Tq = S.pre.P * 9550 / S.pre.n, tau = E.TABLES.prelim[S.pre.m - 1][S.pre.l - 1];
+        $('qHint').textContent = 'The value for this material'; $('inQs').placeholder = 'Auto ' + num(P.q, 2);
+        $('preTable').innerHTML = '<tbody><tr><th scope="row">Torque</th><td class="calc-num">' + esc(mTxt(Tq)) + '</td><td class="text-body-secondary">P × 9550 ÷ n</td></tr><tr><th scope="row">Smallest diameter</th><td class="calc-num">' + esc(lenTxt(d)) + '</td><td class="text-body-secondary">Allowed shear ' + esc(stTxt(tau)) + '</td></tr></tbody>';
+        S.masses.forEach(function (mm, i) { var ms = G.prep.masses[i]; if ($('mInfo' + i)) { $('mInfo' + i).textContent = show('mass', ms.mass, 2); } if ($('mm' + i)) { $('mm' + i).placeholder = 'Auto ' + trim(C.fromSI('mass', ms.mass), 3); } });
+    }
+    function drawFigs() {
+        var V = { secs: secs().map(function (s, i) { s.tip = 'Section ' + (i + 1) + ': ' + lenTxt(s.L) + ' long, Ø' + lenTxt(s.Da) + (s.Db !== s.Da ? ' to Ø' + lenTxt(s.Db) : '') + (s.da > 0 ? ', bore Ø' + lenTxt(s.da) : ''); return s; }),
+            total: total(), R1: S.R1, R2: S.R2, fix: S.fix, dAt: dAt,
+            loads: S.loads.map(function (l, i) { var o = JSON.parse(JSON.stringify(l)); o.tip = 'Load ' + (i + 1) + ' at x = ' + lenTxt(l.X); return o; }),
+            masses: S.masses.map(function (m, i) { return { X: m.X, D: m.D, b: m.b, tip: 'Disc ' + (i + 1) + ', ' + show('mass', G.prep.masses[i].mass, 2) }; }),
+            raisers: S.raisers.map(function (r) { var s = r.k === 'hole' ? r.X - r.d / 2 : r.X, e = r.k === 'hole' ? r.X + r.d / 2 : r.k === 'neck' ? r.X + Math.max(r.r * 2, total() / 200) : r.X + r.b; return { s: s, e: e, D: dAt(r.X), tip: RAISERS[r.k] + ' at x = ' + lenTxt(r.X) }; }),
+            defl: G.rows.filter(function (r, i) { return i % 5 === 0; }).map(function (r) { return [r.x, r.xz.y]; }),
+            fmt: { force: fTxt, moment: mTxt, fline: qTxt } };
+        $('shaftFig').innerHTML = DR.shaft(V, $('shaftFig'));
+        /* every value along the shaft: those in two planes as XZ, XY and combined side by side on one scale, the rest in pairs */
+        var box = $('charts'), Wb = box.clientWidth || 900, gap = 16, n3 = Wb >= 720 ? 3 : 1, n2 = Wb >= 560 ? 2 : 1;
+        var w3 = Math.floor((Wb - gap * (n3 - 1)) / n3), w2 = Math.floor((Wb - gap * (n2 - 1)) / n2), marks = [[C.fromSI('len', S.R1), 'R1'], [C.fromSI('len', S.R2), 'R2']];
+        function series(key, kind, plane) { return G.rows.map(function (r) { var v = plane ? r[plane][key] : r[key]; return [C.fromSI('len', r.x), kind === 'deg' || kind === 'sf' ? v : C.fromSI(kind, v)]; }); }
+        function unitOf(kind) { return kind === 'deg' ? '°' : kind === 'sf' ? '' : C.unit(kind); }
+        var html = '';
+        GRAPHS.slice(1).forEach(function (g, gi) {
+            if (!g[3]) { return; }
+            var sets = [['xz', 'XZ plane'], ['xy', 'XY plane'], ['all', 'Combined']].map(function (c) { return { pts: series(g[2], g[1], c[0]), name: c[1] }; });
+            var all = [].concat.apply([], sets.map(function (t) { return t.pts.map(function (p) { return p[1]; }); })).filter(isFinite);
+            var rng = [Math.min.apply(null, all), Math.max.apply(null, all)];
+            html += '<h3 class="h6 mt-4 mb-1">' + esc(g[0]) + (unitOf(g[1]) ? ' <span class="fw-normal text-body-secondary">(' + esc(unitOf(g[1])) + ')</span>' : '') + '</h3><div class="sh-trio" style="grid-template-columns: repeat(' + n3 + ', minmax(0, 1fr))">'
+                + sets.map(function (t) { return '<figure class="mb-0">' + DR.chart({ pts: t.pts, name: t.name, unit: '', xUnit: C.unit('len'), marks: marks, range: rng, W: w3, H: 200 }, box) + '</figure>'; }).join('') + '</div>';
+        });
+        var singles = GRAPHS.slice(1).map(function (g, gi) { return [g, gi + 1]; }).filter(function (p) { return !p[0][3]; });
+        var order = ['Torque', 'Twist', 'Torsion stress', 'Equivalent stress', 'Axial force', 'Axial stress', 'Static safety factor', 'Fatigue safety factor'];
+        singles.sort(function (a, b) { return order.indexOf(a[0][0]) - order.indexOf(b[0][0]); });
+        html += '<h3 class="h6 mt-4 mb-1">Torsion, axial load and safety factor</h3><div class="sh-duo" style="grid-template-columns: repeat(' + n2 + ', minmax(0, 1fr))">' + singles.map(function (p) {
+            var g = p[0], sf = g[1] === 'sf';
+            return '<figure class="mb-0">' + DR.chart({ pts: series(g[2], g[1]), name: g[0], unit: unitOf(g[1]), xUnit: C.unit('len'), marks: marks, sf: sf, req: g[0] === 'Static safety factor' ? S.sfS : S.sfD, W: w2, H: 210 }, box) + '</figure>';
+        }).join('') + '</div>';
+        box.innerHTML = html;
+    }
+    var last = false;
+    function render() {
+        var ge = geomError();
+        document.querySelectorAll('#calcForm [data-geom]').forEach(function (el) { el.classList.remove('is-invalid'); delete el.dataset.geom; });
+        if (ge && $(ge[0])) { $(ge[0]).classList.add('is-invalid'); $(ge[0]).dataset.geom = '1'; }
+        G = E.calc(engineState());
+        if (!G) { $('status').textContent = 'Check the sizes'; return; }
+        var list = checks();
+        $('kmHint').textContent = kmNote();
+        plate(list); checkTable(list); tables(); drawFigs();
+        last = true;
+    }
+    fillLists();
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (last) { drawFigs(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

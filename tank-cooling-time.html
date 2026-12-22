@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tank Cooling Time Calculator – Calculate Twice</title>
+    <meta name="description" content="Cooling or warming time of a fluid in a tank, vessel or pipe to ISO 12241, with the heat given up and the time constant.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/tank-cooling-time.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Tank Cooling Time Calculator – Calculate Twice">
+    <meta property="og:description" content="Cooling or warming time of a fluid in a tank, vessel or pipe to ISO 12241, with the heat given up and the time constant.">
+    <meta property="og:url" content="https://www.calculatetwice.com/tank-cooling-time.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tank Cooling Time Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Cooling or warming time of a fluid in a tank, vessel or pipe to ISO 12241, with the heat given up and the time constant.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/tank-cooling-time.html#app", "name": "Tank Cooling Time", "url": "https://www.calculatetwice.com/tank-cooling-time.html", "description": "Cooling or warming time of a fluid in a tank, vessel or pipe to ISO 12241, with the heat given up and the time constant.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Tank Cooling Time", "item": "https://www.calculatetwice.com/tank-cooling-time.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#tank-cooling-time">Tank Cooling Time</a>
+        <a href="#fluid">Fluid</a>
+        <a href="#tank">Standing in a Tank or Pipe</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="tank-cooling-time">
+        <h1 class="mb-3">Tank Cooling Time</h1>
+        <p>Work out how long a fluid standing still in a tank, a vessel or a pipe takes to cool, or warm, from one temperature to another in steady surroundings, after ISO 12241. Give the fluid, its mass, the overall heat transfer coefficient and the area of the wall, and see the cooling time, the heat given up and the time constant.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The cooling calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Tank Cooling Time</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#fluid" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="mt-2">
+                <figure class="mb-0" id="tFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="fluid">
+        <h2 class="border-top pt-4 mt-5">Fluid</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inF">Fluid<span class="calc-hint" id="fHint"></span></label>
+            <select class="form-select" id="inF" data-k="f" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="inC">Specific heat capacity, cp<span class="calc-hint" id="cHint">Set by the fluid at its mean temperature. Change it for your own</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inC" data-k="cp" data-kind="cp" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cp">J/(kg·K)</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inT2">Temperature of the surroundings, T2</label>
+            <div class="input-group"><input type="number" class="form-control" id="inT2" data-k="T2" data-kind="temp" data-min="-270" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+
+    <section id="tank">
+        <h2 class="border-top pt-4 mt-5">Standing in a Tank or Pipe</h2>
+        <div class="calc-row">
+            <label for="inTs">Cooled from Ts to Te<span class="calc-hint">Te between Ts and the surroundings</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inTs" data-k="Ts" data-kind="temp" data-min="-270" data-max="5000" data-d="1" step="any" inputmode="decimal" aria-label="Start, Ts"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inTe" data-k="Te" data-kind="temp" data-min="-270" data-max="5000" data-d="1" step="any" inputmode="decimal" aria-label="End, Te"><span class="input-group-text" data-unit="temp">°C</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inM">Mass of fluid</label>
+            <div class="input-group"><input type="number" class="form-control" id="inM" data-k="m" data-kind="mass" data-min="1e-9" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass">kg</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inUt">Overall coefficient of the wall, U<span class="calc-hint">On the inside area</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inUt" data-k="Ut" data-kind="htc" data-min="1e-9" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="htc">W/(m²·K)</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inA">Inside area of the tank or pipe, A</label>
+            <div class="input-group"><input type="number" class="form-control" id="inA" data-k="A" data-kind="m2" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2">m²</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            
+            <li>A still fluid of mass m behind a wall of overall coefficient U and area A cools the same way in time: T(t) = T2 + (Ts − T2) e^(−U A t ÷ (m cp)), so it takes t = m cp ln((Ts − T2) ÷ (Te − T2)) ÷ (U A) to reach Te. The heat in the wall itself and any change of state, such as freezing, are left out.</li>
+            <li>These are the relations of ISO 12241 for the temperature drop along a pipe and the cooling time of pipes, vessels and tanks. The overall coefficient comes from the insulation and the films at both faces. The Insulated Pipe Wall Heat Transfer and Spherical Wall Heat Transfer pages work it out.</li>
+            <li>The specific heat is taken at the mean of the starting and surrounding temperatures and held constant.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>ISO 12241, Thermal insulation for building equipment and industrial installations, calculation rules.</li>
+            <li>Specific heats of gases and oils against temperature from the heat transfer textbooks of Çengel and Ghajar and of Incropera and DeWitt. Water from IAPWS-95 and sea water from Sharqawy, Lienhard and Zubair (2010) at a salinity of 35 g/kg.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Standing in a Tank or Pipe</h3>
+<dl class="eq-list">
+<dt>Time constant</dt><dd><span class="eq"><var>τ</var> = <span class="eq-fr"><span><var>m</var> <var>c</var><sub>p</sub></span><span><var>U</var> <var>A</var></span></span></span><span class="eq-note">Over which the excess temperature falls to 37%</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Time constant</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the fluid</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat capacity of the fluid</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Overall coefficient of the wall</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the wall</td><td>m²</td></tr></tbody></table></dd>
+<dt>Time to cool or warm</dt><dd><span class="eq"><var>t</var> = <var>τ</var> <span class="eq-fn">ln</span> <span class="eq-fr"><span><var>T</var><sub>s</sub> − <var>T</var><sub>2</sub></span><span><var>T</var><sub>e</sub> − <var>T</var><sub>2</sub></span></span></span><span class="eq-note">When <span class="eq"><var>T</var><sub>e</sub></span> lies between <span class="eq"><var>T</var><sub>s</sub></span> and <span class="eq"><var>T</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Time constant</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Temperature at the start</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature of the surroundings</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e</sub></span></th><td>Temperature at the end</td><td>°C</td></tr></tbody></table></dd>
+<dt>Temperature in time</dt><dd><span class="eq"><var>T</var> = <var>T</var><sub>2</sub> + (<var>T</var><sub>s</sub> − <var>T</var><sub>2</sub>)<span class="eq-fn">e</span><sup>−<var>t</var>/<var>τ</var></sup></span><span class="eq-note">The chart draws it</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature of the fluid at time <span class="eq"><var>t</var></span></td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature of the surroundings</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Temperature at the start</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Time constant</td><td>s</td></tr></tbody></table></dd>
+<dt>Heat flow at the start</dt><dd><span class="eq"><var>P</var><sub>0</sub> = <var>U</var> <var>A</var>(<var>T</var><sub>s</sub> − <var>T</var><sub>2</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Heat flow at the start</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Overall coefficient of the wall</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the wall</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Temperature at the start</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature of the surroundings</td><td>°C</td></tr></tbody></table></dd>
+<dt>Energy given up or taken in</dt><dd><span class="eq"><var>E</var> = <var>c</var><sub>p</sub> <var>m</var>(<var>T</var><sub>e</sub> − <var>T</var><sub>s</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy given up or taken in</td><td>J</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat capacity of the fluid</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the fluid</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e</sub></span></th><td>Temperature at the end</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Temperature at the start</td><td>°C</td></tr></tbody></table></dd>
+<dt>Specific heat capacity</dt><dd><span class="eq-say"><span class="eq"><var>c</var><sub>p</sub></span> from tables of the fluid at the mean temperature, or your own value</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat capacity of the fluid</td><td>J/(kg·K)</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same fluid, pipe and tank. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="pipe-heat-loss.html">Pipe Heat Loss</a><span class="text-body-secondary">The temperature along a pipe and the heat it loses.</span></li>
+            <li><a href="insulated-pipe-wall-heat-transfer.html">Insulated Pipe Wall Heat Transfer</a><span class="text-body-secondary">The overall coefficient of an insulated pipe.</span></li>
+            <li><a href="heat-and-energy.html">Heat and Energy</a><span class="text-body-secondary">Heat to warm a body, and the fuel to supply it.</span></li>
+            <li><a href="pipe-pressure-drop.html">Pipe Pressure Drop</a><span class="text-body-secondary">Flow and pressure along a line of pipes.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#tank-cooling-time" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script src="heat-props.js?v=88a6b61527"></script>
+<script>
+var PART = 'tank';
+document.addEventListener('DOMContentLoaded', function () {
+/* Pipe and Tank Cooling (ISO 12241). The formulas are in heat-engine.js (°C, kg, W, m), the fluid properties in
+   heat-props.js, the form handling in fluid-ui.js and the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !H || !H.pipeAt || !H.fluid || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    /* the page is one part: 'pipe', a fluid cooling as it flows along a pipe, or 'tank', a still fluid cooling in a tank, vessel or pipe */
+    var P_ = typeof PART === 'string' ? PART : 'pipe', SLUG = document.querySelector('main section').id;
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.cool.v1.' + P_, NB = ' ';
+    var DEF = { u: 'si', f: 0, cp: 4205, T2: 10, T1: 90, md: 2.3666, ug: 'L', UL: 0.5149, UA: 1.607, bore: 102, L: 200, Tx: 85, Ts: 90, Te: 39, m: 500, Ut: 1.0, A: 6 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    $('inF').innerHTML = '<optgroup label="Liquids">' + H.FLUIDS.map(function (f, i) { return f[1] === 'L' ? '<option value="' + i + '">' + esc(f[0]) + '</option>' : ''; }).join('') + '</optgroup>'
+        + '<optgroup label="Gases">' + H.FLUIDS.map(function (f, i) { return f[1] === 'G' ? '<option value="' + i + '">' + esc(f[0]) + '</option>' : ''; }).join('') + '</optgroup><option value="-1">Your own specific heat</option>';
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 2) + NB + C.unit('temp') : '–'; }
+    function en(v) { if (!fin(v)) { return '–'; } if (C.units === 'imp') { return show('heat', v, 4); } var a = Math.abs(v); return a >= 1e9 ? sig(v / 1e9, 4) + NB + 'GJ' : a >= 1e6 ? sig(v / 1e6, 4) + NB + 'MJ' : a >= 1e3 ? sig(v / 1e3, 4) + NB + 'kJ' : sig(v, 4) + NB + 'J'; }
+    function dur(s) { if (!fin(s)) { return '–'; } if (s < 120) { return sig(s, 3) + ' s'; } if (s < 7200) { return sig(s / 60, 3) + ' min'; } if (s < 172800) { return sig(s / 3600, 3) + ' h'; } return sig(s / 86400, 3) + ' days'; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    /* the fluid's properties at its mean temperature: along the pipe the inlet and the surroundings, in the tank the start and the surroundings */
+    function Tm() { return P_ === 'tank' ? (S.Ts + S.T2) / 2 : (S.T1 + S.T2) / 2; }
+    function fluidCp() { if (S.f < 0) { return null; } var p = H.fluid(S.f, Tm()); return p && p.cp > 0 ? p.cp : null; }
+    function after(k) { var tk = k === 'f' || k === 'T2' || k === (P_ === 'tank' ? 'Ts' : 'T1'); if (tk) { var c = fluidCp(); if (c) { S.cp = +c.toPrecision(5); } } if (k === 'u' || tk) { C.units = S.u; U.fill(S); } showRows(); }
+    U.bind(S, changed, after);
+    function showRows() { if (P_ === 'pipe') { $('ulRow').hidden = S.ug !== 'L'; $('uaRow').hidden = S.ug !== 'A'; } }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
+    C.shareButtons(shareLink);
+    function UL() { return S.ug === 'L' ? S.UL : S.UA * Math.PI * S.bore / 1000; }
+    function render() {
+        var ul = UL(), Tout = H.pipeAt(S.T1, S.T2, S.md, S.cp, ul, S.L), P = S.md * S.cp * (Tout - S.T1), Lx = H.pipeLength(S.T1, S.T2, S.md, S.cp, ul, S.Tx);
+        var okT = (S.Te - S.T2) * (S.Ts - S.T2) > 0 && Math.abs(S.Te - S.T2) < Math.abs(S.Ts - S.T2), t = okT ? H.coolTime(S.Ts, S.Te, S.T2, S.m, S.cp, S.Ut, S.A) : NaN, E = S.cp * S.m * (S.Te - S.Ts);
+        var tau = S.m * S.cp / (S.Ut * S.A);
+        X = { ul: ul, Tout: Tout, t: t, tau: tau };
+        var p = S.f >= 0 ? H.fluid(S.f, Tm()) : null;
+        $('fHint').textContent = p ? 'Density ' + show('dens', p.rho, 4) + ' at ' + tmp(Tm()) + '. ' + H.rangeNote(S.f, Tm()) : '';
+        if (P_ === 'pipe') { $('mdHint').textContent = p ? show('flow', S.md / p.rho, 4) + ' of ' + p.name.toLowerCase() : ''; }
+        var Tst = P_ === 'tank' ? S.Ts : S.T1;
+        $('status').className = 'badge ' + (Tst > S.T2 ? 'text-bg-primary' : 'text-bg-warning'); $('status').textContent = Tst > S.T2 ? 'Cooling' : Tst < S.T2 ? 'Warming' : 'No change';
+        $('placeName').textContent = P_ === 'tank' ? (okT ? dur(t) + ' to ' + tmp(S.Te) : 'Cooling time') : 'Outlet ' + tmp(Tout);
+        $('placeSub').textContent = P_ === 'tank' ? show('mass', S.m, 4) + ' from ' + tmp(S.Ts) + ', surroundings ' + tmp(S.T2) : show('m', S.L, 4) + ' of pipe, ' + show('kgs', S.md, 4) + ', surroundings ' + tmp(S.T2);
+        var F = [['Temperature at the outlet', tmp(Tout), 'Drop ' + show('dtemp', S.T1 - Tout, 4)], ['Heat ' + (P <= 0 ? 'lost' : 'gained') + ' along the pipe', show('w', Math.abs(P), 4), show('wm', Math.abs(P) / S.L, 4) + ' on average'],
+            ['Length to reach ' + tmp(S.Tx), fin(Lx) ? show('m', Lx, 4) : 'Never', fin(Lx) ? 'From the inlet' : 'Not between the inlet and surroundings'], ['Cooling time in the tank', dur(t), okT ? tmp(S.Ts) + ' to ' + tmp(S.Te) : 'Te must lie between Ts and T2'],
+            ['Heat ' + (E <= 0 ? 'given up' : 'taken in') + ' in the tank', en(Math.abs(E)), sig(Math.abs(E) / 3.6e6, 4) + ' kWh'], ['Time constant of the tank', dur(tau), 'm cp ÷ (U A)']];
+        F = P_ === 'tank' ? F.slice(3) : F.slice(0, 3);
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = P_ === 'tank' ? 'Standing still, the fluid falls ' + sig(63.2, 3) + ' % of the way to the surroundings in ' + dur(tau) + (okT ? ', and reaches ' + tmp(S.Te) + ' in ' + dur(t) + '.' : '.') : 'Along ' + show('m', S.L, 4) + ' the fluid ' + (Tout < S.T1 ? 'cools' : 'warms') + ' by ' + show('dtemp', Math.abs(S.T1 - Tout), 3) + '.';
+        var rows = [];
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Specific heat capacity, cp', show('cp', S.cp, 5), p ? p.name + ' at ' + tmp(Tm()) : 'Your value');
+        if (P_ === 'pipe') {
+        rw('Heat transfer per metre, U′', show('cond', ul, 4), S.ug === 'A' ? 'U π d, d ' + show('len', S.bore, 4) : '');
+        rw('Decay length, ṁ cp ÷ U′', show('m', S.md * S.cp / ul, 4), 'Over which the excess temperature falls to 37 %');
+        rw('Temperature at the outlet', tmp(Tout), 'After ' + show('m', S.L, 4));
+        rw('Heat flow along the pipe', show('w', P, 4), P < 0 ? 'Lost' : 'Gained');
+        rw('Length to reach ' + tmp(S.Tx), fin(Lx) ? show('m', Lx, 4) : '–', '');
+        } else {
+        rw('Time constant, m cp ÷ (U A)', dur(tau), 'Over which the excess temperature falls to 37 %');
+        rw('Time to cool from ' + tmp(S.Ts) + ' to ' + tmp(S.Te), dur(t), fin(t) ? sig(t, 5) + ' s' : '');
+        rw('Heat flow at the start', show('w', S.Ut * S.A * (S.Ts - S.T2), 4), 'U A (Ts − T2)');
+        rw('Energy given up or taken in', en(E), sig(E / 3.6e6, 4) + ' kWh');
+        }
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = P_ === 'tank' ? 'Tank' : 'Pipe'; $('barValue').textContent = P_ === 'tank' ? dur(t) + ' to ' + tmp(S.Te) : 'Outlet ' + tmp(Tout) + ' · ' + show('w', Math.abs(P), 4);
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function figures() {
+        var box = $(P_ === 'tank' ? 'tFig' : 'pFig').parentNode, Wb = box.clientWidth || 800, Wf = Math.min(Wb, 760), k, pa = [], pb = [];
+        if (P_ === 'pipe') {
+        var Lm = Math.max(S.L * 1.5, 1e-6);
+        for (k = 0; k <= 80; k++) { var x = Lm * k / 80; pa.push([C.fromSI('m', x), C.fromSI('temp', H.pipeAt(S.T1, S.T2, S.md, S.cp, X.ul, x))]); }
+        $('pFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pa, cls: 'pl-curve' }], name: 'Temperature along the pipe', unit: C.unit('temp'), xName: 'Distance from the inlet (' + C.unit('m') + ')', xmin: 0, xmax: C.fromSI('m', Lm), vmin0: false,
+            hline: { v: C.fromSI('temp', S.T2), label: 'Surroundings' }, dots: [[C.fromSI('m', S.L), C.fromSI('temp', X.Tout), 'Outlet: ' + tmp(X.Tout)]] });
+        return; }
+        var tm = fin(X.t) ? Math.max(X.t * 1.4, X.tau * 0.5) : X.tau * 3, sc = tm > 7200 ? 3600 : tm > 120 ? 60 : 1, su = sc === 3600 ? 'h' : sc === 60 ? 'min' : 's';
+        for (k = 0; k <= 80; k++) { var t = tm * k / 80; pb.push([t / sc, C.fromSI('temp', H.coolAt(S.Ts, S.T2, S.m, S.cp, S.Ut, S.A, t))]); }
+        $('tFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: pb, cls: 'pl-curve' }], name: 'Temperature in the tank', unit: C.unit('temp'), xName: 'Time (' + su + ')', xmin: 0, xmax: tm / sc, vmin0: false,
+            hline: { v: C.fromSI('temp', S.T2), label: 'Surroundings' }, dots: fin(X.t) ? [[X.t / sc, C.fromSI('temp', S.Te), 'Te ' + tmp(S.Te) + ' after ' + dur(X.t)]] : [] });
+    }
+    U.fill(S); showRows(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thermal Expansion Calculator – Calculate Twice</title>
+    <meta name="description" content="Mean expansion coefficient of metals over any temperature range, part growth, and differential expansion of two chains of parts.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/thermal-expansion.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Thermal Expansion Calculator – Calculate Twice">
+    <meta property="og:description" content="Mean expansion coefficient of metals over any temperature range, part growth, and differential expansion of two chains of parts.">
+    <meta property="og:url" content="https://www.calculatetwice.com/thermal-expansion.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Thermal Expansion Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Mean expansion coefficient of metals over any temperature range, part growth, and differential expansion of two chains of parts.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/thermal-expansion.html#app", "name": "Thermal Expansion", "url": "https://www.calculatetwice.com/thermal-expansion.html", "description": "Mean expansion coefficient of metals over any temperature range, part growth, and differential expansion of two chains of parts.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Thermal Expansion", "item": "https://www.calculatetwice.com/thermal-expansion.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#thermal-expansion">Thermal Expansion</a>
+        <a href="#material">Materials</a>
+        <a href="#part">Part and Temperatures</a>
+        <a href="#chain">Chain of Parts</a>
+        <a href="#typical">Typical Curves</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="thermal-expansion">
+        <h1 class="mb-3">Thermal Expansion</h1>
+        <p>Work out how much a metal part grows when it warms, from one known coefficient of expansion, since the mean coefficient changes with temperature. Give the material group and the value with its range, and see the mean coefficient for your range, the growth of the part, and how a chain of parts of different metals grows against another.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The thermal expansion calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Thermal expansion</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#material" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="aFig"></figure>
+                <figure class="mb-0" id="dlFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Materials</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inPick">Take the values of a listed material<span class="calc-hint">Sets the group and the known value below</span></label>
+            <select class="form-select" id="inPick"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inGp">Material group<span class="calc-hint" id="gpHint"></span></label>
+            <select class="form-select" id="inGp" data-k="gp" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="inAK">Known mean coefficient of expansion, α<span class="calc-hint" id="aHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAK" data-k="aK" data-kind="expan" data-min="0.01" data-max="100" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expan">×10⁻⁶/°C</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inT1">For heating from T0 to T<span class="calc-hint">The range your value is given for, such as 20 to 100 °C</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inT1" data-k="t1" data-kind="temp" data-min="-273" data-max="3000" data-d="1" step="any" inputmode="decimal" aria-label="From T0"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inT2" data-k="t2" data-kind="temp" data-min="-273" data-max="3000" data-d="1" step="any" inputmode="decimal" aria-label="To T"><span class="input-group-text" data-unit="temp">°C</span></div></div>
+        </div>
+    </section>
+
+    <section id="part">
+        <h2 class="border-top pt-4 mt-5">Part and Temperatures</h2>
+        <div class="calc-row">
+            <label for="inTI">Heated from TI to TE<span class="calc-hint">Give TE below TI for cooling</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inTI" data-k="tI" data-kind="temp" data-min="-273" data-max="3000" data-d="1" step="any" inputmode="decimal" aria-label="Start, TI"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inTE" data-k="tE" data-kind="temp" data-min="-273" data-max="3000" data-d="1" step="any" inputmode="decimal" aria-label="End, TE"><span class="input-group-text" data-unit="temp">°C</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inL0">Length of the part at TI, L0</label>
+            <div class="input-group"><input type="number" class="form-control" id="inL0" data-k="L0" data-kind="len" data-min="1e-6" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+    </section>
+
+    <section id="chain">
+        <h2 class="border-top pt-4 mt-5">Chain of Parts</h2>
+        <p>Parts in a row along one line, such as a shaft with its bearings and spacers, or a bolt through a stack of plates. Put each part in group A or group B to compare how much the two groups grow, or leave it out.</p>
+        <div class="calc-row">
+            <label for="inCTI">Heated from TI to TE</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inCTI" data-k="cI" data-kind="temp" data-min="-273" data-max="3000" data-d="1" step="any" inputmode="decimal" aria-label="Start, TI"><span class="input-group-text" data-unit="temp">°C</span></div><div class="input-group"><input type="number" class="form-control" id="inCTA" data-k="cA" data-kind="temp" data-min="-273" data-max="3000" data-d="1" step="any" inputmode="decimal" aria-label="End, TE"><span class="input-group-text" data-unit="temp">°C</span></div></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="sepLabel">End temperature of group B</span>
+            <div class="btn-group" role="group" aria-labelledby="sepLabel">
+                <input type="radio" class="btn-check" name="sepb" id="inSameB" autocomplete="off"><label class="btn btn-outline-secondary" for="inSameB">Same as group A</label>
+                <input type="radio" class="btn-check" name="sepb" id="inSepB" autocomplete="off"><label class="btn btn-outline-secondary" for="inSepB">Its own</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub" id="tebRow">
+            <label for="inCTB">End temperature of group B</label>
+            <div class="input-group"><input type="number" class="form-control" id="inCTB" data-k="cB" data-kind="temp" data-min="-273" data-max="3000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inNp">Number of parts</label>
+            <select class="form-select" id="inNp"></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 tp-ptable" id="partTable"></table></div>
+        <p class="small text-body-secondary mt-2 mb-0">A blank α20–100 takes the usual value of the group. A blank last column takes the coefficient for this heating from the model.</p>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="chainTable"></table></div>
+        <figure class="mt-3 mb-0" id="chainFig"></figure>
+    </section>
+
+    <section id="typical">
+        <h2 class="border-top pt-4 mt-5">Typical Curves</h2>
+        <p>How the mean coefficient of expansion from 20 °C changes with temperature for the usual member of each group. Dashed parts are estimates beyond the range the model was built on.</p>
+        <div class="calc-row">
+            <label for="inFam">Family</label>
+            <select class="form-select" id="inFam" data-k="fam" data-num></select>
+        </div>
+        <figure class="mb-0" id="famFig"></figure>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A part of length L0 heated from TI to TE grows by ΔL = L0 α (TE − TI), where α is the mean (secant) coefficient of expansion over that range. Data sheets give α for set ranges, usually 20 to 100 °C, and α rises with temperature for most metals, so the value for 20 to 100 °C understates the growth at a few hundred degrees.</li>
+            <li>For each material group an empirical model gives how the mean coefficient from 20 °C rises in each 100 °C step from −200 °C to 1000 °C. Your known value for one range fixes the level of the curve. The model then gives the mean coefficient for any other range: α(TI→TE) = [α(20→TE)(TE − 20) − α(20→TI)(TI − 20)] ÷ (TE − TI).</li>
+            <li>Steels show a dip near 700 to 900 °C where they change phase. Austenitic stainless steels, copper and aluminium alloys have none.</li>
+            <li>Outside the range of temperatures the group's model was built on, the curve is an estimate and is drawn dashed. Above the usual melting range of the group the results mean nothing and are marked.</li>
+            <li>A chain of parts grows by the sum of the parts' growths. Comparing two groups shows, for example, how a steel bolt and an aluminium housing it clamps grow apart, or how a bearing's end float changes with temperature.</li>
+            <li>The model gives a reasoned estimate for a typical member of the group. The data of the material's maker, or a measurement, comes first wherever you have it.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Coefficients of expansion of cast irons, steels and stainless steels from EN 1561, EN 1563, EN 16079, EN 10088-1, EN 10095, EN 10269 and EN 10302. Of light alloys from EN 1753 and the engineering handbooks.</li>
+            <li>The change of the coefficient with temperature from the published curves for each group of materials.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Temperatures are in °C and lengths in mm. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Curve of the Group</h3>
+<dl class="eq-list">
+<dt>Mean coefficient from 20 °C</dt><dd><span class="eq"><var>α</var><sub>20</sub>(<var>t</var>) = <var>α</var><sub>100</sub> + <var>δ</var>(<var>t</var>)</span><span class="eq-note"><span class="eq"><var>δ</var>(<var>t</var>)</span> the rise of the curve of the metal&#x27;s group over its value from 20 to 100 °C, set for each 100 °C step from −200 to 1000 °C with straight lines between</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>20</sub></span></th><td>Mean coefficient of expansion from 20 °C to <span class="eq"><var>t</var></span></td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>A temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>100</sub></span></th><td>Basic coefficient, 20 to 100 °C</td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Rise of the group&#x27;s curve</td><td>10⁻⁶/°C</td></tr></tbody></table></dd>
+<dt>Mean coefficient between two temperatures</dt><dd><span class="eq"><var>α</var>(<var>t</var><sub>1</sub>, <var>t</var><sub>2</sub>) = <span class="eq-fr"><span><var>α</var><sub>20</sub>(<var>t</var><sub>2</sub>)(<var>t</var><sub>2</sub> − 20) − <var>α</var><sub>20</sub>(<var>t</var><sub>1</sub>)(<var>t</var><sub>1</sub> − 20)</span><span><var>t</var><sub>2</sub> − <var>t</var><sub>1</sub></span></span></span><span class="eq-note">From the growth from 20 °C to each temperature</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Your mean coefficient of expansion</td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>1</sub></span></th><td>Start temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>2</sub></span></th><td>End temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>20</sub></span></th><td>Mean coefficient of expansion from 20 °C to <span class="eq"><var>t</var></span></td><td>10⁻⁶/°C</td></tr></tbody></table></dd>
+<dt>Basic coefficient from your value</dt><dd><span class="eq"><var>α</var>(<var>T</var><sub>0</sub>, <var>T</var>) = <var>α</var></span><span class="eq-note">The value of <span class="eq"><var>α</var><sub>100</sub></span> that gives your coefficient over your range. The curve only moves up or down with <span class="eq"><var>α</var><sub>100</sub></span>, so it follows directly.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Your mean coefficient of expansion</td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>0</sub></span></th><td>Start of the range of your coefficient</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>End of the range of your coefficient</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>100</sub></span></th><td>Basic coefficient, 20 to 100 °C</td><td>10⁻⁶/°C</td></tr></tbody></table></dd>
+<dt>Mean coefficient of the part</dt><dd><span class="eq"><var>α</var><sub>m</sub> = <var>α</var>(<var>T</var><sub>I</sub>, <var>T</var><sub>E</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>m</sub></span></th><td>Mean coefficient from <span class="eq"><var>T</var><sub>I</sub></span> to <span class="eq"><var>T</var><sub>E</sub></span></td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Your mean coefficient of expansion</td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>I</sub></span></th><td>Start temperature of the part</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>E</sub></span></th><td>End temperature of the part</td><td>°C</td></tr></tbody></table></dd>
+<dt>Range</dt><dd><span class="eq-say">The curve holds from −200 to 1000 °C. Outside the group&#x27;s own range it is an estimate, and above its melting range there is no result.</span></dd>
+</dl>
+<h3 class="h6 mt-4">The Part</h3>
+<dl class="eq-list">
+<dt>Growth</dt><dd><span class="eq">Δ<var>L</var> = 10<sup>−6</sup> <var>α</var><sub>m</sub> <var>L</var><sub>0</sub>(<var>T</var><sub>E</sub> − <var>T</var><sub>I</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>L</var></span></th><td>Growth of the part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>m</sub></span></th><td>Mean coefficient from <span class="eq"><var>T</var><sub>I</sub></span> to <span class="eq"><var>T</var><sub>E</sub></span></td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>0</sub></span></th><td>Length of the part at <span class="eq"><var>T</var><sub>I</sub></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>E</sub></span></th><td>End temperature of the part</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>I</sub></span></th><td>Start temperature of the part</td><td>°C</td></tr></tbody></table></dd>
+<dt>Strain</dt><dd><span class="eq"><var>ε</var> = <var>α</var><sub>m</sub>(<var>T</var><sub>E</sub> − <var>T</var><sub>I</sub>)</span><span class="eq-note">In 10⁻⁶</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Strain</td><td>10⁻⁶</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>m</sub></span></th><td>Mean coefficient from <span class="eq"><var>T</var><sub>I</sub></span> to <span class="eq"><var>T</var><sub>E</sub></span></td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>E</sub></span></th><td>End temperature of the part</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>I</sub></span></th><td>Start temperature of the part</td><td>°C</td></tr></tbody></table></dd>
+<dt>Length at the end temperature</dt><dd><span class="eq"><var>L</var> = <var>L</var><sub>0</sub> + Δ<var>L</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length at <span class="eq"><var>T</var><sub>E</sub></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>0</sub></span></th><td>Length of the part at <span class="eq"><var>T</var><sub>I</sub></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>L</var></span></th><td>Growth of the part</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chain of Parts</h3>
+<dl class="eq-list">
+<dt>Growth of each part</dt><dd><span class="eq">Δ<var>L</var><sub>i</sub> = 10<sup>−6</sup> <var>α</var><sub>i</sub> <var>L</var><sub>i</sub>(<var>T</var><sub>E</sub> − <var>T</var><sub>I</sub>)</span><span class="eq-note"><span class="eq"><var>α</var><sub>i</sub></span> from the curve of its group from <span class="eq"><var>T</var><sub>I</sub></span> to <span class="eq"><var>T</var><sub>E</sub></span>, or its own value. Group B can end at its own temperature.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>L</var><sub>i</sub></span></th><td>Growth of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>i</sub></span></th><td>Mean coefficient of part <span class="eq"><var>i</var></span></td><td>10⁻⁶/°C</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>i</sub></span></th><td>Length of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>E</sub></span></th><td>End temperature of the part</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>I</sub></span></th><td>Start temperature of the part</td><td>°C</td></tr></tbody></table></dd>
+<dt>Growth of each group</dt><dd><span class="eq"><span class="eq-one">Δ<var>L</var><sub>A</sub> = Σ<sub>A</sub> Δ<var>L</var><sub>i</sub></span><span class="eq-one">Δ<var>L</var><sub>B</sub> = Σ<sub>B</sub> Δ<var>L</var><sub>i</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>L</var><sub>A</sub></span></th><td>Growth of group A</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>L</var><sub>i</sub></span></th><td>Growth of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>L</var><sub>B</sub></span></th><td>Growth of group B</td><td>mm</td></tr></tbody></table></dd>
+<dt>Difference</dt><dd><span class="eq"><var>D</var> = Δ<var>L</var><sub>A</sub> − Δ<var>L</var><sub>B</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Group A less group B</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>L</var><sub>A</sub></span></th><td>Growth of group A</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>L</var><sub>B</sub></span></th><td>Growth of group B</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same material and parts. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="elastic-modulus-and-temperature.html">Elastic Modulus and Temperature</a><span class="text-body-secondary">How the stiffness of the same metals falls as they warm.</span></li>
+            <li><a href="shrink-fit.html">Shrink Fit</a><span class="text-body-secondary">Heating a hub to shrink it onto a shaft.</span></li>
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">A bolt and plates of different metals under heat.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#thermal-expansion" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="thermal-data.js?v=88a6b61527"></script>
+<script src="thermal-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script src="thermal-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Thermal Expansion. The model is in thermal-engine.js (°C, 10⁻⁶/°C, mm), its data in thermal-data.js, the form handling in
+   fluid-ui.js, the charts in ballistics-draw.js and the bars in thermal-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.THERMAL, U = window.FUI, CH = window.BALLDRAW, TD = window.TPDRAW;
+    if (!C || !E || !U || !CH || !TD) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.texp.v1', NB = ' ', D = E.D, MAXP = 15;
+    var FAM = [[21, 23, 24, 26], [1, 5, 4, 7], [12, 17, 19, 15], [31, 33, 34, 39], [35, 37, 41, 42]];
+    var DEF = { u: 'si', gp: 11, aK: 11.1, t1: 20, t2: 100, tI: 20, tE: 500, L0: 100, cI: 20, cA: 260, cB: 260, sepB: false, fam: 1,
+        parts: [[1, 10, 20, null, null], [1, 8, 14, null, null], [1, 75, 16, null, null], [1, 170, 5, null, null], [2, 165, 1, null, null], [2, 100, 18, null, null]] };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+
+    /* the lists */
+    var opt = '', open = false;
+    D.ag.forEach(function (r, i) {
+        if (r[1] === 2) { opt += (open ? '</optgroup>' : '') + '<optgroup label="' + esc(r[0]) + '">'; open = true; }
+        else if (r[1] === 0) { opt += '<option value="' + (i + 1) + '">' + esc(r[0]) + '</option>'; }
+    });
+    $('inGp').innerHTML = opt + (open ? '</optgroup>' : '');
+    opt = '<option value="-1">Choose…</option>'; open = false;
+    D.am.forEach(function (r, i) {
+        if (r[0] === '#') { opt += (open ? '</optgroup>' : '') + '<optgroup label="' + esc(r[1]) + '">'; open = true; }
+        else { opt += '<option value="' + i + '">' + esc(r[0]) + '</option>'; }
+    });
+    $('inPick').innerHTML = opt + (open ? '</optgroup>' : '');
+    $('inFam').innerHTML = D.fam.map(function (f, i) { return '<option value="' + i + '">' + esc(f[0].replace('Metals and Alloys 2', 'Nickel, titanium, beryllium and cobalt').replace('Metals and Alloys', 'Aluminium, copper and magnesium')) + '</option>'; }).join('');
+    $('inNp').innerHTML = Array.apply(null, Array(MAXP)).map(function (x, i) { return '<option value="' + (i + 1) + '">' + (i + 1) + '</option>'; }).join('');
+    function redGroup(row) { var gp = D.red[row - 1]; return gp ? E.aGroup(gp) : { name: 'Other', id: 0, a100: 11 }; }
+    var redOpts = D.red.map(function (gp, i) { return '<option value="' + (i + 1) + '">' + esc(gp ? E.aGroup(gp).name : 'Other') + '</option>'; }).join('');
+
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    if (!E.aGroup(S.gp) || E.aGroup(S.gp).flag !== 0) { S.gp = DEF.gp; }
+    S.sepB = !!S.sepB;
+    if (!Array.isArray(S.parts) || !S.parts.length || S.parts.length > MAXP) { S.parts = DEF.parts.map(function (p) { return p.slice(); }); }
+    S.parts = S.parts.map(function (p, i) {
+        var q = Array.isArray(p) ? p : [], d = DEF.parts[Math.min(i, DEF.parts.length - 1)];
+        return [[0, 1, 2].indexOf(q[0]) >= 0 ? q[0] : d[0], inR(q[1], 1e-6, 1e9, d[1]), inR(q[2], 1, D.red.length, d[2]) | 0, q[3] === null ? null : inR(q[3], 0.01, 100, null), q[4] === null ? null : inR(q[4], 0, 100, null)];
+    });
+    C.save(KEY, S);
+
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function al(v) { return sig(C.fromSI('expan', v), 3) + NB + C.unit('expan').replace('/', '/\u2060'); }
+    function tmp(v) { return num(C.fromSI('temp', v), 0) + NB + C.unit('temp'); }
+    function rng(a, b) { return num(C.fromSI('temp', a), 0) + ' to ' + tmp(b); }
+    function len(v) { return show('len', v, 4); }
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); fillParts(); } if (k === 'gp') { $('inPick').value = '-1'; } showRows(); }
+    U.bind(S, changed, after);
+    function showRows() { $('tebRow').hidden = !S.sepB; $('inSepB').checked = S.sepB; $('inSameB').checked = !S.sepB; }
+    ['inSepB', 'inSameB'].forEach(function (id) { $(id).addEventListener('change', function () { S.sepB = $('inSepB').checked; showRows(); changed(); }); });
+
+    /* a listed material: its group, its value and the range it is for */
+    function parseRange(s) {
+        var m = String(s).trim().match(/^(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)$/);
+        return m ? [+m[1], +m[2]] : (fin(parseFloat(s)) ? [parseFloat(s), parseFloat(s)] : null);
+    }
+    $('inPick').addEventListener('change', function () {
+        var r = D.am[+this.value]; if (!r || r[0] === '#') { return; }
+        var a = parseFloat(r[2]), t = parseRange(r[3]);
+        if (!fin(a) || !t) { C.toast('No usable value is listed for ' + r[0] + '.'); return; }
+        if (t[0] === t[1]) { t = [20, t[1] === 20 ? 100 : t[1]]; }
+        S.gp = r[1]; S.aK = a; S.t1 = t[0]; S.t2 = t[1];
+        U.fill(S); changed();
+        C.toast(r[0] + ': ' + al(a) + ' for ' + rng(t[0], t[1]) + '.');
+    });
+
+    /* the chain of parts */
+    function fillParts() {
+        $('inNp').value = String(S.parts.length);
+        $('partTable').innerHTML = '<thead><tr><th>Part</th><th>Group</th><th>Length (' + esc(C.unit('len')) + ')</th><th>Material group</th><th>α 20–100 °C (' + esc(C.unit('expan')) + ')</th><th>α this heating (' + esc(C.unit('expan')) + ')</th></tr></thead><tbody>'
+            + S.parts.map(function (p, i) {
+                var n = 'Part ' + (i + 1), g = redGroup(p[2]);
+                return '<tr><td>' + (i + 1) + '</td>'
+                    + '<td><select class="form-select form-select-sm tp-c-grp" id="pg' + i + '" aria-label="' + n + ', group"><option value="1">A</option><option value="2">B</option><option value="0">Left out</option></select></td>'
+                    + '<td><input type="number" class="form-control form-control-sm tp-c-num" id="pl' + i + '" step="any" inputmode="decimal" aria-label="' + n + ', length in ' + esc(C.unit('len')) + '"></td>'
+                    + '<td><select class="form-select form-select-sm tp-c-mat" id="pm' + i + '" aria-label="' + n + ', material group">' + redOpts + '</select></td>'
+                    + '<td><input type="number" class="form-control form-control-sm tp-c-num" id="pa' + i + '" step="any" inputmode="decimal" placeholder="Auto ' + esc(trim(C.fromSI('expan', g.a100), 2)) + '" aria-label="' + n + ', α from 20 to 100 °C"></td>'
+                    + '<td><input type="number" class="form-control form-control-sm tp-c-num" id="po' + i + '" step="any" inputmode="decimal" placeholder="Auto" aria-label="' + n + ', α for this heating, blank for the model"></td></tr>';
+            }).join('') + '</tbody>';
+        S.parts.forEach(function (p, i) {
+            $('pg' + i).value = String(p[0]); $('pm' + i).value = String(p[2]);
+            $('pl' + i).value = trim(C.fromSI('len', p[1]), C.units === 'imp' ? 4 : 2);
+            $('pa' + i).value = p[3] === null ? '' : trim(C.fromSI('expan', p[3]), 2);
+            $('po' + i).value = p[4] === null ? '' : trim(C.fromSI('expan', p[4]), 2);
+            $('pg' + i).addEventListener('change', function () { p[0] = +this.value; changed(); });
+            $('pm' + i).addEventListener('change', function () { p[2] = +this.value; p[3] = null; $('pa' + i).value = ''; $('pa' + i).placeholder = 'Auto ' + trim(C.fromSI('expan', redGroup(p[2]).a100), 2); changed(); });
+            function numIn(el, j, kind, lo, hi, nul) {
+                el.addEventListener('input', function () {
+                    var t = this.value.trim(), x = parseFloat(t), si = C.toSI(kind, x);
+                    if (t === '' && nul) { this.classList.remove('is-invalid'); p[j] = null; changed(); return; }
+                    if (!fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+                    this.classList.remove('is-invalid'); p[j] = si; changed();
+                });
+            }
+            numIn($('pl' + i), 1, 'len', 1e-6, 1e9, false); numIn($('pa' + i), 3, 'expan', 0.01, 100, true); numIn($('po' + i), 4, 'expan', 0, 100, true);
+        });
+    }
+    $('inNp').addEventListener('change', function () {
+        var n = +this.value;
+        while (S.parts.length < n) { S.parts.push([1, 100, 5, null, null]); }
+        S.parts.length = n; fillParts(); changed();
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#thermal-expansion'; }
+    C.shareButtons(shareLink);
+
+    function render() {
+        var o = E.expansion({ gp: S.gp, aK: S.aK, t1: S.t1, t2: S.t2, tI: S.tI, tE: S.tE, L0: S.L0 }), g = o.g;
+        var ch = E.chain({ tI: S.cI, tEA: S.cA, tEB: S.cB, sepB: S.sepB, parts: S.parts.map(function (p) { var rg = redGroup(p[2]); return { grp: p[0], L: p[1], id: rg.id, a100: p[3] === null ? rg.a100 : p[3], aOwn: p[4] }; }) });
+        X = { o: o, ch: ch };
+        $('gpHint').textContent = 'Model built for ' + rng(g.tmin, g.tmax) + '. Melts from about ' + tmp(g.tlim);
+        $('aHint').textContent = 'Usual for this group ' + (C.units === 'imp' ? g.aRangeF + ' ×10⁻⁶/°F' : g.aRange + ' ×10⁻⁶/°C') + ' for ' + rng(20, 100);
+        var st = o.melt ? ['text-bg-danger', 'Above the melting range'] : o.err ? ['text-bg-danger', 'Fails'] : o.est ? ['text-bg-warning', 'Estimated'] : ['text-bg-success', 'Passes'];
+        $('status').className = 'badge ' + st[0]; $('status').textContent = st[1];
+        $('placeName').textContent = 'ΔL ' + (o.dL >= 0 ? '+' : '') + len(o.dL);
+        $('placeSub').textContent = g.name + ', ' + rng(S.tI, S.tE);
+        var F = [['Mean coefficient, TI to TE', al(o.a), rng(S.tI, S.tE)], ['Growth of the part, ΔL', len(o.dL), 'Strain ' + sig(o.a * (S.tE - S.tI), 4) + ' ×10⁻⁶'],
+            ['Length at TE', len(o.L), 'From ' + len(S.L0)], ['Basic coefficient, 20 to 100 °C', al(o.a100), 'From your ' + al(S.aK) + ' for ' + rng(S.t1, S.t2)],
+            ['Chain, group A − group B', len(ch.diff), 'A ' + len(ch.A) + ', B ' + len(ch.B)], ['Model range of the group', rng(g.tmin, g.tmax), 'Melts from about ' + tmp(g.tlim)]];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = (o.melt ? 'A temperature is above the usual melting range of the group, so the results mean nothing there. '
+            : o.err ? 'A temperature is outside the model\'s range of ' + rng(E.TMIN, E.TMAX) + '. The values there are held at the limit. '
+            : o.est ? 'A temperature is outside the range of ' + rng(g.tmin, g.tmax) + ' the group\'s model was built on, so the result is an estimate. ' : '')
+            + 'The coefficient for ' + rng(S.tI, S.tE) + ' is ' + sig((o.a / S.aK - 1) * 100, 2) + ' % ' + (o.a >= S.aK ? 'above' : 'below') + ' the value you gave for ' + rng(S.t1, S.t2) + '.';
+        var rows = [];
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        rw('Material group', g.name, '');
+        rw('Usual coefficient for 20 to 100 °C', C.units === 'imp' ? g.aRangeF + ' ×10⁻⁶/°F' : g.aRange + ' ×10⁻⁶/°C', 'Usual member ' + al(g.a100));
+        rw('Your known coefficient', al(S.aK), 'For ' + rng(S.t1, S.t2));
+        rw('Basic coefficient, 20 to 100 °C', al(o.a100), 'Fits the model to your value');
+        rw('Mean coefficient for this heating', al(o.a), rng(S.tI, S.tE));
+        rw('Coefficient from 20 °C to TI and to TE', al(E.at20(g.id, o.a100, Math.max(E.TMIN, Math.min(E.TMAX, S.tI)))) + ', ' + al(E.at20(g.id, o.a100, Math.max(E.TMIN, Math.min(E.TMAX, S.tE)))), '');
+        rw('Change of temperature, ΔT', show('dtemp', S.tE - S.tI, 4), '');
+        rw('Growth of the part, ΔL = L0 α ΔT', len(o.dL), 'L0 ' + len(S.L0));
+        rw('Length at TE', len(o.L), '');
+        rw('Range the group\'s model was built on', rng(g.tmin, g.tmax), 'Estimated outside it');
+        rw('Usual melting range of the group from', tmp(g.tlim), '');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        var tA = 0, tB = 0;
+        $('chainTable').innerHTML = '<thead><tr><th>Part</th><th>Group</th><th>Length</th><th>α this heating</th><th>Growth, ΔL</th><th>Share of its group</th></tr></thead><tbody>'
+            + S.parts.map(function (p, i) { var q = ch.parts[i], tot = p[0] === 1 ? ch.A : ch.B; return '<tr><td>' + (i + 1) + '</td><td>' + (p[0] === 1 ? 'A' : p[0] === 2 ? 'B' : '–') + '</td><td class="calc-num">' + esc(len(p[1])) + '</td><td class="calc-num">' + esc(al(q.a)) + (p[4] !== null ? ' (yours)' : '') + '</td><td class="calc-num">' + esc(len(q.dL)) + '</td><td class="calc-num">' + (p[0] ? esc(sig(Math.abs(tot) > 0 ? q.dL / tot * 100 : 0, 3)) + ' %' : '–') + '</td></tr>'; }).join('')
+            + '<tr class="fw-semibold"><td colspan="4">Group A, group B, and A − B</td><td class="calc-num" colspan="2">' + esc(len(ch.A) + ', ' + len(ch.B) + ', ' + len(ch.diff)) + '</td></tr></tbody>';
+        $('barPlace').textContent = 'Thermal expansion'; $('barValue').textContent = 'α ' + al(o.a) + ' · ΔL ' + len(o.dL) + ' · A − B ' + len(ch.diff);
+        $('calcBar').hidden = false;
+        figures();
+    }
+    function tAxis(t0, t1, fn) { var pts = [], k; for (k = 0; k <= 120; k++) { var t = t0 + (t1 - t0) * k / 120; pts.push([C.fromSI('temp', t), fn(t)]); } return pts; }
+    function split(pts, a, b) {          /* the solid part inside [a, b] (display units) and the dashed parts outside */
+        var inn = pts.filter(function (p) { return p[0] >= a - 1e-9 && p[0] <= b + 1e-9; }), lo = pts.filter(function (p) { return p[0] <= a + 1e-9; }), hi = pts.filter(function (p) { return p[0] >= b - 1e-9; });
+        return [{ pts: lo, cls: 'tp-s1 tp-d' }, { pts: hi, cls: 'tp-s1 tp-d' }, { pts: inn, cls: 'tp-s1' }];
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function figures() {
+        var box = $('aFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, o = X.o, g = o.g;
+        var t0 = E.TMIN, t1 = Math.min(E.TMAX, g.tlim), ta = C.fromSI('temp', g.tmin), tb = C.fromSI('temp', g.tmax), xmin = C.fromSI('temp', t0), xmax = C.fromSI('temp', t1);
+        var pa = tAxis(t0, t1, function (t) { return C.fromSI('expan', E.at(g.id, o.a100, S.tI, t)); });
+        $('aFig').innerHTML = CH.chart({ W: Wf, H: 250, series: split(pa, ta, tb), name: 'Mean coefficient from TI = ' + tmp(S.tI), unit: C.unit('expan'), xName: 'End temperature (' + C.unit('temp') + ')', xmin: xmin, xmax: xmax,
+            dots: [[C.fromSI('temp', Math.max(t0, Math.min(t1, S.tE))), C.fromSI('expan', o.a), 'TE ' + tmp(S.tE) + ': ' + al(o.a)]] })
+            + legend([['tp-k1', 'Model range of the group'], ['tp-kd', 'Estimate']]);
+        var pd = tAxis(t0, t1, function (t) { return C.fromSI('len', S.L0 * E.at(g.id, o.a100, S.tI, t) * 1e-6 * (t - S.tI)); });
+        $('dlFig').innerHTML = CH.chart({ W: Wf, H: 250, series: split(pd, ta, tb), name: 'Growth of the part, L0 ' + len(S.L0), unit: C.unit('len'), xName: 'End temperature (' + C.unit('temp') + ')', xmin: xmin, xmax: xmax,
+            dots: [[C.fromSI('temp', Math.max(t0, Math.min(t1, S.tE))), C.fromSI('len', o.dL), 'TE ' + tmp(S.tE) + ': ' + len(o.dL)]] })
+            + '';
+        var ch = X.ch, A = [], B = [];
+        S.parts.forEach(function (p, i) { var q = ch.parts[i], tip = 'Part ' + (i + 1) + ', ' + redGroup(p[2]).name + ': ' + len(q.dL); if (p[0] === 1) { A.push({ v: C.fromSI('len', q.dL), tip: tip }); } else if (p[0] === 2) { B.push({ v: C.fromSI('len', q.dL), tip: tip }); } });
+        $('chainFig').innerHTML = TD.bars({ W: $('chainFig').clientWidth || Wb, A: A, B: B, tA: len(ch.A), tB: len(ch.B) })
+            + '';
+        var fb = $('famFig').parentNode.clientWidth || Wb, ids = FAM[S.fam] || FAM[0], ser = [], leg = [], hi = -1e9;
+        ids.forEach(function (id, j) {
+            var row = D.ag.filter(function (r) { return r[2] === id && r[1] === 0; })[0]; if (!row) { return; }
+            var a100 = row[3], lo = Math.max(E.TMIN, -200), top = Math.min(E.TMAX, row[9]);
+            hi = Math.max(hi, top);
+            var pts = tAxis(lo, top, function (t) { return C.fromSI('expan', E.at20(id, a100, t)); }), a = C.fromSI('temp', row[7]), b = C.fromSI('temp', row[8]);
+            ser.push({ pts: pts.filter(function (p) { return p[0] <= a + 1e-9; }), cls: 'tp-s' + (j + 1) + ' tp-d' }, { pts: pts.filter(function (p) { return p[0] >= b - 1e-9; }), cls: 'tp-s' + (j + 1) + ' tp-d' }, { pts: pts.filter(function (p) { return p[0] >= a - 1e-9 && p[0] <= b + 1e-9; }), cls: 'tp-s' + (j + 1) });
+            leg.push(['tp-k' + (j + 1), D.fam[S.fam][1][j] || row[0]]);
+        });
+        $('famFig').innerHTML = CH.chart({ W: fb, H: 280, series: ser, name: 'Mean coefficient from 20 °C', unit: C.unit('expan'), xName: 'Temperature (' + C.unit('temp') + ')', xmin: C.fromSI('temp', -200), xmax: C.fromSI('temp', hi) })
+            + legend(leg.concat([['tp-kd', 'Estimate']]));
+    }
+    U.fill(S); showRows(); fillParts(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (X) { figures(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

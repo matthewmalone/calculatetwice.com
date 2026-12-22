@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selective Assembly Calculator – Calculate Twice</title>
+    <meta name="description" content="Sort parts into groups and pair them to hold a closed size tighter than the tolerances: usable groups and maximum output from stock.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/selective-assembly.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Selective Assembly Calculator – Calculate Twice">
+    <meta property="og:description" content="Sort parts into groups and pair them to hold a closed size tighter than the tolerances: usable groups and maximum output from stock.">
+    <meta property="og:url" content="https://www.calculatetwice.com/selective-assembly.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Selective Assembly Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Sort parts into groups and pair them to hold a closed size tighter than the tolerances: usable groups and maximum output from stock.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/selective-assembly.html#app", "name": "Selective Assembly", "url": "https://www.calculatetwice.com/selective-assembly.html", "description": "Sort parts into groups and pair them to hold a closed size tighter than the tolerances: usable groups and maximum output from stock.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Selective Assembly", "item": "https://www.calculatetwice.com/selective-assembly.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#selective-assembly">Selective Assembly</a>
+        <a href="#chain">Parts and Subsets</a>
+        <a href="#limits">Wanted Closed Size</a>
+        <a href="#stock">Parts in Stock</a>
+        <a href="#combos">Combinations That Fit</a>
+        <a href="#subsets">Subsets</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="selective-assembly">
+        <h1 class="mb-3">Selective Assembly</h1>
+        <p>Hold a closed size tighter than the tolerances of the parts allow by sorting each part into subsets after making and pairing matching subsets, as for pistons and pins or bearing rings and balls. See which combinations of subsets keep the closed size within its limits, which subsets cannot be used, and how many products the parts in stock make.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Selective Assembly</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#chain" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs"><figure class="mb-0" id="fig1"></figure><figure class="mb-0" id="fig2"></figure></div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="chain">
+        <h2 class="border-top pt-4 mt-5">Parts and Subsets</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inNp">Number of parts<span class="calc-hint" id="inNpHint">Up to twenty, besides the closed size</span></label>
+            <select class="form-select" id="inNp"></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 sk-ptable" id="partTable"></table></div>
+        <p class="small text-body-secondary mt-2 mb-0">Count is how many identical pieces of the part go into one product, all taken from the same subset. Each part is sorted after making into the number of subsets given, of equal width across its tolerance. One subset means it is not sorted.</p>
+    </section>
+    <section id="limits">
+        <h2 class="border-top pt-4 mt-5">Wanted Closed Size</h2>
+        <div class="calc-row">
+            <label for="inLL">Lower limit, LL<span class="calc-hint" id="inLLHint">Smallest the closed size may be</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLL" data-k="LL" data-kind="len" data-min="-1000000.0" data-max="1000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inUL">Upper limit, UL<span class="calc-hint" id="inULHint">Largest the closed size may be</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inUL" data-k="UL" data-kind="len" data-min="-1000000.0" data-max="1000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSw">Part to keep interchangeable<span class="calc-hint" id="inSwHint">A spare from any subset must still fit</span></label>
+            <select class="form-select" id="inSw" data-k="sw" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="ll2Row">
+            <label for="inLL2">Lower limit with a spare part<span class="calc-hint" id="inLL2Hint">Usually wider than for assembly</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLL2" data-k="LL2" data-kind="len" data-min="-1000000.0" data-max="1000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="ul2Row">
+            <label for="inUL2">Upper limit with a spare part<span class="calc-hint" id="inUL2Hint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inUL2" data-k="UL2" data-kind="len" data-min="-1000000.0" data-max="1000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+    </section>
+    <section id="stock">
+        <h2 class="border-top pt-4 mt-5">Parts in Stock</h2>
+        <div class="calc-row">
+            <label for="inLot">Fill the stock from a lot of<span class="calc-hint" id="inLotHint">Made centred, with the tolerance at ±3 σ</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLot" data-k="lot" data-min="1" data-max="1000000" data-d="0" step="1" inputmode="numeric"><span class="input-group-text">of each part</span><button type="button" class="btn btn-outline-secondary" id="lotBtn">Fill</button></div>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0 sk-ptable" id="stockTable"></table></div>
+        <p class="small text-body-secondary mt-2 mb-0">The number of pieces of each part sorted into each subset. Change them to the counts in your own stock.</p>
+    </section>
+    </form>
+
+    <section id="combos">
+        <h2 class="border-top pt-4 mt-5">Combinations That Fit</h2>
+        <p class="mb-3" id="comboNote"></p>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="comboTable"></table></div>
+    </section>
+
+    <section id="subsets">
+        <h2 class="border-top pt-4 mt-5">Subsets</h2>
+        <p class="mb-3" id="subNote"></p>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="subTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Each part is measured after making and sorted into subsets of equal width across its tolerance. A combination takes one subset of every part. Its closed size runs from the sum of the minimum sizes to the sum of the maximum, each counted with its sign and its count, as by the worst case.</li>
+            <li>Every combination whose closed size keeps within the wanted limits can be assembled. Too few combinations, or subsets that fit with nothing, waste parts. A great many show the subsets could be fewer or the tolerances wider.</li>
+            <li>Where a part must be replaceable in service by a spare from any subset, the combination must also keep within the limits for a spare with that part unsorted.</li>
+            <li>The most products from the stock is found by linear programming over the combinations that fit, each subset limited by the pieces in it, then rounded to whole products and filled in from what is left. With two parts the answer is exact. With more it is at most a few products short of the upper bound shown.</li>
+            <li>Sorting gives full interchangeability only within the matched subsets: parts from different subsets must not be mixed in service.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Selective assembly by group interchangeability as in engineering practice. The normal distribution for the counts in each subset. Linear programming by the simplex method.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm. Inch values are turned into mm first.</p>
+<h3 class="h6 mt-4">Subsets</h3>
+<dl class="eq-list">
+<dt>Width of a subset</dt><dd><span class="eq"><var>w</var> = <span class="eq-fr"><span><var>T</var></span><span><var>n</var><sub>s</sub></span></span></span><span class="eq-note">Subset <span class="eq"><var>j</var></span> from <span class="eq"><var>l</var><sub>min</sub> + <var>j</var> <var>w</var></span> to <span class="eq"><var>l</var><sub>min</sub> + (<var>j</var> + 1)<var>w</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Width of a subset</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tolerance of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>s</sub></span></th><td>Number of subsets</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Number of a subset</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>min</sub></span></th><td>Least size of a part</td><td>mm</td></tr></tbody></table></dd>
+<dt>Closed size of a combination</dt><dd><span class="eq"><span class="eq-one"><var>Z</var><sub>lo</sub> = Σ <var>c</var><sub>lo</sub></span><span class="eq-one"><var>Z</var><sub>hi</sub> = Σ <var>c</var><sub>hi</sub></span></span><span class="eq-note">Each part&#x27;s subset in the direction of the chain, <span class="eq"><var>k</var></span> times. It fits when <span class="eq"><var>Z</var><sub>lo</sub></span> ≥ <span class="eq"><var>L</var><sub>L</sub></span> and <span class="eq"><var>Z</var><sub>hi</sub></span> ≤ <span class="eq"><var>U</var><sub>L</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var><sub>lo</sub></span></th><td>Least closed size of a combination</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>lo</sub></span></th><td>Lower end of a part&#x27;s share</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>hi</sub></span></th><td>Largest closed size of a combination</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>hi</sub></span></th><td>Upper end of a part&#x27;s share</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Pieces of a part</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>L</sub></span></th><td>Lower limit wanted</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>L</sub></span></th><td>Upper limit wanted</td><td>mm</td></tr></tbody></table></dd>
+<dt>Search</dt><dd><span class="eq-say">Every combination of one subset of each part, cut short where the rest cannot bring the closed size back within the limits</span></dd>
+<dt>Share of a lot in each subset</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>j</sub> = <span class="eq-fr"><span><var>Φ</var>((<var>b</var><sub>j</sub> − <var>m</var>)/<var>σ</var>) − <var>Φ</var>((<var>a</var><sub>j</sub> − <var>m</var>)/<var>σ</var>)</span><span>0.9973</span></span></span><span class="eq-one"><var>σ</var> = <span class="eq-fr"><span><var>T</var></span><span>6</span></span></span></span><span class="eq-note">Parts made centred at ±3σ, none outside the limits</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>j</sub></span></th><td>Share of a lot in subset <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Φ</var></span></th><td>Normal distribution function</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>j</sub></span></th><td>Upper end of subset <span class="eq"><var>j</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mean size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Standard deviation of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>j</sub></span></th><td>Lower end of subset <span class="eq"><var>j</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tolerance of a part</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Products from the Stock</h3>
+<dl class="eq-list">
+<dt>Sets of pieces in each subset</dt><dd><span class="eq"><var>q</var><sub>ij</sub> = <span class="eq-fr"><span><var>N</var><sub>ij</sub></span><span><var>k</var><sub>i</sub></span></span></span><span class="eq-note">Rounded down</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>ij</sub></span></th><td>Sets of pieces of part <span class="eq"><var>i</var></span> in subset <span class="eq"><var>j</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>ij</sub></span></th><td>Pieces of part <span class="eq"><var>i</var></span> in subset <span class="eq"><var>j</var></span> in stock</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr></tbody></table></dd>
+<dt>Most products</dt><dd><span class="eq"><var>P</var> = Σ <var>x</var><sub>c</sub></span><span class="eq-note">The largest <span class="eq"><var>P</var></span> over the combinations that fit, with the products that take subset <span class="eq"><var>j</var></span> of part <span class="eq"><var>i</var></span> no more than <span class="eq"><var>q</var><sub>ij</sub></span>. Solved by the simplex method as a bound and a start, then whole products added one at a time from the combination whose scarcest subset has the most left.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Products made</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>c</sub></span></th><td>Products made from combination <span class="eq"><var>c</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Number of a subset</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Number of a part</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>ij</sub></span></th><td>Sets of pieces of part <span class="eq"><var>i</var></span> in subset <span class="eq"><var>j</var></span></td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chain</h3>
+<dl class="eq-list">
+<dt>Limits of each part</dt><dd><span class="eq"><span class="eq-one"><var>l</var><sub>max</sub> = <var>n</var> + <var>d</var><sub>u</sub></span><span class="eq-one"><var>l</var><sub>min</sub> = <var>n</var> + <var>d</var><sub>l</sub></span><span class="eq-one"><var>m</var> = <span class="eq-fr"><span><var>l</var><sub>max</sub> + <var>l</var><sub>min</sub></span><span>2</span></span></span><span class="eq-one"><var>T</var> = |<var>d</var><sub>u</sub> − <var>d</var><sub>l</sub>|</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>l</var><sub>max</sub></span></th><td>Largest size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Nominal size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>u</sub></span></th><td>Upper deviation of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>min</sub></span></th><td>Least size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>l</sub></span></th><td>Lower deviation of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mean size of a part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tolerance of a part</td><td>mm</td></tr></tbody></table></dd>
+<dt>Nominal closed size</dt><dd><span class="eq"><var>Z</var><sub>n</sub> = Σ <var>s</var><sub>i</sub> <var>k</var><sub>i</sub> <var>n</var><sub>i</sub></span><span class="eq-note"><span class="eq"><var>s</var><sub>i</sub></span> = +1 for a dimension that makes the closed size larger, −1 for one that makes it smaller</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var><sub>n</sub></span></th><td>Nominal closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>i</sub></span></th><td>Direction of part <span class="eq"><var>i</var></span>, +1 or −1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Nominal size of part <span class="eq"><var>i</var></span></td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean closed size</dt><dd><span class="eq"><var>Z</var><sub>m</sub> = Σ <var>s</var><sub>i</sub> <var>k</var><sub>i</sub> <var>m</var><sub>i</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Z</var><sub>m</sub></span></th><td>Mean closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>i</sub></span></th><td>Direction of part <span class="eq"><var>i</var></span>, +1 or −1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>i</sub></span></th><td>Mean size of part <span class="eq"><var>i</var></span></td><td>mm</td></tr></tbody></table></dd>
+<dt>Worst case</dt><dd><span class="eq"><span class="eq-one"><var>T</var><sub>Z</sub> = Σ <var>k</var><sub>i</sub> <var>T</var><sub>i</sub></span><span class="eq-one"><var>Z</var><sub>min</sub> = <var>Z</var><sub>m</sub> − <span class="eq-fr"><span><var>T</var><sub>Z</sub></span><span>2</span></span></span><span class="eq-one"><var>Z</var><sub>max</sub> = <var>Z</var><sub>m</sub> + <span class="eq-fr"><span><var>T</var><sub>Z</sub></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>Z</sub></span></th><td>Worst case tolerance of the closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>How many times part <span class="eq"><var>i</var></span> comes in the chain</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>i</sub></span></th><td>Tolerance of part <span class="eq"><var>i</var></span></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>min</sub></span></th><td>Least closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>m</sub></span></th><td>Mean closed size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Z</var><sub>max</sub></span></th><td>Largest closed size</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same values. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="tolerance-stack-up.html">Tolerance Stack-Up</a><span class="text-body-secondary">Worst case and root sum of squares, with a design of the tolerances.</span></li>
+            <li><a href="iso-hole-and-shaft-tolerances.html">ISO Hole and Shaft Tolerances</a><span class="text-body-secondary">The tolerance zones of a hole and shaft.</span></li>
+            <li><a href="six-sigma-tolerance-analysis.html">Six Sigma Tolerance Analysis</a><span class="text-body-secondary">Process capability of each dimension.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#selective-assembly" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="stack-engine.js?v=88a6b61527"></script>
+<script src="stack-ui.js?v=88a6b61527"></script>
+<script src="stack-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Selective Assembly. The search of combinations and the most products from the stock are in stack-engine.js, the table of parts in
+   stack-ui.js, the drawings in stack-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, K = window.STACK, SU = window.SUI, D = window.STACKDRAW, U = window.FUI;
+    if (!C || !K || !SU || !D || !U) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.select.v1', NB = ' ', LET = SU.LET;
+    var NSOPT = [1, 2, 3, 4, 5, 6].map(function (n) { return [n, String(n)]; });
+    var ROWS = [{ k: 1, nm: 'Bore of the bushing', d: 1, n: 20, up: 0.021, lo: 0, ns: 3 }, { k: 1, nm: 'Pin', d: -1, n: 20, up: -0.007, lo: -0.02, ns: 3 }];
+    var DEF = { u: 'si', rows: ROWS, LL: 0.008, UL: 0.034, sw: -1, LL2: 0.004, UL2: 0.045, lot: 1000, stock: null };
+    var COLS = [{ k: 'k', type: 'num', head: 'Count', min: 1, max: 20, dec: 0, w: 'sk-c-cnt' }, { k: 'nm', type: 'text', head: 'Name' }, { k: 'd', type: 'dir', head: 'Direction' },
+        { k: 'n', type: 'len', head: function () { return 'Nominal (' + C.unit('len') + ')'; }, min: 0, max: 1e6 },
+        { k: 'up', type: 'dev', head: function () { return 'Upper deviation (' + C.unit('len') + ')'; }, min: -1000, max: 1000 },
+        { k: 'lo', type: 'dev', head: function () { return 'Lower deviation (' + C.unit('len') + ')'; }, min: -1000, max: 1000 },
+        { k: 'ns', type: 'select', head: 'Subsets', opts: NSOPT, w: 'sk-c-cnt' }];
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var S = C.load(KEY, DEF, fromQuery);
+    S.rows = SU.validRows(S.rows, COLS, ROWS, 1, 20);
+    S.rows.forEach(function (r) { r.k = Math.round(r.k); });
+    function swOpts() { $('inSw').innerHTML = '<option value="-1">None</option>' + S.rows.map(function (r, i) { return '<option value="' + i + '">' + LET[i] + (r.nm ? ', ' + esc(r.nm) : '') + '</option>'; }).join(''); }
+    swOpts();
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    function parts() { return S.rows.map(function (r) { return { n: r.n, d: r.d, up: r.up, lo: r.lo, k: r.k, ns: r.ns }; }); }
+    /* the stock: counts per part and subset, from a lot made centred at ±3 σ */
+    function fillStock() { S.stock = parts().map(function (p) { return K.lotShares(p).map(function (x) { return Math.round(x * S.lot); }); }); }
+    function stockOK() { return Array.isArray(S.stock) && S.stock.length === S.rows.length && S.stock.every(function (r, i) { return Array.isArray(r) && r.length === S.rows[i].ns && r.every(function (v) { return fin(v) && v >= 0 && v <= 1e9; }); }); }
+    if (!stockOK()) { fillStock(); }
+    C.save(KEY, S);
+    var u = function () { return C.unit('len'); }, L = SU.len;
+    function chainText() { return 'Z = ' + S.rows.map(function (r, i) { return (i === 0 ? (r.d < 0 ? '−' : '') : (r.d < 0 ? ' − ' : ' + ')) + (r.k > 1 ? r.k + ' ' : '') + LET[i]; }).join(''); }
+    function build() {
+        SU.count($('inNp'), 1, 20, S.rows.length);
+        SU.table({ el: $('partTable'), rows: S.rows, cols: COLS, changed: function (k, i) {
+            if (k === 'k') { S.rows[i].k = Math.round(S.rows[i].k); }
+            if (k === 'nm') { var v = S.sw; swOpts(); $('inSw').value = String(v); }
+            if (k !== 'nm') { fillStock(); stockTable(); }
+            changed();
+        } });
+        var v = S.sw < S.rows.length ? S.sw : -1; S.sw = v; swOpts(); $('inSw').value = String(v);
+        stockTable();
+    }
+    function stockTable() {
+        var mx = Math.max.apply(null, S.rows.map(function (r) { return r.ns; })), h = '<thead><tr><th>Part</th>';
+        for (var s = 0; s < mx; s++) { h += '<th>Subset ' + (s + 1) + '</th>'; }
+        $('stockTable').innerHTML = h + '</tr></thead><tbody>' + S.rows.map(function (r, i) {
+            var c = '<tr><th scope="row">' + LET[i] + (r.nm ? ' <span class="fw-normal">' + esc(r.nm) + '</span>' : '') + '</th>';
+            for (var s = 0; s < mx; s++) { c += s < r.ns ? '<td><input type="number" class="form-control form-control-sm sk-c-num" id="st' + i + '_' + s + '" step="1" min="0" inputmode="numeric" aria-label="Part ' + LET[i] + ', subset ' + (s + 1) + ', pieces in stock"></td>' : '<td></td>'; }
+            return c + '</tr>';
+        }).join('') + '</tbody>';
+        S.rows.forEach(function (r, i) {
+            for (var s = 0; s < r.ns; s++) {
+                (function (s) {
+                    var e = $('st' + i + '_' + s); e.value = String(S.stock[i][s]);
+                    e.addEventListener('input', function () { var x = parseFloat(this.value); if (!fin(x) || x < 0 || x > 1e9) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.stock[i][s] = Math.floor(x); changed(); });
+                })(s);
+            }
+        });
+    }
+    $('inNp').addEventListener('change', function () {
+        var n = +this.value;
+        while (S.rows.length < n) { S.rows.push({ k: 1, nm: '', d: -1, n: 10, up: 0, lo: -0.02, ns: 3 }); }
+        S.rows.length = n; fillStock(); build(); changed();
+    });
+    $('lotBtn').addEventListener('click', function () { fillStock(); stockTable(); changed(); C.toast('Stock filled for a lot of ' + num(S.lot, 0) + ' of each part'); });
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); build(); } }
+    U.bind(S, changed, after);
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#selective-assembly'; }
+    C.shareButtons(shareLink);
+    function cname(pick) { return pick.map(function (s, i) { return LET[i] + (s + 1); }).join(' '); }
+    function render() {
+        var P = parts(), a = K.analyse(P), lim = S.UL > S.LL, swp = S.sw >= 0 && S.sw < P.length, lim2 = !swp || S.UL2 > S.LL2;
+        $('ll2Row').hidden = !swp; $('ul2Row').hidden = !swp;
+        var R = lim && lim2 ? K.search(P, { LL: S.LL, UL: S.UL, swap: swp ? S.sw : -1, LL2: S.LL2, UL2: S.UL2 }) : { list: [], count: 0, total: P.reduce(function (t, p) { return t * p.ns; }, 1), used: P.map(function (p) { return Array(p.ns).fill(0); }), partial: false };
+        var big = R.capped || R.partial, M = big ? { n: NaN, ub: NaN, x: [], used: 0 } : K.mount(P, R.list, S.stock), unusable = 0;
+        R.used.forEach(function (r) { r.forEach(function (n) { if (!n) { unusable++; } }); });
+        var cls = !lim || !lim2 ? ['text-bg-warning', 'Check the limits'] : !R.count ? ['text-bg-danger', 'No combination fits'] : unusable ? ['text-bg-warning', unusable + ' subset' + (unusable > 1 ? 's' : '') + ' unusable'] : ['text-bg-success', 'Every subset usable'];
+        $('status').className = 'badge ' + cls[0]; $('status').textContent = cls[1];
+        $('placeName').textContent = R.count + (R.partial ? '+' : '') + ' of ' + num(R.total, 0) + ' combinations fit';
+        $('placeSub').textContent = chainText();
+        var pieces = 0, usedP = 0;
+        S.stock.forEach(function (r) { r.forEach(function (v) { pieces += v; }); });
+        R.list.forEach(function (c, j) { if (M.x[j]) { c.pick.forEach(function (s, i) { usedP += M.x[j] * P[i].k; }); } });
+        var F = [['Combinations that fit', R.count + (R.partial ? '+' : '') + ' of ' + num(R.total, 0), unusable ? unusable + ' subset' + (unusable > 1 ? 's' : '') + ' fit with nothing' : 'Every subset can be used'],
+            ['Closed size, unsorted', L(a.min) + ' to ' + L(a.max) + NB + u(), 'Worst case. Wanted ' + L(S.LL) + ' to ' + L(S.UL)],
+            ['Products from the stock', big ? 'Not worked out' : num(M.n, 0), big ? 'Too many combinations fit to plan the stock' : 'At most ' + num(M.ub, 0) + ', using ' + M.used + ' combination' + (M.used === 1 ? '' : 's')],
+            ['Pieces left over', big ? '–' : num(pieces - usedP, 0), 'Of ' + num(pieces, 0) + ' in stock']];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var wcIn = a.min >= S.LL - 1e-9 && a.max <= S.UL + 1e-9;
+        $('note').textContent = !lim || !lim2 ? 'The lower limits must be below the upper limits.' : wcIn ? 'The parts meet the limits without sorting: every combination fits, so selective assembly is not needed.'
+            : !R.count ? 'No combination of subsets keeps the closed size within the limits. Sort into more subsets, tighten the tolerances or widen the limits.'
+            : 'Unsorted, the closed size can run from ' + L(a.min) + ' to ' + L(a.max) + NB + u() + '. Pairing matching subsets keeps it within ' + L(S.LL) + ' to ' + L(S.UL) + NB + u() + '.' + (big ? ' So many combinations fit that fewer subsets, or wider tolerances, would do.' : ' The stock makes ' + num(M.n, 0) + ' products' + (M.n < M.ub ? ', and no more than ' + num(M.ub, 0) + ' could be made' : '') + '.');
+        $('barPlace').textContent = R.count + (R.partial ? '+' : '') + ' combinations fit'; $('barValue').textContent = big ? 'Too many to plan the stock' : num(M.n, 0) + ' products from the stock';
+        $('calcBar').hidden = false;
+        /* the combinations */
+        $('comboNote').textContent = !R.count ? 'None of the ' + num(R.total, 0) + ' combinations fits.' : (R.partial ? 'The search stopped after two million steps. At least ' : '') + R.count + ' of ' + num(R.total, 0) + ' combinations keep the closed size within the limits' + (swp ? ', and within the limits for a spare ' + LET[S.sw] : '') + '. Products are the number to assemble from each to make the most from the stock' + (R.list.length > 200 ? '. The first 200 are listed.' : '.');
+        var lu = esc(u());
+        $('comboTable').innerHTML = R.count ? '<thead><tr><th>Combination</th><th class="text-end">Minimum Z (' + lu + ')</th><th class="text-end">Maximum Z (' + lu + ')</th><th class="text-end">Products</th></tr></thead><tbody>'
+            + R.list.slice(0, 200).map(function (c, j) { return '<tr' + (M.x[j] ? '' : ' class="text-body-secondary"') + '><td>' + esc(cname(c.pick)) + '</td><td class="calc-num text-end">' + L(c.lo) + '</td><td class="calc-num text-end">' + L(c.hi) + '</td><td class="calc-num text-end">' + num(M.x[j] || 0, 0) + '</td></tr>'; }).join('') + '</tbody>' : '';
+        /* the subsets */
+        var usedBy = P.map(function (p) { return Array(p.ns).fill(0); });
+        R.list.forEach(function (c, j) { c.pick.forEach(function (s, i) { usedBy[i][s] += (M.x[j] || 0) * P[i].k; }); });
+        $('subNote').textContent = unusable ? 'Subsets that fit with no combination cannot be assembled. Their pieces are left over.' : 'Every subset fits in at least one combination.';
+        $('subTable').innerHTML = '<thead><tr><th>Subset</th><th class="text-end">Minimum (' + lu + ')</th><th class="text-end">Maximum (' + lu + ')</th><th class="text-end">Combinations</th><th class="text-end">In stock</th><th class="text-end">Used</th><th class="text-end">Left</th></tr></thead><tbody>'
+            + P.map(function (p, i) { return K.subsets(p).map(function (l, s) { var n = R.used[i][s]; return '<tr' + (n ? '' : ' class="sm-fail"') + '><td>' + LET[i] + (s + 1) + (s === 0 && S.rows[i].nm ? ', ' + esc(S.rows[i].nm) : '') + '</td><td class="calc-num text-end">' + L(l[0], SU.lenDec() + 1) + '</td><td class="calc-num text-end">' + L(l[1], SU.lenDec() + 1) + '</td><td class="calc-num text-end">' + (n ? num(n, 0) : 'None') + '</td><td class="calc-num text-end">' + num(S.stock[i][s], 0) + '</td><td class="calc-num text-end">' + num(usedBy[i][s], 0) + '</td><td class="calc-num text-end">' + num(S.stock[i][s] - usedBy[i][s], 0) + '</td></tr>'; }).join(''); }).join('') + '</tbody>';
+        figures(P, a, R, M);
+    }
+    function figures(P, a, R, M) {
+        var W1 = $('fig1').parentNode.clientWidth || 800, two = window.matchMedia('(min-width: 768px)').matches, W = two ? Math.floor((W1 - 24) / 2) : W1;
+        $('fig1').innerHTML = D.chain({ W: W, rows: S.rows.map(function (r, i) { return { label: (r.d < 0 ? '−' : '+') + (r.k > 1 ? r.k + '×' : '') + LET[i], text: SU.lenS(r.n) + ' ' + SU.devS(r.up) + '/' + SU.devS(r.lo), d: r.d, n: r.n * r.k }; }), z: { label: 'Z', text: SU.lenS(a.Zn) + ' ' + SU.devS(a.up) + '/' + SU.devS(a.lo) } });
+        var items = [], key = {};
+        R.list.forEach(function (c, j) { key[c.pick.join(',')] = j; });
+        if (R.total <= 36) {
+            var pick = P.map(function () { return 0; });
+            for (var t = 0; t < R.total; t++) {
+                var rg = K.comboRange(P, pick), j = key[pick.join(',')];
+                items.push({ name: cname(pick), lo: rg[0], hi: rg[1], ok: j !== undefined, n: j !== undefined ? M.x[j] : 0 });
+                for (var i = P.length - 1; i >= 0; i--) { pick[i]++; if (pick[i] < P[i].ns) { break; } pick[i] = 0; }
+            }
+        } else { R.list.slice(0, 36).forEach(function (c, j) { items.push({ name: cname(c.pick), lo: c.lo, hi: c.hi, ok: true, n: M.x[j] }); }); }
+        if (!items.length || !(S.UL > S.LL)) { $('fig2').innerHTML = ''; return; }
+        $('fig2').innerHTML = D.ranges({ W: W, items: items, LL: S.LL, UL: S.UL, fmt: function (v) { return SU.lenS(v); }, k: C.units === 'imp' ? 1 / 25.4 : 1, title: 'Closed size of each combination (' + u() + ')', cap: 'Numbers: products from the stock' });
+    }
+    U.fill(S); build(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; render(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

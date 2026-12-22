@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallel Key Calculator – Calculate Twice</title>
+    <meta name="description" content="Parallel keys to ANSI B17.1, ISO, DIN 6885, BS, JIS and CSN: key and keyway sizes, minimum length, flank pressure and shaft torsion.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/parallel-key.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Parallel Key Calculator – Calculate Twice">
+    <meta property="og:description" content="Parallel keys to ANSI B17.1, ISO, DIN 6885, BS, JIS and CSN: key and keyway sizes, minimum length, flank pressure and shaft torsion.">
+    <meta property="og:url" content="https://www.calculatetwice.com/parallel-key.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Parallel Key Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Parallel keys to ANSI B17.1, ISO, DIN 6885, BS, JIS and CSN: key and keyway sizes, minimum length, flank pressure and shaft torsion.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/parallel-key.html#app", "name": "Parallel Key", "url": "https://www.calculatetwice.com/parallel-key.html", "description": "Parallel keys to ANSI B17.1, ISO, DIN 6885, BS, JIS and CSN: key and keyway sizes, minimum length, flank pressure and shaft torsion.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Parallel Key", "item": "https://www.calculatetwice.com/parallel-key.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#parallel-key">Parallel Key</a>
+        <a href="#load">Loads</a>
+        <a href="#materials">Materials</a>
+        <a href="#joint">Joint</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#parts">Parts and Tolerances</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1" data-kind="parallel-key">
+
+    <section id="parallel-key">
+        <h1 class="mb-3">Parallel Key</h1>
+        <p>Size a parallel key joint between a shaft and a hub. Choose the key standard and the shaft, and find the key and keyway for it, the minimum key length that carries the torque, and the pressure on the flanks of the shaft keyway, the hub keyway and the key, with the shaft checked in torsion at the keyway.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The key calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#joint" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="kp-figs kp-stage" id="figA"></div>
+            <div class="mt-3" id="figB" hidden></div>
+            <ul class="sm-legend small text-body-secondary mt-2" id="legend">
+                <li><span class="sm-sw wd-sw-part"></span>Shaft</li>
+                <li><span class="sm-sw fr-sw-hub"></span>Hub</li>
+                <li id="legKey"><span class="sm-sw kj-sw-key"></span>Key</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitsLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitsLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inP">Power</label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inN">Speed<span class="calc-hint" id="torqueHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selSrc">Driven by</label>
+            <select class="form-select" id="selSrc"><option value="1">Electric motor or turbine: smooth</option><option value="2">Hydraulic motor: light shocks</option><option value="3">Combustion engine: medium shocks</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="selLoad">Driven machine</label>
+            <select class="form-select" id="selLoad"><option value="1">Steady: generator, conveyor, fan, mixer</option><option value="2">Light shocks: gear or rotary pump</option><option value="3">Moderate shocks: machine tool, crane slew, piston pump</option><option value="4">Heavy shocks: press, shears, rolling mill, crusher</option></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="dirLabel">Torque</span>
+            <div class="btn-group" role="group" aria-labelledby="dirLabel">
+                <input type="radio" class="btn-check" name="dir" id="dirOne" autocomplete="off"><label class="btn btn-outline-secondary" for="dirOne">One way</label>
+                <input type="radio" class="btn-check" name="dir" id="dirRev" autocomplete="off"><label class="btn btn-outline-secondary" for="dirRev">Reversing</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selStarts">Starts over its life</label>
+            <select class="form-select" id="selStarts"><option value="1">Up to 1,000</option><option value="2">Up to 10,000</option><option value="3">Up to 100,000</option><option value="4">Up to 1,000,000</option><option value="5">Up to 10,000,000</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="selDesign">Hub on the shaft<span class="calc-hint">Sliding joints wear, so they carry less</span></label>
+            <select class="form-select" id="selDesign"><option value="1">Fixed: no sliding along the shaft</option><option value="2">Slides along the shaft, but only unloaded</option><option value="3">Slides along the shaft under load</option></select>
+        </div>
+        <div id="lifeRow">
+        <div class="calc-row">
+            <label for="inLife">Life<span class="calc-hint">2,000 for seldom used machines, 20,000 for one shift, 40,000 for two, 80,000 and more for continuous running</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLife" min="0" step="any" inputmode="decimal"><span class="input-group-text">h</span></div>
+        </div>
+        </div>
+        <div class="calc-row">
+            <label for="inD0">Shaft bore<span class="calc-hint">For a hollow shaft</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD0" min="0" step="any" inputmode="decimal" placeholder="None"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSf">Safety factor required<span class="calc-hint">Usually 1.5 to 3. Used for the torsion of the shaft and the pressure on the flanks</span></label>
+            <input type="number" class="form-control" id="inSf" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inKS">Service factor<span class="calc-hint" id="ksHint"></span></label>
+            <input type="number" class="form-control" id="inKS" min="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inKL">Load sharing factor<span class="calc-hint" id="klHint"></span></label>
+            <input type="number" class="form-control" id="inKL" min="0" step="any" inputmode="decimal">
+        </div>
+    </section>
+    <section id="materials">
+        <h2 class="border-top pt-4 mt-5">Materials</h2>
+        <div class="calc-row">
+            <label for="selMs">Shaft<span class="calc-hint" id="msHint"></span></label>
+            <select class="form-select" id="selMs"></select>
+        </div>
+        <div class="calc-row">
+            <label for="selMh">Hub<span class="calc-hint" id="mhHint"></span></label>
+            <select class="form-select" id="selMh"></select>
+        </div>
+        <div class="calc-row">
+            <label for="selMk">Key<span class="calc-hint" id="mkHint"></span></label>
+            <select class="form-select" id="selMk"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="moLabel">Allowable values<span class="calc-hint">Typical values for the material group, at its lowest strength. Shown under Results</span></span>
+            <div class="btn-group" role="group" aria-labelledby="moLabel">
+                <input type="radio" class="btn-check" name="mo" id="moAuto" autocomplete="off"><label class="btn btn-outline-secondary" for="moAuto">Typical</label>
+                <input type="radio" class="btn-check" name="mo" id="moOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="moOwn">Your own</label>
+            </div>
+        </div>
+        <div id="matRows"></div>
+    </section>
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Joint</h2>
+        <div class="calc-row">
+            <label for="selStd">Key standard</label>
+            <select class="form-select" id="selStd"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="nkLabel">Keys</span>
+            <div class="btn-group" role="group" aria-labelledby="nkLabel">
+                <input type="radio" class="btn-check" name="nk" id="nk1" autocomplete="off"><label class="btn btn-outline-secondary" for="nk1">One</label>
+                <input type="radio" class="btn-check" name="nk" id="nk2" autocomplete="off"><label class="btn btn-outline-secondary" for="nk2">Two, opposite</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inD">Shaft diameter, d<span class="calc-hint" id="dHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selRow">Key size<span class="calc-hint" id="rowHint"></span></label>
+            <select class="form-select" id="selRow"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inL">Key length, L<span class="calc-hint" id="LHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inL" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2 class="border-top pt-4 mt-5">Parts and Tolerances</h2>
+        <div class="calc-row" id="fitRow">
+            <label for="selFit">Fit<span class="calc-hint" id="fitHint"></span></label>
+            <select class="form-select" id="selFit"></select>
+        </div>
+        <div class="calc-row" id="hubFitRow">
+            <label for="selHubFit">Hub on the shaft<span class="calc-hint">ISO 286 fit of the bore on the shaft</span></label>
+            <select class="form-select" id="selHubFit"></select>
+        </div>
+        <p class="small text-body-secondary" id="partsNote"></p>
+        <div class="table-responsive mt-3">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable"></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The key presses on the side of the shaft keyway, the side of the hub keyway and itself. The force on each side is the torque over the radius at the middle of that contact, tipped by the angle of the key's corner, and the contact height is the part of the key in the shaft or the hub, less the chamfers.</li>
+            <li>The pressure is that force times the service factor over the contact height, the working length L − b (rounded ends) and the load sharing factor: 1 for one key, 0.75 for two.</li>
+            <li>The minimum length makes the pressure equal to the allowable one divided by the safety factor, on the weaker side. The chosen length is the next standard length from the key's range.</li>
+            <li>The torque comes from power and speed. The service factor is the shock factor of the drive and load divided by the start-up factor, Ka ÷ Kf, for a fixed hub. For a sliding hub it is Kd Ka ÷ Kw, with the sliding factor Kd of 3 or 9 and the wear factor Kw from the revolutions over its life.</li>
+            <li>The shaft is checked in torsion at the bottom of the grooves, τ = 16 T Ka ÷ (π d³ Kf), against the allowable shear stress of its material.</li>
+            <li>Allowable pressures and shear stresses are typical for each material group at its lowest strength. Use values from the material's data sheet for final work.</li>
+            <li>The check uses the mean pressure on the flanks. The real pressure peaks near the end where the torque enters, more so in long hubs, and fretting can wear a joint that passes, so keep hubs to the usual proportions.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Keys and keyways: ANSI B17.1, ISO R773, ISO 2491, DIN 6885-1, BS 46-1, BS 4235-1, JIS B 1301 and CSN 02 2562.</li>
+            <li>Method and factors: the usual machine design treatment of keyed and splined joints, with shock, start-up and wear factors from machine design handbooks.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in mm, forces in N, pressures and stresses in MPa, and torques in N·mm here (the page shows N·m). Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Key and Keyway</h3>
+<dl class="eq-list">
+<dt>Key for the shaft</dt><dd><span class="eq-say"><span class="eq"><var>b</var></span>, <span class="eq"><var>h</var></span>, <span class="eq"><var>t</var></span>, <span class="eq"><var>s</var></span> and the length range from the standard&#x27;s table, by the row whose range of shaft holds <span class="eq"><var>d</var></span></span><span class="eq-note">For an inch key, <span class="eq"><var>t</var> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>d</var> − <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>d</var><sup>2</sup> − <var>b</var><sup>2</sup></span></span> + <var>h</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span>/2</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Key width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Key height</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Depth of the keyway in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Chamfer of the key</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Shaft at the root</dt><dd><span class="eq"><var>d</var><sub>1</sub> = <var>d</var> − <var>t</var></span><span class="eq-note">With two keys, <span class="eq"><var>d</var> − 2<var>t</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Shaft diameter at the root</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Depth of the keyway in the shaft</td><td>mm</td></tr></tbody></table></dd>
+<dt>Height bearing in the shaft</dt><dd><span class="eq"><var>h</var><sub>S</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>d</var><sup>2</sup> − <var>b</var><sup>2</sup></span><span>4</span></span></span></span> + <var>t</var> − <span class="eq-fr"><span><var>d</var></span><span>2</span></span> − <var>s</var></span><span class="eq-note">For an inch key, <span class="eq"><var>h</var>/2 − <var>s</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>S</sub></span></th><td>Height bearing in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Key width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Depth of the keyway in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Chamfer of the key</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Key height</td><td>mm</td></tr></tbody></table></dd>
+<dt>Height bearing in the hub</dt><dd><span class="eq"><var>h</var><sub>H</sub> = <var>h</var> − <var>h</var><sub>S</sub> − 2<var>s</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>H</sub></span></th><td>Height bearing in the hub</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Key height</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>S</sub></span></th><td>Height bearing in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Chamfer of the key</td><td>mm</td></tr></tbody></table></dd>
+<dt>Force on the shaft side</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>S</sub> = <span class="eq-fr"><span>2<var>T</var></span><span><var>r</var><sub>S</sub></span></span><span class="eq-fn">cos</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fn">asin</span> <span class="eq-fr"><span><var>b</var></span><span><var>r</var><sub>S</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>r</var><sub>S</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>d</var></span><span>2</span></span> − <var>t</var> + <var>s</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> + <span class="eq-fr"><span><var>b</var><sup>2</sup></span><span>4</span></span></span></span> + <span class="eq-fr"><span><var>d</var></span><span>2</span></span></span></span><span class="eq-note">The diameter at the middle of the shaft&#x27;s bearing face</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>S</sub></span></th><td>Force on the shaft side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>S</sub></span></th><td>Diameter at the middle of the shaft&#x27;s face</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Key width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Depth of the keyway in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Chamfer of the key</td><td>mm</td></tr></tbody></table></dd>
+<dt>Force on the hub side</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>H</sub> = <span class="eq-fr"><span>2<var>T</var></span><span><var>r</var><sub>H</sub></span></span><span class="eq-fn">cos</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fn">asin</span> <span class="eq-fr"><span><var>b</var></span><span><var>r</var><sub>H</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>r</var><sub>H</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>d</var></span><span>2</span></span> + <var>h</var> − <var>t</var> − <var>s</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span> + <span class="eq-fr"><span><var>b</var><sup>2</sup></span><span>4</span></span></span></span> + <span class="eq-fr"><span><var>d</var></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>H</sub></span></th><td>Force on the hub side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>H</sub></span></th><td>Diameter at the middle of the hub&#x27;s face</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Key width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Key height</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Depth of the keyway in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Chamfer of the key</td><td>mm</td></tr></tbody></table></dd>
+<dt>Pressure on the shaft and hub</dt><dd><span class="eq"><span class="eq-one"><var>p</var><sub>S</sub> = <span class="eq-fr"><span><var>F</var><sub>S</sub> <var>K</var><sub>S</sub></span><span><var>h</var><sub>S</sub> <var>L</var><sub>f</sub> <var>K</var><sub>L</sub> <var>n</var><sub>k</sub></span></span></span><span class="eq-one"><var>p</var><sub>H</sub> = <span class="eq-fr"><span><var>F</var><sub>H</sub> <var>K</var><sub>S</sub></span><span><var>h</var><sub>H</sub> <var>L</var><sub>f</sub> <var>K</var><sub>L</sub> <var>n</var><sub>k</sub></span></span></span></span><span class="eq-note">Safety factors <span class="eq"><var>p</var><sub>A</sub>/<var>p</var></span> for shaft, hub and key</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>S</sub></span></th><td>Pressure on the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>S</sub></span></th><td>Force on the shaft side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>S</sub></span></th><td>Service factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>S</sub></span></th><td>Height bearing in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>f</sub></span></th><td>Bearing length of the key</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>L</sub></span></th><td>Load sharing factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>k</sub></span></th><td>Number of keys</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>H</sub></span></th><td>Pressure on the hub</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>H</sub></span></th><td>Force on the hub side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>H</sub></span></th><td>Height bearing in the hub</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>A</sub></span></th><td>Allowed pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure on the shaft or hub</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Shortest key</dt><dd><span class="eq"><span class="eq-one"><var>L</var><sub>f,min</sub> = <span class="eq-fn">max</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>F</var><sub>S</sub> <var>K</var><sub>S</sub> <var>s</var><sub>f</sub></span><span><var>h</var><sub>S</sub> <var>p</var><sub>AS</sub> <var>K</var><sub>L</sub> <var>n</var><sub>k</sub></span></span>, <span class="eq-fr"><span><var>F</var><sub>H</sub> <var>K</var><sub>S</sub> <var>s</var><sub>f</sub></span><span><var>h</var><sub>H</sub> <var>p</var><sub>AH</sub> <var>K</var><sub>L</sub> <var>n</var><sub>k</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>L</var><sub>min</sub> = <var>L</var><sub>f,min</sub> + <var>b</var></span></span><span class="eq-note">With <span class="eq"><var>p</var><sub>AS</sub></span> and <span class="eq"><var>p</var><sub>AH</sub></span> the lower of the part&#x27;s and the key&#x27;s allowed pressure. Then the next standard length.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>f,min</sub></span></th><td>Shortest bearing length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>S</sub></span></th><td>Force on the shaft side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>S</sub></span></th><td>Service factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>f</sub></span></th><td>Safety factor wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>S</sub></span></th><td>Height bearing in the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>AS</sub></span></th><td>Allowed pressure on the shaft side</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>L</sub></span></th><td>Load sharing factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>k</sub></span></th><td>Number of keys</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>H</sub></span></th><td>Force on the hub side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>H</sub></span></th><td>Height bearing in the hub</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>AH</sub></span></th><td>Allowed pressure on the hub side</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>min</sub></span></th><td>Shortest key</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Key width</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bearing length</dt><dd><span class="eq"><var>L</var><sub>f</sub> = <var>L</var> − <var>b</var></span><span class="eq-note">Round ends, radius <span class="eq"><var>b</var>/2</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>f</sub></span></th><td>Bearing length of the key</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Key length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Key width</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Loads and Shaft</h3>
+<dl class="eq-list">
+<dt>Torque from the power</dt><dd><span class="eq"><var>T</var> = <span class="eq-fr"><span>30,000,000<var>P</var></span><span>π <var>n</var></span></span></span><span class="eq-note">Or the torque you give</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Service factor</dt><dd><span class="eq"><var>K</var><sub>S</sub> = <span class="eq-fr"><span><var>K</var><sub>a</sub></span><span><var>K</var><sub>f</sub></span></span></span><span class="eq-note">For the first kind of joint. Otherwise <span class="eq"><var>K</var><sub>S</sub> = <var>K</var><sub>d</sub> <var>K</var><sub>a</sub>/<var>K</var><sub>w</sub></span>, with <span class="eq"><var>K</var><sub>w</sub></span> from a table by the revolutions in the life, <span class="eq">60 <var>L</var><sub>h</sub> <var>n</var></span>. Or your own.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>S</sub></span></th><td>Service factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Factor of the starts and direction</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>d</sub></span></th><td>Factor of the kind of joint</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>w</sub></span></th><td>Factor of the life</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>h</sub></span></th><td>Life</td><td>h</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Load factors</dt><dd><span class="eq-say"><span class="eq"><var>K</var><sub>a</sub></span> from a table by the kind of load and the driving machine, <span class="eq"><var>K</var><sub>f</sub></span> by the starts and direction, <span class="eq"><var>K</var><sub>d</sub></span> by the kind of joint</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Factor of the starts and direction</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>d</sub></span></th><td>Factor of the kind of joint</td><td>–</td></tr></tbody></table></dd>
+<dt>Smallest shaft for the torque</dt><dd><span class="eq"><var>d</var><sub>min</sub> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>16<var>T</var> <var>K</var><sub>a</sub> <var>s</var><sub>f</sub></span><span>π <var>τ</var><sub>A</sub> <var>K</var><sub>f</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/3</sup></span></span><span class="eq-note">A hollow shaft repeats <span class="eq"><var>d</var> = (<var>d</var><sub>f</sub>/(1 − (<var>d</var><sub>0</sub>/<var>d</var>)<sup>4</sup>))<sup>1/3</sup></span>, <span class="eq"><var>d</var><sub>f</sub> = 16<var>T</var> <var>K</var><sub>a</sub> <var>s</var><sub>f</sub>/(π <var>τ</var><sub>A</sub> <var>K</var><sub>f</sub>)</span>, until it settles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>min</sub></span></th><td>Smallest shaft for the torque</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>f</sub></span></th><td>Safety factor wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>A</sub></span></th><td>Allowed shear stress of the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Factor of the starts and direction</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>f</sub></span></th><td>Term of the hollow shaft</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>0</sub></span></th><td>Bore of a hollow shaft</td><td>mm</td></tr></tbody></table></dd>
+<dt>Shear stress in the shaft</dt><dd><span class="eq"><var>τ</var> = <span class="eq-fr"><span>16<var>T</var> <var>K</var><sub>a</sub></span><span>π <var>d</var><span class="eq-ss"><sup>3</sup><sub>1</sub></span> <var>K</var><sub>f</sub></span></span></span><span class="eq-note">At the root of the keyway or spline, <span class="eq"><var>d</var><sub>1</sub></span>. A hollow shaft takes <span class="eq">16<var>T</var> <var>K</var><sub>a</sub> <var>d</var><sub>1</sub>/(π(<var>d</var><span class="eq-ss"><sup>4</sup><sub>1</sub></span> − <var>d</var><span class="eq-ss"><sup>4</sup><sub>0</sub></span>)<var>K</var><sub>f</sub>)</span>. Safety factor <span class="eq"><var>τ</var><sub>A</sub>/<var>τ</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress in the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>1</sub></span></th><td>Shaft diameter at the root</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Factor of the starts and direction</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>0</sub></span></th><td>Bore of a hollow shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>A</sub></span></th><td>Allowed shear stress of the shaft</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same joint and load. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="woodruff-key.html">Woodruff Key</a><span class="text-body-secondary">Check or choose a Woodruff key: pressure on shaft, hub and key, and the shaft torsion.</span></li>
+            <li><a href="straight-sided-spline.html">Straight-Sided Spline</a><span class="text-body-secondary">Size a straight-sided spline joint: minimum length and flank pressure for SAE, ISO 14 and DIN splines.</span></li>
+            <li><a href="involute-spline.html">Involute Spline</a><span class="text-body-secondary">Size an involute spline joint: minimum length and flank pressure for ANSI, ISO 4156 and DIN 5480 splines.</span></li>
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">Check a stepped shaft on two bearings: reactions, deflection, twist, stress, static and fatigue safety factor, and critical speed.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#parallel-key" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fric-engine.js?v=88a6b61527"></script>
+<script src="keys.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Parallel Key, Woodruff Key, Straight-Sided Spline and Involute Spline. The calculation is in keys.js (worked here
+   in mm, N, N·m, kW and MPa) and the drawings in the same file; this script reads the
+   settings, shows the results in the reader's units and keeps the settings. One script serves the four pages; the page says
+   which joint it is in data-kind on <main>. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.KEYS, DR = window.KEYDRAW, KIND = document.getElementById('main').getAttribute('data-kind');
+    if (!C || !E || !DR) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, show = C.show, T = E.TABLES;
+    var A = KIND === 'parallel-key', B = KIND === 'woodruff-key', S = KIND === 'straight-spline', I = KIND === 'involute-spline', KEY = 'ct.' + KIND + '.v1';
+    var DEF = { u: 'si', P: B ? 3 : 7.5, n: 1500, src: 1, load: 1, dir: 1, starts: 3, design: 1, life: 20000, d0: 0, sf: 1.7, KS: null, KL: null,
+        fit: S ? 'sliding' : 'normal', ms: 2, mh: 7, mk: 2, mo: false, own: {}, kt: A ? 6 : 3, nk: 1, d: A ? 30 : 20, row: null, L: null, sp: 4, it: 6, pm: 1.25, teeth: 20, filter: 'all', Lmax: null, hf: 'k6' };
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.P = inR(s.P, 0.0001, 1e6, DEF.P); s.n = inR(s.n, 0.01, 1e6, DEF.n); s.src = inR(s.src, 1, 3, 1) | 0; s.load = inR(s.load, 1, 4, 1) | 0; s.dir = s.dir === 2 ? 2 : 1;
+        s.starts = inR(s.starts, 1, 5, 3) | 0; s.design = inR(s.design, 1, 3, 1) | 0; s.life = inR(s.life, 1, 1e8, DEF.life); s.d0 = inR(s.d0, 0, 1e5, 0); s.sf = inR(s.sf, 1, 20, DEF.sf);
+        s.KS = opt(s.KS, 0.05, 50); s.KL = opt(s.KL, 0.1, 1);
+        ['ms', 'mh', 'mk'].forEach(function (k) { s[k] = inR(s[k], 1, 9, DEF[k]) | 0; });
+        s.mo = s.mo === true;
+        var own = s.own && typeof s.own === 'object' ? s.own : {};
+        s.own = { pAs: opt(own.pAs, 1, 1e4), tAs: opt(own.tAs, 1, 1e4), pAh: opt(own.pAh, 1, 1e4), pAk: opt(own.pAk, 1, 1e4) };
+        s.kt = inR(s.kt, 1, A ? T.parallelTypes.length : T.woodruffTypes.length, DEF.kt) | 0; s.nk = s.nk === 2 ? 2 : 1;
+        s.d = inR(s.d, 0.5, 5000, DEF.d); s.row = opt(s.row, 1, 5000); s.L = opt(s.L, 0.1, 1e5);
+        s.sp = inR(s.sp, 1, T.straightTypes.length, DEF.sp) | 0; s.it = inR(s.it, 1, T.involuteTypes.length, DEF.it) | 0;
+        s.pm = inR(s.pm, 0.01, 1000, DEF.pm); s.teeth = inR(s.teeth, 3, 1000, DEF.teeth) | 0;
+        s.filter = ['all', 'pref', 'p'].indexOf(s.filter) >= 0 ? s.filter : 'all'; s.Lmax = opt(s.Lmax, 0.1, 1e5);
+        s.fit = (S ? ['sliding', 'close', 'fixed'] : ['free', 'normal', 'close']).indexOf(s.fit) >= 0 ? s.fit : DEF.fit;
+        s.hf = ['g6', 'h6', 'k6', 'n6', 'p6', 's6'].indexOf(s.hf) >= 0 ? s.hf : DEF.hf;
+        if (S) { s.row = s.row && s.row <= T.straight[T.straightTypes[s.sp - 1].tab].length ? s.row : 1; }
+        if (I) { var l = E.involuteList(s.it); if (!l.some(function (e) { return e[0] === s.pm && e[1] === s.teeth; })) { s.pm = l[0][0]; s.teeth = l[0][1]; } }
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var St = validState(C.load(KEY, DEF, fromQuery));
+    C.units = St.u;
+    C.save(KEY, St);
+    function imp() { return St.u === 'imp'; }
+    function invRow() { var l = E.involuteList(St.it); for (var i = 0; i < l.length; i++) { if (l[i][0] === St.pm && l[i][1] === St.teeth) { return i + 1; } } return 1; }
+    function engineState() {
+        var mo = St.mo, o = St.own;
+        var st = { u: 'si', P: St.P, n: St.n, src: St.src, load: St.load, dir: St.dir, starts: St.starts, life: St.life, design: St.design, d0: St.d0, sf: St.sf,
+            shaft: { g: St.ms, own: mo ? { pA: o.pAs || 0, tA: o.tAs || 0 } : null }, hub: { g: St.mh, own: mo ? { pA: o.pAh || 0 } : null }, KS: St.KS || 0, KL: St.KL || 0 };
+        if (A || B) { Object.assign(st, { kt: St.kt, nk: St.nk, keyMat: St.mk, keyOwn: mo ? { pA: o.pAk || 0 } : null, d: St.d, row: St.row || 0, L: St.L || 0 }); }
+        if (S) { Object.assign(st, { sp: St.sp, row: St.row, L: St.L || 0 }); }
+        if (I) { Object.assign(st, { it: St.it, row: invRow(), L: St.L || 0 }); }
+        return st;
+    }
+    function run() { var st = engineState(); return A ? E.parallel(st) : B ? E.woodruff(st) : S ? E.straight(st) : E.involute(st); }
+
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return num(x, imp() ? (a < 1 ? 4 : 3) : (a < 10 ? 2 : a < 100 ? 1 : 0)) + ' ' + C.unit('len'); }
+    function lenBare(v) { return trim(C.fromSI('len', v), imp() ? 4 : 2); }
+    function stTxt(v) { var x = C.fromSI('stress', v), a = Math.abs(x); return num(x, imp() ? (a < 1 ? 3 : a < 10 ? 2 : 1) : (a < 10 ? 1 : 0)) + ' ' + C.unit('stress'); }
+    function fTxt(v) { var x = C.fromSI('force', v), a = Math.abs(x); return num(x, a < 100 ? 1 : 0) + ' ' + C.unit('force'); }
+    function mTxt(v) { var x = C.fromSI('moment', v); return num(x, Math.abs(x) < 10 ? 2 : 1) + ' ' + C.unit('moment'); }
+    function sfTxt(x) { return !fin(x) || x === 0 ? '–' : x > 99.95 ? 'over 100' : num(x, 2); }
+
+    var queued = false, G = null;
+    function changed() { C.save(KEY, St); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, blank) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim();
+            if (t === '' && blank) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            var x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (!fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+
+    /* ── Inputs ── */
+    var MATROWS = [['pAs', 'Allowable pressure, shaft', 'ms', 'pA'], ['tAs', 'Allowable shear stress, shaft', 'ms', 'tA'], ['pAh', 'Allowable pressure, hub', 'mh', 'pA']].concat(A || B ? [['pAk', 'Allowable pressure, key', 'mk', 'pA']] : []);
+    function typ(r) { return T.mat[St[r[2]] - 1].si[r[3]]; }
+    function fillMat() {
+        $('matRows').innerHTML = MATROWS.map(function (r) {
+            var v = St.mo ? (St.own[r[0]] || typ(r)) : typ(r);
+            return '<div class="calc-row wd-sub"><label for="mo' + r[0] + '">' + esc(r[1]) + '</label><div class="input-group"><input type="number" class="form-control" id="mo' + r[0] + '" step="any" inputmode="decimal" value="' + esc(trim(C.fromSI('stress', v), imp() ? 2 : 0)) + '"' + (St.mo ? '' : ' disabled') + '><span class="input-group-text">' + esc(C.unit('stress')) + '</span></div></div>';
+        }).join('');
+        if (St.mo) { MATROWS.forEach(function (r) { bindNum($('mo' + r[0]), 1, 1e4, function (x) { St.own[r[0]] = x; }, 'stress'); }); }
+        [['ms', 'msHint'], ['mh', 'mhHint'], ['mk', 'mkHint']].forEach(function (p) { if ($(p[1])) { var m = T.mat[St[p[0]] - 1]; $(p[1]).textContent = (m.hb ? m.hb + ', ' : '') + 'Rm from ' + show('stress', m.si.Rm, 0); } });
+    }
+    function fillStd() {
+        var names = A ? T.parallelTypes : B ? T.woodruffTypes : S ? T.straightTypes : T.involuteTypes;
+        $('selStd').innerHTML = names.map(function (r, i) { return '<option value="' + (i + 1) + '">' + esc(r.n) + '</option>'; }).join('');
+        $('selStd').value = String(A || B ? St.kt : S ? St.sp : St.it);
+    }
+    function fillRows() {
+        if (A) {
+            var kt = T.parallelTypes[St.kt - 1], tab = T.parallel[kt.tab], ratio = kt.unit === 'in' ? 25.4 : 1;
+            $('selRow').innerHTML = '<option value="0">From the shaft diameter</option>' + tab.map(function (k, i) { return '<option value="' + (i + 1) + '">' + esc(k[0]) + ' (' + esc(lenTxt(k[1] * ratio).replace(/ .*/, '')) + '–' + esc(lenTxt(k[2] * ratio)) + ')</option>'; }).join('');
+            $('selRow').value = String(St.row || 0);
+        } else if (B) {
+            var kt2 = T.woodruffTypes[St.kt - 1], tab2 = T.woodruff[kt2.tab], list = E.woodruffKeys({ u: 'si', kt: St.kt, d: St.d });
+            if (!St.row || list.indexOf(St.row) < 0 && St.row > tab2.length) { St.row = null; }
+            $('selRow').innerHTML = list.map(function (i) { return '<option value="' + i + '">' + esc(tab2[i - 1][0]) + '</option>'; }).join('')
+                + (St.row && list.indexOf(St.row) < 0 ? '<option value="' + St.row + '">' + esc(tab2[St.row - 1][0]) + ' (not for this shaft)</option>' : '');
+            $('selRow').value = String(St.row || list[0]);
+        } else if (S) {
+            var sp = T.straightTypes[St.sp - 1], tab3 = T.straight[sp.tab], spk = sp.unit === 'in' ? 25.4 : 1;
+            $('selRow').innerHTML = tab3.map(function (k, i) { return '<option value="' + (i + 1) + '">' + esc(k[0].replace(/^.*? - /, '')) + '  (D ' + esc(lenTxt(k[3] * spk)) + ', ' + k[1] + ' teeth)</option>'; }).join('');
+            $('selRow').value = String(St.row);
+        } else if (I) {
+            var r = T.involuteTypes[St.it - 1], l = E.involuteList(St.it), ps = [];
+            l.forEach(function (e) { if (ps.indexOf(e[0]) < 0) { ps.push(e[0]); } });
+            $('selP').innerHTML = ps.map(function (p) { return '<option value="' + p + '">' + (r.kind === 0 ? 'Pitch ' + p + '/' + 2 * p : 'Module ' + p) + '</option>'; }).join('');
+            $('selP').value = String(St.pm);
+            $('selTeeth').innerHTML = l.filter(function (e) { return e[0] === St.pm; }).map(function (e) {
+                var g = E.invGeom(St.it, e[0], e[1], e[2]), ratio = r.unit === 'in' ? 25.4 : 1, star = r.kind === 2 ? e[3] === 1 : e[2] === 1;
+                return '<option value="' + e[1] + '">' + e[1] + ' teeth, outside ' + esc(lenTxt(g.Do * ratio)) + (r.kind === 2 ? ', W ' + e[2] : '') + (star ? ' *' : '') + '</option>';
+            }).join('');
+            $('selTeeth').value = String(St.teeth);
+            $('pHint').textContent = r.kind === 0 ? 'Diametral pitch, teeth per inch of pitch diameter' : 'Module, mm of pitch diameter per tooth. * marks the preferred series';
+        }
+    }
+    function fillInputs() {
+        C.units = St.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('inP').value = trim(C.fromSI('pow', St.P), 3); $('inN').value = trim(St.n, 2); $('selSrc').value = String(St.src); $('selLoad').value = String(St.load);
+        $('dirOne').checked = St.dir === 1; $('dirRev').checked = St.dir === 2; $('selStarts').value = String(St.starts); $('selDesign').value = String(St.design);
+        $('inLife').value = trim(St.life, 0); $('lifeRow').hidden = St.design === 1;
+        $('inD0').value = St.d0 > 0 ? lenBare(St.d0) : ''; $('inSf').value = trim(St.sf, 2); $('inKS').value = St.KS ? trim(St.KS, 3) : ''; $('inKL').value = St.KL ? trim(St.KL, 2) : '';
+        var mats = T.mat.map(function (m, i) { return '<option value="' + (i + 1) + '">' + esc(m.n) + '</option>'; }).join('');
+        ['selMs', 'selMh', 'selMk'].forEach(function (id) { if ($(id)) { $(id).innerHTML = mats; } });
+        $('selMs').value = String(St.ms); $('selMh').value = String(St.mh); if ($('selMk')) { $('selMk').value = String(St.mk); }
+        $('moAuto').checked = !St.mo; $('moOwn').checked = St.mo; fillMat();
+        fillStd(); fillRows();
+        if (A || B) { $('nk1').checked = St.nk === 1; $('nk2').checked = St.nk === 2; $('inD').value = lenBare(St.d); }
+        if ($('inL')) { $('inL').value = St.L ? lenBare(St.L) : ''; }
+        if (I) { $('selFilter').value = St.filter; $('inLmax').value = St.Lmax ? lenBare(St.Lmax) : ''; }
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { St.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['dirOne', 'dirRev'], function (id) { St.dir = id === 'dirRev' ? 2 : 1; });
+    radio(['moAuto', 'moOwn'], function (id) { var was = St.mo; St.mo = id === 'moOwn'; if (St.mo && !was) { MATROWS.forEach(function (r) { St.own[r[0]] = typ(r); }); } fillMat(); });
+    bindNum($('inP'), 0.0001, 1e6, function (x) { St.P = x; }, 'pow'); bindNum($('inN'), 0.01, 1e6, function (x) { St.n = x; });
+    bindNum($('inLife'), 1, 1e8, function (x) { St.life = x; }); bindNum($('inD0'), 0, 1e5, function (x) { St.d0 = x === null ? 0 : x; }, 'len', true);
+    bindNum($('inSf'), 1, 20, function (x) { St.sf = x; }); bindNum($('inKS'), 0.05, 50, function (x) { St.KS = x; }, null, true); bindNum($('inKL'), 0.1, 1, function (x) { St.KL = x; }, null, true);
+    function sel(id, fn) { if ($(id)) { $(id).addEventListener('change', function () { fn(this.value); changed(); }); } }
+    sel('selSrc', function (x) { St.src = +x; }); sel('selLoad', function (x) { St.load = +x; }); sel('selStarts', function (x) { St.starts = +x; });
+    sel('selDesign', function (x) { St.design = +x; $('lifeRow').hidden = St.design === 1; });
+    sel('selMs', function (x) { St.ms = +x; if (!St.mo) { fillMat(); } }); sel('selMh', function (x) { St.mh = +x; if (!St.mo) { fillMat(); } }); sel('selMk', function (x) { St.mk = +x; if (!St.mo) { fillMat(); } });
+    sel('selStd', function (x) { if (A || B) { St.kt = +x; St.row = null; } else if (S) { St.sp = +x; St.row = 1; } else { St.it = +x; var l = E.involuteList(St.it); St.pm = l[0][0]; St.teeth = l[0][1]; pickNear(); } fillRows(); });
+    sel('selRow', function (x) { St.row = +x || null; });
+    sel('selP', function (x) { St.pm = +x; var l = E.involuteList(St.it).filter(function (e) { return e[0] === St.pm; }); St.teeth = l[Math.floor(l.length / 3)][1]; fillRows(); });
+    sel('selTeeth', function (x) { St.teeth = +x; });
+    sel('selFilter', function (x) { St.filter = x; });
+    if (A || B) {
+        radio(['nk1', 'nk2'], function (id) { St.nk = id === 'nk2' ? 2 : 1; });
+        bindNum($('inD'), 0.5, 5000, function (x) { St.d = x; if (B) { St.row = null; fillRows(); } }, 'len');
+    }
+    if ($('inL')) { bindNum($('inL'), 0.1, 1e5, function (x) { St.L = x; }, 'len', true); }
+    if (I) { bindNum($('inLmax'), 0.1, 1e5, function (x) { St.Lmax = x; }, 'len', true); }
+    /* on a change of involute standard, keep about the same size */
+    function pickNear() { }
+    var DES = [];
+    if ($('btnDesign')) {
+        $('btnDesign').addEventListener('click', function () {
+            var st = engineState(), list = B ? E.designWoodruff(st) : E.designInvolute(st, St.filter === 'p' ? St.pm : St.filter, St.Lmax || 0), lu = C.unit('len'), k = imp() ? 3 : 1;
+            DES = list;
+            $('designWrap').hidden = false;
+            if (!list.length) { $('designTable').innerHTML = '<tbody><tr><td>Nothing in this standard carries the load. Try a stronger material, a lower safety factor or ' + (B ? 'two keys.' : 'all the splines of the standard.') + '</td></tr></tbody>'; return; }
+            var head = B ? ['Key', 'd', 'd1', 'L', 'Torsion', 'Pressure'] : ['Spline', 'Outside', 'Root', 'Minimum L', 'L', 'Torsion', 'Pressure'];
+            $('designTable').innerHTML = '<thead><tr>' + head.map(function (h, i) { return '<th' + (i ? ' class="text-end"' : '') + '>' + h + (['d', 'd1', 'L', 'Outside', 'Root', 'Minimum L'].indexOf(h) >= 0 ? '<span class="d-block small fw-normal text-body-secondary">' + lu + '</span>' : h === 'Torsion' || h === 'Pressure' ? '<span class="d-block small fw-normal text-body-secondary">safety factor</span>' : '') + '</th>'; }).join('') + '<th></th></tr></thead><tbody>'
+                + list.map(function (x, i) {
+                    var c = B ? [x.name, trim(C.fromSI('len', x.d), k), trim(C.fromSI('len', x.d1), k), trim(C.fromSI('len', x.L), k), num(x.sT, 2), num(x.sP, 2)]
+                        : [(T.involuteTypes[St.it - 1].kind === 0 ? x.P + '/' + 2 * x.P + ' × ' : 'm ' + x.P + ' × ') + x.n, trim(C.fromSI('len', x.Do), k), trim(C.fromSI('len', x.Dre), k), trim(C.fromSI('len', x.Lmin), k), trim(C.fromSI('len', x.L), k), num(x.sT, 2), num(x.sP, 2)];
+                    return '<tr>' + c.map(function (v, j) { return '<td' + (j ? ' class="calc-num text-end"' : '') + '>' + esc(v) + '</td>'; }).join('') + '<td><button type="button" class="btn btn-sm btn-link p-0" data-des="' + i + '">Use</button></td></tr>';
+                }).join('') + '</tbody>';
+        });
+        $('designTable').addEventListener('click', function (e) {
+            var b = e.target.closest('[data-des]'); if (!b) { return; }
+            var x = DES[+b.getAttribute('data-des')];
+            if (B) { St.d = x.d; St.row = x.row; } else { St.pm = x.P; St.teeth = x.n; St.L = x.L; }
+            fillInputs(); changed();
+        });
+    }
+    function shareLink() { return C.link({ s: JSON.stringify(St) }) + '#' + document.querySelector('main section').id; }
+    C.fold(MATROWS.map(function (r) { return 'mo' + r[0]; }), { title: 'Material values used' });
+    C.shareButtons(shareLink);
+
+    /* ── Results ── */
+    function checks(o) {
+        var list = [];
+        function add(name, val, lim, ok, note) { list.push({ name: name, val: val, lim: lim, ok: ok, note: !!note }); }
+        var need = 'Safety factor at least ' + num(St.sf, 2);
+        if (o.C.T > 0) { add('Shaft in torsion at ' + (A || B ? 'the keyway' : 'the root'), sfTxt(o.tor.sf), need, o.tor.sf >= St.sf); }
+        if (A || B) {
+            add((B ? 'Shaft seat' : 'Shaft keyway') + ', pressure', stTxt(o.shaft.p), need + ' against ' + stTxt(o.shaft.pA) + ': ' + sfTxt(o.shaft.sf), o.shaft.sf >= St.sf);
+            add('Key, pressure', stTxt(o.key.p), need + ' against ' + stTxt(o.key.pA) + ': ' + sfTxt(o.key.sf), o.key.sf >= St.sf);
+            add('Hub keyway, pressure', stTxt(o.hub.p), need + ' against ' + stTxt(o.hub.pA) + ': ' + sfTxt(o.hub.sf), o.hub.sf >= St.sf);
+        } else {
+            add('Flanks, pressure', stTxt(o.flank.p), need + ' against ' + stTxt(o.flank.pA) + ': ' + sfTxt(o.flank.sf), o.flank.sf >= St.sf);
+            add('Hub length', num(o.L / (I ? o.Do : o.D), 2) + ' × the outside diameter', 'At most 2 ×. Longer splines carry unevenly', !o.tooLong);
+            add('Hub not too short', num(o.L / (I ? o.Do : o.D), 2) + ' × the outside diameter', 'Usually 0.6 to 1.6 ×, so the hub sits square on the shaft', o.L / (I ? o.Do : o.D) >= 0.6, true);
+        }
+        if (A) { add('Key length', lenTxt(o.L), 'Standard range for this key ' + lenTxt(o.LtabMin) + ' to ' + lenTxt(o.LtabMax) + '. Minimum ' + lenTxt(o.Lmin), o.L >= o.LtabMin - 1e-9 && o.L <= o.LtabMax + 1e-9); }
+        if (A && o.L < o.Lmin - 1e-9) { add('Key long enough', lenTxt(o.L), 'At least ' + lenTxt(o.Lmin), false); }
+        if (B) { add('Key suits the shaft', o.fits ? 'Yes' : 'No', 'Shaft within the key\'s range', o.fits); }
+        return list;
+    }
+    function geomError(o) {
+        if ((A || B) && !o.dOK) { return ['inD', 'This standard covers shafts from ' + lenTxt(o.dRange[0]) + ' to ' + lenTxt(o.dRange[1]) + '.']; }
+        var core = A || B ? o.d1 : S ? o.d : o.Dre;
+        if (!(core > St.d0)) { return ['inD0', 'The bore must be smaller than the shaft at the bottom of the ' + (A || B ? 'keyway' : 'splines') + '.']; }
+        return null;
+    }
+    function render() {
+        document.querySelectorAll('#calcForm [data-geom]').forEach(function (el) { el.classList.remove('is-invalid'); delete el.dataset.geom; });
+        var o = run(); G = o;
+        var ge = geomError(o);
+        if (ge && $(ge[0])) { $(ge[0]).classList.add('is-invalid'); $(ge[0]).dataset.geom = '1'; }
+        var list = checks(o), fails = list.filter(function (x) { return !x.ok && !x.note; });
+        $('status').textContent = ge ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes';
+        $('status').className = 'badge ' + (ge || fails.length ? 'text-bg-danger' : 'text-bg-success');
+        var std = o.type.n.replace(/ – .*/, '').replace(/,.*/, ''), title, sub, F;
+        var nm = String(o.name || '').replace(/ x /g, ' × ').replace(/(\d)x(\d)/g, '$1×$2');
+        var lowKey = A || B ? Math.min(o.shaft.sf, o.key.sf, o.hub.sf) : o.flank.sf;
+        if (A) { title = 'Key ' + nm + ' × ' + lenTxt(o.L).replace(/ .*/, ''); sub = std + ' · shaft ' + lenTxt(St.d) + (St.nk === 2 ? ' · two keys' : ''); }
+        else if (B) { title = 'Woodruff key ' + nm; sub = std + ' · shaft ' + lenTxt(St.d) + (St.nk === 2 ? ' · two keys' : ''); }
+        else if (S) { title = 'Spline ' + nm + ' × ' + lenTxt(o.L).replace(/ .*/, ''); sub = std + ' · ' + o.n + ' teeth, ' + lenTxt(o.d) + ' / ' + lenTxt(o.D); }
+        else { var pm = o.type.kind === 0 ? 'P ' + o.P + '/' + 2 * o.P : 'm ' + o.P; title = 'Spline ' + pm + ' × ' + o.n + ' teeth'; sub = std + ' · outside ' + lenTxt(o.Do) + ', root ' + lenTxt(o.Dre) + ', L ' + lenTxt(o.L); }
+        $('placeName').textContent = title; $('placeSub').textContent = sub;
+        F = [['Minimum flank safety factor', sfTxt(lowKey), A || B ? 'Shaft ' + sfTxt(o.shaft.sf) + ' · key ' + sfTxt(o.key.sf) + ' · hub ' + sfTxt(o.hub.sf) : 'Pressure ' + stTxt(o.flank.p) + ' of ' + stTxt(o.flank.pA), lowKey >= St.sf],
+            ['Torsion safety factor', sfTxt(o.tor.sf), 'Shaft Ø' + lenTxt(A || B ? o.d1 : S ? o.d : o.Dre) + (A || B ? ' at the keyway' : S ? ' at the minor diameter' : ' at the root'), o.tor.sf >= St.sf]];
+        if (A) { F.push(['Key', lenTxt(o.b).replace(/ .*/, '') + ' × ' + lenTxt(o.h), 'b × h. Keyway depth ' + lenTxt(o.t), null], ['Key length', lenTxt(o.L), 'Minimum ' + lenTxt(o.Lmin) + ' with the rounded ends', o.L >= o.Lmin - 1e-9]); }
+        if (B) { F.push(['Key', lenTxt(o.b).replace(/ .*/, '') + ' × ' + lenTxt(o.h), 'b × h. Disc Ø' + lenTxt(o.D) + ', seat ' + lenTxt(o.t), null], ['Length', lenTxt(o.L), 'Of the key', null]); }
+        if (S || I) { F.push(['Spline length', lenTxt(o.L), 'Minimum ' + lenTxt(o.Lmin), o.L >= o.Lmin - 1e-9], ['Hub length', num(o.L / (I ? o.Do : o.D), 2) + ' × D', 'At most 2 × the outside diameter', !o.tooLong]); }
+        F.push(['Torque', mTxt(o.C.T), 'Service factor ' + num(o.KS, 2), null]);
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note = ge ? ge[1] : fails.length ? 'The joint fails ' + (fails.length === 1 ? 'one check' : fails.length + ' checks') + ': ' + fails.map(function (x) { return x.name.toLowerCase(); }).join(', ') + '.' : 'The joint passes every check.';
+        if (!ge && (A || S || I)) { note += ' The minimum length that carries the torque is ' + lenTxt(o.Lmin) + '.'; }
+        $('note').textContent = note;
+        $('barPlace').textContent = title;
+        $('barValue').textContent = (ge ? 'Check the sizes' : fails.length ? 'Fails' : 'Passes') + ' · flanks ' + sfTxt(lowKey) + ' · torsion ' + sfTxt(o.tor.sf);
+        $('calcBar').hidden = false;
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + list.map(function (x) {
+            return '<tr><td>' + esc(x.name) + '</td><td class="calc-num">' + esc(x.val) + '</td><td class="text-body-secondary">' + esc(x.lim) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : x.note ? '<span class="text-warning-emphasis fw-semibold">Note</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') + '</tbody>';
+        var R = [{ head: 'Load' }, ['Torque', mTxt(o.C.T), 'From power and speed'], ['Service factor', num(o.KS, 2), St.KS ? 'Your own' : St.design === 1 ? 'Shock ' + num(o.C.Ka, 1) + ' ÷ starts ' + num(o.C.Kf, 1) : 'Sliding ' + num(o.C.Kd, 0) + ' × shock ' + num(o.C.Ka, 1) + ' ÷ wear ' + num(o.C.Kw, 1)],
+            ['Load sharing factor', num(o.KL, 2), St.KL ? 'Your own' : A || B ? (St.nk === 2 ? 'Two keys' : 'One key') : 'Usual for splines'], ['Smallest solid shaft for torsion', lenTxt(o.C.dmin), 'Without the grooves']];
+        if (A) {
+            R.push({ head: 'Key and keyways' }, ['Key', nm, o.type.n], ['Width × height', lenTxt(o.b).replace(/ .*/, '') + ' × ' + lenTxt(o.h), 'Rounded ends, radius ' + lenTxt(o.R) + '. Chamfer ' + lenTxt(o.s)],
+                ['Shaft keyway depth', lenTxt(o.t), 'Shaft Ø' + lenTxt(o.d1) + ' at the keyway'], ['Length', lenTxt(o.L), 'Working length ' + lenTxt(o.Lf) + '. Minimum length ' + lenTxt(o.Lmin)],
+                { head: 'Forces' }, ['On the shaft side', fTxt(o.FS), 'Contact height ' + lenTxt(o.hS)], ['On the hub side', fTxt(o.FH), 'Contact height ' + lenTxt(o.hH)]);
+        } else if (B) {
+            R.push({ head: 'Key and seat' }, ['Key', nm, o.type.n], ['Width × height', lenTxt(o.b).replace(/ .*/, '') + ' × ' + lenTxt(o.h), 'Disc Ø' + lenTxt(o.D) + ', length ' + lenTxt(o.L)],
+                ['Shaft seat depth', lenTxt(o.t), 'Shaft at the seat ' + lenTxt(o.d1)], ['Contact area, shaft side', num(C.fromSI('area', o.areaS), imp() ? 4 : 1) + ' ' + C.unit('area'), 'Force ' + fTxt(o.FS)],
+                ['Contact area, hub side', num(C.fromSI('area', o.areaH), imp() ? 4 : 1) + ' ' + C.unit('area'), 'Force ' + fTxt(o.FH)]);
+        } else if (S) {
+            R.push({ head: 'Spline' }, ['Spline', nm, o.type.n], ['Teeth', String(o.n), 'Width ' + lenTxt(o.b) + ', chamfer ' + lenTxt(o.s)], ['Minor and major diameters', lenTxt(o.d).replace(/ .*/, '') + ' / ' + lenTxt(o.D), 'Mean ' + lenTxt(o.ds)],
+                ['Working height of a flank', lenTxt(o.h), ''], ['Length', lenTxt(o.L), 'Minimum ' + lenTxt(o.Lmin)]);
+        } else {
+            R.push({ head: 'Spline' }, ['Standard', o.type.n, 'Pressure angle ' + o.angle + '°'], ['Teeth', String(o.n), o.type.kind === 0 ? 'Diametral pitch ' + o.P + '/' + 2 * o.P : 'Module ' + o.P],
+                ['Pitch and base diameter', lenTxt(o.D).replace(/ .*/, '') + ' / ' + lenTxt(o.Db), o.Dd ? 'Reference diameter ' + lenTxt(o.Dd) + ', profile shift ' + lenTxt(o.xm) : ''],
+                ['Shaft: outside and root', lenTxt(o.Do).replace(/ .*/, '') + ' / ' + lenTxt(o.Dre), 'External spline'], ['Hub: minor and root', lenTxt(o.Di).replace(/ .*/, '') + ' / ' + lenTxt(o.Dri), 'Internal spline'],
+                ['Tooth thickness and space width', lenTxt(o.tv).replace(/ .*/, '') + ' / ' + lenTxt(o.sv), 'Circular pitch ' + lenTxt(o.p) + ', form clearance ' + lenTxt(o.cf)],
+                ['Working depth of a flank', lenTxt(o.hs), 'At the mean diameter ' + lenTxt(o.ds)], ['Length', lenTxt(o.L), 'Minimum ' + lenTxt(o.Lmin)]);
+        }
+        $('resTable').innerHTML = '<tbody>' + R.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+        /* hints */
+        $('torqueHint').textContent = 'Torque ' + mTxt(o.C.T);
+        $('inKS').placeholder = 'Auto ' + num(o.C.KS, 2); $('ksHint').textContent = 'From the drive, the load, the starts and the hub';
+        $('inKL').placeholder = !St.KL && fin(o.KL) ? 'Auto ' + num(o.KL, 2) : 'Auto'; $('klHint').textContent = A || B ? '1 with one key, 0.75 with two' : 'Not every tooth carries its share';
+        if ($('dHint')) { $('dHint').textContent = 'From ' + lenTxt(o.dRange[0]) + ' to ' + lenTxt(o.dRange[1]) + ' for this standard. At least ' + lenTxt(o.C.dmin) + ' for torsion'; }
+        if ($('rowHint')) { $('rowHint').textContent = A ? 'Normally the key the standard gives for the shaft: ' + T.parallel[o.type.tab][o.autoRow - 1][0] : B ? 'The keys the standard gives for this shaft' : 'Name: major diameter, then teeth × minor × major'; }
+        if ($('LHint')) { $('inL').placeholder = fin(o.Lauto) ? 'Auto ' + lenBare(o.Lauto) : 'Auto'; $('LHint').textContent = 'The next standard length. At least ' + lenTxt(o.Lmin) + (A ? '. ' + lenTxt(o.LtabMin) + ' to ' + lenTxt(o.LtabMax) + ' for this key' : ''); }
+        if (ge) { $('figA').innerHTML = ''; $('figB').hidden = false; $('figB').innerHTML = '<p class="small text-body-secondary mb-0">' + esc(ge[1]) + '</p>'; } else { drawFigs(o); }
+    }
+    function drawFigs(o) {
+        /* the parts, each on its own with its sizes and tolerances, in a row; under them the joint from the side */
+        parts(o);
+        $('figB').hidden = true; $('figB').innerHTML = '';   /* the box below the drawings carries only a message when there is no joint */
+        $('legKey').hidden = !(A || B);
+    }
+    /* ── Each part on its own, with its sizes and their tolerances ── */
+    var FITS = S ? [['sliding', 'Sliding', 'f7', 'a11', 'd10'], ['close', 'Close sliding', 'g7', 'a11', 'f9'], ['fixed', 'Fixed', 'h7', 'a11', 'h10']]
+        : [['free', 'Free', 'H9', 'D10'], ['normal', 'Normal', 'N9', 'JS9'], ['close', 'Close', 'P9', 'P9']];
+    $('selFit').innerHTML = FITS.map(function (q) { return '<option value="' + q[0] + '">' + esc(q[1] + (S ? ' – shaft ' + q[2] + ', ' + q[3] + ', ' + q[4] : ' – shaft ' + q[2] + ', hub ' + q[3])) + '</option>'; }).join('');
+    $('selFit').value = St.fit;
+    $('selFit').addEventListener('change', function () { St.fit = this.value; C.save(KEY, St); render(); });
+    /* the fit of the hub's bore on the shaft: ISO 286 hole basis, the preferred fits of ISO 286-1 */
+    var HFITS = [['g6', 'Sliding'], ['h6', 'Locational clearance'], ['k6', 'Locational transition'], ['n6', 'Locational transition, tighter'], ['p6', 'Locational interference'], ['s6', 'Medium drive']];
+    if ($('selHubFit')) {
+        $('selHubFit').innerHTML = HFITS.map(function (q) { return '<option value="' + q[0] + '">' + esc('H7/' + q[0] + ' – ' + q[1]) + '</option>'; }).join('');
+        $('selHubFit').value = St.hf;
+        $('selHubFit').addEventListener('change', function () { St.hf = this.value; C.save(KEY, St); render(); });
+    }
+    function zoneOf(size, code, hole) {
+        var F = window.SHAFTFRIC, m = /^([A-Za-z]+)(\d+)$/.exec(code); if (!F || !m) { return null; }
+        var z = hole ? F.isoHole(size, m[1], +m[2]) : F.isoShaft(size, m[1], +m[2]);
+        return z && typeof z[0] === 'number' && typeof z[1] === 'number' ? [z[0] / 1000, z[1] / 1000] : null;    /* mm: upper, lower */
+    }
+    var NB = '\u00a0';
+    function devTxt(v) { if (Math.abs(v) < 1e-9) { return '0'; } var x = C.fromSI('len', v); return (x > 0 ? '+' : '−') + trim(Math.abs(x), imp() ? 4 : 3); }
+    function tolTxt(z) { return z ? devTxt(z[0]) + ' / ' + devTxt(z[1]) : ''; }
+    function lenT(v) { return trim(C.fromSI('len', v), imp() ? 4 : 3); }   /* to the thousandth, for limits */
+    function limTxt(n, z) { return z ? lenT(n + z[1]) + ' to ' + lenT(n + z[0]) : ''; }
+    /* a size for a drawing: its name, the nominal size and the tolerance class, with the deviations stacked beside it */
+    function lab(sym, n, code, z) { var o = { t: sym + (sym === 'Ø' || /Ø$/.test(sym) ? '' : ' ') + lenBare(n) + (code ? ' ' + code : '') }; if (z) { o.up = devTxt(z[0]); o.lo = devTxt(z[1]); } return o; }
+    function parts(o) {
+        var metric = (A || B ? (A ? T.parallelTypes : T.woodruffTypes)[St.kt - 1] : S ? T.straightTypes[St.sp - 1] : { unit: 'mm' }).unit === 'mm';
+        var rows = [], figs = [], fit = FITS.filter(function (q) { return q[0] === St.fit; })[0] || FITS[0], d = St.d;
+        $('fitRow').hidden = I; $('fitHint').textContent = A || B ? 'Of the key in the shaft and hub keyways' : S ? 'Of the shaft in the hub. The hub is H7, H10 and H9' : '';
+        function row(part, name, n, code, z) { rows.push([part, name, n, code || '', z]); }
+        if (A || B) {
+            var b = o.b, h = o.h, t1 = o.t, clr = b <= 3 ? 0.2 : b < 18 ? 0.3 : 0.4, t2 = h - t1 + clr, dd = d <= 22 ? 0.1 : d <= 130 ? 0.2 : 0.3;
+            var zS = metric ? zoneOf(b, fit[2], true) : null, zH = metric ? zoneOf(b, fit[3], true) : null, zb = metric ? zoneOf(b, 'h9', false) : null;
+            var zh = metric ? zoneOf(h, Math.abs(b - h) < 1e-6 ? 'h9' : 'h11', false) : null, zL = metric && A ? zoneOf(o.L, 'h14', false) : null, zD = metric && B ? zoneOf(o.D, 'h12', false) : null;
+            var dep = metric ? [dd, 0] : null, depN = metric ? [0, -dd] : null;
+            row('Shaft keyway', 'Width b', b, metric ? fit[2] : '', zS); row('Shaft keyway', 'Depth t1', t1, '', dep); row('Shaft keyway', 'Shaft at the keyway, d − t1', d - t1, '', depN);
+            var zdS = zoneOf(d, St.hf, false), zdH = zoneOf(d, 'H7', true);
+            row('Shaft', 'Diameter d', d, St.hf, zdS); row('Hub', 'Bore d', d, 'H7', zdH);
+            row('Hub keyway', 'Width b', b, metric ? fit[3] : '', zH); row('Hub keyway', 'Depth t2', t2, '', dep); row('Hub keyway', 'Bore to the keyway top, d + t2', d + t2, '', dep);
+            row('Key', 'Width b', b, metric ? 'h9' : '', zb); row('Key', 'Height h', h, metric ? (Math.abs(b - h) < 1e-6 ? 'h9' : 'h11') : '', zh);
+            var zLH = metric && A ? zoneOf(o.L, 'H14', true) : null;
+            if (A) { row('Shaft keyway', 'Length L', o.L, metric ? 'H14' : '', zLH); row('Key', 'Length L', o.L, metric ? 'h14' : '', zL); } else { row('Key', 'Disc diameter D', o.D, metric ? 'h12' : '', zD); }
+            figs.push(['Shaft, end on and ' + (A ? 'from above' : 'from the side'), DR.shaftEnd({ d: d, b: b, t: t1, nk: A ? St.nk : 1, dh: St.d0, name: 'The shaft and its ' + (A ? 'keyway' : 'key seat'), lab: { b: lab('b', b, metric ? fit[2] : '', zS), t: lab('t1', t1, '', dep), d: lab('Ø', d, St.hf, zdS), dh: 'Bore Ø' + lenBare(St.d0) } })
+                + (A ? DR.shaftTop({ d: d, b: b, L: o.L, round: true, nk: St.nk, name: 'The shaft\'s keyway', lab: { L: lab('L', o.L, metric ? 'H14' : '', zLH) } })
+                    : DR.shaftSeat({ d: d, D: o.D, t: t1, nk: St.nk, name: 'The shaft\'s key seat', lab: { L: 'Seat length ' + lenBare(2 * Math.sqrt(Math.max(0, o.D * t1 - t1 * t1))) } }))]);
+            figs.push(['Key', DR.keyPart({ b: b, h: h, s: o.s, L: A ? o.L : 0, D: B ? o.D : 0, round: A, R: o.R, name: 'The key', lab: { work: A ? 'Working length ' + lenBare(o.L - 2 * o.R) : '', b: lab('b', b, metric ? 'h9' : '', zb), h: lab('h', h, metric ? (Math.abs(b - h) < 1e-6 ? 'h9' : 'h11') : '', zh), L: lab('L', o.L || 0, metric ? 'h14' : '', zL), D: lab('D', o.D || 0, metric ? 'h12' : '', zD) } })]);
+            figs.push(['Hub, end on', DR.hubEnd({ d: d, b: b, t: t2, nk: A ? St.nk : 1, name: 'The hub and its keyway', lab: { b: lab('b', b, metric ? fit[3] : '', zH), dt: lab('d + t2', d + t2, '', dep), d: lab('Bore Ø', d, 'H7', zdH), D: 'Hub Ø' + lenBare(1.5 * d) } })]);
+            $('partsNote').textContent = (metric ? 'Widths to ISO 286 for the ' + fit[1].toLowerCase() + ' fit of ' + (A ? 'DIN 6885 and ISO R773' : 'DIN 6888') + '. Depths to the same standards, ' + lenBare(dd) + NB + C.unit('len') + ' for this shaft. ' : 'The ' + (A ? T.parallelTypes : T.woodruffTypes)[St.kt - 1].n + ' keys are in inches, with tolerances in their own tables. The nominal sizes are shown. ')
+                + 'Shaft and bore to ISO 286 for the H7/' + St.hf + ' fit chosen. The drawings at the top show each part with only its own sizes. t2 is the key height less t1 plus the standard clearance.';
+        } else if (S) {
+            var zdH = metric ? zoneOf(o.d, 'H7', true) : null, zDH = metric ? zoneOf(o.D, 'H10', true) : null, zBH = metric ? zoneOf(o.b, 'H9', true) : null;
+            var zdS = metric ? zoneOf(o.d, fit[2], false) : null, zDS = metric ? zoneOf(o.D, fit[3], false) : null, zBS = metric ? zoneOf(o.b, fit[4], false) : null;
+            row('Shaft', 'Minor diameter d', o.d, metric ? fit[2] : '', zdS); row('Shaft', 'Major diameter D', o.D, metric ? fit[3] : '', zDS); row('Shaft', 'Tooth width b', o.b, metric ? fit[4] : '', zBS);
+            row('Hub', 'Minor diameter d', o.d, metric ? 'H7' : '', zdH); row('Hub', 'Major diameter D', o.D, metric ? 'H10' : '', zDH); row('Hub', 'Slot width b', o.b, metric ? 'H9' : '', zBH);
+            var half = function (r) { return Math.asin(Math.min(0.99, o.b / 2 / r)); };
+            figs.push(['Shaft, ' + o.n + ' teeth, end on (half view)', DR.splineEnd({ part: 'shaft', n: o.n, ro: o.D / 2, ri: o.d / 2, half: half, bw: o.b, dh: St.d0, name: 'The splined shaft, end on', lab: { b: lab('b', o.b, metric ? fit[4] : '', zBS) },
+                dias: [[o.D / 2, lab('Major Ø', o.D, metric ? fit[3] : '', zDS)], [o.d / 2, lab('Minor Ø', o.d, metric ? fit[2] : '', zdS)]] })]);
+            figs.push(['Hub, ' + o.n + ' slots, end on (half view)', DR.splineEnd({ part: 'hub', n: o.n, ro: o.D / 2, ri: o.d / 2, half: half, bw: o.b, name: 'The splined hub, end on', lab: { b: lab('b', o.b, metric ? 'H9' : '', zBH), D: 'Hub Ø' + lenBare(1.4 * o.D) },
+                dias: [[o.D / 2, lab('Major Ø', o.D, metric ? 'H10' : '', zDH)], [o.d / 2, lab('Minor Ø', o.d, metric ? 'H7' : '', zdH)]] })]);
+            $('partsNote').textContent = metric ? 'To ISO 14 for splines not hardened after broaching, by ISO 286: the hub is the same for every fit, the shaft sets the fit. The drawings at the top show each part end on with only its own sizes, as a half view: the lower half is the same as the upper.' : 'SAE splines are in inches, with tolerances in their own tables. The nominal sizes are shown. The drawings at the top show each part end on with only its own sizes, as a half view: the lower half is the same as the upper.';
+        } else {
+            var rp = o.D / 2, ang = o.angle * Math.PI / 180, tv = o.tv;
+            var hf = function (r) { var s = tv - 2 * (r - rp) * Math.tan(ang); return Math.max(0.02, Math.min(Math.PI / o.n * 0.98, s / 2 / r)); };
+            row('Shaft', 'Major diameter', o.Do); row('Shaft', 'Pitch diameter', o.D); row('Shaft', 'Root diameter', o.Dre);
+            row('Hub', 'Major diameter', o.Dri || o.Do); row('Hub', 'Pitch diameter', o.D); row('Hub', 'Minor diameter', o.Di);
+            figs.push(['Shaft, ' + o.n + ' teeth, end on (half view)', DR.splineEnd({ part: 'shaft', n: o.n, ro: o.Do / 2, ri: o.Dre / 2, half: hf, dh: St.d0, name: 'The splined shaft, end on',
+                dias: [[o.Do / 2, 'Major Ø' + lenBare(o.Do)], [rp, 'Pitch Ø' + lenBare(o.D), true], [o.Dre / 2, 'Root Ø' + lenBare(o.Dre)]] })]);
+            figs.push(['Hub, ' + o.n + ' teeth inside, end on (half view)', DR.splineEnd({ part: 'hub', n: o.n, ro: (o.Dri || o.Do) / 2, ri: o.Di / 2, half: hf, name: 'The splined hub, end on', lab: { D: 'Hub Ø' + lenBare(1.4 * (o.Dri || o.Do)) },
+                dias: [[(o.Dri || o.Do) / 2, 'Major Ø' + lenBare(o.Dri || o.Do)], [rp, 'Pitch Ø' + lenBare(o.D), true], [o.Di / 2, 'Minor Ø' + lenBare(o.Di)]] })]);
+            $('partsNote').innerHTML = 'The drawings at the top show each part end on with only its own diameters, as a half view: the lower half is the same as the upper. The tolerances of the tooth thickness and space width, the fit class and the measurement over pins are on the <a href="involute-spline-profile.html">Involute Spline Profile</a> page.';
+        }
+        $('figA').innerHTML = figs.map(function (q) { return '<figure>' + q[1] + '</figure>'; }).join('');
+        var last = '';
+        $('partTable').innerHTML = '<thead><tr><th scope="col">Part</th><th scope="col">Size</th><th scope="col" class="text-end">Nominal, ' + esc(C.unit('len')) + '</th><th scope="col">Tolerance</th><th scope="col" class="text-end">Limits, ' + esc(C.unit('len')) + '</th></tr></thead><tbody>'
+            + rows.map(function (r) { var p = r[0] === last ? '' : r[0]; last = r[0]; return '<tr><th scope="row">' + esc(p) + '</th><td>' + esc(r[1]) + '</td><td class="calc-num text-end">' + esc(lenBare(r[2])) + '</td><td>' + esc((r[3] ? r[3] + ' ' : '') + (r[4] ? tolTxt(r[4]) : '')) + '</td><td class="calc-num text-end">' + esc(r[4] ? limTxt(r[2], r[4]) : '–') + '</td></tr>'; }).join('') + '</tbody>';
+    }
+    fillInputs();
+    render();
+})();
+});
+</script>
+</body>
+</html>

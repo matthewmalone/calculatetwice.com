@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Longitudinal Pin Calculator – Calculate Twice</title>
+    <meta name="description" content="Longitudinal pins on the shaft and hub joint line carrying torque: bearing pressure, shear, shaft torsion and the smallest standard pin.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/longitudinal-pin.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Longitudinal Pin Calculator – Calculate Twice">
+    <meta property="og:description" content="Longitudinal pins on the shaft and hub joint line carrying torque: bearing pressure, shear, shaft torsion and the smallest standard pin.">
+    <meta property="og:url" content="https://www.calculatetwice.com/longitudinal-pin.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Longitudinal Pin Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Longitudinal pins on the shaft and hub joint line carrying torque: bearing pressure, shear, shaft torsion and the smallest standard pin.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/longitudinal-pin.html#app", "name": "Longitudinal Pin", "url": "https://www.calculatetwice.com/longitudinal-pin.html", "description": "Longitudinal pins on the shaft and hub joint line carrying torque: bearing pressure, shear, shaft torsion and the smallest standard pin.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Longitudinal Pin", "item": "https://www.calculatetwice.com/longitudinal-pin.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#longitudinal-pin">Longitudinal Pin</a>
+        <a href="#joint">Joint</a>
+        <a href="#load">Loads</a>
+        <a href="#parts">Parts</a>
+        <a href="#pin">Pin</a>
+        <a href="#factors">Factors</a>
+        <a href="#checks">Checks</a>
+        <a href="#pindata">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1" data-joint="5">
+
+    <section id="longitudinal-pin">
+        <h1 class="mb-3">Longitudinal Pin</h1>
+        <p>Size the longitudinal pins along the joint line of a shaft and hub that carry the torque: the pressure on the shaft and the hub, the shear in the pins and the shaft in torsion. Choose a standard pin from ANSI, ISO, DIN, BS EN, JIS or ČSN EN tables, or any size, and see the safety factor of each part and the smallest standard pin that passes.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The pin tables did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName"></span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#joint" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="cd-figs">
+                <figure class="ev-fig wd-fig mb-0"><div id="jointFig"></div></figure>
+                <figure class="cd-chainfig wd-fig mb-0"><div id="pinFig"></div></figure>
+            </div>
+            <div class="kp-figs mt-3" id="partFigs" hidden>
+                <figure class="wd-fig mb-0"><div id="shaftFig"></div></figure>
+                <figure class="wd-fig mb-0"><div id="hubFig"></div></figure>
+            </div>
+            <p class="small text-body-secondary mt-2 mb-0" id="tolNote"></p>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw wd-sw-part"></span>Parts</li>
+                <li><span class="sm-sw pn-sw-pin"></span>Pin</li>
+                <li><span class="sm-ln wd-ln-load"></span>Loads</li>
+            </ul>
+            <p class="mb-0 mt-2" id="pinNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Joint</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selType">Joint<span class="calc-hint" id="typeHint"></span></label>
+            <select class="form-select" id="selType">
+                <option value="1">Pin for a spring</option>
+                <option value="2">Securing pins between two plates</option>
+                <option value="3">Cross pin through a rod and sleeve</option>
+                <option value="4">Radial pin through a shaft and hub</option>
+                <option value="5">Longitudinal pins between a shaft and hub</option>
+                <option value="6">Clevis pin joining a rod and clevis</option>
+            </select>
+        </div>
+        <div class="calc-row" id="rowFit">
+            <span class="calc-label" id="fitLabel">The joint<span class="calc-hint">A joint that turns on its pin can take much less pressure</span></span>
+            <div class="btn-group" role="group" aria-labelledby="fitLabel">
+                <input type="radio" class="btn-check" name="fit" id="fitRun" autocomplete="off"><label class="btn btn-outline-secondary" for="fitRun">Turns on the pin</label>
+                <input type="radio" class="btn-check" name="fit" id="fitFix" autocomplete="off"><label class="btn btn-outline-secondary" for="fitFix">Fixed</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowPf">
+            <label for="selPf">Pin fit<span class="calc-hint" id="pfHint">Sets the bending moment in the pin</span></label>
+            <select class="form-select" id="selPf">
+                <option value="1">Clearance in the rod and the clevis</option>
+                <option value="2">Tight in the clevis, clearance in the rod</option>
+                <option value="3">Tight in the rod, clearance in the clevis</option>
+            </select>
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <div class="calc-row" id="rowF">
+            <label for="inF">Force<span class="calc-hint" id="fHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inF" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row" id="rowTm">
+            <span class="calc-label" id="tmLabel">Load given as</span>
+            <div class="btn-group" role="group" aria-labelledby="tmLabel">
+                <input type="radio" class="btn-check" name="tm" id="tmP" autocomplete="off"><label class="btn btn-outline-secondary" for="tmP">Power and speed</label>
+                <input type="radio" class="btn-check" name="tm" id="tmT" autocomplete="off"><label class="btn btn-outline-secondary" for="tmT">Torque</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowP">
+            <label for="inP">Power<span class="calc-hint">Carried by the shaft</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inP" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pow">kW</span></div>
+        </div>
+        <div class="calc-row" id="rowN">
+            <label for="inN">Shaft speed<span class="calc-hint" id="nHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="rowT">
+            <label for="inT">Torque<span class="calc-hint">Carried through the pin</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inT" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment">N·m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="selLt">Loading<span class="calc-hint">Repeated and alternating loads cut what the joint can carry by about 30% and 50%</span></label>
+            <select class="form-select" id="selLt">
+                <option value="1">Steady</option>
+                <option value="2">Repeated, in one direction</option>
+                <option value="3">Alternating, both directions</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inSf">Safety factor required<span class="calc-hint">Usually 1.5 to 3: lower for exact loads and well known materials, higher where a failure would be serious</span></label>
+            <input type="number" class="form-control" id="inSf" min="1" max="10" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2 class="border-top pt-4 mt-5">Parts</h2>
+        <div class="calc-row">
+            <label for="inA" id="aLabel">Size<span class="calc-hint" id="aHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inA" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inB" id="bLabel">Size<span class="calc-hint" id="bHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inB" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="hubFitRow" hidden>
+            <label for="selHubFit">Hub on the shaft<span class="calc-hint">ISO 286 fit of the bore on the shaft</span></label>
+            <select class="form-select" id="selHubFit"></select>
+        </div>
+        <div class="calc-row">
+            <label for="selM1" id="m1Label">Material<span class="calc-hint" id="m1Hint"></span></label>
+            <select class="form-select" id="selM1"></select>
+        </div>
+        <div id="own1"></div>
+        <div class="calc-row" id="rowM2">
+            <label for="selM2" id="m2Label">Material<span class="calc-hint" id="m2Hint"></span></label>
+            <select class="form-select" id="selM2"></select>
+        </div>
+        <div id="own2"></div>
+    </section>
+
+    <section id="pin">
+        <h2 class="border-top pt-4 mt-5">Pin</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="ptLabel">Pin type<span class="calc-hint" id="ptHint">Grooved pins need no close fit and hold better, but carry less</span></span>
+            <div class="btn-group" role="group" aria-labelledby="ptLabel">
+                <input type="radio" class="btn-check" name="pt" id="ptPlain" autocomplete="off"><label class="btn btn-outline-secondary" for="ptPlain">Plain</label>
+                <input type="radio" class="btn-check" name="pt" id="ptGroove" autocomplete="off"><label class="btn btn-outline-secondary" for="ptGroove">Grooved</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="selStd">Standard<span class="calc-hint" id="stdHint"></span></label>
+            <select class="form-select" id="selStd"></select>
+        </div>
+        <div class="calc-row">
+            <label for="selMp">Pin material<span class="calc-hint" id="mpHint"></span></label>
+            <select class="form-select" id="selMp"></select>
+        </div>
+        <div id="ownP"></div>
+        <div class="calc-row" id="rowNp">
+            <label for="selNp">Number of pins<span class="calc-hint" id="npHint"></span></label>
+            <select class="form-select" id="selNp"></select>
+        </div>
+        <div class="calc-row" id="rowDi">
+            <label for="selDi">Pin diameter<span class="calc-hint" id="diHint"></span></label>
+            <select class="form-select" id="selDi"></select>
+        </div>
+        <div class="calc-row" id="rowLm">
+            <label for="selLm">Pin length<span class="calc-hint" id="lmHint"></span></label>
+            <select class="form-select" id="selLm"></select>
+        </div>
+        <div class="calc-row" id="rowUd">
+            <label for="inUd">Pin diameter<span class="calc-hint" id="udHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inUd" min="0" step="any" inputmode="decimal" list="udList"><span class="input-group-text" data-unit="len">mm</span></div>
+            <datalist id="udList"></datalist>
+        </div>
+        <div class="calc-row" id="rowUL">
+            <label for="inUL">Pin length<span class="calc-hint">Overall</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inUL" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="rowULf">
+            <label for="inULf">Functional length<span class="calc-hint">The length that bears in the parts: the whole length less the chamfers, or under the head to the split pin hole</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inULf" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Size automatically<span class="calc-hint">The smallest standard pin that passes every check</span></span>
+            <div><button type="button" class="btn btn-primary w-100" id="btnSmallest">Use the smallest pin that passes</button></div>
+        </div>
+    </section>
+
+    <section id="factors">
+        <h2 class="border-top pt-4 mt-5">Factors</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="autoLabel">Factors<span class="calc-hint">Set from the loading, the pin type, the fit and the number of pins</span></span>
+            <div class="btn-group" role="group" aria-labelledby="autoLabel">
+                <input type="radio" class="btn-check" name="auto" id="autoOn" autocomplete="off"><label class="btn btn-outline-secondary" for="autoOn">Automatic</label>
+                <input type="radio" class="btn-check" name="auto" id="autoOff" autocomplete="off"><label class="btn btn-outline-secondary" for="autoOff">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row" id="rowKL">
+            <label for="inKL">Load sharing, KL<span class="calc-hint">With more than one pin, the share of the load each pin really takes: 0.5 to 1. Use 1 where the holes are drilled together at assembly</span></label>
+            <input type="number" class="form-control" id="inKL" min="0.3" max="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inKSp">Service factor for pressure, KSp<span class="calc-hint">1 to 3, from the loading and the pin type</span></label>
+            <input type="number" class="form-control" id="inKSp" min="1" max="5" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inKSb">Service factor for shear and bending, KSb<span class="calc-hint">1 to 3, from the loading and the pin type</span></label>
+            <input type="number" class="form-control" id="inKSb" min="1" max="5" step="any" inputmode="decimal">
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <p id="checkNote"></p>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="pindata">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="pinTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Pins are sized in a simple way: the press fit is left out and the allowed stresses are kept low. Each part is checked for pressure where the pin bears in its hole, and the pin for shear or bending, or both.</li>
+            <li>Pin for a spring: the pressure on the board comes from the force and the moment F(h + s/2) together, and the pin bends with the moment F × h at the face of the board.</li>
+            <li>Securing pins: each pin is sheared once, where the plates meet, and bears on each plate over its thickness. The pins share the force F, reduced by the load sharing factor KL.</li>
+            <li>Cross pin through a rod and sleeve: the pin is sheared twice. It bears on the rod over its diameter D and on the sleeve over its wall, D1 − D.</li>
+            <li>Radial pin: the torque gives pressure 6T ÷ (D²d) on the shaft and 4T ÷ ((D1² − D²)d) on the hub, and shear 4T ÷ (πDd²) in the pin. The shaft is checked in torsion with its section reduced by the hole.</li>
+            <li>Longitudinal pins: half of each pin sits in the shaft and half in the hub, so the pressure is 4T ÷ (iDdLf) and the shear 2T ÷ (iDdLf). The shortest functional length is worked out from the torque, and the shaft is checked in torsion at the bottom of the pin holes.</li>
+            <li>Clevis pin: the pin is sheared twice and bent. The bending moment is F(a + 2b) ÷ 8 with clearance in both parts, F × a ÷ 8 when tight in the clevis and F × 2b ÷ 8 when tight in the rod. The pressure is F ÷ (d × a) on the rod and F ÷ (2d × b) on the clevis.</li>
+            <li>The allowed pressure for each part is the lower of the part's and the pin's. Pressures are multiplied by the service factor KSp, and shear and bending stresses by KSb. Safety factor is the allowed value ÷ the stress, and must be at least the safety factor required.</li>
+            <li>The smallest pin is found by stepping up the diameters of the standard from the one the stresses need, keeping within the limits of the joint, and taking the shortest standard length whose functional length covers the parts.</li>
+            <li>Stress raisers at the holes and fatigue are left out as well, so check important joints against the pin maker's data.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Pin sizes and lengths: ANSI B18.8.1 and B18.8.2. ISO 2338, 2339, 2340, 2341 and 8733 to 8746. DIN 1, 7, 1443, 1444, 1470 to 1476, 6325 and 7979. BS EN and ČSN EN issues of the ISO standards. JIS B 1352, 1354 and 1355.</li>
+            <li>Allowed pressures and stresses: lowest values for each group of materials under a steady load, as used in machine design. Use the figures from the material's data sheet for final work.</li>
+            <li>Service and load sharing factors, and the sizes recommended for each joint: the usual methods of machine design for pinned joints.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Lengths are in mm, forces in N, stresses and pressures in MPa, and torques in N·mm here (the page shows N·m). Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Longitudinal Pins in a Shaft and Hub</h3>
+<dl class="eq-list">
+<dt>Pressure on the shaft and hub</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span>4<var>K</var><sub>Sp</sub> <var>T</var></span><span><var>n</var> <var>K</var><sub>L</sub> <var>D</var> <var>d</var><sub>c</sub> <var>L</var><sub>f</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure on the shaft and hub</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>Sp</sub></span></th><td>Service factor for pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of pins</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>L</sub></span></th><td>Load sharing factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>c</sub></span></th><td>Working diameter of the pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>f</sub></span></th><td>Functional length of the pin</td><td>mm</td></tr></tbody></table></dd>
+<dt>Shear stress in the pins</dt><dd><span class="eq"><var>τ</var> = <span class="eq-fr"><span>2<var>K</var><sub>Sb</sub> <var>T</var></span><span><var>n</var> <var>K</var><sub>L</sub> <var>D</var> <var>d</var><sub>c</sub> <var>L</var><sub>f</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress in the pin</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>Sb</sub></span></th><td>Service factor for shear and bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of pins</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>L</sub></span></th><td>Load sharing factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>c</sub></span></th><td>Working diameter of the pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>f</sub></span></th><td>Functional length of the pin</td><td>mm</td></tr></tbody></table></dd>
+<dt>Torsion in the shaft weakened by the holes</dt><dd><span class="eq"><span class="eq-one"><var>τ</var><sub>T</sub> = <span class="eq-fr"><span>16<var>K</var><sub>Sb</sub> <var>T</var></span><span>π(<var>D</var> − <var>m</var> <var>d</var><sub>c</sub>/2)<sup>3</sup></span></span></span><span class="eq-one"><var>m</var> = <span class="eq-fn">min</span>(2, <var>n</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>T</sub></span></th><td>Shear stress of torsion in the shaft</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>Sb</sub></span></th><td>Service factor for shear and bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Pins that cut the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>c</sub></span></th><td>Working diameter of the pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of pins</td><td>–</td></tr></tbody></table></dd>
+<dt>Shortest pin</dt><dd><span class="eq"><var>L</var><sub>f,min</sub> = <span class="eq-fr"><span>4<var>s</var><sub>f</sub> <var>K</var><sub>Sp</sub> <var>T</var></span><span><var>n</var> <var>K</var><sub>L</sub> <var>D</var> <var>p</var><sub>l</sub> <var>d</var></span></span></span><span class="eq-note"><span class="eq"><var>p</var><sub>l</sub></span> the lowest of <span class="eq">2<var>τ</var><sub>A</sub></span> and the fixed allowed pressures of shaft, hub and pin. Rounded up to 0.1 mm. A taper pin repeats with its working diameter.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>f,min</sub></span></th><td>Shortest functional length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>f</sub></span></th><td>Safety factor wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>Sp</sub></span></th><td>Service factor for pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of pins</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>L</sub></span></th><td>Load sharing factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>l</sub></span></th><td>Lowest allowed pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Pin diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>A</sub></span></th><td>Allowed shear stress of the pin</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Largest pin for the shaft</dt><dd><span class="eq"><var>d</var><sub>max</sub> = <span class="eq-fr"><span>2</span><span><var>m</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>D</var> − <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>16<var>s</var><sub>f</sub> <var>K</var><sub>Sb</sub> <var>T</var></span><span>π <var>τ</var><sub>As</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/3</sup></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Usually 0.125 to 0.2 × <span class="eq"><var>D</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>max</sub></span></th><td>Largest pin for the shaft</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Pins that cut the section</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Shaft diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>f</sub></span></th><td>Safety factor wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>Sb</sub></span></th><td>Service factor for shear and bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>As</sub></span></th><td>Allowed shear stress of the shaft in torsion</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Factors and Checks</h3>
+<dl class="eq-list">
+<dt>Service factors</dt><dd><span class="eq"><span class="eq-one"><var>K</var><sub>Sp</sub> = <span class="eq-fr"><span>1</span><span><var>K</var><sub>ap</sub> <var>K</var><sub>pp</sub></span></span></span><span class="eq-one"><var>K</var><sub>Sb</sub> = <span class="eq-fr"><span>1</span><span><var>K</var><sub>ab</sub> <var>K</var><sub>pb</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>K</var><sub>a</sub></span> from a table by the kind of load, <span class="eq"><var>K</var><sub>p</sub></span> by the kind of pin. A running fit takes <span class="eq"><var>K</var><sub>pp</sub></span> = 1 and the running column for <span class="eq"><var>K</var><sub>ap</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>Sp</sub></span></th><td>Service factor for pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>ap</sub></span></th><td>Load factor for pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>pp</sub></span></th><td>Pin factor for pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>Sb</sub></span></th><td>Service factor for shear and bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>ab</sub></span></th><td>Load factor for shear and bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>pb</sub></span></th><td>Pin factor for shear and bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>Load factor, from its table</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>p</sub></span></th><td>Pin factor, from its table</td><td>–</td></tr></tbody></table></dd>
+<dt>Load sharing</dt><dd><span class="eq-say"><span class="eq"><var>K</var><sub>L</sub></span> from a table by the number of pins, 1 for a single pin</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>L</sub></span></th><td>Load sharing factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Working diameter</dt><dd><span class="eq"><var>d</var><sub>c</sub> = <span class="eq-fn">max</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>d</var></span><span>4</span></span>, <var>d</var> − <span class="eq-fr"><span><var>L</var></span><span>50</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">For an ANSI taper pin, named by its large end, with a taper of 1:48 on the diameter. Otherwise <span class="eq"><var>d</var><sub>c</sub> = <var>d</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>c</sub></span></th><td>Working diameter of the pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Pin diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Pin length</td><td>mm</td></tr></tbody></table></dd>
+<dt>Allowed values</dt><dd><span class="eq-say"><span class="eq"><var>p</var><sub>A1</sub></span> and <span class="eq"><var>p</var><sub>A2</sub></span> the lower of each part&#x27;s allowed pressure and the pin&#x27;s, fixed or running. <span class="eq"><var>τ</var><sub>A</sub></span> and <span class="eq"><var>σ</var><sub>A</sub></span> of the pin. <span class="eq"><var>τ</var><sub>As</sub></span> of the shaft in torsion.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>A1</sub></span></th><td>Allowed pressure on the first part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>A2</sub></span></th><td>Allowed pressure on the second part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>A</sub></span></th><td>Allowed shear stress of the pin</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>A</sub></span></th><td>Allowed bending stress of the pin</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>As</sub></span></th><td>Allowed shear stress of the shaft in torsion</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety factor of each check</dt><dd><span class="eq"><var>S</var> = <span class="eq-fr"><span><span class="eq-tx">allowed</span></span><span><span class="eq-tx">actual</span></span></span></span><span class="eq-note">The lowest must reach the safety factor wanted <span class="eq"><var>s</var><sub>f</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Safety factor of a check</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>f</sub></span></th><td>Safety factor wanted</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same joint and pin. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="pin-for-a-spring.html">Pin for a Spring</a><span class="text-body-secondary">Check a pin pressed into a board that carries a spring hooked on it: pressure on the board, bending, and the smallest standard pin that passes.</span></li><li><a href="securing-pin.html">Securing Pin</a><span class="text-body-secondary">Size securing pins through two plates that stop them sliding over each other: pressure on each plate, shear, and the smallest standard pin that passes.</span></li><li><a href="cross-pin.html">Cross Pin</a><span class="text-body-secondary">Size a cross pin through a rod and the sleeve round it that carries the pull between them: pressure, shear and the smallest standard pin that passes.</span></li><li><a href="radial-pin.html">Radial Pin</a><span class="text-body-secondary">Size a radial pin across a shaft and hub that carries the torque: pressure, shear, the shaft in torsion and the smallest standard pin that passes.</span></li><li><a href="clevis-pin.html">Clevis Pin</a><span class="text-body-secondary">Size a clevis pin joining a rod and clevis, fixed or free to turn: pressure, shear and bending, and the smallest standard pin that passes.</span></li>
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">Preload, tightening torque and checks for yield, slip and fatigue of a preloaded bolted joint.</span></li>
+            <li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups in lap joints and beams welded to a base.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#longitudinal-pin" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fric-engine.js?v=88a6b61527"></script>
+<script src="pins.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Pinned Joints. The calculation is in pins.js (worked in SI units: mm, N, N·m, MPa) and the drawings in
+   the same file; this script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.PINS, DR = window.PINDRAW;
+    if (!C || !E || !DR) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, show = C.show, D = E.DATA, KEY = 'ct.pins.v1';
+    var NAMES = [null, 'Pin for a spring', 'Securing pins', 'Cross pin through a rod and sleeve', 'Radial pin in a shaft and hub', 'Longitudinal pins in a shaft and hub', 'Clevis pin'];
+    var TYPE_HINT = [null, 'A pin pressed into a board, carrying a spring hooked on it. Checked for pressure on the board and bending',
+        'Pins through two plates stop them sliding over each other. Checked for pressure on each plate and shear',
+        'A pin through a rod and the sleeve round it carries the pull between them. Checked for pressure and shear',
+        'A pin across a shaft and its hub carries the torque. Checked for pressure, shear and the shaft in torsion',
+        'Pins along the joint line of a shaft and hub carry the torque. Checked for pressure, shear and the shaft in torsion',
+        'A pin through a rod and the two cheeks of a clevis, usually free to turn. Checked for pressure, shear and bending'];
+    var PART = [null, ['board'], ['top plate', 'bottom plate'], ['sleeve', 'rod'], ['hub', 'shaft'], ['hub', 'shaft'], ['clevis', 'rod']];
+    var SIZE = [null,
+        [['Arm of the force, h', 'From the face of the board to the line of the force'], ['Board thickness, s', '']],
+        [['Bottom plate thickness, s1', ''], ['Top plate thickness, s2', '']],
+        [['Rod diameter, D', ''], ['Sleeve diameter, D1', 'Usually 1.5 to 2 × D for steel, 2.5 × D for cast iron']],
+        [['Shaft diameter, D', ''], ['Hub diameter, D1', 'Usually 1.5 to 2 × D for steel, 2.5 × D for cast iron']],
+        [['Shaft diameter, D', ''], ['Hub diameter, D1', 'Usually 1.5 to 2 × D for steel, 2.5 × D for cast iron']],
+        [['Rod width, a', 'Usually 1.5 to 1.7 × the pin diameter'], ['Clevis cheek width, b', 'Each cheek. Usually 0.3 to 0.5 × a']]];
+    var REC_TXT = [null, '', '', '0.2 to 0.3 × D', '0.2 to 0.3 × D', '0.125 to 0.2 × D', 'a ÷ 1.7 to a ÷ 1.5'];
+    var LFMIN_TXT = [null, 'h + s: through the board to the line of the force', 's1 + s2: through both plates', 'D1: right through the sleeve', 'D1: right through the hub', 'From the torque, with the lowest allowed pressure', 'a + 2b: through the rod and both cheeks'];
+
+    function stdIndex(list, std) { for (var i = 0; i < list.length; i++) { if (list[i].std === std) { return i; } } return 0; }
+    var ISO_A = stdIndex(D.plain, 'ISO 2338 A'), ISO_CLV = stdIndex(D.plain, 'ISO 2341 B'), ISO_G = stdIndex(D.grooved, 'ISO 8740');
+    function jdef(t) {
+        var o = { 1: [12, 10, 500], 2: [12, 10, 8000], 3: [30, 50, 12000], 4: [30, 50, 0], 5: [40, 70, 0], 6: [25, 12, 5000] }[t];
+        return { a: o[0], b: o[1], F: o[2], P: t === 4 ? 3 : 7.5, n: t === 4 ? 1450 : 960, T: t === 4 ? 20 : 75, tm: 'p', m1: 0, m2: t >= 3 ? 4 : 0,
+            o1: { pf: 90, pr: 30, tt: 140 }, o2: { pf: 90, pr: 30, tt: 140 }, pt: 1, sp: t === 6 ? ISO_CLV : ISO_A, sg: ISO_G, di: -1, Lm: 0,
+            ud: 10, uL: 40, uLf: 40, np: t === 2 || t === 5 ? 2 : 1 };
+    }
+    /* the fit of the hub's bore on the shaft: ISO 286 hole basis, the preferred fits of ISO 286-1 */
+    var HFITS = [['g6', 'Sliding'], ['h6', 'Locational clearance'], ['k6', 'Locational transition'], ['n6', 'Locational transition, tighter'], ['p6', 'Locational interference'], ['s6', 'Medium drive']];
+    var DEF = { u: 'si', t: 6, fit: 2, pf: 1, lt: 1, sf: 1.7, auto: true, KL: 1, KSp: 1, KSb: 1, mp: 6, op: { pf: 250, pr: 40, ts: 100, sb: 160 },
+        j: { 1: jdef(1), 2: jdef(2), 3: jdef(3), 4: jdef(4), 5: jdef(5), 6: jdef(6) }, hf: 'k6' };
+
+    /* ── Settings ── */
+    function pos(x) { return typeof x === 'number' && isFinite(x) && x > 0; }
+    function validOwn(o, d) { var r = {}; Object.keys(d).forEach(function (k) { r[k] = o && pos(o[k]) && o[k] < 5000 ? o[k] : d[k]; }); return r; }
+    function validJ(j, t) {
+        var d = jdef(t), r = {};
+        j = j && typeof j === 'object' ? j : {};
+        ['a', 'b', 'F', 'P', 'n', 'T', 'ud', 'uL', 'uLf'].forEach(function (k) { r[k] = pos(j[k]) && j[k] < 1e9 ? j[k] : d[k]; });
+        r.tm = j.tm === 't' ? 't' : 'p';
+        r.m1 = j.m1 >= -1 && j.m1 < D.materials.length ? j.m1 | 0 : d.m1;
+        r.m2 = j.m2 >= -1 && j.m2 < D.materials.length ? j.m2 | 0 : d.m2;
+        r.o1 = validOwn(j.o1, d.o1); r.o2 = validOwn(j.o2, d.o2);
+        r.pt = j.pt === 2 && t !== 6 ? 2 : 1;
+        r.sp = j.sp >= -1 && j.sp < D.plain.length ? j.sp | 0 : d.sp;
+        r.sg = j.sg >= -1 && j.sg < D.grooved.length ? j.sg | 0 : d.sg;
+        r.di = typeof j.di === 'number' && j.di >= -1 ? j.di | 0 : -1;
+        r.Lm = typeof j.Lm === 'number' && j.Lm >= 0 ? j.Lm : 0;
+        r.np = j.np >= 1 && j.np <= E.TYPES[t].pins ? j.np | 0 : Math.min(d.np, E.TYPES[t].pins);
+        return r;
+    }
+    function validState(s) {
+        if (!(s.t >= 1 && s.t <= 6)) { s.t = DEF.t; } s.t |= 0;
+        s.fit = s.fit === 1 ? 1 : 2; s.pf = [1, 2, 3].indexOf(s.pf) >= 0 ? s.pf : 1; s.lt = [1, 2, 3].indexOf(s.lt) >= 0 ? s.lt : 1;
+        if (!(s.sf >= 1 && s.sf <= 10)) { s.sf = DEF.sf; }
+        s.auto = s.auto !== false;
+        if (!(s.KL >= 0.3 && s.KL <= 1)) { s.KL = 1; } if (!(s.KSp >= 0.5 && s.KSp <= 5)) { s.KSp = 1; } if (!(s.KSb >= 0.5 && s.KSb <= 5)) { s.KSb = 1; }
+        s.mp = s.mp >= -1 && s.mp < 7 ? s.mp | 0 : DEF.mp;
+        s.op = validOwn(s.op, DEF.op);
+        s.hf = HFITS.some(function (q) { return q[0] === s.hf; }) ? s.hf : DEF.hf;
+        var j = s.j && typeof s.j === 'object' ? s.j : {};
+        s.j = {}; [1, 2, 3, 4, 5, 6].forEach(function (t) { s.j[t] = validJ(j[t], t); });
+        return s;
+    }
+    function nums(x, n) { var a = String(x || '').split(',').map(parseFloat); return a.length === n && a.every(function (v) { return isFinite(v); }) ? a : null; }
+    function fromQuery(q) {
+        var t = parseInt(q.get('t'), 10);
+        if (!(t >= 1 && t <= 6)) { return null; }
+        var o = { t: t, j: JSON.parse(JSON.stringify(DEF.j)) }, J = o.j[t], v;
+        if (q.has('u')) { o.u = q.get('u') === 'imp' ? 'imp' : 'si'; }
+        if ((v = nums(q.get('s'), 2))) { J.a = v[0]; J.b = v[1]; }
+        if ((v = nums(q.get('l'), 4))) { J.F = v[0]; J.P = v[1]; J.n = v[2]; J.T = v[3]; }
+        J.tm = q.get('tm') === 't' ? 't' : 'p';
+        if ((v = nums(q.get('g'), 5))) { o.lt = v[0]; o.sf = v[1]; o.fit = v[2]; o.pf = v[3]; J.np = v[4]; }
+        if ((v = nums(q.get('m'), 3))) { J.m1 = v[0]; J.m2 = v[1]; o.mp = v[2]; }
+        if ((v = nums(q.get('o1'), 3))) { J.o1 = { pf: v[0], pr: v[1], tt: v[2] }; }
+        if ((v = nums(q.get('o2'), 3))) { J.o2 = { pf: v[0], pr: v[1], tt: v[2] }; }
+        if ((v = nums(q.get('op'), 4))) { o.op = { pf: v[0], pr: v[1], ts: v[2], sb: v[3] }; }
+        if ((v = nums(q.get('p'), 4))) { J.pt = v[0]; if (v[0] === 2) { J.sg = v[1]; } else { J.sp = v[1]; } J.di = v[2]; J.Lm = v[3]; }
+        if ((v = nums(q.get('ud'), 3))) { J.ud = v[0]; J.uL = v[1]; J.uLf = v[2]; }
+        if ((v = nums(q.get('k'), 4))) { o.auto = v[0] === 1; o.KL = v[1]; o.KSp = v[2]; o.KSb = v[3]; }
+        if (q.has('hf')) { o.hf = q.get('hf'); }
+        return o;
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    /* each kind of joint has a page of its own: the page names its kind, and the choice of joint is hidden */
+    var FIX = +(document.getElementById('main').getAttribute('data-joint') || 0);
+    if (FIX >= 1 && FIX <= 6) { S.t = FIX; var rowT = document.getElementById('selType'); if (rowT && rowT.closest('.calc-row')) { rowT.closest('.calc-row').hidden = true; } }
+    C.units = S.u;
+    C.save(KEY, S);
+
+    function J() { return S.j[S.t]; }
+    function ty() { return E.TYPES[S.t]; }
+    function imp() { return S.u === 'imp'; }
+    function grooved() { return J().pt === 2 && S.t !== 6; }
+    function entry() { var j = J(), k = grooved() ? j.sg : j.sp; return k < 0 ? null : (grooved() ? D.grooved : D.plain)[k]; }
+    function running() { return S.t === 6 && S.fit === 2; }
+    function torque() { var j = J(); return j.tm === 't' ? j.T : j.P * 30000 / (Math.PI * j.n); }
+    function matOf(k, own) { if (k < 0) { return own; } var m = D.materials[k]; return { pf: m.pf, pr: m.pr, tt: m.tt, ts: m.ts, sb: m.sb }; }
+    function factors() {
+        var j = J(), f = E.factors(S.t, S.lt, grooved() ? 2 : 1, running() ? 2 : 1, j.np);
+        return S.auto ? f : { KL: ty().pins < 2 ? 1 : S.KL, KSp: S.KSp, KSb: S.KSb, auto: f };
+    }
+    function trim(v, d) { return String(+(+v).toFixed(d)); }
+    function lenTxt(v) { return trim(C.fromSI('len', v), imp() ? 3 : 2) + ' ' + C.unit('len'); }
+    function lenBare(v) { return trim(C.fromSI('len', v), imp() ? 3 : 2); }
+
+    /* ── The pin: its standard, its diameter and length ── */
+    function source() { return E.source(entry(), imp()); }
+    function nearestIndex(src, d) { var best = 0; src.ds.forEach(function (x, i) { if (Math.abs(x - d) < Math.abs(src.ds[best] - d)) { best = i; } }); return best; }
+    function dLabel(src, i) {
+        var e = src.entry, d = src.ds[i];
+        if (src.user) { return lenTxt(d); }
+        if (e.unit === 'in') {
+            var lab = src.labels[i] + ' in';
+            if (e.tab === 'ansi-b18.8.2-t') { lab = 'No. ' + src.labels[i] + ', ' + trim(d / 25.4, 4) + ' in'; }
+            return imp() ? lab : lab + ' (' + trim(d, 2) + ' mm)';
+        }
+        return trim(d, 2) + ' mm' + (imp() ? ' (' + trim(d / 25.4, 3) + ' in)' : '');
+    }
+    function LLabel(src, L) { return src.unit === 'in' ? trim(L / 25.4, 4) + ' in' + (imp() ? '' : ' (' + trim(L, 2) + ' mm)') : trim(L, 2) + ' mm' + (imp() ? ' (' + trim(L / 25.4, 3) + ' in)' : ''); }
+    function engineIn(d, L, Lf, src) {
+        var j = J(), f = factors();
+        return { type: S.t, F: j.F, T: torque(), s1: j.a, s2: j.b, n: j.np, lt: S.lt, pt: grooved() ? 2 : 1, fit: running() ? 2 : 1, pf: S.pf, sf: S.sf,
+            KL: f.KL, KSp: f.KSp, KSb: f.KSb, m1: matOf(j.m1, j.o1), m2: matOf(j.m2, j.o2), mp: matOf(S.mp, S.op),
+            d: d, L: L, Lf: Lf, taperAnsi: !!src.taperAnsi, imp: imp() };
+    }
+    /* the pin as it stands: diameter, length and functional length, with the results */
+    function design() {
+        var src = source(), j = J(), d, L, Lf, i = -1, R0;
+        if (src.user) { d = j.ud; L = j.uL; Lf = j.uLf; }
+        else {
+            if (j.di < 0 || j.di >= src.ds.length) {
+                var s0 = E.search(engineIn(src.ds[0], 1, 1, src), src);
+                if (s0) { j.di = s0.i; }
+                else { R0 = E.calc(engineIn(src.ds[0], 1, 1, src)); j.di = Math.max(0, src.ds.findIndex(function (x) { return x >= R0.dmin; })); if (src.ds[j.di] < R0.dmin) { j.di = src.ds.length - 1; } }
+                j.Lm = 0; C.save(KEY, S);
+            }
+            i = j.di; d = src.ds[i];
+            R0 = E.calc(engineIn(d, src.Lmax[i], src.Lmax[i], src));
+            var lens = E.lengthsFor(src, i), auto = E.autoLength(src, i, R0.Lfmin);
+            var pick = j.Lm > 0 ? lens.filter(function (x) { return Math.abs(x - j.Lm) < 1e-6; })[0] : null;
+            if (j.Lm > 0 && !pick) { j.Lm = 0; }
+            L = pick || auto; Lf = Math.max(0, L - src.Le[i]);
+            src.auto = auto; src.lensI = lens;
+        }
+        var R = E.calc(engineIn(d, L, Lf, src));
+        return { src: src, i: i, d: d, L: L, Lf: Lf, R: R };
+    }
+    function smallest() {
+        var src = source(), r = E.search(engineIn(src.ds[0], 1, 1, src), src);
+        if (!r) { return { src: src, none: true }; }
+        return { src: src, i: r.i, d: src.ds[r.i], L: r.L };
+    }
+
+    /* ── Inputs ── */
+    function matOptions(count) {
+        return D.materials.slice(0, count).map(function (m, i) {
+            return '<option value="' + i + '">' + esc(m.k + ' · ' + m.name + (m.hard ? ' ' + m.hard : '') + ', ' + show('stress', m.rm, imp() ? 1 : 0)) + '</option>';
+        }).join('') + '<option value="-1">Your own values</option>';
+    }
+    function stdOptions() {
+        var list = grooved() ? D.grooved : D.plain, groups = [['ANSI, inch sizes', function (e) { return e.unit === 'in'; }], ['ISO, DIN, BS EN and ČSN EN, metric sizes', function (e) { return e.unit === 'mm' && !/^JIS/.test(e.std); }], ['JIS, metric sizes', function (e) { return /^JIS/.test(e.std); }]];
+        return groups.map(function (g) {
+            var opts = list.map(function (e, i) {
+                if (!g[1](e)) { return ''; }
+                var din = e.also.filter(function (x) { return /^DIN/.test(x); })[0];
+                return '<option value="' + i + '">' + esc(e.std + (din ? ' · ' + din : '') + ' – ' + e.desc) + '</option>';
+            }).join('');
+            return opts ? '<optgroup label="' + esc(g[0]) + '">' + opts + '</optgroup>' : '';
+        }).join('') + '<option value="-1">Any size, your own pin</option>';
+    }
+    var OWN_TXT = { pf: 'Allowed pressure', pr: 'Allowed pressure, turning', tt: 'Allowed torsional stress', ts: 'Allowed shear stress', sb: 'Allowed bending stress' };
+    function ownRows(box, prefix, keys, obj) {
+        $(box).innerHTML = keys.map(function (k) {
+            return '<div class="calc-row wd-sub"><label for="' + prefix + k + '">' + esc(OWN_TXT[k]) + '</label><div class="input-group"><input type="number" class="form-control" id="' + prefix + k + '" min="0" step="any" inputmode="decimal" value="' + esc(trim(C.fromSI('stress', obj[k]), imp() ? 3 : 1)) + '"><span class="input-group-text">' + esc(C.unit('stress')) + '</span></div></div>';
+        }).join('');
+        keys.forEach(function (k) {
+            var el = $(prefix + k);
+            el.addEventListener('input', function () {
+                var v = C.toSI('stress', parseFloat(el.value));
+                if (!(v > 0 && v < 5000)) { el.classList.add('is-invalid'); return; }
+                el.classList.remove('is-invalid'); obj[k] = v; changed();
+            });
+        });
+    }
+    function partKeys(which) {
+        var k = ['pf']; if (running()) { k.push('pr'); } if (which === 2 && ty().torsion) { k.push('tt'); } return k;
+    }
+    function pinKeys() { var k = ['pf']; if (running()) { k.push('pr'); } if (ty().shear) { k.push('ts'); } if (ty().bend) { k.push('sb'); } return k; }
+    function matHint(m, which) {
+        if (!m) { return ''; }
+        var s = 'Allowed pressure ' + show('stress', running() ? m.pr : m.pf, imp() ? 2 : 0) + (running() ? ' when turning' : '');
+        if (which === 2 && ty().torsion) { s += ', torsion ' + show('stress', m.tt, imp() ? 1 : 0); }
+        if (which === 'p') { s += (ty().shear ? ', shear ' + show('stress', m.ts, imp() ? 2 : 0) : '') + (ty().bend ? ', bending ' + show('stress', m.sb, imp() ? 2 : 0) : ''); }
+        return s;
+    }
+    function fillPin() {
+        var j = J(), src = source();
+        $('ptPlain').checked = !grooved(); $('ptGroove').checked = grooved(); $('ptGroove').disabled = S.t === 6;
+        $('ptHint').textContent = S.t === 6 ? 'Clevis pins are plain' : 'Grooved pins need no close fit and hold better, but carry less';
+        $('selStd').innerHTML = stdOptions();
+        $('selStd').value = String(grooved() ? j.sg : j.sp);
+        var e = entry();
+        $('stdHint').textContent = e ? (e.also.length ? 'The same sizes as ' + e.also.join(', ') : '') + (e.unit === 'in' ? (e.also.length ? '. ' : '') + 'Sizes in inches' : '') : 'Any diameter and length';
+        $('rowDi').hidden = $('rowLm').hidden = src.user;
+        $('rowUd').hidden = $('rowUL').hidden = $('rowULf').hidden = !src.user;
+        if (src.user) {
+            $('inUd').value = lenBare(j.ud); $('inUL').value = lenBare(j.uL); $('inULf').value = lenBare(j.uLf);
+            $('udList').innerHTML = src.ds.map(function (x) { return '<option value="' + esc(lenBare(x)) + '">'; }).join('');
+            ['inUd', 'inUL', 'inULf'].forEach(function (id) { $(id).classList.remove('is-invalid'); });
+        } else {
+            if (j.di >= src.ds.length) { j.di = src.ds.length - 1; }
+            $('selDi').innerHTML = src.ds.map(function (x, i) { return '<option value="' + i + '">' + esc(dLabel(src, i)) + '</option>'; }).join('');
+            $('selDi').value = String(Math.max(0, j.di));
+        }
+        $('rowNp').hidden = ty().pins < 2;
+        var np = ''; for (var k = 1; k <= ty().pins; k++) { np += '<option value="' + k + '">' + k + '</option>'; }
+        $('selNp').innerHTML = np; $('selNp').value = String(j.np);
+        $('npHint').textContent = S.t === 5 ? 'Usually 2, at 180° to each other' : S.t === 3 ? 'Two pins one behind the other along the rod' : 'Side by side across the plates';
+        $('selMp').innerHTML = matOptions(7); $('selMp').value = String(S.mp);
+        if (S.mp < 0) { ownRows('ownP', 'op_', pinKeys(), S.op); } else { $('ownP').innerHTML = ''; }
+    }
+    function fillLengths(dz) {
+        var src = dz.src, j = J();
+        if (src.user) { return; }
+        $('selDi').value = String(dz.i);
+        $('selLm').innerHTML = '<option value="0">Shortest that fits: ' + esc(LLabel(src, src.auto)) + '</option>' + src.lensI.map(function (L) { return '<option value="' + L + '">' + esc(LLabel(src, L)) + '</option>'; }).join('');
+        $('selLm').value = j.Lm > 0 ? String(src.lensI.filter(function (x) { return Math.abs(x - j.Lm) < 1e-6; })[0]) : '0';
+        $('lmHint').textContent = 'Standard lengths for this diameter: ' + LLabel(src, src.Lmin[dz.i]) + ' to ' + LLabel(src, src.Lmax[dz.i]);
+        var R = dz.R;
+        $('diHint').textContent = 'The stresses need at least ' + lenTxt(R.dmin) + (R.dRec ? '. Recommended ' + lenTxt(R.dRec[0]) + ' to ' + lenTxt(R.dRec[1]) + ', ' + REC_TXT[S.t] : '');
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        var j = J(), t = S.t, T = ty();
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('selType').value = String(t); $('typeHint').textContent = TYPE_HINT[t];
+        $('rowFit').hidden = $('rowPf').hidden = t !== 6;
+        $('fitRun').checked = S.fit === 2; $('fitFix').checked = S.fit === 1; $('selPf').value = String(S.pf);
+        $('rowF').hidden = !T.force; $('rowTm').hidden = $('rowP').hidden = $('rowN').hidden = $('rowT').hidden = T.force;
+        if (!T.force) { $('tmP').checked = j.tm === 'p'; $('tmT').checked = j.tm === 't'; $('rowP').hidden = $('rowN').hidden = j.tm !== 'p'; $('rowT').hidden = j.tm !== 't'; }
+        $('fHint').textContent = { 1: 'Pull of the spring, across the pin', 2: 'Trying to slide the plates over each other', 3: 'Pulling the rod out of the sleeve', 6: 'Pulling the rod out of the clevis' }[t] || '';
+        $('inF').value = trim(C.fromSI('force', j.F), imp() ? 1 : 0);
+        $('inP').value = trim(C.fromSI('pow', j.P), 3); $('inN').value = trim(j.n, 2); $('inT').value = trim(C.fromSI('moment', j.T), 2);
+        $('selLt').value = String(S.lt); $('inSf').value = trim(S.sf, 3);
+        $('aLabel').firstChild.nodeValue = SIZE[t][0][0]; $('aHint').textContent = SIZE[t][0][1];
+        $('bLabel').firstChild.nodeValue = SIZE[t][1][0]; $('bHint').textContent = SIZE[t][1][1];
+        $('inA').value = lenBare(j.a); $('inB').value = lenBare(j.b);
+        $('m1Label').firstChild.nodeValue = 'Material of the ' + PART[t][0];
+        $('selM1').innerHTML = matOptions(13); $('selM1').value = String(j.m1);
+        $('rowM2').hidden = T.mats < 2;
+        $('hubFitRow').hidden = !(t === 4 || t === 5); $('selHubFit').value = S.hf;
+        if (T.mats > 1) { $('m2Label').firstChild.nodeValue = 'Material of the ' + PART[t][1]; $('selM2').innerHTML = matOptions(13); $('selM2').value = String(j.m2); }
+        if (j.m1 < 0) { ownRows('own1', 'o1_', partKeys(1), j.o1); } else { $('own1').innerHTML = ''; }
+        if (T.mats > 1 && j.m2 < 0) { ownRows('own2', 'o2_', partKeys(2), j.o2); } else { $('own2').innerHTML = ''; }
+        fillPin();
+        $('autoOn').checked = S.auto; $('autoOff').checked = !S.auto;
+        ['inF', 'inP', 'inN', 'inT', 'inSf', 'inA', 'inB', 'inKL', 'inKSp', 'inKSb'].forEach(function (id) { $(id).classList.remove('is-invalid'); });
+        fillFactors();
+    }
+    function fillFactors() {
+        var f = factors(), a = S.auto ? f : f.auto;
+        $('rowKL').hidden = ty().pins < 2;
+        ['KL', 'KSp', 'KSb'].forEach(function (k) { var el = $('in' + k); el.disabled = S.auto; if (S.auto || document.activeElement !== el) { el.value = trim(S.auto ? f[k] : S[k], 3); } });
+        $('inKSp').placeholder = 'Auto ' + trim(a.KSp, 2); $('inKSb').placeholder = 'Auto ' + trim(a.KSb, 2);
+    }
+    function hints(dz) {
+        var j = J(), T = ty();
+        $('m1Hint').textContent = matHint(matOf(j.m1, j.o1), 1);
+        $('m2Hint').textContent = T.mats > 1 ? matHint(matOf(j.m2, j.o2), 2) : '';
+        $('mpHint').textContent = matHint(matOf(S.mp, S.op), 'p');
+        $('nHint').textContent = 'Torque ' + show('moment', torque());
+        if (dz.src.user) { $('udHint').textContent = 'The stresses need at least ' + lenTxt(dz.R.dmin) + (dz.R.dRec ? '. Recommended ' + lenTxt(dz.R.dRec[0]) + ' to ' + lenTxt(dz.R.dRec[1]) : ''); }
+    }
+
+    var queued = false;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['fitRun', 'fitFix'], function (id) { S.fit = id === 'fitRun' ? 2 : 1; fillInputs(); });
+    radio(['tmP', 'tmT'], function (id) { var j = J(); if (id === 'tmT' && j.tm !== 't') { j.T = torque(); } j.tm = id === 'tmT' ? 't' : 'p'; fillInputs(); });
+    radio(['ptPlain', 'ptGroove'], function (id) { var j = J(), d0 = design().d; j.pt = id === 'ptGroove' ? 2 : 1; keepDiameter(d0); fillPin(); fillFactors(); });
+    radio(['autoOn', 'autoOff'], function (id) { if (id === 'autoOff' && S.auto) { var f = factors(); S.KL = f.KL; S.KSp = f.KSp; S.KSb = f.KSb; } S.auto = id === 'autoOn'; fillFactors(); });
+    function keepDiameter(d0) { var src = source(), j = J(); if (!src.user) { j.di = nearestIndex(src, d0); } j.Lm = 0; }
+    $('selType').addEventListener('change', function () { S.t = +this.value; fillInputs(); changed(); });
+    $('selPf').addEventListener('change', function () { S.pf = +this.value; changed(); });
+    $('selLt').addEventListener('change', function () { S.lt = +this.value; fillFactors(); changed(); });
+    $('selM1').addEventListener('change', function () { var j = J(); j.m1 = +this.value; if (j.m1 < 0) { ownRows('own1', 'o1_', partKeys(1), j.o1); } else { $('own1').innerHTML = ''; } changed(); });
+    $('selM2').addEventListener('change', function () { var j = J(); j.m2 = +this.value; if (j.m2 < 0) { ownRows('own2', 'o2_', partKeys(2), j.o2); } else { $('own2').innerHTML = ''; } changed(); });
+    $('selMp').addEventListener('change', function () { S.mp = +this.value; if (S.mp < 0) { ownRows('ownP', 'op_', pinKeys(), S.op); } else { $('ownP').innerHTML = ''; } changed(); });
+    $('selStd').addEventListener('change', function () {
+        var j = J(), dz = design(), v = +this.value;
+        if (v < 0 && !dz.src.user) { j.ud = dz.d; j.uL = dz.L; j.uLf = dz.Lf; }
+        if (grooved()) { j.sg = v; } else { j.sp = v; }
+        keepDiameter(dz.d); fillPin(); changed();
+    });
+    $('selDi').addEventListener('change', function () { var j = J(), src = source(), lens; j.di = +this.value; lens = E.lengthsFor(src, j.di); if (j.Lm > 0 && !lens.some(function (x) { return Math.abs(x - j.Lm) < 1e-6; })) { j.Lm = 0; } changed(); });
+    $('selLm').addEventListener('change', function () { J().Lm = +this.value; changed(); });
+    $('selNp').addEventListener('change', function () { J().np = +this.value; fillFactors(); changed(); });
+    function numIn(id, lo, hi, set, kind) {
+        $(id).addEventListener('input', function () {
+            var v = parseFloat(this.value), si = kind ? C.toSI(kind, v) : v;
+            if (!isFinite(v) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    numIn('inF', 0.01, 1e8, function (v) { J().F = v; }, 'force');
+    numIn('inP', 1e-4, 1e5, function (v) { J().P = v; }, 'pow');
+    numIn('inN', 0.1, 1e5, function (v) { J().n = v; });
+    numIn('inT', 1e-3, 1e7, function (v) { J().T = v; }, 'moment');
+    numIn('inSf', 1, 10, function (v) { S.sf = v; });
+    numIn('inA', 0.1, 5000, function (v) { J().a = v; }, 'len');
+    numIn('inB', 0.1, 5000, function (v) { J().b = v; }, 'len');
+    numIn('inUd', 0.1, 1000, function (v) { J().ud = v; }, 'len');
+    numIn('inUL', 0.1, 5000, function (v) { J().uL = v; }, 'len');
+    numIn('inULf', 0.1, 5000, function (v) { J().uLf = v; }, 'len');
+    numIn('inKL', 0.3, 1, function (v) { S.KL = v; });
+    numIn('inKSp', 0.5, 5, function (v) { S.KSp = v; });
+    numIn('inKSb', 0.5, 5, function (v) { S.KSb = v; });
+    $('btnSmallest').addEventListener('click', function () {
+        var sm = smallest(), j = J();
+        if (sm.none) { C.toast('No pin in this standard passes. Try another standard, a stronger pin or larger parts.'); return; }
+        if (sm.src.user) { j.ud = sm.d; j.uL = j.uLf = sm.L; } else { j.di = sm.i; j.Lm = 0; }
+        fillPin(); changed();
+        C.toast('Pin set to ' + pinSize(sm.src, sm.i, sm.d, sm.L) + '.');
+    });
+    function shareLink() {
+        var j = J(), o = function (x, keys) { return keys.map(function (k) { return trim(x[k], 3); }).join(','); };
+        var q = { u: S.u, t: S.t, s: trim(j.a, 4) + ',' + trim(j.b, 4), l: [j.F, j.P, j.n, j.T].map(function (x) { return trim(x, 4); }).join(','), tm: j.tm,
+            g: [S.lt, S.sf, S.fit, S.pf, j.np].join(','), m: [j.m1, j.m2, S.mp].join(','),
+            p: [j.pt, grooved() ? j.sg : j.sp, j.di, trim(j.Lm, 4)].join(','), k: [S.auto ? 1 : 0, S.KL, S.KSp, S.KSb].join(',') };
+        if (j.m1 < 0) { q.o1 = o(j.o1, ['pf', 'pr', 'tt']); }
+        if (j.m2 < 0) { q.o2 = o(j.o2, ['pf', 'pr', 'tt']); }
+        if (S.mp < 0) { q.op = o(S.op, ['pf', 'pr', 'ts', 'sb']); }
+        if (entry() === null) { q.ud = [j.ud, j.uL, j.uLf].map(function (x) { return trim(x, 4); }).join(','); }
+        if (S.t === 4 || S.t === 5) { q.hf = S.hf; }
+        return C.link(q) + '#' + document.querySelector('main section').id;
+    }
+    C.fold(['inKSp', 'inKSb', 'inKL'], { list: false });
+    C.shareButtons(shareLink);
+
+    /* ── Results ── */
+    function pinSize(src, i, d, L) {
+        var e = src.entry;
+        if (e && e.unit === 'in' && imp()) { return (e.tab === 'ansi-b18.8.2-t' ? 'No. ' + src.labels[i] : src.labels[i]) + ' × ' + trim(L / 25.4, 4) + ' in'; }
+        return lenBare(d) + ' × ' + lenTxt(L);
+    }
+    function designation(dz) {
+        var e = dz.src.entry;
+        if (!e) { return 'Pin ' + pinSize(dz.src, dz.i, dz.d, dz.L) + ', your own size'; }
+        return D.pinNames[e.name - 1] + ' ' + e.std + ' – ' + pinSize(dz.src, dz.i, dz.d, dz.L);
+    }
+    var CHECK = { p1: function () { return ['Pressure on the ' + PART[S.t][0], ty().mats > 1 ? 'p1' : 'p']; }, p2: function () { return ['Pressure on the ' + PART[S.t][1], 'p2']; },
+        tau: function () { return ['Shear in the pin', 'τ']; }, sigma: function () { return ['Bending in the pin', 'σ']; }, tauT: function () { return ['Torsion in the shaft', 'τt']; } };
+    var CHECK_PHRASE = { p1: function () { return 'the pressure on the ' + PART[S.t][0]; }, p2: function () { return 'the pressure on the ' + PART[S.t][1]; }, tau: function () { return 'the shear in the pin'; }, sigma: function () { return 'the bending in the pin'; }, tauT: function () { return 'the torsion in the shaft'; } };
+    function passCell(ok, note) { return ok ? '<span class="sm-pass">Pass</span>' : note ? '<span class="text-warning-emphasis fw-semibold">Note</span>' : '<span class="sm-fail">Fail</span>'; }
+    function sizeRows(dz) {
+        var R = dz.R, j = J(), t = S.t, rows = [], has = function (k) { return R.issues.some(function (x) { return x.key === k; }); };
+        rows.push(['Functional length of the pin', lenTxt(dz.Lf), 'At least ' + lenTxt(R.Lfmin), !has('Lf')]);
+        if (dz.src.user) { rows.push(['Functional length within the pin', lenTxt(dz.Lf), 'At most ' + lenTxt(dz.L), !has('LfL')]); }
+        if (t >= 3 && t <= 5) { rows.push([(t === 3 ? 'Sleeve' : 'Hub') + ' larger than the ' + PART[t][1], lenTxt(j.b), 'More than ' + lenTxt(j.a), !has('size2')]); }
+        if (t === 3 || t === 4) {
+            rows.push(['Pin diameter against the ' + PART[t][1], lenTxt(dz.d), 'Less than ' + lenTxt(j.a) + ', best at most ' + lenTxt(j.a / 2), !has('dBig'), has('dHalf')]);
+        }
+        if (t === 5) {
+            rows.push(['Pin diameter against the shaft and hub', lenTxt(dz.d), 'Less than ' + lenTxt(R.dLim) + ', best at most ' + lenTxt(j.a / 2), !has('dBig5'), has('dHalf')]);
+            rows.push(['Room for the pins round the shaft', lenTxt(dz.d * R.n), 'Less than πD, ' + lenTxt(Math.PI * j.a) + ', best at most half', !has('dRoom'), has('dCrowd')]);
+        }
+        return rows;
+    }
+    function checks(dz) {
+        var R = dz.R, sf = S.sf;
+        $('checkNote').textContent = 'Safety factor is the allowed value ÷ the stress, and must be at least ' + num(sf, 2) + '. The allowed pressure on each part is the lower of the part\'s and the pin\'s' + (running() ? ', for a joint that turns' : '') + '.';
+        var html = '<thead><tr><th scope="col">Check</th><th scope="col">Value</th><th scope="col">Allowed</th><th scope="col">Safety factor</th><th scope="col">Result</th></tr></thead><tbody>';
+        html += R.checks.map(function (c) {
+            var nm = CHECK[c.key](), ok = c.safety >= sf - 1e-9;
+            return '<tr' + (ok ? '' : ' class="table-danger"') + '><th scope="row" class="fw-medium">' + esc(nm[0]) + '<span class="sm-sub">' + esc(nm[1]) + '</span></th><td>' + show('stress', c.value, imp() ? 3 : 1) + '</td><td class="text-body-secondary">' + show('stress', c.allow, imp() ? 2 : 0) + '</td><td>' + (isFinite(c.safety) ? num(c.safety, 2) : '–') + '</td><td>' + passCell(ok) + '</td></tr>';
+        }).join('');
+        html += sizeRows(dz).map(function (r) {
+            var cls = !r[3] ? ' class="table-danger"' : r[4] ? ' class="table-warning"' : '';
+            return '<tr' + cls + '><th scope="row" class="fw-medium">' + esc(r[0]) + '</th><td>' + r[1] + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td><td>–</td><td>' + passCell(r[3] && !r[4], r[3] && r[4]) + '</td></tr>';
+        }).join('');
+        $('checkTable').innerHTML = html + '</tbody>';
+    }
+    function keyRows(rows) {
+        return '<tbody>' + rows.filter(Boolean).map(function (r) {
+            if (r.head) { return '<tr><th colspan="3" class="pt-3 border-0 text-uppercase small text-body-secondary">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num fw-semibold">' + r[1] + '</td><td class="text-body-secondary">' + esc(r[2] || '') + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function pinTable(dz) {
+        var R = dz.R, src = dz.src, e = src.entry, j = J(), t = S.t, f = factors(), au = S.auto, rows = [];
+        rows.push(['Pin', esc(designation(dz)), e ? e.desc : 'Any diameter and length']);
+        if (e && e.also.length) { rows.push(['Same sizes as', esc(e.also.join(', ')), '']); }
+        rows.push(['Diameter, d', esc(e && e.unit === 'in' && imp() ? src.labels[dz.i] + ' in' : lenTxt(dz.d)), e && e.tab === 'ansi-b18.8.2-t' ? 'At the large end' : '']);
+        if (src.taperAnsi) { rows.push(['Working diameter', lenTxt(R.dc), 'At the small end, which takes the load']); }
+        rows.push(['Length, L', lenTxt(dz.L), src.user ? 'As entered' : j.Lm > 0 ? 'As chosen' : 'The shortest standard length that fits']);
+        if (!src.user) { rows.push(['Lengths for this diameter', LLabel(src, src.Lmin[dz.i]) + ' to ' + LLabel(src, src.Lmax[dz.i]), 'From the standard']); }
+        rows.push(['Functional length, Lf', lenTxt(dz.Lf), src.user ? 'As entered' : 'The length less ' + lenTxt(src.Le[dz.i]) + ' for the ends' + (/^Clevis/.test(e.desc) && /hole/.test(e.desc) ? ' and the split pin hole' : '')]);
+        rows.push(['Shortest functional length', lenTxt(R.Lfmin), LFMIN_TXT[t]]);
+        if (t !== 5) { rows.push(['Smallest diameter for the stresses', lenTxt(R.dmin), 'With the safety factor required']); }
+        if (R.dRec) { rows.push(['Recommended diameter', lenTxt(R.dRec[0]) + ' to ' + lenTxt(R.dRec[1]), REC_TXT[t]]); }
+        rows.push({ head: 'Load' });
+        if (ty().force) { rows.push(['Force, F', show('force', j.F), '']); }
+        else { rows.push(['Torque, T', show('moment', torque()), j.tm === 'p' ? 'From ' + show('pow', j.P) + ' at ' + num(j.n, 0) + ' rpm' : 'As entered']); }
+        if (t === 1) { rows.push(['Bending moment in the pin', show('moment', j.F * j.a / 1000, imp() ? 2 : 1), 'F × h, at the face of the board']); }
+        if (t === 6) { rows.push(['Bending moment in the pin', show('moment', j.F * R.LM / 8000, imp() ? 2 : 1), S.pf === 1 ? 'F(a + 2b) ÷ 8' : S.pf === 2 ? 'F × a ÷ 8' : 'F × 2b ÷ 8']); }
+        if (ty().pins > 1) { rows.push(['Number of pins', String(R.n), '']); }
+        rows.push({ head: 'Factors' });
+        rows.push(['Service factor for pressure, KSp', num(f.KSp, 2), au ? 'From the loading' + (running() ? ', for a joint that turns' : ' and the pin type') : 'Your own']);
+        rows.push(['Service factor for shear and bending, KSb', num(f.KSb, 2), au ? 'From the loading and the pin type' : 'Your own']);
+        if (ty().pins > 1) { rows.push(['Load sharing, KL', num(R.n > 1 ? f.KL : 1, 2), au ? 'From the number of pins' : 'Your own']); }
+        rows.push({ head: 'Allowed values' });
+        rows.push(['Pressure on the ' + PART[t][0], show('stress', R.pA1, imp() ? 2 : 0), 'The lower of the ' + PART[t][0] + ' and the pin']);
+        if (ty().mats > 1) { rows.push(['Pressure on the ' + PART[t][1], show('stress', R.pA2, imp() ? 2 : 0), 'The lower of the ' + PART[t][1] + ' and the pin']); }
+        if (ty().shear) { rows.push(['Shear in the pin', show('stress', R.tA, imp() ? 2 : 0), 'Of the pin material']); }
+        if (ty().bend) { rows.push(['Bending in the pin', show('stress', R.sA, imp() ? 2 : 0), 'Of the pin material']); }
+        if (ty().torsion) { rows.push(['Torsion in the shaft', show('stress', R.tAs, imp() ? 2 : 0), 'Of the shaft material']); }
+        $('pinTable').innerHTML = keyRows(rows);
+    }
+    function worst(R) { var w = null; R.checks.forEach(function (c) { if (!w || c.safety < w.safety) { w = c; } }); return w; }
+    var ISSUE_TXT = { Lf: function (dz) { return 'The functional length, ' + lenTxt(dz.Lf) + ', is less than the ' + lenTxt(dz.R.Lfmin) + ' needed.'; },
+        LfL: function () { return 'The functional length is longer than the pin.'; },
+        size2: function () { return 'The ' + PART[S.t][0] + ' must be larger than the ' + PART[S.t][1] + '.'; },
+        dBig: function () { return 'The pin is as large as the ' + PART[S.t][1] + '.'; }, dBig5: function () { return 'The pin is too large for the shaft and hub.'; },
+        dRoom: function () { return 'There is no room round the shaft for this many pins.'; },
+        dHalf: function () { return 'The pin is more than half the ' + PART[S.t][1] + ' diameter, which weakens it.'; }, dCrowd: function () { return 'The pins take up more than half the way round the shaft.'; } };
+    function plate(dz, sm) {
+        var R = dz.R, t = S.t, w = worst(R), sf = S.sf, prs = R.checks.filter(function (c) { return c.key === 'p1' || c.key === 'p2'; });
+        var hp = prs.reduce(function (a, c) { return !a || c.safety < a.safety ? c : a; }, null), ps = R.checks.filter(function (c) { return c.key === 'tau' || c.key === 'sigma'; }).reduce(function (a, c) { return !a || c.safety < a.safety ? c : a; }, null);
+        $('placeName').textContent = 'Pin ' + pinSize(dz.src, dz.i, dz.d, dz.L);
+        $('placeSub').textContent = NAMES[t] + ' · ' + (dz.src.entry ? D.pinNames[dz.src.entry.name - 1] + ' ' + dz.src.entry.std : 'your own size');
+        var errs = R.issues.filter(function (x) { return x.err; }), notes = R.issues.filter(function (x) { return !x.err; });
+        $('status').className = 'badge ' + (R.ok ? 'text-bg-success' : 'text-bg-danger');
+        $('status').textContent = R.ok ? 'Passes' : 'Fails';
+        var smTxt = sm.none ? '–' : pinSize(sm.src, sm.i, sm.d, sm.L);
+        var facts = [
+            ['Minimum safety factor', isFinite(R.safety) ? num(R.safety, 2) : '–', 'At least ' + num(sf, 2) + ' required', R.strengthOk],
+            ['Pin', esc(pinSize(dz.src, dz.i, dz.d, dz.L)), dz.src.entry ? esc(dz.src.entry.std) : 'Your own size', true],
+            ['Functional length', lenTxt(dz.Lf), 'At least ' + lenTxt(R.Lfmin) + ' needed', !R.issues.some(function (x) { return x.key === 'Lf' || x.key === 'LfL'; })],
+            ['Highest pressure', hp ? show('stress', hp.value, imp() ? 3 : 1) : '–', hp ? 'Allowed ' + show('stress', hp.allow, imp() ? 2 : 0) : '', !hp || hp.safety >= sf - 1e-9],
+            [ps ? (ps.key === 'tau' ? 'Shear in the pin' : 'Bending in the pin') : 'Pin stress', ps ? show('stress', ps.value, imp() ? 3 : 1) : '–', ps ? 'Allowed ' + show('stress', ps.allow, imp() ? 2 : 0) : '', !ps || ps.safety >= sf - 1e-9],
+            ['Smallest pin', esc(smTxt), sm.none ? 'None in this standard passes' : 'That passes, in this standard', !sm.none]
+        ];
+        $('facts').innerHTML = facts.map(function (x) { return '<div class="' + (x[3] ? 'sm-ok' : 'sm-bad') + '"><dt>' + x[0] + '</dt><dd>' + x[1] + '<small>' + x[2] + '</small></dd></div>'; }).join('');
+        var s = R.strengthOk ? 'The pin and parts are strong enough, with a lowest safety factor of ' + num(R.safety, 2) + ' (' + CHECK_PHRASE[w.key]() + ') where ' + num(sf, 2) + ' is needed. '
+            : 'The joint is not strong enough: ' + CHECK_PHRASE[w.key]() + ' has a safety factor of ' + num(R.safety, 2) + ', and ' + num(sf, 2) + ' is needed. ';
+        s += errs.map(function (x) { return ISSUE_TXT[x.key](dz); }).join(' ') + (errs.length ? ' ' : '');
+        s += notes.map(function (x) { return ISSUE_TXT[x.key](dz); }).join(' ') + (notes.length ? ' ' : '');
+        if (!sm.none && (Math.abs(sm.d - dz.d) > 1e-6 || Math.abs(sm.L - dz.L) > 1e-6)) { s += 'The smallest pin in this standard that passes is ' + pinSize(sm.src, sm.i, sm.d, sm.L) + '.'; }
+        else if (sm.none) { s += 'No pin in this standard passes.'; }
+        $('pinNote').textContent = s.trim();
+        $('btnSmallest').disabled = sm.none;
+        $('barPlace').textContent = NAMES[t];
+        $('barValue').innerHTML = esc(pinSize(dz.src, dz.i, dz.d, dz.L)) + ' · safety factor ' + (isFinite(R.safety) ? num(R.safety, 2) : '–') + ' · ' + (R.ok ? '<span class="sm-pass">passes</span>' : '<span class="sm-fail">fails</span>');
+    }
+
+    /* ── Drawings ── */
+    function rowVal(src, i, name) { var k = src.cols ? src.cols.indexOf(name) : -1; return k < 0 ? 0 : (src.rows[i][k + 1] || 0) * src.k; }
+    function pinView(dz) {
+        var src = dz.src, e = src.entry, i = dz.i, d = dz.d, L = dz.L, Lf = Math.min(dz.Lf, L), g = {}, head = null, holes = [], hole = null, lf0 = (L - Lf) / 2;
+        if (!e) { g.c1 = g.c2 = Math.min(lf0, d / 10); }
+        else {
+            var v = function (n) { return rowVal(src, i, n); }, Le = src.Le[i];
+            switch (e.draw) {
+                case 1: case 2:
+                    head = { D: v('D'), H: v('H') }; g.c2 = v('c'); lf0 = 0;
+                    if (e.draw === 1) { hole = { x: Le - v('d1') / 2, d: v('d1') }; holes.push({ x: L - hole.x, d: v('d1') }); }
+                    break;
+                case 3: g.c1 = g.c2 = v('c'); holes.push({ x: Le / 2 - v('d1') / 2, d: v('d1') }, { x: L - Le / 2 + v('d1') / 2, d: v('d1') }); hole = { x: Le / 2 - v('d1') / 2, d: v('d1') }; break;
+                case 4: case 6: case 26: g.c1 = g.c2 = v('c'); break;
+                case 5: head = { D: v('D'), H: v('H') }; g.round = true; g.c2 = v('c'); g.grooves = [0, 1]; lf0 = 0; break;
+                case 7: g.c1 = v('a'); g.c2 = v('c'); g.dome2 = true; lf0 = g.c1; break;
+                case 9: g.c1 = v('c1'); g.c2 = v('c2'); g.thread = true; lf0 = g.c1; break;
+                case 10: g.c1 = v('c1'); g.c2 = v('a'); g.dome2 = true; g.thread = true; lf0 = g.c1; break;
+                case 27: g.c1 = v('c1'); g.c2 = v('c2'); g.dome2 = true; lf0 = g.c1; break;
+                case 11: g.taper = true; g.dL = d; g.dR = d + L / 50; g.dName = 'L'; g.c1 = g.c2 = v('a'); g.dome1 = g.dome2 = true; g.dBig = g.dR; lf0 = g.c1; break;
+                case 31: g.taper = true; g.dR = d; g.dL = dz.R.dc; g.dName = 'R'; g.c1 = g.c2 = v('a'); g.dome1 = g.dome2 = true; lf0 = 0; break;
+                case 12: g.c1 = g.c2 = v('a'); g.grooves = [0, 1]; break;
+                case 13: case 14: {
+                    g.c1 = v('a'); g.c2 = e.draw === 14 ? v('c') : v('a');
+                    var s = e.std;
+                    g.grooves = /8742/.test(s) ? [1 / 3, 2 / 3] : /8743/.test(s) ? [0.25, 0.75] : /8741/.test(s) ? [0, 0.5] : /8745/.test(s) ? [0.5, 1] : [0, 1];
+                    break;
+                }
+                default: break;
+            }
+            if (e.draw !== 1 && e.draw !== 2 && e.draw !== 5 && e.draw !== 7 && e.draw !== 9 && e.draw !== 10 && e.draw !== 27 && e.draw !== 11 && e.draw !== 31) { lf0 = (L - Lf) / 2; }
+        }
+        return { type: S.t, a: J().a, b: J().b, d: d, L: L, Lf: Lf, n: dz.R.n, pf: S.pf, head: head, hole: S.t === 6 ? hole : null, holes: holes, shape: g, lfStart: Math.max(0, lf0),
+            label: 'Drawing of the joint: ' + NAMES[S.t].toLowerCase() + ' with the pin', label2: 'Side view of the pin: ' + designation(dz),
+            tips: { pin: designation(dz), part1: 'The ' + PART[S.t][0], part2: 'The ' + (PART[S.t][1] || PART[S.t][0]) } };
+    }
+    /* ── Tolerances for the drawings ──
+       The shaft and bore to ISO 286 for the fit chosen, the hub's outside to ISO 2768-1 medium, and the pin and its hole by the
+       pin's standard: parallel pins m6 in H7 holes, taper pins h10 in holes reamed 1:50, clevis pins h11 in H11 holes, grooved
+       pins in H11 holes. Lengths of ISO 2338, 2339 and 8734 pins: ±0.25 to 10, ±0.5 to 50, ±0.75 above. */
+    function zoneOf(size, code, hole) {
+        var F = window.SHAFTFRIC, m = /^([A-Za-z]+)(\d+)$/.exec(code || ''); if (!F || !m) { return null; }
+        var z = hole ? F.isoHole(size, m[1], +m[2]) : F.isoShaft(size, m[1], +m[2]);
+        return z && typeof z[0] === 'number' && typeof z[1] === 'number' ? [z[0] / 1000, z[1] / 1000] : null;    /* mm: upper, lower */
+    }
+    function devTxt(v) { if (Math.abs(v) < 1e-9) { return '0'; } var x = C.fromSI('len', v); return (x > 0 ? '+' : '−') + trim(Math.abs(x), imp() ? 4 : 3); }
+    function tl(sym, n, code, z) { var o = { t: sym + lenBare(n) + (code ? ' ' + code : '') }; if (z) { o.up = devTxt(z[0]); o.lo = devTxt(z[1]); } return o; }
+    var G2768M = [[3, 0.1], [6, 0.1], [30, 0.2], [120, 0.3], [400, 0.5], [1000, 0.8], [2000, 1.2], [4000, 2]];
+    function gen(n) { for (var i = 0; i < G2768M.length; i++) { if (n <= G2768M[i][0]) { return G2768M[i][1]; } } return NaN; }
+    function pm(sym, n, t) { return isFinite(t) ? sym + lenBare(n) + ' ±' + trim(C.fromSI('len', t), imp() ? 4 : 2) : sym + lenBare(n); }
+    function pinTol(e) {
+        var s = e ? e.std : '';
+        if (/^ISO (2338|8733|8734|8735)|^JIS B 135[45]/.test(s)) { return { pin: 'm6', hole: 'H7', len: /^ISO (2338|8734)/.test(s) }; }
+        if (/^ISO 2339|^JIS B 1352/.test(s)) { return { pin: 'h10', hole: '', reamed: true, len: /^ISO 2339/.test(s) }; }
+        if (/^ISO 234[01]/.test(s)) { return { pin: 'h11', hole: 'H11' }; }
+        if (/^ISO 87(39|4\d)/.test(s)) { return { pin: '', hole: 'H11' }; }
+        return { pin: '', hole: '' };
+    }
+    function isoLen(L) { return L <= 10 + 1e-9 ? 0.25 : L <= 50 + 1e-9 ? 0.5 : L <= 200 + 1e-9 ? 0.75 : NaN; }
+    function drawFigs(dz) {
+        var V = pinView(dz), j = J(), t = S.t, pt = pinTol(dz.src.entry), d = dz.d;
+        var zp = zoneOf(d, pt.pin, false), zh = zoneOf(d, pt.hole, true);
+        V.plab = { d: tl('d ', d, pt.pin, zp), L: pt.len ? pm('L ', dz.L, isoLen(dz.L)) : 'L ' + lenBare(dz.L), Lf: '(Lf ' + lenBare(Math.min(dz.Lf, dz.L)) + ')' };
+        var hole = pt.reamed ? 'Ø' + lenBare(d) + ' reamed 1:50' : tl('Ø', d, pt.hole, zh);
+        if (t === 4 || t === 5) {
+            var Ds = j.a, zS = zoneOf(Ds, S.hf, false), zB = zoneOf(Ds, 'H7', true);
+            V.lab = { D: 'D ' + lenBare(Ds) + ' H7/' + S.hf, D1: pm('D1 ', j.b, gen(j.b)), d: 'd ' + lenBare(d) + (pt.hole && pt.pin ? ' ' + pt.hole + '/' + pt.pin : '') };
+            var lab = { D: tl('Ø', Ds, S.hf, zS), Dh: tl('Ø', Ds, 'H7', zB), D1: pm('Ø', j.b, gen(j.b)), h: hole };
+            $('partFigs').hidden = false;
+            $('shaftFig').innerHTML = DR.part({ t: t, D: Ds, D1: j.b, d: d, n: dz.R.n, lab: lab, part: 'shaft' }, $('shaftFig'));
+            $('hubFig').innerHTML = DR.part({ t: t, D: Ds, D1: j.b, d: d, n: dz.R.n, lab: lab, part: 'hub' }, $('hubFig'));
+            var e = dz.src.entry;
+            $('tolNote').textContent = 'Shaft and bore to ISO 286 for the H7/' + S.hf + ' fit chosen. Hub outside to ISO 2768-1 medium. '
+                + (pt.reamed ? 'Taper pin h10 at its small end, its hole reamed 1:50 with the pin. ' : pt.pin && pt.hole ? 'Pin ' + pt.pin + ' in an ' + pt.hole + ' hole, from the pin\'s standard. ' : pt.hole ? 'Grooved pin in an ' + pt.hole + ' hole, from the pin\'s standard. The grooves hold it. ' : '')
+                + (!e ? 'Your own pin: give its tolerances to suit its hole. ' : e.unit === 'in' ? 'The pin and its hole are to the tolerances of ' + e.std + '. ' : '')
+                + 'Lf is for reference, in brackets.';
+        } else { $('partFigs').hidden = true; $('tolNote').textContent = ''; }
+        $('jointFig').innerHTML = DR.joint(V, $('jointFig'));
+        $('pinFig').innerHTML = DR.pin(V, $('pinFig'));
+    }
+
+    function render() {
+        var dz = design(), sm = smallest();
+        fillLengths(dz); hints(dz); fillFactors();
+        plate(dz, sm); checks(dz); pinTable(dz); drawFigs(dz);
+        last = dz;
+    }
+    var last = null, lastW = '';
+    $('selHubFit').innerHTML = HFITS.map(function (q) { return '<option value="' + q[0] + '">' + esc('H7/' + q[0] + ' – ' + q[1]) + '</option>'; }).join('');
+    $('selHubFit').addEventListener('change', function () { S.hf = this.value; C.save(KEY, S); render(); });
+    fillInputs();
+    render();
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('jointFig').clientWidth + 'x' + $('pinFig').clientWidth; if (w !== lastW) { lastW = w; if (last) { drawFigs(last); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

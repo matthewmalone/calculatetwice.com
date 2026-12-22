@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolling Bearing Calculator – Calculate Twice</title>
+    <meta name="description" content="Ball, roller, needle and thrust bearings from makers&#x27; catalogues: equivalent load, ISO 281 basic and modified life, static safety, speeds, friction.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/rolling-bearing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Rolling Bearing Calculator – Calculate Twice">
+    <meta property="og:description" content="Ball, roller, needle and thrust bearings from makers&#x27; catalogues: equivalent load, ISO 281 basic and modified life, static safety, speeds, friction.">
+    <meta property="og:url" content="https://www.calculatetwice.com/rolling-bearing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rolling Bearing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Ball, roller, needle and thrust bearings from makers&#x27; catalogues: equivalent load, ISO 281 basic and modified life, static safety, speeds, friction.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/rolling-bearing.html#app", "name": "Rolling Bearing", "url": "https://www.calculatetwice.com/rolling-bearing.html", "description": "Ball, roller, needle and thrust bearings from makers' catalogues: equivalent load, ISO 281 basic and modified life, static safety, speeds, friction.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Rolling Bearing", "item": "https://www.calculatetwice.com/rolling-bearing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#rolling-bearings">Rolling Bearing</a>
+        <a href="#bearing">Bearing</a>
+        <a href="#loads">Loads</a>
+        <a href="#lubrication">Lubrication and Life</a>
+        <a href="#varying">Load That Changes</a>
+        <a href="#pair-sec">Pair of Bearings</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="rolling-bearings">
+        <h1 class="mb-3">Rolling Bearing</h1>
+        <p>Check a ball or roller bearing from a maker's catalogue, or find the smallest one that does the job, from the speed, the radial and axial loads and the life needed. See the equivalent load, the basic and modified rating life to ISO 281, the static safety factor, the speed limits and the friction, also for varying loads and bearing pairs.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The bearing calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Rolling bearing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#bearing" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="secFig"></figure>
+                <figure class="mb-0" id="lifeFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="rbNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="bearing">
+        <h2 class="border-top pt-4 mt-5">Bearing</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inCat">Catalogue<span class="calc-hint">The makers' published sizes and ratings</span></label>
+            <select class="form-select" id="inCat"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inType">Type</label>
+            <select class="form-select" id="inType"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inDesign">Design</label>
+            <select class="form-select" id="inDesign"></select>
+        </div>
+        <div class="calc-row wd-sub" id="o1Row">
+            <label for="inO1" id="o1Label">Option</label>
+            <select class="form-select" id="inO1"></select>
+        </div>
+        <div class="calc-row wd-sub" id="o2Row">
+            <label for="inO2" id="o2Label">Option</label>
+            <select class="form-select" id="inO2"></select>
+        </div>
+        <div class="calc-row wd-sub" id="pairRow">
+            <label for="inPair">Mounting<span class="calc-hint">Two of the same bearing side by side share the load</span></label>
+            <select class="form-select" id="inPair"><option value="0">Single bearing</option><option value="1">Matched pair, side by side</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="inD0">Bore from and to<span class="calc-hint">Narrows the list of sizes</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inD0" min="0" step="any" inputmode="decimal" aria-label="Smallest bore" placeholder="Any"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inD1" min="0" step="any" inputmode="decimal" aria-label="Largest bore" placeholder="Any"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSize">Size<span class="calc-hint" id="sizeHint"></span></label>
+            <select class="form-select" id="inSize"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Size automatically<span class="calc-hint">The smallest bearing of this type that passes every check</span></span>
+            <div>
+                <button type="button" class="btn btn-primary w-100" id="pickBtn">Use the smallest bearing that passes</button>
+                <div class="small mt-1" id="pickOut" aria-live="polite"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="loads">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <div class="calc-row">
+            <label for="inN">Speed, n</label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inFr">Radial load Fr, and axial load Fa<span class="calc-hint" id="loadHint"></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inFr" min="0" step="any" inputmode="decimal" aria-label="Radial load, Fr"><span class="input-group-text" data-unit="force">N</span></div><div class="input-group"><input type="number" class="form-control" id="inFa" min="0" step="any" inputmode="decimal" aria-label="Axial load, Fa"><span class="input-group-text" data-unit="force">N</span></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inFx">Extra dynamic load<span class="calc-hint">Shocks and vibration from what drives the bearing raise both loads by a factor</span></label>
+            <select class="form-select" id="inFx"><option value="none">None</option><option value="gear">From gears</option><option value="belt">From a belt drive</option><option value="own">Your own factor</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="gearRow">
+            <label for="inFk">Gears, and the machine<span class="calc-hint" id="fkHint"></span></label>
+            <div class="cm-grid"><select class="form-select" id="inFk" aria-label="Accuracy of the gears"></select><select class="form-select" id="inFd" aria-label="Kind of machine"></select></div>
+        </div>
+        <div class="calc-row wd-sub" id="beltRow">
+            <label for="inFb">Belt</label>
+            <select class="form-select" id="inFb"></select>
+        </div>
+        <div class="calc-row wd-sub" id="fownRow">
+            <label for="inFown">Load factor</label>
+            <input type="number" class="form-control" id="inFown" min="1" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inLreq">Life needed, and static safety factor required<span class="calc-hint">Hours of running. The static safety factor s0 = C0 ÷ P0 usually 1 to 2, 2 or more with shocks</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inLreq" min="0" step="any" inputmode="decimal" aria-label="Life needed"><span class="input-group-text">h</span></div><input type="number" class="form-control" id="inS0" min="0" step="any" inputmode="decimal" aria-label="Static safety factor required"></div>
+        </div>
+    </section>
+
+    <section id="lubrication">
+        <h2 class="border-top pt-4 mt-5">Lubrication and Life</h2>
+        <div class="calc-row">
+            <label for="inLm">Oil, or the base oil of the grease</label>
+            <select class="form-select" id="inLm"><option value="vg">ISO viscosity grade, at the running temperature</option><option value="own">Its viscosity in running</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="vgRow">
+            <label for="inVG">Grade, and the bearing's running temperature<span class="calc-hint">Viscosity index 95 taken</span></label>
+            <div class="cm-grid"><select class="form-select" id="inVG" aria-label="ISO viscosity grade"></select><div class="input-group"><input type="number" class="form-control" id="inT" step="any" inputmode="decimal" aria-label="Running temperature"><span class="input-group-text" data-unit="temp">°C</span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="nuRow">
+            <label for="inNu">Kinematic viscosity in running, ν</label>
+            <div class="input-group"><input type="number" class="form-control" id="inNu" min="0" step="any" inputmode="decimal"><span class="input-group-text">mm²/s</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inClean">Cleanliness of the lubricant<span class="calc-hint" id="ecHint"></span></label>
+            <select class="form-select" id="inClean"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inRel">Reliability<span class="calc-hint">The share of bearings that reach the life. 90 % is the basic rating life</span></label>
+            <select class="form-select" id="inRel"></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Viscosity</span>
+            <span class="small" id="nuOut"></span>
+        </div>
+    </section>
+
+    <section id="varying">
+        <h2 class="border-top pt-4 mt-5">Load That Changes</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="varLabel">Over the cycle<span class="calc-hint">Up to six parts of the cycle, each with its own loads and speed and its share of the time</span></span>
+            <div class="btn-group flex-wrap" role="group" aria-labelledby="varLabel">
+                <input type="radio" class="btn-check" name="var" id="varOff" autocomplete="off"><label class="btn btn-outline-secondary" for="varOff">Steady load</label>
+                <input type="radio" class="btn-check" name="var" id="varOn" autocomplete="off"><label class="btn btn-outline-secondary" for="varOn">Changing load</label>
+            </div>
+        </div>
+        <div id="varRows"></div>
+        <div class="calc-row" id="varOutRow">
+            <span class="calc-label">Over the cycle</span>
+            <span class="small" id="varOut"></span>
+        </div>
+    </section>
+
+    <section id="pair-sec">
+        <h2 class="border-top pt-4 mt-5">Pair of Bearings</h2>
+        <p class="small text-body-secondary mb-2" id="pairNote">For a shaft held by two single angular contact or taper roller bearings facing each other, each radial load pushes its bearing apart along the axis. The pair shares these forces and any outside axial load.</p>
+        <div id="pairRows">
+            <div class="calc-row">
+                <span class="calc-label" id="prLabel">Work out a pair</span>
+                <div class="btn-group flex-wrap" role="group" aria-labelledby="prLabel">
+                    <input type="radio" class="btn-check" name="pr" id="prOff" autocomplete="off"><label class="btn btn-outline-secondary" for="prOff">No</label>
+                    <input type="radio" class="btn-check" name="pr" id="prOn" autocomplete="off"><label class="btn btn-outline-secondary" for="prOn">Yes</label>
+                </div>
+            </div>
+            <div id="prOnRows">
+                <div class="calc-row">
+                    <label for="inFrA">Radial loads on bearing A and on bearing B<span class="calc-hint">The same forces whether the bearings sit back to back or face to face. The arrangement only sets where each one carries its load along the shaft</span></label>
+                    <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inFrA" min="0" step="any" inputmode="decimal" aria-label="Radial load on bearing A"><span class="input-group-text" data-unit="force">N</span></div><div class="input-group"><input type="number" class="form-control" id="inFrB" min="0" step="any" inputmode="decimal" aria-label="Radial load on bearing B"><span class="input-group-text" data-unit="force">N</span></div></div>
+                </div>
+                <div class="calc-row">
+                    <label for="inKa">Outside axial load on the shaft, Ka<span class="calc-hint">Toward the side that loads bearing A</span></label>
+                    <div class="input-group"><input type="number" class="form-control" id="inKa" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+                </div>
+                <div class="calc-row">
+                    <label for="inSizeB">Bearing B<span class="calc-hint">The size above is bearing A</span></label>
+                    <select class="form-select" id="inSizeB"></select>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive" id="pairTableBox"><table class="table table-sm calc-table mb-0" id="pairTable"></table></div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="checkTable"></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The radial and axial loads, raised by the factor for extra dynamic loads, combine into the equivalent dynamic load P = X Fr + Y Fa. The factors X and Y, and the limit e of Fa ÷ Fr where they change, come from ISO 281 and the catalogue for each type and design. For deep groove ball bearings they depend on f0 Fa ÷ C0 and the internal clearance.</li>
+            <li>The basic rating life, which 90 % of a large group of the same bearings reach, is L10 = (C ÷ P)^p million turns, with p = 3 for ball bearings and 10/3 for roller bearings. In hours, L10h = L10 × 10⁶ ÷ (60 n).</li>
+            <li>The modified rating life Lnm = a1 aISO L10 of ISO 281:2007 adds the reliability (a1) and the running conditions (aISO): the viscosity ratio κ = ν ÷ ν1 between the oil's viscosity in running and the viscosity the bearing needs at its speed and size, and the contamination factor eC times the fatigue load limit Pu over P. Where a catalogue gives no Pu, it is taken as C0 ÷ 27 for ball bearings, C0 ÷ 8.2 for roller bearings and C0 ÷ 35.5 for self-aligning ball bearings.</li>
+            <li>The static safety factor s0 = C0 ÷ P0 uses the equivalent static load P0 = X0 Fr + Y0 Fa. Each design also needs a minimum load, so that its rollers turn rather than slide, and some can take only a limited axial or radial load. The page checks both with the makers' formulas.</li>
+            <li>The friction torque is taken as M = ½ μ P d with a friction coefficient typical of the type, and the power lost as M ω.</li>
+            <li>For a load that changes, each part of the cycle gives its own P. The mean load is (Σ ti ni Pi^p ÷ Σ ti ni)^(1/p) at the mean speed Σ ti ni ÷ Σ ti.</li>
+            <li>In a pair of single angular contact or taper roller bearings, each radial load makes an axial force in its own bearing: e Fr on an angular contact ball bearing, Fr ÷ (2 Y) on a taper roller bearing. The bearing the outside load Ka pushes against carries the other's force plus Ka, or its own force if that is larger, and the other bearing carries what is left.</li>
+            <li>The results are for a bearing mounted, aligned and lubricated as the maker intends, and the friction is a rough estimate from one coefficient. Real life depends on the fit, the housing, misalignment, the temperature and how clean the lubricant stays, so check a bearing that matters with its maker's own tools, and check the catalogue values against the maker's current data before you order.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Bearing sizes, load ratings, fatigue load limits, speeds, masses, mounting dimensions and the factors for each design from the published catalogues of SKF, of FAG and INA, and of the makers of inch bearings named in each design.</li>
+            <li>Rating life, the life modification factor aISO, the reliability factor a1, the contamination factor eC and the rated viscosity ν1 from ISO 281:2007. The factors for the equivalent static load from ISO 76.</li>
+            <li>Factors for extra dynamic loads from gears, belts and kinds of machine from the machine design literature on rolling bearings.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Loads are in N, sizes in mm. The inch catalogue is worked in pounds and inches and then converted.</p>
+<h3 class="h6 mt-4">Loads</h3>
+<dl class="eq-list">
+<dt>Load with its factor</dt><dd><span class="eq"><span class="eq-one"><var>F</var><sub>r</sub>′ = <var>f</var><sub>d</sub> <var>F</var><sub>r</sub></span><span class="eq-one"><var>F</var><sub>a</sub>′ = <var>f</var><sub>d</sub> <var>F</var><sub>a</sub></span></span><span class="eq-note"><span class="eq"><var>f</var><sub>d</sub></span> by the machine</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub>′</span></th><td>Radial load with its factor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>d</sub></span></th><td>Load factor of the machine</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Radial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub>′</span></th><td>Axial load with its factor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial load</td><td>N</td></tr></tbody></table></dd>
+<dt>Equivalent dynamic load</dt><dd><span class="eq"><var>P</var> = <var>X</var> <var>F</var><sub>r</sub>′ + <var>Y</var> <var>F</var><sub>a</sub>′</span><span class="eq-note"><span class="eq"><var>X</var></span> and <span class="eq"><var>Y</var></span> from the maker&#x27;s factors of the design, by <span class="eq"><var>F</var><sub>a</sub>/<var>F</var><sub>r</sub></span> against <span class="eq"><var>e</var></span> and by <span class="eq"><var>F</var><sub>a</sub>/<var>C</var><sub>0</sub></span> where they depend on it</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Equivalent dynamic load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>X</var></span></th><td>Radial factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub>′</span></th><td>Radial load with its factor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>Y</var></span></th><td>Axial factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub>′</span></th><td>Axial load with its factor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Radial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Limit of <span class="eq"><var>F</var><sub>a</sub>/<var>F</var><sub>r</sub></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>0</sub></span></th><td>Basic static load rating</td><td>N</td></tr></tbody></table></dd>
+<dt>Equivalent static load</dt><dd><span class="eq"><var>P</var><sub>0</sub> = <var>X</var><sub>0</sub> <var>F</var><sub>r</sub>′ + <var>Y</var><sub>0</sub> <var>F</var><sub>a</sub>′</span><span class="eq-note">At least <span class="eq"><var>F</var><sub>r</sub>′</span> where the maker says so</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Equivalent static load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>X</var><sub>0</sub></span></th><td>Static radial factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub>′</span></th><td>Radial load with its factor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>Y</var><sub>0</sub></span></th><td>Static axial factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>a</sub>′</span></th><td>Axial load with its factor</td><td>N</td></tr></tbody></table></dd>
+<dt>Varying load</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>m</sub> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>Σ <var>t</var><sub>i</sub> <var>n</var><sub>i</sub> <var>P</var><span class="eq-ss"><sup><var>p</var></sup><sub>i</sub></span></span><span>Σ <var>t</var><sub>i</sub> <var>n</var><sub>i</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/<var>p</var></sup></span></span><span class="eq-one"><var>n</var><sub>m</sub> = <span class="eq-fr"><span>Σ <var>t</var><sub>i</sub> <var>n</var><sub>i</sub></span><span>Σ <var>t</var><sub>i</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>m</sub></span></th><td>Mean equivalent load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>i</sub></span></th><td>Share of the time of part <span class="eq"><var>i</var></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Speed of part <span class="eq"><var>i</var></span></td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>i</sub></span></th><td>Equivalent load of part <span class="eq"><var>i</var></span></td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Life exponent</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>m</sub></span></th><td>Mean speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Pair of angular contact bearings</dt><dd><span class="eq"><span class="eq-one"><var>S</var> = <span class="eq-fr"><span><var>F</var><sub>r</sub></span><span>2<var>Y</var></span></span></span><span class="eq-one"><var>S</var> = <var>e</var> <var>F</var><sub>r</sub></span></span><span class="eq-note">The axial force a radial load makes in a taper roller and in an angular contact ball bearing. With <span class="eq"><var>K</var><sub>a</sub></span> toward bearing A, <span class="eq"><var>F</var><sub>aA</sub> = <var>S</var><sub>B</sub> + <var>K</var><sub>a</sub></span> and <span class="eq"><var>F</var><sub>aB</sub> = <var>S</var><sub>B</sub></span> when <span class="eq"><var>S</var><sub>B</sub> + <var>K</var><sub>a</sub></span> ≥ <span class="eq"><var>S</var><sub>A</sub></span>, else <span class="eq"><var>F</var><sub>aA</sub> = <var>S</var><sub>A</sub></span> and <span class="eq"><var>F</var><sub>aB</sub> = <var>S</var><sub>A</sub> − <var>K</var><sub>a</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Axial force from a radial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Radial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>Y</var></span></th><td>Axial factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Limit of <span class="eq"><var>F</var><sub>a</sub>/<var>F</var><sub>r</sub></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>a</sub></span></th><td>External axial force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>aA</sub></span></th><td>Axial load on bearing A</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>B</sub></span></th><td>Axial force made in bearing B</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>aB</sub></span></th><td>Axial load on bearing B</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>A</sub></span></th><td>Axial force made in bearing A</td><td>N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Life, ISO 281</h3>
+<dl class="eq-list">
+<dt>Basic rating life</dt><dd><span class="eq"><span class="eq-one"><var>L</var><sub>10</sub> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>C</var></span><span><var>P</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi"><var>p</var></sup></span></span><span class="eq-one"><var>L</var><sub>10h</sub> = <span class="eq-fr"><span>10<sup>6</sup> <var>L</var><sub>10</sub></span><span>60<var>n</var></span></span></span></span><span class="eq-note"><span class="eq"><var>p</var></span> = 3 for ball bearings and 10/3 for roller bearings, <span class="eq"><var>L</var><sub>10</sub></span> in millions of turns</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>10</sub></span></th><td>Basic rating life</td><td>10⁶ turns</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Basic dynamic load rating</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Equivalent dynamic load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Life exponent</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>10h</sub></span></th><td>Basic rating life</td><td>h</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Rated viscosity</dt><dd><span class="eq"><var>ν</var><sub>1</sub> = 4500<var>n</var><sup>−0.5</sup><var>d</var><span class="eq-ss"><sup>−0.5</sup><sub>m</sub></span></span><span class="eq-note">From 1000 rpm, below it <span class="eq">45000<var>n</var><sup>−0.83</sup><var>d</var><span class="eq-ss"><sup>−0.5</sup><sub>m</sub></span></span>, <span class="eq"><var>d</var><sub>m</sub> = (<var>d</var> + <var>D</var>)/2</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ν</var><sub>1</sub></span></th><td>Rated viscosity</td><td>mm²/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>m</sub></span></th><td>Mean diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Outside diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Viscosity ratio</dt><dd><span class="eq"><var>κ</var> = <span class="eq-fr"><span><var>ν</var></span><span><var>ν</var><sub>1</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Viscosity ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Viscosity of the oil at the working temperature</td><td>mm²/s</td></tr><tr><th scope="row"><span class="eq"><var>ν</var><sub>1</sub></span></th><td>Rated viscosity</td><td>mm²/s</td></tr></tbody></table></dd>
+<dt>Life modification factor</dt><dd><span class="eq"><var>a</var><sub>ISO</sub> = 0.1<span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>k</var><sub>1</sub> − <span class="eq-fr"><span><var>k</var><sub>2</sub></span><span><var>κ</var><sup><var>e</var><sub>1</sub></sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi"><var>e</var><sub>2</sub></sup></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>e</var><sub>C</sub> <var>P</var><sub>u</sub></span><span><var>k</var><sub>3</sub> <var>P</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi"><var>e</var><sub>3</sub></sup></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi"><var>e</var><sub>4</sub></sup></span></span><span class="eq-note">From 0.1 to 50, the constants by the kind of bearing and <span class="eq"><var>κ</var></span>, as ISO 281, <span class="eq"><var>κ</var></span> at most 4</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var><sub>ISO</sub></span></th><td>Life modification factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>1</sub></span></th><td>Constant of ISO 281</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>2</sub></span></th><td>Constant of ISO 281</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Viscosity ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>1</sub></span></th><td>Exponent of ISO 281</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>2</sub></span></th><td>Exponent of ISO 281</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>C</sub></span></th><td>Contamination factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>u</sub></span></th><td>Fatigue load limit</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>3</sub></span></th><td>Constant of ISO 281</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Equivalent dynamic load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>3</sub></span></th><td>Exponent of ISO 281</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>4</sub></span></th><td>Exponent of ISO 281</td><td>–</td></tr></tbody></table></dd>
+<dt>Fatigue load limit</dt><dd><span class="eq"><var>P</var><sub>u</sub> = <span class="eq-fr"><span><var>C</var><sub>0</sub></span><span>27</span></span></span><span class="eq-note">When the maker gives none: roller bearings <span class="eq"><var>C</var><sub>0</sub>/8.2</span>, self-aligning ball bearings <span class="eq"><var>C</var><sub>0</sub>/35.5</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>u</sub></span></th><td>Fatigue load limit</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>0</sub></span></th><td>Basic static load rating</td><td>N</td></tr></tbody></table></dd>
+<dt>Modified rating life</dt><dd><span class="eq"><var>L</var><sub>nmh</sub> = <var>a</var><sub>1</sub> <var>a</var><sub>ISO</sub><var>L</var><sub>10h</sub></span><span class="eq-note"><span class="eq"><var>a</var><sub>1</sub></span> by the reliability, 1 at 90 %</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>nmh</sub></span></th><td>Modified rating life</td><td>h</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>1</sub></span></th><td>Life factor for reliability</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>ISO</sub></span></th><td>Life modification factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>10h</sub></span></th><td>Basic rating life</td><td>h</td></tr></tbody></table></dd>
+<dt>Static safety factor</dt><dd><span class="eq"><var>s</var><sub>0</sub> = <span class="eq-fr"><span><var>C</var><sub>0</sub></span><span><var>P</var><sub>0</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var><sub>0</sub></span></th><td>Static safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>0</sub></span></th><td>Basic static load rating</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>0</sub></span></th><td>Equivalent static load</td><td>N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Running</h3>
+<dl class="eq-list">
+<dt>Friction</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>f</sub> = <span class="eq-fr"><span><var>μ</var> <var>P</var> <var>d</var></span><span>2000</span></span></span><span class="eq-one"><var>P</var><sub>f</sub> = <span class="eq-fr"><span>π <var>M</var><sub>f</sub> <var>n</var></span><span>30</span></span></span></span><span class="eq-note"><span class="eq"><var>μ</var></span> by the kind of bearing</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>f</sub></span></th><td>Friction torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Friction coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Equivalent dynamic load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>f</sub></span></th><td>Friction power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Minimum load and limits</dt><dd><span class="eq-say">The minimum load and the largest axial or radial load from the maker&#x27;s formulas for the design</span></dd>
+<dt>Smallest size that passes</dt><dd><span class="eq-say">The bearing of the least outside diameter, then width, that meets every check, within the bore range given</span></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same bearing, loads and lubrication. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">The shaft and the loads on its bearings.</span></li>
+            <li><a href="radial-plain-bearing.html">Radial Plain Bearing</a><span class="text-body-secondary">A journal bearing on a film of oil.</span></li>
+            <li><a href="axial-plain-bearing.html">Axial Plain Bearing</a><span class="text-body-secondary">A thrust bearing on tilting or fixed pads.</span></li>
+            <li><a href="press-fit.html">Press Fit</a><span class="text-body-secondary">Fitting the rings on the shaft and in the housing.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#rolling-bearings" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="plainr-engine.js?v=88a6b61527"></script>
+<script src="bearing.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Rolling Bearing. The catalogues and the calculation are in bearing.js (N, mm, rpm), which loads rb-<cat>.js, one maker's
+   catalogue with its sizes, on demand; the oil's viscosity from plainr-engine.js; the drawing in the same file; the charts in
+   ballistics-draw.js. This script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.RBENG, PR = window.PLAINR, DR = window.RBDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !PR || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.rolling.v1', NB = ' ';
+    var VG = PR.T.vg, VG68 = VG.indexOf(68);
+    var FK = [['Precision ground gears, errors under 0.02 mm', 1.07], ['Machined gears, errors 0.02 to 0.1 mm', 1.2], ['Cast gears, not machined', 1.7]];
+    var FD = [['Electric machines, turbines, turbo-compressors', 1.1], ['Railway and piston engines', 1.3], ['Belt conveyors, ropeways, pumps, fans', 1.1], ['Cranes, lifts, mine fans', 1.2],
+        ['Mine hoists and pumps', 1.6], ['Piston pumps and compressors', 1.3], ['Ball, tube and hammer mills, crushers', 1.6], ['Earth-moving and deep drilling machines', 2], ['Drying drums', 1.4],
+        ['Paper and textile machines', 1.2], ['Food machines', 1.3], ['Grinding, drilling, milling, sawing and woodworking machines', 1.2], ['Lathes and machines with to-and-fro motion', 1.5],
+        ['Rolling mills, forging hammers, power shears, presses', 1.6], ['Roughing and breaking-down mills', 2.2]];
+    var FB = [['Toothed belts', 1.2], ['V-belts', 2.2], ['Flat belts', 3]];
+    var OPTNAMES = { clearance: 'Internal clearance', lubrication: 'Lubrication' };
+    var DEF = { u: 'si', cat: 'skf', ty: 0, id: 1, o1: 1, o2: 1, pair: 0, d0: null, d1: null, name: '6407', n: 1000, Fr: 4000, Fa: 2000, fx: 'none', fk: 1, fd: 0, fb: 1, fown: 1.2,
+        Lreq: 10000, s0: 2, lm: 'vg', vg: VG68, T: 70, nu: 20, clean: 4, rel: 90, vr: false, parts: [[4000, 2000, 1000, 50], [6000, 1000, 600, 30], [2000, 500, 1500, 20]],
+        pr: false, arr: 'O', FrA: 4000, FrB: 3000, Ka: 1000, nameB: null, mk: null };
+
+    /* the makers in the inch catalogue, each offered as its own catalogue */
+    var MAKERS = ['BARDEN', 'FAFNIR', 'GBC', 'INA', 'MCGILL', 'MRC', 'NHBB', 'NICE', 'NMB', 'NTN', 'NTN-BCA', 'RBC', 'TIMKEN', 'TORRINGTON'];
+    var MAKER_NAMES = { BARDEN: 'Barden', FAFNIR: 'Fafnir', GBC: 'GBC', INA: 'INA', MCGILL: 'McGill', MRC: 'MRC', NHBB: 'NHBB', NICE: 'Nice', NMB: 'NMB', NTN: 'NTN', 'NTN-BCA': 'NTN-BCA', RBC: 'RBC', TIMKEN: 'Timken', TORRINGTON: 'Torrington' };
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    function one(x, list, d) { return list.indexOf(x) >= 0 ? x : d; }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si'; s.cat = one(s.cat, ['skf', 'fag', 'inch'], 'skf');
+        s.mk = one(s.mk, MAKERS, null); if (s.cat === 'inch' && !s.mk) { s.mk = MAKERS[0]; } if (s.cat !== 'inch') { s.mk = null; }
+        s.ty = inR(s.ty, 0, 40, 0) | 0; s.id = inR(s.id, 1, 400, 1) | 0; s.o1 = inR(s.o1, 1, 9, 1) | 0; s.o2 = inR(s.o2, 1, 9, 1) | 0; s.pair = s.pair ? 1 : 0;
+        s.d0 = opt(s.d0, 0, 1e5); s.d1 = opt(s.d1, 0, 1e5); s.name = typeof s.name === 'string' ? s.name.slice(0, 60) : null;
+        s.n = inR(s.n, 1e-3, 1e7, 1000); s.Fr = inR(s.Fr, 0, 1e10, 4000); s.Fa = inR(s.Fa, 0, 1e10, 2000);
+        s.fx = one(s.fx, ['none', 'gear', 'belt', 'own'], 'none'); s.fk = inR(s.fk, 0, FK.length - 1, 1) | 0; s.fd = inR(s.fd, 0, FD.length - 1, 0) | 0; s.fb = inR(s.fb, 0, FB.length - 1, 1) | 0; s.fown = inR(s.fown, 1, 10, 1.2);
+        s.Lreq = inR(s.Lreq, 0, 1e9, 10000); s.s0 = inR(s.s0, 0, 100, 2);
+        s.lm = s.lm === 'own' ? 'own' : 'vg'; s.vg = inR(s.vg, 0, VG.length - 1, VG68) | 0; s.T = inR(s.T, -40, 250, 70); s.nu = inR(s.nu, 0.1, 1e5, 20);
+        s.clean = inR(s.clean, 0, E.CLEAN.length - 1, 4) | 0; s.rel = one(s.rel, E.REL.map(function (r) { return r[0]; }), 90);
+        s.vr = !!s.vr; if (!Array.isArray(s.parts) || s.parts.length < 2 || s.parts.length > 6) { s.parts = DEF.parts.map(function (p) { return p.slice(); }); }
+        s.parts = s.parts.map(function (p, i) { var q = Array.isArray(p) ? p : []; var d = DEF.parts[Math.min(i, 2)]; return [inR(q[0], 0, 1e10, d[0]), inR(q[1], 0, 1e10, d[1]), inR(q[2], 1e-3, 1e7, d[2]), inR(q[3], 0, 100, d[3])]; });
+        s.pr = !!s.pr; s.arr = s.arr === 'X' ? 'X' : 'O'; s.FrA = inR(s.FrA, 0, 1e10, 4000); s.FrB = inR(s.FrB, 0, 1e10, 3000); s.Ka = inR(s.Ka, 0, 1e10, 1000);
+        s.nameB = typeof s.nameB === 'string' ? s.nameB.slice(0, 60) : null;
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return nzn(x, imp() ? (a < 1 ? 4 : 3) : (a < 10 ? 2 : 1)) + NB + C.unit('len'); }
+    function lenN(v) { var x = C.fromSI('len', v), a = Math.abs(x); return nzn(x, imp() ? (a < 1 ? 4 : 3) : (a < 10 ? 2 : 1)); }
+    function frc(v) { var x = C.fromSI('force', v); return Math.abs(x) >= 1e5 ? sig(x / 1000, 4) + NB + (imp() ? 'kip' : 'kN') : sig(x, 4) + NB + C.unit('force'); }
+    function hrs(v) { return !fin(v) ? 'more than 10⁹ h' : v >= 1e9 ? 'more than 10⁹ h' : num(Math.round(v), 0) + NB + 'h'; }
+    function rpm(v) { return fin(v) ? num(Math.round(v), 0) + NB + 'rpm' : '–'; }
+    function watt(v) { return imp() ? sig(v / 745.7, 3) + NB + 'hp' : (Math.abs(v) >= 1e4 ? sig(v / 1000, 4) + NB + 'kW' : sig(v, 3) + NB + 'W'); }
+    function mom(v) { return show('moment', v, 3); }
+    function tmp(v) { return num(C.fromSI('temp', v), 1) + NB + C.unit('temp'); }
+    function mass(v) { return imp() ? sig(v / 0.45359237, 3) + NB + 'lb' : sig(v, 3) + NB + 'kg'; }
+
+    /* ── The catalogue ── */
+    var R = null, ready = false, ROWS = [], X = null, O = null;
+    function cat() { return E.cat(S.cat); }
+    /* the inch catalogue holds several makers; each is offered as a catalogue of its own, its name taken off the designs */
+    function mine(id) { var d = E.design(S.cat, id); return S.cat !== 'inch' || !S.mk || (d && d.n.indexOf(S.mk + ' - ') === 0); }
+    function typesHere() { var R0 = cat(), out = []; R0.types.forEach(function (t, i) { if (t.ids.some(mine)) { out.push(i); } }); return out; }
+    function dsName(n) { return S.cat === 'inch' ? n.replace(/^[A-Z][A-Z-]* - /, '') : n; }
+    function catName() { return S.cat === 'inch' ? 'Inch, ' + (MAKER_NAMES[S.mk] || S.mk) : E.CATS[S.cat].n; }
+    function ty() { return cat().types[S.ty]; }
+    function ds() { return E.design(S.cat, S.id); }
+    function kL() { return S.cat === 'inch' ? E.IN : 1; }
+    function rowsOf(id) { return E.rows(S.cat, id); }
+    function rowD(b) { return b[1] * kL(); }
+    function sizeText(b) {
+        var bb = E.basics(S.cat, E.design(S.cat, S.id), S.pair ? E.paired(ds(), b) : b);
+        return String(b[0]).replace(/\s*\*$/, '') + ' · ' + lenN(bb.d) + ' × ' + lenN(bb.D) + ' × ' + lenN(bb.B) + NB + C.unit('len') + ' · C ' + frc(bb.C);
+    }
+    /* options that the factors depend on: internal clearance or lubrication (as o1 or o2), and a matched pair */
+    function optsOf() {
+        var t = ty(), out = { o1: null, o2: null, pair: false }, R0 = cat();
+        if (t.opt1 && OPTNAMES[t.opt1]) { out.o1 = { n: OPTNAMES[t.opt1], list: R0.opts[t.opt1] || [] }; }
+        if (t.opt2 && OPTNAMES[t.opt2]) { out.o2 = { n: OPTNAMES[t.opt2], list: R0.opts[t.opt2] || [] }; }
+        out.pair = !!ds().pairf && (t.opt1 === 'pairing1' || t.opt2 === 'pairing1');
+        return out;
+    }
+    function pairable() { var t = ty(), d = ds(); return /angular contact ball bearings, single row|taper roller bearings, single row|spindle/i.test(t.n) && !/paired mounting/i.test(d.n); }
+    function findRow(name, d0) {
+        var i;
+        var bare = String(name || '').replace(/\s*\*$/, '');
+        for (i = 0; i < ROWS.length; i++) { if (String(ROWS[i][0]) === name) { return i; } }
+        for (i = 0; i < ROWS.length; i++) { if (String(ROWS[i][0]).replace(/\s*\*$/, '') === bare) { return i; } }
+        var best = 0, bd = Infinity;
+        for (i = 0; i < ROWS.length; i++) { var dd = Math.abs(rowD(ROWS[i]) - (d0 || 35)); if (dd < bd - 1e-9) { bd = dd; best = i; } }
+        return ROWS.length ? best : -1;
+    }
+
+    /* ── Inputs ── */
+    var queued = false, lastD = 35;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, nullable) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (t === '' && nullable) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind) { var el = $(id); if (document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(kind ? C.fromSI(kind, v) : v, d); }
+    function options(list, cur) { return list.map(function (x, i) { return '<option value="' + i + '"' + (i === cur ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
+    function fillCatalogue() {
+        var R0 = cat();
+        $('inType').innerHTML = typesHere().map(function (i) { return '<option value="' + i + '">' + esc(R0.types[i].n) + '</option>'; }).join(''); $('inType').value = String(S.ty);
+        $('inDesign').innerHTML = ty().ids.filter(mine).map(function (id) { var d = E.design(S.cat, id); return '<option value="' + id + '">' + esc(dsName(d.n)) + '</option>'; }).join(''); $('inDesign').value = String(S.id);
+        var o = optsOf();
+        $('o1Row').hidden = !o.o1; $('o2Row').hidden = !o.o2; $('pairRow').hidden = !o.pair;
+        if (o.o1) { $('o1Label').textContent = o.o1.n; $('inO1').innerHTML = o.o1.list.map(function (x, i) { return '<option value="' + (i + 1) + '">' + esc(x) + '</option>'; }).join(''); $('inO1').value = String(Math.min(S.o1, o.o1.list.length)); }
+        if (o.o2) { $('o2Label').textContent = o.o2.n; $('inO2').innerHTML = o.o2.list.map(function (x, i) { return '<option value="' + (i + 1) + '">' + esc(x) + '</option>'; }).join(''); $('inO2').value = String(Math.min(S.o2, o.o2.list.length)); }
+        $('inPair').value = String(o.pair ? S.pair : 0);
+        fillSizes();
+    }
+    function fillSizes() {
+        ROWS = rowsOf(S.id);
+        var d0 = S.d0 === null ? -Infinity : S.d0 - 1e-9, d1 = S.d1 === null ? Infinity : S.d1 + 1e-9, idx = findRow(S.name, lastD), html = [], shown = 0;
+        ROWS.forEach(function (b, i) { var d = rowD(b); if ((d >= d0 && d <= d1) || i === idx) { html.push('<option value="' + i + '">' + esc(sizeText(b)) + '</option>'); shown++; } });
+        $('inSize').innerHTML = html.join('');
+        if (idx >= 0) { $('inSize').value = String(idx); S.name = String(ROWS[idx][0]); lastD = rowD(ROWS[idx]); }
+        $('sizeHint').textContent = shown + ' of ' + ROWS.length + ' sizes listed' + (S.d0 !== null || S.d1 !== null ? ', by the bore' : '');
+        var iB = findRow(S.nameB === null ? S.name : S.nameB, lastD);
+        $('inSizeB').innerHTML = ROWS.map(function (b, i) { return '<option value="' + i + '">' + esc(sizeText(b)) + '</option>'; }).join('');
+        if (iB >= 0) { $('inSizeB').value = String(iB); }
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('inCat').innerHTML = ['skf', 'fag'].map(function (k) { return '<option value="' + k + '">' + esc(E.CATS[k].d) + '</option>'; }).join('')
+            + MAKERS.map(function (m) { return '<option value="inch:' + m + '">Inch bearings, ' + esc(MAKER_NAMES[m] || m) + ' catalogue</option>'; }).join('');
+        $('inCat').value = S.cat === 'inch' ? 'inch:' + S.mk : S.cat;
+        setVal('inD0', S.d0, imp() ? 4 : 1, 'len'); setVal('inD1', S.d1, imp() ? 4 : 1, 'len');
+        setVal('inN', S.n, 1); setVal('inFr', S.Fr, imp() ? 1 : 0, 'force'); setVal('inFa', S.Fa, imp() ? 1 : 0, 'force');
+        $('inFx').value = S.fx;
+        $('inFk').innerHTML = options(FK.map(function (x) { return x[0] + ', fk ' + x[1]; }), S.fk); $('inFd').innerHTML = options(FD.map(function (x) { return x[0] + ', fd ' + x[1]; }), S.fd);
+        $('inFb').innerHTML = options(FB.map(function (x) { return x[0] + ', fb ' + x[1]; }), S.fb); setVal('inFown', S.fown, 2);
+        setVal('inLreq', S.Lreq, 0); setVal('inS0', S.s0, 2);
+        $('inLm').value = S.lm; $('inVG').innerHTML = VG.map(function (g, i) { return '<option value="' + i + '">ISO VG ' + g + '</option>'; }).join(''); $('inVG').value = String(S.vg);
+        setVal('inT', S.T, 1, 'temp'); setVal('inNu', S.nu, 2);
+        $('inClean').innerHTML = options(E.CLEAN.map(function (c) { return c[0]; }), S.clean);
+        $('inRel').innerHTML = E.REL.map(function (r) { return '<option value="' + r[0] + '">' + num(r[0], r[0] % 1 ? 2 : 0) + ' %, a1 ' + r[1] + '</option>'; }).join(''); $('inRel').value = String(S.rel);
+        $('varOff').checked = !S.vr; $('varOn').checked = S.vr; fillParts();
+        $('prOff').checked = !S.pr; $('prOn').checked = S.pr;
+        setVal('inFrA', S.FrA, imp() ? 1 : 0, 'force'); setVal('inFrB', S.FrB, imp() ? 1 : 0, 'force'); setVal('inKa', S.Ka, imp() ? 1 : 0, 'force');
+        if (ready) { fillCatalogue(); }
+        showRows();
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function fillParts() {
+        var html = '<div class="calc-row"><label for="inParts">Parts of the cycle</label><select class="form-select" id="inParts">' + [2, 3, 4, 5, 6].map(function (k) { return '<option value="' + k + '"' + (k === S.parts.length ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></div>';
+        S.parts.forEach(function (p, i) {
+            html += '<div class="calc-row wd-sub"><label for="pFr' + i + '">Part ' + (i + 1) + ': Fr, Fa, speed and share of the time</label><div class="rb-part">'
+                + '<div class="input-group"><input type="number" class="form-control" id="pFr' + i + '" min="0" step="any" inputmode="decimal" aria-label="Part ' + (i + 1) + ', radial load"><span class="input-group-text">' + C.unit('force') + '</span></div>'
+                + '<div class="input-group"><input type="number" class="form-control" id="pFa' + i + '" min="0" step="any" inputmode="decimal" aria-label="Part ' + (i + 1) + ', axial load"><span class="input-group-text">' + C.unit('force') + '</span></div>'
+                + '<div class="input-group"><input type="number" class="form-control" id="pN' + i + '" min="0" step="any" inputmode="decimal" aria-label="Part ' + (i + 1) + ', speed"><span class="input-group-text">rpm</span></div>'
+                + '<div class="input-group"><input type="number" class="form-control" id="pT' + i + '" min="0" step="any" inputmode="decimal" aria-label="Part ' + (i + 1) + ', share of the time"><span class="input-group-text">%</span></div></div></div>';
+        });
+        $('varRows').innerHTML = html;
+        S.parts.forEach(function (p, i) {
+            setVal('pFr' + i, p[0], imp() ? 1 : 0, 'force'); setVal('pFa' + i, p[1], imp() ? 1 : 0, 'force'); setVal('pN' + i, p[2], 1); setVal('pT' + i, p[3], 1);
+            bindNum($('pFr' + i), 0, 1e10, function (v) { S.parts[i][0] = v; }, 'force'); bindNum($('pFa' + i), 0, 1e10, function (v) { S.parts[i][1] = v; }, 'force');
+            bindNum($('pN' + i), 1e-3, 1e7, function (v) { S.parts[i][2] = v; }); bindNum($('pT' + i), 0, 100, function (v) { S.parts[i][3] = v; });
+        });
+        $('inParts').addEventListener('change', function () {
+            var k = +this.value; while (S.parts.length < k) { S.parts.push(S.parts[S.parts.length - 1].slice()); } S.parts = S.parts.slice(0, k); fillParts(); showRows(); changed();
+        });
+    }
+    function showRows() {
+        $('gearRow').hidden = S.fx !== 'gear'; $('beltRow').hidden = S.fx !== 'belt'; $('fownRow').hidden = S.fx !== 'own';
+        $('vgRow').hidden = S.lm !== 'vg'; $('nuRow').hidden = S.lm !== 'own';
+        $('varRows').hidden = !S.vr; $('varOutRow').hidden = !S.vr;
+        var pa = ready && pairable();
+        $('pairRows').hidden = !pa; $('prOnRows').hidden = !S.pr; $('pairTableBox').hidden = !(pa && S.pr);
+        $('pairNote').textContent = pa ? 'For a shaft held by two single angular contact or taper roller bearings facing each other, each radial load pushes its bearing apart along the axis. The pair shares these forces and any outside axial load.' : 'This applies to single angular contact ball bearings and single taper roller bearings. Choose one of those above to work out a pair.';
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); showRows(); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['varOff', 'varOn'], function (id) { S.vr = id === 'varOn'; });
+    radio(['prOff', 'prOn'], function (id) { S.pr = id === 'prOn'; });
+    function sel(id, fn) { $(id).addEventListener('change', function () { fn(this.value); showRows(); changed(); }); }
+    sel('inCat', function (v) { if (v.indexOf('inch:') === 0) { S.cat = 'inch'; S.mk = v.slice(5); } else { S.cat = v; S.mk = null; } S.ty = 0; S.id = 0; S.o1 = 1; S.o2 = 1; S.pair = 0; S.nameB = null; begin(); });
+    sel('inType', function (v) { S.ty = +v; S.id = 0; S.o1 = 1; S.o2 = 1; S.pair = 0; S.nameB = null; begin(); });
+    sel('inDesign', function (v) { S.id = +v; S.pair = 0; S.nameB = null; fillCatalogue(); });
+    sel('inO1', function (v) { S.o1 = +v; }); sel('inO2', function (v) { S.o2 = +v; }); sel('inPair', function (v) { S.pair = +v; fillSizes(); });
+    sel('inSize', function (v) { var b = ROWS[+v]; if (b) { S.name = String(b[0]); lastD = rowD(b); } });
+    sel('inSizeB', function (v) { var b = ROWS[+v]; if (b) { S.nameB = String(b[0]); } });
+    sel('inFx', function (v) { S.fx = v; }); sel('inFk', function (v) { S.fk = +v; }); sel('inFd', function (v) { S.fd = +v; }); sel('inFb', function (v) { S.fb = +v; });
+    sel('inLm', function (v) { if (v === 'own') { S.nu = +nuNow().toFixed(2); setVal('inNu', S.nu, 2); } S.lm = v; });
+    sel('inVG', function (v) { S.vg = +v; }); sel('inClean', function (v) { S.clean = +v; }); sel('inRel', function (v) { S.rel = +v; });
+    bindNum($('inD0'), 0, 1e5, function (v) { S.d0 = v; fillSizes(); }, 'len', true); bindNum($('inD1'), 0, 1e5, function (v) { S.d1 = v; fillSizes(); }, 'len', true);
+    bindNum($('inN'), 1e-3, 1e7, function (v) { S.n = v; }); bindNum($('inFr'), 0, 1e10, function (v) { S.Fr = v; }, 'force'); bindNum($('inFa'), 0, 1e10, function (v) { S.Fa = v; }, 'force');
+    bindNum($('inFown'), 1, 10, function (v) { S.fown = v; });
+    bindNum($('inLreq'), 0, 1e9, function (v) { S.Lreq = v; }); bindNum($('inS0'), 0, 100, function (v) { S.s0 = v; });
+    bindNum($('inT'), -40, 250, function (v) { S.T = v; }, 'temp'); bindNum($('inNu'), 0.1, 1e5, function (v) { S.nu = v; });
+    bindNum($('inFrA'), 0, 1e10, function (v) { S.FrA = v; }, 'force'); bindNum($('inFrB'), 0, 1e10, function (v) { S.FrB = v; }, 'force'); bindNum($('inKa'), 0, 1e10, function (v) { S.Ka = v; }, 'force');
+    $('pickBtn').addEventListener('click', function () {
+        if (!ready) { return; }
+        var I = input(); var d0 = S.d0 === null ? 0 : S.d0, d1 = S.d1 === null ? 1e9 : S.d1;
+        var i = E.smallest(I, d0, d1, true);
+        if (i === null) { $('pickOut').textContent = 'No size in this design and bore range passes.'; return; }
+        S.name = String(ROWS[i][0]); lastD = rowD(ROWS[i]); fillSizes(); changed();
+        $('pickOut').textContent = 'Chose ' + S.name + ', the smallest outside diameter that passes every check.';
+    });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#rolling-bearings'; }
+    C.shareButtons(shareLink);
+
+    /* ── The calculation ── */
+    function fdNow() { return S.fx === 'gear' ? FK[S.fk][1] * FD[S.fd][1] : S.fx === 'belt' ? FB[S.fb][1] : S.fx === 'own' ? S.fown : 1; }
+    function nuNow() { if (S.lm === 'own') { return S.nu; } var p = PR.isoPoints(S.vg, 95, 0.5); return PR.kin(S.T, p.T1, p.v1, p.T2, p.v2); }
+    function input(over) {
+        var row = findRow(S.name, lastD), b = ROWS[row], dm = b ? (rowD(b) + b[2] * kL()) / 2 : 50, c = E.CLEAN[S.clean];
+        return Object.assign({ cat: S.cat, type: S.ty, id: S.id, row: row, Fr: S.Fr, Fa: S.Fa, fd: fdNow(), n: S.n, Lreq: S.Lreq, s0req: S.s0, nu: nuNow(), ec: dm < 100 ? c[1] : c[2], rel: S.rel,
+            o1: optsOf().o1 ? S.o1 : 1, o2: optsOf().o2 ? S.o2 : 1, pair: optsOf().pair && S.pair === 1 }, over || {});
+    }
+
+    /* ── Results ── */
+    function minName(k) { return k === 1 ? 'Minimum radial load, Frm' : k === 2 ? 'Minimum axial load, Fam' : k === 3 ? 'Minimum equivalent load' : k === 4 ? 'Minimum equivalent static load' : ''; }
+    function minVal(k) { return k === 1 ? O.Fr : k === 2 ? O.Fa : k === 3 ? O.P : O.P0; }
+    function checkList() {
+        var L = [], ad = [], h = O.ds.hdr || [];
+        L.push({ n: 'Basic rating life, L10h', v: hrs(O.L10h), l: 'At least ' + hrs(S.Lreq), ok: O.checks.L });
+        L.push({ n: 'Modified rating life, L' + (S.rel === 90 ? '10' : nzn(100 - S.rel, 2)) + 'mh', v: hrs(O.Lnmh), l: 'At least ' + hrs(S.Lreq), ok: O.checks.Lnm });
+        L.push({ n: 'Static safety factor, s0 = C0 ÷ P0', v: sig(O.s0, 3), l: 'At least ' + sig(S.s0, 3), ok: O.checks.s0 });
+        if (O.minKind) { L.push({ n: minName(O.minKind), v: frc(minVal(O.minKind)), l: 'At least ' + frc(O.Fmin) + ', or the rollers slide', ok: O.checks.min }); }
+        if (O.b.nmax) { L.push({ n: 'Speed', v: rpm(S.n), l: 'At most ' + rpm(O.b.nmax) + (h[7] === 'nG' ? ', the limit with grease' : ', the limiting speed'), ok: O.checks.n }); }
+        if (O.showFamax) { L.push({ n: 'Axial load the design can take', v: frc(O.Fa), l: 'At most ' + frc(O.f.Famax), ok: O.checks.Fa }); }
+        if (O.showFrmax) { L.push({ n: 'Radial load the design can take', v: frc(O.Fr), l: 'At most ' + frc(O.f.Frmax), ok: O.checks.Fr }); }
+        if (!O.checks.load) { L.push({ n: 'Direction of the load', v: O.ty.load === 1 ? 'Axial load ' + frc(O.Fa) : 'Radial load ' + frc(O.Fr), l: O.ty.load === 1 ? 'This type carries radial load only' : 'This type carries axial load only', ok: false }); }
+        ad.push({ n: 'Viscosity ratio, κ = ν ÷ ν1', v: sig(O.kappa, 3), l: 'Best from 1 to 4. Below 1 the film is thin, below 0.1 the life factor does not apply', ok: O.kappa >= 1 && O.kappa <= 4 });
+        if (O.b.nr && h[6] !== 'nO') { ad.push({ n: 'Speed against the reference speed', v: rpm(S.n), l: 'Up to ' + rpm(O.b.nr) + ' runs cool on oil without special cooling', ok: S.n <= O.b.nr }); }
+        if (h[6] === 'nO' && O.b.nr) { ad.push({ n: 'Speed with oil', v: rpm(S.n), l: 'At most ' + rpm(O.b.nr) + ' with oil', ok: S.n <= O.b.nr }); }
+        ad.push({ n: 'Equivalent load against the rating', v: sig(O.P / O.b.C * 100, 3) + ' %', l: 'P ÷ C under about 50 %. Heavy loads above', ok: O.P <= 0.5 * O.b.C });
+        return { L: L, ad: ad };
+    }
+    function plate(c) {
+        var bad = c.L.filter(function (x) { return !x.ok; }), ok = !bad.length, b = O.b;
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        $('placeName').textContent = b.name.replace(/\s*\*$/, '') + (O.pair ? ', matched pair' : '');
+        $('placeSub').textContent = lenN(b.d) + ' × ' + lenN(b.D) + ' × ' + lenN(b.B) + NB + C.unit('len') + ' · ' + dsName(O.ds.n) + ' · ' + catName();
+        var F = [
+            ['Basic rating life, L10h', hrs(O.L10h), 'At least ' + hrs(S.Lreq), O.checks.L],
+            ['Modified rating life', hrs(O.Lnmh), 'a1 ' + O.a1 + ' × aISO ' + sig(O.aiso, 3) + ' × L10h', O.checks.Lnm],
+            ['Equivalent load, P', frc(O.P), 'C ' + frc(b.C) + '. X ' + sig(O.f.X, 3) + ', Y ' + sig(O.f.Y, 3), null],
+            ['Static safety factor, s0', sig(O.s0, 3), 'At least ' + sig(S.s0, 3) + '. P0 ' + frc(O.P0), O.checks.s0],
+            ['Speed', rpm(S.n), b.nmax ? 'Limit ' + rpm(b.nmax) + (b.nr ? ', reference ' + rpm(b.nr) : '') : 'No limit given', b.nmax ? O.checks.n : null],
+            ['Friction power', watt(O.Pf), 'Torque ' + mom(O.Mf), null]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1].replace(/·/g, '·⁠')) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note = ok ? 'The bearing passes every check. ' : 'The bearing fails on ' + bad.map(function (x) { return x.n.toLowerCase().replace(/,.*/, ''); }).join(', ') + '. ';
+        note += 'Under ' + frc(O.P) + ' of equivalent load it lasts ' + hrs(O.L10h) + ' at ' + rpm(S.n) + ' for 90 % of bearings, and ' + hrs(O.Lnmh) + ' with the oil and cleanliness given' + (S.rel !== 90 ? ' at ' + S.rel + ' % reliability' : '') + '.';
+        if (!O.checks.L || !O.checks.Lnm) { note += ' For a longer life: a larger bearing or a roller bearing, a thicker or cleaner oil, or less load.'; }
+        if (O.kappa < 1) { note += ' The oil is thin for this speed and size. A thicker grade or a cooler bearing raises κ and the life.'; }
+        if (!O.checks.min) { note += ' The load is under the minimum the bearing needs. The rollers may slide and smear.'; }
+        $('rbNote').textContent = note;
+        $('barPlace').textContent = b.name.replace(/\s*\*$/, '');
+        $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · L10h ' + hrs(O.L10h) + ' · Lnm ' + hrs(O.Lnmh) + ' · P ' + frc(O.P) + ' · s0 ' + sig(O.s0, 3);
+        $('calcBar').hidden = false;
+    }
+    function outputs() {
+        var fd = fdNow();
+        $('loadHint').textContent = (fd !== 1 ? 'Times the load factor ' + sig(fd, 3) + ': ' + frc(S.Fr * fd) + ' and ' + frc(S.Fa * fd) + '. ' : '') + (ready ? (ty().load === 1 ? 'This type carries radial load' + (O && O.showFamax ? ', and some axial load' : '') : ty().load === 2 ? 'This type carries axial load' + (O && O.showFrmax ? ', and some radial load' : '') : 'This type carries both') : '');
+        $('fkHint').textContent = 'Load factor fk × fd = ' + sig(fdNow(), 3);
+        var nu = nuNow();
+        $('nuOut').textContent = 'In running ν ' + sig(nu, 3) + NB + 'mm²/s' + (O ? ' · the bearing needs ν1 ' + sig(O.nu1, 3) + NB + 'mm²/s at ' + rpm(S.n) + ', so κ = ' + sig(O.kappa, 3) : '');
+        if (O) { var c = E.CLEAN[S.clean]; $('ecHint').textContent = 'eC ' + (O.dm < 100 ? c[1] : c[2]) + ' for a mean diameter ' + (O.dm < 100 ? 'under' : 'of') + ' 100 mm'; }
+    }
+    function tables(c) {
+        var row = function (x) { return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>'; };
+        var adv = function (x) { return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Within</span>' : '<span class="text-body-secondary">Outside</span>') + '</td></tr>'; };
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + c.L.map(row).join('') + '<tr class="sm-group"><th colspan="4">Advice</th></tr>' + c.ad.map(adv).join('') + '</tbody>';
+        var b = O.b, f = O.f, rows = [], h = O.ds.hdr || [];
+        function hd(t) { rows.push({ head: t }); }
+        function rw(a, v, n) { rows.push([a, v, n || '']); }
+        hd('The bearing');
+        rw('Designation', b.name.replace(/\s*\*$/, '') + (O.pair ? ', two side by side' : ''), O.ds.n);
+        rw('Bore, outside diameter and ' + (h[2] === 'H' || h[2] === 'H1' ? 'height' : 'width'), lenTxt(b.d) + ', ' + lenTxt(b.D) + ', ' + lenTxt(b.B), 'Mean diameter ' + lenTxt(O.dm));
+        rw('Basic dynamic and static load ratings, C and C0', frc(b.C) + ', ' + frc(b.C0), '');
+        rw('Fatigue load limit, Pu', frc(O.Pu), O.puEst ? 'Not in the catalogue. Taken from C0' : 'From the catalogue');
+        if (b.nr || b.nmax) { rw(h[6] === 'nO' ? 'Limiting speeds with oil and with grease' : 'Reference and limiting speeds', (b.nr ? rpm(b.nr) : '–') + ', ' + (b.nmax ? rpm(b.nmax) : '–'), ''); }
+        if (b.m) { rw('Mass', mass(b.m), ''); }
+        var raw = E.rows(S.cat, S.id)[input().row], kl = kL();
+        if (O.ds.sn && O.ds.sn.length && raw) {
+            var dims = O.ds.sn.map(function (n, i) { var v = raw[O.ds.si[i] - 1]; return n && typeof v === 'number' ? n + ' ' + lenTxt(v * kl) : null; }).filter(Boolean);
+            if (dims.length) { rw('Mounting and other sizes', dims.join(', '), 'r: largest corner radius. da, Da: shoulder diameters'); }
+        }
+        hd('Loads');
+        rw('Load factor for extra dynamic loads', sig(fdNow(), 3), S.fx === 'none' ? 'None' : S.fx === 'gear' ? 'Gears and machine' : S.fx === 'belt' ? FB[S.fb][0] : 'Your own');
+        rw('Radial and axial load', frc(O.Fr) + ', ' + frc(O.Fa), 'Fa ÷ Fr ' + (O.Fr > 0 ? sig(O.Fa / O.Fr, 3) : '–') + ' against e ' + sig(f.e, 3));
+        rw('Factors X and Y', sig(f.X, 3) + ', ' + sig(f.Y, 3), 'P = X Fr + Y Fa');
+        rw('Equivalent dynamic load, P', frc(O.P), 'P ÷ C ' + sig(O.P / b.C * 100, 3) + ' %');
+        rw('Factors X0 and Y0, and the equivalent static load P0', sig(f.X0, 3) + ', ' + sig(f.Y0, 3) + '. ' + frc(O.P0), 's0 = C0 ÷ P0 = ' + sig(O.s0, 3));
+        if (O.minKind) { rw(minName(O.minKind), frc(O.Fmin), 'The bearing must carry at least this'); }
+        if (O.showFamax) { rw('Largest axial load', frc(f.Famax), ''); }
+        hd('Life');
+        rw('Basic rating life, L10', sig(O.L10, 4) + ' million turns', '(C ÷ P)^' + (O.p === 3 ? '3' : '10/3'));
+        rw('In hours, L10h', hrs(O.L10h), 'At ' + rpm(S.n));
+        rw('Viscosity in running and needed, ν and ν1', sig(nuNow(), 3) + ', ' + sig(O.nu1, 3) + NB + 'mm²/s', 'κ = ' + sig(O.kappa, 3));
+        rw('Contamination factor eC, and eC Pu ÷ P', sig(input().ec, 2) + ', ' + sig(input().ec * O.Pu / O.P, 3), E.CLEAN[S.clean][0]);
+        rw('Life factors a1 and aISO', O.a1 + ', ' + sig(O.aiso, 3), 'aISO limited to 0.1 to 50');
+        rw('Modified rating life, Lnmh', hrs(O.Lnmh), S.rel + ' % reliability');
+        hd('Friction');
+        rw('Friction coefficient, torque and power', sig(O.ty.mu, 2) + ', ' + mom(O.Mf) + ', ' + watt(O.Pf), 'M = ½ μ P d');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function varyingOut() {
+        if (!S.vr) { return; }
+        var I = input(), v = E.varying(I, S.parts.map(function (p) { return { Fr: p[0], Fa: p[1], n: p[2], t: p[3] }; }));
+        if (!v) { $('varOut').textContent = 'Give each part a speed and a share of the time.'; return; }
+        var tsum = S.parts.reduce(function (s, p) { return s + p[3]; }, 0);
+        $('varOut').textContent = 'Mean equivalent load ' + frc(v.Pm) + ' at a mean speed of ' + rpm(v.nm) + ': basic rating life ' + hrs(v.L10h) + (v.L10h >= S.Lreq ? ', enough' : ', less than the ' + hrs(S.Lreq) + ' needed')
+            + ' · each part: ' + v.parts.map(function (q, i) { return (i + 1) + ') P ' + frc(q.P); }).join(', ') + (Math.abs(tsum - 100) > 0.5 ? ' · the shares add up to ' + num(tsum, 1) + ' %, taken in proportion' : '');
+    }
+    function pairOut() {
+        if (!(pairable() && S.pr)) { $('pairTable').innerHTML = ''; return null; }
+        var I = input(), rowB = findRow(S.nameB === null ? S.name : S.nameB, lastD), p = E.pair(I, { FrA: S.FrA, FrB: S.FrB, Ka: S.Ka, idB: S.id, rowB: rowB });
+        var hdr = '<thead><tr><th></th><th>Bearing A</th><th>Bearing B</th></tr></thead>';
+        function tr(n, a, b) { return '<tr><th scope="row">' + esc(n) + '</th><td class="calc-num">' + esc(a) + '</td><td class="calc-num">' + esc(b) + '</td></tr>'; }
+        $('pairTable').innerHTML = hdr + '<tbody>' + tr('Size', p.A.b.name.replace(/\s*\*$/, ''), p.B.b.name.replace(/\s*\*$/, ''))
+            + tr('Radial load', frc(S.FrA * I.fd), frc(S.FrB * I.fd)) + tr('Axial force from its own radial load', frc(p.SA), frc(p.SB))
+            + tr('Axial load it carries', frc(p.FaA), frc(p.FaB)) + tr('Equivalent load, P', frc(p.A.P), frc(p.B.P))
+            + tr('Basic rating life, L10h', hrs(p.A.L10h), hrs(p.B.L10h)) + tr('Modified rating life', hrs(p.A.Lnmh), hrs(p.B.Lnmh)) + tr('Static safety factor, s0', sig(p.A.s0, 3), sig(p.B.s0, 3)) + '</tbody>';
+        return p;
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="' + (x[2] ? 'sm-sw ' : 'sm-ln ') + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function capH(v) { return Math.min(v, S.Lreq > 0 ? S.Lreq * 4 : v); }
+    function figures() {
+        var box = $('secFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, b = O.b;
+        $('secFig').innerHTML = DR.section({ W: Math.min(Wf, 480), H: 290, tn: O.ty.n, dn: O.ds.n, d: b.d, D: b.D, B: b.B, sealed: O.ds.sealed,
+            t: { d: 'Ø' + lenTxt(b.d), D: 'Ø' + lenTxt(b.D), B: lenTxt(b.B) } })
+            + legend([['rb-sw-ring', 'Rings or washers', true], ['rb-sw-roll', /ball/i.test(O.ty.n) ? 'Balls' : 'Rollers', true]])
+            + '';
+        var I = input(), n0 = S.n, na = Math.max(1, n0 * 0.2), nb = n0 * 3, l1 = [], l2 = [];
+        for (var k = 0; k <= 50; k++) { var n = na + (nb - na) * k / 50, o = E.solve(Object.assign({}, I, { n: n })); if (!o.err) { l1.push([n, capH(o.L10h)]); l2.push([n, capH(o.Lnmh)]); } }
+        $('lifeFig').innerHTML = CH.chart({ W: Math.min(Wf, 520), H: 270, series: [{ pts: l1, cls: 'pl-curve' }, { pts: l2, cls: 'rb-curve2' }], name: 'Life against the speed', unit: 'h', xName: 'Speed (rpm)', xmin: na, xmax: nb,
+            hline: S.Lreq > 0 ? { v: S.Lreq, label: 'Needed' } : null, dots: [[n0, capH(O.L10h), 'L10h ' + hrs(O.L10h)], [n0, capH(O.Lnmh), 'Modified ' + hrs(O.Lnmh)]] })
+            + legend([['rb-ln-1', 'Basic, L10h'], ['rb-ln-2', 'Modified, Lnmh']]) + '';
+    }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), list = [], k, I = input();
+        var thrust = O.ty.grp === 3 || O.ty.grp === 4, F0 = thrust ? S.Fa : S.Fr, l1 = [], l2 = [];
+        if (F0 > 0) {
+            var fa = F0 * 0.25, fb = F0 * 2.5;
+            for (k = 0; k <= 50; k++) { var F = fa + (fb - fa) * k / 50, o = E.solve(Object.assign({}, I, thrust ? { Fa: F, Fr: S.Fr * F / F0 } : { Fr: F, Fa: S.Fa * F / F0 })); if (!o.err) { l1.push([C.fromSI('force', F), capH(o.L10h)]); l2.push([C.fromSI('force', F), capH(o.Lnmh)]); } }
+            list.push([{ series: [{ pts: l1, cls: 'pl-curve' }, { pts: l2, cls: 'rb-curve2' }], name: 'Life against the load', unit: 'h', xName: (thrust ? 'Axial' : 'Radial') + ' load, the other in proportion (' + C.unit('force') + ')', xmin: C.fromSI('force', fa), xmax: C.fromSI('force', fb),
+                hline: S.Lreq > 0 ? { v: S.Lreq, label: 'Needed' } : null, dots: [[C.fromSI('force', F0), capH(O.L10h), hrs(O.L10h)], [C.fromSI('force', F0), capH(O.Lnmh), hrs(O.Lnmh)]] }, [['rb-ln-1', 'Basic, L10h'], ['rb-ln-2', 'Modified, Lnmh']]]);
+        }
+        var x = I.ec * O.Pu / O.P, ka = [];
+        for (k = 0; k <= 60; k++) { var kp = 0.1 + 3.9 * k / 60; ka.push([kp, E.aISO(O.kind, kp, x)]); }
+        list.push([{ series: [{ pts: ka, cls: 'pl-curve' }], name: 'Life factor aISO against the viscosity ratio', unit: '', xName: 'κ = ν ÷ ν1, with eC Pu ÷ P = ' + sig(x, 3), xmin: 0.1, xmax: 4,
+            dots: [[Math.min(4, Math.max(0.1, O.kappa)), O.aiso, 'This bearing: aISO ' + sig(O.aiso, 3)]] }, null]);
+        var dots = [], rows = E.rows(S.cat, S.id), d0 = S.d0 === null ? O.b.d * 0.4 : S.d0, d1 = S.d1 === null ? O.b.d * 2.5 : S.d1, dmin = Infinity, dmax = -Infinity, top = 0;
+        rows.forEach(function (b, i) {
+            var d = rowD(b); if (d < d0 - 1e-9 || d > d1 + 1e-9) { return; }
+            var o = E.solve(Object.assign({}, I, { row: i })); if (o.err) { return; }
+            var pass = o.checks.Lnm && o.checks.s0 && o.checks.n && o.checks.Fa && o.checks.Fr;
+            dots.push([C.fromSI('len', d), capH(o.Lnmh), String(b[0]) + ': ' + hrs(o.Lnmh), pass ? 'pl-dot rb-dot-ok' : 'pl-dot rb-dot-bad']); dmin = Math.min(dmin, d); dmax = Math.max(dmax, d); top = Math.max(top, capH(o.Lnmh));
+        });
+        if (dots.length > 1 && dmax > dmin) {
+            dots.push([C.fromSI('len', O.b.d), capH(O.Lnmh), 'This bearing: ' + hrs(O.Lnmh)]);
+            list.push([{ series: [{ pts: [[C.fromSI('len', dmin), 0], [C.fromSI('len', dmin), top]], cls: 'rb-none' }], name: 'Modified rating life of the sizes near this one', unit: 'h', xName: 'Bore (' + C.unit('len') + ')' + (S.d0 === null && S.d1 === null ? ', from 0.4 to 2.5 times this bore' : ''), xmin: C.fromSI('len', dmin), xmax: C.fromSI('len', dmax),
+                hline: S.Lreq > 0 ? { v: S.Lreq, label: 'Needed' } : null, dots: dots }, [['rb-sw-ok', 'Passes', true], ['rb-sw-bad', 'Fails', true]]]);
+        }
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x, i) {
+            var full = n2 === 2 && i === list.length - 1 && list.length % 2 === 1;
+            x[0].W = full ? Wb : W2; x[0].H = 250;
+            return '<figure class="mb-0"' + (full ? ' style="grid-column: 1 / -1"' : '') + '>' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + (/^(Life against|Modified)/.test(x[0].name) ? '' : '') + '</figure>';
+        }).join('');
+    }
+    function blank(msg) {
+        $('status').textContent = ready ? 'Check the inputs' : 'Loading'; $('status').className = 'badge ' + (ready ? 'text-bg-danger' : 'text-bg-secondary'); $('facts').innerHTML = ''; $('rbNote').textContent = msg;
+        ['checkTable', 'resTable', 'pairTable'].forEach(function (id) { $(id).innerHTML = ''; }); $('charts').innerHTML = ''; $('secFig').innerHTML = ''; $('lifeFig').innerHTML = '';
+        $('barPlace').textContent = 'Rolling bearing'; $('barValue').textContent = msg; $('calcBar').hidden = false;
+    }
+    function render() {
+        if (!ready) { return; }
+        O = null;
+        var I = input();
+        if (I.row < 0) { outputs(); blank('This design has no sizes listed.'); return; }
+        O = E.solve(I); O.pair = I.pair; O.ty = ty(); O.ds = ds();
+        outputs();
+        if (O.err) { var m = O.err; O = null; blank(m); return; }
+        var c = checkList();
+        plate(c); tables(c); varyingOut(); pairOut(); figures(); charts(); showRows();
+    }
+    /* load the catalogue, then show it */
+    function begin() {
+        ready = false; blank('Loading the ' + (S.cat === 'inch' ? 'inch bearings, ' + S.mk : E.CATS[S.cat].d.toLowerCase()) + '…');
+        var want = S.cat + ':' + S.mk;
+        function stale() { return want !== S.cat + ':' + S.mk; }   /* another catalogue was chosen while this one loaded */
+        E.load(S.cat, function (err) {
+            if (stale()) { return; }
+            if (err) { blank('The catalogue did not load. Check the connection and reload the page.'); return; }
+            var R0 = cat(), here = typesHere(); if (S.ty >= R0.types.length || here.indexOf(S.ty) < 0) { S.ty = here.length ? here[0] : 0; }
+            var ids = R0.types[S.ty].ids.filter(mine); if (ids.indexOf(S.id) < 0) { S.id = ids.length ? ids[0] : R0.types[S.ty].ids[0]; }
+            ready = true; fillCatalogue(); showRows(); C.save(KEY, S); render();
+        });
+    }
+    fillInputs();
+    begin();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (O) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

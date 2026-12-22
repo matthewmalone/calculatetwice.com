@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Screw Calculator – Calculate Twice</title>
+    <meta name="description" content="Trapezoidal, square, buttress, Acme and V-threads: raising and lowering torque, self-locking, efficiency, core strength, buckling and nut pressure.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/power-screw.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Power Screw Calculator – Calculate Twice">
+    <meta property="og:description" content="Trapezoidal, square, buttress, Acme and V-threads: raising and lowering torque, self-locking, efficiency, core strength, buckling and nut pressure.">
+    <meta property="og:url" content="https://www.calculatetwice.com/power-screw.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Power Screw Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Trapezoidal, square, buttress, Acme and V-threads: raising and lowering torque, self-locking, efficiency, core strength, buckling and nut pressure.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/power-screw.html#app", "name": "Power Screw", "url": "https://www.calculatetwice.com/power-screw.html", "description": "Trapezoidal, square, buttress, Acme and V-threads: raising and lowering torque, self-locking, efficiency, core strength, buckling and nut pressure.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Power Screw", "item": "https://www.calculatetwice.com/power-screw.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#power-screw">Power Screw</a>
+        <a href="#thread">Thread</a>
+        <a href="#load">Load and Speed</a>
+        <a href="#materials">Materials and Friction</a>
+        <a href="#screw">Screw</a>
+        <a href="#nut">Nut</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="power-screw">
+        <h1 class="mb-3">Power Screw</h1>
+        <p>Check a power screw that raises, lowers or moves a load, with a trapezoidal, square, buttress, Acme or V-thread turning in its nut. See the torque to raise and lower the load, self-locking, efficiency and power, the screw stress, buckling and critical speed, and the nut thread pressure, and find the smallest size that passes.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The power screw calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Power screw</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#thread" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="asmFig"></figure>
+                <figure class="mb-0" id="profFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="psNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="thread">
+        <h2 class="border-top pt-4 mt-5">Thread</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inType">Thread<span class="calc-hint">Trapezoidal and Acme threads are the usual choice. Square threads run most efficiently, buttress threads carry a heavy load one way</span></label>
+            <select class="form-select" id="inType"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inSize">Size<span class="calc-hint" id="sizeHint"></span></label>
+            <select class="form-select" id="inSize"></select>
+        </div>
+        <div class="calc-row d-print-none">
+            <span class="calc-label">Size automatically<span class="calc-hint">The smallest standard screw that passes every check</span></span>
+            <div><button type="button" class="btn btn-primary w-100" id="sizeBtn">Use the smallest screw that passes</button><div class="small text-body-secondary mt-1" id="sizeMsg" aria-live="polite"></div></div>
+        </div>
+        <div class="calc-row">
+            <label for="inNs">Number of starts<span class="calc-hint">The lead is the pitch times the starts. More starts move faster and run more efficiently, but may no longer hold the load</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inNs" min="1" step="1" inputmode="numeric"></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The thread</span>
+            <span class="small" id="geoOut"></span>
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load and Speed</h2>
+        <div class="calc-row">
+            <label for="inQ">Axial load, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="inQ" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="dirLabel">The load<span class="calc-hint">A screw in compression is checked for buckling</span></span>
+            <div class="btn-group" role="group" aria-labelledby="dirLabel">
+                <input type="radio" class="btn-check" name="dir" id="dirComp" autocomplete="off"><label class="btn btn-outline-secondary" for="dirComp">Compresses the screw</label>
+                <input type="radio" class="btn-check" name="dir" id="dirTens" autocomplete="off"><label class="btn btn-outline-secondary" for="dirTens">Pulls the screw</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="spLabel">Speed given as</span>
+            <div class="btn-group" role="group" aria-labelledby="spLabel">
+                <input type="radio" class="btn-check" name="sp" id="spV" autocomplete="off"><label class="btn btn-outline-secondary" for="spV">Travel speed</label>
+                <input type="radio" class="btn-check" name="sp" id="spN" autocomplete="off"><label class="btn btn-outline-secondary" for="spN">Screw speed</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub" id="vRow">
+            <label for="inV">Travel speed of the nut, v</label>
+            <div class="input-group"><input type="number" class="form-control" id="inV" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mms">mm/s</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="nRow">
+            <label for="inN">Speed of the screw, n</label>
+            <div class="input-group"><input type="number" class="form-control" id="inN" min="0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inDx">Travel of the nut<span class="calc-hint">For the number of turns and the time</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDx" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Speeds</span>
+            <span class="small" id="speedOut"></span>
+        </div>
+    </section>
+
+    <section id="materials">
+        <h2 class="border-top pt-4 mt-5">Materials and Friction</h2>
+        <div class="calc-row">
+            <label for="inMs">Screw material</label>
+            <select class="form-select" id="inMs"></select>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inE">Elastic modulus and yield strength</label>
+            <div class="cm-grid">
+                <div class="input-group"><input type="number" class="form-control" id="inE" min="0" step="any" inputmode="decimal" aria-label="Elastic modulus"><span class="input-group-text" data-unit="stress">MPa</span></div>
+                <div class="input-group"><input type="number" class="form-control" id="inSy" min="0" step="any" inputmode="decimal" aria-label="Yield strength"><span class="input-group-text" data-unit="stress">MPa</span></div>
+            </div>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inRho">Density</label>
+            <div class="input-group"><input type="number" class="form-control" id="inRho" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dens">kg/m³</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inMn">Nut material</label>
+            <select class="form-select" id="inMn"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inF">Friction coefficient in the thread, μ<span class="calc-hint" id="fHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inF" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label" id="colLabel">Thrust collar<span class="calc-hint">A plain thrust face or collar that carries the load adds its friction to the torque</span></span>
+            <div class="btn-group" role="group" aria-labelledby="colLabel">
+                <input type="radio" class="btn-check" name="col" id="colOff" autocomplete="off"><label class="btn btn-outline-secondary" for="colOff">None, or a rolling bearing</label>
+                <input type="radio" class="btn-check" name="col" id="colOn" autocomplete="off"><label class="btn btn-outline-secondary" for="colOn">Plain collar</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub" id="colRows">
+            <label for="inFj">Collar friction coefficient, μc, and mean diameter, dc</label>
+            <div class="cm-grid">
+                <input type="number" class="form-control" id="inFj" min="0" step="any" inputmode="decimal" aria-label="Collar friction coefficient">
+                <div class="input-group"><input type="number" class="form-control" id="inDj" min="0" step="any" inputmode="decimal" aria-label="Collar mean diameter"><span class="input-group-text" data-unit="len">mm</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="screw">
+        <h2 class="border-top pt-4 mt-5">Screw</h2>
+        <div class="calc-row">
+            <label for="inL">Length of the screw, L<span class="calc-hint">Between its supports, for buckling, critical speed and sag</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inL" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inMount">Mounting of the ends<span class="calc-hint">Clamped holds position and angle, hinged holds position only, guided holds the angle and slides sideways</span></label>
+            <select class="form-select" id="inMount"></select>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inK">Effective length factor, K<span class="calc-hint" id="kHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inK" min="0" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inM">Eccentricity ratio, m = e y ÷ r²<span class="calc-hint">How far off the axis the load may act, for the secant formula. 0.1 for a well-guided screw, 0.25 or more for a rough one</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inM" min="0" step="any" inputmode="decimal" list="eccList"><datalist id="eccList"></datalist></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSFs">Safety factors required, strength and buckling<span class="calc-hint" id="sfHint">Buckling: the usual value at the slenderness, 1.75 for short screws to 3.5 for long ones</span></label>
+            <div class="cm-grid">
+                <input type="number" class="form-control" id="inSFs" min="0" step="any" inputmode="decimal" aria-label="Strength safety factor required">
+                <input type="number" class="form-control" id="inSFb" min="0" step="any" inputmode="decimal" aria-label="Buckling safety factor required">
+            </div>
+        </div>
+    </section>
+
+    <section id="nut">
+        <h2 class="border-top pt-4 mt-5">Nut</h2>
+        <div class="calc-row">
+            <label for="inH">Height of the nut, h<span class="calc-hint" id="hHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inH" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inNz">Maximum number of threads that carry load<span class="calc-hint">The load gathers on the first threads. Past about 8 more threads add little</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inNz" min="1" step="any" inputmode="decimal"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inPD">Allowed mean pressure on the threads, pD<span class="calc-hint" id="pdHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inPD" min="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress">MPa</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSFp">Safety factor required on the pressure</label>
+            <div class="input-group"><input type="number" class="form-control" id="inSFp" min="0" step="any" inputmode="decimal"></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The lead L is the pitch times the starts, and the lead angle γ = atan(L ÷ (π d2)). The torque to raise the load is T = Q d2 ÷ 2 × (L cos α + π μ d2) ÷ (π d2 cos α − μ L), and to lower it T = Q d2 ÷ 2 × (π μ d2 − L cos α) ÷ (π d2 cos α + μ L), with α the angle of the flank that carries the load. A plain collar adds Q μc dc ÷ 2 to both.</li>
+            <li>The screw holds the load by itself while the torque to lower it stays above zero. The efficiency is Q L ÷ (2 π T), and the power to drive it Q v ÷ efficiency.</li>
+            <li>The core of the screw, of the root diameter d3, carries the axial stress 4 Q ÷ (π d3²) and the shear stress 16 T ÷ (π d3³), joined by the von Mises formula and compared with the yield strength.</li>
+            <li>A screw in compression is checked for buckling by the secant formula over its effective length K L, with the load a little off the axis. The critical stress is found exactly. The safety factor required rises from 1.75 for a short screw to 3.5 for a long one.</li>
+            <li>As a shaft, the screw's weight on its pitch diameter and its stiffness on the root diameter, raised by 0.4 + 0.6 d ÷ d3 for the threads, give its sag and its first critical speed from the exact natural frequency of a beam with these ends. Keep the speed below 80 % of it.</li>
+            <li>The nut threads carry the mean pressure 4 Q ÷ (π (d² − D1²) z) over the z threads that carry load. The allowed pressure for the pair of materials falls as the threads rub faster, by the rubbing speed π d2 n at the pitch diameter.</li>
+            <li>The smallest size that passes is the first in the series, from small to large, that passes every check with the same starts, nut and loads.</li>
+            <li>The formulas are for a screw turning in a plain nut, with one friction value for the thread. Real friction varies with lubrication, wear and the first start, so allow for a wide range when you size the drive, and rely on self-locking only with margin. The nut pressure check guards against wear only roughly.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Thread sizes from ISO 2904 and DIN 103 for metric trapezoidal threads, IS 4694 for metric square threads, DIN 513 for metric buttress threads, ISO 68-1 and ISO 261 for metric V-threads, ASME B1.5 for Acme threads, ASME B1.9 for buttress threads and ASME B1.1 for unified threads, and the usual inch square thread sizes.</li>
+            <li>Friction and allowed thread pressure for pairs of screw and nut materials from the usual machine design handbooks, with typical material values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Sizes are in mm, forces in N, torques in N m and stresses in MPa. Imperial values are turned into these units first.</p>
+<h3 class="h6 mt-4">Thread</h3>
+<dl class="eq-list">
+<dt>Diameters</dt><dd><span class="eq"><span class="eq-one"><var>d</var><sub>2</sub> = <var>d</var> − 0.5<var>P</var></span><span class="eq-one"><var>d</var><sub>3</sub> = <var>d</var> − <var>P</var> − 2<var>a</var><sub>c</sub></span><span class="eq-one"><var>D</var><sub>1</sub> = <var>d</var> − <var>P</var></span><span class="eq-one"><var>D</var><sub>4</sub> = <var>d</var> + 2<var>a</var><sub>c</sub></span></span><span class="eq-note">Metric trapezoidal. The other series by their own standards, the inch ones in inches.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Major diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Pitch</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>3</sub></span></th><td>Root diameter of the screw</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>c</sub></span></th><td>Crest clearance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>1</sub></span></th><td>Minor diameter of the nut</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>4</sub></span></th><td>Major diameter of the nut</td><td>mm</td></tr></tbody></table></dd>
+<dt>Lead and lead angle</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>h</sub> = <var>n</var><sub>s</sub> <var>P</var></span><span class="eq-one"><span class="eq-fn">tan</span> <var>γ</var> = <span class="eq-fr"><span><var>P</var><sub>h</sub></span><span>π <var>d</var><sub>2</sub></span></span></span><span class="eq-one"><span class="eq-fn">tan</span> <var>φ</var> = <var>f</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>s</sub></span></th><td>Starts</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Pitch</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Lead angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Friction angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Torque and Efficiency</h3>
+<dl class="eq-list">
+<dt>Raising the load</dt><dd><span class="eq"><var>T</var><sub>r</sub> = <span class="eq-fr"><span><var>Q</var> <var>d</var><sub>2</sub></span><span>2000</span></span><span class="eq-fr"><span><var>P</var><sub>h</sub> <span class="eq-fn">cos</span> <var>α</var> + π <var>f</var> <var>d</var><sub>2</sub></span><span>π <var>d</var><sub>2</sub> <span class="eq-fn">cos</span> <var>α</var> − <var>f</var> <var>P</var><sub>h</sub></span></span></span><span class="eq-note"><span class="eq"><var>α</var></span> the flank angle on the loaded side</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Torque to raise</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Flank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr></tbody></table></dd>
+<dt>Lowering the load</dt><dd><span class="eq"><var>T</var><sub>l</sub> = <span class="eq-fr"><span><var>Q</var> <var>d</var><sub>2</sub></span><span>2000</span></span><span class="eq-fr"><span>π <var>f</var> <var>d</var><sub>2</sub> − <var>P</var><sub>h</sub> <span class="eq-fn">cos</span> <var>α</var></span><span>π <var>d</var><sub>2</sub> <span class="eq-fn">cos</span> <var>α</var> + <var>f</var> <var>P</var><sub>h</sub></span></span></span><span class="eq-note">Self-locking when it is 0 or more</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>l</sub></span></th><td>Torque to lower</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Flank angle</td><td>°</td></tr></tbody></table></dd>
+<dt>Collar</dt><dd><span class="eq"><var>T</var><sub>c</sub> = <span class="eq-fr"><span><var>Q</var> <var>f</var><sub>c</sub> <var>d</var><sub>c</sub></span><span>2000</span></span></span><span class="eq-note">Added to both</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>c</sub></span></th><td>Collar torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>c</sub></span></th><td>Friction coefficient of the collar</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>c</sub></span></th><td>Mean collar diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Efficiency</dt><dd><span class="eq"><span class="eq-one"><var>η</var> = <span class="eq-fr"><span><var>Q</var> <var>P</var><sub>h</sub></span><span>2000π <var>T</var><sub>r</sub></span></span></span><span class="eq-one"><var>η</var><sub>th</sub> = <span class="eq-fr"><span><span class="eq-fn">tan</span> <var>γ</var>(<span class="eq-fn">cos</span> <var>α</var> − <var>f</var> <span class="eq-fn">tan</span> <var>γ</var>)</span><span><span class="eq-fn">cos</span> <var>α</var> <span class="eq-fn">tan</span> <var>γ</var> + <var>f</var></span></span></span></span><span class="eq-note">With the collar, and of the thread alone</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Torque to raise</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>th</sub></span></th><td>Efficiency of the thread alone</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Lead angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Flank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr></tbody></table></dd>
+<dt>Speed, power and time</dt><dd><span class="eq"><span class="eq-one"><var>v</var> = <span class="eq-fr"><span><var>n</var> <var>P</var><sub>h</sub></span><span>60</span></span></span><span class="eq-one"><var>P</var> = <span class="eq-fr"><span><var>Q</var> <var>v</var></span><span>10<sup>6</sup> <var>η</var></span></span></span><span class="eq-one"><var>t</var> = <span class="eq-fr"><span><var>s</var></span><span><var>v</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed of the nut</td><td>mm/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Screw speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Power</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time for the travel</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Travel</td><td>mm</td></tr></tbody></table></dd>
+<dt>Rubbing speed</dt><dd><span class="eq"><var>v</var><sub>s</sub> = <span class="eq-fr"><span>π <var>d</var><sub>2</sub> <var>n</var></span><span>60000 <span class="eq-fn">cos</span> <var>γ</var></span></span></span><span class="eq-note">In the thread</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>s</sub></span></th><td>Rubbing speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Screw speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Lead angle</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Strength of the Core</h3>
+<dl class="eq-list">
+<dt>Section</dt><dd><span class="eq"><span class="eq-one"><var>A</var> = <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>3</sub></span></span><span>4</span></span></span><span class="eq-one"><var>I</var> = <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>4</sup><sub>3</sub></span></span><span>64</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Core area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>3</sub></span></th><td>Root diameter of the screw</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of the core</td><td>mm⁴</td></tr></tbody></table></dd>
+<dt>Stresses</dt><dd><span class="eq"><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span>16000<var>T</var><sub>r</sub></span><span>π <var>d</var><span class="eq-ss"><sup>3</sup><sub>3</sub></span></span></span></span><span class="eq-one"><var>σ</var> = <span class="eq-fr"><span><var>Q</var></span><span><var>A</var></span></span></span><span class="eq-one"><var>σ</var><sub>red</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>σ</var><sup>2</sup> + 3<var>τ</var><sup>2</sup></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Torque to raise</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>3</sub></span></th><td>Root diameter of the screw</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Axial stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Core area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>red</sub></span></th><td>Equivalent stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety</dt><dd><span class="eq"><var>S</var><sub>s</sub> = <span class="eq-fr"><span><var>S</var><sub>y</sub></span><span><var>σ</var><sub>red</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>s</sub></span></th><td>Safety in strength</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>red</sub></span></th><td>Equivalent stress</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Buckling</h3>
+<dl class="eq-list">
+<dt>Slenderness</dt><dd><span class="eq"><span class="eq-one"><var>r</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>I</var></span><span><var>A</var></span></span></span></span></span><span class="eq-one"><var>L</var><sub>e</sub> = <var>K</var> <var>L</var></span><span class="eq-one"><var>λ</var> = <span class="eq-fr"><span><var>L</var><sub>e</sub></span><span><var>r</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of gyration</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of the core</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Core area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>e</sub></span></th><td>Effective length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Effective length factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the screw</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Slenderness</td><td>–</td></tr></tbody></table></dd>
+<dt>Secant formula</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>cr</sub><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + <var>m</var> <span class="eq-fn">sec</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>λ</var></span><span>2</span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>σ</var><sub>cr</sub></span><span><var>E</var></span></span></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> = <var>S</var><sub>y</sub></span><span class="eq-one"><var>S</var><sub>b</sub> = <span class="eq-fr"><span><var>σ</var><sub>cr</sub><var>A</var></span><span><var>Q</var></span></span></span></span><span class="eq-note"><span class="eq"><var>m</var></span> the eccentricity ratio, as on the Column Buckling page</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>cr</sub></span></th><td>Critical stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Eccentricity ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Slenderness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>b</sub></span></th><td>Safety in buckling</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Core area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr></tbody></table></dd>
+<dt>Safety wanted</dt><dd><span class="eq"><var>S</var><sub>b,req</sub> = 1.75<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + <span class="eq-fr"><span><var>λ</var> − <var>λ</var><sub>s</sub></span><span><var>λ</var><sub>c</sub> − <var>λ</var><sub>s</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">1.75 when short, 3.5 when long, unless given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>b,req</sub></span></th><td>Safety wanted in buckling</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Slenderness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>s</sub></span></th><td>Slenderness below which the screw is short</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>c</sub></span></th><td>Slenderness above which the screw is long</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Speed and Sag</h3>
+<dl class="eq-list">
+<dt>Stiffness of a threaded bar</dt><dd><span class="eq"><var>I</var><sub>e</sub> = <var>I</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>0.4 + 0.6<span class="eq-fr"><span><var>d</var></span><span><var>d</var><sub>3</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var><sub>e</sub></span></th><td>Second moment with the threads</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of the core</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Major diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>3</sub></span></th><td>Root diameter of the screw</td><td>mm</td></tr></tbody></table></dd>
+<dt>Critical speed</dt><dd><span class="eq"><var>n</var><sub>cr</sub> = <span class="eq-fr"><span>30</span><span>π</span></span><span class="eq-fr"><span><var>λ</var><span class="eq-ss"><sup>2</sup><sub>n</sub></span></span><span><var>L</var><sup>2</sup></span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>E</var> <var>I</var><sub>e</sub></span><span><var>ρ</var> <var>A</var><sub>2</sub></span></span></span></span></span><span class="eq-note"><span class="eq"><var>λ</var><sub>n</sub></span> by the mounting, <span class="eq"><var>A</var><sub>2</sub> = π <var>d</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span>/4</span>, sizes in m. At most 0.8<span class="eq"><var>n</var><sub>cr</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>cr</sub></span></th><td>Critical speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>n</sub></span></th><td>Frequency factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the screw</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>e</sub></span></th><td>Second moment with the threads</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Area at the pitch diameter</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Sag under its own weight</dt><dd><span class="eq"><span class="eq-one"><var>y</var> = <var>c</var><span class="eq-fr"><span><var>q</var> <var>L</var><sup>4</sup></span><span><var>E</var> <var>I</var><sub>e</sub></span></span></span><span class="eq-one"><var>q</var> = <span class="eq-fr"><span><var>m</var> <var>g</var></span><span><var>L</var></span></span></span></span><span class="eq-note"><span class="eq"><var>c</var></span> by the mounting, from 1/384 to 5/24, <span class="eq"><var>m</var></span> the mass of the screw on its pitch diameter</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Sag</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Sag factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Weight per length</td><td>N/m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the screw</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>e</sub></span></th><td>Second moment with the threads</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the screw</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Standard gravity</td><td>m/s²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Nut</h3>
+<dl class="eq-list">
+<dt>Threads in the nut</dt><dd><span class="eq"><var>z</var> = <span class="eq-fr"><span><var>h</var></span><span><var>P</var></span></span></span><span class="eq-note">At most the number that carry</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Threads in the nut</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Height of the nut</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Pitch</td><td>mm</td></tr></tbody></table></dd>
+<dt>Pressure on the threads</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span>4<var>Q</var></span><span>π(<var>d</var><sup>2</sup> − <var>D</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span>)<var>z</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure on the threads</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Major diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>1</sub></span></th><td>Minor diameter of the nut</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Threads in the nut</td><td>–</td></tr></tbody></table></dd>
+<dt>Allowed pressure</dt><dd><span class="eq"><var>p</var><sub>D</sub> = <var>c</var><sub>v</sub><span class="eq-fr"><span><var>p</var><sub>lo</sub> + <var>p</var><sub>hi</sub></span><span>2</span></span></span><span class="eq-note">For the pair of materials, <span class="eq"><var>c</var><sub>v</sub></span> falling with the rubbing speed, unless given</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>D</sub></span></th><td>Allowed pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>v</sub></span></th><td>Speed factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>lo</sub></span></th><td>Lower allowed pressure of the pair</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>hi</sub></span></th><td>Upper allowed pressure of the pair</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety and pv</dt><dd><span class="eq"><span class="eq-one"><var>S</var><sub>p</sub> = <span class="eq-fr"><span><var>p</var><sub>D</sub></span><span><var>p</var></span></span></span><span class="eq-one"><var>pv</var> = <var>p</var> <var>v</var><sub>s</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>p</sub></span></th><td>Safety in pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>D</sub></span></th><td>Allowed pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure on the threads</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>pv</var></span></th><td>Pressure times speed</td><td>MPa m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>s</sub></span></th><td>Rubbing speed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Pitch diameter for the pressure</dt><dd><span class="eq"><var>d</var><sub>2</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>S</var><sub>p,req</sub><var>Q</var></span><span>π <var>p</var><sub>D</sub></span></span></span></span></span><span class="eq-note">With the nut twice as high as <span class="eq"><var>d</var><sub>2</sub></span> and the thread half the pitch deep</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>p,req</sub></span></th><td>Safety wanted in pressure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>D</sub></span></th><td>Allowed pressure</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same screw, nut and load. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="ball-screw.html">Ball Screw</a><span class="text-body-secondary">For a stiff, efficient and precise drive.</span></li>
+            <li><a href="column-buckling.html">Column Buckling</a><span class="text-body-secondary">Every buckling method for a strut of any section.</span></li>
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">Preload and tightening torque of a fastening thread.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#power-screw" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="buckling-engine.js?v=88a6b61527"></script>
+<script src="powerscrew.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Power Screw. The calculation is in powerscrew.js (mm, N, MPa) with the secant formula from buckling-engine.js,
+   the drawings in the same file, the charts in ballistics-draw.js; this script reads the settings, shows the results
+   in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.PSCREW, BK = window.BUCKLING, DR = window.PSDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !BK || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.powerscrew.v1', NB = ' ';
+    var DEF = { u: 'si', type: 0, size: 23, ns: 1, Q: 10000, comp: true, sp: 'v', v: 4, n: 80, dx: 250, ms: 3, mn: 7, rho: 7850, E: 206000, Sy: 320, own: false,
+        f: null, col: false, fj: 0.1, dj: null, L: 1000, mount: 1, K: null, m: 0.1, SFs: 2, SFb: null, h: null, nz: 8, pD: null, SFp: 1.25 };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function opt(x, lo, hi) { return fin(x) && x >= lo && x <= hi ? x : null; }
+    var SIZES = E.TYPES.map(function (t, i) { return E.sizes(i); });
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si';
+        s.type = inR(s.type, 0, E.TYPES.length - 1, 0) | 0; s.size = inR(s.size, 0, SIZES[s.type].length - 1, 0) | 0; s.ns = inR(s.ns, 1, 12, 1) | 0;
+        s.Q = inR(s.Q, 1e-6, 1e10, 10000); s.comp = s.comp !== false; s.sp = s.sp === 'n' ? 'n' : 'v'; s.v = inR(s.v, 1e-6, 1e7, 4); s.n = inR(s.n, 1e-6, 1e6, 80); s.dx = inR(s.dx, 0, 1e7, 250);
+        s.ms = inR(s.ms, 0, E.MATS.length - 1, 3) | 0; s.mn = inR(s.mn, 0, E.MATS.length - 1, 7) | 0; s.own = s.own === true;
+        var m = E.MATS[s.ms];
+        s.rho = s.own ? inR(s.rho, 1, 1e5, m[1]) : m[1]; s.E = s.own ? inR(s.E, 1, 1e7, m[2]) : m[2]; s.Sy = s.own ? inR(s.Sy, 0.01, 1e5, m[4]) : m[4];
+        s.f = opt(s.f, 0, 1); s.col = s.col === true; s.fj = inR(s.fj, 0, 1, 0.1); s.dj = opt(s.dj, 0.01, 1e5);
+        s.L = inR(s.L, 0.01, 1e7, 1000); s.mount = inR(s.mount, 0, E.MOUNTS.length - 1, 1) | 0; s.K = opt(s.K, 0.05, 10); s.m = inR(s.m, 0, 10, 0.1);
+        s.SFs = inR(s.SFs, 0.1, 100, 2); s.SFb = opt(s.SFb, 0.1, 100); s.h = opt(s.h, 0.01, 1e5); s.nz = inR(s.nz, 1, 100, 8); s.pD = opt(s.pD, 0.001, 1e4); s.SFp = inR(s.SFp, 0.1, 100, 1.25);
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function echo(kind, v) { return nzn(C.fromSI(kind, v), imp() ? 4 : 2) + NB + C.unit(kind); }
+    function lenTxt(v) { var x = C.fromSI('len', v), a = Math.abs(x); return nzn(x, imp() ? (a < 1 ? 4 : 3) : (a < 10 ? 3 : a < 1000 ? 2 : 0)) + NB + C.unit('len'); }
+    function lenBare(v) { var x = C.fromSI('len', v), a = Math.abs(x); return trim(x, imp() ? 4 : (a < 10 ? 3 : 2)); }
+    function stTxt(v) { return C.show('stress', v, imp() ? 2 : 1); }
+    function sfTxt(x) { return fin(x) ? num(x, x < 10 ? 2 : 1) : '–'; }
+    function rpm(v) { return fin(v) ? nzn(v, v < 10 ? 2 : v < 100 ? 1 : 0) + NB + 'rpm' : '–'; }
+    function tq(v) { return show('moment', v, 4); }
+    function pct(x) { return num(x * 100, 1) + NB + '%'; }
+    function matLabel(m) { return m[0] + ', Rm ' + C.show('stress', m[3], imp() ? 1 : 0) + ', yield ' + C.show('stress', m[4], imp() ? 1 : 0); }
+
+    /* ── Inputs ── */
+    var queued = false, R = null, G = null, PR = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind, nullable) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (t === '' && nullable) { this.classList.remove('is-invalid'); set(null); changed(); return; }
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind) { var el = $(id); if (document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(kind ? C.fromSI(kind, v) : v, d); }
+    function fillSizes() {
+        var list = SIZES[S.type], opt = function (i) { var z = list[i]; return '<option value="' + i + '">' + esc(z.name + (z.prio > 1 ? '  (second choice)' : '') + ' · d2 ' + lenTxt(z.d2)) + '</option>'; };
+        if (list.length > 60) {                                    /* a long list is grouped by the nominal diameter */
+            var inch = /″/.test(list[0].name), edges = inch ? [19.06, 38.11, 76.21, 152.41, 1e9] : [20.01, 40.01, 80.01, 160.01, 1e9], bins = edges.map(function () { return []; });
+            list.forEach(function (z, i) { for (var k = 0; k < edges.length; k++) { if (z.d < edges[k]) { bins[k].push(i); return; } } });
+            var dTxt = function (d) { return inch ? num(d / 25.4, 3) : num(d, 0); };
+            $('inSize').innerHTML = bins.filter(function (b) { return b.length; }).map(function (b) {
+                var ds = b.map(function (i) { return list[i].d; }), lo = Math.min.apply(null, ds), hi = Math.max.apply(null, ds);
+                return '<optgroup label="Diameter ' + dTxt(lo) + (hi > lo ? ' to ' + dTxt(hi) : '') + (inch ? ' in' : ' mm') + '">' + b.map(opt).join('') + '</optgroup>';
+            }).join('');
+        } else { $('inSize').innerHTML = list.map(function (z, i) { return opt(i); }).join(''); }
+        $('inSize').value = String(S.size);
+    }
+    function fillMat() {
+        var m = E.MATS.map(function (x, i) { return '<option value="' + i + '">' + esc(matLabel(x)) + '</option>'; }).join('');
+        $('inMs').innerHTML = m; $('inMn').innerHTML = m; $('inMs').value = String(S.ms); $('inMn').value = String(S.mn);
+        setVal('inRho', S.rho, imp() ? 2 : 0, 'dens'); setVal('inE', S.E, imp() ? 1 : 0, 'stress'); setVal('inSy', S.Sy, imp() ? 3 : 1, 'stress');
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('inType').innerHTML = E.TYPES.map(function (t, i) { return '<option value="' + i + '">' + esc(t.name + (t.std ? ', ' + t.std : '')) + '</option>'; }).join('');
+        $('inType').value = String(S.type); fillSizes();
+        setVal('inNs', S.ns, 0);
+        setVal('inQ', S.Q, imp() ? 1 : 0, 'force'); $('dirComp').checked = S.comp; $('dirTens').checked = !S.comp;
+        $('spV').checked = S.sp === 'v'; $('spN').checked = S.sp === 'n'; $('vRow').hidden = S.sp !== 'v'; $('nRow').hidden = S.sp !== 'n';
+        setVal('inV', S.v, imp() ? 4 : 2, 'mms'); setVal('inN', S.n, 2); setVal('inDx', S.dx, imp() ? 3 : 1, 'len');
+        fillMat();
+        setVal('inF', S.f, 3); $('colOff').checked = !S.col; $('colOn').checked = S.col; $('colRows').hidden = !S.col; setVal('inFj', S.fj, 3); setVal('inDj', S.dj, imp() ? 3 : 1, 'len');
+        setVal('inL', S.L, imp() ? 3 : 1, 'len');
+        $('inMount').innerHTML = E.MOUNTS.map(function (m, i) { return '<option value="' + i + '">' + esc(m[0].replace(' - ', ' – ').replace('Free end', 'free') + ', K ' + m[2] + ' for design') + '</option>'; }).join('');
+        $('inMount').value = String(S.mount); setVal('inK', S.K, 3);
+        $('eccList').innerHTML = E.ECC.map(function (v) { return '<option value="' + v + '">'; }).join(''); setVal('inM', S.m, 4);
+        setVal('inSFs', S.SFs, 2); setVal('inSFb', S.SFb, 2);
+        setVal('inH', S.h, imp() ? 3 : 1, 'len'); setVal('inNz', S.nz, 2); setVal('inPD', S.pD, imp() ? 3 : 2, 'stress'); setVal('inSFp', S.SFp, 2);
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['dirComp', 'dirTens'], function (id) { S.comp = id === 'dirComp'; });
+    radio(['spV', 'spN'], function (id) {
+        if (R) { if (id === 'spN') { S.n = +R.n.toPrecision(5); } else { S.v = +R.v.toPrecision(5); } }
+        S.sp = id === 'spN' ? 'n' : 'v'; $('vRow').hidden = S.sp !== 'v'; $('nRow').hidden = S.sp !== 'n'; setVal('inV', S.v, imp() ? 4 : 2, 'mms'); setVal('inN', S.n, 2);
+    });
+    radio(['colOff', 'colOn'], function (id) { S.col = id === 'colOn'; $('colRows').hidden = !S.col; });
+    $('inType').addEventListener('change', function () {
+        /* keep a size of about the same pitch diameter */
+        var d2 = G ? G.d2 : 25; S.type = +this.value; var list = SIZES[S.type], best = 0;
+        list.forEach(function (z, i) { if (Math.abs(z.d2 - d2) < Math.abs(list[best].d2 - d2)) { best = i; } });
+        S.size = best; fillSizes(); $('sizeMsg').textContent = ''; changed();
+    });
+    $('inSize').addEventListener('change', function () { S.size = +this.value; $('sizeMsg').textContent = ''; changed(); });
+    bindNum($('inNs'), 1, 12, function (v) { S.ns = Math.round(v); });
+    bindNum($('inQ'), 1e-6, 1e10, function (v) { S.Q = v; }, 'force');
+    bindNum($('inV'), 1e-6, 1e7, function (v) { S.v = v; }, 'mms');
+    bindNum($('inN'), 1e-6, 1e6, function (v) { S.n = v; });
+    bindNum($('inDx'), 0, 1e7, function (v) { S.dx = v; }, 'len');
+    $('inMs').addEventListener('change', function () { S.ms = +this.value; S.own = false; var m = E.MATS[S.ms]; S.rho = m[1]; S.E = m[2]; S.Sy = m[4]; fillMat(); changed(); });
+    $('inMn').addEventListener('change', function () { S.mn = +this.value; changed(); });
+    bindNum($('inRho'), 1, 1e5, function (v) { S.rho = v; S.own = true; }, 'dens');
+    bindNum($('inE'), 1, 1e7, function (v) { S.E = v; S.own = true; }, 'stress');
+    bindNum($('inSy'), 0.01, 1e5, function (v) { S.Sy = v; S.own = true; }, 'stress');
+    bindNum($('inF'), 0, 1, function (v) { S.f = v; }, null, true);
+    bindNum($('inFj'), 0, 1, function (v) { S.fj = v; });
+    bindNum($('inDj'), 0.01, 1e5, function (v) { S.dj = v; }, 'len', true);
+    bindNum($('inL'), 0.01, 1e7, function (v) { S.L = v; }, 'len');
+    $('inMount').addEventListener('change', function () { S.mount = +this.value; changed(); });
+    bindNum($('inK'), 0.05, 10, function (v) { S.K = v; }, null, true);
+    bindNum($('inM'), 0, 10, function (v) { S.m = v; });
+    bindNum($('inSFs'), 0.1, 100, function (v) { S.SFs = v; });
+    bindNum($('inSFb'), 0.1, 100, function (v) { S.SFb = v; }, null, true);
+    bindNum($('inH'), 0.01, 1e5, function (v) { S.h = v; }, 'len', true);
+    bindNum($('inNz'), 1, 100, function (v) { S.nz = v; });
+    bindNum($('inPD'), 0.001, 1e4, function (v) { S.pD = v; }, 'stress', true);
+    bindNum($('inSFp'), 0.1, 100, function (v) { S.SFp = v; });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#power-screw'; }
+    C.shareButtons(shareLink);
+
+    /* ── The calculation ── */
+    function inputs(g) {
+        var pr = E.pair(S.ms, S.mn), mt = E.MOUNTS[S.mount];
+        return { g: g, ns: S.ns, Q: S.Q, comp: S.comp, speed: S.sp === 'n' ? { n: S.n } : { v: S.v }, f: S.f === null ? pr.f : S.f,
+            collar: S.col ? { fj: S.fj, dj: S.dj === null ? g.d + 2 * g.P : S.dj } : null, L: S.L, rho: S.rho, E: S.E, Sy: S.Sy, mount: S.mount, K: S.K === null ? mt[2] : S.K,
+            m: S.m, h: S.h, nz: S.nz, nzmax: S.nz, pD: S.pD, pair: pr, SFs: S.SFs, SFb: S.SFb, SFp: S.SFp, dx: S.dx, BK: BK };
+    }
+    function passes(o) { var c = o.checks; return c.lock && c.strength && c.buckling && c.pressure && c.speed; }
+    $('sizeBtn').addEventListener('click', function () {
+        var list = SIZES[S.type], hit = -1;
+        for (var i = 0; i < list.length; i++) { var o = E.solve(inputs(list[i])); if (passes(o)) { hit = i; break; } }
+        if (hit >= 0) { S.size = hit; $('sizeMsg').textContent = 'The smallest that passes: ' + list[hit].name + '.'; }
+        else { $('sizeMsg').textContent = 'No size of this thread passes. The checks show why for the largest.'; S.size = list.length - 1; }
+        fillSizes(); changed();
+    });
+
+    /* ── Results ── */
+    function checkList() {
+        var c = R.checks, L = [];
+        L.push({ n: 'Holds the load by itself', v: 'Lowering torque ' + tq(R.Tdn), l: 'Above zero', ok: c.lock });
+        L.push({ n: 'Strength of the screw core', v: sfTxt(R.SFs), l: 'At least ' + nzn(S.SFs, 2), ok: c.strength });
+        if (S.comp) { L.push({ n: 'Buckling, by the secant formula', v: sfTxt(R.SFb), l: 'At least ' + nzn(R.SFbReq, 2) + (S.SFb === null ? ' at a slenderness of ' + num(R.SR, 1) : ''), ok: c.buckling }); }
+        L.push({ n: 'Pressure on the nut threads', v: sfTxt(R.SFp), l: 'At least ' + nzn(S.SFp, 2), ok: c.pressure });
+        L.push({ n: 'Speed, against the critical speed', v: rpm(R.n), l: 'At most 80 %, ' + rpm(0.8 * R.ncr), ok: c.speed });
+        return L;
+    }
+    function plate(list) {
+        var bad = list.filter(function (x) { return !x.ok; }).length, ok = !bad;
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        $('placeName').textContent = G.name + (S.ns > 1 ? ', ' + S.ns + ' starts' : '');
+        $('placeSub').textContent = E.MATS[S.ms][0].toLowerCase() + ' in a ' + E.MATS[S.mn][0].toLowerCase().replace(/ \(.*\)/, '') + ' nut · Q ' + show('force', S.Q, 4) + ' · L ' + lenTxt(S.L);
+        var F = [
+            ['Torque to raise', tq(R.Tup), R.Tc > 0 ? 'Collar ' + tq(R.Tc) : 'Lead angle ' + num(R.gamma, 2) + '°', null],
+            ['Torque to lower', tq(R.Tdn), R.selfLock ? 'Holds the load by itself' : 'Runs back under the load', R.selfLock],
+            ['Efficiency', pct(R.eta), 'Power ' + C.show('pow', R.P, 3) + ' at ' + rpm(R.n), null],
+            ['Strength safety factor', sfTxt(R.SFs), 'von Mises stress ' + stTxt(R.sred), R.checks.strength],
+            S.comp ? ['Buckling safety factor', sfTxt(R.SFb), 'Wanted ' + nzn(R.SFbReq, 2) + '. Qcr ' + show('force', R.Qcr, 4), R.checks.buckling] : ['Buckling', 'In tension', 'No buckling', null],
+            ['Thread pressure safety factor', sfTxt(R.SFp), 'p ' + stTxt(R.p) + ' against ' + stTxt(R.pD), R.checks.pressure]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1].replace(/·/g, '·⁠')) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var fails = list.filter(function (x) { return !x.ok; }).map(function (x) { return x.n.toLowerCase(); });
+        $('psNote').textContent = (ok ? 'The screw passes every check. ' : 'The screw fails on ' + fails.join(', ') + '. ')
+            + 'It takes ' + tq(R.Tup) + ' to raise the load at ' + pct(R.eta) + ' efficiency, and ' + (R.selfLock ? 'it holds the load by itself.' : 'the load would turn it back, so it needs a brake.');
+        $('barPlace').textContent = G.name;
+        $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · ' + tq(R.Tup) + ' · ' + pct(R.eta) + ' · safety factor ' + sfTxt(R.SFs) + (S.comp ? ', buckling ' + sfTxt(R.SFb) : '') + ', pressure ' + sfTxt(R.SFp);
+        $('calcBar').hidden = false;
+    }
+    function outputs() {
+        $('geoOut').textContent = 'd ' + lenTxt(G.d) + ' · d2 ' + lenTxt(G.d2) + ' · d3 ' + lenTxt(G.d3) + ' · D1 ' + lenTxt(G.D1) + ' · P ' + lenTxt(G.P) + ' · lead ' + lenTxt(R.lead) + ' · lead angle ' + num(R.gamma, 2) + '°';
+        $('sizeHint').textContent = 'For the thread pressure the pitch diameter should be at least ' + lenTxt(R.d2prop);
+        $('speedOut').textContent = (S.sp === 'v' ? 'Screw ' + rpm(R.n) : 'Nut ' + (nzn(C.fromSI('mms', R.v), imp() ? 3 : 2) + NB + C.unit('mms'))) + ' · rubbing speed in the thread ' + num(R.vs, 3) + ' m/s · ' + num(R.turns, 1) + ' turns in ' + sig(R.time, 3) + ' s';
+        $('inF').placeholder = 'Auto ' + PR.f; $('fHint').textContent = 'Usual for these materials ' + PR.fRange.replace(' - ', ' to ');
+        $('inDj').placeholder = 'Auto ' + lenBare(G.d + 2 * G.P);
+        $('inK').placeholder = 'Auto ' + E.MOUNTS[S.mount][2]; $('kHint').textContent = 'The design value. ' + E.MOUNTS[S.mount][1] + ' in theory';
+        $('inSFb').placeholder = 'Auto ' + nzn(R.SFbAuto, 2);
+        $('inH').placeholder = 'Auto ' + lenBare(S.nz * G.P); $('hHint').textContent = nzn(S.nz, 2) + ' threads';
+        $('inPD').placeholder = 'Auto ' + trim(C.fromSI('stress', R.pDauto), imp() ? 3 : 2);
+        $('pdHint').textContent = 'For these materials at ' + C.show('vel', R.vs, imp() ? 2 : 3) + ', in the range ' + stTxt(R.pDlo) + ' to ' + stTxt(R.pDhi);
+    }
+    function tables(list) {
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + list.map(function (x) {
+            return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') + '</tbody>';
+        var rows = [], ty = E.TYPES[S.type];
+        function hd(t) { rows.push({ head: t }); }
+        function row(a, b, n) { rows.push([a, b, n || '']); }
+        hd('Thread');
+        row('Size', G.name, ty.name + (ty.std ? ', ' + ty.std : ''));
+        row('Outside and pitch diameter, d and d2', lenTxt(G.d) + ', ' + lenTxt(G.d2), 'Root of the screw d3 ' + lenTxt(G.d3));
+        row('Nut: crest and root diameter, D1 and D4', lenTxt(G.D1) + ', ' + lenTxt(G.D4), '');
+        row('Pitch and lead', lenTxt(G.P) + ', ' + lenTxt(R.lead), S.ns + (S.ns > 1 ? ' starts' : ' start'));
+        row('Lead angle, γ', num(R.gamma, 3) + '°', 'Friction angle ' + num(R.phi, 3) + '°. Flanks ' + G.a1 + '° and ' + G.a2 + '°');
+        hd('Torque and power');
+        row('Torque to raise the load', tq(R.Tup), R.Tc > 0 ? 'Thread ' + tq(R.Tth) + ', collar ' + tq(R.Tc) : 'Thread only');
+        row('Torque to lower the load', tq(R.Tdn), R.selfLock ? 'Above zero: it holds the load by itself' : 'Below zero: the load turns it back');
+        row('Efficiency', pct(R.eta), R.Tc > 0 ? 'Of the thread alone ' + pct(R.etaTh) : 'At most ' + pct(E.efficiency(45 - R.phi / 2, G.a1, inputs(G).f)) + ' near a lead angle of ' + num(45 - R.phi / 2, 0) + '°');
+        row('Power to drive it', C.show('pow', R.P, 3), 'Q v ÷ efficiency');
+        row('Speed of the screw and of the nut', rpm(R.n) + ', ' + (nzn(C.fromSI('mms', R.v), imp() ? 3 : 2) + NB + C.unit('mms')), 'Rubbing speed in the thread ' + num(R.vs, 3) + ' m/s');
+        row('Turns and time for the travel', nzn(R.turns, 2) + ', ' + nzn(R.time, R.time < 100 ? 2 : 0) + NB + 's', 'Over ' + lenTxt(S.dx));
+        hd('Strength of the core');
+        row('Axial stress, σ', stTxt(R.sigma), '4 Q ÷ (π d3²)');
+        row('Shear stress from the torque, τ', stTxt(R.tau), '16 T ÷ (π d3³)');
+        row('von Mises stress', stTxt(R.sred), 'Yield ' + echo('stress', S.Sy) + '. Safety factor ' + sfTxt(R.SFs));
+        hd('Buckling');
+        row('Root area and second moment, A and I', C.show('area', R.A, imp() ? 4 : 1) + ', ' + sig(C.fromSI('cm4', R.Iy / 1e4), 4) + NB + C.unit('cm4'), 'Radius of gyration ' + lenTxt(R.r));
+        row('Effective length and slenderness', lenTxt(R.Leff) + ', ' + num(R.SR, 1), 'K ' + nzn(inputs(G).K, 3) + '. Short below ' + num(R.SRcs, 1) + ', long above ' + num(R.SRc, 1));
+        row('Eccentricity, e', lenTxt(R.e), 'm ' + nzn(S.m, 4) + ' × r² ÷ y');
+        if (S.comp) {
+            row('Critical stress and force, secant', stTxt(R.scr) + ', ' + show('force', R.Qcr, 4), 'Euler force ' + show('force', R.euler, 4));
+            row('Edge stress under the load', fin(R.sEdge) ? stTxt(R.sEdge) : 'Buckled', 'With the eccentricity');
+        } else { row('Buckling', '–', 'The load pulls the screw'); }
+        hd('The screw as a shaft');
+        row('Mass of the screw', C.show('mass', R.mass, 2), 'On its pitch diameter');
+        row('Sag under its own weight', lenTxt(R.sag), 'Lying level, between these ends');
+        row('First critical speed', rpm(R.ncr), 'Run at most 80 %, ' + rpm(0.8 * R.ncr));
+        hd('Nut');
+        row('Height and threads', lenTxt(R.h) + ', ' + nzn(R.nz, 2), nzn(R.nzUsed, 2) + ' carry the load');
+        row('Mean pressure on the threads, p', stTxt(R.p), 'Allowed ' + stTxt(R.pD) + (S.pD === null ? ' at ' + num(R.vs, 3) + ' m/s' : '') + '. Safety factor ' + sfTxt(R.SFp));
+        row('Pressure times rubbing speed, p v', num(R.pv, 3) + NB + 'MPa·m/s', 'A measure of wear and heat');
+        row('Pitch diameter for the pressure', 'At least ' + lenTxt(R.d2prop), 'With a nut twice as high as d2');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    function figures() {
+        var box = $('asmFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        $('asmFig').innerHTML = DR.assembly({ W: Math.min(Wf, 560), H: 290, g: G, lead: R.lead, h: R.h, comp: S.comp, t: { d: 'd ' + lenTxt(G.d), h: 'h ' + lenTxt(R.h), Q: 'Q ' + show('force', S.Q, 3), T: 'T ' + tq(R.Tup), L: 'Screw length L ' + lenTxt(S.L) + ' between supports, travel ' + lenTxt(S.dx) } })
+            + '';
+        $('profFig').innerHTML = DR.profile({ W: Math.min(Wf, 560), H: 290, g: G, t: { d: 'd ' + lenTxt(G.d), d2: 'd2 ' + lenTxt(G.d2), d3: 'd3 ' + lenTxt(G.d3), D1: 'D1 ' + lenTxt(G.D1), D4: 'D4 ' + lenTxt(G.D4), P: 'P ' + lenTxt(G.P), a1: G.a1 ? G.a1 + '°' : '', a2: G.a2 ? G.a2 + '°' : '' } })
+            + '';
+    }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), I = inputs(G), f = I.f, list = [];
+        /* efficiency against the lead angle */
+        var fs = [f, f / 2, Math.min(2 * f, 0.5)], cls = ['pl-curve', 'bl-curveB', 'bk-sec'], ser = fs.map(function (ff, k) {
+            var pts = []; for (var a = 0.25; a <= 45; a += 0.25) { pts.push([a, E.efficiency(a, G.a1, ff) * 100]); } return { pts: pts, cls: cls[k] };
+        });
+        list.push([{ series: [ser[1], ser[2], ser[0]], name: 'Efficiency of the thread', unit: '%', xName: 'Lead angle (°)', xmin: 0, xmax: 45, dots: [[R.gamma, R.etaTh * 100, 'This screw: ' + num(R.gamma, 2) + '°, ' + pct(R.etaTh)]] },
+            [['', 'μ ' + nzn(f, 3)], ['bl-ln-b', 'μ ' + nzn(fs[1], 3)], ['bk-ln-sec', 'μ ' + nzn(fs[2], 3)]]]);
+        /* torque to raise and to lower against the friction */
+        var fmax = Math.max(0.3, 2 * f), up = [], dn = [];
+        for (var k = 0; k <= 60; k++) {
+            var ff = fmax * k / 60, t = E.torques(S.Q, G.d2, R.lead, G.a1, ff);
+            up.push([ff, C.fromSI('moment', t.up + R.Tc)]); dn.push([ff, C.fromSI('moment', t.down + R.Tc)]);
+        }
+        list.push([{ series: [{ pts: dn, cls: 'bk-sec' }, { pts: up, cls: 'pl-curve' }], name: 'Torque against the friction', unit: C.unit('moment'), xName: 'Friction coefficient in the thread, μ', xmin: 0, xmax: fmax,
+            dots: [[f, C.fromSI('moment', R.Tup), 'To raise ' + tq(R.Tup)], [f, C.fromSI('moment', R.Tdn), 'To lower ' + tq(R.Tdn)]] }, [['', 'To raise'], ['bk-ln-sec', 'To lower. Above zero it holds by itself']]]);
+        /* buckling force and critical speed against the length */
+        var L0 = S.L * 0.25, L1 = S.L * 2, Ln = S.L * 0.5, qc = [], eu = [], nc = [];
+        for (k = 0; k <= 80; k++) {
+            var Lx = L0 + (L1 - L0) * k / 80, o = E.solve(Object.assign({}, I, { L: Lx, comp: true }));
+            qc.push([C.fromSI('len', Lx), C.fromSI('force', o.Qcr)]); eu.push([C.fromSI('len', Lx), C.fromSI('force', Math.min(o.euler, S.Sy * o.A))]); if (Lx >= Ln - 1e-9) { nc.push([C.fromSI('len', Lx), o.ncr]); }
+        }
+        var lu = C.unit('len');
+        if (S.comp) {
+            list.push([{ series: [{ pts: eu, cls: 'bl-curveB' }, { pts: qc, cls: 'pl-curve' }], name: 'Critical buckling force', unit: C.unit('force'), xName: 'Length of the screw (' + lu + ')', xmin: C.fromSI('len', L0), xmax: C.fromSI('len', L1),
+                hline: { v: C.fromSI('force', S.Q * R.SFbReq), label: 'Q × ' + nzn(R.SFbReq, 2) }, dots: [[C.fromSI('len', S.L), C.fromSI('force', R.Qcr), 'This screw: ' + show('force', R.Qcr, 4)]] }, [['', 'Secant formula'], ['bl-ln-b', 'Euler, up to the yield']]]);
+        }
+        list.push([{ series: [{ pts: nc, cls: 'pl-curve' }], name: 'First critical speed', unit: 'rpm', xName: 'Length of the screw (' + lu + ')', xmin: C.fromSI('len', Ln), xmax: C.fromSI('len', L1),
+            hline: { v: R.n / 0.8, label: 'Speed ÷ 0.8' }, dots: [[C.fromSI('len', S.L), R.ncr, 'This screw: ' + rpm(R.ncr)]] }, null]);
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (x, i) {
+            var full = n2 === 2 && i === list.length - 1 && list.length % 2 === 1;
+            x[0].W = full ? Wb : W2; x[0].H = 240;
+            return '<figure class="mb-0"' + (full ? ' style="grid-column: 1 / -1"' : '') + '>' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + '</figure>';
+        }).join('');
+    }
+    function blank(msg) {
+        $('status').textContent = 'Check the inputs'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('psNote').textContent = msg;
+        ['checkTable', 'resTable'].forEach(function (id) { $(id).innerHTML = ''; }); $('charts').innerHTML = ''; $('asmFig').innerHTML = ''; $('profFig').innerHTML = '';
+        $('barPlace').textContent = 'Power screw'; $('barValue').textContent = 'Check the inputs'; $('calcBar').hidden = false;
+    }
+    function render() {
+        G = SIZES[S.type][S.size]; PR = E.pair(S.ms, S.mn);
+        var I = inputs(G);
+        if (I.f * R0(G) >= 1) { R = null; blank('The friction is too high for this thread: the screw would lock solid. Lower the friction or pick a steeper lead.'); return; }
+        R = E.solve(I);
+        if (!fin(R.Tup) || R.Tup <= 0) { R = null; blank('These values give no result. Check the load and the friction.'); return; }
+        var list = checkList();
+        outputs(); plate(list); tables(list); figures(); charts();
+    }
+    /* f L ÷ (π d2 cos α) at 1 or above means no torque can raise the load */
+    function R0(g) { return S.ns * g.P / (Math.PI * g.d2 * Math.cos(g.a1 * Math.PI / 180)); }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shell Head Calculator – Calculate Twice</title>
+    <meta name="description" content="Discontinuity stresses at spherical and flat heads on cylinders, spheres and cones: joint shear and moment, membrane and bending stress.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/shell-head.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Shell Head Calculator – Calculate Twice">
+    <meta property="og:description" content="Discontinuity stresses at spherical and flat heads on cylinders, spheres and cones: joint shear and moment, membrane and bending stress.">
+    <meta property="og:url" content="https://www.calculatetwice.com/shell-head.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Shell Head Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Discontinuity stresses at spherical and flat heads on cylinders, spheres and cones: joint shear and moment, membrane and bending stress.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/shell-head.html#app", "name": "Shell Head", "url": "https://www.calculatetwice.com/shell-head.html", "description": "Discontinuity stresses at spherical and flat heads on cylinders, spheres and cones: joint shear and moment, membrane and bending stress.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Shell Head", "item": "https://www.calculatetwice.com/shell-head.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#shell-head">Shell Head</a>
+        <a href="#joint">Head and Pressure</a>
+        <a href="#first">First Part</a>
+        <a href="#second">Head</a>
+        <a href="#material">Materials</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#charts-sec">Charts</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="shell-head">
+        <h1 class="mb-3">Shell Head</h1>
+        <p>A cylinder closed by a spherical head, or a cylinder, sphere or cone closed by a flat plate, where a shear force and moment at the joint make head and shell fit under pressure and add bending stresses. See the joint forces, the stresses at both faces of shell and head, and the safety factor against yield.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The shell calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Shell joint</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#joint" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs mb-3">
+                <figure class="mb-0" id="view3d"></figure>
+                <figure class="mb-0" id="viewTop"></figure>
+            </div>
+            <div class="bm-figs">
+                <figure class="mb-0" id="jFig"></figure>
+                <figure class="mb-0" id="vmFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="jNote" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Head and Pressure</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inJ">Head<span class="calc-hint">The shell is drawn below the joint, the head above it</span></label>
+            <select class="form-select" id="inJ"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inQ">Pressure, q<span class="calc-hint">Inside the shell and the head. Below zero for external pressure</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inQ" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press">MPa</span></div>
+        </div>
+        <div id="ringRows">
+            <div class="calc-row">
+                <label for="inRing">Ring load, per length of circumference<span class="calc-hint">A load all round, pushing in, far enough from the ends to have died out before them</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inRing" step="any" inputmode="decimal"><span class="input-group-text" data-unit="fline">N/mm</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="first">
+        <h2 class="border-top pt-4 mt-5" id="aHead">First Part</h2>
+        <div id="aRows"></div>
+        <div class="calc-row" id="axRow">
+            <span class="calc-label" id="axLabel">Axial load on it<span class="calc-hint">The pull of the pressure on a closed end, or a load of your own</span></span>
+            <div class="btn-group" role="group" aria-labelledby="axLabel">
+                <input type="radio" class="btn-check" name="ax" id="axAuto" autocomplete="off"><label class="btn btn-outline-secondary" for="axAuto">From the pressure</label>
+                <input type="radio" class="btn-check" name="ax" id="axOwn" autocomplete="off"><label class="btn btn-outline-secondary" for="axOwn">Your own</label>
+            </div>
+        </div>
+        <div class="calc-row wd-sub" id="axOwnRow">
+            <label for="inF">Axial load in all, F<span class="calc-hint">Pulling on the edge, along the axis</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inF" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force">N</span></div>
+        </div>
+        <div id="edgeRows">
+            <div class="calc-row">
+                <label for="inV0">Edge shear, V0, per length of edge<span class="calc-hint">Radial, at the edge</span></label>
+                <div class="input-group"><input type="number" class="form-control" id="inV0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="fline">N/mm</span></div>
+            </div>
+            <div class="calc-row">
+                <label for="inM0">Edge moment, M0, per length of edge</label>
+                <div class="input-group"><input type="number" class="form-control" id="inM0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mline">N·m/m</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="second">
+        <h2 class="border-top pt-4 mt-5" id="bHead">Second Part</h2>
+        <div id="bRows"></div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Materials</h2>
+        <div class="calc-row">
+            <label for="inMat">Material</label>
+            <select class="form-select" id="inMat"></select>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inE">Elastic modulus and Poisson's ratio</label>
+            <div class="cm-grid">
+                <div class="input-group"><input type="number" class="form-control" id="inE" min="0" step="any" inputmode="decimal" aria-label="Elastic modulus"><span class="input-group-text" data-unit="stress">MPa</span></div>
+                <input type="number" class="form-control" id="inNu" min="0" step="any" inputmode="decimal" aria-label="Poisson's ratio">
+            </div>
+        </div>
+        <div class="calc-row wd-sub">
+            <label for="inSy">Yield strength</label>
+            <div class="cm-grid">
+                <div class="input-group"><input type="number" class="form-control" id="inSy" min="0" step="any" inputmode="decimal" aria-label="Yield strength"><span class="input-group-text" data-unit="stress">MPa</span></div>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inSF">Safety factor required against yield<span class="calc-hint">On the largest von Mises stress at either face, membrane and bending together</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inSF" min="0" step="any" inputmode="decimal"></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="checkTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table sm-key" id="resTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="charts-sec">
+        <h2 class="border-top pt-4 mt-5">Charts</h2>
+        <div class="bl-pairs" id="charts"></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Each part on its own carries the pressure by membrane stresses and grows by its own amount. At the joint they must move out alike and turn alike, so a shear force V0 and a moment M0 per length of the joint act there, equal and opposite on the two parts. The two conditions give V0 and M0.</li>
+
+            <li>A long cylinder loaded at its edge bends as a beam on an elastic foundation: the bending dies out as e^(−λx) cos λx, with λ = (3 (1 − ν²) ÷ (R² t²))^¼, within about 3 ÷ λ of the joint. Spherical and conical shells follow the approximate solutions for edge loads in Roark's Formulas for Stress and Strain. A flat plate is held at its rim by the shell.</li>
+            <li>A head whose meridian meets the joint at an angle, a shallow sphere or a cone, takes an extra edge shear so that its meridional membrane force and the shell's axial force balance.</li>
+            <li>The stresses at each face are the membrane stress plus or minus the bending stress 6 M ÷ t². The safety factor compares the yield strength with the largest von Mises stress at either face. Around a joint codes often allow more for these local bending stresses than for membrane stress.</li>
+            <li>The results hold for thin parts, of radius at least ten times the thickness, and for parts long enough that the bending dies out before their far end.</li>
+            <li>The results hold away from openings, supports and nozzles, which raise the stresses near them. A pressure vessel must also meet the design code in force where it is used.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The formulas for long cylinders, spherical and conical shells loaded at an edge, and circular plates, in Roark's Formulas for Stress and Strain and Timoshenko's Theory of Plates and Shells.</li>
+            <li>Typical values for common steels, cast irons, aluminium alloys and bronzes.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. The formulas are those of Roark&#x27;s Formulas for Stress and Strain. Lengths are in mm and stresses in MPa, and imperial values are turned into these units first. A positive change of radius is outwards.</p>
+<h3 class="h6 mt-4">Cylinder</h3>
+<dl class="eq-list">
+<dt>Constants</dt><dd><span class="eq"><span class="eq-one"><var>λ</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3(1 − <var>ν</var><sup>2</sup>)</span><span><var>R</var><sup>2</sup> <var>t</var><sup>2</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/4</sup></span></span><span class="eq-one"><var>D</var> = <span class="eq-fr"><span><var>E</var> <var>t</var><sup>3</sup></span><span>12(1 − <var>ν</var><sup>2</sup>)</span></span></span></span><span class="eq-note">The bending dies away within about <span class="eq">6/<var>λ</var></span> of the edge</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Decay factor of a cylinder</td><td>1/mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bending stiffness of the wall</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Pressure</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = <span class="eq-fr"><span><var>q</var> <var>R</var><sup>2</sup></span><span><var>E</var> <var>t</var></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>q</var> <var>R</var></span><span><var>t</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Axial load</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = −<span class="eq-fr"><span><var>p</var> <var>ν</var> <var>R</var></span><span><var>E</var> <var>t</var></span></span></span><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>p</var></span><span><var>t</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Axial load per length of circumference</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Edge shear</dt><dd><span class="eq"><span class="eq-one"><var>V</var> = −<var>V</var><sub>0</sub> <span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup>(<span class="eq-fn">cos</span> <var>λ</var><var>x</var> − <span class="eq-fn">sin</span> <var>λ</var><var>x</var>)</span><span class="eq-one"><var>M</var><sub>1</sub> = −<span class="eq-fr"><span><var>V</var><sub>0</sub></span><span><var>λ</var></span></span><span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup> <span class="eq-fn">sin</span> <var>λ</var><var>x</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>0</sub></span></th><td>Edge shear per length of edge</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Decay factor of a cylinder</td><td>1/mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the edge, along the axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr></tbody></table></dd>
+<dt>Edge shear, slope and radius</dt><dd><span class="eq"><span class="eq-one"><var>ψ</var> = −<span class="eq-fr"><span><var>V</var><sub>0</sub></span><span>2<var>D</var> <var>λ</var><sup>2</sup></span></span><span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup>(<span class="eq-fn">cos</span> <var>λ</var><var>x</var> + <span class="eq-fn">sin</span> <var>λ</var><var>x</var>)</span><span class="eq-one">Δ<var>R</var> = −<span class="eq-fr"><span><var>V</var><sub>0</sub></span><span>2<var>D</var> <var>λ</var><sup>3</sup></span></span><span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup> <span class="eq-fn">cos</span> <var>λ</var><var>x</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>0</sub></span></th><td>Edge shear per length of edge</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bending stiffness of the wall</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Decay factor of a cylinder</td><td>1/mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the edge, along the axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Edge moment</dt><dd><span class="eq"><span class="eq-one"><var>V</var> = −2<var>M</var><sub>0</sub> <var>λ</var> <span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup> <span class="eq-fn">sin</span> <var>λ</var><var>x</var></span><span class="eq-one"><var>M</var><sub>1</sub> = <var>M</var><sub>0</sub> <span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup>(<span class="eq-fn">cos</span> <var>λ</var><var>x</var> + <span class="eq-fn">sin</span> <var>λ</var><var>x</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>0</sub></span></th><td>Edge moment per length of edge</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Decay factor of a cylinder</td><td>1/mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the edge, along the axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr></tbody></table></dd>
+<dt>Edge moment, slope and radius</dt><dd><span class="eq"><span class="eq-one"><var>ψ</var> = <span class="eq-fr"><span><var>M</var><sub>0</sub></span><span><var>D</var> <var>λ</var></span></span><span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup> <span class="eq-fn">cos</span> <var>λ</var><var>x</var></span><span class="eq-one">Δ<var>R</var> = −<span class="eq-fr"><span><var>M</var><sub>0</sub></span><span>2<var>D</var> <var>λ</var><sup>2</sup></span></span><span class="eq-fn">e</span><sup>−<var>λ</var><var>x</var></sup>(<span class="eq-fn">sin</span> <var>λ</var><var>x</var> − <span class="eq-fn">cos</span> <var>λ</var><var>x</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>0</sub></span></th><td>Edge moment per length of edge</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bending stiffness of the wall</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Decay factor of a cylinder</td><td>1/mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the edge, along the axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>From the edge loads</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>E</var> Δ<var>R</var></span><span><var>R</var></span></span></span><span class="eq-one"><var>M</var><sub>2</sub> = <var>ν</var> <var>M</var><sub>1</sub></span><span class="eq-one"><var>σ</var><sub>1</sub>′ = −<span class="eq-fr"><span>6<var>M</var><sub>1</sub></span><span><var>t</var><sup>2</sup></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub>′ = <var>ν</var> <var>σ</var><sub>1</sub>′</span><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span><var>V</var></span><span><var>t</var></span></span></span></span><span class="eq-note">Bending stresses on the outer face</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub>′</span></th><td>Meridional bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub>′</span></th><td>Circumferential bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Sphere</h3>
+<dl class="eq-list">
+<dt>Constants</dt><dd><span class="eq"><span class="eq-one"><var>β</var> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>3(1 − <var>ν</var><sup>2</sup>)<span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>R</var><sub>2</sub></span><span><var>t</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/4</sup></span></span><span class="eq-one"><var>R</var> = <var>R</var><sub>2</sub> <span class="eq-fn">sin</span> <var>φ</var></span></span><span class="eq-note"><span class="eq"><var>ω</var></span> is the angle from the edge, and the point lies at <span class="eq"><var>φ</var> − <var>ω</var></span> from the axis</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angle from the edge</td><td>rad</td></tr></tbody></table></dd>
+<dt>Functions of the place</dt><dd><span class="eq"><span class="eq-one"><var>K</var><sub>1</sub> = 1 − <span class="eq-fr"><span>1 − 2<var>ν</var></span><span>2<var>β</var></span></span> <span class="eq-fn">cot</span>(<var>φ</var> − <var>ω</var>)</span><span class="eq-one"><var>K</var><sub>2</sub> = 1 − <span class="eq-fr"><span>1 + 2<var>ν</var></span><span>2<var>β</var></span></span> <span class="eq-fn">cot</span>(<var>φ</var> − <var>ω</var>)</span><span class="eq-one"><var>K</var><sub>3</sub> = <span class="eq-fr"><span><span class="eq-fn">e</span><sup>−<var>β</var><var>ω</var></sup></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fn">sin</span>(<var>φ</var> − <var>ω</var>)</span></span></span></span></span></span><span class="eq-note"><span class="eq"><var>K</var><sub>A</sub></span> is <span class="eq"><var>K</var><sub>1</sub></span> at the edge, <span class="eq"><var>ω</var></span> = 0</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>1</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angle from the edge</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>2</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>A</sub></span></th><td><span class="eq"><var>K</var><sub>1</sub></span> at the edge</td><td>–</td></tr></tbody></table></dd>
+<dt>Pressure</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = <span class="eq-fr"><span><var>q</var> <var>R</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span>(1 − <var>ν</var>)<span class="eq-fn">sin</span>(<var>φ</var> − <var>ω</var>)</span><span>2<var>E</var> <var>t</var></span></span></span><span class="eq-one"><var>σ</var><sub>1</sub> = <var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>q</var> <var>R</var><sub>2</sub></span><span>2<var>t</var></span></span></span></span><span class="eq-note">Plus the axial load <span class="eq"><var>P</var><sub>c</sub> = −π <var>q</var>(<var>R</var> − <var>t</var>/(2<span class="eq-fn">sin</span> <var>φ</var>))<sup>2</sup></span> that closes the end, as below</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angle from the edge</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Axial load that holds the pressure on a closed end</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr></tbody></table></dd>
+<dt>Axial load</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = −<span class="eq-fr"><span><var>P</var>(1 + <var>ν</var>)</span><span>2π <var>E</var> <var>t</var> <span class="eq-fn">sin</span>(<var>φ</var> − <var>ω</var>)</span></span></span><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>P</var></span><span>2π <var>R</var><sub>2</sub> <var>t</var> <span class="eq-fn">sin</span><sup>2</sup>(<var>φ</var> − <var>ω</var>)</span></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = −<var>σ</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Axial load in all</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angle from the edge</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>An edge load of size C and phase ζ</dt><dd><span class="eq"><span class="eq-one"><var>V</var> = −<var>C</var> <var>K</var><sub>3</sub> <span class="eq-fn">sin</span> <var>χ</var></span><span class="eq-one"><var>M</var><sub>1</sub> = <span class="eq-fr"><span><var>C</var> <var>R</var><sub>2</sub> <var>K</var><sub>3</sub></span><span>2<var>β</var></span></span>(<var>K</var><sub>1</sub> <span class="eq-fn">cos</span> <var>χ</var> + <span class="eq-fn">sin</span> <var>χ</var>)</span><span class="eq-one"><var>χ</var> = <var>β</var><var>ω</var> + <var>ζ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Size of an edge load</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>χ</var></span></th><td>Angle of an edge load at the point</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>1</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angle from the edge</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Phase of an edge load</td><td>rad</td></tr></tbody></table></dd>
+<dt>Its other moment and slope</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>2</sub> = <span class="eq-fr"><span><var>C</var> <var>R</var><sub>2</sub> <var>K</var><sub>3</sub></span><span>2<var>β</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>ν</var> <span class="eq-fn">sin</span> <var>χ</var> + <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>2 − <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>ν</var></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span>(<var>K</var><sub>1</sub> + <var>K</var><sub>2</sub>)<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><span class="eq-fn">cos</span> <var>χ</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>ψ</var> = <span class="eq-fr"><span>2<var>C</var> <var>β</var><sup>2</sup> <var>K</var><sub>3</sub></span><span><var>E</var> <var>t</var></span></span> <span class="eq-fn">cos</span> <var>χ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Size of an edge load</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>χ</var></span></th><td>Angle of an edge load at the point</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>1</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>2</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr></tbody></table></dd>
+<dt>Its radius and stresses</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = <span class="eq-fr"><span><var>C</var> <var>R</var><sub>2</sub> <var>β</var> <var>K</var><sub>3</sub> <span class="eq-fn">sin</span>(<var>φ</var> − <var>ω</var>)</span><span><var>E</var> <var>t</var></span></span>(<span class="eq-fn">cos</span> <var>χ</var> − <var>K</var><sub>2</sub> <span class="eq-fn">sin</span> <var>χ</var>)</span><span class="eq-one"><var>σ</var><sub>1</sub> = −<span class="eq-fr"><span><var>C</var> <var>K</var><sub>3</sub> <span class="eq-fn">cot</span>(<var>φ</var> − <var>ω</var>)</span><span><var>t</var></span></span> <span class="eq-fn">sin</span> <var>χ</var></span><span class="eq-one"><var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>C</var> <var>β</var> <var>K</var><sub>3</sub></span><span>2<var>t</var></span></span>(2<span class="eq-fn">cos</span> <var>χ</var> − (<var>K</var><sub>1</sub> + <var>K</var><sub>2</sub>)<span class="eq-fn">sin</span> <var>χ</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Size of an edge load</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>3</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angle from the edge</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>χ</var></span></th><td>Angle of an edge load at the point</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>2</sub></span></th><td>Function of the place</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>1</sub></span></th><td>Function of the place</td><td>–</td></tr></tbody></table></dd>
+<dt>Edge shear and edge moment</dt><dd><span class="eq"><span class="eq-one"><var>C</var><sub>V</sub> = −<var>V</var><sub>0</sub> <span class="eq-fn">sin</span><sup>1.5</sup> <var>φ</var> <span class="eq-fr"><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 + <var>K</var><span class="eq-ss"><sup>2</sup><sub>A</sub></span></span></span></span><span><var>K</var><sub>A</sub></span></span></span><span class="eq-one"><var>ζ</var><sub>V</sub> = <span class="eq-fn">atan</span>(−<var>K</var><sub>A</sub>)</span><span class="eq-one"><var>C</var><sub>M</sub> = <span class="eq-fr"><span>2<var>β</var> <var>M</var><sub>0</sub> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fn">sin</span> <var>φ</var></span></span></span><span><var>R</var><sub>2</sub> <var>K</var><sub>A</sub></span></span></span><span class="eq-one"><var>ζ</var><sub>M</sub> = 0</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>V</sub></span></th><td>Size from the edge shear</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>0</sub></span></th><td>Edge shear per length of edge</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>A</sub></span></th><td><span class="eq"><var>K</var><sub>1</sub></span> at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>V</sub></span></th><td>Phase from the edge shear</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>M</sub></span></th><td>Size from the edge moment</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>0</sub></span></th><td>Edge moment per length of edge</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>2</sub></span></th><td>Radius of the sphere</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var><sub>M</sub></span></th><td>Phase from the edge moment</td><td>rad</td></tr></tbody></table></dd>
+<dt>Bending stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub>′ = −<span class="eq-fr"><span>6<var>M</var><sub>1</sub></span><span><var>t</var><sup>2</sup></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub>′ = −<span class="eq-fr"><span>6<var>M</var><sub>2</sub></span><span><var>t</var><sup>2</sup></span></span></span><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span><var>V</var></span><span><var>t</var></span></span></span></span><span class="eq-note">On the outer face</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub>′</span></th><td>Meridional bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub>′</span></th><td>Circumferential bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Cone</h3>
+<dl class="eq-list">
+<dt>Radius and the parameter k</dt><dd><span class="eq"><span class="eq-one"><var>R</var> = <var>R</var><sub>A</sub> − <var>x</var> <span class="eq-fn">tan</span> <var>α</var></span><span class="eq-one"><var>k</var> = <span class="eq-fr"><span>2</span><span><span class="eq-fn">sin</span> <var>α</var></span></span><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>12(1 − <var>ν</var><sup>2</sup>)<var>R</var><sup>2</sup> <span class="eq-fn">cos</span><sup>2</sup> <var>α</var></span><span><var>t</var><sup>2</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/4</sup></span></span></span><span class="eq-note"><span class="eq"><var>k</var><sub>A</sub></span> at the edge, <span class="eq"><var>μ</var> = |<var>k</var><sub>A</sub> − <var>k</var>|/<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2</span></span></span> and <span class="eq"><var>β</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">12(1 − <var>ν</var><sup>2</sup>)</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>A</sub></span></th><td>Mean radius of the cone at its edge</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the edge, along the axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Half angle of the cone</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Parameter of the cone at the point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Parameter of the cone at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Distance from the edge in the cone&#x27;s terms</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Edge functions of a long cone</dt><dd><span class="eq"><span class="eq-one"><var>L</var> = 1 − <span class="eq-fr"><span>1.326</span><span><var>k</var></span></span> − <span class="eq-fr"><span>0.218</span><span><var>k</var><sup>3</sup></span></span> − <span class="eq-fr"><span>0.317</span><span><var>k</var><sup>4</sup></span></span></span><span class="eq-one"><var>M</var> = <span class="eq-fr"><span>1.326</span><span><var>k</var></span></span> − <span class="eq-fr"><span>0.82</span><span><var>k</var><sup>2</sup></span></span> − <span class="eq-fr"><span>0.218</span><span><var>k</var><sup>3</sup></span></span></span></span><span class="eq-note">Each at <span class="eq"><var>k</var><sub>A</sub></span> (with A) and at <span class="eq"><var>k</var></span> (with B)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Edge function</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Parameter of the cone at the point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Edge function</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Parameter of the cone at the edge</td><td>–</td></tr></tbody></table></dd>
+<dt>Edge functions, continued</dt><dd><span class="eq"><span class="eq-one"><var>S</var> = 1 − <span class="eq-fr"><span>1.679</span><span><var>k</var></span></span> + <span class="eq-fr"><span>1.233</span><span><var>k</var><sup>3</sup></span></span> + <span class="eq-fr"><span>0.759</span><span><var>k</var><sup>4</sup></span></span></span><span class="eq-one"><var>F</var> = <span class="eq-fr"><span>1.679</span><span><var>k</var></span></span> − <span class="eq-fr"><span>3.633</span><span><var>k</var><sup>2</sup></span></span> + <span class="eq-fr"><span>1.233</span><span><var>k</var><sup>3</sup></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Edge function</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Parameter of the cone at the point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Edge function</td><td>–</td></tr></tbody></table></dd>
+<dt>Combinations</dt><dd><span class="eq"><var>C</var><sub>1</sub> = <var>L</var><sub>A</sub>(<var>S</var><sub>A</sub> − <var>F</var><sub>A</sub>) + <var>M</var><sub>A</sub>(<var>S</var><sub>A</sub> + <var>F</var><sub>A</sub>) + <span class="eq-fr"><span>2<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2</span></span><var>ν</var></span><span><var>k</var><sub>A</sub></span></span>(<var>L</var><span class="eq-ss"><sup>2</sup><sub>A</sub></span> + <var>M</var><span class="eq-ss"><sup>2</sup><sub>A</sub></span>)</span><span class="eq-note">And <span class="eq"><var>F</var><sub>1</sub></span> to <span class="eq"><var>F</var><sub>12</sub></span> from the edge functions at A and B, after Roark</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var><sub>1</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>A</sub></span></th><td>Edge function at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>A</sub></span></th><td>Edge function at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>A</sub></span></th><td>Edge function at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>A</sub></span></th><td>Edge function at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Parameter of the cone at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>1</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>12</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr></tbody></table></dd>
+<dt>Pressure</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = <span class="eq-fr"><span><var>q</var> <var>R</var><sup>2</sup></span><span><var>E</var> <var>t</var> <span class="eq-fn">cos</span> <var>α</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>ν</var></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>ψ</var> = <span class="eq-fr"><span>3<var>q</var> <var>R</var> <span class="eq-fn">tan</span> <var>α</var></span><span>2<var>E</var> <var>t</var> <span class="eq-fn">cos</span> <var>α</var></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>q</var> <var>R</var></span><span><var>t</var> <span class="eq-fn">cos</span> <var>α</var></span></span></span></span><span class="eq-note">Plus the axial load <span class="eq"><var>P</var><sub>c</sub> = −π <var>q</var>(<var>R</var><sub>A</sub> − <var>t</var>/(2<span class="eq-fn">cos</span> <var>α</var>))<sup>2</sup></span> that closes the end, as below</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Half angle of the cone</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Axial load that holds the pressure on a closed end</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>A</sub></span></th><td>Mean radius of the cone at its edge</td><td>mm</td></tr></tbody></table></dd>
+<dt>Axial load</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = −<span class="eq-fr"><span><var>ν</var> <var>P</var></span><span>2π <var>E</var> <var>t</var> <span class="eq-fn">cos</span> <var>α</var></span></span></span><span class="eq-one"><var>ψ</var> = −<span class="eq-fr"><span><var>P</var> <span class="eq-fn">sin</span> <var>α</var></span><span>2π <var>E</var> <var>R</var> <var>t</var> <span class="eq-fn">cos</span><sup>2</sup> <var>α</var></span></span></span><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>P</var></span><span>2π <var>R</var> <var>t</var> <span class="eq-fn">cos</span> <var>α</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Axial load in all</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Half angle of the cone</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Edge shear</dt><dd><span class="eq"><span class="eq-one"><var>N</var><sub>1</sub> = −<var>V</var><sub>0</sub> <span class="eq-fn">sin</span> <var>α</var><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>k</var><sub>A</sub></span><span><var>k</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2.5</sup></span><span class="eq-fr"><span><span class="eq-fn">e</span><sup>−<var>μ</var></sup></span><span><var>C</var><sub>1</sub></span></span>(<var>F</var><sub>9</sub> <span class="eq-fn">cos</span> <var>μ</var> − <var>F</var><sub>10</sub> <span class="eq-fn">sin</span> <var>μ</var>)</span><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>N</var><sub>1</sub></span><span><var>t</var></span></span></span><span class="eq-one"><var>V</var> = <span class="eq-fr"><span><var>N</var><sub>1</sub></span><span><span class="eq-fn">tan</span> <var>α</var></span></span></span></span><span class="eq-note"><span class="eq"><var>σ</var><sub>2</sub></span>, <span class="eq"><var>M</var><sub>1</sub></span>, <span class="eq"><var>M</var><sub>2</sub></span>, <span class="eq"><var>ψ</var></span> and <span class="eq">Δ<var>R</var></span> follow alike from <span class="eq"><var>F</var><sub>9</sub></span> to <span class="eq"><var>F</var><sub>12</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>1</sub></span></th><td>Meridional force per length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>0</sub></span></th><td>Edge shear per length of edge</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Half angle of the cone</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Parameter of the cone at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Parameter of the cone at the point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Distance from the edge in the cone&#x27;s terms</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>1</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>9</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>10</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>12</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr></tbody></table></dd>
+<dt>Edge moment</dt><dd><span class="eq"><var>N</var><sub>1</sub> = <var>M</var><sub>0</sub><span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>k</var><sub>A</sub></span><span><var>k</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2.5</sup></span><span class="eq-fr"><span>2<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2</span></span><var>β</var></span><span><var>t</var> <var>k</var><sub>A</sub></span></span><span class="eq-fr"><span><span class="eq-fn">e</span><sup>−<var>μ</var></sup></span><span><var>C</var><sub>1</sub></span></span>(<var>F</var><sub>1</sub> <span class="eq-fn">cos</span> <var>μ</var> − <var>F</var><sub>2</sub> <span class="eq-fn">sin</span> <var>μ</var>)</span><span class="eq-note"><span class="eq"><var>σ</var><sub>2</sub></span>, <span class="eq"><var>M</var><sub>1</sub></span>, <span class="eq"><var>M</var><sub>2</sub></span>, <span class="eq"><var>ψ</var></span> and <span class="eq">Δ<var>R</var></span> follow alike from <span class="eq"><var>F</var><sub>1</sub></span>, <span class="eq"><var>F</var><sub>2</sub></span>, <span class="eq"><var>F</var><sub>7</sub></span> and <span class="eq"><var>F</var><sub>8</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>1</sub></span></th><td>Meridional force per length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>0</sub></span></th><td>Edge moment per length of edge</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Parameter of the cone at the edge</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Parameter of the cone at the point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Shell factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Distance from the edge in the cone&#x27;s terms</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>1</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>1</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>2</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>7</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>8</sub></span></th><td>Combination of the edge functions</td><td>–</td></tr></tbody></table></dd>
+<dt>Bending stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub>′ = −<span class="eq-fr"><span>6<var>M</var><sub>1</sub></span><span><var>t</var><sup>2</sup></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub>′ = −<span class="eq-fr"><span>6<var>M</var><sub>2</sub></span><span><var>t</var><sup>2</sup></span></span></span><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span><var>V</var></span><span><var>t</var></span></span></span></span><span class="eq-note">The solution holds until <span class="eq"><var>k</var></span> falls by <span class="eq">4<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2</span></span></span> from <span class="eq"><var>k</var><sub>A</sub></span>, the length shown</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub>′</span></th><td>Meridional bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub>′</span></th><td>Circumferential bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Parameter of the cone at the point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>A</sub></span></th><td>Parameter of the cone at the edge</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Circular Plate</h3>
+<dl class="eq-list">
+<dt>Stiffness</dt><dd><span class="eq"><var>D</var> = <span class="eq-fr"><span><var>E</var> <var>t</var><sup>3</sup></span><span>12(1 − <var>ν</var><sup>2</sup>)</span></span></span><span class="eq-note">A solid plate of radius <span class="eq"><var>a</var></span>, held at its rim against moving along the axis</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bending stiffness of the wall</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Radius of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Pressure</dt><dd><span class="eq"><span class="eq-one"><var>w</var> = −<span class="eq-fr"><span><var>q</var></span><span>64<var>D</var></span></span>(<var>a</var><sup>2</sup> − <var>r</var><sup>2</sup>)<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>5 + <var>ν</var></span><span>1 + <var>ν</var></span></span><var>a</var><sup>2</sup> − <var>r</var><sup>2</sup><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>ψ</var> = <span class="eq-fr"><span><var>q</var> <var>r</var></span><span>16<var>D</var></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3 + <var>ν</var></span><span>1 + <var>ν</var></span></span><var>a</var><sup>2</sup> − <var>r</var><sup>2</sup><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Deflection of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bending stiffness of the wall</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Radius of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius from the centre of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr></tbody></table></dd>
+<dt>Pressure, moments and shear</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>1</sub> = <span class="eq-fr"><span><var>q</var>(3 + <var>ν</var>)(<var>a</var><sup>2</sup> − <var>r</var><sup>2</sup>)</span><span>16</span></span></span><span class="eq-one"><var>M</var><sub>2</sub> = <span class="eq-fr"><span><var>q</var>(<var>a</var><sup>2</sup>(3 + <var>ν</var>) − <var>r</var><sup>2</sup>(1 + 3<var>ν</var>))</span><span>16</span></span></span><span class="eq-one"><var>V</var> = −<span class="eq-fr"><span><var>q</var> <var>r</var></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Radius of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius from the centre of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr></tbody></table></dd>
+<dt>Edge moment</dt><dd><span class="eq"><span class="eq-one"><var>w</var> = <span class="eq-fr"><span><var>M</var><sub>0</sub>(<var>a</var><sup>2</sup> − <var>r</var><sup>2</sup>)</span><span>2<var>D</var>(1 + <var>ν</var>)</span></span></span><span class="eq-one"><var>ψ</var> = −<span class="eq-fr"><span><var>M</var><sub>0</sub> <var>r</var></span><span><var>D</var>(1 + <var>ν</var>)</span></span></span><span class="eq-one"><var>M</var><sub>1</sub> = <var>M</var><sub>2</sub> = −<var>M</var><sub>0</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Deflection of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>0</sub></span></th><td>Edge moment per length of edge</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Radius of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius from the centre of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bending stiffness of the wall</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Rotation of the meridian</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr></tbody></table></dd>
+<dt>Radial edge force in its plane</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var> = −<span class="eq-fr"><span><var>V</var><sub>0</sub> <var>a</var>(1 − <var>ν</var>)</span><span><var>E</var> <var>t</var></span></span></span><span class="eq-one"><var>σ</var><sub>1</sub> = <var>σ</var><sub>2</sub> = −<span class="eq-fr"><span><var>V</var><sub>0</sub></span><span><var>t</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var></span></th><td>Change of the radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>0</sub></span></th><td>Edge shear per length of edge</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Radius of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson&#x27;s ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Young&#x27;s modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Bending stresses</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub>′ = <span class="eq-fr"><span>6<var>M</var><sub>1</sub></span><span><var>t</var><sup>2</sup></span></span></span><span class="eq-one"><var>σ</var><sub>2</sub>′ = <span class="eq-fr"><span>6<var>M</var><sub>2</sub></span><span><var>t</var><sup>2</sup></span></span></span><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span><var>V</var></span><span><var>t</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub>′</span></th><td>Meridional bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Meridional bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub>′</span></th><td>Circumferential bending stress, outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Circumferential bending moment per length</td><td>N·mm/mm</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear force per length</td><td>N/mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Joint and Checks</h3>
+<dl class="eq-list">
+<dt>Axial load from the pressure on a closed end</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span>π(<var>R</var> − <var>t</var>/2)<sup>2</sup> <var>q</var></span><span>2π <var>R</var></span></span></span><span class="eq-note">For a cylinder, per length of circumference. For a sphere <span class="eq"><var>P</var> = π <var>q</var>(<var>R</var> − <var>t</var>/(2<span class="eq-fn">sin</span> <var>φ</var>))<sup>2</sup></span>, for a cone <span class="eq"><var>P</var> = π <var>q</var>(<var>R</var> − <var>t</var>/(2<span class="eq-fn">cos</span> <var>α</var>))<sup>2</sup></span>, in all.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Axial load per length of circumference</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Mean radius at the edge, or at the point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Wall thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Pressure, positive inside</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Axial load in all</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Half angle of the cone</td><td>rad</td></tr></tbody></table></dd>
+<dt>Edge shear that balances the axial load</dt><dd><span class="eq"><span class="eq-one"><var>H</var> = −<span class="eq-fr"><span><var>p</var><sub>l</sub></span><span><span class="eq-fn">tan</span>(π − <var>φ</var>)</span></span></span><span class="eq-one"><var>H</var> = <var>p</var><sub>l</sub> <span class="eq-fn">tan</span> <var>α</var></span></span><span class="eq-note">For a sphere and a cone, with <span class="eq"><var>p</var><sub>l</sub></span> the axial load per length of the joint circle</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Edge shear that balances the axial load</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>l</sub></span></th><td>Axial load per length of the joint circle</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the edge from the axis</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Half angle of the cone</td><td>rad</td></tr></tbody></table></dd>
+<dt>Joint shear and moment</dt><dd><span class="eq"><span class="eq-one">Δ<var>R</var><sub>A</sub> − Δ<var>R</var><sub>B</sub> = 0</span><span class="eq-one"><var>ψ</var><sub>A</sub> ± <var>ψ</var><sub>B</sub> = 0</span></span><span class="eq-note">Solved for the shear <span class="eq"><var>X</var><sub>1</sub></span> and moment <span class="eq"><var>X</var><sub>2</sub></span> at the joint, two equations for two unknowns. Against a rigid support, <span class="eq">Δ<var>R</var><sub>A</sub> = <var>ψ</var><sub>A</sub></span> = 0. Under a ring load, each half takes half the load and the slope under it is 0.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>R</var><sub>A</sub></span></th><td>Change of radius of the first part at the joint</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>R</var><sub>B</sub></span></th><td>Change of radius of the second part at the joint</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>A</sub></span></th><td>Rotation of the first part at the joint</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>B</sub></span></th><td>Rotation of the second part at the joint</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>X</var><sub>1</sub></span></th><td>Shear at the joint</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>X</var><sub>2</sub></span></th><td>Moment at the joint</td><td>N·mm/mm</td></tr></tbody></table></dd>
+<dt>Stresses on the faces</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>o</sub> = <var>σ</var> + <var>σ</var>′</span><span class="eq-one"><var>σ</var><sub>i</sub> = <var>σ</var> − <var>σ</var>′</span></span><span class="eq-note">Meridional and circumferential, outer and inner face</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>o</sub></span></th><td>Stress on the outer face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var>′</span></th><td>Bending stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>i</sub></span></th><td>Stress on the inner face</td><td>MPa</td></tr></tbody></table></dd>
+<dt>von Mises stress</dt><dd><span class="eq"><var>σ</var><sub>v</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>σ</var><span class="eq-ss"><sup>2</sup><sub>o1</sub></span> − <var>σ</var><sub>o1</sub> <var>σ</var><sub>o2</sub> + <var>σ</var><span class="eq-ss"><sup>2</sup><sub>o2</sub></span></span></span></span><span class="eq-note">The larger of the outer and inner faces. The membrane value uses <span class="eq"><var>σ</var><sub>1</sub></span> and <span class="eq"><var>σ</var><sub>2</sub></span> alone.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>v</sub></span></th><td>von Mises stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>o1</sub></span></th><td>Meridional stress on the face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>o2</sub></span></th><td>Circumferential stress on the face</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Meridional membrane stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Circumferential membrane stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety factor against yield</dt><dd><span class="eq"><var>S</var> = <span class="eq-fr"><span><var>σ</var><sub>y</sub></span><span><var>σ</var><sub>v,max</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Safety factor against yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>v,max</sub></span></th><td>Largest von Mises stress</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same joint, sizes and pressure. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="edge-loads-on-a-shell-or-plate.html">Edge Loads on a Shell or Plate</a><span class="text-body-secondary">A shell or plate with a force and moment at its edge.</span></li><li><a href="shells-joined-together.html">Shells Joined Together</a><span class="text-body-secondary">Cylinders, cones and spheres meeting under pressure.</span></li><li><a href="held-edges-and-ring-loads.html">Held Edges and Ring Loads</a><span class="text-body-secondary">A shell held at its edge, or a cylinder under a ring load.</span></li><li><a href="thin-cylinder.html">Thin Cylinder</a><span class="text-body-secondary">Membrane stresses of a thin cylinder under many loads.</span></li><li><a href="thick-walled-cylinder.html">Thick-Walled Cylinder</a><span class="text-body-secondary">When the wall is thick, the stress changes through it.</span></li><li><a href="circular-and-annular-plate.html">Circular and Annular Plate</a><span class="text-body-secondary">Flat ends and covers under pressure.</span></li></ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#shell-head" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="shells-engine.js?v=88a6b61527"></script>
+<script src="shells-draw.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+var PART = 'heads', PSLUG = 'shell-head';
+document.addEventListener('DOMContentLoaded', function () {
+/* Edge Loads on a Shell or Plate, Shells Joined Together, Shell Head, and Held Edges and Ring Loads. The calculation is in shells-engine.js (mm, N, MPa), the drawing in shells-draw.js, the charts in
+   ballistics-draw.js; this script reads the settings, shows the results in the reader's units and keeps the settings. */
+(function () {
+    'use strict';
+    var C = window.CORE, E = window.SHELLS, DR = window.SHDRAW, CH = window.BALLDRAW;
+    if (!C || !E || !E.joint || !DR || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    /* four pages share this script, each with its own joints: edge loads, shells joined together, heads, and held edges and ring loads */
+    var P_ = typeof PART === 'string' ? PART : 'heads', SLUG = typeof PSLUG === 'string' ? PSLUG : 'shell-joints';
+    var JI = { edge: [0, 1, 2, 3], joined: [4, 7, 10, 11, 14], heads: [9, 8, 13, 16], held: [5, 6, 12, 15] }[P_] || [9];
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.shelljoints.' + P_ + '.v1', NB = ' ', PI = Math.PI, D2R = PI / 180;
+    var J = E.JOINTS, NAME = { cyl: 'Cylinder', sphere: 'Spherical shell', cone: 'Cone', plate: 'Flat plate' }, HEAD = { cyl: 'Cylinder', sphere: 'Spherical Shell', cone: 'Cone', plate: 'Flat Plate' };
+    var DEF = { u: 'si', j: JI[0], mat: 2, own: false, E: 210000, nu: 0.3, Sy: 355, SF: 1.5, q: 1, ax: 'auto', F: 500000, V0: 10, M0: 1000, ring: 50,
+        A: { cyl: { R: 500, t: 10 }, sphere: { R: 500, phi: 90, t: 10 }, cone: { R: 500, a: 30, t: 10 }, plate: { R: 500, t: 30 } },
+        B: { cyl: { t: 15 }, sphere: { phi: 90, t: 6 }, cone: { a: 30, t: 12 }, plate: { t: 40 } } };
+
+    /* ── Settings ── */
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    function inR(x, lo, hi, d) { return fin(x) && x >= lo && x <= hi ? x : d; }
+    function obj(x) { return x && typeof x === 'object' ? x : {}; }
+    function validState(s) {
+        s.u = s.u === 'imp' ? 'imp' : 'si'; s.j = JI.indexOf(s.j) >= 0 ? s.j : JI[0];
+        s.mat = inR(s.mat, 0, E.MATS.length - 1, 2) | 0; s.own = s.own === true;
+        var m = E.MATS[s.mat];
+        s.E = s.own ? inR(s.E, 1, 1e7, m[2]) : m[2]; s.nu = s.own ? inR(s.nu, 0, 0.49, m[5]) : m[5]; s.Sy = s.own ? inR(s.Sy, 0.01, 1e5, m[4]) : m[4];
+        s.SF = inR(s.SF, 0.1, 100, 1.5); s.q = inR(s.q, -1e5, 1e5, 1); s.ax = s.ax === 'own' ? 'own' : 'auto'; s.F = inR(s.F, -1e12, 1e12, 500000);
+        s.V0 = inR(s.V0, -1e9, 1e9, 10); s.M0 = inR(s.M0, -1e12, 1e12, 1000); s.ring = inR(s.ring, -1e9, 1e9, 50);
+        var A = obj(s.A), B = obj(s.B);
+        s.A = { cyl: { R: inR(obj(A.cyl).R, 1e-3, 1e7, 500), t: inR(obj(A.cyl).t, 1e-4, 1e5, 10) },
+            sphere: { R: inR(obj(A.sphere).R, 1e-3, 1e7, 500), phi: inR(obj(A.sphere).phi, 5, 175, 90), t: inR(obj(A.sphere).t, 1e-4, 1e5, 10) },
+            cone: { R: inR(obj(A.cone).R, 1e-3, 1e7, 500), a: inR(obj(A.cone).a, 1, 80, 30), t: inR(obj(A.cone).t, 1e-4, 1e5, 10) },
+            plate: { R: inR(obj(A.plate).R, 1e-3, 1e7, 500), t: inR(obj(A.plate).t, 1e-4, 1e5, 30) } };
+        s.B = { cyl: { t: inR(obj(B.cyl).t, 1e-4, 1e5, 15) }, sphere: { phi: inR(obj(B.sphere).phi, 5, 175, 90), t: inR(obj(B.sphere).t, 1e-4, 1e5, 6) },
+            cone: { a: inR(obj(B.cone).a, 1, 80, 30), t: inR(obj(B.cone).t, 1e-4, 1e5, 12) }, plate: { t: inR(obj(B.plate).t, 1e-4, 1e5, 40) } };
+        return s;
+    }
+    function fromQuery(q) {
+        if (!q.has('s')) { return null; }
+        try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    }
+    var S = validState(C.load(KEY, DEF, fromQuery));
+    C.units = S.u;
+    C.save(KEY, S);
+    function imp() { return S.u === 'imp'; }
+    function jt() { return J[S.j]; }
+    function shell(b) { return b && b !== 'fixed' && b !== 'ring'; }
+
+    /* ── Number formats ── */
+    function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
+    function nzn(x, d) { var t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(9, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function sigz(x, n) { var t = sig(x, n); return t.indexOf('.') >= 0 ? t.replace(/\.?0+$/, '') : t; }
+    function show(kind, v, n) { return sigz(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function echo(kind, v) { return nzn(C.fromSI(kind, v), imp() ? 4 : 2) + NB + C.unit(kind); }
+    function stTxt(v) { return show('stress', v, 4); }
+    function lenTxt(v) { return show('len', v, 4); }
+    function sfTxt(x) { return fin(x) ? num(x, x < 10 ? 2 : 1) : '–'; }
+    function degTxt(rad) { return sigz(rad * 180 / PI, 3) + '°'; }
+
+    /* ── Inputs ── */
+    var queued = false, R = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function bindNum(el, lo, hi, set, kind) {
+        el.addEventListener('input', function () {
+            var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
+            if (t === '' || !fin(x) || si < lo || si > hi) { this.classList.add('is-invalid'); return; }
+            this.classList.remove('is-invalid'); set(si); changed();
+        });
+    }
+    function setVal(id, v, d, kind) { var el = $(id); if (!el || document.activeElement === el) { return; } el.value = v === null || v === undefined ? '' : trim(kind ? C.fromSI(kind, v) : v, d); }
+    function row(id, label, hint, unitKind, unitText) {
+        return '<div class="calc-row"><label for="' + id + '">' + esc(label) + (hint ? '<span class="calc-hint">' + esc(hint) + '</span>' : '') + '</label><div class="input-group"><input type="number" class="form-control" id="' + id + '" step="any" inputmode="decimal">'
+            + (unitKind || unitText ? '<span class="input-group-text">' + esc(unitKind ? C.unit(unitKind) : unitText) + '</span>' : '') + '</div></div>';
+    }
+    function buildParts() {
+        var j = jt(), a = j.a, b = j.b, LD = imp() ? 4 : 2, h = '';
+        $('aHead').textContent = (shell(b) ? 'First Part: ' : '') + HEAD[a];
+        if (a === 'cyl') { h = row('aR', 'Mean radius, R', 'To the middle of the wall. The second part meets it there', 'len') + row('aT', 'Wall thickness, t', '', 'len'); }
+        if (a === 'sphere') { h = row('aR', 'Mean radius of the edge, R', 'Its distance from the axis', 'len') + row('aPhi', 'Angle from the axis to the edge, φ', '90° for a hemisphere, less for a shallow dish', null, '°') + row('aT', 'Wall thickness, t', '', 'len'); }
+        if (a === 'cone') { h = row('aR', 'Mean radius of the wide edge, R', '', 'len') + row('aA', 'Half angle, α', 'From the axis to the wall', null, '°') + row('aT', 'Wall thickness, t', '', 'len'); }
+        if (a === 'plate') { h = row('aR', 'Radius, a', 'Held at its rim against moving along the axis', 'len') + row('aT', 'Thickness, t', '', 'len'); }
+        $('aRows').innerHTML = h;
+        var g = S.A[a];
+        setVal('aR', g.R, LD, 'len'); bindNum($('aR'), 1e-3, 1e7, function (v) { S.A[a].R = v; }, 'len');
+        setVal('aT', g.t, LD, 'len'); bindNum($('aT'), 1e-4, 1e5, function (v) { S.A[a].t = v; }, 'len');
+        if ($('aPhi')) { setVal('aPhi', g.phi, 2); bindNum($('aPhi'), 5, 175, function (v) { S.A.sphere.phi = v; }); }
+        if ($('aA')) { setVal('aA', g.a, 2); bindNum($('aA'), 1, 80, function (v) { S.A.cone.a = v; }); }
+        $('second').hidden = !shell(b);
+        if (shell(b)) {
+            $('bHead').textContent = 'Second Part: ' + HEAD[b];
+            var hb = b === 'cyl' ? row('bT', 'Wall thickness, t', 'Same mean radius as the first part', 'len')
+                : b === 'sphere' ? row('bPhi', 'Angle from the axis to the edge, φ', '90° for a hemispherical head', null, '°') + row('bT', 'Wall thickness, t', '', 'len')
+                    : b === 'cone' ? row('bA', 'Half angle, α', 'From the axis to the wall', null, '°') + row('bT', 'Wall thickness, t', '', 'len')
+                        : row('bT', 'Plate thickness, t', 'Its radius is that of the joint' + (a === 'cyl' ? ', at the outside of the cylinder' : ''), 'len');
+            $('bRows').innerHTML = hb;
+            setVal('bT', S.B[b].t, LD, 'len'); bindNum($('bT'), 1e-4, 1e5, function (v) { S.B[b].t = v; }, 'len');
+            if ($('bPhi')) { setVal('bPhi', S.B.sphere.phi, 2); bindNum($('bPhi'), 5, 175, function (v) { S.B.sphere.phi = v; }); }
+            if ($('bA')) { setVal('bA', S.B.cone.a, 2); bindNum($('bA'), 1, 80, function (v) { S.B.cone.a = v; }); }
+        } else { $('bRows').innerHTML = ''; }
+        $('axRow').hidden = a === 'plate'; $('axOwnRow').hidden = a === 'plate' || S.ax !== 'own';
+        $('edgeRows').hidden = !!b; $('ringRows').hidden = b !== 'ring';
+        $('inV0').closest('.calc-row').querySelector('.calc-hint').textContent = a === 'plate' ? 'Radial, in the plane of the plate. Above zero it pushes in' : 'Radial, at the edge';
+    }
+    function fillMat() {
+        $('inMat').innerHTML = E.MATS.map(function (m, i) { return '<option value="' + i + '">' + esc(m[0] + ', yield ' + C.show('stress', m[4], imp() ? 1 : 0)) + '</option>'; }).join('');
+        $('inMat').value = String(S.mat);
+        setVal('inE', S.E, imp() ? 1 : 0, 'stress'); setVal('inNu', S.nu, 3); setVal('inSy', S.Sy, imp() ? 3 : 1, 'stress');
+    }
+    function fillInputs() {
+        C.units = S.u;
+        document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = C.unit(el.getAttribute('data-unit')); });
+        $('unitSI').checked = !imp(); $('unitImp').checked = imp();
+        $('inJ').innerHTML = JI.map(function (i) { return '<option value="' + i + '">' + esc(J[i].name) + '</option>'; }).join(''); $('inJ').value = String(S.j);
+        setVal('inQ', S.q, imp() ? 2 : 4, 'press'); setVal('inRing', S.ring, imp() ? 3 : 2, 'fline');
+        $('axAuto').checked = S.ax === 'auto'; $('axOwn').checked = S.ax === 'own'; setVal('inF', S.F, imp() ? 1 : 0, 'force');
+        setVal('inV0', S.V0, imp() ? 3 : 2, 'fline'); setVal('inM0', S.M0, imp() ? 2 : 1, 'mline');
+        buildParts(); fillMat(); setVal('inSF', S.SF, 2);
+        document.querySelectorAll('#calcForm .is-invalid').forEach(function (el) { el.classList.remove('is-invalid'); });
+    }
+    function radio(ids, fn) { ids.forEach(function (id) { $(id).addEventListener('change', function () { fn(id); changed(); }); }); }
+    radio(['unitSI', 'unitImp'], function (id) { S.u = id === 'unitImp' ? 'imp' : 'si'; fillInputs(); });
+    radio(['axAuto', 'axOwn'], function (id) { if (id === 'axOwn' && S.ax !== 'own' && R) { S.F = +R.Fax.toPrecision(5); setVal('inF', S.F, imp() ? 1 : 0, 'force'); } S.ax = id === 'axOwn' ? 'own' : 'auto'; $('axOwnRow').hidden = S.ax !== 'own'; });
+    $('inJ').addEventListener('change', function () {
+        var old = jt().a; S.j = +this.value; var nw = jt().a;
+        if (old !== nw) { S.A[nw].R = S.A[old].R; }
+        buildParts(); changed();
+    });
+    bindNum($('inQ'), -1e5, 1e5, function (v) { S.q = v; }, 'press');
+    bindNum($('inRing'), -1e9, 1e9, function (v) { S.ring = v; }, 'fline');
+    bindNum($('inF'), -1e12, 1e12, function (v) { S.F = v; }, 'force');
+    bindNum($('inV0'), -1e9, 1e9, function (v) { S.V0 = v; }, 'fline');
+    bindNum($('inM0'), -1e12, 1e12, function (v) { S.M0 = v; }, 'mline');
+    $('inMat').addEventListener('change', function () { S.mat = +this.value; S.own = false; var m = E.MATS[S.mat]; S.E = m[2]; S.nu = m[5]; S.Sy = m[4]; fillMat(); changed(); });
+    bindNum($('inE'), 1, 1e7, function (v) { S.E = v; S.own = true; }, 'stress');
+    bindNum($('inNu'), 0, 0.49, function (v) { S.nu = v; S.own = true; });
+    bindNum($('inSy'), 0.01, 1e5, function (v) { S.Sy = v; S.own = true; }, 'stress');
+    bindNum($('inSF'), 0.1, 100, function (v) { S.SF = v; });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
+    C.shareButtons(shareLink);
+
+    /* ── The calculation ── */
+    function partIn(type, g) {
+        var o = { E: S.E, nu: S.nu, q: S.q, t: g.t, R: g.R, V0: 0, M0: 0 };
+        if (type === 'sphere') { o.phi = g.phi * D2R; o.R2 = g.R / Math.sin(o.phi); }
+        if (type === 'cone') { o.a = g.a * D2R; }
+        return o;
+    }
+    /* points along a part from the joint: s the distance along the meridian, pos the engine's position, and the place in
+       the drawing [r, z], the part going down from the joint (first) or up (second) */
+    function along(type, I, up) {
+        var N = 70, pts = [], k, o, lam;
+        if (type === 'cyl') {
+            lam = Math.pow(3 * (1 - I.nu * I.nu) / (I.R * I.R * I.t * I.t), 0.25);
+            var xm = 5 / lam;
+            for (k = 0; k <= N; k++) { var x = xm * k / N; o = E.edge('cyl', I, x); pts.push({ s: x, o: o.s, rz: [I.R, up ? x : -x] }); }
+        } else if (type === 'sphere') {
+            var beta = Math.pow(3 * (1 - I.nu * I.nu) * Math.pow(I.R2 / I.t, 2), 0.25), wm = Math.min(I.phi * 0.97, 5 / beta);
+            for (k = 0; k <= N; k++) {
+                var w = wm * k / N, th = I.phi - w; o = E.edge('sphere', I, w);
+                var z = I.R2 * (Math.cos(th) - Math.cos(I.phi));
+                pts.push({ s: I.R2 * w, o: o.s, rz: [I.R2 * Math.sin(th), up ? z : -z] });
+            }
+        } else if (type === 'cone') {
+            var probe = E.edge('cone', I, 0), xx = Math.min(probe.xMax, probe.xApex * 0.95);
+            for (k = 0; k <= N; k++) { var xc = xx * k / N; o = E.edge('cone', I, xc); pts.push({ s: xc / Math.cos(I.a), o: o.s, rz: [I.R - xc * Math.tan(I.a), up ? xc : -xc] }); }
+        } else {
+            for (k = 0; k <= N; k++) { var r = I.R * (1 - k / N); o = E.edge('plate', I, r); pts.push({ s: I.R - r, o: o.s, rz: [r, 0] }); }
+        }
+        pts.forEach(function (p) {
+            var s = p.o, t = I.t;
+            p.out1 = s.s1 + s.b1; p.out2 = s.s2 + s.b2; p.in1 = s.s1 - s.b1; p.in2 = s.s2 - s.b2;
+            p.vmOut = Math.sqrt(p.out1 * p.out1 - p.out1 * p.out2 + p.out2 * p.out2); p.vmIn = Math.sqrt(p.in1 * p.in1 - p.in1 * p.in2 + p.in2 * p.in2);
+            p.vm = Math.max(p.vmOut, p.vmIn); p.memb = Math.sqrt(s.s1 * s.s1 - s.s1 * s.s2 + s.s2 * s.s2);
+            void t;
+        });
+        return pts;
+    }
+    function solve() {
+        var j = jt(), a = j.a, b = j.b, A = partIn(a, S.A[a]), B = null;
+        if (a !== 'plate') {
+            var Fp = E.edge ? (a === 'cyl' ? Math.PI * Math.pow(A.R - A.t / 2, 2) * A.q : a === 'sphere' ? Math.PI * A.q * Math.pow(A.R - A.t / (2 * Math.sin(A.phi)), 2) : Math.PI * A.q * Math.pow(A.R - A.t / (2 * Math.cos(A.a)), 2)) : 0;
+            var F = S.ax === 'own' ? S.F : Fp;
+            if (a === 'cyl') { A.p = F / (2 * PI * A.R); } else { A.P = F; }
+            A.Fax = F; A.Fp = Fp;
+        }
+        if (shell(b)) {
+            B = { E: S.E, nu: S.nu, t: S.B[b].t, V0: 0, M0: 0 };
+            if (b === 'sphere') { B.phi = S.B.sphere.phi * D2R; }
+            if (b === 'cone') { B.a = S.B.cone.a * D2R; }
+        }
+        if (!b) { A.V0 = S.V0; A.M0 = S.M0; }
+        var res = E.joint(S.j, A, B, { ring: S.ring });
+        var pa = along(a, res.A, false), pb = res.B ? along(b, res.B, true) : null;
+        function stats(pts, I) {
+            var w = pts.reduce(function (x, y) { return y.vm > x.vm ? y : x; }, pts[0]), far = pts[pts.length - 1];
+            return { worst: w, far: far, SF: S.Sy / w.vm, kf: far.memb > 0 ? w.vm / far.memb : null, Rt: I.R / I.t };
+        }
+        var sa = stats(pa, res.A), sb = pb ? stats(pb, res.B) : null;
+        var e0 = E.edge(a, res.A, a === 'plate' ? res.A.R : 0).s;
+        return { j: j, A: res.A, B: res.B, X: res.X, res: res.res, pa: pa, pb: pb, sa: sa, sb: sb, edge: e0, Fax: A.Fax || 0, Fp: A.Fp || 0 };
+    }
+
+    /* ── Results ── */
+    function where(p) { return p.s === 0 ? 'At the joint' : lenTxt(p.s) + ' from the joint'; }
+    function face(p) { return p.vmOut >= p.vmIn ? 'outer face' : 'inner face'; }
+    function checks() {
+        var L = [], j = jt();
+        L.push({ n: (shell(j.b) ? 'First part, ' : '') + NAME[j.a].toLowerCase() + ': safety factor against yield', v: sfTxt(R.sa.SF), l: 'At least ' + nzn(S.SF, 2), ok: R.sa.SF >= S.SF });
+        if (R.sb) { L.push({ n: 'Second part, ' + NAME[j.b].toLowerCase() + ': safety factor against yield', v: sfTxt(R.sb.SF), l: 'At least ' + nzn(S.SF, 2), ok: R.sb.SF >= S.SF }); }
+        if (j.a !== 'plate') { L.push({ n: 'Thin wall, radius at least 10 × thickness', v: num(R.sa.Rt, 1), l: 'At least 10', ok: R.sa.Rt >= 10 }); }
+        if (R.sb && j.b !== 'plate') { L.push({ n: 'Thin wall, second part', v: num(R.B.R / R.B.t, 1), l: 'At least 10', ok: R.B.R / R.B.t >= 10 }); }
+        return L;
+    }
+    function plate(list) {
+        var ok = list.every(function (x) { return x.ok; }), j = jt(), bend = j.b === 'ring' ? 'M0' : 'X';
+        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        $('placeName').textContent = j.name;
+        $('placeSub').textContent = 'q ' + echo('press', S.q) + ' · R ' + lenTxt(R.A.R) + ' · ' + E.MATS[S.mat][0].replace(/^Structural steel EC 3, EN 10025; /, 'Steel ').replace(/ \/.*$/, '') + (S.own ? ', own values' : '');
+        var V = j.b === 'ring' ? S.ring / 2 : j.b ? R.X[0] : S.V0, M = j.b === 'ring' ? R.X[0] : j.b ? R.X[1] : S.M0;
+        var F = [
+            [j.b ? 'Shear at the joint, V0' : 'Edge shear, V0', show('fline', V, 4), 'Per length of the joint', null],
+            [j.b ? 'Moment at the joint, M0' : 'Edge moment, M0', show('mline', M, 4), 'Per length of the joint', null],
+            ['Largest von Mises stress' + (R.sb ? ', first part' : ''), stTxt(R.sa.worst.vm), where(R.sa.worst) + ', ' + face(R.sa.worst), null],
+            [R.sb ? 'Largest von Mises stress, second part' : 'Membrane stress far from the edge', R.sb ? stTxt(R.sb.worst.vm) : stTxt(R.sa.far.memb), R.sb ? where(R.sb.worst) + ', ' + face(R.sb.worst) : 'von Mises', null],
+            ['Safety factor against yield', sfTxt(Math.min(R.sa.SF, R.sb ? R.sb.SF : Infinity)), 'Wanted ' + nzn(S.SF, 2), ok],
+            ['Movement at the joint', show('len', R.edge.dR !== undefined ? R.edge.dR : 0, 3), 'Turns ' + degTxt(R.edge.psi || 0), null]];
+        $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1].replace(/·/g, '·⁠')) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var kf = R.sa.kf;
+        $('jNote').textContent = (ok ? 'The joint passes: ' : 'The joint fails: ') + 'the largest von Mises stress, ' + stTxt(Math.max(R.sa.worst.vm, R.sb ? R.sb.worst.vm : 0)) + ', is ' + (kf ? num(Math.max(kf, R.sb && R.sb.kf ? R.sb.kf : 0), 2) + ' times the membrane stress far from the joint' : 'all bending') + ', a safety factor of ' + sfTxt(Math.min(R.sa.SF, R.sb ? R.sb.SF : Infinity)) + ' against yield.';
+        $('barPlace').textContent = 'Joint'; $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · V0 ' + show('fline', V, 3) + ' · M0 ' + show('mline', M, 3) + ' · safety factor ' + sfTxt(Math.min(R.sa.SF, R.sb ? R.sb.SF : Infinity));
+        $('calcBar').hidden = false; void bend;
+    }
+    function tables(list) {
+        $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + list.map(function (x) {
+            return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Pass</span>' : '<span class="sm-fail">Fail</span>') + '</td></tr>';
+        }).join('') + '</tbody>';
+        var rows = [], j = jt();
+        function hd(x) { rows.push({ head: x }); }
+        function rw(x, y, n) { rows.push([x, y, n || '']); }
+        hd('At the joint');
+        if (j.b === 'ring') { rw('Shear each side, P ÷ 2', show('fline', S.ring / 2, 4), 'Half the ring load goes each way'); rw('Moment under the load', show('mline', R.X[0], 4), 'P ÷ (4 λ) for a long cylinder'); }
+        else if (j.b) { rw('Shear, V0', show('fline', R.X[0], 4), 'Radial, per length of the joint, on the first part'); rw('Moment, M0', show('mline', R.X[1], 4), 'Per length of the joint'); }
+        else { rw('Edge shear and moment', show('fline', S.V0, 4) + ', ' + show('mline', S.M0, 4), 'As given'); }
+        rw('Change of radius, ΔR', show('len', R.edge.dR || 0, 4), j.b === 'fixed' ? 'Held' : 'Above zero it grows');
+        rw('Rotation of the meridian, ψ', degTxt(R.edge.psi || 0), sig(R.edge.psi || 0, 4) + ' rad');
+        if (j.a !== 'plate') { rw('Axial load on the first part', show('force', R.Fax, 4), S.ax === 'auto' ? 'From the pressure on a closed end' : 'Your own. From the pressure it would be ' + show('force', R.Fp, 4)); }
+        function part(title, st, I, type) {
+            hd(title);
+            var w = st.worst;
+            rw('Largest von Mises stress', stTxt(w.vm), where(w) + ', ' + face(w));
+            rw('Meridional stress there, outer and inner face', stTxt(w.out1) + ', ' + stTxt(w.in1), 'Membrane ' + stTxt(w.o.s1) + ' ± bending ' + stTxt(Math.abs(w.o.b1)));
+            rw('Circumferential stress there, outer and inner face', stTxt(w.out2) + ', ' + stTxt(w.in2), 'Membrane ' + stTxt(w.o.s2) + ' ± bending ' + stTxt(Math.abs(w.o.b2)));
+            rw('Membrane stresses far from the joint', stTxt(st.far.o.s1) + ', ' + stTxt(st.far.o.s2), 'Meridional, circumferential. ' + where(st.far));
+            if (st.kf) { rw('Joint stress over membrane stress', num(st.kf, 2), 'von Mises, largest over far'); }
+            rw('Safety factor against yield', sfTxt(st.SF), 'Yield ' + echo('stress', S.Sy));
+            if (type === 'sphere') { rw('Sphere radius, R2', lenTxt(I.R2), 'Edge angle ' + degTxt(I.phi)); }
+            if (type === 'cone') { rw('Half angle', degTxt(I.a), 'Apex ' + lenTxt(I.R / Math.tan(I.a)) + ' from the joint'); }
+            if (type === 'plate') { rw('Deflection at the centre', show('len', E.edge('plate', I, 0).s.y, 4), 'Radius ' + lenTxt(I.R)); }
+        }
+        part(R.B ? 'First part: ' + NAME[j.a].toLowerCase() + ', t ' + lenTxt(R.A.t) : NAME[j.a] + ', t ' + lenTxt(R.A.t), R.sa, R.A, j.a);
+        if (R.B) { part('Second part: ' + NAME[j.b].toLowerCase() + ', t ' + lenTxt(R.B.t), R.sb, R.B, j.b); }
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (r) {
+            if (r.head) { return '<tr class="sm-group"><th colspan="3">' + esc(r.head) + '</th></tr>'; }
+            return '<tr><th scope="row">' + esc(r[0]) + '</th><td class="calc-num">' + esc(r[1]) + '</td><td class="text-body-secondary">' + esc(r[2]) + '</td></tr>';
+        }).join('') + '</tbody>';
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    /* both parts on one axis: the first at minus its distance from the joint, the second at plus */
+    function line(fnA, fnB) {
+        var a = R.pa.slice().reverse().map(function (p) { return [-C.fromSI('len', p.s), fnA(p)]; });
+        var b = R.pb ? R.pb.map(function (p) { return [C.fromSI('len', p.s), (fnB || fnA)(p)]; }) : [];
+        return a.concat(b);
+    }
+    function xr() { return [-C.fromSI('len', R.pa[R.pa.length - 1].s), R.pb ? C.fromSI('len', R.pb[R.pb.length - 1].s) : 0]; }
+    /* ── The whole part for the 3D and top views, drawn from its sizes: the first part below the joint (z up to 0), the
+       second above it. A sphere's R is its own radius and meets the joint at the angle φ from its pole; a cone or a
+       cylinder meets it at its radius R. ── */
+    function wholeParts() {
+        var j = jt(), A = S.A[j.a], parts = [], Rj, k, m = [], n = 28;
+        if (j.a === 'sphere') {
+            var ph = A.phi * D2R; Rj = A.R * Math.sin(ph);
+            for (k = 0; k <= n; k++) { var ps = ph * k / n; m.push([A.R * Math.sin(ps), -A.R * (Math.cos(ps) - Math.cos(ph))]); }
+        } else if (j.a === 'cone') {
+            Rj = A.R; var ta = Math.tan(A.a * D2R);
+            for (k = 0; k <= n; k++) { var rr = Rj * (0.22 + 0.78 * k / n); m.push([rr, -(Rj - rr) / ta]); }
+        } else if (j.a === 'plate') { Rj = A.R; m = [[0, 0], [Rj, 0]]; }
+        else { Rj = A.R; m = [[Rj, -1.1 * Rj], [Rj, 0]]; }
+        parts.push({ mer: m, t: A.t, flat: j.a === 'plate', closed: j.a === 'plate' });
+        var b = j.b, B = shell(b) ? S.B[b] : null, mb = [];
+        if (b === 'cyl') { mb = [[Rj, 0], [Rj, 1.1 * Rj]]; }
+        else if (b === 'sphere') {
+            var pb = B.phi * D2R, Rs = Rj / Math.sin(pb);
+            for (k = 0; k <= n; k++) { var q = pb * (1 - k / n); mb.push([Rs * Math.sin(q), Rs * (Math.cos(q) - Math.cos(pb))]); }
+        } else if (b === 'cone') {
+            var tb = Math.tan(B.a * D2R);
+            for (k = 0; k <= n; k++) { var r2 = Rj * (1 - 0.78 * k / n); mb.push([r2, (Rj - r2) / tb]); }
+        } else if (b === 'plate') { mb = [[Rj, 0], [0, 0]]; }
+        else if (b === 'ring') { parts.push({ mer: [[Rj, 0], [Rj, 1.1 * Rj]], t: A.t }); }
+        else if (b === 'fixed') { parts.push({ mer: [[Rj, 0], [Rj * 1.35, 0]], t: A.t * 2, b: true, flat: true }); }
+        if (mb.length) { parts.push({ mer: mb, t: B.t, b: true, flat: b === 'plate', closed: b === 'plate' }); }
+        return { parts: parts, Rj: Rj };
+    }
+    function figures() {
+        var box = $('jFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, j = jt();
+        var dmax = 0, rmax = 0;
+        [R.pa, R.pb || []].forEach(function (pts) { pts.forEach(function (p) { dmax = Math.max(dmax, Math.abs(p.o.dR || 0), Math.abs(p.o.y || 0)); rmax = Math.max(rmax, p.rz[0]); }); });
+        var k = dmax > 0 ? 0.06 * rmax / dmax : 0;
+        function part(pts, type, I, label) {
+            var mer = pts.map(function (p) { return p.rz; }), def = pts.map(function (p) { return type === 'plate' ? [p.rz[0] + k * (p.o.dR || 0), p.rz[1] - k * (p.o.y || 0)] : [p.rz[0] + k * (p.o.dR || 0), p.rz[1]]; });
+            return { mer: mer, def: k ? def : null, t: I.t * 0, label: label };
+        }
+        var sc = Math.min((Math.min(Wf, 560) - 110) / (rmax || 1), 3), parts = [part(R.pa, j.a, R.A, 't ' + lenTxt(R.A.t))];
+        parts[0].t = R.A.t * sc;
+        if (R.pb) { var pb = part(R.pb, j.b, R.B, 't ' + lenTxt(R.B.t)); pb.t = R.B.t * sc; parts.push(pb); }
+        if (j.b === 'fixed') { parts[0].fixed = true; }
+        var wp = wholeParts(), wv = Math.min(Wf, 520), rw = 0, jn = jt();
+        wp.parts.forEach(function (p) { p.mer.forEach(function (q) { rw = Math.max(rw, q[0]); }); });
+        $('view3d').innerHTML = DR.solid({ W: wv, H: 260, elev: 25, parts: wp.parts, ring: jn.b && jn.b !== 'fixed' ? [wp.Rj, 0] : null })
+            + '';
+        $('viewTop').innerHTML = DR.solid({ W: wv, H: 260, elev: 90, parts: wp.parts, dims: { D: 'Ø ' + lenTxt(2 * rw) } }) + '';
+        $('jFig').innerHTML = DR.joint({ W: Math.min(Wf, 560), H: 300, parts: parts, joint: R.pa[0].rz, ring: j.b === 'ring' })
+            + '';
+        var x = xr();
+        $('vmFig').innerHTML = CH.chart({ W: Math.min(Wf, 560), H: 280, series: [{ pts: line(function (p) { return C.fromSI('stress', p.memb); }), cls: 'bl-curveB' }, { pts: line(function (p) { return C.fromSI('stress', p.vm); }), cls: 'pl-curve' }],
+            name: 'von Mises stress', unit: C.unit('stress'), xName: (R.pb ? 'First part ← joint → second part' : 'From the edge') + ' (' + C.unit('len') + ')', xmin: x[0], xmax: x[1], hline: { v: C.fromSI('stress', S.Sy / S.SF), label: 'Yield ÷ ' + nzn(S.SF, 2) } })
+            + legend([['', 'Worse face'], ['bl-ln-b', 'Membrane only']]);
+    }
+    function charts() {
+        var box = $('charts'), Wb = box.clientWidth || 900, n2 = Wb >= 600 ? 2 : 1, W2 = Math.floor((Wb - 16 * (n2 - 1)) / n2), x = xr(), su = C.unit('stress'), lu = C.unit('len');
+        var xn = (R.pb ? 'First part ← joint → second part' : 'From the edge') + ' (' + lu + ')';
+        function st(key) { return function (p) { return C.fromSI('stress', p[key]); }; }
+        var list = [
+            [{ series: [{ pts: line(st('in1')), cls: 'bl-curveB' }, { pts: line(st('out1')), cls: 'pl-curve' }], name: 'Meridional stress', unit: su, xName: xn, xmin: x[0], xmax: x[1] }, [['', 'Outer face'], ['bl-ln-b', 'Inner face']]],
+            [{ series: [{ pts: line(st('in2')), cls: 'bl-curveB' }, { pts: line(st('out2')), cls: 'pl-curve' }], name: 'Circumferential stress', unit: su, xName: xn, xmin: x[0], xmax: x[1] }, [['', 'Outer face'], ['bl-ln-b', 'Inner face']]],
+            [{ series: [{ pts: line(function (p) { return C.fromSI('len', p.o.dR || 0); }), cls: 'pl-curve' }], name: 'Change of radius', unit: lu, xName: xn, xmin: x[0], xmax: x[1] }, null],
+            [{ series: [{ pts: line(function (p) { return C.fromSI('mline', p.o.M1 || 0); }), cls: 'pl-curve' }], name: 'Meridional bending moment', unit: C.unit('mline'), xName: xn, xmin: x[0], xmax: x[1] }, null]];
+        box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
+        box.innerHTML = list.map(function (y) { y[0].W = W2; y[0].H = 230; return '<figure class="mb-0">' + CH.chart(y[0]) + (y[1] ? legend(y[1]) : '') + '</figure>'; }).join('');
+    }
+    function render() {
+        R = solve();
+        if (!fin(R.sa.worst.vm) || (R.sb && !fin(R.sb.worst.vm)) || !fin(R.X[0])) {
+            $('status').textContent = 'Check the sizes'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('jNote').textContent = 'These sizes give no result: check the radius, the thickness and the angles.';
+            ['checkTable', 'resTable', 'charts', 'jFig', 'vmFig'].forEach(function (id) { $(id).innerHTML = ''; }); return;
+        }
+        var list = checks();
+        plate(list); tables(list); figures(); charts();
+    }
+    fillInputs();
+    render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; if (R) { figures(); charts(); } } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

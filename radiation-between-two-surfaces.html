@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiation Between Two Surfaces Calculator – Calculate Twice</title>
+    <meta name="description" content="Radiation between flat, cylindrical, spherical and enclosing surfaces, with one or two shields: heat flux, shield temperatures, emissivities.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/radiation-between-two-surfaces.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Radiation Between Two Surfaces Calculator – Calculate Twice">
+    <meta property="og:description" content="Radiation between flat, cylindrical, spherical and enclosing surfaces, with one or two shields: heat flux, shield temperatures, emissivities.">
+    <meta property="og:url" content="https://www.calculatetwice.com/radiation-between-two-surfaces.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Radiation Between Two Surfaces Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Radiation between flat, cylindrical, spherical and enclosing surfaces, with one or two shields: heat flux, shield temperatures, emissivities.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/radiation-between-two-surfaces.html#app", "name": "Radiation Between Two Surfaces", "url": "https://www.calculatetwice.com/radiation-between-two-surfaces.html", "description": "Radiation between flat, cylindrical, spherical and enclosing surfaces, with one or two shields: heat flux, shield temperatures, emissivities.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Radiation Between Two Surfaces", "item": "https://www.calculatetwice.com/radiation-between-two-surfaces.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#radiation-between-two-surfaces">Radiation Between Two Surfaces</a>
+        <a href="#arrangement">Arrangement</a>
+        <a href="#surface-1">Surface 1</a>
+        <a href="#surface-2">Surface 2</a>
+        <a href="#shields">Shields</a>
+        <a href="#results">Results</a>
+        <a href="#emissivity">Emissivity of Surfaces</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="radiation-between-two-surfaces">
+        <h1 class="mb-3">Radiation Between Two Surfaces</h1>
+        <p>Work out the heat radiated between two surfaces that face or surround each other, such as flat plates, concentric cylinders or spheres, or a body in an enclosure, with up to two thin shields between them. See the heat flow, the heat flux at each surface, the shield temperatures and the radiation coefficient to add to convection.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The radiation calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Radiation heat transfer</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#arrangement" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="dFig"></figure>
+                <figure class="mb-0" id="cFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="arrangement">
+        <h2 class="border-top pt-4 mt-5">Arrangement</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inTask">Shields between the surfaces<span class="calc-hint" id="taskHint"></span></label>
+            <select class="form-select" id="inTask" data-k="task">
+                <option value="B">None</option>
+                <option value="C">One shield, x</option>
+                <option value="D">Two shields, x and y</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inGeo">Shape of the surfaces<span class="calc-hint" id="geoHint"></span></label>
+            <select class="form-select" id="inGeo" data-k="geo">
+                <option value="plane">Flat, facing each other</option>
+                <option value="cyl">Concentric cylinders</option>
+                <option value="sphere">Concentric spheres</option>
+                <option value="gen">Surface 1 wholly enclosed by surface 2</option>
+            </select>
+        </div>
+
+        <div class="calc-row" id="abRow">
+            <label for="inPa">Size of the surfaces, a × b<span class="calc-hint">The same for every surface and shield</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="inPa" data-k="pa" data-kind="len" data-min="0.001" data-max="1e7" step="any" inputmode="decimal" aria-label="Side, a"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group"><input type="number" class="form-control" id="inPb" data-k="pb" data-kind="len" data-min="0.001" data-max="1e7" step="any" inputmode="decimal" aria-label="Side, b"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row" id="d1Row">
+            <label for="inD1" id="d1Label">Diameter of surface 1, D1, and length, L</label>
+            <div class="cm-grid" id="d1Grid"><div class="input-group"><input type="number" class="form-control" id="inD1" data-k="D1" data-kind="len" data-min="0.001" data-max="1e7" step="any" inputmode="decimal" aria-label="Diameter of surface 1, D1"><span class="input-group-text" data-unit="len">mm</span></div><div class="input-group" id="lenBox"><input type="number" class="form-control" id="inL" data-k="L" data-kind="len" data-min="0.001" data-max="1e8" step="any" inputmode="decimal" aria-label="Length, L"><span class="input-group-text" data-unit="len">mm</span></div></div>
+        </div>
+        <div class="calc-row" id="d2Row">
+            <label for="inD2">Diameter of surface 2, D2<span class="calc-hint">At least D1</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inD2" data-k="D2" data-kind="len" data-min="0.001" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="a1Row">
+            <label for="inA1">Area of surface 1, A1</label>
+            <div class="input-group"><input type="number" class="form-control" id="inA1" data-k="A1" data-kind="m2" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2">m²</span></div>
+        </div>
+        <div class="calc-row" id="a2Row">
+            <label for="inA2">Area of surface 2, A2<span class="calc-hint">At least A1</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inA2" data-k="A2" data-kind="m2" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2">m²</span></div>
+        </div>
+    </section>
+
+    <section id="surface-1">
+        <h2 class="border-top pt-4 mt-5">Surface 1</h2>
+        <div class="calc-row">
+            <label for="inM1">Material and finish<span class="calc-hint" id="m1Hint"></span></label>
+            <select class="form-select" id="inM1" data-k="m1" data-num></select>
+        </div>
+        <div class="calc-row">
+            <label for="inE1">Emissivity, ε1<span class="calc-hint">From 0.001 to 1. Set by the material, or give your own</span></label>
+            <input type="number" class="form-control" id="inE1" data-k="e1" data-min="0.001" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inT1">Temperature, T1</label>
+            <div class="input-group"><input type="number" class="form-control" id="inT1" data-k="T1" data-kind="temp" data-min="-273" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+
+    <section id="surface-2">
+        <h2 class="border-top pt-4 mt-5" id="s2Head">Surface 2</h2>
+        <div class="calc-row" id="skyRow">
+            <label for="inSky">Temperature of the sky or space, Tsky<span class="calc-hint" id="skyHint"></span></label>
+            <select class="form-select" id="inSky" data-k="sky">
+                <option value="m6">Outdoors, the air less 6 K</option>
+                <option value="m12">Outdoors, the air less 12 K, a clear sky</option>
+                <option value="sw">Outdoors, clear sky from the air temperature, 0.0552 Ta^1.5</option>
+                <option value="space">Outer space, −270 °C</option>
+                <option value="own">Your own value</option>
+            </select>
+        </div>
+        <div class="calc-row" id="taRow">
+            <label for="inTa">Temperature of the air, Ta</label>
+            <div class="input-group"><input type="number" class="form-control" id="inTa" data-k="Ta" data-kind="temp" data-min="-100" data-max="100" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row" id="tkRow">
+            <label for="inTk">Sky or space temperature used, Tsky<span class="calc-hint" id="tkHint"></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inTk" data-k="Tk" data-kind="temp" data-min="-273" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+        <div class="calc-row" id="m2Row">
+            <label for="inM2">Material and finish<span class="calc-hint" id="m2Hint"></span></label>
+            <select class="form-select" id="inM2" data-k="m2" data-num></select>
+        </div>
+        <div class="calc-row" id="e2Row">
+            <label for="inE2">Emissivity, ε2<span class="calc-hint">From 0.001 to 1</span></label>
+            <input type="number" class="form-control" id="inE2" data-k="e2" data-min="0.001" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="t2Row">
+            <label for="inT2">Temperature, T2</label>
+            <div class="input-group"><input type="number" class="form-control" id="inT2" data-k="T2" data-kind="temp" data-min="-273" data-max="5000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp">°C</span></div>
+        </div>
+    </section>
+
+    <section id="shields">
+        <h2 class="border-top pt-4 mt-5">Shields</h2>
+        <p class="text-body-secondary small" id="shNone">Choose radiation with one or two shields under Arrangement to add them.</p>
+        <div class="calc-row" id="exRow">
+            <label for="inE3">Emissivity of shield x, facing surface 1 and facing away, ε3 and ε4<span class="calc-hint">Bright aluminium foil is about 0.04</span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="inE3" data-k="e3" data-min="0.001" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Shield x, face towards surface 1, ε3"><input type="number" class="form-control" id="inE4" data-k="e4" data-min="0.001" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Shield x, face away from surface 1, ε4"></div>
+        </div>
+        <div class="calc-row" id="dxRow">
+            <label for="inDx">Diameter of shield x, Dx<span class="calc-hint">Between D1 and D2</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDx" data-k="Dx" data-kind="len" data-min="0.001" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="axRow">
+            <label for="inAx">Area of shield x, Ax<span class="calc-hint">Between A1 and A2</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAx" data-k="Ax" data-kind="m2" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2">m²</span></div>
+        </div>
+        <div class="calc-row" id="eyRow">
+            <label for="inE5">Emissivity of shield y, facing shield x and facing away, ε5 and ε6</label>
+            <div class="cm-grid"><input type="number" class="form-control" id="inE5" data-k="e5" data-min="0.001" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Shield y, face towards shield x, ε5"><input type="number" class="form-control" id="inE6" data-k="e6" data-min="0.001" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Shield y, face away from shield x, ε6"></div>
+        </div>
+        <div class="calc-row" id="dyRow">
+            <label for="inDy">Diameter of shield y, Dy<span class="calc-hint">Between Dx and D2</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inDy" data-k="Dy" data-kind="len" data-min="0.001" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len">mm</span></div>
+        </div>
+        <div class="calc-row" id="ayRow">
+            <label for="inAy">Area of shield y, Ay<span class="calc-hint">Between Ax and A2</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAy" data-k="Ay" data-kind="m2" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2">m²</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="emissivity">
+        <h2 class="border-top pt-4 mt-5">Emissivity of Surfaces</h2>
+        <p>Total emissivity near room temperature, as a range where sources differ. The calculation takes the middle of the range. The emissivity of metals rises with temperature and much more with oxidation and roughness, so take a bright metal's value only for a surface that will stay bright.</p>
+        <div class="calc-row">
+            <label for="inEg">Group</label>
+            <select class="form-select" id="inEg"></select>
+        </div>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="emTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The surfaces are taken as grey and diffuse, with the space between them clear to radiation: a vacuum, or a dry gas such as air. Every surface sees all of the next one: flat plates close together compared with their size, long concentric cylinders, concentric spheres, or a body wholly enclosed by another.</li>
+            <li>Each gap between two surfaces i and j is a resistance 1 ÷ (εi Ai) + (1 ÷ εj − 1) ÷ Aj, and the heat flow is Q = σ (T1⁴ − T2⁴) ÷ ΣR, with σ = 5.670374419 × 10⁻⁸ W/(m²·K⁴) and the temperatures in kelvin. For two surfaces this is Q = σ A1 (T1⁴ − T2⁴) ÷ (1 ÷ ε1 + A1 ÷ A2 × (1 ÷ ε2 − 1)).</li>
+            <li>A shield is taken as thin, so it adds no resistance to conduction, and each face has its own emissivity. Each shield adds a gap, and so two more surface resistances. It settles where T⁴ = T1⁴ − Q × (the resistance between surface 1 and the shield) ÷ σ.</li>
+            <li>The radiation coefficient hr = q ÷ (T1 − T2) is the heat flux for each kelvin of difference, to add to the convection coefficient at the same face, as on the Flat Wall Heat Transfer and Insulated Pipe Wall Heat Transfer pages.</li>
+            <li>For one surface inside another of any shape, the heat flow holds, but the temperatures of the shields are only estimates, as the shapes are not taken into account.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The radiation network for grey surfaces and shields, from the heat transfer textbooks of Incropera and DeWitt and of Çengel and Ghajar.</li>
+            <li>The Stefan–Boltzmann constant, CODATA 2018.</li>
+
+            <li>Emissivities of materials and finishes from published engineering tables of total emissivity.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">Between Two Surfaces</h3>
+<dl class="eq-list">
+<dt>Areas</dt><dd><span class="eq-say">Flat plates <span class="eq"><var>A</var><sub>1</sub> = <var>A</var><sub>2</sub> = <var>a</var> <var>b</var></span>. Cylinders <span class="eq"><var>A</var> = π <var>D</var> <var>L</var></span>. Spheres <span class="eq"><var>A</var> = π <var>D</var><sup>2</sup></span>. Shields alike with their own <span class="eq"><var>D</var></span>. Other shapes, the areas you give.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of surface 1</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Area of surface 2</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Side of the plates</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Other side of the plates</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of a surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the cylinders</td><td>m</td></tr></tbody></table></dd>
+<dt>Resistance of a gap</dt><dd><span class="eq"><var>R</var><sub>ij</sub> = <span class="eq-fr"><span>1</span><span><var>ε</var><sub>i</sub> <var>A</var><sub>i</sub></span></span> + <span class="eq-fr"><span>1</span><span><var>A</var><sub>j</sub></span></span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>1</span><span><var>ε</var><sub>j</sub></span></span> − 1<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Surface <span class="eq"><var>i</var></span> inside or facing surface <span class="eq"><var>j</var></span>, view factor 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var><sub>ij</sub></span></th><td>Resistance of a gap</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>i</sub></span></th><td>Emissivity of the surface sending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>i</sub></span></th><td>Area of the surface sending</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>j</sub></span></th><td>Area of the surface receiving</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>j</sub></span></th><td>Emissivity of the surface receiving</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Surface sending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Surface receiving</td><td>–</td></tr></tbody></table></dd>
+<dt>Total resistance</dt><dd><span class="eq">Σ<var>R</var> = <var>R</var><sub>12</sub></span><span class="eq-note">With a shield x, <span class="eq"><var>R</var><sub>1x</sub> + <var>R</var><sub>x2</sub></span>. With shields x and y, <span class="eq"><var>R</var><sub>1x</sub> + <var>R</var><sub>xy</sub> + <var>R</var><sub>y2</sub></span>. A shield has emissivity <span class="eq"><var>ε</var><sub>3</sub></span> or <span class="eq"><var>ε</var><sub>5</sub></span> on the side to surface 1 and <span class="eq"><var>ε</var><sub>4</sub></span> or <span class="eq"><var>ε</var><sub>6</sub></span> on the other.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Σ<var>R</var></span></th><td>Total resistance to radiation</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>12</sub></span></th><td>Resistance from surface 1 to 2</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1x</sub></span></th><td>Resistance from surface 1 to shield x</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>x2</sub></span></th><td>Resistance from shield x to surface 2</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>xy</sub></span></th><td>Resistance from shield x to shield y</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>y2</sub></span></th><td>Resistance from shield y to surface 2</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>3</sub></span></th><td>Emissivity of a shield on the side to surface 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>5</sub></span></th><td>Emissivity of shield y on the side to surface 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>4</sub></span></th><td>Emissivity of a shield on the side to surface 2</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>6</sub></span></th><td>Emissivity of shield y on the side to surface 2</td><td>–</td></tr></tbody></table></dd>
+<dt>Heat flow</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span><var>σ</var>(<var>T</var><span class="eq-ss"><sup>4</sup><sub>1</sub></span> − <var>T</var><span class="eq-ss"><sup>4</sup><sub>2</sub></span>)</span><span>Σ<var>R</var></span></span></span><span class="eq-note">Temperatures in kelvin</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Stefan–Boltzmann constant, 5.670374 × 10⁻⁸</td><td>W/(m²·K⁴)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature of surface 1</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature of surface 2</td><td>K</td></tr><tr><th scope="row"><span class="eq">Σ<var>R</var></span></th><td>Total resistance to radiation</td><td>1/m²</td></tr></tbody></table></dd>
+<dt>Heat flux at surface 1</dt><dd><span class="eq"><var>q</var><sub>1</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>A</var><sub>1</sub></span></span></span><span class="eq-note">At surface 2 <span class="eq"><var>q</var><sub>2</sub> = −<var>Q</var>/<var>A</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>1</sub></span></th><td>Heat flux at surface 1</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of surface 1</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>2</sub></span></th><td>Heat flux at surface 2</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Area of surface 2</td><td>m²</td></tr></tbody></table></dd>
+<dt>Radiation coefficient</dt><dd><span class="eq"><var>h</var><sub>r1</sub> = |<span class="eq-fr"><span><var>q</var><sub>1</sub></span><span><var>T</var><sub>1</sub> − <var>T</var><sub>2</sub></span></span>|</span><span class="eq-note">And <span class="eq"><var>h</var><sub>r2</sub></span> from <span class="eq"><var>q</var><sub>2</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>r1</sub></span></th><td>Radiation coefficient at surface 1</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>1</sub></span></th><td>Heat flux at surface 1</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature of surface 1</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature of surface 2</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>r2</sub></span></th><td>Radiation coefficient at surface 2</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>2</sub></span></th><td>Heat flux at surface 2</td><td>W/m²</td></tr></tbody></table></dd>
+<dt>Heat flow of black bodies</dt><dd><span class="eq"><var>Q</var><sub>b</sub> = <var>σ</var> <var>A</var><sub>1</sub>(<var>T</var><span class="eq-ss"><sup>4</sup><sub>1</sub></span> − <var>T</var><span class="eq-ss"><sup>4</sup><sub>2</sub></span>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>b</sub></span></th><td>Heat flow of black bodies</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Stefan–Boltzmann constant, 5.670374 × 10⁻⁸</td><td>W/(m²·K⁴)</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Area of surface 1</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature of surface 1</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Temperature of surface 2</td><td>K</td></tr></tbody></table></dd>
+<dt>Effective emissivity</dt><dd><span class="eq"><var>ε</var><sub>e</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>Q</var><sub>b</sub></span></span></span><span class="eq-note">Of the whole arrangement, on area 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>e</sub></span></th><td>Effective emissivity</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>b</sub></span></th><td>Heat flow of black bodies</td><td>W</td></tr></tbody></table></dd>
+<dt>Temperature of a shield</dt><dd><span class="eq"><var>T</var><sub>x</sub> = <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>T</var><span class="eq-ss"><sup>4</sup><sub>1</sub></span> − <span class="eq-fr"><span><var>Q</var> <var>R</var><sub>1x</sub></span><span><var>σ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1/4</sup></span></span><span class="eq-note">Shield y with the resistance before it, <span class="eq"><var>R</var><sub>1x</sub> + <var>R</var><sub>xy</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>x</sub></span></th><td>Temperature of shield x</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature of surface 1</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>1x</sub></span></th><td>Resistance from surface 1 to shield x</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Stefan–Boltzmann constant, 5.670374 × 10⁻⁸</td><td>W/(m²·K⁴)</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>xy</sub></span></th><td>Resistance from shield x to shield y</td><td>1/m²</td></tr></tbody></table></dd>
+<dt>Heat flow without shields</dt><dd><span class="eq-say"><span class="eq"><var>Q</var></span> with <span class="eq">Σ<var>R</var> = <var>R</var><sub>12</sub></span>, to compare</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq">Σ<var>R</var></span></th><td>Total resistance to radiation</td><td>1/m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>12</sub></span></th><td>Resistance from surface 1 to 2</td><td>1/m²</td></tr></tbody></table></dd>
+<dt>Heat flow per length of cylinder</dt><dd><span class="eq"><var>Q</var><sub>L</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>L</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>L</sub></span></th><td>Heat flow per metre of cylinder</td><td>W/m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat flow</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the cylinders</td><td>m</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same surfaces and shields. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related"><li><a href="radiation-to-the-sky-or-space.html">Radiation to the Sky or Space</a><span class="text-body-secondary">To a clear or cloudy sky, or outer space.</span></li><li><a href="flat-wall-heat-transfer.html">Flat Wall Heat Transfer</a><span class="text-body-secondary">Conduction and convection through layers, with radiation from the faces.</span></li><li><a href="insulated-pipe-wall-heat-transfer.html">Insulated Pipe Wall Heat Transfer</a><span class="text-body-secondary">Heat lost from a pipe through its insulation.</span></li><li><a href="solar-radiation.html">Solar Radiation</a><span class="text-body-secondary">The sunshine a surface takes in.</span></li></ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#radiation-between-two-surfaces" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+var PART = 'two';
+document.addEventListener('DOMContentLoaded', function () {
+/* Radiation to the Sky or Space, and Radiation Between Two Surfaces. The radiation network is in heat-engine.js (°C, m², W), the emissivities in heat-data.js, the form
+   handling in fluid-ui.js and the chart in ballistics-draw.js; the drawing of the surfaces is below. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !H || !H.radiation || !H.D || !H.D.emis || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    /* two pages share this script: radiation to the sky or space, and radiation between two surfaces with shields as an option */
+    var SKY = typeof PART === 'string' && PART === 'sky', SLUG = SKY ? 'radiation-to-the-sky-or-space' : 'radiation-between-two-surfaces';
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.rad.' + (SKY ? 'sky' : 'two') + '.v1', NB = ' ', E = H.D.emis;
+    var GROUPS = H.D.emisGroups;
+    function ei(name) { for (var i = 0; i < E.length; i++) { if (E[i].n === name) { return i; } } return -1; }
+    function mid(i) { var m = E[i]; return m ? Math.max(0.001, Math.round((m.min + m.max) / 2 * 100) / 100) : null; }
+    var DEF = { u: 'si', task: SKY ? 'A' : 'B', geo: 'cyl', pa: 1000, pb: 1000, D1: 200, L: 1000, D2: 400, A1: 1, A2: 2, m1: ei('Stainless steel: type 301'), e1: 0.59, T1: 200,
+        sky: 'm12', Ta: 20, Tk: 8, m2: ei('Stainless steel: type 316, polished'), e2: 0.47, T2: 20, e3: 0.05, e4: 0.05, Dx: 250, Ax: 1.25, e5: 0.33, e6: 0.6, Dy: 300, Ay: 1.5 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    var ORDER = E.map(function (m, i) { return i; }).sort(function (a, b) { return E[a].n.localeCompare(E[b].n); });
+    function inGroup(g) { return ORDER.filter(function (i) { return E[i].group === g; }); }
+    var MOPT = GROUPS.map(function (g) {
+        return '<optgroup label="' + esc(g) + '">' + inGroup(g).map(function (i) { return '<option value="' + i + '">' + esc(E[i].n) + '</option>'; }).join('') + '</optgroup>';
+    }).join('') + '<option value="-1">Your own emissivity</option>';
+    $('inM1').innerHTML = MOPT; $('inM2').innerHTML = MOPT;
+    $('inEg').innerHTML = GROUPS.map(function (g, i) { return '<option value="' + i + '">' + esc(g) + '</option>'; }).join('');
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u;
+    if (SKY) { S.task = 'A'; } else if (S.task === 'A') { S.task = 'B'; }
+    if (S.sky !== 'own') { var t0 = H.skyT(S.Ta, S.sky); if (fin(t0)) { S.Tk = Math.max(-273, +t0.toFixed(2)); } }
+    C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function tmp(v) { return fin(v) ? num(C.fromSI('temp', v), 1) + NB + C.unit('temp') : '–'; }
+    function ee(v) { return fin(v) ? String(+v.toFixed(3)) : '–'; }
+    function range(i) { var m = E[i]; return m ? (m.min === m.max ? ee(m.min) : ee(m.min) + ' to ' + ee(m.max)) : ''; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function skyT() { return S.sky === 'own' ? S.Tk : H.skyT(S.Ta, S.sky); }
+    function after(k) {
+        if (k === 'm1' && S.m1 >= 0) { S.e1 = mid(S.m1); }
+        if (k === 'm2' && S.m2 >= 0) { S.e2 = mid(S.m2); }
+        if (k === 'e1') { S.m1 = -1; $('inM1').value = '-1'; }
+        if (k === 'e2') { S.m2 = -1; $('inM2').value = '-1'; }
+        if ((k === 'sky' || k === 'Ta') && S.sky !== 'own') { var t = skyT(); if (fin(t)) { S.Tk = Math.max(-273, +t.toFixed(2)); } }
+        if (k === 'u' || k === 'm1' || k === 'm2' || k === 'sky' || k === 'Ta') { C.units = S.u; U.fill(S); }
+        showRows();
+    }
+    U.bind(S, changed, after);
+    function showRows() {
+        var A = S.task === 'A', sh = S.task === 'C' || S.task === 'D', two = S.task === 'D', g = S.geo;
+        $('abRow').hidden = g !== 'plane'; $('d1Row').hidden = g !== 'cyl' && g !== 'sphere'; $('d2Row').hidden = A || (g !== 'cyl' && g !== 'sphere');
+        $('lenBox').hidden = g !== 'cyl'; $('d1Grid').className = g === 'cyl' ? 'cm-grid' : '';
+        $('d1Label').firstChild.textContent = g === 'cyl' ? 'Diameter of surface 1, D1, and length, L' : 'Diameter of surface 1, D1';
+        $('a1Row').hidden = g !== 'gen'; $('a2Row').hidden = A || g !== 'gen';
+        $('s2Head').textContent = A ? 'Sky or Space' : 'Surface 2';
+        $('skyRow').hidden = !A; $('taRow').hidden = !A || S.sky === 'own' || S.sky === 'space'; $('tkRow').hidden = !A;
+        $('inTk').disabled = S.sky !== 'own';
+        $('tkHint').textContent = S.sky === 'own' ? 'Such as the walls of a large room, or −270 °C for outer space' : 'Worked out from the choice above';
+        ['m2Row', 'e2Row', 't2Row'].forEach(function (r) { $(r).hidden = A; });
+        $('shNone').hidden = sh; $('exRow').hidden = !sh; $('eyRow').hidden = !two;
+        $('dxRow').hidden = !sh || (g !== 'cyl' && g !== 'sphere'); $('dyRow').hidden = !two || (g !== 'cyl' && g !== 'sphere');
+        $('axRow').hidden = !sh || g !== 'gen'; $('ayRow').hidden = !two || g !== 'gen';
+        $('taskHint').textContent = A ? 'Surface 1 radiates to surroundings far larger than itself' : sh ? 'Thin shields, such as foils, between the surfaces' : 'Surface 1 facing, or inside, surface 2';
+        $('geoHint').textContent = A ? (g === 'cyl' ? 'Its ends left out' : g === 'gen' ? 'Give its area' : '') : g === 'plane' ? 'Gaps small next to the size of the plates' : g === 'cyl' ? 'Long next to the diameter. Surface 1 the inner one' : g === 'sphere' ? 'Surface 1 the inner one' : 'Any shapes. Give the areas';
+        $('m1Hint').textContent = S.m1 >= 0 ? 'Emissivity ' + range(S.m1) + (E[S.m1].min !== E[S.m1].max ? '. The middle is used' : '') : '';
+        $('m2Hint').textContent = S.m2 >= 0 ? 'Emissivity ' + range(S.m2) + (E[S.m2].min !== E[S.m2].max ? '. The middle is used' : '') : '';
+        $('skyHint').textContent = S.sky === 'sw' ? 'For air from about −30 to +50 °C' : S.sky === 'space' ? 'About 3 K' : '';
+    }
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
+    C.fold(['inTk'], { list: false });
+    C.shareButtons(shareLink);
+    /* areas in m² and the sizes the drawing uses */
+    function areas() {
+        var g = S.geo, a;
+        if (g === 'plane') { a = S.pa * S.pb / 1e6; return { A1: a, A2: a, Ax: a, Ay: a }; }
+        if (g === 'cyl') { return { A1: Math.PI * S.D1 * S.L / 1e6, A2: Math.PI * S.D2 * S.L / 1e6, Ax: Math.PI * S.Dx * S.L / 1e6, Ay: Math.PI * S.Dy * S.L / 1e6 }; }
+        if (g === 'sphere') { return { A1: Math.PI * S.D1 * S.D1 / 1e6, A2: Math.PI * S.D2 * S.D2 / 1e6, Ax: Math.PI * S.Dx * S.Dx / 1e6, Ay: Math.PI * S.Dy * S.Dy / 1e6 }; }
+        return { A1: S.A1, A2: S.A2, Ax: S.Ax, Ay: S.Ay };
+    }
+    function problem() {
+        var g = S.geo, t = S.task;
+        if (t === 'A') { return ''; }
+        if (g === 'plane') { return ''; }
+        var d = g === 'gen' ? [S.A1, S.Ax, S.Ay, S.A2] : [S.D1, S.Dx, S.Dy, S.D2], n = g === 'gen' ? 'area' : 'diameter', list = t === 'B' ? [d[0], d[3]] : t === 'C' ? [d[0], d[1], d[3]] : d;
+        for (var i = 1; i < list.length; i++) { if (list[i] < list[i - 1]) { return t === 'B' ? 'Surface 2 encloses surface 1, so its ' + n + ' must be at least that of surface 1.' : 'Going out from surface 1, each ' + n + ' must be at least the one inside it: surface 1, ' + (t === 'D' ? 'shield x, shield y' : 'shield x') + ', surface 2.'; } }
+        return '';
+    }
+    function run(task, T1) { var a = areas(); return H.radiation({ task: task, T1: T1, T2: S.task === 'A' ? skyT() : S.T2, A1: a.A1, A2: a.A2, Ax: a.Ax, Ay: a.Ay, e1: S.e1, e2: S.e2, e3: S.e3, e4: S.e4, e5: S.e5, e6: S.e6 }); }
+    function blank(msg) {
+        X = null;
+        $('status').className = 'badge text-bg-danger'; $('status').textContent = 'Check the sizes';
+        $('placeName').textContent = 'Radiation heat transfer'; $('placeSub').textContent = '';
+        $('facts').innerHTML = ''; $('note').textContent = msg; $('resTable').innerHTML = ''; $('dFig').innerHTML = ''; $('cFig').innerHTML = '';
+        $('barPlace').textContent = 'Radiation'; $('barValue').textContent = 'Check the sizes'; $('calcBar').hidden = false;
+    }
+    function lc(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+    function render() {
+        var msg = problem();
+        if (msg) { blank(msg); return; }
+        var a = areas(), T2 = S.task === 'A' ? skyT() : S.T2, r = run(S.task, S.T1), A = S.task === 'A', sh = S.task === 'C' || S.task === 'D';
+        var bare = sh ? run('B', S.T1) : null, k1 = S.T1 + 273.15, k2 = T2 + 273.15, black = H.SIGMA * a.A1 * (Math.pow(k1, 4) - Math.pow(k2, 4));
+        var eff = black !== 0 ? r.Q / black : NaN;
+        X = { r: r, a: a, T2: T2, bare: bare };
+        var dir = r.Q > 0 ? 'out' : r.Q < 0 ? 'in' : 'none';
+        $('status').className = 'badge ' + (dir === 'out' ? 'text-bg-primary' : dir === 'in' ? 'text-bg-primary' : 'text-bg-secondary');
+        $('status').textContent = dir === 'out' ? (A ? 'Losing heat' : 'Surface 1 to 2') : dir === 'in' ? (A ? 'Gaining heat' : 'Surface 2 to 1') : 'No heat flow';
+        $('placeName').textContent = show('w', Math.abs(r.Q), 4);
+        var where = A ? (S.sky === 'space' ? 'to outer space' : 'to the sky') : S.task === 'B' ? 'between the surfaces' : S.task === 'C' ? 'through one shield' : 'through two shields';
+        $('placeSub').textContent = 'Heat flow ' + where + ', ' + tmp(S.T1) + ' to ' + tmp(T2);
+        var F = [['Heat flow, Q12', show('w', r.Q, 4), r.Q >= 0 ? 'From surface 1' : 'Into surface 1'],
+            ['Heat flux at surface 1, q1', show('flux', r.q1, 4), 'On ' + show('m2', a.A1, 4)],
+            [A ? 'Heat flux into the surroundings' : 'Heat flux at surface 2', show('flux', -r.q2, 4), A ? 'Per area of surface 1' : 'On ' + show('m2', a.A2, 4)]];
+        if (sh) { F.push(['Temperature of shield x', tmp(r.shields[0]), S.task === 'D' ? 'Shield y ' + tmp(r.shields[1]) : 'ε ' + ee(S.e3) + ' and ' + ee(S.e4)]); F.push(['Heat flow without shields', show('w', bare.Q, 4), 'Shields pass ' + sig(100 * r.Q / bare.Q, 3) + ' % of it']); }
+        else { F.push(['Effective emissivity', ee(eff), 'Q ÷ (σ A1 (T1⁴ − T2⁴))']); F.push(['Heat flow of black bodies', show('w', black, 4), 'With ε = 1 at every face']); }
+        F.push(['Radiation coefficient, hr1', show('htc', r.hr1, 4), 'q1 ÷ (T1 − T2)']);
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        var note = A ? 'Surface 1 at ' + tmp(S.T1) + ' ' + (r.Q >= 0 ? 'radiates ' : 'takes in ') + show('w', Math.abs(r.Q), 3) + ' ' + where + ' at ' + tmp(T2) + '.'
+            : sh ? 'The ' + (S.task === 'D' ? 'two shields cut' : 'shield cuts') + ' the heat flow from ' + show('w', Math.abs(bare.Q), 3) + ' to ' + show('w', Math.abs(r.Q), 3) + ', by ' + sig(100 * (1 - r.Q / bare.Q), 3) + ' %.'
+            : 'With emissivities ' + ee(S.e1) + ' and ' + ee(S.e2) + ', the surfaces pass ' + sig(100 * eff, 3) + ' % of the heat that black bodies would.';
+        if (S.T1 === T2) { note = 'The surfaces are at the same temperature, so no heat flows.'; }
+        $('note').textContent = note;
+        var rows = [], imp = C.units === 'imp', rk = imp ? 0.09290304 : 1, ru = imp ? 'ft⁻²' : 'm⁻²';
+        function rw(n, v, c) { rows.push([n, v, c || '']); }
+        var gx = S.geo === 'cyl' ? 'π D L' : S.geo === 'sphere' ? 'π D²' : S.geo === 'plane' ? 'a × b' : 'Given';
+        rw('Area of surface 1, A1', show('m2', a.A1, 4), gx);
+        if (!A) { rw('Area of surface 2, A2', show('m2', a.A2, 4), gx); }
+        if (sh) { rw('Area of shield x, Ax', show('m2', a.Ax, 4), gx); }
+        if (S.task === 'D') { rw('Area of shield y, Ay', show('m2', a.Ay, 4), gx); }
+        if (A) { rw('Temperature of the sky or space, Tsky', tmp(T2), S.sky === 'own' ? 'Your value' : S.sky === 'space' ? 'Outer space' : 'From the air at ' + tmp(S.Ta)); }
+        var gaps = A ? ['Surface 1 to the surroundings'] : S.task === 'B' ? ['Surface 1 to surface 2'] : S.task === 'C' ? ['Surface 1 to shield x', 'Shield x to surface 2'] : ['Surface 1 to shield x', 'Shield x to shield y', 'Shield y to surface 2'];
+        r.rs.forEach(function (x, i) { rw('Resistance, ' + lc(gaps[i]), sig(x * rk, 4) + NB + ru, A ? '1 ÷ (ε1 A1)' : '1 ÷ (εi Ai) + (1 ÷ εj − 1) ÷ Aj'); });
+        if (r.rs.length > 1) { rw('Total resistance, ΣR', sig(r.Rsum * rk, 4) + NB + ru, ''); }
+        rw('Heat flow, Q12', show('w', r.Q, 5), 'σ (T1⁴ − T2⁴) ÷ ΣR');
+        if (S.geo === 'cyl') { rw('Heat flow per length of cylinder', show('wm', r.Q / (S.L / 1000), 4), ''); }
+        rw('Heat flux at surface 1, q1', show('flux', r.q1, 5), 'Q12 ÷ A1');
+        rw(A ? 'Heat flux into the surroundings' : 'Heat flux at surface 2, q21', show('flux', r.q2, 5), A ? '' : '−Q12 ÷ A2. Negative, as surface 2 takes it in');
+        rw('Radiation coefficient at surface 1, hr1', show('htc', r.hr1, 4), '|q1 ÷ (T1 − T2)|');
+        if (!A) { rw('Radiation coefficient at surface 2, hr2', show('htc', r.hr2, 4), '|q21 ÷ (T1 − T2)|'); }
+        if (sh) { r.shields.forEach(function (t, i) { rw('Temperature of shield ' + (i ? 'y' : 'x'), tmp(t), S.geo === 'gen' ? 'An estimate for these shapes' : ''); }); rw('Heat flow without shields', show('w', bare.Q, 5), 'Shields pass ' + sig(100 * r.Q / bare.Q, 4) + ' %'); }
+        rw('Effective emissivity', ee(eff), 'Of the whole arrangement, on area 1');
+        rw('Heat flow of black bodies', show('w', black, 5), 'σ A1 (T1⁴ − T2⁴)');
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Radiation'; $('barValue').textContent = 'Q12 ' + show('w', r.Q, 4) + ' · q1 ' + show('flux', r.q1, 4) + (sh ? ' · shield x ' + tmp(r.shields[0]) : '');
+        $('calcBar').hidden = false;
+        figures();
+    }
+    /* the drawing, in the style of the other drawings: the parts in steel, the heat flow as a load arrow, each label beside its part
+       and the diameters dimensioned below */
+    function f(v) { v = +v; return isFinite(v) ? Math.round(v * 10) / 10 : 0; }
+    function tw(t, px) { return String(t).length * (px || 12) * 0.55; }
+    function Pen() { this.s = ''; this.x0 = Infinity; this.y0 = Infinity; this.x1 = -Infinity; this.y1 = -Infinity; }
+    Pen.prototype.ext = function (x, y) { if (isFinite(x) && isFinite(y)) { this.x0 = Math.min(this.x0, x); this.y0 = Math.min(this.y0, y); this.x1 = Math.max(this.x1, x); this.y1 = Math.max(this.y1, y); } };
+    Pen.prototype.line = function (x1, y1, x2, y2, cls) { this.ext(x1, y1); this.ext(x2, y2); this.s += '<line x1="' + f(x1) + '" y1="' + f(y1) + '" x2="' + f(x2) + '" y2="' + f(y2) + '" class="' + cls + '"></line>'; };
+    Pen.prototype.circle = function (x, y, r, cls) { this.ext(x - r, y - r); this.ext(x + r, y + r); this.s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" class="' + cls + '"></circle>'; };
+    Pen.prototype.path = function (d, cls, box) { this.ext(box[0], box[1]); this.ext(box[2], box[3]); this.s += '<path d="' + d + '" class="' + cls + '" fill-rule="evenodd"></path>'; };
+    Pen.prototype.poly = function (pts, cls) { var me = this; pts.forEach(function (p) { me.ext(p[0], p[1]); }); this.s += '<polygon points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" class="' + cls + '"></polygon>'; };
+    Pen.prototype.text = function (x, y, t, cls, anchor, px) {
+        var w = tw(t, px), xa = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x;
+        this.ext(xa, y - 11); this.ext(xa + w, y + 4);
+        this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor && anchor !== 'start' ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>';
+    };
+    /* the heat flow: a load arrow from (x1, y1) to its point at (x2, y2) */
+    Pen.prototype.arrow = function (x1, y1, x2, y2) {
+        var a = Math.atan2(y2 - y1, x2 - x1), h = 9, w = 0.38;
+        this.line(x1, y1, x2 - h * 0.8 * Math.cos(a), y2 - h * 0.8 * Math.sin(a), 'wd-load');
+        this.poly([[x2, y2], [x2 - h * Math.cos(a - w), y2 - h * Math.sin(a - w)], [x2 - h * Math.cos(a + w), y2 - h * Math.sin(a + w)]], 'wd-loadhead');
+    };
+    /* a name and a line of detail, with a leader to a dot on its surface when there is one */
+    Pen.prototype.tag = function (x, y, name, sub, anchor, from) {
+        if (from) { this.line(from[0], from[1], x - 4, y - 4, 'wd-dim'); this.circle(from[0], from[1], 1.8, 'wd-leaddot'); }
+        this.text(x, y, name, 'wd-gtxt', anchor); if (sub) { this.text(x, y + 14, sub, 'wd-small', anchor, 11.5); }
+    };
+    /* a diameter below the part: extension lines down from yFrom, the dimension line at y, and its figure above the line, or to the right of xOut when it does not fit */
+    Pen.prototype.dimH = function (xa, xb, yFrom, y, t, xOut) {
+        var me = this;
+        [xa, xb].forEach(function (x) { me.line(x, yFrom + 2, x, y + 4, 'wd-ext'); me.line(x - 3, y + 3, x + 3, y - 3, 'wd-dim'); });
+        if (xb - xa >= tw(t) + 10) { this.line(xa, y, xb, y, 'wd-dim'); this.text((xa + xb) / 2, y - 5, t, 'wd-dtxt', 'middle'); }
+        else { var xr = Math.max(xb, xOut) + 8; this.line(xa, y, xr, y, 'wd-dim'); this.text(xr + 3, y + 4, t, 'wd-dtxt', 'start'); }
+    };
+    Pen.prototype.svg = function (maxW, label) {
+        var pad = 6, x = this.x0 - pad, y = this.y0 - pad, w = this.x1 - this.x0 + 2 * pad, h = this.y1 - this.y0 + 2 * pad, k = Math.min(1, maxW / w);
+        return '<svg viewBox="' + f(x) + ' ' + f(y) + ' ' + f(w) + ' ' + f(h) + '" width="' + f(w * k) + '" height="' + f(h * k) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + this.s + '</svg>';
+    };
+    /* outlines: a circle, or a rounded box for a body of any shape, its half sizes w and h */
+    function outline(cx, cy, w, h, box) {
+        if (!box) { return 'M' + f(cx - w) + ' ' + f(cy) + 'a' + f(w) + ' ' + f(w) + ' 0 1 0 ' + f(2 * w) + ' 0a' + f(w) + ' ' + f(w) + ' 0 1 0 ' + f(-2 * w) + ' 0Z'; }
+        var r = Math.min(w, h) * 0.3;
+        return 'M' + f(cx - w + r) + ' ' + f(cy - h) + 'H' + f(cx + w - r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(cx + w) + ' ' + f(cy - h + r) + 'V' + f(cy + h - r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(cx + w - r) + ' ' + f(cy + h)
+            + 'H' + f(cx - w + r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(cx - w) + ' ' + f(cy + h - r) + 'V' + f(cy - h + r) + 'A' + f(r) + ' ' + f(r) + ' 0 0 1 ' + f(cx - w + r) + ' ' + f(cy - h) + 'Z';
+    }
+    /* how far out from the centre the outline lies at angle a */
+    function reach(w, h, a, box) { return box ? Math.min(w / Math.max(1e-9, Math.abs(Math.cos(a))), h / Math.max(1e-9, Math.abs(Math.sin(a)))) : w; }
+    function diagram(W) {
+        var A = S.task === 'A', r = X.r, T2 = X.T2, out = r.Q >= 0, flow = r.Q !== 0 && S.T1 !== T2, P = new Pen();
+        var items = [{ n: 'Surface 1', d: tmp(S.T1) + ', ε ' + ee(S.e1) }];
+        if (S.task === 'C' || S.task === 'D') { items.push({ n: 'Shield x', d: tmp(r.shields[0]) + ', ε ' + ee(S.e3) + ' | ' + ee(S.e4), sh: true }); }
+        if (S.task === 'D') { items.push({ n: 'Shield y', d: tmp(r.shields[1]) + ', ε ' + ee(S.e5) + ' | ' + ee(S.e6), sh: true }); }
+        var sky = { n: S.sky === 'space' ? 'Outer space' : 'Sky', d: tmp(T2) + ', black body' };
+        if (!A) { items.push({ n: 'Surface 2', d: tmp(T2) + ', ε ' + ee(S.e2) }); }
+        var Qt = 'Q12 ' + show('w', Math.abs(r.Q), 3), labW = Math.max.apply(null, items.concat(A ? [sky] : []).map(function (it) { return Math.max(tw(it.n), tw(it.d, 11.5)); }));
+        if (S.geo === 'plane') {
+            var n = items.length, top = 0, bot = 130, mid = 65, tp = 14;
+            if (A) {
+                P.path('M' + (-tp) + ' ' + top + 'H0V' + bot + 'H' + (-tp) + 'Z', 'wd-part', [-tp, top, 0, bot]);
+                [top + 24, mid, bot - 24].forEach(function (y) { if (flow) { if (out) { P.arrow(6, y, 46, y); } else { P.arrow(46, y, 6, y); } } });
+                P.text(58, top + 28, Qt, 'wd-ltxt', 'start', 12.5);
+                P.tag(58, mid + 2, sky.n, sky.d, 'start');
+                P.tag(-tp, bot + 20, items[0].n, items[0].d, 'start');
+                return P.svg(W, 'Surface 1 radiating to the ' + lc(sky.n));
+            }
+            var g = Math.max(100, Math.min(150, (W - 2 * tp - 24) / Math.max(1, n - 1)));
+            items.forEach(function (it, i) {
+                var x = i * g;
+                if (i === 0) { P.path('M' + f(x - tp) + ' ' + top + 'H' + f(x) + 'V' + bot + 'H' + f(x - tp) + 'Z', 'wd-part', [x - tp, top, x, bot]); }
+                else if (i === n - 1) { P.path('M' + f(x) + ' ' + top + 'H' + f(x + tp) + 'V' + bot + 'H' + f(x) + 'Z', 'wd-part', [x, top, x + tp, bot]); }
+                else { P.path('M' + f(x - 1.5) + ' ' + top + 'H' + f(x + 1.5) + 'V' + bot + 'H' + f(x - 1.5) + 'Z', 'wd-part', [x - 1.5, top, x + 1.5, bot]); }
+                var xc = i === 0 ? x - tp / 2 : i === n - 1 ? x + tp / 2 : x;
+                P.text(xc, bot + 20, it.n, 'wd-gtxt', 'middle'); P.text(xc, bot + 34, it.d.split(', ')[0], 'wd-small', 'middle', 11.5); P.text(xc, bot + 48, it.d.split(', ')[1], 'wd-small', 'middle', 11.5);
+                if (i > 0 && flow) { var xa = (i - 1) * g + (i > 1 ? 1.5 : 0) + 6, xb = x - (i < n - 1 ? 1.5 : 0) - 6; if (out) { P.arrow(xa, mid, xb, mid); } else { P.arrow(xb, mid, xa, mid); } }
+            });
+            if (tw(Qt, 12.5) <= g - 12) { P.text(g / 2, mid - 9, Qt, 'wd-ltxt', 'middle', 12.5); } else { P.text((n - 1) * g / 2, top - 10, Qt, 'wd-ltxt', 'middle', 12.5); }
+            return P.svg(W, 'The surfaces side by side, their temperatures and emissivities, and the heat flow between them');
+        }
+        /* cylinders, spheres or bodies of any shape, one inside another, or one body radiating all round */
+        var box = S.geo === 'gen', hy = box ? 0.8 : 1, cx = 0, cy = 0, aQ = Math.PI + 0.52, leftW = tw(Qt, 12.5) + 14, rads, Ro, t = 10;
+        if (A) { rads = [46]; Ro = 46; }
+        else {
+            Ro = Math.max(62, Math.min(112, (W - leftW - 18 - labW - 16) / 2));
+            var ds = box ? [X.a.A1, X.a.Ax, X.a.Ay, X.a.A2].map(Math.sqrt) : [S.D1, S.Dx, S.Dy, S.D2];
+            ds = S.task === 'B' ? [ds[0], ds[3]] : S.task === 'C' ? [ds[0], ds[1], ds[3]] : ds;
+            rads = ds.map(function (d) { return (Ro - t) * d / ds[ds.length - 1]; });
+            rads[0] = Math.max(rads[0], 8);
+            for (var i = 1; i < rads.length; i++) { rads[i] = Math.max(rads[i], rads[i - 1] + 7); }
+            var sc = rads[rads.length - 1] > Ro - t ? (Ro - t) / rads[rads.length - 1] : 1; rads = rads.map(function (x) { return x * sc; });
+        }
+        var last = rads.length - 1, wO = A ? rads[0] : rads[last] + t, hO = A ? rads[0] * hy : rads[last] * hy + t;
+        function at(j, a, off) { var q = reach(rads[j], rads[j] * hy, a, box) + (off || 0); return [cx + q * Math.cos(a), cy + q * Math.sin(a)]; }
+        /* the parts: the body of surface 1, the shields, and the wall whose inner face is surface 2 */
+        P.path(outline(cx, cy, rads[0], rads[0] * hy, box), 'wd-part', [cx - rads[0], cy - rads[0] * hy, cx + rads[0], cy + rads[0] * hy]);
+        items.forEach(function (it, j) { if (it.sh) { P.path(outline(cx, cy, rads[j], rads[j] * hy, box), 'rd-shield', [cx - rads[j], cy - rads[j] * hy, cx + rads[j], cy + rads[j] * hy]); } });
+        if (!A) { P.path(outline(cx, cy, wO, hO, box) + outline(cx, cy, rads[last], rads[last] * hy, box), 'wd-part2', [cx - wO, cy - hO, cx + wO, cy + hO]); }
+        var reachA = A ? rads[0] + 40 : wO;
+        P.line(cx - reachA - 8, cy, cx + reachA + 8, cy, 'wd-axis'); P.line(cx, cy - (A ? reachA : hO) - 8, cx, cy + (A ? reachA : hO) + 8, 'wd-axis');
+        /* the heat flow */
+        var qp;
+        if (A) {
+            for (var k = 0; k < 8; k++) { var an = k * Math.PI / 4 + Math.PI / 8, p0 = at(0, an, 7), p1 = at(0, an, 36); if (flow) { if (out) { P.arrow(p0[0], p0[1], p1[0], p1[1]); } else { P.arrow(p1[0], p1[1], p0[0], p0[1]); } } }
+            qp = at(0, Math.PI + Math.PI / 8, 42);
+        } else {
+            var s0 = at(0, aQ, 4), s1 = at(last, aQ, -4);
+            if (flow && Math.hypot(s1[0] - s0[0], s1[1] - s0[1]) > 16) { if (out) { P.arrow(s0[0], s0[1], s1[0], s1[1]); } else { P.arrow(s1[0], s1[1], s0[0], s0[1]); } }
+            var qr = reach(wO, hO, aQ, box) + 8; qp = [cx + qr * Math.cos(aQ), cy + qr * Math.sin(aQ)];
+        }
+        P.text(qp[0] - 2, qp[1] + 4, Qt, 'wd-ltxt', 'end', 12.5);
+        /* the labels, beside the parts on the right, each with a leader to its surface */
+        var lx = cx + (A ? rads[0] + 40 : wO) + 18, m = items.length;
+        items.forEach(function (it, j) { var ly = cy - 18 - (m - 1 - j) * 36, a = Math.atan2(ly - 4 - cy, lx - 4 - cx); P.tag(lx, ly, it.n, it.d, 'start', at(j, a)); });
+        if (A) { P.tag(lx, cy + 26, sky.n, sky.d, 'start'); }
+        /* the diameters, smallest nearest the part */
+        if (!box) {
+            var dl = A ? [S.D1] : S.task === 'B' ? [S.D1, S.D2] : S.task === 'C' ? [S.D1, S.Dx, S.D2] : [S.D1, S.Dx, S.Dy, S.D2], y0 = cy + (A ? rads[0] + 40 : hO) + 18;
+            dl.forEach(function (d, j) { P.dimH(cx - rads[j], cx + rads[j], cy, y0 + j * 22, 'Ø' + show('len', d, 4), cx + rads[last]); });
+        }
+        return P.svg(W, A ? 'Surface 1 radiating to the ' + lc(sky.n) + ' all round' : 'The surfaces one inside another, their temperatures and emissivities, and the heat flow between them');
+    }
+    function chart(W) {
+        var T2 = X.T2, d = Math.abs(S.T1 - T2) || 50, lo = Math.max(-273, Math.min(S.T1, T2) - (S.T1 < T2 ? 0.5 * d : 0)), hi = Math.max(S.T1, T2) + (S.T1 > T2 ? 0.5 * d : 0), k, ser = [], leg = [], a = X.a;
+        if (S.T1 === T2) { lo = Math.max(-273, T2 - 50); hi = T2 + 50; }
+        function curve(fn, cls) { var p = []; for (k = 0; k <= 60; k++) { var t = lo + (hi - lo) * k / 60; p.push([C.fromSI('temp', t), C.fromSI('w', fn(t))]); } ser.push({ pts: p, cls: cls }); }
+        if (S.task === 'A') {
+            curve(function (t) { return run('A', t).Q; }, 'tp-s1'); leg.push(['tp-k1', 'Surface 1, ε ' + ee(S.e1)]);
+            curve(function (t) { return H.SIGMA * a.A1 * (Math.pow(t + 273.15, 4) - Math.pow(T2 + 273.15, 4)); }, 'tp-s1 tp-d'); leg.push(['tp-kd', 'A black body']);
+        } else {
+            curve(function (t) { return run('B', t).Q; }, 'tp-s1'); leg.push(['tp-k1', 'No shield']);
+            if (S.task !== 'B') { curve(function (t) { return run('C', t).Q; }, 'tp-s2'); leg.push(['tp-k2', 'Shield x']); }
+            if (S.task === 'D') { curve(function (t) { return run('D', t).Q; }, 'tp-s3'); leg.push(['tp-k3', 'Shields x and y']); }
+        }
+        var out = CH.chart({ W: W, H: 250, series: ser, name: 'Heat flow', unit: C.unit('w'), xName: 'Temperature of surface 1 (' + C.unit('temp') + ')', xmin: C.fromSI('temp', lo), xmax: C.fromSI('temp', hi), vmin0: false,
+            dots: [[C.fromSI('temp', S.T1), C.fromSI('w', X.r.Q), 'This case: ' + show('w', X.r.Q, 4) + ' at ' + tmp(S.T1)]] });
+        return out + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + leg.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>';
+    }
+    function figures() {
+        if (!X) { return; }
+        var box = $('dFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb;
+        $('dFig').innerHTML = diagram(Math.max(280, Wf)); $('cFig').innerHTML = chart(Wf);
+    }
+    /* the table of emissivities */
+    var eg = 1;
+    function emTable() {
+        var g = GROUPS[eg];
+        $('emTable').innerHTML = '<thead><tr><th>Material and finish</th><th class="text-end">Emissivity</th></tr></thead><tbody>' + E.map(function (m, i) { return m.group === g ? '<tr><td>' + esc(m.n) + '</td><td class="calc-num">' + esc(range(i)) + '</td></tr>' : ''; }).join('') + '</tbody>';
+    }
+    $('inEg').value = String(eg); $('inEg').addEventListener('change', function () { eg = +this.value; emTable(); });
+    U.fill(S); showRows(); render(); emTable();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; figures(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>

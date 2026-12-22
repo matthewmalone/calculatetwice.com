@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Radiation Calculator – Calculate Twice</title>
+    <meta name="description" content="Sun position, sunrise and sunset, and direct, diffuse and reflected irradiance on a tilted surface under clear or cloudy sky, with daily energy.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/solar-radiation.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Solar Radiation Calculator – Calculate Twice">
+    <meta property="og:description" content="Sun position, sunrise and sunset, and direct, diffuse and reflected irradiance on a tilted surface under clear or cloudy sky, with daily energy.">
+    <meta property="og:url" content="https://www.calculatetwice.com/solar-radiation.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Solar Radiation Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Sun position, sunrise and sunset, and direct, diffuse and reflected irradiance on a tilted surface under clear or cloudy sky, with daily energy.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/solar-radiation.html#app", "name": "Solar Radiation", "url": "https://www.calculatetwice.com/solar-radiation.html", "description": "Sun position, sunrise and sunset, and direct, diffuse and reflected irradiance on a tilted surface under clear or cloudy sky, with daily energy.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Solar Radiation", "item": "https://www.calculatetwice.com/solar-radiation.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=88a6b61527">
+    <link rel="stylesheet" href="calc.css?v=88a6b61527">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#solar-radiation">Solar Radiation</a>
+        <a href="#place">Place and Time</a>
+        <a href="#surface">Surface</a>
+        <a href="#results">Results</a>
+        <a href="#year">Through the Year</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="solar-radiation">
+        <h1 class="mb-3">Solar Radiation</h1>
+        <p>Work out the clear-sky sunshine on a surface of any tilt and facing, for a date, hour and latitude: the sun's position, sunrise and sunset, the direct, diffuse and reflected irradiance, the heat taken in and the daily energy. Use it for heat loads on roofs, walls, tanks and machines, or as a guide for solar panels.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The solar calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Solar radiation</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#place" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="dayFig"></figure>
+                <figure class="mb-0" id="yearFig"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="place">
+        <h2 class="border-top pt-4 mt-5">Place and Time</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="inMon">Date, month and day<span class="calc-hint" id="dateHint"></span></label>
+            <div class="cm-grid"><select class="form-select" id="inMon" data-k="mon" data-num aria-label="Month"></select><input type="number" class="form-control" id="inDay" data-k="day" data-min="1" data-max="31" data-d="0" step="1" inputmode="numeric" aria-label="Day of the month"></div>
+        </div>
+        <div class="calc-row">
+            <label for="inHr">Hour, by the sun<span class="calc-hint">Solar time: 12 is when the sun is highest</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inHr" data-k="hr" data-min="0" data-max="24" data-d="2" step="0.25" inputmode="decimal"><span class="input-group-text">h</span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Today's date and the clock time</span>
+            <div><button type="button" class="btn btn-outline-secondary w-100" id="nowBtn">Set to now</button></div>
+        </div>
+        <div class="calc-row">
+            <label for="inCity">City, to set the latitude</label>
+            <select class="form-select" id="inCity"></select>
+        </div>
+        <div class="calc-row">
+            <label for="inLat">Latitude, ζ<span class="calc-hint">North positive, south negative</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inLat" data-k="lat" data-min="-90" data-max="90" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inAlt">Height above sea level<span class="calc-hint">Thinner air above lets more sunshine through</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAlt" data-k="alt" data-kind="m" data-min="0" data-max="8000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m">m</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inZt">Clearness of the air<span class="calc-hint">Sets the pollution coefficient below</span></label>
+            <select class="form-select" id="inZt">
+                <option value="">Choose…</option>
+                <option value="1">Perfectly clear air, 1</option>
+                <option value="2">Mountains, 2</option>
+                <option value="3">Countryside, 3</option>
+                <option value="4">Town or city, 4</option>
+                <option value="5">Industrial area, 5</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inZ">Pollution coefficient, Z<span class="calc-hint">From 1 to 8. About 20 % lower in winter and 10 % higher in summer</span></label>
+            <input type="number" class="form-control" id="inZ" data-k="Z" data-min="1" data-max="8" data-d="2" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="surface">
+        <h2 class="border-top pt-4 mt-5">Surface</h2>
+        <div class="calc-row">
+            <label for="inTilt">Tilt from level, β<span class="calc-hint">0 for a flat roof, 90 for a wall</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inTilt" data-k="tilt" data-min="0" data-max="90" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inFace">Facing<span class="calc-hint">Sets the azimuth below</span></label>
+            <select class="form-select" id="inFace">
+                <option value="">Choose…</option>
+                <option value="0">South, 0°</option>
+                <option value="45">South-west, 45°</option>
+                <option value="90">West, 90°</option>
+                <option value="135">North-west, 135°</option>
+                <option value="180">North, 180°</option>
+                <option value="-135">North-east, −135°</option>
+                <option value="-90">East, −90°</option>
+                <option value="-45">South-east, −45°</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inAz">Azimuth of the surface, γ<span class="calc-hint">The way its face points: 0 south, 90 west, −90 east, 180 north</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inAz" data-k="az" data-min="-180" data-max="180" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inGr">Ground in front<span class="calc-hint">Sets the reflectance below</span></label>
+            <select class="form-select" id="inGr">
+                <option value="">Choose…</option>
+                <option value="0.2">Typical, 0.2</option>
+                <option value="0.12">Grass and other plants, 0.12</option>
+                <option value="0.4">Bare earth and sand, 0.4</option>
+                <option value="0.07">Water, 0.07</option>
+                <option value="0.9">Fresh snow, 0.9</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inRho">Reflectance of the ground, ρ<span class="calc-hint">The share of sunshine it throws back, from 0 to 1</span></label>
+            <input type="number" class="form-control" id="inRho" data-k="rho" data-min="0" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row">
+            <label for="inA">Area of the surface, A</label>
+            <div class="input-group"><input type="number" class="form-control" id="inA" data-k="A" data-kind="m2" data-min="1e-9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2">m²</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inUse">Use<span class="calc-hint">Sets the efficiency below</span></label>
+            <select class="form-select" id="inUse">
+                <option value="">Choose…</option>
+                <option value="100">All the sunshine, as heat taken in, 100 %</option>
+                <option value="20">Solar panel for electricity, about 20 %</option>
+                <option value="95">Flat-plate collector, water at 0 °C, 95 %</option>
+                <option value="70">Flat-plate collector, water at 40 °C, 70 %</option>
+                <option value="40">Flat-plate collector, water at 80 °C, 40 %</option>
+                <option value="55">Evacuated tube collector, water at 40 °C, 55 %</option>
+                <option value="30">Evacuated tube collector, water at 120 °C, 30 %</option>
+            </select>
+        </div>
+        <div class="calc-row">
+            <label for="inEff">Efficiency, η<span class="calc-hint">Share of the sunshine turned to use. Take the maker's figure where you have it</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="inEff" data-k="eff" data-min="0" data-max="100" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row">
+            <label for="inSky">Sky<span class="calc-hint">Clear-sky values scaled by a share for cloud</span></label>
+            <select class="form-select" id="inSky" data-k="sky" data-num>
+                <option value="100">Clear, 100 %</option>
+                <option value="55">Partly cloudy, about 55 %</option>
+                <option value="20">Overcast, about 20 %</option>
+            </select>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="year">
+        <h2 class="border-top pt-4 mt-5">Through the Year</h2>
+        <p class="mb-3">At latitude <span id="yearLat"></span>, for every day of the year: sunrise, sunset and the length of the day. It also gives the sun's height at the hour you set, with its declination.</p>
+        <div class="bm-figs">
+            <figure class="mb-0" id="riseFig"></figure>
+            <figure class="mb-0" id="hghtFig"></figure>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The sun's declination on day n of the year is δ = 23.45° sin(360° (284 + n) ÷ 365). With the latitude ζ and the hour angle τ = 15° (h − 12), the sun's height above the horizon is sin φ = sin ζ sin δ + cos ζ cos δ cos τ, and its bearing from south, west positive, follows from the same triangle. The hour is solar time, so 12 is noon by the sun, not by the clock: longitude, time zones and summer time are not taken into account.</li>
+            <li>Sunrise and sunset, for the centre of the sun, are at τ = ±arccos(−tan ζ tan δ). Beyond the polar circles the sun can stay up or down all day.</li>
+            <li>Outside the air, the sunshine is 1367 W/m² at the mean distance from the sun, 3.3 % more in early January and 3.3 % less in early July. Through the air, the direct beam on a surface square to it is Qbn = Qon e^(−Z ÷ ε), where ε grows with the sun's height and the height above sea level, and Z is the pollution coefficient.</li>
+            <li>On the surface, the direct part is Qbn cos θ, with θ the angle between the sun and the surface's normal, and nothing when the sun is behind it. The diffuse sky on the level is taken as a third of the sunshine lost in the air, 0.33 (Qon − Qbn) sin φ, and a tilted surface sees (1 + cos β) ÷ 2 of it. The ground reflects ρ (Qb + Qd) of what falls on it, and a tilted surface takes in (1 − cos β) ÷ 2 of that.</li>
+            <li>The energy over the day adds up the total every 3 minutes from midnight to midnight, for the sky you choose. A clear sky gives the most. A partly cloudy sky gives roughly 40 to 70 % of it, and an overcast sky 10 to 30 %.</li>
+            <li>These are averaged estimates. Measured sunshine at a site, from a weather service or a solar atlas, is better where you have it.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The sun's position and declination, P. I. Cooper, The absorption of radiation in solar stills, Solar Energy, 1969, and J. A. Duffie and W. A. Beckman, Solar Engineering of Thermal Processes.</li>
+            <li>The direct beam through polluted air against the sun's height and the altitude, and the diffuse and reflected parts, from the method for the solar heat load on buildings in Czech standard ČSN 73 0548.</li>
+            <li>The reflectance of the ground and the efficiency of solar panels and collectors, typical published values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Tables are read with straight lines between their points.</p>
+<h3 class="h6 mt-4">The Sun</h3>
+<dl class="eq-list">
+<dt>Day of the year</dt><dd><span class="eq-say"><span class="eq"><var>n</var></span>, counted from 1 January</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Day of the year</td><td>–</td></tr></tbody></table></dd>
+<dt>Declination of the sun</dt><dd><span class="eq"><var>δ</var> = 23.45° <span class="eq-fn">sin</span> <span class="eq-fr"><span>360°(284 + <var>n</var>)</span><span>365</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Declination of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Day of the year</td><td>–</td></tr></tbody></table></dd>
+<dt>Hour angle</dt><dd><span class="eq"><var>τ</var> = 15°(<var>h</var> − 12)</span><span class="eq-note"><span class="eq"><var>h</var></span> is solar time</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Hour angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Solar time</td><td>h</td></tr></tbody></table></dd>
+<dt>Sunrise and sunset</dt><dd><span class="eq"><span class="eq-one"><var>h</var> = 12 ∓ <span class="eq-fr"><span><var>τ</var><sub>0</sub></span><span>15°</span></span></span><span class="eq-one"><span class="eq-fn">cos</span> <var>τ</var><sub>0</sub> = −<span class="eq-fn">tan</span> <var>δ</var> <span class="eq-fn">tan</span> <var>Φ</var></span></span><span class="eq-note">Day length <span class="eq">2<var>τ</var><sub>0</sub>/15°</span> hours. No sunset when <span class="eq">−<span class="eq-fn">tan</span> <var>δ</var> <span class="eq-fn">tan</span> <var>Φ</var></span> &lt; −1, no sunrise when it is above 1.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Solar time</td><td>h</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>0</sub></span></th><td>Hour angle at sunrise and sunset</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Declination of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>Φ</var></span></th><td>Latitude, north positive</td><td>°</td></tr></tbody></table></dd>
+<dt>Height of the sun</dt><dd><span class="eq"><span class="eq-fn">sin</span> <var>φ</var> = <span class="eq-fn">sin</span> <var>Φ</var> <span class="eq-fn">sin</span> <var>δ</var> + <span class="eq-fn">cos</span> <var>Φ</var> <span class="eq-fn">cos</span> <var>δ</var> <span class="eq-fn">cos</span> <var>τ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Height of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>Φ</var></span></th><td>Latitude, north positive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Declination of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Hour angle</td><td>°</td></tr></tbody></table></dd>
+<dt>Bearing of the sun, from south, west positive</dt><dd><span class="eq"><span class="eq-fn">tan</span> <var>γ</var><sub>s</sub> = <span class="eq-fr"><span><span class="eq-fn">sin</span> <var>τ</var> <span class="eq-fn">cos</span> <var>δ</var></span><span><span class="eq-fn">cos</span> <var>τ</var> <span class="eq-fn">cos</span> <var>δ</var> <span class="eq-fn">sin</span> <var>Φ</var> − <span class="eq-fn">sin</span> <var>δ</var> <span class="eq-fn">cos</span> <var>Φ</var></span></span></span><span class="eq-note">Taken in the right quarter</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>γ</var><sub>s</sub></span></th><td>Bearing of the sun from south, west positive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Hour angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Declination of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>Φ</var></span></th><td>Latitude, north positive</td><td>°</td></tr></tbody></table></dd>
+<dt>Air mass</dt><dd><span class="eq"><var>A</var><sub>m</sub> = <span class="eq-fr"><span>1</span><span><span class="eq-fn">sin</span> <var>φ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>m</sub></span></th><td>Air mass</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Height of the sun</td><td>°</td></tr></tbody></table></dd>
+<dt>Angle from the surface normal</dt><dd><span class="eq"><span class="eq-fn">cos</span> <var>θ</var> = <span class="eq-fn">sin</span> <var>φ</var> <span class="eq-fn">cos</span> <var>β</var> + <span class="eq-fn">cos</span> <var>φ</var> <span class="eq-fn">sin</span> <var>β</var> <span class="eq-fn">cos</span>(<var>γ</var><sub>s</sub> − <var>γ</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the sun from the surface normal</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Height of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Tilt of the surface from level</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>s</sub></span></th><td>Bearing of the sun from south, west positive</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Facing of the surface from south, west positive</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Irradiance</h3>
+<dl class="eq-list">
+<dt>Sunshine outside the air</dt><dd><span class="eq"><var>Q</var><sub>on</sub> = 1367<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + 0.033 <span class="eq-fn">cos</span> <span class="eq-fr"><span>360° <var>n</var></span><span>365</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>on</sub></span></th><td>Sunshine outside the air</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Day of the year</td><td>–</td></tr></tbody></table></dd>
+<dt>Coefficient of the air</dt><dd><span class="eq"><var>ε</var> = <span class="eq-fr"><span>9.38076<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fn">sin</span> <var>φ</var> + <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">0.003 + <span class="eq-fn">sin</span><sup>2</sup> <var>φ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span>2.0015(1 − 10<sup>−4</sup> <var>H</var>)</span></span> + 0.91018</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Coefficient of the air</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Height of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Altitude above sea level</td><td>m</td></tr></tbody></table></dd>
+<dt>Direct beam square to the sun</dt><dd><span class="eq"><var>Q</var><sub>bn</sub> = <var>Q</var><sub>on</sub> <span class="eq-fn">e</span><sup>−<var>Z</var>/<var>ε</var></sup></span><span class="eq-note">Zero with the sun below the horizon</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>bn</sub></span></th><td>Direct beam square to the sun</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>on</sub></span></th><td>Sunshine outside the air</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Pollution coefficient of the air</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Coefficient of the air</td><td>–</td></tr></tbody></table></dd>
+<dt>Direct and diffuse on the level</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>b</sub> = <var>Q</var><sub>bn</sub> <span class="eq-fn">sin</span> <var>φ</var></span><span class="eq-one"><var>Q</var><sub>d</sub> = 0.33(<var>Q</var><sub>on</sub> − <var>Q</var><sub>bn</sub>)<span class="eq-fn">sin</span> <var>φ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>b</sub></span></th><td>Direct on the level</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>bn</sub></span></th><td>Direct beam square to the sun</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Height of the sun</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>d</sub></span></th><td>Diffuse on the level</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>on</sub></span></th><td>Sunshine outside the air</td><td>W/m²</td></tr></tbody></table></dd>
+<dt>Direct on the surface</dt><dd><span class="eq"><var>Q</var><sub>bT</sub> = <var>Q</var><sub>bn</sub> <span class="eq-fn">cos</span> <var>θ</var></span><span class="eq-note">Zero with the sun behind the surface</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>bT</sub></span></th><td>Direct on the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>bn</sub></span></th><td>Direct beam square to the sun</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the sun from the surface normal</td><td>°</td></tr></tbody></table></dd>
+<dt>Diffuse on the surface</dt><dd><span class="eq"><var>Q</var><sub>dT</sub> = <span class="eq-fr"><span>1 + <span class="eq-fn">cos</span> <var>β</var></span><span>2</span></span> <var>Q</var><sub>d</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>dT</sub></span></th><td>Diffuse on the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Tilt of the surface from level</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>d</sub></span></th><td>Diffuse on the level</td><td>W/m²</td></tr></tbody></table></dd>
+<dt>Reflected onto the surface</dt><dd><span class="eq"><var>Q</var><sub>rT</sub> = <var>ρ</var> <span class="eq-fr"><span>1 − <span class="eq-fn">cos</span> <var>β</var></span><span>2</span></span>(<var>Q</var><sub>b</sub> + <var>Q</var><sub>d</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>rT</sub></span></th><td>Reflected onto the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Reflectance of the ground</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Tilt of the surface from level</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>b</sub></span></th><td>Direct on the level</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>d</sub></span></th><td>Diffuse on the level</td><td>W/m²</td></tr></tbody></table></dd>
+<dt>Total on the surface</dt><dd><span class="eq"><var>Q</var><sub>T</sub> = <var>k</var>(<var>Q</var><sub>bT</sub> + <var>Q</var><sub>dT</sub> + <var>Q</var><sub>rT</sub>)</span><span class="eq-note"><span class="eq"><var>k</var></span> is the share of a clear sky. Each part shown is also times <span class="eq"><var>k</var></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>T</sub></span></th><td>Total on the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Share of a clear sky</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>bT</sub></span></th><td>Direct on the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>dT</sub></span></th><td>Diffuse on the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>rT</sub></span></th><td>Reflected onto the surface</td><td>W/m²</td></tr></tbody></table></dd>
+<dt>On the whole area, and useful</dt><dd><span class="eq"><span class="eq-one"><var>P</var> = <var>Q</var><sub>T</sub> <var>A</var></span><span class="eq-one"><var>P</var><sub>u</sub> = <var>η</var> <var>Q</var><sub>T</sub> <var>A</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Sunshine on the whole area</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>T</sub></span></th><td>Total on the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>u</sub></span></th><td>Useful power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the collector or panel</td><td>–</td></tr></tbody></table></dd>
+<dt>Energy in the day</dt><dd><span class="eq"><var>E</var> = Σ <var>Q</var><sub>T</sub> Δ<var>h</var></span><span class="eq-note">Summed over the day in steps of <span class="eq">Δ<var>h</var></span> = 0.05 h, in Wh/m². Times <span class="eq"><var>A</var></span> and <span class="eq"><var>η</var></span> for the useful energy.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Energy in the day, per area</td><td>Wh/m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>T</sub></span></th><td>Total on the surface</td><td>W/m²</td></tr><tr><th scope="row"><span class="eq">Δ<var>h</var></span></th><td>Step of time</td><td>h</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the collector or panel</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same place, time and surface. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="radiation-to-the-sky-or-space.html">Radiation to the Sky or Space</a><span class="text-body-secondary">Heat a surface radiates to the sky, and the emissivity of surfaces.</span></li>
+            <li><a href="flat-wall-heat-transfer.html">Flat Wall Heat Transfer</a><span class="text-body-secondary">The heat that passes through a sunlit wall or roof.</span></li>
+            <li><a href="heat-and-energy.html">Heat and Energy</a><span class="text-body-secondary">How far a heat warms a body.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#solar-radiation" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=88a6b61527"></script>
+<script src="site.js?v=88a6b61527"></script>
+<script src="calc-core.js?v=88a6b61527"></script>
+<script src="fluid-ui.js?v=88a6b61527"></script>
+<script src="heat-data.js?v=88a6b61527"></script>
+<script src="heat-engine.js?v=88a6b61527"></script>
+<script src="ballistics-draw.js?v=88a6b61527"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Solar Radiation. The sun's position and the irradiance are in heat-engine.js (degrees, m, W/m²), the form handling in
+   fluid-ui.js and the charts in ballistics-draw.js. */
+(function () {
+    'use strict';
+    var C = window.CORE, H = window.HEAT, U = window.FUI, CH = window.BALLDRAW;
+    if (!C || !H || !H.sunAt || !U || !CH) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, esc = C.esc, num = C.num, KEY = 'ct.solar.v1', NB = ' ';
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var CITIES = [['Bangkok, Thailand', 13.8], ['Beijing, China', 39.9], ['Berlin, Germany', 52.5], ['Cairo, Egypt', 30.0], ['Casablanca, Morocco', 33.6], ['Chicago, USA', 41.9], ['Frankfurt, Germany', 50.1],
+        ['Hong Kong, China', 22.3], ['Houston, USA', 29.8], ['Istanbul, Turkey', 41.0], ['Jakarta, Indonesia', -6.2], ['Johannesburg, South Africa', -26.2], ['Kuala Lumpur, Malaysia', 3.1], ['London, United Kingdom', 51.5],
+        ['Los Angeles, USA', 34.1], ['Melbourne, Australia', -37.8], ['Moscow, Russia', 55.8], ['Mumbai, India', 19.1], ['Nairobi, Kenya', -1.3], ['New Delhi, India', 28.6], ['New York City, USA', 40.7],
+        ['Paris, France', 48.9], ['Rio de Janeiro, Brazil', -22.9], ['Rome, Italy', 41.9], ['San Francisco, USA', 37.8], ['Santiago, Chile', -33.4], ['Seoul, South Korea', 37.6], ['Shanghai, China', 31.2],
+        ['Singapore', 1.3], ['Sydney, Australia', -33.9], ['Taipei, Taiwan', 25.0], ['Tel Aviv, Israel', 32.1], ['Tokyo, Japan', 35.7], ['Toronto, Canada', 43.7], ['Vancouver, Canada', 49.3], ['Washington, D.C., USA', 38.9]];
+    var DEF = { u: 'si', mon: 6, day: 21, hr: 12, lat: 48.9, alt: 35, Z: 5, tilt: 30, az: 0, rho: 0.2, A: 1, eff: 100, sky: 100 };
+    function fromQuery(q) { if (!q.has('s')) { return null; } try { var o = JSON.parse(q.get('s')); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+    function fin(x) { return typeof x === 'number' && isFinite(x); }
+    $('inMon').innerHTML = MONTHS.map(function (m, i) { return '<option value="' + (i + 1) + '">' + m + '</option>'; }).join('');
+    $('inCity').innerHTML = '<option value="">Choose…</option>' + CITIES.map(function (c, i) { return '<option value="' + i + '">' + esc(c[0]) + ', ' + (c[1] >= 0 ? '+' : '−') + num(Math.abs(c[1]), 1) + '°</option>'; }).join('');
+    var S = C.load(KEY, DEF, fromQuery);
+    C.units = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); C.units = S.u; C.save(KEY, S);
+    function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a < 1e-12) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
+    function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
+    function deg(v, d) { return fin(v) ? num(v, d === undefined ? 1 : d) + '°' : '–'; }
+    function hm(h) { if (!fin(h)) { return '–'; } var m = Math.round(Math.max(0, Math.min(24, h)) * 60), hh = Math.floor(m / 60), mm = m % 60; return hh + ':' + (mm < 10 ? '0' : '') + mm; }
+    function dur(h) { var m = Math.round(h * 60); return Math.floor(m / 60) + ' h ' + (m % 60) + ' min'; }
+    /* energy per area, from Wh/m², and energy, from Wh */
+    function eA(wh, n) { return C.units === 'imp' ? sig(wh * 0.3169983, n || 4) + NB + 'Btu/ft²' : sig(wh / 1000, n || 4) + NB + 'kWh/m²'; }
+    function eT(wh, n) { return C.units === 'imp' ? sig(wh * 3.412142, n || 4) + NB + 'Btu' : sig(wh / 1000, n || 4) + NB + 'kWh'; }
+    var queued = false, X = null;
+    function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
+    function syncHelpers() {
+        var ci = CITIES.map(function (c) { return c[1]; }).indexOf(S.lat); $('inCity').value = ci >= 0 ? String(ci) : '';
+        $('inZt').value = [1, 2, 3, 4, 5].indexOf(S.Z) >= 0 ? String(S.Z) : '';
+        $('inFace').value = [0, 45, 90, 135, 180, -135, -90, -45].indexOf(S.az) >= 0 ? String(S.az) : '';
+        $('inGr').value = [0.2, 0.12, 0.4, 0.07, 0.9].indexOf(S.rho) >= 0 ? String(S.rho) : '';
+        $('inUse').value = [100, 20, 95, 70, 40, 55, 30].indexOf(S.eff) >= 0 ? String(S.eff) : '';
+    }
+    function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); } syncHelpers(); }
+    U.bind(S, changed, after);
+    function helper(id, key) { $(id).addEventListener('change', function () { if (this.value === '') { return; } var v = +this.value; S[key] = id === 'inCity' ? CITIES[v][1] : v; U.fill(S); syncHelpers(); changed(); }); }
+    helper('inCity', 'lat'); helper('inZt', 'Z'); helper('inFace', 'az'); helper('inGr', 'rho'); helper('inUse', 'eff');
+    $('nowBtn').addEventListener('click', function () { var d = new Date(); S.mon = d.getMonth() + 1; S.day = d.getDate(); S.hr = Math.round((d.getHours() + d.getMinutes() / 60) * 4) / 4; U.fill(S); changed(); });
+    function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#solar-radiation'; }
+    C.shareButtons(shareLink);
+    function dayN() { var md = H.MONTHDAYS[S.mon - 1] || 31; return H.dayOfYear(S.mon, Math.min(S.day, md)); }
+    function opts(n) { return { n: n, lat: S.lat, tilt: S.tilt, az: S.az, alt: S.alt, Z: S.Z, rho: S.rho }; }
+    function face(az) { var d = ['south', 'south-south-west', 'south-west', 'west-south-west', 'west', 'west-north-west', 'north-west', 'north-north-west', 'north', 'north-north-east', 'north-east', 'east-north-east', 'east', 'east-south-east', 'south-east', 'south-south-east']; return d[(Math.round(((az % 360) + 360) % 360 / 22.5)) % 16]; }
+    function render() {
+        var md = H.MONTHDAYS[S.mon - 1], n = dayN(), o = opts(n), r = H.sunAt(o, S.hr), sd = H.sunDay(n, S.lat), k = S.sky / 100, e = S.eff / 100;
+        var Ed = H.sunEnergy(o) * k;
+        X = { n: n, r: r, sd: sd, Ed: Ed };
+        $('dateHint').textContent = S.day > md ? MONTHS[S.mon - 1] + ' has ' + md + ' days, so ' + md + ' ' + MONTHS[S.mon - 1] + ' is used' : 'Day ' + n + ' of the year';
+        var up = r.phi > 0;
+        $('status').className = 'badge ' + (up ? 'text-bg-primary' : 'text-bg-secondary');
+        $('status').textContent = sd.polar === 'day' ? 'Sun up all day' : sd.polar === 'night' ? 'Sun down all day' : up ? 'Sun up' : 'Sun down';
+        $('placeName').textContent = show('flux', r.QT * k, 4);
+        var where = S.tilt === 0 ? 'On a level surface' : S.tilt === 90 ? 'On a wall facing ' + face(S.az) : 'On a surface tilted ' + deg(S.tilt, 0) + ' facing ' + face(S.az);
+        $('placeSub').textContent = where + ', ' + Math.min(S.day, md) + ' ' + MONTHS[S.mon - 1] + ' at ' + hm(S.hr) + ', latitude ' + deg(S.lat, 1);
+        var F = [['Total on the surface, QT', show('flux', r.QT * k, 4), 'Direct ' + sig(C.fromSI('flux', r.QbT * k), 3) + ', diffuse ' + sig(C.fromSI('flux', r.QdT * k), 3) + ', reflected ' + sig(C.fromSI('flux', r.QrT * k), 3)],
+            [e < 1 ? 'Useful power, η QT A' : 'Power on the surface, QT A', show('w', r.QT * k * S.A * e, 4), 'On ' + show('m2', S.A, 4) + (e < 1 ? ' at ' + num(S.eff, 1) + ' %' : '')],
+            ['Energy in the day', eA(Ed, 4), (e < 1 ? 'Useful ' : 'On the area ') + eT(Ed * S.A * e, 4)],
+            ['Height of the sun, φ', deg(r.phi), 'Bearing ' + deg(r.gs) + ' from south'],
+            ['Sunrise and sunset', sd.polar ? (sd.polar === 'day' ? 'Up all day' : 'Down all day') : hm(sd.rise) + ' and ' + hm(sd.set), 'Day ' + dur(sd.length) + ' long'],
+            ['Direct beam, square to the sun', show('flux', r.Qbn * k, 4), 'Outside the air ' + show('flux', r.Qon, 4)]];
+        $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
+        $('note').textContent = up ? 'The sun is ' + deg(r.phi) + ' above the horizon and ' + deg(r.theta) + ' from square to the surface' + (r.theta >= 90 ? ', behind it, so only diffuse and reflected light reach it.' : '.') + (S.sky < 100 ? ' Values are ' + S.sky + ' % of a clear sky.' : ' Values are for a clear sky.')
+            : sd.polar === 'night' ? 'The sun does not rise on this day at this latitude.' : 'The sun is below the horizon at ' + hm(S.hr) + '. It rises at ' + hm(sd.rise) + ' and sets at ' + hm(sd.set) + '.';
+        var rows = [];
+        function rw(a, b, c) { rows.push([a, b, c || '']); }
+        rw('Day of the year, n', String(n), Math.min(S.day, md) + ' ' + MONTHS[S.mon - 1]);
+        rw('Declination of the sun, δ', deg(r.delta, 2), '23.45° sin(360° (284 + n) ÷ 365)');
+        rw('Hour angle, τ', deg(r.tau, 2), '15° (h − 12)');
+        rw('Sunrise and sunset', sd.polar ? '–' : hm(sd.rise) + ' and ' + hm(sd.set), 'Solar time. ' + dur(sd.length) + ' of day');
+        rw('Height of the sun, φ', deg(r.phi, 2), up ? 'Air mass ' + sig(r.AM, 3) : 'Below the horizon');
+        rw('Bearing of the sun, γs', deg(r.gs, 2), 'From south, west positive');
+        rw('Angle from the surface normal, θ', deg(r.theta, 2), r.theta >= 90 ? 'Sun behind the surface' : '');
+        rw('Sunshine outside the air, Qon', show('flux', r.Qon, 5), '1367 W/m² × (1 + 0.033 cos(360° n ÷ 365))');
+        rw('Coefficient of the air, ε', up ? sig(r.eps, 4) : '–', 'From the height of the sun and the altitude');
+        rw('Direct beam square to the sun, Qbn', show('flux', r.Qbn * k, 5), 'Qon e^(−Z ÷ ε)');
+        rw('Direct on the level, Qb', show('flux', r.Qb * k, 5), 'Qbn sin φ');
+        rw('Diffuse on the level, Qd', show('flux', r.Qd * k, 5), '0.33 (Qon − Qbn) sin φ');
+        rw('Direct on the surface, QbT', show('flux', r.QbT * k, 5), 'Qbn cos θ');
+        rw('Diffuse on the surface, QdT', show('flux', r.QdT * k, 5), '(1 + cos β) ÷ 2 × Qd');
+        rw('Reflected onto the surface, QrT', show('flux', r.QrT * k, 5), 'ρ (1 − cos β) ÷ 2 × (Qb + Qd)');
+        rw('Total on the surface, QT', show('flux', r.QT * k, 5), S.sky < 100 ? S.sky + ' % of a clear sky' : 'Clear sky');
+        rw('On the whole area, QT A', show('w', r.QT * k * S.A, 5), '');
+        rw('Useful power, η QT A', show('w', r.QT * k * S.A * e, 5), num(S.eff, 1) + ' %');
+        rw('Energy in the day, per area', eA(Ed, 5), '');
+        rw('Useful energy in the day', eT(Ed * S.A * e, 5), 'On ' + show('m2', S.A, 4));
+        $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
+        $('barPlace').textContent = 'Solar'; $('barValue').textContent = 'QT ' + show('flux', r.QT * k, 4) + ' · day ' + eA(Ed, 4) + ' · sun ' + deg(r.phi);
+        $('calcBar').hidden = false;
+        $('yearLat').textContent = deg(S.lat, 1);
+        figures();
+    }
+    function legend(items) { return '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + items.map(function (x) { return '<span><span class="sm-ln ' + x[0] + '"></span> ' + esc(x[1]) + '</span>'; }).join('') + '</figcaption>'; }
+    var yearCache = { key: '', pts: null };
+    function figures() {
+        if (!X) { return; }
+        var box = $('dayFig').parentNode, two = window.matchMedia('(min-width: 768px)').matches, Wb = box.clientWidth || 800, Wf = two ? Math.floor((Wb - 24) / 2) : Wb, k = S.sky / 100, o = opts(X.n), i, h;
+        var sT = [], sB = [], sD = [], sR = [];
+        for (i = 0; i <= 96; i++) { h = i / 4; var r = H.sunAt(o, h); sT.push([h, C.fromSI('flux', r.QT * k)]); sB.push([h, C.fromSI('flux', r.QbT * k)]); sD.push([h, C.fromSI('flux', r.QdT * k)]); sR.push([h, C.fromSI('flux', r.QrT * k)]); }
+        $('dayFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: sT, cls: 'tp-s1' }, { pts: sB, cls: 'tp-s2' }, { pts: sD, cls: 'tp-s3' }, { pts: sR, cls: 'tp-s4' }], name: 'Sunshine on the surface', unit: C.unit('flux'), xName: 'Hour, by the sun', xmin: 0, xmax: 24,
+            dots: [[S.hr, C.fromSI('flux', X.r.QT * k), hm(S.hr) + ': ' + show('flux', X.r.QT * k, 4)]] }) + legend([['tp-k1', 'Total'], ['tp-k2', 'Direct'], ['tp-k3', 'Diffuse'], ['tp-k4', 'Reflected']]);
+        var key = [S.lat, S.tilt, S.az, S.alt, S.Z, S.rho].join('|');
+        if (yearCache.key !== key) {
+            var pe = [], pr = [], ps = [], pl = [];
+            for (var n = 1; n <= 365; n += 2) { var oo = opts(n), sd = H.sunDay(n, S.lat); pe.push([n, H.sunEnergy(oo)]); pr.push([n, sd.rise]); ps.push([n, sd.set]); pl.push([n, sd.length]); }
+            yearCache = { key: key, pe: pe, pr: pr, ps: ps, pl: pl };
+        }
+        var ef = C.units === 'imp' ? 0.3169983 : 0.001, eu = C.units === 'imp' ? 'Btu/ft²' : 'kWh/m²';
+        $('yearFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: yearCache.pe.map(function (p) { return [p[0], p[1] * k * ef]; }), cls: 'tp-s1' }], name: 'Energy on the surface in a day', unit: eu, xName: 'Day of the year', xmin: 1, xmax: 365,
+            dots: [[X.n, X.Ed * ef, 'Day ' + X.n + ': ' + eA(X.Ed, 4)]] }) + legend([['tp-k1', S.sky < 100 ? S.sky + ' % of a clear sky' : 'Clear sky']]);
+        $('riseFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: yearCache.pr, cls: 'tp-s2' }, { pts: yearCache.ps, cls: 'tp-s3' }, { pts: yearCache.pl, cls: 'tp-s1' }], name: 'Sunrise, sunset and day length', unit: 'h', xName: 'Day of the year', xmin: 1, xmax: 365,
+            dots: X.sd.polar ? [] : [[X.n, X.sd.rise, 'Sunrise ' + hm(X.sd.rise)], [X.n, X.sd.set, 'Sunset ' + hm(X.sd.set)], [X.n, X.sd.length, 'Day ' + dur(X.sd.length)]] }) + legend([['tp-k2', 'Sunrise'], ['tp-k3', 'Sunset'], ['tp-k1', 'Length of the day']]);
+        var ph = [], dc = [];
+        for (var m = 1; m <= 365; m += 2) { ph.push([m, H.sunAt(opts(m), S.hr).phi]); dc.push([m, H.declination(m)]); }
+        $('hghtFig').innerHTML = CH.chart({ W: Wf, H: 250, series: [{ pts: ph, cls: 'tp-s1' }, { pts: dc, cls: 'tp-s1 tp-d' }], name: 'Height of the sun at ' + hm(S.hr) + ' and declination', unit: '°', xName: 'Day of the year', xmin: 1, xmax: 365, vmin0: false,
+            hline: { v: 0, label: 'Horizon' }, dots: [[X.n, X.r.phi, 'Height ' + deg(X.r.phi)]] }) + legend([['tp-k1', 'Height of the sun'], ['tp-kd', 'Declination']]);
+    }
+    U.fill(S); syncHelpers(); render();
+    var lastW = '';
+    if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== lastW) { lastW = w; figures(); } }).observe($('stage')); }
+})();
+});
+</script>
+</body>
+</html>
