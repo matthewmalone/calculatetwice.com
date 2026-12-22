@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumatic Cylinder Cycle Time Calculator – Calculate Twice</title>
+    <meta name="description" content="Step by step stroke of an air cylinder: ISO 6358 flow through valve, tubing and exhaust, chamber pressures, position, speed and stroke times.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/pneumatic-cylinder-cycle-time.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Pneumatic Cylinder Cycle Time Calculator – Calculate Twice">
+    <meta property="og:description" content="Step by step stroke of an air cylinder: ISO 6358 flow through valve, tubing and exhaust, chamber pressures, position, speed and stroke times.">
+    <meta property="og:url" content="https://www.calculatetwice.com/pneumatic-cylinder-cycle-time.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pneumatic Cylinder Cycle Time Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Step by step stroke of an air cylinder: ISO 6358 flow through valve, tubing and exhaust, chamber pressures, position, speed and stroke times.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/pneumatic-cylinder-cycle-time.html#app", "name": "Pneumatic Cylinder Cycle Time", "url": "https://www.calculatetwice.com/pneumatic-cylinder-cycle-time.html", "description": "Step by step stroke of an air cylinder: ISO 6358 flow through valve, tubing and exhaust, chamber pressures, position, speed and stroke times.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Pneumatic Cylinder Cycle Time", "item": "https://www.calculatetwice.com/pneumatic-cylinder-cycle-time.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#pneumatic-cylinder-cycle-time">Pneumatic Cylinder Cycle Time</a>
+        <a href="#cylinder">Cylinder and Load</a>
+        <a href="#supply">Air, Valve and Tubing</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="pneumatic-cylinder-cycle-time">
+        <h1 class="mb-3">Pneumatic Cylinder Cycle Time</h1>
+        <p>Estimate how long a pneumatic cylinder takes to extend and retract. The page follows the air through the valve and tubing, the pressure in both chambers and the piston under its load in small steps of time, and shows position, speed and pressure through the stroke.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Pneumatic Cylinder Cycle Time</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#cylinder" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="cylinder">
+        <h2 class="border-top pt-4 mt-5">Cylinder and Load</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D">Bore D, and rod diameter d</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="mmd" data-min="0.001" data-max="1" step="any" inputmode="decimal" aria-label="Bore, D"><span class="input-group-text" data-unit="mmd"></span></div><div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="mmd" data-min="0.0001" data-max="1" step="any" inputmode="decimal" aria-label="Rod diameter, d"><span class="input-group-text" data-unit="mmd"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_s">
+            <label for="in_s">Stroke, s</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_s" data-k="s" data-kind="mmd" data-min="0.001" data-max="20" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Moving mass, m<span class="calc-hint">Load, rod and piston</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_m" data-k="m" data-kind="mass" data-min="0.001" data-max="100000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_way">
+            <label for="in_way">Extends</label>
+            <select class="form-select" id="in_way" data-k="way"><option value="0">Level</option><option value="90">Straight up</option><option value="-90">Straight down</option><option value="own">At an angle</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_ang">
+            <label for="in_ang">Angle above the level</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ang" data-k="ang" data-min="-90" data-max="90" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_F1">
+            <label for="in_F1">Load against the rod, extending and retracting<span class="calc-hint">Beside the weight of the moving mass</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_F1" data-k="F1" data-kind="force" data-min="0" data-max="10000000.0" data-d="2" step="any" inputmode="decimal" aria-label="Load extending"><span class="input-group-text" data-unit="force"></span></div><div class="input-group"><input type="number" class="form-control" id="in_F2" data-k="F2" data-kind="force" data-min="0" data-max="10000000.0" data-d="2" step="any" inputmode="decimal" aria-label="Load retracting"><span class="input-group-text" data-unit="force"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_Ff">
+            <label for="in_Ff">Friction force, Ff</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Ff" data-k="Ff" data-kind="force" data-min="0" data-max="1000000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force"></span></div>
+        </div>
+        <div class="calc-row" id="r_v0">
+            <label for="in_v0">Dead volume at each end<span class="calc-hint">Share of the stroke volume, from 1 % for long strokes to over 10 % for short ones</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_v0" data-k="v0" data-min="0.5" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+
+    <section id="supply">
+        <h2 class="border-top pt-4 mt-5">Air, Valve and Tubing</h2>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Supply pressure p, gauge</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="pbar" data-min="1000.0" data-max="5000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_vk">
+            <label for="in_vk">Valve flow given as<span class="calc-hint">Normal litres are at 0 °C and 1.013 bar, ANR at 20 °C and 1 bar</span></label>
+            <select class="form-select" id="in_vk" data-k="vk"><option value="C">Sonic conductance C, dm³/(s·bar)</option><option value="Kv">Kv, m³/h</option><option value="Cv">Cv, US gal/min</option><option value="Qn">Nominal flow Qn, normal L/min at 6 to 5 bar</option><option value="Qa">Nominal flow, L/min ANR at 6 to 5 bar</option></select>
+        </div>
+        <div class="calc-row" id="r_vx">
+            <label for="in_vx">Valve flow, and critical pressure ratio b<span class="calc-hint">b is 0.2 to 0.4 for most valves</span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_vx" data-k="vx" data-min="0.0001" data-max="1000000.0" step="any" inputmode="decimal" aria-label="Valve flow"><input type="number" class="form-control" id="in_b" data-k="b" data-min="0.05" data-max="0.6" data-d="3" step="any" inputmode="decimal" aria-label="Critical pressure ratio, b"></div>
+        </div>
+        <div class="calc-row" id="r_dt">
+            <label for="in_dt">Tubing from the valve to each port: bore and length</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_dt" data-k="dt" data-kind="mmd" data-min="0.001" data-max="0.1" step="any" inputmode="decimal" aria-label="Tubing bore"><span class="input-group-text" data-unit="mmd"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Lt" data-k="Lt" data-kind="m" data-min="0" data-max="200" step="any" inputmode="decimal" aria-label="Tubing length"><span class="input-group-text" data-unit="m"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_nf">
+            <label for="in_nf">Fittings and ports on each line: number and bore<span class="calc-hint">The cylinder port counts too. Blank bore for that of the tubing</span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_nf" data-k="nf" data-min="0" data-max="20" data-d="0" data-int step="any" inputmode="decimal" aria-label="Number of fittings and ports"><div class="input-group"><input type="number" class="form-control" id="in_df" data-k="df" data-kind="mmd" data-min="0.0001" data-max="0.1" data-null step="any" inputmode="decimal" aria-label="Bore of the fittings and ports"><span class="input-group-text" data-unit="mmd"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_Cr">
+            <label for="in_Cr">Exhaust flow control, conductance<span class="calc-hint">Blank with no flow control or silencer</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Cr" data-k="Cr" data-min="0.0001" data-max="10000.0" data-null step="any" inputmode="decimal"><span class="input-group-text">dm³/(s·bar)</span></div>
+        </div>
+        <div class="calc-row" id="r_tv">
+            <label for="in_tv">Switching time of the valve</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tv" data-k="tv" data-min="0" data-max="10" data-d="4" step="any" inputmode="decimal"><span class="input-group-text">s</span></div>
+        </div>
+        <div class="calc-row" id="r_T">
+            <label for="in_T">Air temperature T, and exponent of the gas n<span class="calc-hint">n is 1 for slow strokes and 1.4 for very fast ones. 1.2 suits most</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-40" data-max="120" step="any" inputmode="decimal" aria-label="Air temperature"><span class="input-group-text" data-unit="temp"></span></div><input type="number" class="form-control" id="in_n" data-k="n" data-min="1" data-max="1.4" data-d="3" step="any" inputmode="decimal" aria-label="Exponent of the gas"></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>At rest one chamber is full and the other empty. The valve switches, the full chamber exhausts and the empty one fills. The piston starts when the pressures overcome load, weight and friction.</li>
+            <li>Flow through each part follows ISO 6358. It depends only on the pressure upstream until the pressure ratio passes b, then falls along a quarter of an ellipse. The valve, the fittings, the tubing and an exhaust flow control pass the same mass of air, which gives the pressure between them and the flow of the whole line.</li>
+            <li>The pressure of a chamber changes with the air that enters or leaves and with the space the piston opens or closes, by p Vⁿ. The speed settles where the exhaust can carry away the air the piston pushes out.</li>
+            <li>Each stroke is worked out on its own, from a standstill with both chambers settled. A cylinder that turns round before that starts from other pressures. The time to settle at each end is not included.</li>
+            <li>The model leaves out the end cushion, wave travel in long tubing and the change of friction with speed, so a real cylinder will differ. Try the cylinder where the time matters.</li>
+            <li>A conductance worked out from Kv or Cv is only approximate. Use C and b where the data sheet of the valve gives them.</li>
+            <li>The supply is taken as steady. A regulator, filter or long supply pipe that starves the valve makes the stroke slower.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Flow through one part from C and b: <a href='https://www.iso.org/standard/56612.html' rel='noopener'>ISO 6358-1:2013</a>. The same flow through parts in line: <a href='https://www.iso.org/standard/56616.html' rel='noopener'>ISO 6358-3:2014</a>.</li>
+            <li>Kv and Cv: IEC 60534. Reference air: <a href='https://www.iso.org/standard/26559.html' rel='noopener'>ISO 8778:2003</a> at 20 °C and 1 bar, and DIN 1343 at 0 °C and 1.013 bar.</li>
+            <li>The conductance of tubing and the 0.8 of its area that a fitting or port passes are typical values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>The equations the page solves in small steps of time, and every symbol with its unit. Imperial values are turned into these units first. All pressures are absolute and temperatures in kelvin.</p>
+<h3 class="h6 mt-4">Flow</h3>
+<dl class="eq-list">
+<dt>Mass flow through a part or a line (ISO 6358)</dt><dd><span class="eq"><var>q</var> = <var>C</var> <var>ρ</var><sub>0</sub> <var>p</var><sub>u</sub> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>T</var><sub>0</sub></span><span><var>T</var></span></span></span></span> <var>ψ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Mass flow</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Sonic conductance</td><td>m³/(s·Pa)</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>0</sub></span></th><td>Density of the reference air, 1.185</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>u</sub></span></th><td>Pressure upstream</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>0</sub></span></th><td>Reference temperature, 293.15</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Share of the choked flow</td><td>–</td></tr></tbody></table></dd>
+<dt>Choked flow</dt><dd><span class="eq"><var>ψ</var> = 1</span><span class="eq-note"><span class="eq"><var>p</var><sub>d</sub>/<var>p</var><sub>u</sub></span> ≤ <span class="eq"><var>b</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Share of the choked flow</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>d</sub></span></th><td>Pressure downstream</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>u</sub></span></th><td>Pressure upstream</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Critical pressure ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Flow below the speed of sound</dt><dd><span class="eq"><var>ψ</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 − <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>p</var><sub>d</sub>/<var>p</var><sub>u</sub> − <var>b</var></span><span>1 − <var>b</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">2</sup></span></span></span></span><span class="eq-note"><span class="eq"><var>p</var><sub>d</sub>/<var>p</var><sub>u</sub></span> &gt; <span class="eq"><var>b</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Share of the choked flow</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>d</sub></span></th><td>Pressure downstream</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>u</sub></span></th><td>Pressure upstream</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Critical pressure ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Tubing</dt><dd><span class="eq"><span class="eq-one"><var>C</var> = <span class="eq-fr"><span>0.029 <var>d</var><span class="eq-ss"><sup>2</sup><sub>t</sub></span></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>L</var><sub>t</sub>/<var>d</var><span class="eq-ss"><sup>1.25</sup><sub>t</sub></span> + 510</span></span></span></span></span><span class="eq-one"><var>b</var> = <span class="eq-fr"><span>474 <var>C</var></span><span><var>d</var><span class="eq-ss"><sup>2</sup><sub>t</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Sonic conductance</td><td>m³/(s·Pa)</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>t</sub></span></th><td>Bore of the tubing</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>t</sub></span></th><td>Length of the tubing</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Critical pressure ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Valve from its nominal flow</dt><dd><span class="eq"><var>C</var> = <span class="eq-fr"><span><var>Q</var><sub>n</sub></span><span>60 × 7.013 <var>ψ</var><sub>n</sub></span></span></span><span class="eq-note">In dm³/(s·bar), with <span class="eq"><var>ψ</var><sub>n</sub></span> at 6 to 5 bar and <span class="eq"><var>Q</var><sub>n</sub></span> in litres at 20 °C and 1 bar. A normal litre is 1.091 of them</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Sonic conductance</td><td>m³/(s·Pa)</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>n</sub></span></th><td>Nominal flow at 6 to 5 bar</td><td>L/min</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var><sub>n</sub></span></th><td><span class="eq"><var>ψ</var></span> at the nominal flow</td><td>–</td></tr></tbody></table></dd>
+<dt>Nominal flow from <span class="eq"><var>K</var><sub>v</sub></span> or <span class="eq"><var>C</var><sub>v</sub></span></dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>n</sub> = 1.091 × 1078 <var>K</var><sub>v</sub></span><span class="eq-one"><var>K</var><sub>v</sub> = 0.865 <var>C</var><sub>v</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>v</sub></span></th><td>Flow coefficient</td><td>m³/h</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>v</sub></span></th><td>Flow coefficient</td><td>US gal/min</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>n</sub></span></th><td>Nominal flow at 6 to 5 bar</td><td>L/min</td></tr></tbody></table></dd>
+<dt>Fitting or port</dt><dd><span class="eq"><var>C</var> = 0.2 × 0.8 <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>f</sub></span></span><span>4</span></span></span><span class="eq-note">In dm³/(s·bar) with <span class="eq"><var>d</var><sub>f</sub></span> in mm. <span class="eq"><var>b</var></span> is 0.3</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Sonic conductance</td><td>m³/(s·Pa)</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>f</sub></span></th><td>Bore of a fitting or port</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Critical pressure ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Parts in line</dt><dd><span class="eq"><span class="eq-one"><var>y</var><sub>j</sub> = <span class="eq-fr"><span><var>g</var></span><span><var>C</var><sub>j</sub> <var>r</var><sub>j</sub></span></span></span><span class="eq-one"><var>s</var><sub>j</sub> = <var>r</var><sub>j</sub> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 2H3V98H8"/></svg><span class="visually-hidden">[</span><var>b</var><sub>j</sub> + (1 − <var>b</var><sub>j</sub>) <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 − <var>y</var><span class="eq-ss"><sup>2</sup><sub>j</sub></span></span></span><span class="visually-hidden">]</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 2H7V98H2"/></svg></span></span></span><span class="eq-note">The same flow <span class="eq"><var>g</var></span> passes each part <span class="eq"><var>j</var></span>. <span class="eq"><var>r</var><sub>j</sub></span> is 1 for the first part and <span class="eq"><var>s</var><sub>j</sub></span> of the part before for the others. The last <span class="eq"><var>s</var><sub>j</sub></span> is <span class="eq"><var>p</var><sub>d</sub>/<var>p</var><sub>u</sub></span> of the line. The line chokes at the largest <span class="eq"><var>g</var></span> that keeps every <span class="eq"><var>y</var><sub>j</sub></span> ≤ 1, which is its <span class="eq"><var>C</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>y</var><sub>j</sub></span></th><td>Flow over the choked flow of a part</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Flow of a line as a conductance</td><td>m³/(s·Pa)</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>j</sub></span></th><td>Conductance of a part</td><td>m³/(s·Pa)</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>j</sub></span></th><td>Pressure before a part over <span class="eq"><var>p</var><sub>u</sub></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>j</sub></span></th><td>Pressure behind a part over <span class="eq"><var>p</var><sub>u</sub></span></td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>j</sub></span></th><td>Critical pressure ratio of a part</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>A part of the line</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>d</sub></span></th><td>Pressure downstream</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>u</sub></span></th><td>Pressure upstream</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Sonic conductance</td><td>m³/(s·Pa)</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chambers and Piston</h3>
+<dl class="eq-list">
+<dt>Filling chamber</dt><dd><span class="eq"><span class="eq-fr"><span>Δ<var>p</var><sub>1</sub></span><span>Δ<var>t</var></span></span> = <span class="eq-fr"><span><var>n</var></span><span><var>V</var><sub>01</sub> + <var>A</var><sub>1</sub> <var>x</var></span></span>(<var>R</var> <var>T</var> <var>q</var><sub>1</sub> − <var>p</var><sub>1</sub> <var>A</var><sub>1</sub> <var>v</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var><sub>1</sub></span></th><td>Change of the filling pressure in a step</td><td>Pa</td></tr><tr><th scope="row"><span class="eq">Δ<var>t</var></span></th><td>A small step of time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Exponent of the gas</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>01</sub></span></th><td>Dead volume with tubing, filling side</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Piston area, filling side</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Position of the piston</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>1</sub></span></th><td>Mass flow in</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Pressure in the filling chamber</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed of the piston</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Emptying chamber</dt><dd><span class="eq"><span class="eq-fr"><span>Δ<var>p</var><sub>2</sub></span><span>Δ<var>t</var></span></span> = <span class="eq-fr"><span><var>n</var></span><span><var>V</var><sub>02</sub> + <var>A</var><sub>2</sub>(<var>s</var> − <var>x</var>)</span></span>(<var>p</var><sub>2</sub> <var>A</var><sub>2</sub> <var>v</var> − <var>R</var> <var>T</var> <var>q</var><sub>2</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var><sub>2</sub></span></th><td>Change of the emptying pressure in a step</td><td>Pa</td></tr><tr><th scope="row"><span class="eq">Δ<var>t</var></span></th><td>A small step of time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Exponent of the gas</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>02</sub></span></th><td>Dead volume with tubing, emptying side</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Piston area, emptying side</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Position of the piston</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure in the emptying chamber</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed of the piston</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>2</sub></span></th><td>Mass flow out</td><td>kg/s</td></tr></tbody></table></dd>
+<dt>Piston</dt><dd><span class="eq"><var>m</var> <span class="eq-fr"><span>Δ<var>v</var></span><span>Δ<var>t</var></span></span> = <var>p</var><sub>1</sub> <var>A</var><sub>1</sub> − <var>p</var><sub>2</sub> <var>A</var><sub>2</sub> − <var>p</var><sub>a</sub> <var>A</var><sub>d</sub> − <var>F</var><sub>L</sub> − <var>m</var> <var>g</var><sub>n</sub> <span class="eq-fn">sin</span> <var>α</var> − <var>F</var><sub>f</sub></span><span class="eq-note">Extending. Retracting, <span class="eq"><var>p</var><sub>a</sub> <var>A</var><sub>d</sub></span> and the weight change sign. It stays at rest until the forces exceed <span class="eq"><var>F</var><sub>f</sub></span>.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Moving mass</td><td>kg</td></tr><tr><th scope="row"><span class="eq">Δ<var>v</var></span></th><td>Change of speed in a step</td><td>m/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>t</var></span></th><td>A small step of time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Pressure in the filling chamber</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Piston area, filling side</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure in the emptying chamber</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Piston area, emptying side</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Air pressure outside</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>L</sub></span></th><td>Load against the motion</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>g</var><sub>n</sub></span></th><td>Gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Angle above the level</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>f</sub></span></th><td>Friction force</td><td>N</td></tr></tbody></table></dd>
+<dt>Steps</dt><dd><span class="eq"><span class="eq-fr"><span>Δ<var>x</var></span><span>Δ<var>t</var></span></span> = <var>v</var></span><span class="eq-note">Third order steps whose length follows the error</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>x</var></span></th><td>Way in a step</td><td>m</td></tr><tr><th scope="row"><span class="eq">Δ<var>t</var></span></th><td>A small step of time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed of the piston</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Balance speed</dt><dd><span class="eq"><var>v</var><sub>b</sub> = <span class="eq-fr"><span><var>C</var><sub>2</sub> <var>ρ</var><sub>0</sub> <var>R</var> <var>T</var><sub>0</sub></span><span><var>A</var><sub>2</sub></span></span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>T</var></span><span><var>T</var><sub>0</sub></span></span></span></span></span><span class="eq-note">With the exhaust choked</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>b</sub></span></th><td>Balance speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>2</sub></span></th><td>Conductance of the exhaust side</td><td>m³/(s·Pa)</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>0</sub></span></th><td>Density of the reference air, 1.185</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>0</sub></span></th><td>Reference temperature, 293.15</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Piston area, emptying side</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Both Strokes</h3>
+<dl class="eq-list">
+<dt>Time</dt><dd><span class="eq"><var>t</var><sub>c</sub> = <var>t</var><sub>e</sub> + <var>t</var><sub>r</sub> + 2 <var>t</var><sub>v</sub></span><span class="eq-note">Each stroke from settled pressures, without the time to settle</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>c</sub></span></th><td>Time of both strokes</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>e</sub></span></th><td>Time to extend</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>r</sub></span></th><td>Time to retract</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>v</sub></span></th><td>Switching time of the valve</td><td>s</td></tr></tbody></table></dd>
+<dt>Free air to fill both ends</dt><dd><span class="eq"><var>V</var> = <span class="eq-fr"><span>(<var>V</var><sub>01</sub> + <var>V</var><sub>02</sub> + (<var>A</var><sub>1</sub> + <var>A</var><sub>2</sub>) <var>s</var>) <var>p</var><sub>s</sub> − (<var>V</var><sub>01</sub> + <var>V</var><sub>02</sub>) <var>p</var><sub>a</sub></span><span><var>p</var><sub>00</sub></span></span><span class="eq-fr"><span><var>T</var><sub>0</sub></span><span><var>T</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Free air to fill both ends</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>01</sub></span></th><td>Dead volume with tubing, filling side</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>02</sub></span></th><td>Dead volume with tubing, emptying side</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>1</sub></span></th><td>Piston area, filling side</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub></span></th><td>Piston area, emptying side</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>s</sub></span></th><td>Supply pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Air pressure outside</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>00</sub></span></th><td>Reference pressure, 100 000</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>0</sub></span></th><td>Reference temperature, 293.15</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pneumatic-cylinder-force.html">Pneumatic Cylinder Force</a><span class="text-body-secondary">Bore and pressure for a load.</span></li><li><a href="pneumatic-cylinder-cushioning-energy.html">Pneumatic Cylinder Cushioning Energy</a><span class="text-body-secondary">Energy to stop the load at the end of the stroke.</span></li><li><a href="pneumatic-cylinder-air-consumption.html">Pneumatic Cylinder Air Consumption</a><span class="text-body-secondary">Free air used by a group of cylinders.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#pneumatic-cylinder-cycle-time" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-cylinder.js?v=f1a02a9456"></script>
+<script src="pneu-cycle.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Pneumatic Cylinder Cycle Time. The calculation is in pneu-cycle.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, PC = window.PNEUCYC, CY = window.CYL, CH = window.HUI, C = window.CORE, PA = 101325;
+    if (!U || !PC || !CY) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, LAST = {};
+    function cond(c) { return sig(c * 1e8, 3) + U.NB + 'dm³/(s·bar)'; }
+    U.page({
+        key: 'ct.pneucycle.v1', anchor: 'pneumatic-cylinder-cycle-time', name: 'Cylinder stroke',
+        def: { u: 'si', D: 0.05, d: 0.02, s: 0.3, m: 15, way: '0', ang: 30, F1: 200, F2: 0, Ff: 60, v0: 5, p: 6e5, vk: 'C', vx: 3, b: 0.3, dt: 0.006, Lt: 2, nf: 2, df: null, Cr: null, tv: 0.02, T: 20, n: 1.2 },
+        rows: function (S) { $('r_ang').hidden = S.way !== 'own'; },
+        /* a new way of giving the flow keeps the same valve */
+        after: function (S, k) { if (k !== 'vk') { LAST.vk = S.vk; return false; } var a = PC.valve(LAST.vk || 'C', S.vx, S.b).C, one = PC.valve(S.vk, 1, S.b).C; S.vx = +(a / one).toPrecision(4); LAST.vk = S.vk; return true; },
+        calc: function (S) {
+            LAST.vk = LAST.vk || S.vk;
+            return PC.cycle({ D: S.D, d: S.d, s: S.s, m: S.m, F1: S.F1, F2: S.F2, ang: S.way === 'own' ? S.ang : +S.way, Ff: S.Ff, p: S.p, pa: PA, T: S.T, n: S.n, v0: S.v0 / 100, valve: PC.valve(S.vk, S.vx, S.b), dt: S.dt, Lt: S.Lt, nf: S.nf, df: S.df, Cr: S.Cr, tv: S.tv });
+        },
+        out: function (S, r, H) {
+            var e = r.e, b = r.b, ok = e.done && b.done, slow = !ok && (e.done || !e.hang) && (b.done || !b.hang), cut = e.lim === 'steps' || b.lim === 'steps', ms = function (q) { return q.done ? sig(q.t + S.tv, 3) + U.NB + 's' : q.hang ? 'Stops' : q.lim === 'steps' ? 'Not solved' : 'Over ' + sig(q.t, 2) + U.NB + 's'; };
+            function starts(q) { return q.done ? 'Breaks away after ' + sig(q.t0 + S.tv, 2) + ' s' : q.hang ? 'Held at ' + sig(q.x / S.s * 100, 2) + ' % of the stroke' : 'At ' + sig(q.x / S.s * 100, 2) + ' % of the stroke then'; }
+            var va = PC.valve(S.vk, S.vx, S.b).C, tight = [['valve', va], ['tubing', S.Lt > 0 ? r.tube.C : 1], ['fittings', r.nf > 0 ? PC.chain(Array.apply(null, { length: r.nf }).map(function () { return r.fit; })).C : 1]].sort(function (a, b) { return a[1] - b[1]; })[0][0];
+            if (S.df === null) { C.auto('in_df', S.dt); } else { C.auto('in_df', null); }
+            H.place(ok ? 'Out ' + ms(e) + ', back ' + ms(b) : cut ? 'Not solved' : slow ? 'Very slow' : e.done ? 'Does not retract' : 'Does not extend', 'Ø' + show('mmd', S.D, 4) + '/' + show('mmd', S.d, 4) + ', ' + show('mmd', S.s, 4) + ' stroke, ' + show('mass', S.m, 3) + ' at ' + show('pbar', S.p, 4));
+            H.status(ok ? 'Moves both ways' : cut ? 'Not solved' : slow ? 'Very slow' : 'Stops', ok ? 'success' : slow ? 'warning' : 'danger');
+            H.facts([['Time to extend', ms(e), starts(e), e.done ? null : false], ['Time to retract', ms(b), (e.done ? '' : 'From fully out. ') + starts(b), b.done ? null : false],
+                ['Average speed extending', e.done ? show('vms', S.s / e.t, 3) : '–', 'Highest ' + show('vms', e.vm, 3)], ['Average speed retracting', b.done ? show('vms', S.s / b.t, 3) : '–', 'Highest ' + show('vms', b.vm, 3)], ['Speed at the end', e.done ? show('vms', e.v, 3) : '–', b.done ? 'Retracting ' + show('vms', b.v, 3) : 'Extending'], ['Energy at the end', e.done ? show('energy', S.m * e.v * e.v / 2, 3) : '–', 'For the cushion, extending']]);
+            H.note(ok ? 'The cylinder extends in ' + ms(e) + ' and retracts in ' + ms(b) + ', the switching of the valve included. Each stroke starts with the pressures settled. ' + (r.exh.C < r.sup.C * 0.98 ? 'The exhaust side is the tighter one and sets the speed.' : tight === 'tubing' ? 'The tubing passes the least air. Wider or shorter tubing speeds it up.' : tight === 'fittings' ? 'The fittings and ports pass the least air. Wider ones speed it up.' : 'The valve passes the least air. A larger valve speeds it up.') + (Math.min(e.rest, b.rest) < 0.05 * S.p * r.a.Ap ? ' Only ' + show('force', Math.min(e.rest, b.rest), 3) + ' is left over to move it, so a small change of load or friction changes the time a lot.' : '') : cut ? 'The movement is too jerky to follow in small enough steps. Add mass or friction, or use smaller tubing.' : slow ? 'The air passes so slowly that a stroke takes over ' + sig(Math.min(e.done ? 1e9 : e.t, b.done ? 1e9 : b.t), 2) + ' s. Check the valve flow, the tubing and the flow control.' : 'The pressure cannot move the load, weight and friction. Raise the pressure or use a larger bore.');
+            H.table([['Conductance of the valve', cond(va), 'b ' + sig(S.b, 3)], ['Conductance of the tubing', S.Lt > 0 ? cond(r.tube.C) : 'None', S.Lt > 0 ? 'b ' + sig(r.tube.b, 3) : ''], ['Conductance of one fitting or port', r.nf > 0 ? cond(r.fit.C) : 'None', r.nf > 0 ? sig(r.nf, 3) + ' on each line' : ''], ['Supply side together', cond(r.sup.C), 'b ' + sig(r.sup.b, 3)], ['Exhaust side together', cond(r.exh.C), 'b ' + sig(r.exh.b, 3)],
+                ['Balance speed, extending and retracting', show('vms', r.vb[0], 3) + ', ' + show('vms', r.vb[1], 3), 'Where the choked exhaust alone carries the piston'], ['Pressures at the end of extending, gauge', show('pbar', e.p1 - PA, 3) + ', ' + show('pbar', e.p2 - PA, 3), 'Cap end and rod end'], ['Pressures at the end of retracting, gauge', show('pbar', b.p1 - PA, 3) + ', ' + show('pbar', b.p2 - PA, 3), 'Rod end and cap end'],
+                ['Weight along the rod', show('force', r.W, 3), 'Against extending when above zero'], ['Free air to fill both ends', r.air === null ? '–' : show('air', r.air, 3), r.air === null ? 'A stroke does not end' : 'To the supply pressure, dead volumes and tubing included'], ['Valve switching, and time to break away', sig(S.tv, 3) + ' s, ' + (e.t0 === null ? '–' : sig(e.t0, 3) + ' s'), 'Extending'], ['Both strokes together', ok ? sig(r.tc, 3) + ' s' : '–', 'Without the time to settle at each end']]);
+            H.bar('Cylinder stroke', 'Out ' + ms(e) + ' · back ' + ms(b) + '');
+        },
+        figs: function (S, r, H, w) {
+            /* the valve switches first, so each stroke starts that much later */
+            function at(q, i, f) { return [[0, f(q.pts[0][i])]].concat(q.pts.map(function (p) { return [p[0] + S.tv, f(p[i])]; })); }
+            var e = r.e, b = r.b, t = e.t + S.tv, all = e.t + b.t + 2 * S.tv, sh = function (a) { return a.map(function (p) { return [p[0] + t, p[1]]; }); };
+            var px = function (v) { return C.fromSI('mmd', v); }, back = function (v) { return C.fromSI('mmd', S.s - v); }, pp = function (v) { return C.fromSI('pbar', v - PA); };
+            $('figA').innerHTML = CH.chart({ W: Math.min(w, 520), H: 210, series: [{ pts: at(e, 1, px).concat(e.done ? sh(at(b, 1, back)) : []), cls: 'pl-curve' }], name: 'Position, out and then back from settled pressures', unit: C.unit('mmd'), xName: 'Time (s)', xmin: 0, xmax: e.done ? all : t })
+                + CH.chart({ W: Math.min(w, 520), H: 210, series: [{ pts: at(e, 2, function (v) { return C.fromSI('vms', v); }).concat(e.done ? sh(at(b, 2, function (v) { return C.fromSI('vms', v); })) : []), cls: 'hy-c3' }], name: 'Speed, out and then back', unit: C.unit('vms'), xName: 'Time (s)', xmin: 0, xmax: e.done ? all : t });
+            var pc = function (q, cap, rod, nm) { return CH.chart({ W: Math.min(w, 520), H: 210, series: [{ pts: at(q, cap, pp), cls: 'hy-c1' }, { pts: at(q, rod, pp), cls: 'hy-c2' }], name: nm, unit: C.unit('pbar'), xName: 'Time (s)', xmin: 0, xmax: q.t + S.tv, hline: { v: C.fromSI('pbar', S.p), label: 'Supply' } }); };
+            $('figB').innerHTML = pc(e, 3, 4, 'Chamber pressures while extending, gauge') + pc(b, 4, 3, 'Chamber pressures while retracting, gauge') + H.legend([['hy-ln-1', 'Cap end'], ['hy-ln-2', 'Rod end']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

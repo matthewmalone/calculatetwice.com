@@ -97,7 +97,20 @@
         wm:     { si: ['W/m', 1, 2],     imp: ['Btu/(h·ft)', 1.0400206, 2] },
         wk:     { si: ['W/K', 1, 3],     imp: ['Btu/(h·°F)', 1.8956342, 3] },
         w:      { si: ['W', 1, 1],       imp: ['Btu/h', 3.4121416, 1] },
-        kgs:    { si: ['kg/s', 1, 4],    imp: ['lb/s', 2.2046226, 4] }
+        kgs:    { si: ['kg/s', 1, 4],    imp: ['lb/s', 2.2046226, 4] },
+        /* hydraulics and compressed air: pressures in Pa, flows in m³/s, displacements in m³ a turn, forces in N, areas in m² */
+        pbar:   { si: ['bar', 1e-5, 2],  imp: ['psi', 1.4503774e-4, 1] },
+        lpm:    { si: ['L/min', 60000, 2], imp: ['gal/min', 15850.323, 3] },
+        disp:   { si: ['cm³/rev', 1e6, 2], imp: ['in³/rev', 61023.744, 3] },
+        kn:     { si: ['kN', 0.001, 3],  imp: ['lbf', 0.2248089, 1] },
+        cm2:    { si: ['cm²', 1e4, 2],   imp: ['in²', 1550.0031, 3] },
+        vms:    { si: ['m/s', 1, 3],     imp: ['in/s', 39.370079, 2] },
+        air:    { si: ['L', 1000, 3],    imp: ['ft³', 35.314667, 4] },
+        fad:    { si: ['L/min', 60000, 1], imp: ['ft³/min', 2118.88, 3] },
+        fadm:   { si: ['m³/min', 60, 3], imp: ['ft³/min', 2118.88, 2] },
+        spw:    { si: ['kW per m³/min', 1 / 60000, 2], imp: ['kW per 100 ft³/min', 1 / 21188.8, 2] },
+        kwt:    { si: ['kW', 0.001, 3],  imp: ['kW', 0.001, 3] },
+        kwc:    { si: ['W/°C', 1, 1],    imp: ['Btu/(h·°F)', 1.8956342, 1] }
     };
     C.units = 'si';
     function sys() { return C.units === 'imp' ? 'imp' : 'si'; }
@@ -372,7 +385,7 @@
     function badBoxes() { var m = document.querySelector('main'); return m ? Array.prototype.filter.call(m.querySelectorAll('input.is-invalid, select.is-invalid, textarea.is-invalid'), shown) : []; }
     function staleNote(on) {
         var st = $('stage'), n = $('staleNote');
-        if (on && st && !n) {
+        if (on && st && !n && !C.clears) {                                        /* a page that takes its results away itself needs no note */
             n = document.createElement('p'); n.id = 'staleNote'; n.className = 'calc-stale-note'; n.setAttribute('role', 'status');
             n.textContent = 'The results below are for the last valid values. Correct the box marked in red to bring them up to date.';
             var pl = st.querySelector('.sm-place'); (pl || st.firstChild) ? (pl ? pl.insertAdjacentElement('afterend', n) : st.insertBefore(n, st.firstChild)) : st.appendChild(n);
@@ -387,7 +400,7 @@
         } else if (stale && keep && s && s.textContent === STALE) { s.textContent = keep.s; s.className = keep.c; if (b && b.textContent === STALE) { b.textContent = keep.b; } }
         if (!on) { keep = null; }
         stale = on;
-        document.body.classList.toggle('calc-stale', on);
+        document.body.classList.toggle('calc-stale', on && !C.clears);
         staleNote(on);
         ['copyLink', 'printBtn'].forEach(function (id) { var e = $(id); if (e) { e.disabled = on; } });
     }

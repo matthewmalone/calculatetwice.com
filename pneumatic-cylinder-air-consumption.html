@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumatic Cylinder Air Consumption Calculator</title>
+    <meta name="description" content="Free air per stroke, cycle and minute for up to ten groups of single or double-acting cylinders, with tubing and leakage.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/pneumatic-cylinder-air-consumption.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Pneumatic Cylinder Air Consumption Calculator">
+    <meta property="og:description" content="Free air per stroke, cycle and minute for up to ten groups of single or double-acting cylinders, with tubing and leakage.">
+    <meta property="og:url" content="https://www.calculatetwice.com/pneumatic-cylinder-air-consumption.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pneumatic Cylinder Air Consumption Calculator">
+    <meta name="twitter:description" content="Free air per stroke, cycle and minute for up to ten groups of single or double-acting cylinders, with tubing and leakage.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/pneumatic-cylinder-air-consumption.html#app", "name": "Pneumatic Cylinder Air Consumption", "url": "https://www.calculatetwice.com/pneumatic-cylinder-air-consumption.html", "description": "Free air per stroke, cycle and minute for up to ten groups of single or double-acting cylinders, with tubing and leakage.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Pneumatic Cylinder Air Consumption", "item": "https://www.calculatetwice.com/pneumatic-cylinder-air-consumption.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#pneumatic-cylinder-air-consumption">Pneumatic Cylinder Air Consumption</a>
+        <a href="#air">Air</a>
+        <a href="#cylinders">Cylinders</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="pneumatic-cylinder-air-consumption">
+        <h1 class="mb-3">Pneumatic Cylinder Air Consumption</h1>
+        <p>Work out the compressed air that pneumatic cylinders use, as free air for each stroke, each cycle and each minute. Enter up to ten groups of cylinders with their own sizes and cycle rates, and add the tubing between valve and cylinder.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Pneumatic Cylinder Air Consumption</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#air" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="air">
+        <h2 class="border-top pt-4 mt-5">Air</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Supply pressure p, gauge</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="pbar" data-min="1000.0" data-max="100000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_pa">
+            <label for="in_pa">Air pressure outside pa, and temperature of the air in the cylinder</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_pa" data-k="pa" data-kind="pbar" data-min="10000.0" data-max="200000.0" data-d="4" step="any" inputmode="decimal" aria-label="Air pressure outside"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-50" data-max="150" step="any" inputmode="decimal" aria-label="Air temperature"><span class="input-group-text" data-unit="temp"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_ref">
+            <label for="in_ref">Free air stated at<span class="calc-hint">The volume the same air takes up at these conditions</span></label>
+            <select class="form-select" id="in_ref" data-k="ref"><option value="20">20 °C and 1.013 bar</option><option value="anr">20 °C and 1 bar (ANR)</option><option value="0">0 °C and 1.013 bar (normal litres)</option><option value="15">15 °C and 1.013 bar (standard)</option></select>
+        </div>
+        <div class="calc-row" id="r_dt">
+            <label for="in_dt">Tubing from the valve to each port: bore and length</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_dt" data-k="dt" data-kind="mmd" data-min="0.0001" data-max="0.5" step="any" inputmode="decimal" aria-label="Tubing bore"><span class="input-group-text" data-unit="mmd"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Lt" data-k="Lt" data-kind="m" data-min="0" data-max="1000" step="any" inputmode="decimal" aria-label="Tubing length"><span class="input-group-text" data-unit="m"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_v0">
+            <label for="in_v0">Dead volume at each end<span class="calc-hint">Share of the stroke volume. It is filled and emptied like the tubing</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_v0" data-k="v0" data-min="0" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_leak">
+            <label for="in_leak">Added for leakage</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_leak" data-k="leak" data-min="0" data-max="200" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+
+    <section id="cylinders">
+        <h2 class="border-top pt-4 mt-5">Cylinders</h2>
+        <div class="calc-row">
+            <label for="nCyl">Groups of cylinders</label>
+            <select class="form-select" id="nCyl"></select>
+        </div>
+        <div id="cylRows" class="hy-list"></div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="partTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A cylinder filled to the supply pressure holds more air than its size, by the ratio of the absolute pressures. The page gives that air as the volume it takes up as free air.</li>
+            <li>A double-acting cylinder uses the full bore going out and the ring around the rod coming back. A single-acting one uses air only going out.</li>
+            <li>The tubing is filled and emptied in each stroke too. It keeps air at the outside pressure, so only the part above that counts.</li>
+            <li>The total is an average over a minute. A single fast stroke draws a much higher flow for a moment, which the valve, tubing and receiver must supply.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Air consumption of cylinders: A. Esposito, Fluid Power with Applications, 7th edition, chapter 14, Pneumatics: Circuits and Applications.</li>
+            <li>Free air at 20 °C and 1 bar (ANR): <a href='https://www.iso.org/standard/26559.html' rel='noopener'>ISO 8778:2003</a>. The air is taken as dry.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. The supply pressure is gauge and temperatures are in kelvin.</p>
+<h3 class="h6 mt-4">Free Air for a Volume</h3>
+<dl class="eq-list">
+<dt>Cylinder</dt><dd><span class="eq"><var>k</var> = <span class="eq-fr"><span><var>p</var> + <var>p</var><sub>a</sub></span><span><var>p</var><sub>n</sub></span></span><span class="eq-fr"><span><var>T</var><sub>n</sub></span><span><var>T</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Free air for each volume of cylinder</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure, gauge</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Air pressure outside</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>n</sub></span></th><td>Pressure the free air is stated at</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>n</sub></span></th><td>Temperature the free air is stated at</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature in the cylinder</td><td>K</td></tr></tbody></table></dd>
+<dt>Tubing</dt><dd><span class="eq"><var>k</var><sub>t</sub> = <span class="eq-fr"><span><var>p</var></span><span><var>p</var><sub>n</sub></span></span><span class="eq-fr"><span><var>T</var><sub>n</sub></span><span><var>T</var></span></span></span><span class="eq-note">It keeps air at the outside pressure</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>t</sub></span></th><td>Free air for each volume of tubing</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure, gauge</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>n</sub></span></th><td>Pressure the free air is stated at</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>n</sub></span></th><td>Temperature the free air is stated at</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature in the cylinder</td><td>K</td></tr></tbody></table></dd>
+<dt>Pressure ratio</dt><dd><span class="eq"><var>r</var> = <span class="eq-fr"><span><var>p</var> + <var>p</var><sub>a</sub></span><span><var>p</var><sub>a</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Pressure ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure, gauge</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Air pressure outside</td><td>Pa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">One Cylinder</h3>
+<dl class="eq-list">
+<dt>Areas</dt><dd><span class="eq"><span class="eq-one"><var>A</var><sub>p</sub> = <span class="eq-fr"><span>π <var>D</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>d</sub> = <span class="eq-fr"><span>π <var>d</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>r</sub> = <var>A</var><sub>p</sub> − <var>A</var><sub>d</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bore</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Rod diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+<dt>Stroke out, and stroke back</dt><dd><span class="eq"><span class="eq-one"><var>V</var><sub>e</sub> = <var>k</var> <var>A</var><sub>p</sub> <var>s</var></span><span class="eq-one"><var>V</var><sub>r</sub> = <var>k</var> <var>A</var><sub>r</sub> <var>s</var></span></span><span class="eq-note"><span class="eq"><var>V</var><sub>r</sub></span> is zero for a single-acting cylinder</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>e</sub></span></th><td>Free air of the stroke out</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Free air for each volume of cylinder</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>r</sub></span></th><td>Free air of the stroke back</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+<dt>Tubing and dead volume in a cycle</dt><dd><span class="eq"><var>V</var><sub>t</sub> = <var>k</var><sub>t</sub> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 2H3V98H8"/></svg><span class="visually-hidden">[</span><var>z</var> <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>t</sub></span></span><span>4</span></span> <var>L</var><sub>t</sub> + <var>v</var><sub>0</sub> (<var>A</var><sub>p</sub> + <var>A</var><sub>r</sub>) <var>s</var><span class="visually-hidden">]</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 2H7V98H2"/></svg></span></span><span class="eq-note"><span class="eq"><var>z</var></span> is 2 for double and 1 for single acting, without <span class="eq"><var>A</var><sub>r</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>t</sub></span></th><td>Free air of the tubing and dead volume</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>t</sub></span></th><td>Free air for each volume of tubing</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Lines to the cylinder</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>t</sub></span></th><td>Bore of the tubing</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>t</sub></span></th><td>Length of a line</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>0</sub></span></th><td>Dead volume at each end, share of the stroke volume</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr></tbody></table></dd>
+<dt>Cycle</dt><dd><span class="eq"><var>V</var><sub>c</sub> = <var>V</var><sub>e</sub> + <var>V</var><sub>r</sub> + <var>V</var><sub>t</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>c</sub></span></th><td>Free air of a cycle</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>e</sub></span></th><td>Free air of the stroke out</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>r</sub></span></th><td>Free air of the stroke back</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>t</sub></span></th><td>Free air of the tubing and dead volume</td><td>m³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">All Cylinders</h3>
+<dl class="eq-list">
+<dt>Free air flow</dt><dd><span class="eq"><var>q</var> = (1 + <var>l</var>)Σ(<var>n</var><sub>i</sub> <var>V</var><sub>ci</sub> <var>f</var><sub>i</sub>)</span><span class="eq-note">Over the groups <span class="eq"><var>i</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Free air flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Share added for leakage</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Number of cylinders in a group</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>ci</sub></span></th><td>Free air of a cycle in a group</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>i</sub></span></th><td>Cycles of a group</td><td>1/s</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>A group of the list</td><td>–</td></tr></tbody></table></dd>
+<dt>Compressed air flow</dt><dd><span class="eq"><var>q</var><sub>c</sub> = <span class="eq-fr"><span><var>q</var></span><span><var>k</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>c</sub></span></th><td>Compressed air flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Free air flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Free air for each volume of cylinder</td><td>–</td></tr></tbody></table></dd>
+<dt>Mass flow</dt><dd><span class="eq"><var>m</var> = <span class="eq-fr"><span><var>q</var> <var>p</var><sub>n</sub></span><span><var>R</var> <var>T</var><sub>n</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass flow</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Free air flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>n</sub></span></th><td>Pressure the free air is stated at</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>n</sub></span></th><td>Temperature the free air is stated at</td><td>K</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pneumatic-cylinder-force.html">Pneumatic Cylinder Force</a><span class="text-body-secondary">Bore and pressure for a load.</span></li><li><a href="pneumatic-cylinder-cycle-time.html">Pneumatic Cylinder Cycle Time</a><span class="text-body-secondary">Stroke times from the valve and tubing.</span></li><li><a href="compressed-air-receiver-sizing.html">Compressed Air Receiver Sizing</a><span class="text-body-secondary">Volume for a peak and for the compressor.</span></li><li><a href="compressed-air-pipe-sizing.html">Compressed Air Pipe Sizing</a><span class="text-body-secondary">Pressure loss and pipe size.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#pneumatic-cylinder-air-consumption" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-cylinder.js?v=f1a02a9456"></script>
+<script src="pneu-cylinder.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Pneumatic Cylinder Air Consumption. The calculation is in pneu-cylinder.js, the page handling in fluid-power-ui.js, the drawing in fluid-power-cylinder.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, PC = window.PNEUCYL, CY = window.CYL, CH = window.HUI, C = window.CORE;
+    if (!U || !PC || !CY) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    /* what the free air is stated at: temperature (°C) and pressure (Pa) */
+    var REF = { 20: [20, 101325], anr: [20, 1e5], 0: [0, 101325], 15: [15, 101325] };
+    function run(S, over) { return PC.air(Object.assign({ p: S.p, pa: S.pa, T: S.T, pn: REF[S.ref][1], Tn: REF[S.ref][0], v0: S.v0 / 100, cyl: S.cyl.map(function (q) { return [q[0], q[1], q[2], q[3], q[4], q[5] / 60]; }), dt: S.dt, Lt: S.Lt, leak: S.leak / 100 }, over || {})); }
+    U.page({
+        key: 'ct.pneuair.v1', anchor: 'pneumatic-cylinder-air-consumption', name: 'Air consumption',
+        def: { u: 'si', p: 6e5, pa: 101325, T: 20, ref: '20', dt: 0.006, Lt: 2, v0: 0, leak: 0, cyl: [[4, 'double', 0.05, 0.02, 0.2, 20], [2, 'double', 0.032, 0.012, 0.1, 30], [3, 'single', 0.02, 0.008, 0.025, 40]] },
+        lists: [{ key: 'cyl', box: 'cylRows', count: 'nCyl', max: 10, cls: 'hy-6', label: function (i) { return 'Group ' + (i + 1); }, cols: [{ name: 'Number', min: 0, max: 10000, d: 0 }, { name: 'Action', opts: [['double', 'Double'], ['single', 'Single']] }, { name: 'Bore', kind: 'mmd', min: 1e-3, max: 2 }, { name: 'Rod', kind: 'mmd', min: 1e-4, max: 2 }, { name: 'Stroke', kind: 'mmd', min: 1e-4, max: 50 }, { name: 'Cycles', unit: 'per min', min: 0, max: 1e5, d: 2 }] }],
+        calc: function (S) { return run(S); },
+        out: function (S, r, H) {
+            var top = r.rows.reduce(function (b, q, i) { return q.q > r.rows[b].q ? i : b; }, 0);
+            H.place(show('fad', r.q, 4), 'Free air for ' + sig(S.cyl.reduce(function (s, q) { return s + q[0]; }, 0), 5) + ' cylinders at ' + show('pbar', S.p, 4) + ', stated at ' + show('temp', REF[S.ref][0], 3) + ' and ' + show('pbar', REF[S.ref][1], 4));
+            H.status('Ratio ' + sig(r.cr, 3) + ' to 1');
+            H.facts([['Free air, all cylinders', show('fad', r.q, 4), show('m3', r.q * 3600, 4) + ' an hour' + (S.leak ? ', leakage included' : '')], ['Compressed air', show('fad', r.qc, 4), 'At the supply pressure' + (S.leak ? ', leakage included' : '')], ['Mass flow', show('kgs', r.m, 3), 'Of the free air'], ['Pressure ratio', sig(r.cr, 4), '(p + pa) ÷ pa'],
+                ['Air in the tubing' + (S.v0 ? ' and dead volume' : ''), r.q0 > 0 ? sig(r.qt / r.q0 * 100, 3) + ' %' : '–', show('fad', r.qt, 3)], ['Largest user', r.q0 > 0 ? 'Group ' + (top + 1) : 'None', r.q0 > 0 ? sig(r.rows[top].q / r.q0 * 100, 3) + ' % of the air' + (S.leak ? ', without leakage' : '') : 'No air used']]);
+            H.note('The cylinders use ' + show('fad', r.q, 4) + ' of free air on average, ' + show('m3', r.q * 3600, 4) + ' in an hour of running.');
+            H.table([['Free air for each volume of cylinder', sig(r.k, 4), '(p + pa) Tn ÷ (pn T)'], ['Free air for each volume of tubing', sig(r.kt, 4), 'p Tn ÷ (pn T)'], ['Volume of one line', show('vol', CY.circle(S.dt) * S.Lt, 3), show('mmd', S.dt, 3) + ' bore, ' + show('m', S.Lt, 3)], ['Added for leakage', show('fad', r.q - r.q0, 3), sig(S.leak, 3) + ' %']]);
+            H.grid(['Group', 'Stroke out', 'Stroke back', 'Cycle, with tubing', 'Average, without leakage'], r.rows.map(function (q, i) { return [(i + 1) + ': ' + sig(q.n, 5) + ' × Ø' + show('mmd', S.cyl[i][2], 4), show('air', q.e, 3), q.b ? show('air', q.b, 3) : 'Spring', show('air', q.c, 3), show('fad', q.q, 4)]; }), r.rows.length > 1 && r.q0 > 0 ? top : -1);
+            H.bar('Air consumption', show('fad', r.q, 4) + ' of free air at ' + show('pbar', S.p, 4));
+        },
+        figs: function (S, r, H, w) {
+            var q = S.cyl[0], g = r.rows[0], two = q[1] === 'double';
+            $('figA').innerHTML = CY.draw({ W: Math.min(w, 500), H: 206, D: q[2], d: q[3], x: 0.6, press: 'cap', out: 1, spring: !two, t: { D: 'D ' + show('mmd', q[2], 4), d: 'd ' + show('mmd', q[3], 4), s: 's ' + show('mmd', q[4], 4), q1: 'Out', p1: show('air', g.e, 3), q2: two ? 'Back' : '', p2: two ? show('air', g.b, 3) : 'Vent' }, label: 'A cylinder of the first group with its air for each stroke' })
+                + H.legend([['hy-sw-press', 'Supply air', 1], ['hy-sw-ret', 'Exhaust', 1]]);
+            /* from 1 bar up: with less the cylinders would hardly move */
+            var pm = S.p * 1.5, p0 = Math.min(1e5, S.p / 2), a = [], k;
+            for (k = 0; k <= 1; k++) { a.push([C.fromSI('pbar', p0 + (pm - p0) * k), C.fromSI('fad', run(S, { p: p0 + (pm - p0) * k }).q)]); }
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: a, cls: 'pl-curve' }], name: 'Free air against the supply pressure, at the same cycles', unit: C.unit('fad'), xName: 'Supply pressure (' + C.unit('pbar') + ')', xmin: 0, xmax: C.fromSI('pbar', pm), dots: [[C.fromSI('pbar', S.p), C.fromSI('fad', r.q), show('fad', r.q, 4)]] });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>
