@@ -1,0 +1,417 @@
+/* calc-core.js – shared by the calculator pages: units, number formats, saved settings and share links, the toast,
+   copying, and one tooltip for every drawing (SVG marks carry data-tip). */
+(function () {
+    'use strict';
+    var C = window.CORE = {};
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    C.$ = $; C.esc = esc;
+
+    /* ── Numbers ── */
+    function num(x, d) {                                           /* to d decimals at most: trailing zeros are dropped, so 4.750 shows as 4.75 and 26.000 as 26 */
+        if (x === null || x === undefined || !isFinite(x)) { return '–'; }
+        var s = x.toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: d });
+        return s === '-0' ? '0' : s;
+    }
+    C.num = num;
+
+    /* ── Units. Everything is worked in SI. Each kind has its metric and imperial unit, the factor from SI, and decimals ── */
+    var KINDS = {
+        len:    { si: ['mm', 1, 1],      imp: ['in', 1 / 25.4, 3] },
+        cd:     { si: ['mm', 1, 1],      imp: ['in', 1 / 25.4, 2] },
+        pow:    { si: ['kW', 1, 2],      imp: ['hp', 1 / 0.7456999, 2] },
+        force:  { si: ['N', 1, 0],       imp: ['lbf', 0.2248089, 0] },
+        speed:  { si: ['m/s', 1, 2],     imp: ['ft/min', 196.8504, 0] },
+        press:  { si: ['MPa', 1, 2],     imp: ['psi', 145.0377, 0] },
+        mass:   { si: ['kg', 1, 1],      imp: ['lb', 2.204623, 1] },
+        qm:     { si: ['kg/m', 1, 2],    imp: ['lb/ft', 0.6719689, 2] },
+        torque: { si: ['N·m', 1, 1],     imp: ['lbf·in', 8.850746, 0] },
+        area:   { si: ['mm²', 1, 0],     imp: ['in²', 1 / 645.16, 3] },
+        temp:   { si: ['°C', 1, 0],      imp: ['°F', 1, 0] },
+        stress: { si: ['MPa', 1, 1],     imp: ['ksi', 0.1450377, 2] },
+        moment: { si: ['N·m', 1, 1],     imp: ['lbf·ft', 0.7375621, 1] },
+        cm3:    { si: ['cm³', 1, 2],     imp: ['in³', 1 / 16.387064, 3] },
+        cm4:    { si: ['cm⁴', 1, 1],     imp: ['in⁴', 1 / 41.623143, 3] },
+        stiff:  { si: ['N/mm', 1, 0],    imp: ['lbf/in', 5.7101471, 0] },
+        fline:  { si: ['N/mm', 1, 2],    imp: ['lbf/in', 5.7101471, 1] },
+        mline:  { si: ['N·m/m', 1, 1],   imp: ['lbf·in/in', 0.2248089, 1] },
+        dens:   { si: ['kg/m³', 1, 0],   imp: ['lb/ft³', 0.06242796, 1] },
+        expan:  { si: ['×10⁻⁶/°C', 1, 1], imp: ['×10⁻⁶/°F', 1 / 1.8, 2] },
+        dtemp:  { si: ['°C', 1, 0],      imp: ['°F', 1.8, 0] },
+        um:     { si: ['µm', 1, 1],      imp: ['in', 1 / 25400, 5] },
+        energy: { si: ['J', 1, 2],       imp: ['ft·lbf', 0.7375621, 2] },
+        trate:  { si: ['N·mm/°', 1, 1],  imp: ['lbf·in/°', 0.008850746, 3] },
+        ra:     { si: ['µm', 1, 2],      imp: ['µin', 39.37008, 0] },
+        dist:   { si: ['m', 1, 1],       imp: ['yd', 1.0936133, 1] },
+        alt:    { si: ['m', 1, 0],       imp: ['ft', 3.2808399, 0] },
+        vel:    { si: ['m/s', 1, 1],     imp: ['ft/s', 3.2808399, 0] },
+        cm:     { si: ['cm', 1, 1],      imp: ['in', 0.39370079, 2] },
+        kpa:    { si: ['kPa', 1, 2],     imp: ['inHg', 0.29529983, 2] },
+        gram:   { si: ['g', 1, 2],       imp: ['gr', 15.432358, 1] },
+        kmh:    { si: ['km/h', 1, 0],    imp: ['mph', 0.62137119, 0] },
+        e100:   { si: ['kWh/100 km', 1, 2], imp: ['kWh/100 mi', 1.609344, 2] },
+        l100:   { si: ['L/100 km', 1, 2], imp: ['gal/100 mi', 0.42514371, 3] },
+        kwhkg:  { si: ['kWh/kg', 1, 3], imp: ['Btu/lb', 1547.7212, 0] },
+        kgl:    { si: ['kg/L', 1, 3],   imp: ['lb/gal', 8.3454044, 3] },
+        time:   { si: ['s', 1, 2],      imp: ['s', 1, 2] },
+        rads:   { si: ['rad/s', 1, 3],  imp: ['rad/s', 1, 3] },
+        rads2:  { si: ['rad/s²', 1, 3], imp: ['rad/s²', 1, 3] },
+        radn:   { si: ['rad', 1, 3],    imp: ['rad', 1, 3] },
+        rpm:    { si: ['rpm', 1, 1],    imp: ['rpm', 1, 1] },
+        deg:    { si: ['°', 1, 2],      imp: ['°', 1, 2] },
+        expv:   { si: ['×10⁻⁴/°C', 1, 2], imp: ['×10⁻⁴/°F', 1 / 1.8, 3] },
+        m3h:    { si: ['m³/h', 1, 2],   imp: ['gal/min', 4.4028675, 2] },
+        bar:    { si: ['bar', 1, 4],    imp: ['psi', 14.503774, 3] },
+        jcm2:   { si: ['J/cm²', 1, 1],   imp: ['ft·lbf/in²', 4.7584560, 1] },
+        mms:    { si: ['mm/s', 1, 1],    imp: ['in/s', 1 / 25.4, 2] },
+        rig:    { si: ['N/µm', 1, 1],    imp: ['lbf/in', 5710.1471, 0] },
+        inert:  { si: ['kg·m²', 1, 6],   imp: ['lb·ft²', 23.730360, 5] },
+        accel:  { si: ['m/s²', 1, 2],    imp: ['ft/s²', 3.2808399, 2] },
+        km:     { si: ['km', 1, 1],      imp: ['mi', 0.62137119, 1] },
+        /* fluids: lengths in m, pressures in Pa, flows in m³/s, power in W */
+        m:      { si: ['m', 1, 3],       imp: ['ft', 3.2808399, 3] },
+        mmd:    { si: ['mm', 1000, 1],   imp: ['in', 39.370079, 3] },
+        m2:     { si: ['m²', 1, 4],      imp: ['ft²', 10.763910, 3] },
+        mm2:    { si: ['mm²', 1e6, 1],   imp: ['in²', 1550.0031, 3] },
+        pa:     { si: ['kPa', 0.001, 2], imp: ['psi', 1.4503774e-4, 3] },
+        mpa:    { si: ['MPa', 1e-6, 2],  imp: ['psi', 1.4503774e-4, 0] },
+        gpa:    { si: ['GPa', 1e-9, 3],  imp: ['Mpsi', 1.4503774e-10, 3] },
+        flow:   { si: ['L/s', 1000, 3],  imp: ['gal/min', 15850.323, 2] },
+        vol:    { si: ['L', 1000, 2],    imp: ['gal', 264.17205, 2] },
+        nu:     { si: ['mm²/s', 1e6, 3], imp: ['ft²/s', 10.763910, 6] },
+        mu:     { si: ['mPa·s', 1000, 3], imp: ['lbf·s/ft²', 0.020885434, 7] },
+        watt:   { si: ['kW', 0.001, 3],  imp: ['hp', 1 / 745.69987, 3] },
+        /* heat: energies in J, specific heats in J/(kg·K), conductivities W/(m·K), coefficients W/(m²·K), fluxes W/m² */
+        heat:   { si: ['kJ', 0.001, 2],  imp: ['Btu', 1 / 1055.05585, 2] },
+        cp:     { si: ['J/(kg·K)', 1, 0], imp: ['Btu/(lb·°F)', 1 / 4186.8, 4] },
+        lh:     { si: ['kJ/kg', 0.001, 1], imp: ['Btu/lb', 1 / 2326, 1] },
+        hv:     { si: ['MJ/kg', 1e-6, 2], imp: ['Btu/lb', 1 / 2326, 0] },
+        cond:   { si: ['W/(m·K)', 1, 3], imp: ['Btu/(h·ft·°F)', 0.5777893, 3] },
+        htc:    { si: ['W/(m²·K)', 1, 2], imp: ['Btu/(h·ft²·°F)', 0.1761102, 3] },
+        flux:   { si: ['W/m²', 1, 1],    imp: ['Btu/(h·ft²)', 0.3169983, 2] },
+        rth:    { si: ['m²·K/W', 1, 4],  imp: ['h·ft²·°F/Btu', 5.678263, 3] },
+        m3:     { si: ['m³', 1, 4],      imp: ['ft³', 35.314667, 4] },
+        kmol:   { si: ['kmol', 1, 4],    imp: ['lbmol', 2.2046226, 4] },
+        molm:   { si: ['kg/kmol', 1, 3], imp: ['lb/lbmol', 1, 3] },
+        sent:   { si: ['J/K', 1, 3],     imp: ['Btu/°R', 1 / 1899.1005, 5] },
+        wm:     { si: ['W/m', 1, 2],     imp: ['Btu/(h·ft)', 1.0400206, 2] },
+        wk:     { si: ['W/K', 1, 3],     imp: ['Btu/(h·°F)', 1.8956342, 3] },
+        w:      { si: ['W', 1, 1],       imp: ['Btu/h', 3.4121416, 1] },
+        kgs:    { si: ['kg/s', 1, 4],    imp: ['lb/s', 2.2046226, 4] }
+    };
+    C.units = 'si';
+    function sys() { return C.units === 'imp' ? 'imp' : 'si'; }
+    C.unit = function (kind) { return KINDS[kind][sys()][0]; };
+    C.fromSI = function (kind, v) {
+        if (kind === 'temp') { return sys() === 'imp' ? v * 9 / 5 + 32 : v; }
+        return v * KINDS[kind][sys()][1];
+    };
+    C.toSI = function (kind, v) {
+        if (kind === 'temp') { return sys() === 'imp' ? (v - 32) * 5 / 9 : v; }
+        return v / KINDS[kind][sys()][1];
+    };
+    C.dec = function (kind) { return KINDS[kind][sys()][2]; };
+    /* A value in the reader's units: show('len', 170.42) gives "170.4 mm" or "6.710 in" */
+    C.show = function (kind, v, d, bare) {
+        var x = C.fromSI(kind, v), dd = d === undefined || d === null ? C.dec(kind) : d;
+        return num(x, dd) + (bare ? '' : (kind === 'temp' ? '' : ' ') + C.unit(kind));
+    };
+
+    /* ── A box left blank takes an automatic value: its placeholder shows it, "Auto 0.97", in the reader's units ── */
+    C.auto = function (id, v, d) {
+        var el = typeof id === 'string' ? $(id) : id;
+        if (!el) { return; }
+        if (v === null || v === undefined || !isFinite(v)) { el.placeholder = 'Auto'; return; }
+        var k = el.getAttribute('data-kind') || el.getAttribute('data-unit-kind'), x = k && KINDS[k] ? C.fromSI(k, v) : v, dd = d;
+        if (dd === undefined) { var a = Math.abs(x); dd = a === 0 ? 0 : Math.max(0, Math.min(6, 3 - Math.floor(Math.log10(a)))); }
+        el.placeholder = 'Auto ' + num(x, dd);
+    };
+
+    /* ── Toast and copying ── */
+    function toast(msg) {
+        var el = $('toast');
+        if (!el) { return; }
+        $('toastBody').textContent = msg;
+        if (window.bootstrap && window.bootstrap.Toast) { window.bootstrap.Toast.getOrCreateInstance(el, { delay: 3500 }).show(); }
+        else { el.classList.add('show'); clearTimeout(toast.timer); toast.timer = setTimeout(function () { el.classList.remove('show'); }, 3500); }
+    }
+    function copy(text, msg) {
+        function fallback() {
+            var ta = document.createElement('textarea'), ok = false;
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            toast(ok ? msg : 'Copying is blocked here.');
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(function () { toast(msg); }, fallback); } else { fallback(); }
+    }
+    C.toast = toast; C.copy = copy;
+
+    /* ── Saved settings: a shared link first, then this browser's copy, then the defaults ── */
+    C.keys = [];                                                   /* this page's saved settings, cleared by Reset to defaults */
+    C.fresh = null;                                                /* true when the page opened with its defaults: nothing saved, no shared link */
+    C.load = function (key, defaults, fromQuery) {
+        var s = JSON.parse(JSON.stringify(defaults)), saved = null, shared = null;
+        if (C.keys.indexOf(key) < 0) { C.keys.push(key); }
+        try { saved = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { saved = null; }
+        if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+            Object.keys(defaults).forEach(function (k) { if (k in saved && (typeof saved[k] === typeof defaults[k] || defaults[k] === null || saved[k] === null)) { s[k] = saved[k]; } });
+        }
+        try { shared = fromQuery ? fromQuery(new URLSearchParams(location.search)) : null; } catch (e) { shared = null; }
+        if (shared) {
+            Object.keys(shared).forEach(function (k) { if (k in defaults && shared[k] !== undefined) { s[k] = shared[k]; } });
+            try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { /* ignore */ }
+        }
+        var isFresh = !(saved && typeof saved === 'object') && !shared;
+        C.fresh = C.fresh === null ? isFresh : C.fresh && isFresh;
+        return s;
+    };
+    C.save = function (key, s) { try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) { /* storage unavailable */ } frameFold(); };
+    C.link = function (params) {
+        var q = new URLSearchParams();
+        Object.keys(params).forEach(function (k) { q.set(k, params[k]); });
+        return location.origin + location.pathname + '?' + q.toString();
+    };
+
+    /* ── One tooltip for every drawing ── */
+    var gtip = null, gtipBy = null, gtipTimer = 0;
+    function showTip(x, y, text, touch, by) {
+        if (!gtip) { gtip = document.createElement('div'); gtip.className = 'calc-tip sm-gtip'; gtip.setAttribute('role', 'tooltip'); document.body.appendChild(gtip); }
+        gtip.textContent = text;
+        gtip.hidden = false;
+        gtipBy = by || null;
+        var w = gtip.offsetWidth, h = gtip.offsetHeight, vw = document.documentElement.clientWidth;
+        gtip.style.left = Math.max(4, Math.min(x + 14, vw - w - 4)) + 'px';
+        gtip.style.top = (y - h - 12 < 4 ? y + 20 : y - h - 12) + 'px';
+        clearTimeout(gtipTimer);
+        if (touch) { gtipTimer = setTimeout(hideTip, 3500); }
+    }
+    function hideTip() { if (gtip) { gtip.hidden = true; gtipBy = null; } }
+    document.addEventListener('pointerover', function (e) { var m = e.target.closest && e.target.closest('[data-tip]'); if (m && e.pointerType === 'mouse') { showTip(e.clientX, e.clientY, m.getAttribute('data-tip'), false, m); } });
+    document.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse' || !gtip || gtip.hidden || !gtipBy) { return; }
+        var m = e.target.closest && e.target.closest('[data-tip]');
+        if (m) { showTip(e.clientX, e.clientY, m.getAttribute('data-tip'), false, m); } else { hideTip(); }
+    });
+    document.addEventListener('pointerdown', function (e) {
+        var m = e.target.closest && e.target.closest('[data-tip]');
+        if (m && e.pointerType !== 'mouse') { showTip(e.clientX, e.clientY, m.getAttribute('data-tip'), true, m); }
+        else if (gtipBy && gtipBy.contains && !gtipBy.contains(e.target)) { hideTip(); }
+    });
+    window.addEventListener('scroll', hideTip, { passive: true });
+
+    /* ── Share and print buttons ── */
+    C.shareButtons = function (linkFn) {
+        if ($('copyLink')) { $('copyLink').addEventListener('click', function () { copy(linkFn(), 'Link copied.'); }); }
+        if ($('printBtn')) { $('printBtn').addEventListener('click', function () { window.print(); }); }
+        if ($('printBtn') && !$('resetBtn')) {                     /* Reset to defaults: a second click within a few seconds confirms it */
+            var b = document.createElement('button'), armed = 0;
+            b.type = 'button'; b.className = 'btn btn-outline-secondary'; b.id = 'resetBtn'; b.textContent = 'Reset to defaults';
+            $('printBtn').parentNode.insertBefore(b, $('printBtn').nextSibling);
+            var disarm = function () { clearTimeout(armed); armed = 0; b.textContent = 'Reset to defaults'; b.classList.remove('btn-outline-danger'); b.classList.add('btn-outline-secondary'); };
+            b.addEventListener('click', function () {
+                if (!armed) { b.textContent = 'Click again to reset'; b.classList.remove('btn-outline-secondary'); b.classList.add('btn-outline-danger'); armed = setTimeout(disarm, 4000); return; }
+                disarm();
+                C.keys.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } });
+                location.replace(location.pathname);
+            });
+            b.addEventListener('blur', function () { if (armed) { disarm(); } });
+        }
+    };
+
+    /* ── Units: the reader's last choice of metric or imperial is the starting choice on every other page ── */
+    var UNIT_KEY = 'ct.units';
+    function unitRadio(v) { return v === 'imp' ? ($('unitImp') || document.querySelector('input[name="ru"][value="imp"]')) : ($('unitSI') || document.querySelector('input[name="ru"][value="si"]')); }
+    document.addEventListener('change', function (e) {
+        var t = e.target;
+        if (!t || t.type !== 'radio' || !t.checked) { return; }
+        if (t === unitRadio('imp') || t === unitRadio('si')) { try { localStorage.setItem(UNIT_KEY, t === unitRadio('imp') ? 'imp' : 'si'); } catch (x) { /* storage unavailable */ } }
+    });
+    function applyUnits() {
+        var pref = null;
+        try { pref = localStorage.getItem(UNIT_KEY); } catch (e) { pref = null; }
+        if (!C.fresh || pref !== 'imp') { return; }
+        var r = unitRadio('imp');
+        if (r && !r.checked && !r.disabled) { r.click(); }
+    }
+
+    /* ── Long lists: a search box above any list of more than 60 entries ── */
+    /* ── Rows the page fills in itself, such as a material's typical values or a size from a table, leave the form while
+       their boxes are locked and come back when "Your own" is chosen. Values the results do not already show are listed
+       there instead. C.fold(ids, { to: section id, list: false or the ids to list, title }) ── */
+    var folds = [], foldTimer = 0, foldBoxes = {};
+    C.fold = function (ids, o) { folds.push({ ids: ids, o: o || {} }); soonFold(); };
+    function soonFold() { if (folds.length && !foldTimer) { foldTimer = setTimeout(function () { foldTimer = 0; runFold(); }, 0); } }
+    /* after a change the page fills its locked boxes in its next frame, so the list is read after that frame, never before it */
+    var foldFrame = false;
+    function frameFold() { if (folds.length && !foldFrame) { foldFrame = true; requestAnimationFrame(function () { foldFrame = false; soonFold(); }); } }
+    function rowCtrls(row) { return Array.prototype.filter.call(row.querySelectorAll('input, select, textarea'), function (e) { return e.type !== 'hidden' && !e.classList.contains('calc-find-box'); }); }
+    function rowLabel(row) {
+        var l = row.querySelector('label, .calc-label');
+        if (!l) { return ''; }
+        l = l.cloneNode(true);
+        Array.prototype.forEach.call(l.querySelectorAll('.calc-hint'), function (h) { h.parentNode.removeChild(h); });
+        return l.textContent.replace(/\s+/g, ' ').trim();
+    }
+    function ctrlShown(e) {
+        var v = e.value.trim(), g = e.closest('.input-group'), u = g ? g.querySelector('.input-group-text') : null;
+        if (e.tagName === 'SELECT') { return e.selectedIndex >= 0 ? entryText(e.options[e.selectedIndex]) : '–'; }
+        if (v === '') { return '–'; }
+        if (/^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(v)) { v = num(parseFloat(v), 6); }
+        return v + (u ? ' ' + u.textContent.trim() : '');
+    }
+    function colHeads(row) {
+        for (var n = row.previousElementSibling; n; n = n.previousElementSibling) {
+            if (n.classList.contains('cm-head')) { return Array.prototype.map.call(n.querySelectorAll('.cm-grid > span'), function (s) { return s.textContent.trim(); }); }
+        }
+        return null;
+    }
+    function runFold() {
+        var lists = {};
+        folds.forEach(function (f) {
+            f.ids.forEach(function (id) {
+                var el = $(id), row = el && el.closest('.calc-row');
+                if (!row) { return; }
+                var cs = rowCtrls(row), locked = cs.length > 0 && cs.every(function (e) { return e.disabled; });
+                row.classList.toggle('calc-folded', locked);
+                if (!locked || f.o.list === false || (f.o.list && f.o.list.indexOf(id) < 0) || row.closest('[hidden]')) { return; }
+                var to = f.o.to || 'results', L = lists[to] = lists[to] || { title: f.o.title || 'Values used', rows: [], seen: [], heads: null };
+                if (L.seen.indexOf(row) >= 0) { return; }
+                L.seen.push(row);
+                if (cs.length > 1 && !L.heads) { L.heads = colHeads(row); }
+                L.rows.push([rowLabel(row), cs.map(ctrlShown)]);
+            });
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('main .cm-head'), function (h) {   /* a column heading goes with its rows */
+            var any = false, all = true;
+            for (var n = h.nextElementSibling; n && !n.classList.contains('cm-head'); n = n.nextElementSibling) {
+                if (n.classList.contains('calc-row')) { any = true; if (!n.classList.contains('calc-folded')) { all = false; } }
+            }
+            h.classList.toggle('calc-folded', any && all);
+        });
+        Object.keys(lists).concat(Object.keys(foldBoxes)).forEach(function (to) {
+            var L = lists[to], box = foldBoxes[to];
+            if (!L || !L.rows.length) { if (box) { box.hidden = true; } return; }
+            if (!box) {
+                var sec = $(to);
+                if (!sec) { return; }
+                box = foldBoxes[to] = document.createElement('div');
+                box.className = 'calc-used';
+                sec.appendChild(box);
+            }
+            var multi = L.rows.some(function (r) { return r.length > 1 && r[1].length > 1; }), heads = multi && L.heads ? L.heads : null;
+            var plain = $(to).querySelector('table th[scope="row"].fw-normal') ? ' class="fw-normal"' : '';   /* row headings as the page's own results */
+            var html = '<h3 class="h6 mt-4">' + esc(L.title) + '</h3><div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" data-all>' +
+                (heads ? '<thead><tr><th></th>' + heads.map(function (x) { return '<th class="text-end">' + esc(x) + '</th>'; }).join('') + '</tr></thead>' : '') + '<tbody>' +
+                L.rows.map(function (r) { return '<tr><th scope="row"' + plain + '>' + esc(r[0]) + '</th>' + r[1].map(function (v) { return '<td class="calc-num' + (multi ? ' text-end' : '') + '">' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
+                '</tbody></table></div>';
+            if (box.foldHtml !== html) { box.innerHTML = html; box.foldHtml = html; }
+            box.hidden = false;
+        });
+    }
+    document.addEventListener('change', frameFold);
+    document.addEventListener('input', frameFold);
+    document.addEventListener('DOMContentLoaded', function () { var fx = $('facts'); if (fx && window.MutationObserver) { new MutationObserver(soonFold).observe(fx, { childList: true }); } });
+
+    var LONG = 60, nSearch = 0;
+    function entryText(o) { return o.text.replace(/\s+/g, ' ').trim(); }
+    function isPrompt(o) { return o.disabled || /^Choose…$/.test(entryText(o)); }
+    function searchable(sel) {
+        if (sel.dataset.search) { return; }
+        sel.dataset.search = '1';
+        var id = 'calcFind' + (++nSearch), wrap = document.createElement('div'), box = document.createElement('input'), dl = document.createElement('datalist'), map = {};
+        var lab = sel.id ? document.querySelector('label[for="' + sel.id + '"]') : null, name = lab ? lab.textContent.replace(/\s+/g, ' ').trim() : 'the list';
+        wrap.className = 'calc-find';
+        box.type = 'search'; box.className = 'form-control calc-find-box'; box.placeholder = 'Type to search the list'; box.setAttribute('list', id);
+        box.setAttribute('aria-label', 'Search ' + name); box.autocomplete = 'off'; box.spellcheck = false;
+        dl.id = id;
+        sel.parentNode.insertBefore(wrap, sel);
+        wrap.appendChild(box); wrap.appendChild(dl); wrap.appendChild(sel);
+        function build() {
+            var seen = {}, html = [];
+            map = {};
+            Array.prototype.forEach.call(sel.options, function (o) {
+                if (isPrompt(o)) { return; }
+                var t = entryText(o), g = o.parentNode && o.parentNode.tagName === 'OPTGROUP' ? o.parentNode.label : '';
+                if (seen[t] || map[t]) { t = t + (g ? ' · ' + g : ' · ' + o.value); }
+                seen[t] = 1; map[t] = o.value;
+                html.push('<option value="' + esc(t) + '">');
+            });
+            dl.innerHTML = html.join('');
+            wrap.classList.toggle('calc-find-short', sel.options.length <= LONG);
+        }
+        function pick(exactOnly) {
+            var v = box.value.trim(), key = null;
+            if (!v) { return; }
+            if (Object.prototype.hasOwnProperty.call(map, v)) { key = map[v]; }
+            else if (!exactOnly) {
+                var lv = v.toLowerCase(), hit = Object.keys(map).filter(function (t) { return t.toLowerCase().indexOf(lv) >= 0; })[0];
+                if (hit) { key = map[hit]; }
+            }
+            if (key === null) { return; }
+            if (sel.value !== key) { sel.value = key; sel.dispatchEvent(new Event('input', { bubbles: true })); sel.dispatchEvent(new Event('change', { bubbles: true })); }
+            box.value = '';
+        }
+        box.addEventListener('input', function () { pick(true); });
+        box.addEventListener('change', function () { pick(false); });
+        box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); pick(false); } });
+        build();
+        if (window.MutationObserver) { new MutationObserver(build).observe(sel, { childList: true, subtree: true }); }
+    }
+    function findLong() {
+        Array.prototype.forEach.call(document.querySelectorAll('main select'), function (sel) { if (sel.options.length > LONG) { searchable(sel); } });
+    }
+    C.searchLists = findLong;
+
+    /* ── Results that no longer match the form: while a box of the form is marked invalid (empty, or out of its range) the page keeps
+       the results of the last valid values. They are greyed, the status says so, and the link and print buttons wait, so a pass is
+       never shown, shared or printed against values the form no longer holds. ── */
+    var STALE = 'Check the inputs', stale = false, keep = null, staleTimer = 0;
+    function shown(e) { return !!(e.offsetParent || e.getClientRects().length); }
+    function badBoxes() { var m = document.querySelector('main'); return m ? Array.prototype.filter.call(m.querySelectorAll('input.is-invalid, select.is-invalid, textarea.is-invalid'), shown) : []; }
+    function staleNote(on) {
+        var st = $('stage'), n = $('staleNote');
+        if (on && st && !n) {
+            n = document.createElement('p'); n.id = 'staleNote'; n.className = 'calc-stale-note'; n.setAttribute('role', 'status');
+            n.textContent = 'The results below are for the last valid values. Correct the box marked in red to bring them up to date.';
+            var pl = st.querySelector('.sm-place'); (pl || st.firstChild) ? (pl ? pl.insertAdjacentElement('afterend', n) : st.insertBefore(n, st.firstChild)) : st.appendChild(n);
+        }
+        if (n) { n.hidden = !on; }
+    }
+    function setStale(on) {
+        var s = $('status'), b = $('barValue');
+        if (on) {
+            if (s && s.textContent !== STALE) { keep = { s: s.textContent, c: s.className, b: b ? b.textContent : '' }; s.textContent = STALE; s.className = 'badge text-bg-warning'; }
+            if (b && b.textContent !== STALE) { b.textContent = STALE; }
+        } else if (stale && keep && s && s.textContent === STALE) { s.textContent = keep.s; s.className = keep.c; if (b && b.textContent === STALE) { b.textContent = keep.b; } }
+        if (!on) { keep = null; }
+        stale = on;
+        document.body.classList.toggle('calc-stale', on);
+        staleNote(on);
+        ['copyLink', 'printBtn'].forEach(function (id) { var e = $(id); if (e) { e.disabled = on; } });
+    }
+    function checkStale() { staleTimer = 0; var on = badBoxes().length > 0; if (on || stale) { setStale(on); } }
+    function soonStale() { if (!staleTimer) { staleTimer = setTimeout(checkStale, 30); } }
+    if (window.MutationObserver) {
+        document.addEventListener('DOMContentLoaded', function () {
+            var m = document.querySelector('main'); if (!m || !$('calcForm')) { return; }
+            /* a box marked or cleared, or the page writing new results while a box is still marked */
+            new MutationObserver(soonStale).observe(m, { attributes: true, attributeFilter: ['class', 'hidden'], subtree: true });
+            ['status', 'barValue'].forEach(function (id) { var e = $(id); if (e) { new MutationObserver(function () { if (stale) { soonStale(); } }).observe(e, { childList: true, characterData: true, subtree: true }); } });
+            document.addEventListener('input', soonStale, true); document.addEventListener('change', soonStale, true);
+        });
+    }
+    C.stale = function () { return stale; };
+
+    window.addEventListener('load', function () {
+        setTimeout(function () {
+            applyUnits();
+            findLong();
+            if (window.MutationObserver) {                          /* lists filled later, or grown past the limit */
+                var main = document.querySelector('main'), queued = 0;
+                if (main) { new MutationObserver(function () { if (!queued) { queued = setTimeout(function () { queued = 0; findLong(); }, 200); } }).observe(main, { childList: true, subtree: true }); }
+            }
+        }, 0);
+    });
+})();

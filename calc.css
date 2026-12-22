@@ -1,0 +1,911 @@
+/* calc.css – shared by the calculator pages. Only what Bootstrap and site.css do not cover.
+   Key figures, result panel, legend, tables, printing and the chain drive drawing. */
+
+:root, [data-bs-theme="light"] {
+    --brand: #ff8a1f;
+    --c-ok: #2f9e44;
+    --c-bad: #e03131;
+    --c-steel: #dfe4ea;
+    --c-steel-edge: #495057;
+    --c-chain: #343a40;
+    --c-roller: #adb5bd;
+}
+[data-bs-theme="dark"] {
+    --c-ok: #69db7c;
+    --c-bad: #ff8787;
+    --c-steel: #3b424a;
+    --c-steel-edge: #ced4da;
+    --c-chain: #dee2e6;
+    --c-roller: #6c757d;
+}
+
+/* ── Place line and key figures ── */
+.sm-place { margin: 1.5rem 0 1rem; line-height: 1.7; }
+.sm-place > * { margin-right: 0.75rem; } .sm-place > :last-child { margin-right: 0; }
+.sm-place > .badge { position: relative; top: -0.15em; }
+.sm-facts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.75rem 1rem; margin: 0 0 1.25rem; }
+.sm-facts.sm-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sm-facts > div { min-width: 0; padding-left: 0.65rem; border-left: 3px solid var(--brand); }
+.sm-facts > div.sm-ok { border-left-color: var(--c-ok); }
+.sm-facts > div.sm-bad { border-left-color: var(--c-bad); }
+.sm-facts dt { font-size: 0.8rem; font-weight: 400; color: var(--bs-secondary-color); }
+.sm-facts dd { margin: 0; font-size: 1.3rem; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.sm-facts dd small { display: block; font-size: 0.78rem; font-weight: 400; color: var(--bs-secondary-color); white-space: normal; }
+.sm-plate { width: 100%; }
+
+/* ── Legend ── */
+.sm-legend { display: flex; flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.25rem; padding: 0; margin: 0; list-style: none; }
+.sm-legend li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.main-content section ul.sm-legend > li + li { margin-top: 0 !important; }
+.sm-sw { display: inline-block; width: 1.1rem; height: 0.7rem; border-radius: 2px; border: 1px solid var(--bs-border-color); }
+.sm-ln { display: inline-block; width: 1.4rem; height: 0; border-top: 3px solid var(--brand); border-radius: 2px; }
+
+/* ── Tables ── */
+.sm-table, .calc-table { font-variant-numeric: tabular-nums; }
+.calc-table > :not(caption) > * > * { vertical-align: middle; }   /* the same as .sm-table with align-middle: one look for every table */
+.sm-table td, .sm-table th { white-space: nowrap; }
+.sm-table .sm-sub, .calc-table .sm-sub { display: block; font-size: 0.75rem; font-weight: 400; color: var(--bs-secondary-color); }
+.sm-table tr.table-primary .sm-sub { color: inherit; opacity: 0.8; }
+.sm-key th { width: 34%; font-weight: 500; white-space: normal; }
+.sm-key td { white-space: normal; }
+.sm-dim { color: var(--bs-secondary-color); }
+.sm-rows tbody tr[data-n] { cursor: pointer; }
+.sm-rows tbody tr[data-n]:hover > * { --bs-table-bg-state: var(--bs-table-hover-bg); }
+.sm-toasts { bottom: 4.5rem; z-index: 1060; }
+.sm-gtip { position: fixed; z-index: 1085; }
+.sm-pass { color: var(--c-ok); font-weight: 600; }
+.sm-fail { color: var(--c-bad); font-weight: 600; }
+td.sm-fail-cell { color: var(--c-bad); }
+.cd-k input { max-width: 7rem; }
+.cd-num-in { max-width: 100%; }
+
+/* ── The drive drawing ── */
+.ev-fig { margin: 0.5rem 0 0.75rem; }
+.ev-fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.cd-body { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.cd-bore { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+.cd-pitch { fill: none; stroke: var(--brand); stroke-width: 1; stroke-dasharray: 10 3 2 3; }
+.cd-centre { stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 6 3 1.5 3; }
+.cd-plate { fill: none; stroke: var(--c-chain); stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.cd-roller { fill: var(--c-roller); stroke: var(--c-chain); stroke-width: 0.8; }
+.cd-pin { fill: var(--c-chain); }
+.cd-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.cd-dim { stroke: var(--bs-body-color); stroke-width: 0.9; fill: none; }
+.cd-t { font-size: 12px; font-family: inherit; fill: var(--bs-body-color); }
+.cd-tb { font-weight: 600; }
+.cd-bg { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 4px; stroke-linejoin: round; }
+.cd-arrow { fill: none; stroke: var(--brand); stroke-width: 1.6; }
+.cd-arrowhead { fill: var(--brand); }
+.sm-sw.cd-sw-steel { background: var(--c-steel); border-color: var(--c-steel-edge); }
+.sm-ln.cd-ln-pitch { border-top: 2px dashed var(--brand); }
+.sm-ln.cd-ln-chain { border-top-color: var(--c-chain); }
+
+@media (max-width: 1199.98px) {
+    .sm-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .sm-facts, .sm-facts.sm-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sm-facts dd { font-size: 1.1rem; }
+}
+
+/* ── Printing: one tidy page for the result. The title, the opening line and the result panel print ── */
+@media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    main.calc-page > :not(:first-child):not(script):not(.sm-acc) { display: none !important; }
+    main.calc-page > :first-child { break-inside: avoid; }
+    main.calc-page { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+    html, body, .main-content { background: #ffffff !important; color: #212529 !important; }
+    .btn, .btn-group, .alert { display: none !important; }
+    main.calc-page > :first-child svg { width: auto !important; height: auto !important; max-width: 100% !important; max-height: 95mm; }
+    .sm-sw, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    footer { display: none !important; }
+    h1 { font-size: 20pt; }
+    .sm-gtip { display: none !important; }
+}
+
+/* ── Correction factor table: the reasons wrap under each factor ── */
+.cd-ktable th, .cd-ktable td { white-space: normal; }
+.cd-ktable .cd-k { width: 9rem; }
+.sm-table td.cd-wrap { white-space: normal; min-width: 7.5rem; }
+
+/* ── The chain detail beside the drive: side view and a section through a pin ── */
+:root, [data-bs-theme="light"] { --c-steel-2: #c5ccd4; }
+[data-bs-theme="dark"] { --c-steel-2: #2b3138; }
+.cd-figs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(270px, 36%); gap: 0.75rem 1.25rem; align-items: start; margin: 0.5rem 0 0.75rem; }
+.cd-figs .ev-fig { margin: 0; }
+.cd-chainfig { min-width: 0; padding-left: 1.25rem; border-left: 1px solid var(--bs-border-color); }
+.cd-chainfig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.cd-figt { font-size: 12px; font-weight: 600; margin-bottom: 0.25rem; }
+.cd-outer { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.cd-inner { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.cd-hidden { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.9; stroke-dasharray: 4 3; }
+.cd-pin2, .cd-pinbar { fill: var(--c-chain); }
+.cd-roll2 { fill: var(--c-roller); stroke: var(--c-steel-edge); stroke-width: 0.9; }
+.cd-lead { stroke: var(--bs-body-color); stroke-width: 0.8; }
+.cd-ts { font-size: 11px; }
+.cd-note { fill: var(--bs-secondary-color); }
+.sm-ln.cd-ln-hidden { border-top: 2px dashed var(--c-steel-edge); }
+@media (max-width: 767.98px) {
+    .cd-figs { grid-template-columns: minmax(0, 1fr); }
+    .cd-chainfig { padding: 0.75rem 0 0; border-left: 0; border-top: 1px solid var(--bs-border-color); }
+}
+@media print { .cd-figs { grid-template-columns: minmax(0, 1fr) 36%; } }
+
+/* ── Welded joints: the joint drawing ── */
+:root, [data-bs-theme="light"] { --c-load: #1971c2; --c-weld: #f76707; }
+[data-bs-theme="dark"] { --c-load: #74c0fc; --c-weld: #ff922b; }
+.wd-fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.wd-part { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.wd-part2 { fill: var(--c-steel); fill-opacity: 0.55; stroke: var(--c-steel-edge); stroke-width: 1; }
+.wd-ghost { fill: none; stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 5 4; opacity: 0.6; }
+.wd-wall { fill: var(--c-steel-edge); fill-opacity: 0.22; stroke: var(--c-steel-edge); stroke-width: 1; }
+.wd-weld { fill: none; stroke: var(--c-weld); stroke-linejoin: miter; stroke-linecap: butt; }
+.wd-weldfill { fill: var(--c-weld); stroke: none; }
+.wd-weldline { stroke: var(--c-weld); stroke-width: 3; }
+.wd-weldhid { fill: none; stroke: var(--c-weld); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.wd-weldring { fill: none; stroke: var(--c-weld); stroke-width: 3; }
+.wd-spot { fill: var(--c-weld); fill-opacity: 0.35; stroke: var(--c-weld); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.wd-ring { fill: none; stroke: var(--c-steel); }
+.wd-hidden { stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 4 3; }
+.wd-axis { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 10 3 2 3; }
+.wd-dim { stroke: var(--bs-secondary-color); stroke-width: 0.8; }
+.wd-ext { stroke: var(--bs-secondary-color); stroke-width: 0.6; opacity: 0.8; }
+.wd-dimv { stroke: var(--bs-secondary-color); stroke-width: 1.2; }
+.wd-dimarc { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.8; }
+.wd-dtxt { fill: var(--bs-secondary-color); font-size: 12px; }
+.wd-small { fill: var(--bs-secondary-color); font-size: 11.5px; }
+.wd-dev { fill: var(--bs-secondary-color); font-size: 9px; }
+.wd-load { stroke: var(--c-load); stroke-width: 1.8; }
+.wd-loadarc { fill: none; stroke: var(--c-load); stroke-width: 1.8; }
+.wd-loadhead { fill: var(--c-load); stroke: none; }
+.wd-ltxt { fill: var(--c-load); font-size: 12.5px; font-weight: 600; font-style: italic; }
+.wd-g, .wd-pmark { fill: var(--bs-body-color); }
+.wd-gtxt, .wd-pt { fill: var(--bs-body-color); font-size: 12px; font-weight: 600; }
+.sm-sw.wd-sw-part { background: var(--c-steel); }
+.sm-ln.wd-ln-weld { border-top-color: var(--c-weld); }
+.sm-ln.wd-ln-load { border-top-color: var(--c-load); }
+.wd-hatch { stroke: var(--c-steel-edge); stroke-width: 0.7; opacity: 0.8; }
+.wd-cutface { stroke: none; pointer-events: none; }
+.wd-cutl { stroke: var(--bs-body-color); stroke-width: 0.8; stroke-dasharray: 12 3 2 3; }
+.wd-cutl2 { stroke: var(--bs-body-color); stroke-width: 1.2; }
+.wd-cutend { stroke: var(--bs-body-color); stroke-width: 2.6; }
+.wd-cuthead { fill: var(--bs-body-color); }
+.wd-cuttxt { fill: var(--bs-body-color); font-size: 11px; font-weight: 700; }
+.wd-loadx { stroke: var(--c-load); stroke-width: 1.5; }
+.wd-loadback { fill: none; stroke: var(--c-load); stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.8; }
+.wd-shear { stroke: var(--bs-body-color); stroke-width: 1.4; stroke-dasharray: 4 2.5; }
+.wd-leaddot { fill: var(--bs-secondary-color); }
+.wd-ctitle { fill: var(--bs-body-color); font-size: 12px; font-weight: 600; }
+.wd-ringin { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.wd-secfig { margin-top: 0.25rem; padding-top: 0.75rem; border-top: 1px solid var(--bs-border-color); }
+.wd-secfig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.sm-sw.wd-sw-cut { background: repeating-linear-gradient(45deg, var(--c-steel-edge) 0 1px, var(--c-steel) 1px 4px); }
+.wd-dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--bs-body-color); }
+.wd-sub > label, .wd-sub > .calc-label { padding-left: 1.6rem; }
+.wd-off { opacity: 0.55; }
+.wd-ctable input { max-width: 7rem; }
+.wd-lrow .form-check-label { font-weight: inherit; }
+
+/* ── V-belt drive ── */
+:root, [data-bs-theme="light"] { --c-belt: #343a40; }
+[data-bs-theme="dark"] { --c-belt: #ced4da; }
+.vb-belt { fill: none; stroke: var(--c-belt); stroke-opacity: 0.8; stroke-linejoin: round; }
+.vb-groove { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.7; stroke-dasharray: 2 2; }
+.vb-wrap { fill: none; stroke: var(--brand); stroke-width: 1.4; }
+.vb-beltsec { fill: var(--c-belt); fill-opacity: 0.85; stroke: var(--c-belt); stroke-width: 1; }
+.vb-rim { stroke-linejoin: round; }
+.sz-cols { columns: 12rem; column-gap: 1.5rem; padding-left: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.sz-dias { columns: 8rem; }
+.sz-dias li { break-inside: avoid; margin-bottom: 0.5rem; line-height: 1.25; }
+:root, [data-bs-theme="light"] { --c-first: #2b8a3e; --c-second: #d9480f; }
+[data-bs-theme="dark"] { --c-first: #69db7c; --c-second: #ffa94d; }
+.sz-first { color: var(--c-first); } .sz-second { color: var(--c-second); }
+.sz-cols li { break-inside: avoid; padding: 0.1rem 0; }
+.vb-cord { fill: var(--bs-body-bg); stroke: var(--bs-body-color); stroke-width: 0.6; }
+.sm-ln.vb-ln-belt { border-top: 4px solid var(--c-belt); }
+
+/* ── Pinned joints ── */
+.pn-pin { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.pn-hole { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 0.9; }
+.pn-groove { stroke: var(--c-steel-edge); stroke-width: 0.8; opacity: 0.7; }
+.pn-spring { fill: none; stroke: var(--c-steel-edge); stroke-width: 1.4; stroke-linejoin: round; }
+.sm-sw.pn-sw-pin { background: var(--c-weld); opacity: 0.85; }
+
+/* ── Bolted joint ── */
+:root, [data-bs-theme="light"] { --c-cone: #7048e8; }
+[data-bs-theme="dark"] { --c-cone: #b197fc; }
+.bj-cone { fill: none; stroke: var(--c-cone); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.bj-thread { stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.bj-axis { stroke: var(--bs-secondary-color); stroke-width: 1; }
+.bj-guide { stroke: var(--bs-secondary-color); stroke-width: 0.7; stroke-dasharray: 3 3; }
+.bj-bolt { fill: none; stroke: var(--c-weld); stroke-width: 2.2; }
+.bj-part { fill: none; stroke: var(--c-steel-edge); stroke-width: 2.2; }
+.bj-load { stroke: var(--c-load); stroke-width: 2.4; }
+.bj-ltxt { fill: var(--c-load); font-size: 12.5px; font-weight: 600; font-style: italic; }
+.bj-btxt { fill: var(--c-weld); font-size: 12px; font-weight: 600; }
+.bj-ptxt { fill: var(--c-steel-edge); font-size: 12px; font-weight: 600; }
+.sm-ln.bj-ln-cone { border-top: 2px dashed var(--c-cone); }
+.bj-pair input { min-width: 0; }
+.bj-part-row .calc-label, .bj-part-row > label { font-weight: 600; }
+.bj-nut { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+
+/* ── Flat Plates ── */
+:root, [data-bs-theme="light"] { --c-defl: #ae3ec9; --c-hot: #f03e3e; --c-cold: #1c7ed6; }
+[data-bs-theme="dark"] { --c-defl: #e599f7; --c-hot: #ff8787; --c-cold: #74c0fc; }
+.pl-figs { grid-template-columns: minmax(0, 1.15fr) minmax(270px, 1fr); }
+.pl-figs.pl-one { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 767.98px) { .pl-figs { grid-template-columns: minmax(0, 1fr); } }
+.pl-charts { display: grid; grid-template-columns: 1fr; gap: 1.25rem 1.5rem; align-items: end; margin: 1rem 0 0.25rem; }
+@media (min-width: 576px) { .pl-charts.pl-c2 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 768px) { .pl-charts.pl-c3 { grid-template-columns: repeat(3, 1fr); } }
+.pl-charts svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.pl-defl { fill: none; stroke: var(--c-defl); stroke-width: 1.8; stroke-dasharray: 6 3; }
+.pl-sup { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.pl-ground { stroke: var(--c-steel-edge); stroke-width: 1.2; }
+.pl-hatch { stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.pl-wall { fill: var(--c-steel-edge); fill-opacity: 0.18; stroke: var(--c-steel-edge); stroke-width: 1; }
+.pl-gap { stroke: var(--bs-body-bg); stroke-width: 2.2; }
+.pl-roller { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+.pl-pin { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.4; }
+.pl-edge { stroke: var(--c-steel-edge); stroke-width: 1.4; }
+.pl-ptop { fill: none; stroke: var(--c-load); stroke-width: 1; }
+.pl-hot { fill: var(--c-hot); stroke: none; }
+.pl-cold { fill: var(--c-cold); stroke: none; }
+.pl-ttxt { fill: var(--c-hot); font-size: 12px; font-weight: 600; }
+.pl-dtxt { fill: var(--c-defl); font-size: 12px; font-weight: 600; }
+.pl-parea { fill: var(--c-load); fill-opacity: 0.16; stroke: none; } .pl-tarea { fill: var(--c-hot); fill-opacity: 0.14; stroke: none; }
+.pl-lring { fill: none; stroke: var(--c-load); stroke-width: 1.6; stroke-dasharray: 6 3; } .pl-lpt { fill: var(--c-load); }
+.pl-vtxt { fill: var(--bs-secondary-color); font-size: 12px; } .pl-vtxt.pl-vtxt-hot { fill: var(--c-hot); } .pl-ctxt { fill: var(--c-load); font-size: 12px; font-weight: 600; } .pl-ctxt.pl-ctxt-hot { fill: var(--c-hot); }
+.wd-dimhead { fill: var(--bs-secondary-color); stroke: none; }
+.pl-mark { stroke: var(--c-bad); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.pl-dot { fill: var(--c-bad); }
+.ss-sw-dot { background: var(--c-bad); border-radius: 50%; }   /* the chosen section's dot, in the chart's legend */
+.pl-fixed { stroke: var(--c-steel-edge); stroke-width: 3; }
+.pl-ss { stroke: var(--c-steel-edge); stroke-width: 1.6; }
+.pl-free { stroke: var(--c-steel-edge); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.pl-rivet { fill: var(--c-steel-edge); }
+.pl-loadarea { fill: var(--c-load); fill-opacity: 0.2; stroke: var(--c-load); stroke-width: 1.4; }
+.pl-qdot { fill: var(--c-load); opacity: 0.6; }
+.pl-grid { stroke: var(--bs-border-color); stroke-width: 0.8; }
+.pl-zero { stroke: var(--bs-secondary-color); stroke-width: 1; }
+.pl-axis { stroke: var(--bs-secondary-color); stroke-width: 1; }
+.pl-req { stroke: var(--c-ok); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.pl-curve { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.pl-ctxt { fill: var(--bs-secondary-color); font-size: 11px; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.pl-ctitle { fill: var(--bs-body-color); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.sm-ln.pl-ln-defl { border-top: 2px dashed var(--c-defl); }
+.sm-ln.pl-ln-fixed { border-top: 4px solid var(--c-steel-edge); }
+.sm-ln.pl-ln-ss { border-top: 2px solid var(--c-steel-edge); }
+.sm-ln.pl-ln-free { border-top: 2px dashed var(--c-steel-edge); }
+.pl-along td, .pl-along th { white-space: nowrap; }
+.pl-three .btn { min-width: 0; }
+.pl-curve2 { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.3; stroke-dasharray: 5 4; }
+
+/* ── Shaft ── */
+:root, [data-bs-theme="light"] { --c-raiser: #e8590c; }
+[data-bs-theme="dark"] { --c-raiser: #ffa94d; }
+.sh-fig { margin-top: 0.5rem; overflow-x: auto; }
+.sh-fig svg, .sh-chart svg { max-width: 100%; height: auto; display: block; }
+.sh-chart { margin-top: 1rem; border-top: 1px solid var(--bs-border-color); padding-top: 0.75rem; }
+.sh-sel { width: auto; max-width: 100%; }
+.sh-disc { fill: var(--c-steel-2); fill-opacity: 0.6; stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 4 2; }
+.sh-raiser { fill: var(--c-raiser); fill-opacity: 0.85; stroke: none; }
+.sh-into { fill: none; stroke: var(--c-load); stroke-width: 1.6; }
+.sh-torque { fill: none; stroke: var(--c-load); stroke-width: 2; stroke-linecap: round; }
+.sh-torqueback { fill: none; stroke: var(--c-load); stroke-width: 1.3; stroke-dasharray: 3 2.5; }
+.sh-halo { fill: none; stroke: var(--bs-body-bg); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.sh-halo2 { fill: var(--bs-body-bg); stroke: none; opacity: 0.9; }
+.sh-torquehead { fill: var(--c-load); stroke: none; }
+.sh-ltxt { fill: var(--c-load); font-size: 11.5px; font-weight: 600; }
+.sh-gtxt { fill: var(--c-load); font-size: 11px; font-weight: 600; font-style: italic; }
+.sh-gaxis { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 4 2 1 2; }
+.sh-mark { stroke: var(--bs-secondary-color); stroke-width: 0.9; stroke-dasharray: 3 3; }
+.sm-ln.sh-ln-raiser { border-top: 4px solid var(--c-raiser); }
+.sh-sec { min-width: 36rem; }
+.sh-sec input.form-control { min-width: 4.5rem; }
+.sh-sec th, .sh-sec td { vertical-align: middle; }
+#ltTable { min-width: 24rem; }
+.sh-item { border: 1px solid var(--bs-border-color); border-radius: 0.5rem; padding: 0.6rem 0.75rem 0.75rem; margin-bottom: 0.75rem; }
+.sh-item-h { display: flex; gap: 0.75rem; align-items: baseline; justify-content: space-between; margin-bottom: 0.4rem; }
+.sh-item-h .text-body-secondary { margin-left: auto; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem 0.75rem; }
+.sh-f .form-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+.sh-dtxt { fill: var(--bs-body-color); font-size: 11px; opacity: 0.8; paint-order: stroke; stroke: var(--c-steel); stroke-width: 3px; stroke-linejoin: round; }
+.sh-leader { stroke: var(--c-load); stroke-width: 0.8; stroke-dasharray: 2 2; opacity: 0.7; }
+.sh-chart .sh-sel { flex: 1 1 12rem; }
+
+/* ── Shaft-hub connections ── */
+:root, [data-bs-theme="light"] { --c-hole: #4dabf7; --c-shaftz: #ff922b; --c-range: #7950f2; }
+[data-bs-theme="dark"] { --c-hole: #74c0fc; --c-shaftz: #ffa94d; --c-range: #b197fc; }
+.fr-figs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
+/* three views in one row where they fit, else as many rows as the width needs */
+.fr-row3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.75rem 1.5rem; align-items: center; margin: 0.5rem 0 0.75rem; }
+.fr-hub { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.fr-bore { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 4 3; }
+.fr-void { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+.fr-p { stroke: var(--c-load); stroke-width: 1.3; }
+.fr-hole { fill: var(--c-hole); fill-opacity: 0.35; stroke: var(--c-hole); stroke-width: 1.4; }
+.fr-shaft { fill: var(--c-shaftz); fill-opacity: 0.35; stroke: var(--c-shaftz); stroke-width: 1.4; }
+.fr-range { fill: var(--c-range); fill-opacity: 0.35; stroke: var(--c-range); stroke-width: 1.4; }
+.fr-req { stroke: var(--c-ok); stroke-width: 1.5; stroke-dasharray: 6 3; }
+.fr-max { stroke: var(--c-bad); stroke-width: 1.5; stroke-dasharray: 6 3; }
+.fr-reqtxt { fill: var(--c-ok); font-size: 11px; font-weight: 600; }
+.fr-maxtxt { fill: var(--c-bad); font-size: 11px; font-weight: 600; }
+.fr-bolt { fill: var(--c-chain); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.fr-thread { stroke: var(--bs-body-bg); stroke-width: 0.8; stroke-dasharray: 2 1.5; opacity: 0.8; }
+.fr-hidhole { fill: none; stroke: var(--bs-body-bg); stroke-width: 0.9; stroke-dasharray: 2.5 1.5; }
+.fr-socket { fill: var(--bs-body-bg); fill-opacity: 0.85; stroke: none; }
+.fr-edge { stroke: var(--c-steel-edge); stroke-width: 0.8; fill: none; }
+.fr-hinge { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.4; }
+.fr-track { fill: var(--bs-tertiary-bg); stroke: var(--bs-border-color); stroke-width: 1; }
+.fr-gap { fill: var(--c-bad); fill-opacity: 0.35; stroke: var(--c-bad); stroke-width: 1; }
+.fr-mark { stroke: var(--bs-body-color); stroke-width: 2; }
+.fr-markhead { fill: var(--bs-body-color); }
+.fr-marktxt { fill: var(--bs-body-color); font-size: 11.5px; font-weight: 600; }
+.sm-sw.fr-sw-hole { background: color-mix(in srgb, var(--c-hole) 35%, transparent); border-color: var(--c-hole); }
+.sm-sw.fr-sw-shaft { background: color-mix(in srgb, var(--c-shaftz) 35%, transparent); border-color: var(--c-shaftz); }
+.sm-sw.fr-sw-range { background: color-mix(in srgb, var(--c-range) 35%, transparent); border-color: var(--c-range); }
+.sm-sw.fr-sw-hub { background: var(--c-steel-2); }
+.sm-sw.fr-sw-bolt { background: var(--c-chain); }
+.sm-ln.fr-ln-req { border-top: 2px dashed var(--c-ok); }
+.sm-ln.fr-ln-max { border-top: 2px dashed var(--c-bad); }
+.fr-mat { min-width: 24rem; }
+.fr-mat input.form-control { min-width: 5rem; }
+.fr-zones .form-select { min-width: 0; padding-right: 1.8rem; }
+.fr-three .btn { min-width: 0; }
+@media (max-width: 575.98px) { .fr-figs { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Keys and splines ── */
+:root, [data-bs-theme="light"] { --c-key: #f08c00; }
+[data-bs-theme="dark"] { --c-key: #ffc078; }
+.kj-cut { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.kj-edge { stroke: var(--c-steel-edge); stroke-width: 0.8; fill: none; }
+.kj-key { fill: var(--c-key); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; }
+.kj-bore { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+.kj-disc { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 5 3; }
+.kp-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem 1.25rem; align-items: start; }
+.kp-figs figure { margin: 0; }
+.kp-stage { align-items: end; } .kp-stage figure svg + svg { margin-top: 0.75rem; }
+.kp-figs svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.kj-circ { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.6; }
+.kj-surf { stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 5 3; }
+.sm-sw.kj-sw-key { background: var(--c-key); }
+.kj-mat { max-width: 34rem; }
+
+/* ── Involute spline profile ── */
+.sp-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.sp-pitch { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 10 3 2 3; }
+.sp-base { fill: none; stroke: var(--c-ok); stroke-width: 0.9; stroke-dasharray: 4 3; }
+.sp-pin { fill: var(--c-load); fill-opacity: 0.35; stroke: var(--c-load); stroke-width: 1.2; }
+.sp-anvil { stroke: var(--c-load); stroke-width: 2.2; }
+.sp-touch { fill: var(--c-load); stroke: none; }
+.sp-tan { stroke: var(--c-ok); stroke-width: 0.8; stroke-dasharray: 4 3; }
+.sm-ln.sp-ln-base { border-top: 2px dashed var(--c-ok); }
+.sm-ln.sp-ln-pitch { border-top: 2px dashed var(--bs-secondary-color); }
+.sm-sw.sp-sw-pin { background: var(--c-load); opacity: 0.5; }
+.sp-std { display: flex; flex-wrap: wrap; gap: 0.25rem 0.4rem; margin-top: 0.25rem; }
+.sp-id-out { font-variant-numeric: tabular-nums; }
+@media (max-width: 575.98px) { .sp-figs { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Springs ── */
+.sg-figs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; }
+.sg-wire { fill: none; stroke: var(--c-steel-edge); stroke-linecap: round; stroke-linejoin: round; opacity: 0.9; }
+.sg-wire-back { fill: none; stroke: var(--c-steel-edge); stroke-linecap: round; opacity: 0.28; }
+.sg-wire-edge { fill: none; stroke: var(--c-steel-edge); stroke-linecap: butt; }
+.sg-wire-face { fill: none; stroke: var(--c-steel); stroke-linecap: butt; }
+.sg-sec { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.sg-plate { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.sg-ring { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sg-hole { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sg-leg { stroke: var(--c-steel-edge); stroke-linecap: round; }
+.sg-leg8 { stroke: var(--c-load); stroke-linecap: round; stroke-dasharray: 6 4; opacity: 0.85; }
+.sg-leg8s { stroke: var(--c-load); stroke-linecap: round; }
+.sg-leg1 { stroke: var(--c-load); stroke-linecap: round; opacity: 0.45; }
+.sg-legfree { stroke: var(--bs-secondary-color); stroke-linecap: round; stroke-dasharray: 5 4; }
+.sg-arc8 { fill: none; stroke: var(--c-load); stroke-width: 1.2; }
+.sg-arc1 { fill: none; stroke: var(--c-load); stroke-width: 1.2; opacity: 0.5; }
+.sg-arcfree { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.sg-figs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1.25rem; align-items: end; margin: 0.5rem 0 0.75rem; }
+.sg-figs3 figure { margin: 0; } .sg-figs3 svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+@media (max-width: 767.98px) { .sg-figs3 { grid-template-columns: minmax(0, 1fr); } }
+.sg-arbor { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sg-strip { fill: none; stroke: var(--c-steel-edge); stroke-linecap: round; }
+.sg-pin { fill: var(--c-steel-edge); stroke: none; }
+.sg-outline { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 4 3; }
+.sg-head { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sg-defl { fill: none; stroke: var(--c-load); stroke-width: 1.4; stroke-dasharray: 6 4; }
+.sg-support { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sg-wall { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sg-plan { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; fill-opacity: 0.7; }
+.sg-clamp { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sg-grid { stroke: var(--bs-border-color); stroke-width: 0.6; }
+.sg-axis { stroke: var(--bs-secondary-color); stroke-width: 1; }
+.sg-tick { fill: var(--bs-secondary-color); font-size: 11px; }
+.sg-atxt { fill: var(--bs-secondary-color); font-size: 11px; }
+.sg-max { stroke: var(--c-bad); stroke-width: 1.3; stroke-dasharray: 6 3; }
+.sg-maxtxt { fill: var(--c-bad); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.sg-curve { fill: none; stroke: var(--c-load); stroke-width: 2; stroke-linejoin: round; }
+.sg-pt { fill: var(--bs-body-bg); stroke: var(--c-load); stroke-width: 2; }
+.sg-ptxt { fill: var(--c-load); font-size: 11.5px; font-weight: 700; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.sg-own { max-width: 34rem; }
+.sg-use { font-size: inherit; }
+.sm-ln.sg-ln-dim { border-top: 1.5px solid var(--bs-secondary-color); }
+.sm-ln.sg-ln-load { border-top-color: var(--c-load); }
+.sm-ln.sg-ln-max { border-top: 2px dashed var(--c-bad); }
+@media (max-width: 575.98px) { .sg-figs { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Beam ── */
+.bm-three .btn { min-width: 0; }
+.bm-range { flex: 1 1 8rem; width: auto; min-width: 8rem; }
+.bm-charts svg { display: block; width: 100%; height: auto; margin-top: 0.35rem; }
+.bm-charts { margin-top: 0.75rem; border-top: 1px solid var(--bs-border-color); padding-top: 0.5rem; }
+.bm-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.5rem; align-items: end; }
+.bm-figs figure svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.bm-figs > .bm-span { grid-column: 1 / -1; }
+.bm-ten { fill: var(--c-hot); fill-opacity: 0.22; stroke: var(--c-hot); stroke-width: 1.4; }
+.bm-comp { fill: var(--c-cold); fill-opacity: 0.22; stroke: var(--c-cold); stroke-width: 1.4; }
+.bm-tentxt { fill: var(--c-hot); font-size: 12px; font-weight: 600; }
+.bm-comptxt { fill: var(--c-cold); font-size: 12px; font-weight: 600; }
+.sm-ln.pl-ln-req { border-top: 2px dashed var(--c-ok); }
+.sm-ln.pl-ln-mark { border-top: 2px dashed var(--c-bad); }
+@media (max-width: 767.98px) { .bm-figs { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── Several values in the answer column: column names above, then one row per item ── */
+.cm-grid { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; }
+.cm-head { padding-top: 0.2rem; padding-bottom: 0; }
+.cm-head .cm-grid span { font-size: 0.8125rem; font-weight: 600; color: var(--bs-secondary-color); line-height: 1.2; }
+.cm-grid .input-group > .form-control { min-width: 0; }
+.cm-grid .input-group-text { padding-left: 0.45rem; padding-right: 0.45rem; }
+@media (max-width: 575.98px) { .cm-head > span:first-child:empty { display: none; } }
+.cm-grid.cm-6, .cm-grid.cm-3 { grid-auto-flow: row; gap: 0.35rem; }
+.cm-grid.cm-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cm-grid.cm-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cm-grid.cm-6 .form-control { padding-left: 0.4rem; padding-right: 0.3rem; }
+@media (max-width: 575.98px) { .cm-grid.cm-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .cm-grid.cm-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ── Shaft: every chart along the shaft ── */
+.sh-trio, .sh-duo { display: grid; gap: 0.5rem 16px; }
+.sh-charts figure svg { display: block; width: 100%; height: auto; }
+
+/* ── External ballistics ── */
+:root, [data-bs-theme="light"] { --c-projb: #1971c2; }
+[data-bs-theme="dark"] { --c-projb: #74c0fc; }
+.bl-main svg, .bl-pairs svg { display: block; width: 100%; height: auto; }
+.bl-main { margin-top: 0.25rem; }
+.bl-pairs { display: grid; gap: 0.75rem 16px; }
+.bl-curveB { fill: none; stroke: var(--c-projb); stroke-width: 2; stroke-dasharray: 7 4; stroke-linejoin: round; }
+.sm-ln.bl-ln-b { border-top: 2px dashed var(--c-projb); }
+.bl-zero { fill: var(--bs-body-bg); stroke: var(--c-bad); stroke-width: 2; }
+.bl-dotB { fill: var(--c-projb); }
+.cm-grid.cm-4 { grid-auto-flow: row; gap: 0.35rem; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ── Ball screw ── */
+.bs-motor { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.bs-thread { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.7; opacity: 0.55; }
+.bs-brg { stroke: var(--c-steel-edge); stroke-width: 1; }
+.bs-nut { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1.1; }
+.bs-split { stroke: var(--c-steel-edge); stroke-width: 2.2; }
+.bs-dimhead { fill: var(--bs-secondary-color); stroke: none; }
+.bs-break { stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 2 3; }
+.bs-contact { stroke: var(--c-load); stroke-width: 1.6; }
+.bs-ref { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1; opacity: 0.7; }
+
+/* ── Column buckling ── */
+.bk-ghost { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.9; stroke-dasharray: 4 3; opacity: 0.6; }
+.bk-strut { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.bk-mode { fill: none; stroke: var(--c-defl); stroke-width: 1.8; stroke-dasharray: 6 3; }
+:root, [data-bs-theme="light"] { --c-sec: #7048e8; }
+[data-bs-theme="dark"] { --c-sec: #b197fc; }
+.bk-sec { fill: none; stroke: var(--c-sec); stroke-width: 1.8; stroke-linejoin: round; }
+.sm-ln.bk-ln-sec { border-top-color: var(--c-sec); }
+.sm-ln.bk-ln-lin { border-top: 1px solid var(--bs-secondary-color); }
+.bk-figs { align-items: center; }
+
+/* ── Flywheel ── */
+.fw-ring { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.cm-grid.cm-5 { grid-auto-flow: row; gap: 0.35rem; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cm-grid.cm-5 .form-control { padding-left: 0.4rem; padding-right: 0.3rem; }
+@media (max-width: 575.98px) { .cm-grid.cm-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ── Power screw ── */
+.ps-screw { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.ps-nut { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.ps-pitch { stroke: var(--brand); stroke-width: 1; stroke-dasharray: 8 3 2 3; }
+.ps-ref { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
+
+/* ── Shells ── */
+.sh-wall { fill: none; stroke: var(--c-steel-edge); stroke-linejoin: round; stroke-linecap: butt; opacity: 0.85; }
+.sh-wall2 { fill: none; stroke: var(--brand); stroke-linejoin: round; stroke-linecap: butt; opacity: 0.8; }
+:root, [data-bs-theme="light"] { --c-liquid: #74c0fc; }
+[data-bs-theme="dark"] { --c-liquid: #1864ab; }
+.sh-liquid { fill: var(--c-liquid); fill-opacity: 0.35; stroke: none; }
+.sh-sup { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sh-ring { fill: var(--c-steel); fill-rule: evenodd; stroke: var(--c-steel-edge); stroke-width: 1.2; }
+.sh-pbore { fill: var(--c-load); fill-opacity: 0.18; stroke: none; }
+.sh-look { fill: none; stroke: var(--brand); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.sh-fix { fill: var(--c-steel-edge); fill-opacity: 0.25; stroke: var(--c-steel-edge); stroke-width: 1; }
+.sh-joint { fill: var(--c-bad); stroke: var(--bs-body-bg); stroke-width: 1.5; }
+/* the shaded shell of revolution: nine shades from the dark to the lit side, steel and, for a second part, tinted */
+:root, [data-bs-theme="light"] { --sh-lo: var(--c-steel); --sh-hi: var(--c-steel); --shb-lo: #e8a46a; --shb-hi: #e8a46a; }
+[data-bs-theme="dark"] { --sh-lo: var(--c-steel); --sh-hi: var(--c-steel); --shb-lo: #a8602a; --shb-hi: #a8602a; }
+.sh-face { stroke-width: 0.6; stroke-linejoin: round; }
+.sh-q0 { fill: color-mix(in srgb, var(--sh-hi) 0%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 0%, var(--sh-lo)); }
+.sh-q1 { fill: color-mix(in srgb, var(--sh-hi) 6%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 6%, var(--sh-lo)); }
+.sh-q2 { fill: color-mix(in srgb, var(--sh-hi) 12%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 12%, var(--sh-lo)); }
+.sh-q3 { fill: color-mix(in srgb, var(--sh-hi) 19%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 19%, var(--sh-lo)); }
+.sh-q4 { fill: color-mix(in srgb, var(--sh-hi) 25%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 25%, var(--sh-lo)); }
+.sh-q5 { fill: color-mix(in srgb, var(--sh-hi) 31%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 31%, var(--sh-lo)); }
+.sh-q6 { fill: color-mix(in srgb, var(--sh-hi) 38%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 38%, var(--sh-lo)); }
+.sh-q7 { fill: color-mix(in srgb, var(--sh-hi) 44%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 44%, var(--sh-lo)); }
+.sh-q8 { fill: color-mix(in srgb, var(--sh-hi) 50%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 50%, var(--sh-lo)); }
+.sh-q9 { fill: color-mix(in srgb, var(--sh-hi) 56%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 56%, var(--sh-lo)); }
+.sh-q10 { fill: color-mix(in srgb, var(--sh-hi) 62%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 62%, var(--sh-lo)); }
+.sh-q11 { fill: color-mix(in srgb, var(--sh-hi) 69%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 69%, var(--sh-lo)); }
+.sh-q12 { fill: color-mix(in srgb, var(--sh-hi) 75%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 75%, var(--sh-lo)); }
+.sh-q13 { fill: color-mix(in srgb, var(--sh-hi) 81%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 81%, var(--sh-lo)); }
+.sh-q14 { fill: color-mix(in srgb, var(--sh-hi) 88%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 88%, var(--sh-lo)); }
+.sh-q15 { fill: color-mix(in srgb, var(--sh-hi) 94%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 94%, var(--sh-lo)); }
+.sh-q16 { fill: color-mix(in srgb, var(--sh-hi) 100%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 100%, var(--sh-lo)); }
+.sh-b0 { fill: color-mix(in srgb, var(--shb-hi) 0%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 0%, var(--shb-lo)); }
+.sh-b1 { fill: color-mix(in srgb, var(--shb-hi) 6%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 6%, var(--shb-lo)); }
+.sh-b2 { fill: color-mix(in srgb, var(--shb-hi) 12%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 12%, var(--shb-lo)); }
+.sh-b3 { fill: color-mix(in srgb, var(--shb-hi) 19%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 19%, var(--shb-lo)); }
+.sh-b4 { fill: color-mix(in srgb, var(--shb-hi) 25%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 25%, var(--shb-lo)); }
+.sh-b5 { fill: color-mix(in srgb, var(--shb-hi) 31%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 31%, var(--shb-lo)); }
+.sh-b6 { fill: color-mix(in srgb, var(--shb-hi) 38%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 38%, var(--shb-lo)); }
+.sh-b7 { fill: color-mix(in srgb, var(--shb-hi) 44%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 44%, var(--shb-lo)); }
+.sh-b8 { fill: color-mix(in srgb, var(--shb-hi) 50%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 50%, var(--shb-lo)); }
+.sh-b9 { fill: color-mix(in srgb, var(--shb-hi) 56%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 56%, var(--shb-lo)); }
+.sh-b10 { fill: color-mix(in srgb, var(--shb-hi) 62%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 62%, var(--shb-lo)); }
+.sh-b11 { fill: color-mix(in srgb, var(--shb-hi) 69%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 69%, var(--shb-lo)); }
+.sh-b12 { fill: color-mix(in srgb, var(--shb-hi) 75%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 75%, var(--shb-lo)); }
+.sh-b13 { fill: color-mix(in srgb, var(--shb-hi) 81%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 81%, var(--shb-lo)); }
+.sh-b14 { fill: color-mix(in srgb, var(--shb-hi) 88%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 88%, var(--shb-lo)); }
+.sh-b15 { fill: color-mix(in srgb, var(--shb-hi) 94%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 94%, var(--shb-lo)); }
+.sh-b16 { fill: color-mix(in srgb, var(--shb-hi) 100%, var(--shb-lo)); stroke: color-mix(in srgb, var(--shb-hi) 100%, var(--shb-lo)); }
+.sh-rim { fill: var(--c-steel-edge); stroke: var(--c-steel-edge); stroke-width: 0.4; }
+.sh-edge { fill: none; stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; opacity: 0.75; }
+.sh-ringload { fill: none; stroke: var(--c-load); stroke-width: 2.2; }
+.sm-ln.sh-ln-b { border-top-color: var(--brand); }
+
+/* ── Brakes and clutches ── */
+:root, [data-bs-theme="light"] { --c-lining: #b86b3a; }
+[data-bs-theme="dark"] { --c-lining: #e0915c; }
+.bc-rotor { fill: var(--c-steel); fill-rule: evenodd; stroke: var(--c-steel-edge); stroke-width: 1; }
+.bc-hub { fill: var(--c-steel-2); fill-opacity: 0.5; stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.bc-swept { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 4 3; opacity: 0.7; }
+.bc-lining { fill: var(--c-lining); fill-opacity: 0.85; fill-rule: evenodd; stroke: var(--c-lining); stroke-width: 1; }
+.bc-shoe { fill: var(--c-steel-2); fill-rule: evenodd; stroke: var(--c-steel-edge); stroke-width: 1; }
+.bc-plate { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.bc-web { stroke: var(--c-steel-edge); stroke-width: 2.4; stroke-linecap: round; }
+.bc-pin { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.4; }
+.bc-band { fill: none; stroke: var(--c-lining); stroke-width: 4; stroke-linecap: round; }
+.bc-lever { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.bc-fix { fill: var(--c-steel-edge); fill-opacity: 0.3; stroke: var(--c-steel-edge); stroke-width: 1; }
+.tb-tooth { fill: var(--c-belt); fill-opacity: 0.8; stroke: none; }
+
+/* ── Plain bearings ── */
+:root, [data-bs-theme="light"] { --c-oil: #f2c14e; }
+[data-bs-theme="dark"] { --c-oil: #b8902c; }
+.pb-house { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.pb-bush { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; }
+.pb-void { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 0.6; stroke-dasharray: 3 2; }
+.pb-voidc { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+.pb-oil { fill: var(--c-oil); fill-opacity: 0.55; stroke: var(--c-steel-edge); stroke-width: 1; }
+.pb-shaft { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1.2; }
+.pb-press { fill: var(--c-load); fill-opacity: 0.2; stroke: var(--c-load); stroke-width: 1; }
+.pb-feed { fill: var(--c-oil); stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.pb-groove { fill: none; stroke: var(--c-oil); stroke-width: 4; }
+.pb-centres { stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 5 3; }
+.pb-dot { fill: var(--c-steel-edge); }
+.pb-hmin { fill: var(--c-bad); stroke: var(--bs-body-bg); stroke-width: 1.2; }
+.pb-arc { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1; }
+.pb-turn { fill: none; stroke: var(--brand); stroke-width: 1.6; }
+.pb-turnhead { fill: var(--brand); }
+.pb-turntxt { fill: var(--brand); font-size: 11.5px; font-weight: 600; }
+.pb-lead { stroke: var(--bs-body-color); stroke-width: 0.8; fill: none; }
+.pb-loadhalo { stroke: var(--bs-body-bg); stroke-width: 6; stroke-linecap: round; opacity: 0.9; }
+.pb-pad { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; }
+.sm-sw.pb-sw-bush { background: var(--c-weld); opacity: 0.85; border-color: var(--c-steel-edge); }
+.sm-sw.pb-sw-oil { background: color-mix(in srgb, var(--c-oil) 55%, transparent); border-color: var(--c-steel-edge); }
+.sm-sw.pb-sw-press { background: color-mix(in srgb, var(--c-load) 20%, transparent); border-color: var(--c-load); }
+.pb-taper { fill: color-mix(in srgb, var(--brand) 12%, var(--c-steel)); stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 3 2; }
+.pb-groundl { stroke: var(--c-steel-edge); stroke-width: 1.2; }
+.sm-sw.pb-sw-taper { background: color-mix(in srgb, var(--brand) 12%, var(--c-steel)); border-color: var(--c-steel-edge); border-style: dashed; }
+/* rolling bearings */
+.rb-ring { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.rb-roll { fill: color-mix(in srgb, var(--brand) 30%, var(--c-steel)); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.rb-split { stroke: var(--c-steel-edge); stroke-width: 1; }
+.rb-contact { stroke: var(--c-bad); stroke-width: 1; stroke-dasharray: 5 3; }
+.rb-seal { stroke: var(--c-steel-edge); stroke-width: 2.4; stroke-linecap: round; }
+.rb-shaft { stroke: var(--bs-secondary-color); stroke-width: 1; stroke-dasharray: 4 3; }
+.sm-sw.rb-sw-ring { background: var(--c-steel-2); border-color: var(--c-steel-edge); }
+.sm-sw.rb-sw-roll { background: color-mix(in srgb, var(--brand) 30%, var(--c-steel)); border-color: var(--c-steel-edge); }
+.rb-curve2 { fill: none; stroke: var(--c-defl); stroke-width: 2; stroke-linejoin: round; }
+.sm-ln.rb-ln-1 { border-top: 2px solid var(--brand); }
+.sm-ln.rb-ln-2 { border-top: 2px solid var(--c-defl); }
+.rb-none { fill: none; stroke: none; }
+.rb-part { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+@media (max-width: 575.98px) { .rb-part { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pl-dot.rb-dot-ok { fill: var(--c-ok); }
+.pl-dot.rb-dot-bad { fill: var(--c-bad); opacity: 0.6; }
+.sm-sw.rb-sw-ok { background: var(--c-ok); border-color: var(--c-ok); }
+.sm-sw.rb-sw-bad { background: var(--c-bad); border-color: var(--c-bad); opacity: 0.6; }
+/* fluid mechanics */
+:root, [data-bs-theme="light"] { --c-water: #74c0fc; }
+[data-bs-theme="dark"] { --c-water: #1c7ed6; }
+.fl-water { fill: var(--c-water); fill-opacity: 0.35; stroke: none; }
+.fl-jet { fill: var(--c-water); fill-opacity: 0.55; stroke: none; }
+.fl-surf { stroke: var(--c-water); stroke-width: 1.6; }
+.fl-tri { fill: var(--c-water); }
+.fl-tank { fill: none; stroke: var(--c-steel-edge); stroke-width: 3; stroke-linejoin: round; }
+.fl-wall { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
+.fl-beyond { fill: none; stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 4 3; }
+.fl-plate { stroke: var(--c-steel-edge); stroke-width: 5; stroke-linecap: round; }
+.fl-plateface { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1.2; }
+.fl-press { fill: var(--c-load); fill-opacity: 0.18; stroke: var(--c-load); stroke-width: 1; }
+.fl-force { stroke: var(--c-load); stroke-width: 2.2; }
+.fl-head { fill: var(--c-load); }
+.fl-cg { fill: var(--brand); stroke: var(--bs-body-bg); stroke-width: 1; }
+.fl-guide { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 5 4; }
+.fl-guide2 { stroke: var(--c-ok); stroke-width: 1.2; stroke-dasharray: 6 3; }
+.fl-pipewall { fill: none; stroke: var(--c-steel-edge); stroke-linejoin: round; } .fl-pipewater { fill: none; stroke: color-mix(in srgb, var(--c-water) 35%, var(--bs-body-bg)); stroke-linejoin: round; }
+.fl-stem { stroke: var(--c-steel-edge); stroke-width: 1.6; stroke-linecap: round; } .fl-tank2 { stroke: var(--c-steel-edge); stroke-width: 2; stroke-linecap: round; }
+.fl-pwall { fill: var(--c-steel-edge); stroke: none; } .fl-pbase { fill: color-mix(in srgb, var(--c-water) 35%, var(--bs-body-bg)); stroke: none; } .fl-front { stroke: var(--c-bad); stroke-width: 1.6; stroke-dasharray: 3 2; } .fl-ptxt { fill: var(--c-bad); font-size: 12px; font-weight: 600; }
+.fl-valve { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1.2; }
+.sm-sw.fl-sw-water { background: color-mix(in srgb, var(--c-water) 35%, transparent); border-color: var(--c-water); }
+.sm-sw.fl-sw-press { background: color-mix(in srgb, var(--c-bad) 18%, transparent); border-color: var(--c-bad); }
+.fl-curve-p { fill: none; stroke: var(--c-water); stroke-width: 2; }
+.fl-curve-z { fill: none; stroke: var(--c-steel-edge); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.sm-ln.fl-ln-e { border-top: 2px solid var(--brand); }
+.sm-ln.fl-ln-p { border-top: 2px solid var(--c-water); }
+.sm-ln.fl-ln-z { border-top: 2px dashed var(--c-steel-edge); }
+.fl-parts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; }
+@media (max-width: 767.98px) { .fl-parts { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.fl-wallline { stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 6 3; }
+.sm-ln.fl-ln-g { border-top: 2px dashed var(--bs-secondary-color); }
+.sm-ln.fl-ln-g2 { border-top: 2px dashed var(--c-ok); }
+.wr-c3 { fill: none; stroke: var(--c-hot); stroke-width: 1.6; }
+.wr-c4 { fill: none; stroke: var(--c-cold); stroke-width: 1.6; }
+.wr-c5 { fill: none; stroke: var(--c-steel-edge); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.sm-ln.wr-ln-3 { border-top: 2px solid var(--c-hot); }
+.sm-ln.wr-ln-4 { border-top: 2px solid var(--c-cold); }
+.sm-ln.wr-ln-5 { border-top: 2px dashed var(--c-steel-edge); }
+.cm-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.fl-parts5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
+@media (max-width: 575.98px) { .fl-parts5 { gap: 0.25rem; } .fl-parts5 .form-control { padding-left: 0.4rem; padding-right: 0.2rem; } }
+/* spring design pages */
+.sd-fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+#oilOut { overflow-wrap: anywhere; }
+/* thermal properties: several curves on one chart, and the comparison of two groups of parts */
+.tp-s1, .tp-s2, .tp-s3, .tp-s4 { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.ss-other { fill: none; stroke: var(--bs-secondary-color); stroke-opacity: 0.45; stroke-width: 1.2; stroke-linejoin: round; }
+.ss-dot0 { fill: var(--bs-secondary-color); fill-opacity: 0.55; cursor: pointer; } .ss-dot1 { fill: var(--brand); cursor: pointer; } .ss-dot2 { fill: var(--c-load); cursor: pointer; }
+.sm-ln.ss-k0 { border-top: 1.5px solid var(--bs-secondary-color); opacity: 0.6; }
+.tp-s1 { stroke: var(--brand); } .tp-s2 { stroke: var(--c-load); } .tp-s3 { stroke: var(--c-defl); } .tp-s4 { stroke: var(--c-ok); }
+.tp-d { stroke-width: 1.4; stroke-dasharray: 5 4; }
+.sm-ln.tp-k1 { border-top-color: var(--brand); } .sm-ln.tp-k2 { border-top-color: var(--c-load); } .sm-ln.tp-k3 { border-top-color: var(--c-defl); } .sm-ln.tp-k4 { border-top-color: var(--c-ok); }
+.sm-ln.tp-kd { border-top-style: dashed; border-top-width: 2px; border-top-color: var(--brand); }
+.tp-barA { fill: var(--c-load); stroke: var(--bs-body-bg); stroke-width: 1; }
+.tp-barB { fill: var(--c-weld); stroke: var(--bs-body-bg); stroke-width: 1; }
+.tp-btxt { font-size: 12px; fill: var(--bs-body-color); }
+.tp-parts { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem; }
+@media (max-width: 575.98px) { .tp-parts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; } .tp-parts > :nth-child(3) { grid-column: 1 / -1; order: -1; } .tp-parts .form-control, .tp-parts .form-select { padding-left: 0.4rem; padding-right: 0.2rem; } }
+.tp-ptable td { vertical-align: middle; }
+.tp-c-grp { min-width: 6.5rem; } .tp-c-num { min-width: 6rem; } .tp-c-mat { min-width: 14rem; }
+/* radiation heat transfer */
+.rd-shield { fill: none; stroke: var(--c-steel-edge); stroke-width: 2; }
+/* surface roughness chart */
+.rr-s { fill: var(--brand); } .rr-x { fill: var(--brand); fill-opacity: 0.32; }
+.rr-col { fill: var(--c-load); fill-opacity: 0.12; }
+.rr-h { font-size: 11px; font-weight: 600; fill: var(--bs-body-color); } .rr-g { font-size: 10px; fill: var(--bs-secondary-color); }
+.rr-name { font-size: 11.5px; fill: var(--bs-body-color); } .rr-grp { font-size: 11px; font-weight: 600; fill: var(--bs-secondary-color); }
+.sm-sw.rr-sw-s { background: var(--brand); } .sm-sw.rr-sw-x { background: var(--brand); opacity: 0.32; } .sm-sw.rr-sw-c { background: var(--c-load); opacity: 0.25; }
+/* oil viscosity chart */
+.ov-grade { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.9; opacity: 0.55; }
+.ov-band { fill: var(--brand); fill-opacity: 0.16; stroke: none; }
+.ov-lab { font-size: 10px; fill: var(--bs-secondary-color); paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.ov-pt { fill: var(--c-load); stroke: var(--bs-body-bg); stroke-width: 1.5; }
+.sm-ln.ov-k { border-top-color: var(--bs-secondary-color); opacity: 0.6; }
+/* tolerance zones */
+.tz-hole { fill: var(--c-load); fill-opacity: 0.35; stroke: var(--c-load); stroke-width: 1.5; }
+.tz-shaft { fill: var(--brand); fill-opacity: 0.35; stroke: var(--brand); stroke-width: 1.5; }
+.tz-zero { stroke: var(--bs-body-color); stroke-width: 1.6; }
+.tz-dim { stroke: var(--bs-body-color); stroke-width: 1; }
+.tz-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.tz-clear { fill: var(--c-ok, #198754); fill-opacity: 0.35; stroke: var(--c-ok, #198754); stroke-width: 1.2; }
+.tz-intf { fill: var(--c-bad); fill-opacity: 0.3; stroke: var(--c-bad); stroke-width: 1.2; }
+.sm-sw.tz-sw-clear { background: var(--c-ok, #198754); opacity: 0.5; } .sm-sw.tz-sw-intf { background: var(--c-bad); opacity: 0.5; }
+.tz-lab { font-size: 11px; fill: var(--bs-body-color); }
+.tz-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.sm-sw.tz-sw-hole { background: var(--c-load); opacity: 0.5; } .sm-sw.tz-sw-shaft { background: var(--brand); opacity: 0.5; }
+/* tolerance analysis: the chain and the spread of the closed size */
+.sk-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.sk-up { stroke: var(--brand); stroke-width: 1.8; } .sk-uph { fill: var(--brand); }
+.sk-dn { stroke: var(--c-load); stroke-width: 1.8; } .sk-dnh { fill: var(--c-load); }
+.sk-z { stroke: var(--bs-body-color); stroke-width: 2.4; } .sk-zh { fill: var(--bs-body-color); }
+.sk-txt { font-size: 11.5px; fill: var(--bs-body-color); paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.sk-ztxt { font-size: 12px; font-weight: 600; fill: var(--bs-body-color); paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.sm-sw.sk-sw-up { background: var(--brand); } .sm-sw.sk-sw-dn { background: var(--c-load); } .sm-sw.sk-sw-z { background: var(--bs-body-color); }
+.sk-axis { stroke: var(--bs-secondary-color); stroke-width: 1; }
+.sk-lim { stroke: var(--c-bad); stroke-width: 1.6; stroke-dasharray: 5 3; }
+.sk-ltxt { font-size: 11px; font-weight: 600; fill: var(--c-bad); }
+.sk-rej { fill: var(--c-bad); fill-opacity: 0.28; stroke: none; }
+.sk-c1 { fill: none; stroke: var(--brand); stroke-width: 2; } .sk-c2 { fill: none; stroke: var(--c-ok); stroke-width: 2; stroke-dasharray: 6 3; } .sk-c3 { fill: none; stroke: var(--c-load); stroke-width: 2; }
+.sk-b1 { stroke: var(--brand); stroke-width: 3; } .sk-b2 { stroke: var(--c-ok); stroke-width: 3; } .sk-b3 { stroke: var(--c-load); stroke-width: 3; }
+.sm-ln.sk-l1 { border-top-color: var(--brand); } .sm-ln.sk-l2 { border-top-color: var(--c-ok); border-top-style: dashed; } .sm-ln.sk-l3 { border-top-color: var(--c-load); }
+.sk-ptable td { vertical-align: middle; } .sk-c-name { min-width: 7rem; } .sk-c-num { min-width: 6.2rem; } .sk-c-dir { min-width: 8.4rem; } .sk-c-sel { min-width: 9rem; }
+.sk-std { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1.3fr); gap: 0.4rem; }
+.sk-std > .btn { grid-column: 1 / -1; }
+@media (max-width: 575.98px) { .sk-std { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.sk-okb { fill: var(--c-ok); fill-opacity: 0.75; } .sk-badb { fill: var(--c-bad); fill-opacity: 0.45; }
+.sm-sw.sk-sw-ok { background: var(--c-ok); } .sm-sw.sk-sw-bad { background: var(--c-bad); opacity: 0.6; }
+.sk-c-cnt { min-width: 4.5rem; }
+.sk-hbar { fill: var(--brand); fill-opacity: 0.45; } .sk-hbad { fill: var(--c-bad); fill-opacity: 0.55; } .sm-sw.sk-sw-hb { background: var(--brand); opacity: 0.55; }
+.sk-share { fill: var(--c-load); fill-opacity: 0.7; }
+.sk-c-form { min-width: 16rem; } .sk-c-kind { min-width: 6.5rem; }
+/* involute gears */
+.gd-pin { fill: var(--brand); fill-opacity: 0.32; stroke: var(--brand); stroke-width: 1.1; stroke-linejoin: round; }
+.gd-gear { fill: var(--c-load); fill-opacity: 0.22; stroke: var(--c-load); stroke-width: 1.1; stroke-linejoin: round; }
+.gd-pitch { fill: none; stroke: var(--bs-body-color); stroke-width: 0.9; stroke-dasharray: 6 3 1.5 3; }
+.gd-base { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 2 3; }
+.gd-loa { stroke: var(--c-ok); stroke-width: 1.4; } .gd-path { stroke: var(--c-bad); stroke-width: 3; stroke-linecap: round; }
+.gd-pt { fill: var(--c-bad); } .gd-ptc { fill: var(--bs-body-color); }
+.gd-txt { font-size: 12px; font-weight: 600; fill: var(--bs-body-color); paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; }
+.gd-axis { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 10 3 2 3; } .gd-cross { stroke: var(--bs-body-color); stroke-width: 1; }
+.sm-sw.gd-sw-pin { background: var(--brand); opacity: 0.6; } .sm-sw.gd-sw-gear { background: var(--c-load); opacity: 0.5; }
+.gd-carrier { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1; stroke-dasharray: 8 4; }
+.gd-break { fill: var(--bs-body-bg); stroke: var(--c-gear-edge, var(--bs-secondary-color)); stroke-width: 1; }
+.gd-sun { fill: var(--c-ok); fill-opacity: 0.3; stroke: var(--c-ok); stroke-width: 1.1; stroke-linejoin: round; } .sm-sw.gd-sw-sun { background: var(--c-ok); opacity: 0.5; } .sm-ln.gd-l-axis { border-top: 2px dashed var(--bs-secondary-color); }
+.sm-ln.gd-l-loa { border-top-color: var(--c-ok); } .sm-ln.gd-l-path { border-top-color: var(--c-bad); } .sm-ln.gd-l-pitch { border-top: 2px dashed var(--bs-body-color); }
+.mp-belt { fill: none; stroke: var(--bs-body-color); stroke-width: 2; stroke-linejoin: round; } .sm-ln.mp-l-belt { border-top: 2px solid var(--bs-body-color); }
+.mp-sizefig { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem 1.5rem; align-items: start; }
+.mp-sizefig svg { display: block; max-width: 100%; height: auto; margin: 0 auto 0.25rem; }
+.mp-wheel { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.mp-bore { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+.mp-band { fill: var(--bs-body-color); fill-opacity: 0.5; stroke: var(--bs-body-color); stroke-width: 0.6; stroke-opacity: 0.6; }
+.mp-band.mp-hide { fill-opacity: 0.12; stroke-dasharray: 3 2; }
+.mp-hidden { fill: none; stroke: var(--bs-body-color); stroke-width: 0.8; stroke-dasharray: 3 2; opacity: 0.7; }
+.mp-roller { fill: var(--bs-body-bg); stroke: var(--bs-body-color); stroke-width: 1.3; }
+.mp-plate { fill: none; stroke: var(--bs-body-color); stroke-width: 4; stroke-opacity: 0.45; stroke-linejoin: round; }
+.mp-pitchl { fill: none; stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 7 3; }
+.mp-pdim { stroke: var(--brand); stroke-width: 1; }
+.mp-ptxt { fill: var(--brand); font-size: 12px; font-weight: 600; }
+
+/* Roller Chain Sizes: a row draws its chain */
+.cs-row { cursor: pointer; }
+.cs-row:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+/* chart rows that light up on hover, name and bar together */
+.rr-hit { fill: transparent; }
+.rr-row { cursor: default; }
+.rr-row:hover .rr-hit, .rr-row:focus .rr-hit { fill: var(--bs-secondary-bg); }
+.rr-row:hover .rr-name { font-weight: 700; fill: var(--bs-body-color); }
+.rr-row:hover .rr-s, .rr-row:hover .rr-x { stroke: var(--bs-body-color); stroke-width: 1.2; }
+
+/* gear tooth views: sizes and their lines */
+.gd-dtxt { font-size: 11px; fill: var(--bs-body-color); }
+.gd-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; fill: none; }
+.gd-dim { stroke: var(--bs-body-color); stroke-width: 0.9; fill: none; }
+.gd-lead { stroke: var(--bs-secondary-color); stroke-width: 0.8; fill: none; }
+.gd-leaddot { fill: var(--bs-secondary-color); }
+.gd-frame { fill: none; stroke: var(--bs-border-color); stroke-width: 0.8; }
+.gd-space { fill: var(--bs-body-bg); stroke: var(--c-load); stroke-width: 1.1; stroke-linejoin: round; }
+/* Belt Length layout: grid, dragging, shaft loads, clearances and the tensioner's travel */
+.mp-layout svg { touch-action: pan-y; }
+.mp-grid { fill: none; stroke: var(--bs-border-color); stroke-width: 0.6; opacity: 0.7; }
+.mp-gaxis { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 6 3 1 3; opacity: 0.8; }
+.mp-grab { fill: transparent; stroke: none; cursor: grab; touch-action: none; }
+.mp-grab:hover { stroke: var(--brand); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.mp-grab:focus { outline: none; }
+.mp-grab:focus-visible { stroke: var(--brand); stroke-width: 2.5; }
+.mp-dragging, .mp-dragging .mp-grab { cursor: grabbing; }
+.mp-load { stroke: var(--c-load); stroke-width: 2; stroke-linecap: round; }
+.mp-loadhead { fill: var(--c-load); }
+.mp-loadtxt { fill: var(--c-load); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
+.sm-ln.mp-l-load { border-top: 2px solid var(--c-load); }
+.mp-clash { fill: none; stroke: var(--c-bad); stroke-width: 2; stroke-dasharray: 5 3; }
+.mp-clashdot { fill: var(--c-bad); }
+.sm-ln.mp-l-clash { border-top: 2px dashed var(--c-bad); }
+.mp-travel { stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; }
+.mp-travelrun { fill: var(--bs-body-bg); stroke: var(--brand); stroke-width: 2; }
+.sm-ln.mp-l-travel { border-top: 3px solid var(--brand); }
+.mp-layout text { pointer-events: none; }
+/* molar mass: share of each element */
+.mm-barM { fill: var(--brand); fill-opacity: 0.75; } .mm-barA { fill: var(--c-load); fill-opacity: 0.6; }
+.mm-axis { stroke: var(--bs-secondary-color); stroke-width: 1; }
+/* hardness: the charts set the reading */
+.hd-pick { cursor: crosshair; touch-action: pan-y; border-radius: 0.25rem; }
+.hd-pick:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.hd-hline { stroke: var(--bs-secondary-color); stroke-width: 1; stroke-dasharray: 3 3; pointer-events: none; }
+.hd-hover text { pointer-events: none; }
+/* belt length: rulers with each wheel's x and y, and the lines to them from the wheel pointed at */
+.mp-ruler { stroke: var(--bs-secondary-color); stroke-width: 0.8; fill: none; }
+.mp-rtxt { font-size: 11px; fill: var(--bs-secondary-color); font-variant-numeric: tabular-nums; }
+.mp-rtxt.mp-r0 { font-weight: 600; }
+.mp-rtxt.mp-rhl { fill: var(--brand); font-weight: 700; }
+.mp-proj path { fill: none; stroke: var(--brand); stroke-width: 1; stroke-dasharray: 4 3; pointer-events: none; }
+/* buttons side by side in a form's right-hand column: together they fill it, each the same width */
+.calc-btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; }
+.calc-btns > .btn { width: 100%; }
+.calc-btns.calc-btns-col { grid-auto-flow: row; }
+
+/* the key drawn under a drawing that has none of its own, by site.js from the parts and lines in the drawing */
+.sm-sw.ax-part { background: var(--c-steel); border-color: var(--c-steel-edge); }
+.sm-sw.ax-part2 { background: var(--c-steel-2); border-color: var(--c-steel-edge); }
+.sm-sw.ax-part-b { background: var(--shb-lo); border-color: var(--c-steel-edge); }
+.sm-sw.ax-key { background: var(--c-weld); opacity: 0.85; border-color: var(--c-steel-edge); }
+.sm-sw.ax-liquid { background: color-mix(in srgb, var(--c-water) 40%, transparent); border-color: var(--c-water); }
+.sm-sw.ax-lining { background: var(--c-lining); opacity: 0.85; }
+.sm-sw.ax-oil { background: color-mix(in srgb, var(--c-oil) 55%, transparent); border-color: var(--c-steel-edge); }
+.sm-sw.ax-press { background: color-mix(in srgb, var(--c-load) 20%, transparent); border-color: var(--c-load); }
+.sm-ln.ax-load { border-top: 2px solid var(--c-load); }
+.sm-ln.ax-defl { border-top: 2px dashed var(--c-defl); }
+.sm-ln.ax-hidden { border-top: 2px dashed var(--c-steel-edge); }
+/* results kept from the last valid values while a box of the form is marked invalid */
+body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale #calcForm ~ section:not(#how):not(#sources):not(#share):not(#related):not(#all-formulas), body.calc-stale #calcForm ~ div[data-method] > section { opacity: 0.35; filter: grayscale(1); transition: opacity 0.15s; }
+.calc-stale-note { margin: 0 0 0.75rem; padding: 0.375rem 0.75rem; border-left: 3px solid var(--bs-warning); background: var(--bs-warning-bg-subtle); color: var(--bs-warning-text-emphasis); font-size: 0.875rem; }
+
+/* Equations Used: equations set in a maths face, fractions and roots drawn with borders */
+.eq { font-family: "Cambria Math", Cambria, "STIX Two Math", "STIX Two Text", "Latin Modern Math", "Times New Roman", serif; font-size: 1.1em; }
+.eq var { font-style: italic; }
+.eq sub, .eq sup { font-size: 0.7em; }
+.eq-fn, .eq-tx { font-style: normal; }
+.eq-tx { padding: 0 0.25em; }
+.eq-fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 0.1em; font-size: 0.92em; line-height: 1.25; white-space: nowrap; }
+.eq-fr > span { padding: 0 0.15em; }
+.eq-fr > span:first-child { border-bottom: 1px solid currentColor; padding-bottom: 0.08em; }
+.eq-fr > span:last-child { padding-top: 0.1em; }
+.eq-svg { position: absolute; top: 0; bottom: 0; height: 100%; fill: none; stroke: currentColor; overflow: visible; }
+.eq-svg path { stroke-width: 1.1px; vector-effect: non-scaling-stroke; }
+.eq-grp { position: relative; display: inline-block; padding: 0 0.45em; line-height: 1.2; white-space: nowrap; }
+.eq-grp > .eq-l { left: 0.04em; width: 0.36em; }
+.eq-grp > .eq-r { right: 0.04em; width: 0.36em; }
+.eq-rt { position: relative; display: inline-block; padding-left: 0.6em; line-height: 1.2; white-space: nowrap; }
+.eq-rt > .eq-svg { left: 0; width: 0.6em; }
+.eq-rt.eq-cube { padding-left: 0.8em; }
+.eq-rt.eq-cube > .eq-svg { left: 0.2em; }
+.eq-ix { position: absolute; left: 0.02em; top: 0.12em; font-size: 0.55em; line-height: 1; }
+.eq-ro { display: block; border-top: 1.1px solid currentColor; padding: 0.14em 0.12em 0; }
+.eq sup.eq-hi { top: -1.2em; }
+.eq-one { display: inline-block; margin-right: 2em; }
+@media (max-width: 767.98px) {   /* an equation too wide for a phone scrolls sideways on its own, not the page */
+    .eq-list dd > .eq { display: block; overflow-x: auto; overflow-y: hidden; padding: 0.45em 0 0.15em; }
+}
+.eq-one:last-child { margin-right: 0; }
+.eq sup, .eq sub, .eq-nw { white-space: nowrap; }
+.eq-list { margin: 0.5rem 0 0; border-bottom: 1px solid var(--bs-border-color-translucent); }
+.eq-list dt { font-weight: 400; padding-top: 0.6rem; border-top: 1px solid var(--bs-border-color-translucent); }
+.eq-list dd { margin: 0; padding: 0.3rem 0 0.6rem; }
+.eq-note { display: block; font-size: 0.875em; color: var(--bs-secondary-color); margin-top: 0.25rem; }
+.eq-note .eq, .eq-say .eq, .eq-list dt .eq, .eq-table .eq, .eq-sym td .eq { font-size: 1.05em; }
+@media (min-width: 768px) {
+    .eq-list { display: grid; grid-template-columns: minmax(11rem, 2fr) 5fr; column-gap: 1.5rem; }
+    .eq-list dd { padding-top: 0.6rem; border-top: 1px solid var(--bs-border-color-translucent); }
+}
+.eq-ss { display: inline-flex; flex-direction: column; vertical-align: 0.4em; font-size: 0.7em; line-height: 0.85; }
+.eq .eq-ss > sup, .eq .eq-ss > sub { position: static; font-size: 1em; line-height: 0.85; vertical-align: baseline; }
+.eq-sym th[scope="row"] { font-weight: 400; white-space: nowrap; }
+.eq-sym td:nth-child(2) { white-space: normal; min-width: 12rem; }
+.eq-table th[scope="row"] { white-space: normal; min-width: 11rem; }
+.eq-where { margin: 0.5rem 0 0; border-left: 2px solid var(--bs-border-color); font-size: 0.875em; color: var(--bs-secondary-color); }
+.eq-where th, .eq-where td { padding: 0.08rem 0 0.08rem 0.75rem; vertical-align: baseline; font-weight: 400; }
+.eq-where th { white-space: nowrap; color: var(--bs-body-color); }
+.eq-where td:last-child { white-space: nowrap; padding-left: 1rem; }
+.eq-where th .eq { font-size: 1.15em; }
+
+/* Folded sections at the foot of a page: each opens and closes on its own, and only those the reader has open print */
+.sm-acc { --bs-accordion-bg: transparent; --bs-accordion-color: var(--bs-body-color); --bs-accordion-border-color: var(--bs-border-color); --bs-accordion-btn-padding-x: 0; --bs-accordion-btn-padding-y: 1.1rem; --bs-accordion-btn-bg: transparent; --bs-accordion-active-bg: transparent; --bs-accordion-active-color: var(--bs-body-color); --bs-accordion-body-padding-x: 0; --bs-accordion-body-padding-y: 0; border-top: 1px solid var(--bs-border-color); }
+.sm-acc .accordion-button { font-size: calc(1.325rem + 0.9vw); font-weight: 500; line-height: 1.2; }
+@media (min-width: 1200px) { .sm-acc .accordion-button { font-size: 2rem; } }
+.sm-acc .accordion-button:focus-visible { outline: 2px solid var(--bs-primary); outline-offset: 2px; }
+.sm-acc .accordion-button:focus { box-shadow: none; }
+.sm-acc .accordion-body { padding-bottom: 1.5rem; }
+.sm-acc.accordion-flush > .accordion-item:last-child { border-bottom: 1px solid var(--bs-border-color); }
+@media print {
+    .sm-acc .accordion-item:not(.is-open), .sm-acc:not(:has(.is-open)) { display: none !important; }
+    .sm-acc { border-top: 0; margin-top: 0 !important; break-before: page; }
+    .sm-acc .accordion-item { break-inside: auto; }
+    .sm-acc .accordion-collapse.is-open, .sm-acc .accordion-item.is-open > .accordion-collapse { display: block !important; height: auto !important; }
+    .sm-acc .accordion-button::after { display: none; }
+}
