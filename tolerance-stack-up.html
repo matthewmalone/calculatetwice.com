@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -131,7 +131,7 @@
         <div class="table-responsive"><table class="table table-sm calc-table mb-0 sk-ptable" id="partTable"></table></div>
         <p class="small text-body-secondary mt-2 mb-0" id="partNote">An increasing dimension makes the closed size larger as it grows. A decreasing one makes it smaller. Deviations are from the nominal size: the upper one above the lower. Tick Fixed for a dimension the design must not change, such as a bought part.</p>
         <div class="calc-row">
-            <label for="stdRow">Set a standard tolerance<span class="calc-hint" id="stdRowHint">ISO 286 grade for the nominal size</span></label>
+            <label for="stdRow">Set a standard tolerance<span class="calc-hint" id="stdRowHint">ISO 286 grade for the nominal size, up to 3150 mm</span></label>
             <div class="sk-std"><select class="form-select" id="stdRow" aria-label="Dimension"></select><select class="form-select" id="stdG" aria-label="Tolerance grade"></select><select class="form-select" id="stdP" aria-label="Placing"><option value="s">± half each way</option><option value="p">+ above the nominal</option><option value="m">− below the nominal</option></select><button type="button" class="btn btn-outline-secondary" id="stdBtn">Set</button></div>
         </div>
     </section>
@@ -288,16 +288,16 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="fits-engine.js?v=f1a02a9456"></script>
-<script src="tol-data.js?v=f1a02a9456"></script>
-<script src="tol-engine.js?v=f1a02a9456"></script>
-<script src="stack-engine.js?v=f1a02a9456"></script>
-<script src="stack-ui.js?v=f1a02a9456"></script>
-<script src="stack-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="fits-engine.js?v=0f0977ae82"></script>
+<script src="tol-data.js?v=0f0977ae82"></script>
+<script src="tol-engine.js?v=0f0977ae82"></script>
+<script src="stack-engine.js?v=0f0977ae82"></script>
+<script src="stack-ui.js?v=0f0977ae82"></script>
+<script src="stack-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Tolerance Stack-Up. The analysis and design are in stack-engine.js, the table of dimensions in stack-ui.js, the drawings in stack-draw.js. */
@@ -344,6 +344,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     $('stdBtn').addEventListener('click', function () {
         var i = +$('stdRow').value, r = S.rows[i], T = K.itTol(r.n, +$('stdG').value), p = $('stdP').value;
+        if (r && r.n > K.IT_MAX) { C.toast('The ISO 286 grades end at ' + SU.lenS(K.IT_MAX) + NB + u() + '. Give dimension ' + LET[i] + ' its own deviations'); return; }
         if (!r || !fin(T)) { return; }
         if (p === 's') { r.up = T / 2; r.lo = -T / 2; } else if (p === 'p') { r.up = T; r.lo = 0; } else { r.up = 0; r.lo = -T; }
         build(); changed(); C.toast('Dimension ' + LET[i] + ' set to IT' + $('stdG').value + ', ' + SU.devS(r.up) + ' / ' + SU.devS(r.lo) + NB + u());
@@ -403,6 +404,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!lim) { $('desNote').textContent = 'The lower limit must be below the upper limit.'; return; }
         var o = { LL: S.LL, UL: S.UL, mode: S.mode, tol: S.tol, step: step(), cstep: C.units === 'imp' ? 0.00254 : 0.001, itMin: S.itMin, z: Y[S.yr][2] }, r = K.design(P, o);
         if (r.err === 'nofree') { $('desNote').textContent = 'Every dimension is fixed, so there is nothing to change. Clear Fixed on the dimensions the design may change.'; $('desTable').hidden = true; $('desBtns').hidden = true; return; }
+        if (r.err === 'over') { $('desNote').textContent = 'The ISO 286 grades end at ' + SU.lenS(K.IT_MAX) + NB + u() + ', so no grade fits ' + r.over.map(function (j) { return LET[j] + ', ' + SU.lenS(P[j].n) + NB + u(); }).join(', or ') + '. Give it its own deviations and set it to Fixed, or choose tolerances worked out and rounded with no smallest grade.'; $('desTable').hidden = true; $('desBtns').hidden = true; return; }
         X = r;
         function msg(m, name) {
             var x = r[m], f = x.flags;

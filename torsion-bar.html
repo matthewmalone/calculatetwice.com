@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -339,10 +339,10 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="springs.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="springs.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* The spring pages: compression, conical, disc, extension, torsion and spiral springs, torsion bars, leaf and laminated leaf
@@ -674,6 +674,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (KIND === 'disc-spring') {
             add('Stress at the maximum load', q('stress', o.sig8), 'Safety factor ' + sfTxt(o.safetyS) + ' against ' + q('stress', o.sPA) + '. At least ' + num(o.safeRec, 2), o.safetyS >= o.safeRec - 1e-9);
             add('Deflection at the maximum load', num(o.x8 * 100, 0) + ' % of the flat position', 'At most ' + num(o.xp * 100, 0) + ' %', !o.overPerm);
+            if (o.snaps) { add('Load below the peak, where the discs snap through', q('force', S.F8), 'At most ' + q('force', o.Fpeak) + ', at ' + num(o.xPeak * 100, 1) + ' % of flat', !o.overPeak); }
             if (Math.abs(o.Hr - S.H) > 0.02 * S.H) { add('Working stroke', q('len', o.Hr), 'Between the two loads. You asked ' + q('len', S.H), false, true); }
         } else {
             var lim = CFG.stress === 1 ? cm.tAmax : cm.sAmax, allow = CFG.stress === 1 ? cm.tA : cm.sA;
@@ -832,6 +833,7 @@ document.addEventListener('DOMContentLoaded', function () {
             solidRows(o).forEach(function (x) { R.push(x); });
             R.push(['Wire length', q('len', o.l), ''], ['Weight', q('mass', o.mass), ''], ['Energy at F8', q('energy', o.W8), '']);
         } else if (KIND === 'disc-spring') {
+            if (o.snaps) { R.push(['Peak load of the stack', q('force', o.Fpeak), 'h0 ÷ t is over √2, so past ' + num(o.xPeak * 100, 1) + ' % of flat the load falls and the discs snap through. A load over the peak needs a check of the stability of the stack']); }
             R.push(['Load to flatten the stack, Fs', q('force', o.Fflat), 'Deflection ' + q('len', o.smax)], ['Ratios', 'De ÷ Di ' + num(o.delta, 3) + ', h0 ÷ t ' + num(o.r, 3), 'Cone height h0 ' + q('len', o.h0)],
                 ['Constants K1, K2, K3', num(o.K1, 4) + ', ' + num(o.K2, 4) + ', ' + num(o.K3, 4), 'Almen–László'], ['Recalculated loads for the stroke', q('force', o.R.F1, true) + ' / ' + q('force', o.R.F8), 'Stroke between the loads ' + q('len', o.Hr)],
                 ['Maximum load allowed, F8max', q('force', o.F8max), 'At the allowed deflection or stress'], ['Tensile stress at F1 and F8', q('stress', o.sigT1, true) + ' / ' + q('stress', o.sigT8), 'At point ' + o.sigTpoint + ', for the fatigue check'],

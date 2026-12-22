@@ -74,8 +74,8 @@
             var aS = grooveAngle(T, ds), f0 = 0.35 + 0.012 * v, f = f0 / (Math.sin(aS * PI / 360) + f0 * Math.cos(aS * PI / 360)), m = Math.exp(f * bs * PI / 180);
             var P0 = basicPower(T, ds, nFast, ratio), c1a = 1.25 * (1 - Math.pow(0.2, b1 / 180)), c1b = 1.25 * (1 - Math.pow(0.2, b2 / 180));
             var c3 = T.lcoef ? lin(L, T.lcoef.x, T.lcoef.y) : 1;
-            var PR1 = Math.max(P0 * c1a * c3 / c2, 0.01), PR2 = Math.max(P0 * c1b * c3 / c2, 0.01);
-            var P2 = inp.P * eff / 100, k1 = inp.P / PR1, k2 = P2 / PR2, k = inp.k > 0 ? Math.round(inp.k) : Math.max(1, Math.ceil(Math.max(k1, k2) - 1e-9));
+            var PR1 = P0 * c1a * c3 / c2, PR2 = P0 * c1b * c3 / c2, rated = P0 > 0 && PR1 > 0 && PR2 > 0 && isFinite(PR1 + PR2);     /* outside its range the rating falls to nothing: no number of belts carries the load */
+            var P2 = inp.P * eff / 100, k1 = rated ? inp.P / PR1 : NaN, k2 = rated ? P2 / PR2 : NaN, k = inp.k > 0 ? Math.round(inp.k) : rated ? Math.max(1, Math.ceil(Math.max(k1, k2) - 1e-9)) : 1;
             var Fu = inp.P * 1000 / v, Fc = q * v * v * k, Fo = (m + 1) / 2 / (m - 1) * cs * Fu + Fc, Fi = Fu / 2 / Fo;
             var slipAuto = lin(Fi, D.slip.x, D.slip.s), effAuto = lin(Fi, D.slip.x, D.slip.eff);
             var slipNew = inp.slip !== null && inp.slip !== undefined ? inp.slip : slipAuto;
@@ -88,7 +88,7 @@
         if (inp.d2set > 0) { iReq = inp.n1 / n2; R.d2set = true; }
         R.iReq = iReq; R.i = inp.n1 / n2; R.n2 = n2; R.d1 = d1; R.d2 = d2; R.L = L; R.C = C; R.b1 = b1; R.b2 = b2; R.bs = bs; R.small = small; R.ds = ds; R.nFast = nFast; R.ratio = ratio;
         R.v = v; R.fs = 2 * v * 1000 / L; R.f0 = f0; R.f = f; R.m = m; R.aS = aS;
-        R.P0 = P0; R.c1 = [c1a, c1b]; R.c2 = c2; R.c3 = c3; R.cs = cs; R.PR = [PR1, PR2]; R.P2 = P2; R.kExact = [k1, k2]; R.k = k;
+        R.P0 = P0; R.rated = rated; R.beyond = T.power.kind === 'table' && (ds < T.power.d[0] - 1e-6 || ds > T.power.d[T.power.d.length - 1] + 1e-6 || nFast < T.power.n[0] || nFast > T.power.n[T.power.n.length - 1]); R.c1 = [c1a, c1b]; R.c2 = c2; R.c3 = c3; R.cs = cs; R.PR = [PR1, PR2]; R.P2 = P2; R.kExact = [k1, k2]; R.k = k;
         R.T1 = inp.P * 9550 / inp.n1; R.T2 = P2 * 9550 / n2;
         R.Fu = Fu; R.Fc = Fc; R.Fo = Fo; R.Frs = 2 * Fo * Kb; R.F1 = F1; R.F2 = F2; R.Fr = Math.sqrt(F1 * F1 + F2 * F2 - 2 * F1 * F2 * Math.cos(bs * PI / 180));
         R.x = T.cx * L / Kb; R.y = (T.cy * L + PI * (T.belt.h || 0) * bs / 360) / Kb;
@@ -106,7 +106,8 @@
         chk('dmin', 'Small pulley diameter', ds >= T.dmin * 0.999, ds, T.dmin);
         chk('speed', 'Belt speed', v <= T.vmax, v, T.vmax);
         chk('flex', 'Belt flexing', R.fs <= T.fmax, R.fs, T.fmax);
-        chk('belts', 'Number of belts', k <= 10 && (!(inp.k > 0) || k >= Math.max(k1, k2) - 1e-9), k, inp.k > 0 ? Math.max(k1, k2) : 10);
+        chk('rating', 'Power rating of a belt', rated, P0, 0);
+        chk('belts', 'Number of belts', rated && k <= 10 && (!(inp.k > 0) || k >= Math.max(k1, k2) - 1e-9), k, inp.k > 0 ? Math.max(k1, k2) : 10);
         chk('ratio', 'Speed ratio', R.i >= 0.1 && R.i <= 10, R.i, 10);
         R.fails = R.checks.filter(function (c) { return !c.ok; });
         R.ok = R.fails.length === 0 && isFinite(R.mass);

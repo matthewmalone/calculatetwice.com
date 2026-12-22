@@ -49,21 +49,29 @@
         for (var k = 0; k < 80; k++) { var mid = (lo + hi) / 2; if (need(mid) < o.P) { lo = mid; } else { hi = mid; } }
         return (lo + hi) / 2;
     }
-    /* from rest at full power: the force at the wheels is the power ÷ speed, the grip caps the acceleration at amax */
-    function accel(o, vt, tmax) {
-        var v = 0, t = 0, pts = [[0, 0]], tHit = NaN, t98 = NaN, vm = vmax(o), end = tmax || 600, n = 0, dt = Math.max(0.001, Math.min(0.05, (isFinite(vm) && vm > 0 ? Math.min(vt, vm) : vt) / Math.max(o.amax, 0.01) / 800));
-        while (t < end && n < 200000) {
-            var Fe = v > 1e-9 ? o.P * o.etaG / v : Infinity, a = Math.min((Fe - forces(o, v).F) / o.m, o.amax);
-            if (!(a > 0)) { break; }
-            var v1 = v + a * dt;
-            if (isNaN(tHit) && v1 >= vt) { tHit = t + (vt - v) / a; }
-            v = v1; t += dt; n++;
-            if (n % 20 === 0) { pts.push([t, v]); }
-            if (isNaN(t98) && isFinite(vm) && v >= 0.98 * vm) { t98 = t; }
-            if (!isNaN(tHit) && t > Math.max(tHit * 1.25, tHit + 2) && (!(vm > 0) || !isFinite(vm) || v > 0.95 * vm || t > tHit * 6)) { break; }
-            if (isNaN(tHit) && !isNaN(t98) && t > t98 * 1.5) { break; }
+    /* from rest at full power: the force at the wheels is the power ÷ speed, the grip caps the acceleration at amax. The time is the
+       integral of dv ÷ a, by Simpson's rule. Any speed below the top speed vm is reached, however slowly at the end: the steps run in
+       u = −ln(1 − v ÷ vm), in which that end is as smooth as the start. t is NaN from the top speed on */
+    function accel(o, vt) {
+        var vm = vmax(o), lim = isFinite(vm), hit = vm > 0 && vt < vm, pts = [[0, 0]], t = 0, tHit = NaN;
+        if (!(vm > 0) || !(o.amax > 0)) { return { t: NaN, pts: pts, vmax: vm }; }
+        function V(u) { return lim ? vm * -Math.expm1(-u) : u; }
+        function U(v) { return lim ? -Math.log1p(-v / vm) : v; }
+        function f(u) { var v = V(u), a = Math.min(v > 0 ? (o.P * o.etaG / v - forces(o, v).F) / o.m : Infinity, o.amax); return (lim ? vm * Math.exp(-u) : 1) / a; }
+        function run(u0, u1, n, stop) {
+            var h = (u1 - u0) / n, a = f(u0);
+            for (var k = 1; k <= n; k++) {
+                var u = u0 + k * h, c = f(u); t += h / 6 * (a + 4 * f(u - h / 2) + c); a = c;
+                if (k % 20 === 0) { pts.push([t, V(u)]); if (stop && stop(t, V(u))) { return; } }
+            }
         }
-        pts.push([t, v]);
+        var ut = hit ? U(vt) : U(0.98 * vm);
+        run(0, ut, 4000);
+        if (hit) {
+            /* a little further, so the curve shows how the speed levels off */
+            tHit = t; var past = Math.max(1.25 * tHit, tHit + 2);
+            run(ut, lim ? ut + 3 : 1.5 * vt, 3000, function (x, v) { return x > past && (!lim || v > 0.95 * vm || x > 6 * tHit); });
+        } else { run(ut, ut + 1.2, 800); }
         return { t: tHit, pts: pts, vmax: vm };
     }
     /* slope at which the vehicle rolls on at a steady speed with no drive: sin α + k cos α = c */

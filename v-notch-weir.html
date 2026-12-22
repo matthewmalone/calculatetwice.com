@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -277,13 +277,13 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="fluid-engine.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="fluid-draw.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="fluid-engine.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="fluid-draw.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 var PART = 'v';
 document.addEventListener('DOMContentLoaded', function () {
@@ -307,7 +307,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function sig(x, n) { if (!isFinite(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
     function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
     function len(v) { return show('m', v, 4); }
-    function flow(v) { return show('flow', v, 4); }
+    function flow(v) { return !isFinite(v) ? '–' : show('flow', v, 4); }
     var queued = false, X = null;
     function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
     function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); } showRows(); }
@@ -338,30 +338,30 @@ document.addEventListener('DOMContentLoaded', function () {
         }
         if (rect() && S.m !== 'iso') {
             checks.push({ n: 'Head ÷ crest height, h ÷ p', v: sig(r.hp, 3), l: 'At most 2.5', ok: r.valid.hp });
-            checks.push({ n: 'Discharge coefficient, Cd', v: sig(r.Cd, 3), l: '0.5 to 0.9, or the formula is past its range', ok: r.valid.Cd });
+            checks.push({ n: 'Discharge coefficient, Cd', v: r.na ? 'None' : sig(r.Cd, 3), l: '0.5 to 0.9, or the formula is past its range', ok: r.valid.Cd });
         }
         if (!rect()) { checks.push({ n: 'Angle of the V', v: sig(S.th, 3) + '°', l: '20° to 100° in ISO 1438', ok: r.valid.theta }); checks.push({ n: 'Head, h', v: len(S.h), l: 'At least ' + len(0.06), ok: r.valid.h }); }
         if (rect()) { checks.push({ n: 'Notch within the channel', v: len(S.b) + ' in ' + len(S.B), l: 'b no wider than B', ok: S.b <= S.B }); }
         checks.push({ n: 'Water behind the weir', v: len(S.h2), l: 'Below the crest for free flow', ok: S.h2 <= 0 });
         var ok = checks.every(function (c) { return c.ok; });
-        $('status').textContent = ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
+        $('status').textContent = r.na ? 'No result' : ok ? 'Passes' : 'Fails'; $('status').className = 'badge ' + (ok ? 'text-bg-success' : 'text-bg-danger');
         $('checkTable').innerHTML = '<thead><tr><th>Check</th><th>Value</th><th>Limit</th><th>Result</th></tr></thead><tbody>' + checks.map(function (x) { return '<tr><td>' + esc(x.n) + '</td><td class="calc-num">' + esc(x.v) + '</td><td class="text-body-secondary">' + esc(x.l) + '</td><td>' + (x.ok ? '<span class="sm-pass">Within</span>' : '<span class="sm-fail">Outside</span>') + '</td></tr>'; }).join('') + '</tbody>';
-        $('placeName').textContent = 'Q ' + flow(r.Qd); $('placeSub').textContent = (rect() ? 'Rectangular notch ' + len(S.b) + ' wide' + (S.b < S.B ? ' in a channel ' + len(S.B) + ' wide' : ', full width') : sig(S.th, 3) + '° V-notch') + ' · head ' + len(S.h);
-        var Fct = [['Flow, Q', flow(r.Qd), S.h2 > 0 ? 'Drowned: ' + sig(r.f * 100, 3) + ' % of the free flow ' + flow(r.Q) : 'Falling free', null],
+        $('placeName').textContent = r.na ? 'No flow result' : 'Q ' + flow(r.Qd); $('placeSub').textContent = (rect() ? 'Rectangular notch ' + len(S.b) + ' wide' + (S.b < S.B ? ' in a channel ' + len(S.B) + ' wide' : ', full width') : sig(S.th, 3) + '° V-notch') + ' · head ' + len(S.h);
+        var Fct = [['Flow, Q', flow(r.Qd), r.na ? 'The formula does not reach this head' : S.h2 > 0 ? 'Drowned: ' + sig(r.f * 100, 3) + ' % of the free flow ' + flow(r.Q) : 'Falling free', null],
             ['Discharge coefficient, Cd', sig(r.Cd, 4), rect() ? (F.WEIRM.filter(function (w) { return w[0] === S.m; })[0] || ['', ''])[1] : 'ISO 1438, Kindsvater and Shen', null],
-            ['Mass flow', show('mass', r.Qd * L.rho, 4) + '/s', 'Density ' + show('dens', L.rho, 4), null],
+            ['Mass flow', r.na ? '–' : show('mass', r.Qd * L.rho, 4) + '/s', 'Density ' + show('dens', L.rho, 4), null],
             rect() ? ['Head ÷ crest height', sig(S.h / S.p, 3), 'b ÷ B ' + sig(Math.min(1, S.b / S.B), 3), null] : ['Effective head, h + kh', len(r.he), 'kh ' + show('mmd', r.kh, 3), null]];
         $('facts').innerHTML = Fct.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('note').textContent = 'At a head of ' + len(S.h) + ' the weir passes ' + flow(r.Qd) + (ok ? '.' : '. Some sizes lie outside the range the formula was made for, so treat the flow as a guide.');
+        $('note').textContent = r.na ? 'This formula gives no discharge coefficient at a head of ' + len(S.h) + ', so the flow is not known from it. That does not mean the weir passes none. Choose another equation.' : 'At a head of ' + len(S.h) + ' the weir passes ' + flow(r.Qd) + (ok ? '.' : '. Some sizes lie outside the range the formula was made for, so treat the flow as a guide.');
         var rows = [];
         function rw(n, v, c) { rows.push([n, v, c || '']); }
         if (rect()) {
-            F.WEIRM.forEach(function (w) { var q = solve({ method: w[0] }); rw('Cd and Q by ' + w[1], sig(q.Cd, 4) + ', ' + flow(q.Q * r.f), w[0] === 'iso' ? 'Effective width ' + len(q.be) + ', head ' + len(q.he) : ''); });
+            F.WEIRM.forEach(function (w) { var q = solve({ method: w[0] }); rw('Cd and Q by ' + w[1], q.na ? '–' : sig(q.Cd, 4) + ', ' + flow(q.Q * r.f), q.na ? 'No result at this head: past the range of the formula' : w[0] === 'iso' ? 'Effective width ' + len(q.be) + ', head ' + len(q.he) : ''); });
         } else { rw('Discharge coefficient and head correction', sig(r.Cd, 4) + ', ' + show('mmd', r.kh, 3), 'By the angle of the V'); rw('Free flow, Q', flow(r.Q), ''); }
         if (S.h2 > 0) { rw('Drowning ratio, Villemonte', sig(r.f, 4), 'h2 ÷ h = ' + sig(S.h2 / S.h, 3)); }
-        rw('Flow in other units', imp() ? sig(r.Qd * 35.3147, 4) + ' ft³/s' : sig(r.Qd * 3600, 4) + ' m³/h', '');
+        rw('Flow in other units', r.na ? '–' : imp() ? sig(r.Qd * 35.3147, 4) + ' ft³/s' : sig(r.Qd * 3600, 4) + ' m³/h', '');
         $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
-        $('barPlace').textContent = rect() ? 'Rectangular weir' : 'V-notch weir'; $('barValue').textContent = 'Q ' + flow(r.Qd) + ' · Cd ' + sig(r.Cd, 4) + ' · h ' + len(S.h);
+        $('barPlace').textContent = rect() ? 'Rectangular weir' : 'V-notch weir'; $('barValue').textContent = r.na ? 'No result from this equation' : 'Q ' + flow(r.Qd) + ' · Cd ' + sig(r.Cd, 4) + ' · h ' + len(S.h);
         $('calcBar').hidden = false;
         figures();
     }
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var methods = rect() ? F.WEIRM : [['v', 'V-notch, ISO 1438']];
         methods.forEach(function (w, i) {
             var pts = [];
-            for (k = 1; k <= 50; k++) { var h = hmax * k / 50, q = solve(rect() ? { h: h, method: w[0] } : { h: h }); pts.push([C.fromSI('m', h), C.fromSI('flow', q.Q * F.drowned(h, S.h2, rect() ? 1.5 : 2.5))]); }
+            for (k = 1; k <= 50; k++) { var h = hmax * k / 50, q = solve(rect() ? { h: h, method: w[0] } : { h: h }); if (!q.na) { pts.push([C.fromSI('m', h), C.fromSI('flow', q.Q * F.drowned(h, S.h2, rect() ? 1.5 : 2.5))]); } }
             series.push({ pts: pts, cls: CLS[i] }); items.push([LN[i], w[1].replace(', Kindsvater and Carter', '')]);
         });
         $('qFig').innerHTML = CH.chart({ W: Math.min(Wf, 520), H: 270, series: series, name: 'Flow against the head', unit: C.unit('flow'), xName: 'Head over the crest (' + C.unit('m') + ')', xmin: 0, xmax: C.fromSI('m', hmax),

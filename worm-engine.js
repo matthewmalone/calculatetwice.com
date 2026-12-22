@@ -86,9 +86,12 @@
         o.eta = I.drive === 'wheel' ? (P2 - o.PV) / P2 : P2 / (P2 + o.PV);
         o.P1 = I.drive === 'wheel' ? P2 * o.eta : P2 / o.eta;                                      /* W at the worm */
         o.T1 = o.P1 * 30 / (PI * I.n1);
-        /* forces with the application factor */
+        /* the power through the teeth: the wheel's power and the mesh losses only. The no-load, bearing and seal losses load the
+           worm shaft, not the teeth */
+        o.P1z = I.drive === 'wheel' ? P2 * o.etaZ : P2 / o.etaZ; o.T1z = o.P1z * 30 / (PI * I.n1);
+        /* forces with the application factor. Ft1 = Ft2 tan(γ ± ρ) */
         var KA = I.KA || 1;
-        o.T2A = o.T2 * KA; o.Ft2 = 2000 * o.T2A / o.dm2; o.Ft1 = 2000 * o.T1 * KA / d1;
+        o.T2A = o.T2 * KA; o.Ft2 = 2000 * o.T2A / o.dm2; o.Ft1 = 2000 * o.T1z * KA / d1;
         o.Fr = I.drive === 'wheel' ? o.Ft2 * Math.tan(o.an) / Math.cos(g - o.rho) : o.Ft1 * Math.tan(o.an) / Math.sin(g + o.rho);
         o.Fn = o.Fr / Math.sin(o.an);
         /* oil sump temperature, simplified method, oil bath */

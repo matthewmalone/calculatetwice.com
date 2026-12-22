@@ -421,9 +421,12 @@
             else { sN = L.Fz / g.Aw + L.Fy * L.e / g.Zw1; tPar = L.Fy / g.Aw; }
             tPerp = L.T * NM / g.ZwT;
         }
-        var a1 = m === 2 ? o.butTen : 1, a2 = m === 2 ? o.butShear : 1, k = m === 3 ? o.butK : (sN > 0 ? 3 : 1);
+        var a1 = m === 2 ? o.butTen : 1, a2 = m === 2 ? o.butShear : 1;
+        /* the same yield criterion whatever the mix of stresses, so shear on its own counts √3 times against the yield strength.
+           Only the allowed stress method can count it once, for an allowed stress given in shear */
+        var k = m === 3 ? o.butK : 3, shear = tPar > 0 || tPerp > 0;
         var value = sqrt(pow(sN / a1, 2) + k * (pow(tPerp / a2, 2) + pow(tPar / a2, 2)));
-        return { stresses: [out(stressKind(m, sN > 0, tPar > 0 || tPerp > 0), value)], worst: value, geom: g, comp: { sN: sN, tPar: tPar, tPerp: tPerp } };
+        return { stresses: [out(stressKind(m, sN > 0 || shear, shear), value)], worst: value, geom: g, comp: { sN: sN, tPar: tPar, tPerp: tPerp } };
     }
 
     /* ── Plug and slot welds in a lap joint: shear over the bottom of the holes and round their sides ── */

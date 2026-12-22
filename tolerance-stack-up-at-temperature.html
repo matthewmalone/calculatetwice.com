@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -171,7 +171,7 @@
                 <div class="accordion-body">
         <ul class="mb-0">
             <li>Every size and tolerance is taken as made and measured at 20 °C. At the working temperature T each limit of each dimension becomes L × (1 + α (T − 20 °C)), with α the mean coefficient of expansion of its material from 20 °C to T.</li>
-            <li>For the listed metals, α at T comes from the coefficient of the group between 20 and 100 °C and how it changes with temperature, the same model as the thermal expansion page. It is an estimate for the group, so use the value of the actual material where it matters.</li>
+            <li>For the listed metals, α at T comes from the coefficient of the group between 20 and 100 °C and how it changes with temperature, the same model as the thermal expansion page. It is an estimate for the group, so use the value of the actual material where it matters. Outside the temperatures its model was built on the result is marked as an estimate. Above the start of melting of any of the materials, or outside −200 to 1000 °C, there is no result.</li>
             <li>The closed size at T is then found from the grown dimensions by the worst case and by the root sum of squares, as at 20 °C. Its wanted limits grow with the material between its faces, so a gap measured in an aluminium housing is judged against limits that grow like aluminium.</li>
             <li>Parts of one metal in a closed loop grow in proportion, and the closed size grows by the same proportion. Parts of different metals, a steel shaft in an aluminium housing, change the closed size far more.</li>
             <li>The parts are taken at one uniform temperature. In a machine that warms up, a shaft is often hotter than its housing, which this does not cover.</li>
@@ -259,15 +259,15 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="thermal-data.js?v=f1a02a9456"></script>
-<script src="thermal-engine.js?v=f1a02a9456"></script>
-<script src="stack-engine.js?v=f1a02a9456"></script>
-<script src="stack-ui.js?v=f1a02a9456"></script>
-<script src="stack-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="thermal-data.js?v=0f0977ae82"></script>
+<script src="thermal-engine.js?v=0f0977ae82"></script>
+<script src="stack-engine.js?v=0f0977ae82"></script>
+<script src="stack-ui.js?v=0f0977ae82"></script>
+<script src="stack-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Tolerance Stack-Up at Temperature. The analysis is in stack-engine.js (with the expansion model of thermal-engine.js), the table in stack-ui.js. */
@@ -304,6 +304,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function al(a) { return num(C.fromSI('expan', a), C.units === 'imp' ? 2 : 1) + NB + C.unit('expan'); }
     /* α of a row at the working temperature */
     function alpha(m, own) { return m < 0 ? own : K.alphaAt(MAT[m][2], MAT[m][1], S.T); }
+    /* how far each row, and the material between the faces (index -1), can be trusted at the working temperature */
+    function stateOf(m) { return m < 0 ? '' : window.THERMAL.state(MAT[m][2], [20, S.T], false); }
     function parts() { return S.rows.map(function (r) { return { n: r.n, d: r.d, up: r.up, lo: r.lo, k: 1, a: alpha(r.m, r.a) }; }); }
     function chainText() { return 'Z = ' + S.rows.map(function (r, i) { return (i === 0 ? (r.d < 0 ? '−' : '') : (r.d < 0 ? ' − ' : ' + ')) + LET[i]; }).join(''); }
     function build() {
@@ -332,37 +334,45 @@ document.addEventListener('DOMContentLoaded', function () {
     function sgn(mm) { return (mm >= 0 ? '+' : '−') + L(Math.abs(mm)); }
     function render() {
         $('zaRow').hidden = S.zm >= 0; $('inZa').disabled = S.zm >= 0;
+        var ST = S.rows.map(function (r) { return stateOf(r.m); }), sz = stateOf(S.zm), all = ST.concat([sz]);
+        function no(s) { return s === 'melt' || s === 'model'; }
+        var bad = all.some(no), est = all.some(function (s) { return s === 'est'; }), seen = {};
+        /* the materials concerned, each named once */
+        function names(test) { seen = {}; return S.rows.map(function (r) { return r.m; }).concat([S.zm]).filter(function (m, i) { if (!test(all[i]) || seen[m]) { return false; } seen[m] = 1; return true; }); }
         var P = parts(), a0 = K.analyse(P), w = K.atTemp(P, S.T), a1 = w.a, zl = Y[S.yl][2], az = S.zm >= 0 ? alpha(S.zm, 0) : S.za, fz = 1 + (S.T - 20) * az * 1e-6;
+        if (bad) { w = { parts: P.map(function (p) { return { n: NaN, d: p.d, up: NaN, lo: NaN, k: 1 }; }), a: K.analyse(P.map(function (p) { return { n: NaN, d: p.d, up: NaN, lo: NaN, k: 1 }; })) }; a1 = w.a; fz = NaN; }
         var LL1 = S.LL * fz, UL1 = S.UL * fz, lim = S.UL > S.LL, y0 = K.yieldOf(S.LL, S.UL, a0.mean, a0.s), y1 = K.yieldOf(LL1, UL1, a1.mean, a1.s);
         var in0 = lim && a0.min >= S.LL - 1e-9 && a0.max <= S.UL + 1e-9, in1 = lim && a1.min >= LL1 - 1e-9 && a1.max <= UL1 + 1e-9, st1 = lim && a1.mean - zl * a1.s >= LL1 - 1e-9 && a1.mean + zl * a1.s <= UL1 + 1e-9;
-        $('status').className = 'badge ' + (!lim ? 'text-bg-warning' : in1 ? 'text-bg-success' : st1 ? 'text-bg-primary' : 'text-bg-danger');
-        $('status').textContent = !lim ? 'Check the limits' : in1 ? 'Passes at ' + tmp(S.T) : st1 ? 'Passes statistically at ' + tmp(S.T) : 'Fails at ' + tmp(S.T);
-        $('placeName').textContent = 'Z at ' + tmp(S.T) + ': ' + L(a1.min) + ' to ' + L(a1.max) + NB + u();
+        $('status').className = 'badge ' + (bad ? 'text-bg-danger' : !lim ? 'text-bg-warning' : est && (in1 || st1) ? 'text-bg-warning' : in1 ? 'text-bg-success' : st1 ? 'text-bg-primary' : 'text-bg-danger');
+        $('status').textContent = bad ? 'No result at ' + tmp(S.T) : !lim ? 'Check the limits' : (est ? 'Estimated: ' : '') + (in1 ? (est ? 'passes at ' : 'Passes at ') + tmp(S.T) : st1 ? (est ? 'passes statistically at ' : 'Passes statistically at ') + tmp(S.T) : (est ? 'fails at ' : 'Fails at ') + tmp(S.T));
+        $('placeName').textContent = bad ? 'No solid stack at ' + tmp(S.T) : 'Z at ' + tmp(S.T) + ': ' + L(a1.min) + ' to ' + L(a1.max) + NB + u();
         $('placeSub').textContent = chainText();
         var F = [['Worst case at 20 °C', L(a0.min) + ' to ' + L(a0.max) + NB + u(), 'Mean ' + L(a0.mean)],
-            ['Worst case at ' + tmp(S.T), L(a1.min) + ' to ' + L(a1.max) + NB + u(), 'Mean moves ' + sgn(a1.mean - a0.mean)],
-            ['Yield at ' + tmp(S.T), lim ? pct(y1.y) + ' %' : '–', lim ? ppm(y1.ppm) + ' rejects per million. At 20 °C ' + pct(y0.y) + ' %' : ''],
-            ['Wanted at ' + tmp(S.T), L(LL1) + ' to ' + L(UL1) + NB + u(), 'At 20 °C ' + L(S.LL) + ' to ' + L(S.UL)]];
+            ['Worst case at ' + tmp(S.T), bad ? '–' : L(a1.min) + ' to ' + L(a1.max) + NB + u(), bad ? 'No result' : 'Mean moves ' + sgn(a1.mean - a0.mean)],
+            ['Yield at ' + tmp(S.T), lim && !bad ? pct(y1.y) + ' %' : '–', !lim ? '' : (bad ? '' : ppm(y1.ppm) + ' rejects per million. ') + 'At 20 °C ' + pct(y0.y) + ' %'],
+            ['Wanted at ' + tmp(S.T), bad ? '–' : L(LL1) + ' to ' + L(UL1) + NB + u(), 'At 20 °C ' + L(S.LL) + ' to ' + L(S.UL)]];
         $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
         var dm = (a1.mean - a0.mean) - ((LL1 + UL1) / 2 - (S.LL + S.UL) / 2);
-        $('note').textContent = !lim ? 'The lower limit must be below the upper limit.' : 'From 20 °C to ' + tmp(S.T) + ' the mean of the closed size moves ' + sgn(a1.mean - a0.mean) + NB + u() + ', and ' + sgn(dm) + NB + u() + ' against its own wanted limits. '
-            + (in1 ? 'Every product still meets the limits at ' + tmp(S.T) + '.' : 'By the worst case it can leave the limits at ' + tmp(S.T) + '. By the root sum of squares ' + pct(y1.y) + ' % of products are within.') + (in0 ? '' : ' At 20 °C the worst case is already outside the limits.');
-        $('barPlace').textContent = 'Z at ' + tmp(S.T); $('barValue').textContent = 'WC ' + L(a1.min) + ' to ' + L(a1.max) + NB + u() + ' · yield ' + (lim ? pct(y1.y) + ' %' : '–');
+        $('note').textContent = bad ? names(no).map(function (m) { var r = window.THERMAL.range(MAT[m][2]); return MAT[m][0] + (r && S.T > r.tlim ? ' starts to melt at about ' + tmp(r.tlim) : ' is outside the range of the model, ' + tmp(window.THERMAL.TMIN) + ' to ' + tmp(window.THERMAL.TMAX)); }).join('. ') + '. There is no fit or yield for a solid stack at ' + tmp(S.T) + '.'
+            : !lim ? 'The lower limit must be below the upper limit.' : 'From 20 °C to ' + tmp(S.T) + ' the mean of the closed size moves ' + sgn(a1.mean - a0.mean) + NB + u() + ', and ' + sgn(dm) + NB + u() + ' against its own wanted limits. '
+            + (in1 ? 'Every product still meets the limits at ' + tmp(S.T) + '.' : 'By the worst case it can leave the limits at ' + tmp(S.T) + '. By the root sum of squares ' + pct(y1.y) + ' % of products are within.') + (in0 ? '' : ' At 20 °C the worst case is already outside the limits.')
+            + (est ? ' ' + names(function (s) { return s === 'est'; }).map(function (m) { var r = window.THERMAL.range(MAT[m][2]); return MAT[m][0] + ' is outside the ' + tmp(r.tmin) + ' to ' + tmp(r.tmax) + ' its model was built on'; }).join(', and ') + ', so this is an estimate.' : '');
+        $('barPlace').textContent = 'Z at ' + tmp(S.T); $('barValue').textContent = bad ? 'No result for a solid stack' : 'WC ' + L(a1.min) + ' to ' + L(a1.max) + NB + u() + ' · yield ' + (lim ? pct(y1.y) + ' %' : '–');
         $('calcBar').hidden = false;
         var lu = esc(u());
         $('zTable').innerHTML = '<thead><tr><th>Closed size Z (' + lu + ')</th><th class="text-end">At 20 °C</th><th class="text-end">At ' + esc(tmp(S.T)) + '</th><th class="text-end">Change</th></tr></thead><tbody>'
             + [['Wanted lower limit, LL', S.LL, LL1], ['Wanted upper limit, UL', S.UL, UL1], ['Nominal', a0.Zn, w.parts.reduce(function (s, p) { return s + p.d * p.n; }, 0)], ['Mean', a0.mean, a1.mean], ['Worst case, minimum', a0.min, a1.min], ['Worst case, maximum', a0.max, a1.max],
                 ['Standard deviation, σ', a0.s, a1.s], ['Statistical, minimum at ±' + num(zl, zl % 1 ? 1 : 0) + ' σ', a0.mean - zl * a0.s, a1.mean - zl * a1.s], ['Statistical, maximum at ±' + num(zl, zl % 1 ? 1 : 0) + ' σ', a0.mean + zl * a0.s, a1.mean + zl * a1.s]]
                 .map(function (r) { var dd = r[0].indexOf('σ,') >= 0 || r[0].indexOf('deviation') >= 0 ? SU.devDec() : undefined; return '<tr><td>' + esc(r[0]) + '</td><td class="calc-num text-end">' + L(r[1], dd) + '</td><td class="calc-num text-end">' + L(r[2], dd) + '</td><td class="calc-num text-end">' + SU.dev(r[2] - r[1]) + '</td></tr>'; }).join('')
-            + '<tr><td>Yield</td><td class="calc-num text-end">' + (lim ? pct(y0.y) + ' %' : '–') + '</td><td class="calc-num text-end">' + (lim ? pct(y1.y) + ' %' : '–') + '</td><td></td></tr><tr><td>Rejects per million</td><td class="calc-num text-end">' + (lim ? ppm(y0.ppm) : '–') + '</td><td class="calc-num text-end">' + (lim ? ppm(y1.ppm) : '–') + '</td><td></td></tr></tbody>';
+            + '<tr><td>Yield</td><td class="calc-num text-end">' + (lim ? pct(y0.y) + ' %' : '–') + '</td><td class="calc-num text-end">' + (lim && !bad ? pct(y1.y) + ' %' : '–') + '</td><td></td></tr><tr><td>Rejects per million</td><td class="calc-num text-end">' + (lim ? ppm(y0.ppm) : '–') + '</td><td class="calc-num text-end">' + (lim && !bad ? ppm(y1.ppm) : '–') + '</td><td></td></tr></tbody>';
         $('resTable').innerHTML = '<thead><tr><th></th><th>Name</th><th>Material</th><th class="text-end">α to ' + esc(tmp(S.T)) + '</th><th class="text-end">Minimum at 20 °C</th><th class="text-end">Maximum at 20 °C</th><th class="text-end">Minimum at ' + esc(tmp(S.T)) + '</th><th class="text-end">Maximum at ' + esc(tmp(S.T)) + '</th><th class="text-end">Growth</th></tr><tr><th></th><th colspan="8" class="small text-body-secondary fw-normal">Sizes in ' + lu + '</th></tr></thead><tbody>'
             + P.map(function (p, i) { var q0 = K.part(p), q1 = K.part(w.parts[i]), r = S.rows[i]; return '<tr><th scope="row">' + (p.d < 0 ? '−' : '+') + LET[i] + '</th><td>' + esc(r.nm) + '</td><td>' + esc(r.m >= 0 ? MAT[r.m][0] : 'Your own') + '</td><td class="calc-num text-end">' + esc(al(p.a)) + '</td><td class="calc-num text-end">' + L(q0.min) + '</td><td class="calc-num text-end">' + L(q0.max) + '</td><td class="calc-num text-end">' + L(q1.min) + '</td><td class="calc-num text-end">' + L(q1.max) + '</td><td class="calc-num text-end">' + SU.dev(q1.mean - q0.mean) + '</td></tr>'; }).join('')
             + '<tr><th></th><td colspan="2">Closed size, its material</td><td class="calc-num text-end">' + esc(al(az)) + '</td><td colspan="5"></td></tr></tbody>';
         var W1 = $('fig1').parentNode.clientWidth || 800, two = window.matchMedia('(min-width: 768px)').matches, W = two ? Math.floor((W1 - 24) / 2) : W1;
         $('fig1').innerHTML = D.chain({ W: W, rows: S.rows.map(function (r, i) { return { label: (r.d < 0 ? '−' : '+') + LET[i], text: SU.lenS(r.n) + ' ' + SU.devS(r.up) + '/' + SU.devS(r.lo), d: r.d, n: r.n }; }), z: { label: 'Z', text: SU.lenS(a0.Zn) + ' ' + SU.devS(a0.up) + '/' + SU.devS(a0.lo) }, sub: 'At 20 °C' });
-        $('fig2').innerHTML = D.dist({ W: W, curves: [{ m: a1.mean, s: a1.s, cls: 'sk-c3', sw: 'sk-l3', name: 'At ' + tmp(S.T) + ', RSS' }, { m: a0.mean, s: a0.s, cls: 'sk-c2', sw: 'sk-l2', name: 'At 20 °C, RSS' }],
-            bands: [{ a: a1.min, b: a1.max, cls: 'sk-b3', sw: 'sk-l3', name: 'At ' + tmp(S.T) + ', worst case' }, { a: a0.min, b: a0.max, cls: 'sk-b2', sw: 'sk-l2', name: 'At 20 °C, worst case' }],
-            LL: lim ? LL1 : NaN, UL: lim ? UL1 : NaN, fmt: function (v) { return SU.lenS(v); }, k: C.units === 'imp' ? 1 / 25.4 : 1, title: 'Closed size Z (' + u() + '), limits at ' + tmp(S.T) });
+        $('fig2').innerHTML = D.dist({ W: W, curves: (bad ? [] : [{ m: a1.mean, s: a1.s, cls: 'sk-c3', sw: 'sk-l3', name: 'At ' + tmp(S.T) + ', RSS' }]).concat([{ m: a0.mean, s: a0.s, cls: 'sk-c2', sw: 'sk-l2', name: 'At 20 °C, RSS' }]),
+            bands: (bad ? [] : [{ a: a1.min, b: a1.max, cls: 'sk-b3', sw: 'sk-l3', name: 'At ' + tmp(S.T) + ', worst case' }]).concat([{ a: a0.min, b: a0.max, cls: 'sk-b2', sw: 'sk-l2', name: 'At 20 °C, worst case' }]),
+            LL: !lim ? NaN : bad ? S.LL : LL1, UL: !lim ? NaN : bad ? S.UL : UL1, fmt: function (v) { return SU.lenS(v); }, k: C.units === 'imp' ? 1 / 25.4 : 1, title: 'Closed size Z (' + u() + '), limits at ' + (bad ? '20 °C' : tmp(S.T)) });
     }
     U.fill(S); build(); render();
     var lastW = '';
