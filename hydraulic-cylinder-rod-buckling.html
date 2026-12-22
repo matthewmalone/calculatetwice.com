@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Cylinder Rod Buckling Calculator – Calculate Twice</title>
+    <meta name="description" content="Critical load, safety factor, required rod diameter and longest stroke by Euler and Johnson for flange, clevis and trunnion mountings.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hydraulic-cylinder-rod-buckling.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hydraulic Cylinder Rod Buckling Calculator – Calculate Twice">
+    <meta property="og:description" content="Critical load, safety factor, required rod diameter and longest stroke by Euler and Johnson for flange, clevis and trunnion mountings.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hydraulic-cylinder-rod-buckling.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydraulic Cylinder Rod Buckling Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Critical load, safety factor, required rod diameter and longest stroke by Euler and Johnson for flange, clevis and trunnion mountings.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hydraulic-cylinder-rod-buckling.html#app", "name": "Hydraulic Cylinder Rod Buckling", "url": "https://www.calculatetwice.com/hydraulic-cylinder-rod-buckling.html", "description": "Critical load, safety factor, required rod diameter and longest stroke by Euler and Johnson for flange, clevis and trunnion mountings.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hydraulic Cylinder Rod Buckling", "item": "https://www.calculatetwice.com/hydraulic-cylinder-rod-buckling.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hydraulic-cylinder-rod-buckling">Hydraulic Cylinder Rod Buckling</a>
+        <a href="#load">Load</a>
+        <a href="#rod">Rod and Mounting</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hydraulic-cylinder-rod-buckling">
+        <h1 class="mb-3">Hydraulic Cylinder Rod Buckling</h1>
+        <p>Check the rod of a hydraulic cylinder against buckling with the rod run out and pushing. Choose how the cylinder is mounted and how the rod end is held, and see the critical load, the safety factor, the rod it needs and the longest stroke.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hydraulic Cylinder Rod Buckling</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#load" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Compressive load from</label>
+            <select class="form-select" id="in_by" data-k="by"><option value="p">Bore and pressure</option><option value="F">A given force</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_D">
+            <label for="in_D">Bore D, and pressure p</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal" aria-label="Bore, D"><span class="input-group-text" data-unit="mmd"></span></div><div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="pbar" data-min="1000.0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Pressure, p"><span class="input-group-text" data-unit="pbar"></span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_F">
+            <label for="in_F">Force on the rod, F</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="kn" data-min="0.001" data-max="10000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_nu">
+            <label for="in_nu">Safety factor wanted, ν<span class="calc-hint">3.5 is a common choice from experience, 2.5 to 4 in use</span></label>
+            <input type="number" class="form-control" id="in_nu" data-k="nu" data-min="1" data-max="20" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="rod">
+        <h2 class="border-top pt-4 mt-5">Rod and Mounting</h2>
+        <div class="calc-row" id="r_mount">
+            <label for="in_mount">Mounting</label>
+            <select class="form-select" id="in_mount" data-k="mount"></select>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Rod diameter, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="mmd" data-min="0.0001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_s">
+            <label for="in_s">Stroke, s</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_s" data-k="s" data-kind="mmd" data-min="0.0001" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_L0">
+            <label for="in_L0">Length beyond the strokes, L0<span class="calc-hint">Between the mountings with the rod in, less the stroke: gland, piston, rod end and eyes</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L0" data-k="L0" data-kind="mmd" data-min="0" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Unsupported length with the rod out, L<span class="calc-hint">Blank for the length from the stroke and the mounting</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="mmd" data-min="0.0001" data-max="1000" data-null step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Rod material</label>
+            <select class="form-select" id="in_mat" data-k="mat" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_E">
+            <label for="in_E">Modulus of elasticity E, and yield strength Re</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_E" data-k="E" data-kind="gpa" data-min="1000000000.0" data-max="1000000000000.0" step="any" inputmode="decimal" aria-label="Modulus of elasticity, E"><span class="input-group-text" data-unit="gpa"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Re" data-k="Re" data-kind="mpa" data-min="10000000.0" data-max="5000000000.0" step="any" inputmode="decimal" aria-label="Yield strength, Re"><span class="input-group-text" data-unit="mpa"></span></div></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The cylinder with its rod out is taken as one strut of the rod's section between the mountings. The barrel is stiffer than the rod, so this is on the safe side.</li>
+            <li>The mounting sets two things. The strokes between the mountings are one for a front mounting, one and a half for a middle trunnion and two for a rear mounting. The end factor K is 0.5 with both ends fixed, 0.7 with one end pivoted, 1 with both pivoted and 2 with the rod end free. A rear flange with a pivoted rod end takes 0.75.</li>
+            <li>A slender rod buckles elastically at Euler's load. Below the limiting slenderness λ1 the steel starts to yield first, and Johnson's parabola gives the load. The two meet at half the yield strength. Near that limit a small misalignment of rod and barrel lowers the load, which the safety factor has to cover.</li>
+            <li>The rod it needs is the diameter whose critical load is the force times the safety factor. The longest stroke is found the same way.</li>
+            <li>Side loads, an eccentric load, the weight of a long level cylinder, play in the bearings, flexible mountings and the thread at the rod end lower the load. They are not included. With a given force the page checks the rod alone.</li>
+            <li>The next standard rods are thinner than the bore. Check that the cylinder is made with that rod. A larger bore pushes harder at the same pressure, so check the rod again after a change.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Buckling by Euler and by J. B. Johnson, and the end factors 0.5, 0.7, 1 and 2: Shigley's Mechanical Engineering Design, 10th edition, sections 4-12 and 4-13. The 0.75 for a rear flange with a pivoted rod end is an assumption on the safe side.</li>
+            <li>Rods: <a href='https://www.iso.org/standard/61647.html' rel='noopener'>ISO 3320:2013</a> for metric and ANSI B93.3 for inch cylinders.</li>
+            <li>Least yield strengths of round bar by diameter: EN 10083-2 for C45E, EN 10083-3 for 42CrMo4 and EN 10088-3 for stainless steels, solution annealed. Chrome plated bar takes the yield strength of its grade, a typical value. Use the certificate of the bar for final work.</li>
+            <li>A fuller method for whole cylinders, not used here: <a href='https://www.iso.org/standard/81163.html' rel='noopener'>ISO/TS 13725:2021</a>.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Length</h3>
+<dl class="eq-list">
+<dt>Load from the pressure</dt><dd><span class="eq"><var>F</var> = <var>p</var> <span class="eq-fr"><span>π <var>D</var><sup>2</sup></span><span>4</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load on the rod</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bore</td><td>m</td></tr></tbody></table></dd>
+<dt>Unsupported length</dt><dd><span class="eq"><var>L</var> = <var>m</var> <var>s</var> + <var>L</var><sub>0</sub></span><span class="eq-note"><span class="eq"><var>m</var></span> is 1 for a front mounting, 1.5 for a middle trunnion and 2 for a rear mounting</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Unsupported length</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Strokes between the mountings</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>0</sub></span></th><td>Length beyond the strokes</td><td>m</td></tr></tbody></table></dd>
+<dt>Buckling length</dt><dd><span class="eq"><var>L</var><sub>k</sub> = <var>K</var> <var>L</var></span><span class="eq-note"><span class="eq"><var>K</var></span> is 0.5, 0.7, 0.75, 1 or 2 by how the ends are held</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>k</sub></span></th><td>Buckling length</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>End factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Unsupported length</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Critical Load</h3>
+<dl class="eq-list">
+<dt>Section of the rod</dt><dd><span class="eq"><span class="eq-one"><var>A</var> = <span class="eq-fr"><span>π <var>d</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>I</var> = <span class="eq-fr"><span>π <var>d</var><sup>4</sup></span><span>64</span></span></span><span class="eq-one"><var>i</var> = <span class="eq-fr"><span><var>d</var></span><span>4</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Section of the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Rod diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>m⁴</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Radius of gyration</td><td>m</td></tr></tbody></table></dd>
+<dt>Slenderness</dt><dd><span class="eq"><span class="eq-one"><var>λ</var> = <span class="eq-fr"><span><var>L</var><sub>k</sub></span><span><var>i</var></span></span></span><span class="eq-one"><var>λ</var><sub>1</sub> = π <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2<var>E</var></span><span><var>R</var><sub>e</sub></span></span></span></span></span></span><span class="eq-note">Euler from <span class="eq"><var>λ</var><sub>1</sub></span> up, Johnson below</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Slenderness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>k</sub></span></th><td>Buckling length</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Radius of gyration</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>1</sub></span></th><td>Limiting slenderness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e</sub></span></th><td>Yield strength at the rod diameter</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Euler</dt><dd><span class="eq"><var>F</var><sub>k</sub> = <span class="eq-fr"><span>π<sup>2</sup> <var>E</var> <var>I</var></span><span><var>L</var><span class="eq-ss"><sup>2</sup><sub>k</sub></span></span></span></span><span class="eq-note"><span class="eq"><var>λ</var></span> ≥ <span class="eq"><var>λ</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>k</sub></span></th><td>Critical load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>m⁴</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>k</sub></span></th><td>Buckling length</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Slenderness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>1</sub></span></th><td>Limiting slenderness</td><td>–</td></tr></tbody></table></dd>
+<dt>Johnson</dt><dd><span class="eq"><var>F</var><sub>k</sub> = <var>A</var> <var>R</var><sub>e</sub> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>R</var><sub>e</sub> <var>λ</var><sup>2</sup></span><span>4 π<sup>2</sup> <var>E</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note"><span class="eq"><var>λ</var></span> &lt; <span class="eq"><var>λ</var><sub>1</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>k</sub></span></th><td>Critical load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Section of the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e</sub></span></th><td>Yield strength at the rod diameter</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Slenderness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>λ</var><sub>1</sub></span></th><td>Limiting slenderness</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Checks</h3>
+<dl class="eq-list">
+<dt>Safety factor and permissible force</dt><dd><span class="eq"><span class="eq-one"><var>S</var> = <span class="eq-fr"><span><var>F</var><sub>k</sub></span><span><var>F</var></span></span></span><span class="eq-one"><var>F</var><sub>p</sub> = <span class="eq-fr"><span><var>F</var><sub>k</sub></span><span><var>ν</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>k</sub></span></th><td>Critical load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load on the rod</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>p</sub></span></th><td>Permissible force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Safety factor wanted</td><td>–</td></tr></tbody></table></dd>
+<dt>Rod needed</dt><dd><span class="eq"><var>F</var><sub>k</sub>(<var>d</var>) = <var>ν</var> <var>F</var></span><span class="eq-note">Solved for the diameter by halving</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>k</sub></span></th><td>Critical load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Rod diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Safety factor wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load on the rod</td><td>N</td></tr></tbody></table></dd>
+<dt>Longest stroke</dt><dd><span class="eq"><var>F</var><sub>k</sub>(<var>s</var>) = <var>ν</var> <var>F</var></span><span class="eq-note">Solved for the stroke by halving</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>k</sub></span></th><td>Critical load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Safety factor wanted</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load on the rod</td><td>N</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-cylinder-force.html">Hydraulic Cylinder Force</a><span class="text-body-secondary">Force from the bore and pressure.</span></li><li><a href="column-buckling.html">Column Buckling</a><span class="text-body-secondary">Struts of any section and end fixity.</span></li><li><a href="hydraulic-cylinder-speed.html">Hydraulic Cylinder Speed</a><span class="text-body-secondary">Speeds and stroke times from the flow.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hydraulic-cylinder-rod-buckling" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-cylinder.js?v=f1a02a9456"></script>
+<script src="hyd-rod.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydraulic Cylinder Rod Buckling. The calculation and drawing are in hyd-rod.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, RB = window.HYDROD, CY = window.CYL, CH = window.HUI, C = window.CORE;
+    if (!U || !RB || !CY) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, esc = C.esc;
+    function mat(S) { return S.mat >= 0 ? { E: RB.MATS[S.mat][1] * 1e9, Re: function (d) { return RB.yieldAt(S.mat, d); }, st: RB.steps(S.mat) } : { E: S.E, Re: S.Re, st: null }; }
+    /* the next rods of both series. They do not change with the units shown */
+    function rods(r) { return [r.std[0] ? sig(r.std[0] * 1000, 4) + U.NB + 'mm' : '', r.std[1] ? sig(r.std[1] / 0.0254, 4) + U.NB + 'in' : ''].filter(Boolean).join(' or '); }
+    function load(S) { return S.by === 'p' ? S.p * CY.circle(S.D) : S.F; }
+    function run(S, over) { var m = mat(S); return RB.calc(Object.assign({ d: S.d, D: S.by === 'p' ? S.D : null, s: S.s, L0: S.L0, L: S.L, mount: S.mount, E: m.E, Re: m.Re, steps: m.st, F: load(S), nu: S.nu, lists: [CY.RODS.iso, CY.RODS.inch] }, over || {})); }
+    U.page({
+        key: 'ct.hydrod.v1', anchor: 'hydraulic-cylinder-rod-buckling', name: 'Cylinder rod',
+        def: { u: 'si', by: 'p', D: 0.08, p: 160e5, F: 8e4, nu: 3.5, mount: 'pp', d: 0.056, s: 0.6, L0: 0.4, L: null, mat: 0, E: 210e9, Re: 370e6 },
+        init: function () {
+            $('in_mount').innerHTML = RB.MOUNTS.map(function (m) { return '<option value="' + m[0] + '">' + esc(m[1]) + '</option>'; }).join('');
+            $('in_mat').innerHTML = RB.MATS.map(function (m, i) { return '<option value="' + i + '">' + esc(m[0]) + '</option>'; }).join('') + '<option value="-1">Own modulus and yield strength</option>';
+        },
+        rows: function (S) { $('r_D').hidden = S.by !== 'p'; $('r_F').hidden = S.by === 'p'; $('r_E').hidden = S.mat >= 0; $('r_L0').hidden = S.L !== null; },
+        calc: function (S) { return run(S); },
+        out: function (S, r, H) {
+            var F = load(S), ok = r.sf >= S.nu * (1 - 1e-9), crush = r.sy < 1, nx = rods(r), bore = S.by === 'p';
+            C.auto('in_L', r.Lauto);
+            H.place('Safety ' + sig(r.sf, 3), 'Ø' + show('mmd', S.d, 4) + ' rod, ' + show('mmd', r.L, 4) + ' between the mountings, ' + show('kn', F, 4) + (bore ? '' : '. Strut only, no bore given'));
+            H.status(ok ? 'Meets the safety factor' : r.sf >= 1 ? 'Below the safety factor' : 'Buckles', ok ? 'success' : r.sf >= 1 ? 'warning' : 'danger');
+            H.facts([['Critical load, Fk', show('kn', r.F, 4), r.euler ? 'Euler, elastic' : 'Johnson, part yielding'], ['Load on the rod, F', show('kn', F, 4), S.by === 'p' ? show('pbar', S.p, 4) + ' on Ø' + show('mmd', S.D, 4) : 'As given'],
+                ['Safety factor', sig(r.sf, 3), 'Wanted ' + sig(S.nu, 3), ok], ['Permissible force', show('kn', r.Fp, 4), 'Fk ÷ ν'], ['Rod needed', r.dreq ? show('mmd', r.dreq, 4) : 'None', r.dreq ? (nx ? 'Next standard ' + nx : bore ? 'No standard rod below the bore' : 'Beyond the standard rods') : 'Up to ' + show('mmd', r.dend, 4) + (S.mat >= 0 ? ' in this steel' : ''), r.dreq ? null : false],
+                r.smax === null ? ['Slenderness, λ', sig(r.lam, 4), 'Limit λ1 ' + sig(r.l1, 4)] : ['Longest stroke', r.smax === Infinity ? 'Over ' + show('mmd', RB.SMAX, 4) : r.smax > 0 ? show('mmd', r.smax, 4) : 'None', 'At this rod and load', S.s <= r.smax]]);
+            H.note(ok ? 'As a straight strut the rod carries the load with a safety factor of ' + sig(r.sf, 3) + ', against ' + sig(S.nu, 3) + ' wanted.' : 'The rod is too slender for the load. ' + (nx ? 'A standard rod of ' + nx + ' reaches the safety factor' : bore ? 'No standard rod thinner than the bore reaches the safety factor. Use a shorter stroke, a stiffer mounting or a larger bore at a lower pressure' : 'No standard rod reaches the safety factor') + (r.smax > 0 && r.smax < S.s ? (nx ? ', or a' : '. A') + ' stroke of ' + show('mmd', r.smax, 4) + ' at most ' + (nx ? 'with this one.' : 'suits this rod.') : '.')
+                + (crush ? ' The load is also above the yield strength of the rod.' : ''));
+            H.table([['Unsupported length, L', show('mmd', r.L, 4), S.L === null ? sig(r.m[2], 3) + ' × stroke + L0' : 'As given'], ['End factor K, and buckling length', sig(r.m[3], 3) + ', ' + show('mmd', r.Lk, 4), 'Lk = K L'],
+                ['Slenderness λ, and its limit λ1', sig(r.lam, 4) + ', ' + sig(r.l1, 4), 'Lk ÷ (d ÷ 4), and π √(2 E ÷ Re)'], ['Euler load', show('kn', r.Fe, 4), r.euler ? 'Governs' : 'Above the Johnson load, does not govern'],
+                ['Second moment of area, I', show('cm4', r.I * 1e8, 4), 'π d⁴ ÷ 64'], ['Compressive stress, and yield over stress', show('stress', r.sig / 1e6, 4) + ', ' + sig(r.sy, 3), ''], ['Yield strength at this diameter, Re', show('stress', r.Re / 1e6, 4), S.mat >= 0 ? RB.MATS[S.mat][0] : 'As given']]);
+            H.bar('Rod buckling', 'Fk ' + show('kn', r.F, 3) + ' · safety ' + sig(r.sf, 3) + ' · rod needed ' + (r.dreq ? show('mmd', r.dreq, 3) : 'none'));
+        },
+        figs: function (S, r, H, w) {
+            var F = load(S);
+            $('figA').innerHTML = RB.draw({ W: Math.min(w, 500), m: r.m, t: { F: 'F ' + show('kn', F, 4), L: 'L ' + show('mmd', r.L, 4), Lk: 'Buckling length Lk ' + show('mmd', r.Lk, 4), d: 'd ' + show('mmd', S.d, 4), D: S.by === 'p' ? 'D ' + show('mmd', S.D, 4) : '' } }) + H.legend([['pl-ln-defl', 'Buckled shape']]);
+            var pts = [], k, xm = r.L * 2, m = r.m;
+            for (k = 4; k <= 80; k++) { var L = xm * k / 80; pts.push([C.fromSI('mmd', L), Math.min(1e12, C.fromSI('kn', run(S, { L: L }).Fp))]); }
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: pts, cls: 'pl-curve' }], name: 'Permissible force against the length', unit: C.unit('kn'), xName: 'Unsupported length (' + C.unit('mmd') + ')', xmin: 0, xmax: C.fromSI('mmd', xm),
+                hline: { v: C.fromSI('kn', F), label: 'Load' }, dots: [[C.fromSI('mmd', r.L), C.fromSI('kn', r.Fp), 'This rod: ' + show('kn', r.Fp, 4)]] });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

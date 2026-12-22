@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Reservoir Sizing Calculator – Calculate Twice</title>
+    <meta name="description" content="Tank volume from pump flow and residence time, cylinder rod volume, thermal expansion, reserve and air space, with the oil levels.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hydraulic-reservoir-sizing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hydraulic Reservoir Sizing Calculator – Calculate Twice">
+    <meta property="og:description" content="Tank volume from pump flow and residence time, cylinder rod volume, thermal expansion, reserve and air space, with the oil levels.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hydraulic-reservoir-sizing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydraulic Reservoir Sizing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Tank volume from pump flow and residence time, cylinder rod volume, thermal expansion, reserve and air space, with the oil levels.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hydraulic-reservoir-sizing.html#app", "name": "Hydraulic Reservoir Sizing", "url": "https://www.calculatetwice.com/hydraulic-reservoir-sizing.html", "description": "Tank volume from pump flow and residence time, cylinder rod volume, thermal expansion, reserve and air space, with the oil levels.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hydraulic Reservoir Sizing", "item": "https://www.calculatetwice.com/hydraulic-reservoir-sizing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hydraulic-reservoir-sizing">Hydraulic Reservoir Sizing</a>
+        <a href="#oil">Pump and Oil</a>
+        <a href="#cylinders">Cylinders</a>
+        <a href="#tank">Tank</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hydraulic-reservoir-sizing">
+        <h1 class="mb-3">Hydraulic Reservoir Sizing</h1>
+        <p>Work out the size of a hydraulic reservoir from the pump flow and the time the oil should rest in it. The rods running out, the oil warming and the reserve over the pump inlet are added, and the page shows how far the level moves.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hydraulic Reservoir Sizing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#oil" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="oil">
+        <h2 class="border-top pt-4 mt-5">Pump and Oil</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Pump flow, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="lpm" data-min="1e-09" data-max="1000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="lpm"></span></div>
+        </div>
+        <div class="calc-row" id="r_tr">
+            <label for="in_tr">Time the oil rests in the tank, tr<span class="calc-hint">3 to 5 min for industrial systems on mineral oil, 5 to 8 for water-based and fire-resistant fluids, 1.5 to 2.5 for mobile machines</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tr" data-k="tr" data-min="0.1" data-max="60" step="any" inputmode="decimal"><span class="input-group-text">min</span></div>
+        </div>
+        <div class="calc-row" id="r_Vs">
+            <label for="in_Vs">Oil in the pipes, cylinders and components<span class="calc-hint">With the rods in and the oil cold</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Vs" data-k="Vs" data-kind="vol" data-min="0" data-max="10000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vol"></span></div>
+        </div>
+        <div class="calc-row" id="r_Tc">
+            <label for="in_Tc">Oil temperature, lowest and highest</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_Tc" data-k="Tc" data-kind="temp" data-min="-50" data-max="150" step="any" inputmode="decimal" aria-label="Lowest oil temperature"><span class="input-group-text" data-unit="temp"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Th" data-k="Th" data-kind="temp" data-min="-50" data-max="150" step="any" inputmode="decimal" aria-label="Highest oil temperature"><span class="input-group-text" data-unit="temp"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_beta">
+            <label for="in_beta">Volume expansion of the oil, β<span class="calc-hint">7 × 10⁻⁴ per °C for mineral oil</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_beta" data-k="beta" data-kind="expv" data-min="1" data-max="20" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expv"></span></div>
+        </div>
+    </section>
+
+    <section id="cylinders">
+        <h2 class="border-top pt-4 mt-5">Cylinders</h2>
+        <p class="small text-body-secondary">Count the cylinders that extend together.</p>
+        <div class="calc-row">
+            <label for="nCyl">Different cylinders</label>
+            <select class="form-select" id="nCyl"></select>
+        </div>
+        <div id="cylRows" class="hy-list"></div>
+    </section>
+
+    <section id="tank">
+        <h2 class="border-top pt-4 mt-5">Tank</h2>
+        <div class="calc-row" id="r_Lt">
+            <label for="in_Lt">Length and width of the tank inside</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_Lt" data-k="Lt" data-kind="mmd" data-min="0.01" data-max="100" step="any" inputmode="decimal" aria-label="Length inside"><span class="input-group-text" data-unit="mmd"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Bt" data-k="Bt" data-kind="mmd" data-min="0.01" data-max="100" step="any" inputmode="decimal" aria-label="Width inside"><span class="input-group-text" data-unit="mmd"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_hm">
+            <label for="in_hm">Lowest oil level over the floor<span class="calc-hint">Keeps the pump inlet covered so that no air is drawn in</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_hm" data-k="hm" data-kind="mmd" data-min="0" data-max="50" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_air">
+            <label for="in_air">Air space, share of the tank<span class="calc-hint">10 to 15 % of the gross volume of the tank</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_air" data-k="air" data-min="0" data-max="60" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Oil needs time in the tank to give up air, dirt and heat. The pump flow times the resting time sets the volume at the lowest level, with the rods out and the oil cold.</li>
+            <li>When a cylinder extends it takes in more oil than it gives back, by the volume of its rod. The tank must hold that oil when the rods are in.</li>
+            <li>All the oil in the system swells as it warms, and the swell ends up in the tank.</li>
+            <li>The air space is added on top as a share of the gross volume. The reserve is the oil below the lowest level allowed, which the pump must never draw on. It counts towards the resting time as long as it takes part in the circulation.</li>
+            <li>The height needed is that of the volume worked out. A tank of the next common size on the same base is higher.</li>
+            <li>Heat can decide the size as well. Check it on the oil cooler page.</li>
+            <li>Gallons are US gallons.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Tank sizes: nominal sizes 63 to 2000 of <a href='https://www.dinmedia.de/en/standard/din-24339/249231596' rel='noopener'>DIN 24339, April 2016</a>. The other sizes are typical values.</li>
+            <li>The resting time, the air space and the expansion of the oil are typical values to start with.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Oil Volumes</h3>
+<dl class="eq-list">
+<dt>Oil for the resting time, and the reserve</dt><dd><span class="eq"><span class="eq-one"><var>V</var><sub>t</sub> = <var>Q</var> <var>t</var><sub>r</sub></span><span class="eq-one"><var>V</var><sub>m</sub> = <var>L</var> <var>B</var> <var>h</var><sub>m</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>t</sub></span></th><td>Oil for the resting time</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>r</sub></span></th><td>Resting time wanted</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>m</sub></span></th><td>Reserve below the lowest level allowed</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the tank inside</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width of the tank inside</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>m</sub></span></th><td>Lowest level allowed</td><td>m</td></tr></tbody></table></dd>
+<dt>Lowest volume in the tank</dt><dd><span class="eq"><var>V</var><sub>1</sub> = <span class="eq-fn">max</span>(<var>V</var><sub>t</sub>, <var>V</var><sub>m</sub>)</span><span class="eq-note">Rods out, oil cold</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Lowest volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>t</sub></span></th><td>Oil for the resting time</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>m</sub></span></th><td>Reserve below the lowest level allowed</td><td>m³</td></tr></tbody></table></dd>
+<dt>Oil the rods displace</dt><dd><span class="eq"><var>V</var><sub>d</sub> = Σ<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>n</var><sub>i</sub> <span class="eq-fr"><span>π <var>d</var><span class="eq-ss"><sup>2</sup><sub>i</sub></span></span><span>4</span></span> <var>s</var><sub>i</sub><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Over the cylinders <span class="eq"><var>i</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>d</sub></span></th><td>Oil the rods displace</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Number of cylinders</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Rod diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>i</sub></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>A cylinder of the list</td><td>–</td></tr></tbody></table></dd>
+<dt>Volume at filling</dt><dd><span class="eq"><var>V</var><sub>2</sub> = <var>V</var><sub>1</sub> + <var>V</var><sub>d</sub></span><span class="eq-note">Rods in, oil cold</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>2</sub></span></th><td>Volume at filling</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Lowest volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>d</sub></span></th><td>Oil the rods displace</td><td>m³</td></tr></tbody></table></dd>
+<dt>Swell of the oil</dt><dd><span class="eq"><var>V</var><sub>T</sub> = <var>β</var>(<var>T</var><sub>h</sub> − <var>T</var><sub>c</sub>)(<var>V</var><sub>2</sub> + <var>V</var><sub>s</sub>)</span><span class="eq-note">The swell of the oil in the pipes ends up in the tank too</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>T</sub></span></th><td>Swell of the oil</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Volume expansion of the oil</td><td>1/°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>h</sub></span></th><td>Highest oil temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c</sub></span></th><td>Lowest oil temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>2</sub></span></th><td>Volume at filling</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>s</sub></span></th><td>Oil in pipes, cylinders and components</td><td>m³</td></tr></tbody></table></dd>
+<dt>Highest volume</dt><dd><span class="eq"><var>V</var><sub>3</sub> = <var>V</var><sub>2</sub> + <var>V</var><sub>T</sub></span><span class="eq-note">Rods in, oil warm</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>3</sub></span></th><td>Highest volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>2</sub></span></th><td>Volume at filling</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>T</sub></span></th><td>Swell of the oil</td><td>m³</td></tr></tbody></table></dd>
+<dt>Oil that may be used</dt><dd><span class="eq"><var>V</var><sub>u</sub> = <var>V</var><sub>3</sub> − <var>V</var><sub>m</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>u</sub></span></th><td>Oil that may be used</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>3</sub></span></th><td>Highest volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>m</sub></span></th><td>Reserve below the lowest level allowed</td><td>m³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Tank</h3>
+<dl class="eq-list">
+<dt>Tank volume</dt><dd><span class="eq"><var>V</var> = <span class="eq-fr"><span><var>V</var><sub>3</sub></span><span>1 − <var>a</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Tank volume</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>3</sub></span></th><td>Highest volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Air space, share of the tank</td><td>–</td></tr></tbody></table></dd>
+<dt>Level at a volume</dt><dd><span class="eq"><var>h</var> = <span class="eq-fr"><span><var>V</var><sub>i</sub></span><span><var>L</var> <var>B</var></span></span></span><span class="eq-note">For <span class="eq"><var>V</var><sub>1</sub></span>, <span class="eq"><var>V</var><sub>2</sub></span> and <span class="eq"><var>V</var><sub>3</sub></span>, and <span class="eq"><var>V</var></span> for the height of the tank</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Level</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>i</sub></span></th><td>A volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the tank inside</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>B</var></span></th><td>Width of the tank inside</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Lowest volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>2</sub></span></th><td>Volume at filling</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>3</sub></span></th><td>Highest volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Tank volume</td><td>m³</td></tr></tbody></table></dd>
+<dt>Resting time at a volume</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span><var>V</var><sub>i</sub></span><span><var>Q</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Resting time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>i</sub></span></th><td>A volume of oil in the tank</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Pump flow</td><td>m³/s</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-oil-cooler-sizing.html">Hydraulic Oil Cooler Sizing</a><span class="text-body-secondary">Heat made and the cooling it needs.</span></li><li><a href="hydraulic-pump-sizing.html">Hydraulic Pump Sizing</a><span class="text-body-secondary">Displacement, torque and power of the pump.</span></li><li><a href="hydraulic-cylinder-speed.html">Hydraulic Cylinder Speed</a><span class="text-body-secondary">Speeds and stroke times from the flow.</span></li><li><a href="oil-viscosity.html">Oil Viscosity</a><span class="text-body-secondary">Viscosity of ISO grade oils at any temperature.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hydraulic-reservoir-sizing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-cylinder.js?v=f1a02a9456"></script>
+<script src="hyd-reservoir.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydraulic Reservoir Sizing. The calculation and drawing are in hyd-reservoir.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, HT = window.HYDTANK, CH = window.HUI, C = window.CORE;
+    if (!U || !HT) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    function mins(t) { return sig(t / 60, 3) + U.NB + 'min'; }
+    U.page({
+        key: 'ct.hydtank.v1', anchor: 'hydraulic-reservoir-sizing', name: 'Reservoir',
+        def: { u: 'si', Q: 60 / 60000, tr: 3, Vs: 0.03, Tc: 10, Th: 60, beta: 7, cyl: [[2, 0.1, 0.07, 1]], Lt: 0.9, Bt: 0.6, hm: 0.12, air: 15 },
+        lists: [{ key: 'cyl', box: 'cylRows', count: 'nCyl', max: 12, cls: 'hy-4', label: function (i) { return 'Cylinder ' + (i + 1); }, cols: [{ name: 'Number', min: 0, max: 1000, d: 0 }, { name: 'Bore', kind: 'mmd', min: 1e-3, max: 5 }, { name: 'Rod', kind: 'mmd', min: 1e-4, max: 5 }, { name: 'Stroke', kind: 'mmd', min: 1e-4, max: 100 }] }],
+        calc: function (S) { return HT.calc({ Q: S.Q, tr: S.tr * 60, cyl: S.cyl, Vs: S.Vs, beta: S.beta * 1e-4, Tc: S.Tc, Th: S.Th, air: S.air / 100, L: S.Lt, B: S.Bt, hmin: S.hm }); },
+        out: function (S, r, H) {
+            var nx = [r.std ? r.std + U.NB + 'L' : '', r.gal ? C.num(r.gal, 0) + U.NB + 'US gal' : ''].filter(Boolean).join(' or ');      /* both series, whatever units the page shows */
+            H.place('V ' + show('vol', r.Vtank, 4), show('lpm', S.Q, 4) + ' resting ' + sig(S.tr, 3) + ' min, ' + show('vol', r.Vrod, 3) + ' of rods');
+            H.status(r.gov === 'rest' ? 'Resting time governs' : 'Lowest level governs', 'success');
+            H.facts([['Tank volume', show('vol', r.Vtank, 4), nx ? 'Next common size ' + nx : 'Beyond the common sizes'], ['Highest oil volume', show('vol', r.Vmax, 4), 'Rods in, oil warm'], ['Lowest oil volume', show('vol', r.Vlow, 4), 'Rods out, oil cold'], ['Reserve', show('vol', r.Vres, 4), 'Below the lowest level allowed'],
+                ['Level swing from the rods', show('mmd', r.dhrod, 3), show('vol', r.Vrod, 3) + ' of oil'], ['Tank height needed inside', show('mmd', r.H, 4), 'On a base of ' + show('mmd', S.Lt, 3) + ' × ' + show('mmd', S.Bt, 3)]]);
+            H.note('The tank holds between ' + show('vol', r.Vlow, 4) + ' and ' + show('vol', r.Vmax, 4) + ' of oil, ' + mins(r.trest) + ' to ' + mins(r.tmax) + ' of pump flow. The level moves ' + show('mmd', r.dhrod + r.dhT, 3) + ' in all.' + (r.gov === 'reserve' ? ' The base is so large that covering the pump inlet takes more oil than the resting time. A smaller base saves oil.' : ''));
+            H.table([['Oil for the resting time, Q tr', show('vol', r.Vrest, 4), sig(S.tr, 3) + ' min at ' + show('lpm', S.Q, 4)], ['Oil the rods displace', show('vol', r.Vrod, 4), 'Σ n Ad s'], ['Oil that fills the cylinders', show('vol', r.Vcyl, 4), 'Cap ends, rods out'], ['Swell from ' + show('temp', S.Tc, 3) + ' to ' + show('temp', S.Th, 3), show('vol', r.dVT, 4), 'β ΔT of all the oil'],
+                ['Oil that may be used', show('vol', r.Vuse, 4), 'Highest volume less the reserve'], ['Air space', show('vol', r.Vair, 4), sig(S.air, 3) + ' % of the gross volume'], ['Lowest oil level', show('mmd', r.hlow, 4), 'Over the floor. Rods out, oil cold'], ['Filling level', show('mmd', r.hcold, 4), 'Rods in, oil cold'], ['Highest oil level', show('mmd', r.hmax, 4), 'Rods in, oil warm'], ['Oil to fill the system', show('vol', r.fill, 4), 'Tank, pipes and components, rods in']].concat(r.Hstd ? [['Inside height of a ' + r.std + ' L tank on this base', show('mmd', r.Hstd, 4), 'Gross volume over the base']] : []));
+            H.bar('Reservoir', 'V ' + show('vol', r.Vtank, 4) + ' · oil ' + show('vol', r.Vlow, 4) + ' to ' + show('vol', r.Vmax, 4));
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = HT.draw({ W: Math.min(w, 500), r: r, hmin: S.hm, t: { H: show('mmd', r.H, 4), L: show('mmd', S.Lt, 4), max: 'Highest ' + show('vol', r.Vmax, 3), cold: 'Filling ' + show('vol', r.Vcold, 3), low: 'Lowest ' + show('vol', r.Vlow, 3) } });
+            var k = 1000, a = [], b = [], i;
+            for (i = 0; i <= 1; i++) { a.push([i * 100, C.fromSI('mmd', (r.Vcold - r.Vrod * i) / r.base)]); b.push([i * 100, C.fromSI('mmd', (r.Vmax - r.Vrod * i) / r.base)]); }
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: b, cls: 'hy-c1' }, { pts: a, cls: 'hy-c2' }], name: 'Oil level as the rods run out', unit: C.unit('mmd'), xName: 'Rods out (%)', xmin: 0, xmax: 100, vmin0: false }) + H.legend([['hy-ln-1', 'Oil at ' + show('temp', S.Th, 3)], ['hy-ln-2', 'Oil at ' + show('temp', S.Tc, 3)]]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

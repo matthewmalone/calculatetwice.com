@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compressed Air Pipe Sizing Calculator – Calculate Twice</title>
+    <meta name="description" content="Isothermal pressure loss with changing density, velocity, Reynolds number and fittings, and the smallest EN 10255 or schedule 40 pipe within limits.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/compressed-air-pipe-sizing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Compressed Air Pipe Sizing Calculator – Calculate Twice">
+    <meta property="og:description" content="Isothermal pressure loss with changing density, velocity, Reynolds number and fittings, and the smallest EN 10255 or schedule 40 pipe within limits.">
+    <meta property="og:url" content="https://www.calculatetwice.com/compressed-air-pipe-sizing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compressed Air Pipe Sizing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Isothermal pressure loss with changing density, velocity, Reynolds number and fittings, and the smallest EN 10255 or schedule 40 pipe within limits.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/compressed-air-pipe-sizing.html#app", "name": "Compressed Air Pipe Sizing", "url": "https://www.calculatetwice.com/compressed-air-pipe-sizing.html", "description": "Isothermal pressure loss with changing density, velocity, Reynolds number and fittings, and the smallest EN 10255 or schedule 40 pipe within limits.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Compressed Air Pipe Sizing", "item": "https://www.calculatetwice.com/compressed-air-pipe-sizing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#compressed-air-pipe-sizing">Compressed Air Pipe Sizing</a>
+        <a href="#flow">Air Flow</a>
+        <a href="#pipe">Pipe and Fittings</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="compressed-air-pipe-sizing">
+        <h1 class="mb-3">Compressed Air Pipe Sizing</h1>
+        <p>Work out the pipe a flow of compressed air needs, or the pressure it loses in a given pipe. The air thins and speeds up as its pressure falls, and the page follows that along the pipe with its bends and valves.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Compressed Air Pipe Sizing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#flow" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="flow">
+        <h2 class="border-top pt-4 mt-5">Air Flow</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_mode">
+            <label for="in_mode">Work out</label>
+            <select class="form-select" id="in_mode" data-k="mode"><option value="d">Smallest standard pipe within the limits</option><option value="p">Pressure loss in a pipe</option></select>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Free air flow, Q<span class="calc-hint">At 20 °C and 1.013 bar</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="fadm" data-min="1e-07" data-max="1000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="fadm"></span></div>
+        </div>
+        <div class="calc-row" id="r_p1">
+            <label for="in_p1">Pressure at the start p1, gauge</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p1" data-k="p1" data-kind="pbar" data-min="1000.0" data-max="100000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_T">
+            <label for="in_T">Air temperature, T</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-40" data-max="200" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_dpl">
+            <label for="in_dpl">Highest pressure loss, and highest speed<span class="calc-hint">0.1 bar and 6 to 7 m/s for mains, up to 15 m/s in short branches</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_dpl" data-k="dpl" data-kind="pbar" data-min="1" data-max="10000000.0" data-d="3" step="any" inputmode="decimal" aria-label="Highest pressure loss"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_vl" data-k="vl" data-kind="vel" data-min="0.1" data-max="100" step="any" inputmode="decimal" aria-label="Highest speed"><span class="input-group-text" data-unit="vel"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_pe">
+            <label for="in_pe">Pressure needed at the end, gauge<span class="calc-hint">What the equipment asks for</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pe" data-k="pe" data-kind="pbar" data-min="0" data-max="100000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+    </section>
+
+    <section id="pipe">
+        <h2 class="border-top pt-4 mt-5">Pipe and Fittings</h2>
+        <div class="calc-row" id="r_list">
+            <label for="in_list">Standard pipes</label>
+            <select class="form-select" id="in_list" data-k="list"><option value="en">Steel tube EN 10255, medium</option><option value="s40">Steel pipe ASME B36.10, schedule 40</option></select>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Bore of the pipe, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Length of the pipe, L</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="m" data-min="0.001" data-max="1000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m"></span></div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Pipe surface</label>
+            <select class="form-select" id="in_mat" data-k="mat" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_kk">
+            <label for="in_kk">Mean roughness, k</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_kk" data-k="kk" data-kind="mmd" data-min="0" data-max="0.05" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_n0">
+            <label for="in_n0">90° elbows, tees run through and tees into the branch</label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_n0" data-k="n0" data-min="0" data-max="10000" data-d="0" data-int step="any" inputmode="decimal" aria-label="Number of 90° elbows"><input type="number" class="form-control" id="in_n1" data-k="n1" data-min="0" data-max="10000" data-d="0" data-int step="any" inputmode="decimal" aria-label="Number of tees run through"><input type="number" class="form-control" id="in_n2" data-k="n2" data-min="0" data-max="10000" data-d="0" data-int step="any" inputmode="decimal" aria-label="Number of tees into the branch"></div>
+        </div>
+        <div class="calc-row" id="r_n3">
+            <label for="in_n3">Ball valves, gate valves and globe valves</label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_n3" data-k="n3" data-min="0" data-max="10000" data-d="0" data-int step="any" inputmode="decimal" aria-label="Number of ball valves"><input type="number" class="form-control" id="in_n4" data-k="n4" data-min="0" data-max="10000" data-d="0" data-int step="any" inputmode="decimal" aria-label="Number of gate valves"><input type="number" class="form-control" id="in_n5" data-k="n5" data-min="0" data-max="10000" data-d="0" data-int step="any" inputmode="decimal" aria-label="Number of globe valves"></div>
+        </div>
+        <div class="calc-row" id="r_dpx">
+            <label for="in_dpx">Loss of filters, dryers and regulators</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dpx" data-k="dpx" data-kind="pbar" data-min="0" data-max="10000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="partTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The mass of air is the same all along the pipe. As friction lowers the pressure, the air expands and runs faster, which raises the loss for each metre. The page integrates this for air that keeps its temperature, as in long pipes.</li>
+            <li>The friction factor is that of Colebrook and White at the Reynolds number of the flow, which does not change along the pipe.</li>
+            <li>Each fitting counts as a length of the same pipe, in bores: 30 for a standard elbow, 20 for a tee run through, 60 for a tee into its branch, 3 for a ball valve, 8 for a gate valve and 340 for a globe valve, with valves fully open. The lengths are spread along the pipe, so the page does not show where each one drops the pressure or whether a narrow part chokes.</li>
+            <li>The smallest pipe is the first of the standard sizes that keeps the pressure loss, the speed and the pressure at the end within the limits. Slow air also lets water drop out at the drain legs.</li>
+            <li>A steady flow at constant temperature cannot pass √(R T), 0.845 of the speed of sound. Near a Reynolds number of 2300 to 4000 the friction factor is uncertain.</li>
+            <li>Every 0.14 bar less pressure at the compressor saves about 1 % of its energy at around 7 bar. A larger pipe saves only when the compressor pressure is turned down with it.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Isothermal flow with friction: F. M. White, Fluid Mechanics, 5th edition, section 9.7. Friction factor of Colebrook and White. Viscosity of air by Sutherland's formula.</li>
+            <li>Pipe sizes: EN 10255, medium series, and ASME B36.10, schedule 40. The bore is the outside diameter less twice the wall.</li>
+            <li>The roughness of the pipes, the lengths of the fittings and the limits to start with are typical values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. All pressures in the equations are absolute and temperatures in kelvin.</p>
+<h3 class="h6 mt-4">Flow</h3>
+<dl class="eq-list">
+<dt>Bore of a standard pipe</dt><dd><span class="eq"><var>d</var> = <var>d</var><sub>o</sub> − 2 <var>w</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>o</sub></span></th><td>Outside diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Wall thickness</td><td>m</td></tr></tbody></table></dd>
+<dt>Mass flow, and flow for each area</dt><dd><span class="eq"><span class="eq-one"><var>m</var> = <span class="eq-fr"><span><var>Q</var> <var>p</var><sub>n</sub></span><span><var>R</var> <var>T</var><sub>n</sub></span></span></span><span class="eq-one"><var>G</var> = <span class="eq-fr"><span>4 <var>m</var></span><span>π <var>d</var><sup>2</sup></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass flow</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Free air flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>n</sub></span></th><td>Pressure of the free air, 101 325</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>n</sub></span></th><td>Temperature of the free air, 293.15</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Mass flow for each area</td><td>kg/(s·m²)</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Density and speed at a pressure</dt><dd><span class="eq"><span class="eq-one"><var>ρ</var> = <span class="eq-fr"><span><var>p</var></span><span><var>R</var> <var>T</var></span></span></span><span class="eq-one"><var>v</var> = <span class="eq-fr"><span><var>G</var></span><span><var>ρ</var></span></span></span></span><span class="eq-note">At the start and at the end</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Mass flow for each area</td><td>kg/(s·m²)</td></tr></tbody></table></dd>
+<dt>Reynolds number</dt><dd><span class="eq"><var>Re</var> = <span class="eq-fr"><span><var>G</var> <var>d</var></span><span><var>μ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Mass flow for each area</td><td>kg/(s·m²)</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Viscosity of the air</td><td>Pa·s</td></tr></tbody></table></dd>
+<dt>Viscosity of air (Sutherland)</dt><dd><span class="eq"><var>μ</var> = 1.716 × 10<sup>−5</sup> <span class="eq-nw"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>T</var></span><span>273.15</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup class="eq-hi">1.5</sup></span><span class="eq-fr"><span>383.55</span><span><var>T</var> + 110.4</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Viscosity of the air</td><td>Pa·s</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Friction factor (Colebrook and White)</dt><dd><span class="eq"><span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> = −2 <span class="eq-fn">log</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>2.51</span><span><var>Re</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> + <span class="eq-fr"><span><var>k</var></span><span>3.7 <var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">64/<span class="eq"><var>Re</var></span> below 2300</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Mean roughness</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Pressure</h3>
+<dl class="eq-list">
+<dt>Length with the fittings</dt><dd><span class="eq"><var>L</var><sub>e</sub> = <var>L</var> + <var>d</var> Σ(<var>n</var><sub>i</sub> <var>e</var><sub>i</sub>)</span><span class="eq-note"><span class="eq"><var>e</var><sub>i</sub></span> is 30 for an elbow, 20 and 60 for a tee, 3 for a ball valve, 8 for a gate valve and 340 for a globe valve</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>e</sub></span></th><td>Length with the fittings</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Number of a fitting</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>i</sub></span></th><td>Length of a fitting in bores</td><td>–</td></tr></tbody></table></dd>
+<dt>Pressure at the end</dt><dd><span class="eq"><var>p</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span> − <var>p</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span> = <var>G</var><sup>2</sup> <var>R</var> <var>T</var><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>λ</var> <span class="eq-fr"><span><var>L</var><sub>e</sub></span><span><var>d</var></span></span> + 2 <span class="eq-fn">ln</span> <span class="eq-fr"><span><var>p</var><sub>1</sub></span><span><var>p</var><sub>2</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Solved for <span class="eq"><var>p</var><sub>2</sub></span> by halving. <span class="eq"><var>p</var><sub>1</sub></span> is the pressure after the filters and dryers</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Pressure at the start</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure at the end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Mass flow for each area</td><td>kg/(s·m²)</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>e</sub></span></th><td>Length with the fittings</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Pressure loss</dt><dd><span class="eq">Δ<var>p</var> = <var>p</var><sub>1</sub> − <var>p</var><sub>2</sub> + Δ<var>p</var><sub>x</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure loss</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Pressure at the start</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure at the end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var><sub>x</sub></span></th><td>Loss of filters, dryers and regulators</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Flow limit at a steady temperature</dt><dd><span class="eq"><var>p</var><sub>2</sub> = <var>G</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>R</var> <var>T</var></span></span></span><span class="eq-note">The lowest pressure this flow can reach, at a speed of √(R T), 0.845 of the speed of sound</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Pressure at the end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Mass flow for each area</td><td>kg/(s·m²)</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Loss with a steady density</dt><dd><span class="eq">Δ<var>p</var><sub>i</sub> = <var>λ</var> <span class="eq-fr"><span><var>L</var><sub>e</sub></span><span><var>d</var></span></span><span class="eq-fr"><span><var>ρ</var> <var>v</var><sup>2</sup></span><span>2</span></span></span><span class="eq-note">With the density and speed at the start, for comparison</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var><sub>i</sub></span></th><td>Loss with a steady density</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>e</sub></span></th><td>Length with the fittings</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr></tbody></table></dd>
+<dt>Mach number</dt><dd><span class="eq"><var>M</var> = <span class="eq-fr"><span><var>v</var></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1.4 <var>R</var> <var>T</var></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Mach number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Gas constant of air, 287.05</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature</td><td>K</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="compressed-air-receiver-sizing.html">Compressed Air Receiver Sizing</a><span class="text-body-secondary">Volume for a peak and for the compressor.</span></li><li><a href="compressed-air-leakage-cost.html">Compressed Air Leakage Cost</a><span class="text-body-secondary">Air, energy and money lost to leaks.</span></li><li><a href="pneumatic-cylinder-air-consumption.html">Pneumatic Cylinder Air Consumption</a><span class="text-body-secondary">Free air used by a group of cylinders.</span></li><li><a href="pipe-pressure-drop.html">Pipe Pressure Drop</a><span class="text-body-secondary">Losses along a line of pipes.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#compressed-air-pipe-sizing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-engine.js?v=f1a02a9456"></script>
+<script src="air-pipe.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Compressed Air Pipe Sizing. The calculation and drawing are in air-pipe.js, the friction factor in fluid-engine.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, AP = window.AIRPIPE, F = window.FLUID, CH = window.HUI, C = window.CORE, PA = 101325;
+    if (!U || !AP || !F) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, esc = C.esc;
+    U.page({
+        key: 'ct.airpipe.v1', anchor: 'compressed-air-pipe-sizing', name: 'Compressed air pipe',
+        def: { u: 'si', mode: 'd', Q: 0.1, p1: 7e5, T: 20, dpl: 0.1e5, vl: 7, pe: 6e5, list: 'en', d: 0.0531, L: 100, mat: 2, kk: 0.0001, n0: 6, n1: 4, n2: 1, n3: 2, n4: 0, n5: 0, dpx: 0 },
+        init: function () { $('in_mat').innerHTML = F.ROUGH.slice(0, 11).map(function (q, i) { return '<option value="' + i + '">' + esc(q[0]) + '</option>'; }).join('') + '<option value="-1">Own roughness</option>'; },
+        rows: function (S) { $('r_d').hidden = S.mode === 'd'; $('r_kk').hidden = S.mat >= 0; },
+        calc: function (S) {
+            var o = { Q: S.Q, L: S.L, n: [S.n0, S.n1, S.n2, S.n3, S.n4, S.n5], dpx: S.dpx, p1: S.p1, pa: PA, T: S.T, k: S.mat >= 0 ? F.ROUGH[S.mat][1] / 1000 : S.kk }, z, d = S.d;
+            if (!(S.dpx < S.p1)) { return { err: 'The filters, dryers and regulators take all of the pressure. Lower their loss or raise the pressure at the start.', badge: 'No pressure left' }; }
+            z = AP.sizes(o, S.list, S.dpl, S.vl, S.pe);
+            if (S.mode === 'd') { if (z.pick < 0) { return { err: S.p1 - S.dpx < S.pe ? 'The pressure behind the filters and dryers is already below the pressure needed at the end.' : S.dpx > S.dpl ? 'The filters and dryers alone lose more than the highest pressure loss.' : 'No pipe of this list keeps within the limits. Allow more pressure loss or speed, or split the flow.', badge: 'No pipe fits' }; } d = z.rows[z.pick].d; }
+            var r = AP.loss(Object.assign({ d: d }, o));
+            if (r.dead === 'low') { return { err: 'The pressure is used up before the end of the pipe. Use a larger pipe, a shorter one or a higher pressure.', badge: 'No pressure left' }; }
+            if (r.dead) { return { err: 'The pipe cannot pass this flow. Air at a steady temperature reaches its flow limit, at 0.845 of the speed of sound, before the end. Use a larger pipe, a shorter one or a higher pressure.', badge: 'Flow limit reached' }; }
+            r.d = d; r.z = z; r.o = o; return r;
+        },
+        out: function (S, r, H) {
+            var low = r.p2 < S.pe, ok = r.dp <= S.dpl && r.v2 <= S.vl && !low, nm = S.mode === 'd' ? r.z.rows[r.z.pick].name : 'Ø' + show('mmd', r.d, 4);
+            H.place(S.mode === 'd' ? nm : 'Δp ' + show('pbar', r.dp, 3), show('fadm', S.Q, 4) + ' of free air at ' + show('pbar', S.p1, 4) + ', ' + show('m', S.L, 4) + ' long');
+            H.status(ok ? 'Within the limits' : low ? 'Too little pressure at the end' : r.dp > S.dpl ? 'Pressure loss too high' : 'Too fast', ok ? 'success' : 'warning');
+            H.facts([['Pressure loss, Δp', show('pbar', r.dp, 3), sig(r.dp / S.p1 * 100, 2) + ' % of the pressure at the start', r.dp <= S.dpl], ['Pressure at the end, p2', show('pbar', r.p2, 4), 'Gauge, ' + show('pbar', S.pe, 4) + ' needed', !low], ['Speed, start and end', show('vel', r.v1, 3), 'At the end ' + show('vel', r.v2, 3), r.v2 <= S.vl], ['Bore, d', show('mmd', r.d, 4), S.mode === 'd' ? nm + ', the smallest that fits' : 'As given'],
+                ['Air flow in the pipe', show('fad', r.q1, 4), 'At its own pressure, at the start'], ['Mass flow', show('kgs', r.m, 4), 'Same all along']]);
+            H.note((S.mode === 'd' ? nm + ' is the smallest pipe that keeps the loss under ' + show('pbar', S.dpl, 3) + ' and the speed under ' + show('vel', S.vl, 3) + '. ' : '') + 'The air loses ' + show('pbar', r.dp, 3) + ' on the way and speeds up from ' + show('vel', r.v1, 3) + ' to ' + show('vel', r.v2, 3) + '.' + (ok ? '' : S.p1 - S.dpx < S.pe ? ' The pressure behind the filters and dryers is already below the ' + show('pbar', S.pe, 4) + ' needed at the end.' : ' A larger pipe is needed to keep within the limits.'));
+            H.table((S.dpx ? [['Pressure behind the filters and dryers', show('pbar', r.p1p, 4), 'Gauge, where the pipe starts']] : []).concat([['Reynolds number, and friction factor λ', sig(r.Re, 4) + ', ' + sig(r.lam, 3), r.mid ? 'Between laminar and turbulent, so uncertain' : r.Re <= 2300 ? 'Laminar' : 'Colebrook and White'], ['Length with the fittings', show('m', r.Le, 4), 'The fittings count for ' + sig(r.ld, 4) + ' bores, ' + show('m', r.ld * r.d, 3)], ['Loss in the pipe and fittings', show('pbar', r.dpp, 3), show('pbar', r.dpp / S.L * 100, 3) + ' for each ' + show('m', 100, 3)], ['Loss with the density at the start all along', show('pbar', r.dpi, 3), 'For comparison'],
+                ['Density, start and end', show('dens', r.rho1, 3) + ', ' + show('dens', r.rho2, 3), ''], ['Air flow at the end', show('fad', r.q2, 4), 'At its own pressure'], ['Mach number at the end', sig(r.ma, 2), r.ma > 0.3 ? 'High. The steady temperature is less certain' : 'Well under 0.3']]));
+            var a = r.z.rows, i = S.mode === 'd' ? r.z.pick : a.reduce(function (b, q, k) { return Math.abs(q.d - r.d) < Math.abs(a[b].d - r.d) ? k : b; }, 0), s = Math.max(0, Math.min(a.length - 7, i - 3)), w = a.slice(s, s + 7);
+            H.grid(['Pipe', 'Outside diameter and wall', 'Bore', 'Pressure loss', 'Speed at the end', 'Limits'], w.map(function (q) { return [q.name, sig(C.fromSI('mmd', q.od), 4) + ' × ' + show('mmd', q.w, 3), show('mmd', q.d, 4), q.r.dead ? 'Cannot pass' : show('pbar', q.r.dp, 3), q.r.dead ? '–' : show('vel', q.r.v2, 3), q.ok ? 'Within' : 'Outside']; }), S.mode === 'd' ? r.z.pick - s : -1);
+            H.bar('Compressed air pipe', nm + ' · Δp ' + show('pbar', r.dp, 3) + ' · ' + show('vel', r.v2, 3));
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = AP.draw({ W: Math.min(w, 500), d: r.d / 0.155, t: { p1: 'p1 ' + show('pbar', S.p1, 4) + (S.dpx ? ', pipe ' + show('pbar', r.p1p, 4) : ''), v1: 'v1 ' + show('vel', r.v1, 3), p2: 'p2 ' + show('pbar', r.p2, 4), v2: 'v2 ' + show('vel', r.v2, 3), L: 'L ' + show('m', S.L, 4), d: 'd' } });
+            var a = [], k, x0 = C.fromSI('pbar', S.p1 - S.dpx);
+            for (k = 0; k <= 30; k++) { a.push([C.fromSI('m', S.L) * k / 30, k ? C.fromSI('pbar', r.at(k / 30)) : x0]); }
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: a, cls: 'hy-c1' }], name: 'Pressure along the pipe, gauge', unit: C.unit('pbar'), xName: 'Distance (' + C.unit('m') + ')', xmin: 0, xmax: C.fromSI('m', S.L), vmin0: false, hline: { v: C.fromSI('pbar', Math.max(S.p1 - S.dpl, S.pe)), label: 'Lowest wanted' } });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

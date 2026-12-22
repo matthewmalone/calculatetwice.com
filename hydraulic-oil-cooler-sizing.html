@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Oil Cooler Sizing Calculator – Calculate Twice</title>
+    <meta name="description" content="Heat from pump, motors, valves, relief valve and pipes, tank heat loss, cooling capacity for the duty cycle, and oil temperature over time.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hydraulic-oil-cooler-sizing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hydraulic Oil Cooler Sizing Calculator – Calculate Twice">
+    <meta property="og:description" content="Heat from pump, motors, valves, relief valve and pipes, tank heat loss, cooling capacity for the duty cycle, and oil temperature over time.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hydraulic-oil-cooler-sizing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydraulic Oil Cooler Sizing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Heat from pump, motors, valves, relief valve and pipes, tank heat loss, cooling capacity for the duty cycle, and oil temperature over time.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hydraulic-oil-cooler-sizing.html#app", "name": "Hydraulic Oil Cooler Sizing", "url": "https://www.calculatetwice.com/hydraulic-oil-cooler-sizing.html", "description": "Heat from pump, motors, valves, relief valve and pipes, tank heat loss, cooling capacity for the duty cycle, and oil temperature over time.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hydraulic Oil Cooler Sizing", "item": "https://www.calculatetwice.com/hydraulic-oil-cooler-sizing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hydraulic-oil-cooler-sizing">Hydraulic Oil Cooler Sizing</a>
+        <a href="#losses">Losses on Load</a>
+        <a href="#duty">Duty and Tank</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hydraulic-oil-cooler-sizing">
+        <h1 class="mb-3">Hydraulic Oil Cooler Sizing</h1>
+        <p>Work out the heat a hydraulic system makes and the cooler it needs. Give the losses of the pump, motors, valves and pipes, how much of the time they run and the tank, and see the oil temperature with and without a cooler.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hydraulic Oil Cooler Sizing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#losses" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="losses">
+        <h2 class="border-top pt-4 mt-5">Losses on Load</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_pp">
+            <label for="in_pp">Pump: pressure and flow</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_pp" data-k="pp" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Pump pressure"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Qp" data-k="Qp" data-kind="lpm" data-min="0" data-max="1000.0" step="any" inputmode="decimal" aria-label="Pump flow"><span class="input-group-text" data-unit="lpm"></span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_ep">
+            <label for="in_ep">Overall efficiency of the pump</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ep" data-k="ep" data-min="1" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_pm">
+            <label for="in_pm">Motors and cylinders: pressure drop and flow</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_pm" data-k="pm" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Pressure drop of the motors and cylinders"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Qm" data-k="Qm" data-kind="lpm" data-min="0" data-max="1000.0" step="any" inputmode="decimal" aria-label="Flow through the motors and cylinders"><span class="input-group-text" data-unit="lpm"></span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_em">
+            <label for="in_em">Their overall efficiency</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_em" data-k="em" data-min="1" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_pv">
+            <label for="in_pv">Valves: pressure drop and flow</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_pv" data-k="pv" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Pressure drop of the valves"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Qv" data-k="Qv" data-kind="lpm" data-min="0" data-max="1000.0" step="any" inputmode="decimal" aria-label="Flow through the valves"><span class="input-group-text" data-unit="lpm"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_pr">
+            <label for="in_pr">Relief valve: pressure and average flow over it<span class="calc-hint">All of its power turns to heat</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_pr" data-k="pr" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Relief pressure"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Qr" data-k="Qr" data-kind="lpm" data-min="0" data-max="1000.0" step="any" inputmode="decimal" aria-label="Flow over the relief valve"><span class="input-group-text" data-unit="lpm"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_pl">
+            <label for="in_pl">Pipes and hoses: pressure drop and flow</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_pl" data-k="pl" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Pressure drop of the pipes"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Ql" data-k="Ql" data-kind="lpm" data-min="0" data-max="1000.0" step="any" inputmode="decimal" aria-label="Flow through the pipes"><span class="input-group-text" data-unit="lpm"></span></div></div>
+        </div>
+    </section>
+
+    <section id="duty">
+        <h2 class="border-top pt-4 mt-5">Duty and Tank</h2>
+        <div class="calc-row" id="r_duty">
+            <label for="in_duty">Share of the time on load, and length of a cycle<span class="calc-hint">100 % for continuous running</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_duty" data-k="duty" data-min="0" data-max="100" step="any" inputmode="decimal" aria-label="Share of the time on load"><span class="input-group-text">%</span></div><div class="input-group"><input type="number" class="form-control" id="in_tc" data-k="tc" data-min="0.1" data-max="100000.0" step="any" inputmode="decimal" aria-label="Cycle"><span class="input-group-text">s</span></div></div>
+        </div>
+        <div class="calc-row" id="r_Pi">
+            <label for="in_Pi">Heat made off load<span class="calc-hint">Pump idling, with the flow circulating</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Pi" data-k="Pi" data-kind="watt" data-min="0" data-max="100000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="watt"></span></div>
+        </div>
+        <div class="calc-row" id="r_Ta">
+            <label for="in_Ta">Temperature of the air, and highest temperature of the oil<span class="calc-hint">Oil at 40 to 60 °C suits most systems</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_Ta" data-k="Ta" data-kind="temp" data-min="-50" data-max="80" step="any" inputmode="decimal" aria-label="Air temperature"><span class="input-group-text" data-unit="temp"></span></div><div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-40" data-max="150" step="any" inputmode="decimal" aria-label="Highest oil temperature"><span class="input-group-text" data-unit="temp"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_A">
+            <label for="in_A">Tank surface that gives off heat, A<span class="calc-hint">The sides wetted by oil, and the floor if air passes under it</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_A" data-k="A" data-kind="m2" data-min="0" data-max="10000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m2"></span></div>
+        </div>
+        <div class="calc-row" id="r_k">
+            <label for="in_k">Heat transfer coefficient of the tank, k<span class="calc-hint">About 14 W/(m²·K) for a steel tank in free air, less in still corners, more with a fan</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_k" data-k="k" data-kind="htc" data-min="0" data-max="200" step="any" inputmode="decimal"><span class="input-group-text" data-unit="htc"></span></div>
+        </div>
+        <div class="calc-row" id="r_V">
+            <label for="in_V">Oil in the system</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_V" data-k="V" data-kind="vol" data-min="0.0001" data-max="10000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vol"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Power that does no work on the load ends as heat in the oil. The page adds the share the pump and motors lose and the pressure lost in valves and pipes, each as pressure drop times flow.</li>
+            <li>The tank gives off heat in proportion to its surface and the difference between oil and air. The cooler takes the rest.</li>
+            <li>The oil warms while on load and cools off load. The page follows one stretch of each until the cycle repeats itself, and sizes the cooler so that the highest point stays at the temperature entered. Long cycles need more than the average heat. Several short loads in a cycle need less.</li>
+            <li>The power the pump gives the oil should equal what the motors, valves and pipes take. The page shows the difference. Average flows over the same time make them agree.</li>
+            <li>Coolers are listed by the heat they take for each degree between the oil in and the air in. The page works out this rating from the capacity needed. Choose a cooler that reaches it at the oil flow through the cooler.</li>
+            <li>Without a cooler the oil warms towards the temperature at which the tank gives off all the heat. The curves show the average, without the rise and fall within a cycle.</li>
+            <li>Gallons are US gallons.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Heat made in the system and heat exchangers: A. Esposito, Fluid Power with Applications, 7th edition, chapter 11, Ancillary Hydraulic Devices.</li>
+            <li>The density of 870 kg/m³ and specific heat of 1880 J/(kg·K) of mineral oil, and the heat transfer coefficient of the tank, are typical values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Heat Made</h3>
+<dl class="eq-list">
+<dt>Pump</dt><dd><span class="eq"><var>P</var><sub>1</sub> = <var>p</var><sub>p</sub> <var>Q</var><sub>p</sub> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>1</span><span><var>η</var><sub>p</sub></span></span> − 1<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>1</sub></span></th><td>Heat from the pump</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>p</sub></span></th><td>Pump pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>p</sub></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>p</sub></span></th><td>Overall efficiency of the pump</td><td>–</td></tr></tbody></table></dd>
+<dt>Motors and cylinders</dt><dd><span class="eq"><var>P</var><sub>2</sub> = <var>p</var><sub>m</sub> <var>Q</var><sub>m</sub> (1 − <var>η</var><sub>m</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>2</sub></span></th><td>Heat from the motors and cylinders</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>m</sub></span></th><td>Pressure drop of the motors and cylinders</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>m</sub></span></th><td>Flow through them</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>m</sub></span></th><td>Their overall efficiency</td><td>–</td></tr></tbody></table></dd>
+<dt>Valves, relief valve and pipes</dt><dd><span class="eq"><var>P</var><sub>3</sub> = Δ<var>p</var> <var>Q</var></span><span class="eq-note">Each with its own pressure drop and flow</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>3</sub></span></th><td>Heat from a valve or pipe</td><td>W</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure drop</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr></tbody></table></dd>
+<dt>Heat on load</dt><dd><span class="eq"><var>P</var><sub>on</sub> = <var>P</var><sub>1</sub> + <var>P</var><sub>2</sub> + Σ<var>P</var><sub>3</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>on</sub></span></th><td>Heat on load</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>1</sub></span></th><td>Heat from the pump</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>2</sub></span></th><td>Heat from the motors and cylinders</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>3</sub></span></th><td>Heat from a valve or pipe</td><td>W</td></tr></tbody></table></dd>
+<dt>Average over the duty cycle</dt><dd><span class="eq"><var>P</var><sub>av</sub> = <var>P</var><sub>on</sub> <var>x</var> + <var>P</var><sub>i</sub> (1 − <var>x</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>av</sub></span></th><td>Average heat</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>on</sub></span></th><td>Heat on load</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Share of the time on load</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>i</sub></span></th><td>Heat off load</td><td>W</td></tr></tbody></table></dd>
+<dt>Power not accounted for</dt><dd><span class="eq"><var>P</var><sub>g</sub> = <var>p</var><sub>p</sub> <var>Q</var><sub>p</sub> − <var>p</var><sub>m</sub> <var>Q</var><sub>m</sub> − ΣΔ<var>p</var> <var>Q</var></span><span class="eq-note">Near zero when the flows and pressures agree</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>g</sub></span></th><td>Power not accounted for</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>p</sub></span></th><td>Pump pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>p</sub></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>m</sub></span></th><td>Pressure drop of the motors and cylinders</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>m</sub></span></th><td>Flow through them</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure drop</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Cooling</h3>
+<dl class="eq-list">
+<dt>Given off by the tank</dt><dd><span class="eq"><var>P</var><sub>t</sub> = <var>k</var> <var>A</var>(<var>T</var> − <var>T</var><sub>a</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>t</sub></span></th><td>Heat given off by the tank</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Heat transfer coefficient of the tank</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Tank surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Highest oil temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>a</sub></span></th><td>Air temperature</td><td>°C</td></tr></tbody></table></dd>
+<dt>Heat given off for each degree</dt><dd><span class="eq"><var>K</var> = <var>k</var> <var>A</var> + <var>k</var><sub>c</sub></span><span class="eq-note">By the tank and the cooler</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Heat given off for each degree over the air</td><td>W/°C</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Heat transfer coefficient of the tank</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Tank surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Cooling for each degree</td><td>W/°C</td></tr></tbody></table></dd>
+<dt>Oil over the air at the end of the load, once the cycle repeats</dt><dd><span class="eq"><span class="eq-one"><var>θ</var><sub>1</sub> = <span class="eq-fr"><span><var>P</var><sub>on</sub> <var>e</var><sub>1</sub> + (1 − <var>e</var><sub>1</sub>) <var>P</var><sub>i</sub> <var>e</var><sub>2</sub></span><span><var>K</var> <var>e</var></span></span></span><span class="eq-one"><var>e</var><sub>1</sub> = 1 − <span class="eq-fn">e</span><sup>−<var>K</var> <var>x</var> <var>t</var><sub>c</sub>/<var>C</var></sup></span></span><span class="eq-note"><span class="eq"><var>e</var><sub>2</sub></span> takes <span class="eq">1 − <var>x</var></span> in place of <span class="eq"><var>x</var></span>, and <span class="eq"><var>e</var></span> takes 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>1</sub></span></th><td>Oil over the air at the end of the load</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>on</sub></span></th><td>Heat on load</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>1</sub></span></th><td>Share of the way to the settled temperature on load</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>i</sub></span></th><td>Heat off load</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>2</sub></span></th><td>The same off load</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Heat given off for each degree over the air</td><td>W/°C</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>The same over the whole cycle</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Share of the time on load</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>c</sub></span></th><td>Length of a cycle</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Heat stored for each degree</td><td>J/°C</td></tr></tbody></table></dd>
+<dt>At the end of the stretch off load</dt><dd><span class="eq"><var>θ</var><sub>2</sub> = <span class="eq-fr"><span><var>P</var><sub>i</sub> <var>e</var><sub>2</sub> + (1 − <var>e</var><sub>2</sub>) <var>P</var><sub>on</sub> <var>e</var><sub>1</sub></span><span><var>K</var> <var>e</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub></span></th><td>Oil over the air at the end of the stretch off load</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>i</sub></span></th><td>Heat off load</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>2</sub></span></th><td>The same off load</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>on</sub></span></th><td>Heat on load</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>1</sub></span></th><td>Share of the way to the settled temperature on load</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Heat given off for each degree over the air</td><td>W/°C</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>The same over the whole cycle</td><td>–</td></tr></tbody></table></dd>
+<dt>Cooler for the duty</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">max</span>(<var>θ</var><sub>1</sub>, <var>θ</var><sub>2</sub>) = <var>T</var> − <var>T</var><sub>a</sub></span><span class="eq-one"><var>P</var><sub>c</sub> = <var>k</var><sub>c</sub>(<var>T</var> − <var>T</var><sub>a</sub>)</span></span><span class="eq-note">Solved for <span class="eq"><var>k</var><sub>c</sub></span> by halving. Zero when the tank alone is enough</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>1</sub></span></th><td>Oil over the air at the end of the load</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub></span></th><td>Oil over the air at the end of the stretch off load</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Highest oil temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>a</sub></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Cooler for the duty</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Cooling for each degree</td><td>W/°C</td></tr></tbody></table></dd>
+<dt>By the average heat, and for continuous load</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>cm</sub> = <var>P</var><sub>av</sub> − <var>P</var><sub>t</sub></span><span class="eq-one"><var>P</var><sub>cc</sub> = <var>P</var><sub>on</sub> − <var>P</var><sub>t</sub></span></span><span class="eq-note">Zero when the tank gives off more</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>cm</sub></span></th><td>Cooler by the average heat</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>av</sub></span></th><td>Average heat</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>t</sub></span></th><td>Heat given off by the tank</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>cc</sub></span></th><td>Cooler for continuous load</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>on</sub></span></th><td>Heat on load</td><td>W</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Oil Temperature</h3>
+<dl class="eq-list">
+<dt>Heat stored for each degree, and time constant</dt><dd><span class="eq"><span class="eq-one"><var>C</var> = <var>ρ</var> <var>c</var> <var>V</var></span><span class="eq-one"><var>τ</var> = <span class="eq-fr"><span><var>C</var></span><span><var>k</var> <var>A</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Heat stored for each degree</td><td>J/°C</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the oil, 870</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Specific heat of the oil, 1880</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Oil in the system</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Time constant</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Heat transfer coefficient of the tank</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Tank surface</td><td>m²</td></tr></tbody></table></dd>
+<dt>Temperature from a cold start</dt><dd><span class="eq"><var>T</var>(<var>t</var>) = <var>T</var><sub>a</sub> + <span class="eq-fr"><span><var>P</var><sub>av</sub></span><span><var>k</var> <var>A</var></span></span>(1 − <span class="eq-fn">e</span><sup>−<var>t</var>/<var>τ</var></sup>)</span><span class="eq-note">With the cooler <span class="eq"><var>k</var> <var>A</var> + <var>k</var><sub>c</sub></span> in place of <span class="eq"><var>k</var> <var>A</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Highest oil temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>a</sub></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>av</sub></span></th><td>Average heat</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Heat transfer coefficient of the tank</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Tank surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Time constant</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Cooling for each degree</td><td>W/°C</td></tr></tbody></table></dd>
+<dt>Settled temperature without a cooler</dt><dd><span class="eq"><var>T</var><sub>s</sub> = <var>T</var><sub>a</sub> + <span class="eq-fr"><span><var>P</var><sub>av</sub></span><span><var>k</var> <var>A</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>s</sub></span></th><td>Settled temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>a</sub></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>av</sub></span></th><td>Average heat</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Heat transfer coefficient of the tank</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Tank surface</td><td>m²</td></tr></tbody></table></dd>
+<dt>Time to the highest temperature, without a cooler</dt><dd><span class="eq"><var>t</var> = −<var>τ</var> <span class="eq-fn">ln</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span>(<var>T</var> − <var>T</var><sub>a</sub>) <var>k</var> <var>A</var></span><span><var>P</var><sub>av</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Time constant</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Highest oil temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>a</sub></span></th><td>Air temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Heat transfer coefficient of the tank</td><td>W/(m²·K)</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Tank surface</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>av</sub></span></th><td>Average heat</td><td>W</td></tr></tbody></table></dd>
+<dt>Swing within a cycle</dt><dd><span class="eq">Δ<var>T</var> = |<var>θ</var><sub>1</sub> − <var>θ</var><sub>2</sub>|</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>T</var></span></th><td>Swing of the oil temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>1</sub></span></th><td>Oil over the air at the end of the load</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub></span></th><td>Oil over the air at the end of the stretch off load</td><td>°C</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-reservoir-sizing.html">Hydraulic Reservoir Sizing</a><span class="text-body-secondary">Tank volume and oil levels.</span></li><li><a href="hydraulic-pump-sizing.html">Hydraulic Pump Sizing</a><span class="text-body-secondary">Displacement, torque and power of the pump.</span></li><li><a href="hydraulic-motor-sizing.html">Hydraulic Motor Sizing</a><span class="text-body-secondary">Displacement and flow for a torque and speed.</span></li><li><a href="heat-exchanger.html">Heat Exchanger</a><span class="text-body-secondary">Size a cooler by the LMTD and NTU methods.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hydraulic-oil-cooler-sizing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="hyd-cooler.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydraulic Oil Cooler Sizing. The calculation and drawing are in hyd-cooler.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, HC = window.HYDCOOL, CH = window.HUI, C = window.CORE;
+    if (!U || !HC) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    function time(t) { return t === null || !isFinite(t) ? '–' : t < 5400 ? sig(t / 60, 3) + U.NB + 'min' : sig(t / 3600, 3) + U.NB + 'h'; }
+    U.page({
+        key: 'ct.hydcool.v1', anchor: 'hydraulic-oil-cooler-sizing', name: 'Oil cooler',
+        def: { u: 'si', pp: 160e5, Qp: 1e-3, ep: 87, pm: 143e5, Qm: 0.95e-3, em: 85, pv: 12e5, Qv: 0.95e-3, pr: 160e5, Qr: 0.05e-3, pl: 5e5, Ql: 0.95e-3, duty: 60, tc: 120, Pi: 600, Ta: 25, T: 55, A: 2.2, k: 14, V: 0.2 },
+        calc: function (S) { return HC.calc({ pp: S.pp, Qp: S.Qp, ep: S.ep / 100, pm: S.pm, Qm: S.Qm, em: S.em / 100, pv: S.pv, Qv: S.Qv, pr: S.pr, Qr: S.Qr, pl: S.pl, Ql: S.Ql, duty: S.duty / 100, tc: S.tc, Pi: S.Pi, A: S.A, k: S.k, Ta: S.Ta, T: S.T, V: S.V, rho: 870, c: 1880 }); },
+        out: function (S, r, H) {
+            var need = r.Pc > 0, needc = r.Pcc > 0, gap = Math.abs(r.gap) > 0.01 * Math.max(r.Phyd, r.Pout), odd = S.Qr > 0 && S.pr > S.pp * (1 + 1e-6), off = gap || odd;
+            H.place(need ? 'Cooler ' + show('watt', r.Pc, 3) : 'No cooler needed', 'Oil up to ' + show('temp', S.T, 3) + ' in air at ' + show('temp', S.Ta, 3) + ', on load ' + sig(S.duty, 3) + ' % of the time');
+            H.status(off ? 'Check the power balance' : need ? 'Cooler needed' : needc && S.duty < 100 ? 'Only for continuous load' : 'Tank is enough', off || need ? 'warning' : 'success');
+            H.facts([['Heat on load', show('watt', r.Pon, 4), r.Pin > 0 ? sig(r.Pon / r.Pin * 100, 3) + ' % of the drive power' : ''], ['Average heat', show('watt', r.Pav, 4), 'Over the duty cycle'], ['The tank can give off', show('watt', r.Pt, 3), 'k A (T − Ta), at ' + show('temp', S.T, 3)], ['Cooler for this duty', show('watt', r.Pc, 4), show('kwc', r.kc, 3) + ' oil to air, for the highest point of the cycle'],
+                ['Cooler for continuous load', show('watt', r.Pcc, 4), show('kwc', r.kcc, 3) + ' oil to air'], ['Oil without a cooler', isFinite(r.Tinf) ? show('temp', r.Tinf, 4) : 'Keeps rising', isFinite(r.Tinf) ? 'Average after a long run' : 'The tank gives off nothing', r.Tinf <= S.T]]);
+            H.note((odd ? 'The relief valve cannot open above the pressure of the pump. ' : '') + (gap ? 'The pump gives ' + show('watt', r.Phyd, 4) + ' to the oil and the motors, valves and pipes take ' + show('watt', r.Pout, 4) + '. Check the flows and pressures. ' : '') + (need ? 'The system makes ' + show('watt', r.Pav, 3) + ' on average and the tank can give off ' + show('watt', r.Pt, 3) + '.' + (r.tr !== null ? ' Without a cooler the oil passes ' + show('temp', S.T, 3) + ' after ' + time(r.tr) + (isFinite(r.Tinf) ? ' and settles near ' + show('temp', r.Tinf, 3) + '.' : ' and keeps warming.') : ' Without a cooler only the peaks of the cycle pass ' + show('temp', S.T, 3) + '.') : 'The tank gives off all the heat at this duty. The oil settles near ' + show('temp', r.Tinf, 3) + '.' + (needc ? ' On load without a break it would need ' + show('watt', r.Pcc, 3) + ' of cooling.' : '')));
+            H.table(r.parts.map(function (q) { return [q[0], show('watt', q[1], 4), r.Pon > 0 ? sig(q[1] / r.Pon * 100, 3) + ' % of the heat on load' : '']; }).concat([
+                ['Drive power of the pump', show('watt', r.Pin, 4), 'Flow × pressure ÷ efficiency'], ['Power the pump gives the oil, and the parts take', show('watt', r.Phyd, 4) + ', ' + show('watt', r.Pout, 4), gap ? show('watt', Math.abs(r.gap), 3) + (r.gap > 0 ? ' not accounted for' : ' too much') : 'In balance'], ['Cooler by the average heat alone', show('watt', r.Pcm, 4), r.Pc > r.Pcm * (1 + 1e-6) ? 'Lets the oil pass ' + show('temp', S.T, 3) + ' in every cycle' : 'The same at this duty'], ['Heat to warm the oil by a degree', show('heat', r.C * (H.imp() ? 1 / 1.8 : 1), 4) + (H.imp() ? ' per °F' : ' per °C'), show('vol', S.V, 4) + ' of oil'], ['Warming from cold', show('dtemp', r.rate * 60, 3) + ' a minute', 'At the average heat'],
+                ['Time constant', time(r.tau), 'Heat stored over heat given off'], ['Time to ' + show('temp', S.T, 3) + ' without a cooler', time(r.tr) + ', ' + time(r.trc), 'At the average heat, and on load without a break'], ['Swing of the oil temperature in a cycle', show('dtemp', r.dT, 3), need ? 'With the cooler' : 'With the tank alone']]));
+            H.bar('Oil cooler', 'Heat ' + show('watt', r.Pav, 3) + ' · tank ' + show('watt', r.Pt, 3) + ' · cooler ' + show('watt', r.Pc, 3));
+        },
+        figs: function (S, r, H, w) {
+            var L = r.parts.map(function (q) { return [q[0], q[1] * S.duty / 100, null]; }); L.push(['Off load', S.Pi * (1 - S.duty / 100), null]);
+            var out = [['Tank', Math.min(r.Pt, r.Pav)], ['Cooler', r.Pc]], m = Math.max.apply(null, L.concat(out).map(function (q) { return q[1]; }).concat([1e-9]));
+            $('figA').innerHTML = HC.bars({ W: Math.min(w, 480), title: 'Average heat made and given off', rows: L.map(function (q) { return [q[0], q[1] / m, show('watt', q[1], 3)]; }).concat(out.map(function (q) { return [q[0], q[1] / m, show('watt', q[1], 3), 'hy-cool']; })) }) + H.legend([['hy-sw-press', 'Made', 1], ['hy-sw-ret', 'Given off', 1]]);
+            var tm = isFinite(r.tau) ? Math.min(r.tau * 4, 48 * 3600) : 4 * 3600, un = tm > 7200 ? 3600 : 60, a = [], b = [], k;
+            for (k = 0; k <= 60; k++) { var t = tm * k / 60; a.push([t / un, C.fromSI('temp', r.at(r.Pav, r.kA, t))]); b.push([t / un, C.fromSI('temp', r.at(r.Pav, r.kAc, t))]); }
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: (r.Pc > 0 ? [{ pts: b, cls: 'hy-c2' }] : []).concat([{ pts: a, cls: 'hy-c1' }]), name: 'Oil temperature from a cold start, at the average heat', unit: C.unit('temp'), xName: 'Time (' + (un === 60 ? 'min' : 'h') + ')', xmin: 0, xmax: tm / un, hline: { v: C.fromSI('temp', S.T), label: 'Highest allowed' } }) + H.legend([['hy-ln-1', 'No cooler']].concat(r.Pc > 0 ? [['hy-ln-2', 'With the cooler']] : []));
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

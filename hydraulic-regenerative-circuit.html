@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Regenerative Circuit Calculator – Calculate Twice</title>
+    <meta name="description" content="Regenerative extension against conventional: force, speed, stroke time, regenerated and total piston flow, and the pressure for a load.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hydraulic-regenerative-circuit.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hydraulic Regenerative Circuit Calculator – Calculate Twice">
+    <meta property="og:description" content="Regenerative extension against conventional: force, speed, stroke time, regenerated and total piston flow, and the pressure for a load.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hydraulic-regenerative-circuit.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydraulic Regenerative Circuit Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Regenerative extension against conventional: force, speed, stroke time, regenerated and total piston flow, and the pressure for a load.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hydraulic-regenerative-circuit.html#app", "name": "Hydraulic Regenerative Circuit", "url": "https://www.calculatetwice.com/hydraulic-regenerative-circuit.html", "description": "Regenerative extension against conventional: force, speed, stroke time, regenerated and total piston flow, and the pressure for a load.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hydraulic Regenerative Circuit", "item": "https://www.calculatetwice.com/hydraulic-regenerative-circuit.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hydraulic-regenerative-circuit">Hydraulic Regenerative Circuit</a>
+        <a href="#cylinder">Cylinder and Pump</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hydraulic-regenerative-circuit">
+        <h1 class="mb-3">Hydraulic Regenerative Circuit</h1>
+        <p>Work out how a hydraulic cylinder extends when the oil from its rod end is fed back to the cap end with the pump flow. Compare the speed gained and the force lost with conventional extension.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hydraulic Regenerative Circuit</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#cylinder" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="cylinder">
+        <h2 class="border-top pt-4 mt-5">Cylinder and Pump</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D">Bore, D</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Rod diameter, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="mmd" data-min="0.0001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_s">
+            <label for="in_s">Stroke, s</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_s" data-k="s" data-kind="mmd" data-min="0.0001" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Pump flow, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="lpm" data-min="1e-09" data-max="1000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="lpm"></span></div>
+        </div>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Pressure at the cap end p, gauge</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="pbar" data-min="1000.0" data-max="1000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_dpl">
+            <label for="in_dpl">Pressure lost from the rod end back to the cap end, Δp<span class="calc-hint">In the valve and lines that carry the regenerated flow</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dpl" data-k="dpl" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_eta">
+            <label for="in_eta">Mechanical efficiency, η</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eta" data-k="eta" data-min="1" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Load to move, F</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="kn" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>With both ends joined, the pump only has to fill the space the rod leaves behind. The piston moves at the pump flow over the rod area, faster than conventional extension by the ratio of the piston area to the rod area.</li>
+            <li>The rod end holds the same pressure as the cap end or more, so only the rod area is left to push. The force falls by the same ratio as the speed rises.</li>
+            <li>The cap end takes the pump flow and the regenerated flow together. The valve and lines between the ends must pass the regenerated flow, and the pressure they lose is taken off the force over the whole ring area.</li>
+            <li>A rod of 0.707 of the bore has half the piston area. The cylinder then extends on regeneration and retracts at the same speed.</li>
+            <li>When the load is above the force on regeneration, the speed holds only without the load. The pressure lost in the line is taken for the regenerated flow of the speed shown. At a lower flow it falls, about with the square of the flow.</li>
+            <li>Many machines run out on regeneration and change to conventional extension when the load rises.</li>
+            <li>Gallons are US gallons.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Force and speed on regeneration: A. Esposito, Fluid Power with Applications, 7th edition, chapter 9, Hydraulic Circuit Design and Analysis. The oil is taken as incompressible.</li>
+            <li>The pressure lost in the regeneration line is an assumption. Take it from the flow curve of the valve at the regenerated flow.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Areas</h3>
+<dl class="eq-list">
+<dt>Areas</dt><dd><span class="eq"><span class="eq-one"><var>A</var><sub>p</sub> = <span class="eq-fr"><span>π <var>D</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>d</sub> = <span class="eq-fr"><span>π <var>d</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>r</sub> = <var>A</var><sub>p</sub> − <var>A</var><sub>d</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bore</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Rod diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Regenerative Extension</h3>
+<dl class="eq-list">
+<dt>Speed and time</dt><dd><span class="eq"><span class="eq-one"><var>v</var> = <span class="eq-fr"><span><var>Q</var></span><span><var>A</var><sub>d</sub></span></span></span><span class="eq-one"><var>t</var> = <span class="eq-fr"><span><var>s</var></span><span><var>v</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed on regeneration</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time to extend</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr></tbody></table></dd>
+<dt>Regenerated flow, and flow into the cap end</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>g</sub> = <var>v</var> <var>A</var><sub>r</sub></span><span class="eq-one"><var>Q</var><sub>p</sub> = <var>Q</var> + <var>Q</var><sub>g</sub> = <var>v</var> <var>A</var><sub>p</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>g</sub></span></th><td>Regenerated flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed on regeneration</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>p</sub></span></th><td>Flow into the cap end</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr></tbody></table></dd>
+<dt>Force</dt><dd><span class="eq"><var>F</var><sub>g</sub> = <var>η</var>(<var>p</var> <var>A</var><sub>p</sub> − (<var>p</var> + Δ<var>p</var>) <var>A</var><sub>r</sub>) = <var>η</var>(<var>p</var> <var>A</var><sub>d</sub> − Δ<var>p</var> <var>A</var><sub>r</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>g</sub></span></th><td>Force on regeneration</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the cap end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure lost from the rod end to the cap end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr></tbody></table></dd>
+<dt>Pressure for the load</dt><dd><span class="eq"><var>p</var><sub>g</sub> = <span class="eq-fr"><span><var>F</var>/<var>η</var> + Δ<var>p</var> <var>A</var><sub>r</sub></span><span><var>A</var><sub>d</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>g</sub></span></th><td>Pressure for the load on regeneration</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure lost from the rod end to the cap end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr></tbody></table></dd>
+<dt>Largest flow that moves the load</dt><dd><span class="eq"><var>Q</var><sub>m</sub> = <var>Q</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>p</var> <var>A</var><sub>d</sub> − <var>F</var>/<var>η</var></span><span>Δ<var>p</var> <var>A</var><sub>r</sub></span></span></span></span></span><span class="eq-note">With the line loss falling with the square of the flow</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>m</sub></span></th><td>Largest pump flow that moves the load</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the cap end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure lost from the rod end to the cap end</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Conventional Extension and Retraction</h3>
+<dl class="eq-list">
+<dt>Speed and force extending</dt><dd><span class="eq"><span class="eq-one"><var>v</var><sub>c</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>A</var><sub>p</sub></span></span></span><span class="eq-one"><var>F</var><sub>c</sub> = <var>η</var> <var>p</var> <var>A</var><sub>p</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Conventional speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Conventional force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the cap end</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Pressure for the load</dt><dd><span class="eq"><var>p</var><sub>c</sub> = <span class="eq-fr"><span><var>F</var></span><span><var>η</var> <var>A</var><sub>p</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>c</sub></span></th><td>Pressure for the load without regeneration</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr></tbody></table></dd>
+<dt>Speed and force retracting</dt><dd><span class="eq"><span class="eq-one"><var>v</var><sub>r</sub> = <span class="eq-fr"><span><var>Q</var></span><span><var>A</var><sub>r</sub></span></span></span><span class="eq-one"><var>F</var><sub>r</sub> = <var>η</var> <var>p</var> <var>A</var><sub>r</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>r</sub></span></th><td>Speed retracting</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Pump flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Force retracting</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure at the cap end</td><td>Pa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Comparison</h3>
+<dl class="eq-list">
+<dt>Speed gained and force kept</dt><dd><span class="eq"><span class="eq-one"><var>k</var><sub>v</sub> = <span class="eq-fr"><span><var>v</var></span><span><var>v</var><sub>c</sub></span></span> = <span class="eq-fr"><span><var>A</var><sub>p</sub></span><span><var>A</var><sub>d</sub></span></span></span><span class="eq-one"><var>k</var><sub>F</sub> = <span class="eq-fr"><span><var>F</var><sub>g</sub></span><span><var>F</var><sub>c</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>v</sub></span></th><td>Speed ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Speed on regeneration</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Conventional speed</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>F</sub></span></th><td>Force ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>g</sub></span></th><td>Force on regeneration</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Conventional force</td><td>N</td></tr></tbody></table></dd>
+<dt>Rod for the same speed both ways</dt><dd><span class="eq"><var>d</var><sub>e</sub> = <span class="eq-fr"><span><var>D</var></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2</span></span></span></span></span><span class="eq-note">Then <span class="eq"><var>A</var><sub>d</sub></span> = <span class="eq"><var>A</var><sub>r</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>e</sub></span></th><td>Rod for the same speed both ways</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bore</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-cylinder-speed.html">Hydraulic Cylinder Speed</a><span class="text-body-secondary">Speeds and stroke times from the flow.</span></li><li><a href="hydraulic-cylinder-force.html">Hydraulic Cylinder Force</a><span class="text-body-secondary">Force from the bore and pressure.</span></li><li><a href="hydraulic-pump-sizing.html">Hydraulic Pump Sizing</a><span class="text-body-secondary">Displacement, torque and power of the pump.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hydraulic-regenerative-circuit" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-cylinder.js?v=f1a02a9456"></script>
+<script src="hyd-cylinder.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydraulic Regenerative Circuit. The calculation and drawing are in hyd-cylinder.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, HC = window.HYDCYL, CY = window.CYL, CH = window.HUI, C = window.CORE;
+    if (!U || !HC || !CY) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    U.page({
+        key: 'ct.hydregen.v1', anchor: 'hydraulic-regenerative-circuit', name: 'Regenerative circuit',
+        def: { u: 'si', D: 0.1, d: 0.07, s: 0.8, Q: 60 / 60000, p: 160e5, dpl: 5e5, eta: 95, F: 3e4 },
+        calc: function (S) { return HC.regen({ D: S.D, d: S.d, s: S.s, p: S.p, Q: S.Q, eta: S.eta / 100, dpl: S.dpl, F: S.F }); },
+        out: function (S, r, H) {
+            var ok = r.ok, conv = r.okc, dead = r.F <= 0, lim = !ok && r.kq > 0 && r.kq < 1;
+            H.place(dead ? 'No movement' : sig(r.kv, 3) + ' times as fast' + (ok ? '' : ', without the load'), 'Ø' + show('mmd', S.D, 4) + ' bore, Ø' + show('mmd', S.d, 4) + ' rod, ' + show('lpm', S.Q, 4) + ' at ' + show('pbar', S.p, 4));
+            H.status(ok ? 'Moves the load' : dead ? 'Line loss too high' : conv ? 'Load too high for regeneration' : 'Load too high', ok ? 'success' : conv && !dead ? 'warning' : 'danger');
+            H.facts([['Speed, regenerative', dead ? 'None' : show('vms', r.v, 4), dead ? 'The line loss takes all the force' : ok ? 'Q ÷ Ad' : 'Q ÷ Ad, without the load', dead ? false : null], ['Speed, conventional', conv ? show('vms', r.vc, 4) : 'None', conv ? 'Q ÷ Ap' : 'The load is too high'], ['Force, regenerative', show('kn', r.F, 4), 'Load ' + show('kn', S.F, 4), ok], ['Force, conventional', show('kn', r.Fc, 4), 'η p Ap', conv ? null : false],
+                ['Regenerated flow', show('lpm', r.Qg, 4), 'v Ar'], ['Flow into the cap end', show('lpm', r.Qp, 4), 'v Ap, ' + sig(r.Qp / S.Q, 3) + ' times the pump']]);
+            H.note(dead ? 'At this flow the pressure lost in the regeneration line takes more than the rod area can give. A lower load does not help. ' + (lim ? 'With the loss falling with the square of the flow, it moves the load up to ' + show('lpm', r.Qlim, 3) + ' from the pump.' : 'Use a thicker rod or a line with less loss.') : 'Regeneration extends the cylinder ' + sig(r.kv, 3) + ' times as fast and leaves ' + sig(r.kF * 100, 3) + ' % of the force. ' + (ok ? 'The load needs ' + show('pbar', r.pload, 4) + ' at the cap end.' : conv ? 'The load needs ' + show('pbar', r.pload, 4) + ' on regeneration and ' + show('pbar', r.pc, 4) + ' without it. Run out fast without the load, then switch over for the work.' + (lim ? ' With the line loss falling with the square of the flow, regeneration moves the load up to ' + show('lpm', r.Qlim, 3) + ' from the pump.' : '') : 'Even without regeneration the load needs ' + show('pbar', r.pc, 4) + '.'));
+            H.table([['Piston, ring and rod area', show('cm2', r.a.Ap, 4) + ', ' + show('cm2', r.a.Ar, 4) + ', ' + show('cm2', r.a.Ad, 4), 'Ap, Ar and Ad'], ['Time to extend, regenerative and conventional', (ok ? sig(r.t, 4) + ' s, ' : 'None, ') + (conv ? sig(r.tcv, 4) + ' s' : 'none'), ok ? sig(r.tcv - r.t, 3) + ' s saved' : 'With this load']].concat(ok || dead ? [] : [['Time to extend without the load', sig(r.t, 4) + ' s', 'On regeneration']]).concat([
+               
+                ['Pressure for the load, regenerative and conventional', show('pbar', r.pload, 4) + ', ' + show('pbar', r.pc, 4), 'Supply ' + show('pbar', S.p, 4)], ['Speed and time retracting', show('vms', r.vr, 4) + ', ' + sig(r.tr, 4) + ' s', 'Q ÷ Ar'], ['Force retracting', show('kn', r.Fr, 4), 'η p Ar'],
+                ['Rod for the same speed both ways', show('mmd', r.dEq, 4), '0.707 of the bore, a rod with half the piston area'], ['Force lost in the regeneration line', show('kn', S.eta / 100 * S.dpl * r.a.Ar, 4), 'η Δp Ar, at ' + show('lpm', r.Qg, 4) + ' in the line']]));
+            H.bar('Regenerative', (dead ? 'No movement' : show('vms', r.v, 3) + ' against ' + show('vms', r.vc, 3)) + ' · ' + show('kn', r.F, 3) + ' against ' + show('kn', r.Fc, 3));
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = HC.circuit({ W: Math.min(w, 500), D: S.D, d: S.d, t: { Q: 'Pump ' + show('lpm', S.Q, 4), Qg: 'Regenerated ' + show('lpm', r.Qg, 4), Qp: show('lpm', r.Qp, 4), v: r.F > 0 ? 'v ' + show('vms', r.v, 4) : 'No movement', F: 'F ' + show('kn', r.F, 4) } });
+            if (r.F <= 0) { $('figB').innerHTML = ''; return; }
+            var s = C.fromSI('mmd', S.s), x = Math.max(r.t, r.tcv);
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: [[0, 0], [r.t, s]], cls: 'hy-c1' }, { pts: [[0, 0], [r.tcv, s]], cls: 'hy-c2' }], name: r.ok && r.okc ? 'Position while extending' : 'Position while extending, without the load', unit: C.unit('mmd'), xName: 'Time (s)', xmin: 0, xmax: x,
+                dots: [[r.t, s, 'Regenerative: out after ' + sig(r.t, 3) + ' s'], [r.tcv, s, 'Conventional: out after ' + sig(r.tcv, 3) + ' s']] }) + H.legend([['hy-ln-1', 'Regenerative'], ['hy-ln-2', 'Conventional']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Cylinder Speed Calculator – Calculate Twice</title>
+    <meta name="description" content="Extension and retraction speed and time from flow, bore and rod, the flow for a stroke time, displaced oil volumes and return flow.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hydraulic-cylinder-speed.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hydraulic Cylinder Speed Calculator – Calculate Twice">
+    <meta property="og:description" content="Extension and retraction speed and time from flow, bore and rod, the flow for a stroke time, displaced oil volumes and return flow.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hydraulic-cylinder-speed.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydraulic Cylinder Speed Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Extension and retraction speed and time from flow, bore and rod, the flow for a stroke time, displaced oil volumes and return flow.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hydraulic-cylinder-speed.html#app", "name": "Hydraulic Cylinder Speed", "url": "https://www.calculatetwice.com/hydraulic-cylinder-speed.html", "description": "Extension and retraction speed and time from flow, bore and rod, the flow for a stroke time, displaced oil volumes and return flow.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hydraulic Cylinder Speed", "item": "https://www.calculatetwice.com/hydraulic-cylinder-speed.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hydraulic-cylinder-speed">Hydraulic Cylinder Speed</a>
+        <a href="#cylinder">Cylinder and Flow</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hydraulic-cylinder-speed">
+        <h1 class="mb-3">Hydraulic Cylinder Speed</h1>
+        <p>Work out how fast a hydraulic cylinder extends and retracts from the flow, or the flow that gives a stroke time. See the oil it takes in, the flow it sends back to the tank and the time of a full cycle.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hydraulic Cylinder Speed</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#cylinder" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="cylinder">
+        <h2 class="border-top pt-4 mt-5">Cylinder and Flow</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_mode">
+            <label for="in_mode">Work out</label>
+            <select class="form-select" id="in_mode" data-k="mode"><option value="Q">Speeds from the flow</option><option value="t">Flow for a stroke time</option></select>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Time for the stroke, t</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-min="0.001" data-max="1000000.0" step="any" inputmode="decimal"><span class="input-group-text">s</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_dir">
+            <label for="in_dir">Stroke to time</label>
+            <select class="form-select" id="in_dir" data-k="dir"><option value="e">Extending</option><option value="r">Retracting</option></select>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Flow to the cylinder, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="lpm" data-min="1e-09" data-max="1000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="lpm"></span></div>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D">Bore, D</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Rod diameter, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="mmd" data-min="0.0001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_s">
+            <label for="in_s">Stroke, s</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_s" data-k="s" data-kind="mmd" data-min="0.0001" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_ev">
+            <label for="in_ev">Share of the flow that moves the piston, ηv<span class="calc-hint">100 % with tight seals. Less for leakage past the piston and valves</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ev" data-k="ev" data-min="1" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_leak">
+            <label for="in_leak">The rest of the flow</label>
+            <select class="form-select" id="in_leak" data-k="leak"><option value="piston">Leaks past the piston to the other end</option><option value="tank">Goes to the tank before the cylinder</option></select>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The speed is the flow over the area it fills. Retracting, the oil fills only the ring around the rod, so the cylinder runs back faster than it goes out, by the area ratio φ.</li>
+            <li>The oil pushed out on the other side returns to the tank. Extending, it is less than the pump flow. Retracting, it is φ times the pump flow, and the return line, filter and valve must pass it.</li>
+            <li>The oil taken in and given back differ by the volume of the rod. The level in the tank swings by that amount in each cycle.</li>
+            <li>Oil that leaks past the piston leaves by the return port. Oil lost in a valve or a drain goes back to the tank without passing the cylinder.</li>
+            <li>Speeds are steady values. Acceleration, cushioning and the switching of the valves add time.</li>
+            <li>Gallons are US gallons.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Speed from flow and area: A. Esposito, Fluid Power with Applications, 7th edition, chapter 6, Hydraulic Cylinders and Cushioning Devices. The oil is taken as incompressible.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Areas</h3>
+<dl class="eq-list">
+<dt>Areas</dt><dd><span class="eq"><span class="eq-one"><var>A</var><sub>p</sub> = <span class="eq-fr"><span>π <var>D</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>d</sub> = <span class="eq-fr"><span>π <var>d</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>r</sub> = <var>A</var><sub>p</sub> − <var>A</var><sub>d</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bore</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Rod diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+<dt>Area ratio</dt><dd><span class="eq"><var>φ</var> = <span class="eq-fr"><span><var>A</var><sub>p</sub></span><span><var>A</var><sub>r</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Area ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Speeds and Times</h3>
+<dl class="eq-list">
+<dt>Speed</dt><dd><span class="eq"><span class="eq-one"><var>v</var><sub>e</sub> = <span class="eq-fr"><span><var>η</var><sub>v</sub> <var>Q</var></span><span><var>A</var><sub>p</sub></span></span></span><span class="eq-one"><var>v</var><sub>r</sub> = <span class="eq-fr"><span><var>η</var><sub>v</sub> <var>Q</var></span><span><var>A</var><sub>r</sub></span></span></span></span><span class="eq-note">Extending and retracting</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>e</sub></span></th><td>Speed extending</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>v</sub></span></th><td>Share of the flow that moves the piston</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow to the cylinder</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>r</sub></span></th><td>Speed retracting</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+<dt>Time for the stroke</dt><dd><span class="eq"><span class="eq-one"><var>t</var><sub>e</sub> = <span class="eq-fr"><span><var>s</var></span><span><var>v</var><sub>e</sub></span></span></span><span class="eq-one"><var>t</var><sub>r</sub> = <span class="eq-fr"><span><var>s</var></span><span><var>v</var><sub>r</sub></span></span></span><span class="eq-one"><var>t</var><sub>c</sub> = <var>t</var><sub>e</sub> + <var>t</var><sub>r</sub></span></span><span class="eq-note">Extending, retracting and both</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>e</sub></span></th><td>Time to extend</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>e</sub></span></th><td>Speed extending</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>r</sub></span></th><td>Time to retract</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>r</sub></span></th><td>Speed retracting</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>c</sub></span></th><td>Time out and back</td><td>s</td></tr></tbody></table></dd>
+<dt>Flow for a stroke time</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span><var>s</var> <var>A</var></span><span><var>η</var><sub>v</sub> <var>t</var></span></span></span><span class="eq-note"><span class="eq"><var>A</var></span> is <span class="eq"><var>A</var><sub>p</sub></span> extending and <span class="eq"><var>A</var><sub>r</sub></span> retracting</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow to the cylinder</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area the flow fills</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>v</sub></span></th><td>Share of the flow that moves the piston</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time wanted</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Oil</h3>
+<dl class="eq-list">
+<dt>Oil taken in</dt><dd><span class="eq"><span class="eq-one"><var>V</var><sub>e</sub> = <var>A</var><sub>p</sub> <var>s</var></span><span class="eq-one"><var>V</var><sub>r</sub> = <var>A</var><sub>r</sub> <var>s</var></span></span><span class="eq-note">Extending and retracting</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>e</sub></span></th><td>Oil taken in extending</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>r</sub></span></th><td>Oil taken in retracting</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+<dt>Leakage</dt><dd><span class="eq"><var>Q</var><sub>l</sub> = (1 − <var>η</var><sub>v</sub>) <var>Q</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>l</sub></span></th><td>Oil that does not move the piston</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>v</sub></span></th><td>Share of the flow that moves the piston</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow to the cylinder</td><td>m³/s</td></tr></tbody></table></dd>
+<dt>Return flow at the cylinder port</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>e</sub> = <var>v</var><sub>e</sub> <var>A</var><sub>r</sub> + <var>Q</var><sub>l</sub></span><span class="eq-one"><var>Q</var><sub>r</sub> = <var>v</var><sub>r</sub> <var>A</var><sub>p</sub> + <var>Q</var><sub>l</sub></span></span><span class="eq-note">Extending and retracting. Without <span class="eq"><var>Q</var><sub>l</sub></span> when it goes to the tank before the cylinder</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>e</sub></span></th><td>Return flow extending</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>e</sub></span></th><td>Speed extending</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>l</sub></span></th><td>Oil that does not move the piston</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>r</sub></span></th><td>Return flow retracting</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>r</sub></span></th><td>Speed retracting</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr></tbody></table></dd>
+<dt>Oil supplied for a cycle</dt><dd><span class="eq"><var>V</var><sub>s</sub> = <span class="eq-fr"><span><var>V</var><sub>e</sub> + <var>V</var><sub>r</sub></span><span><var>η</var><sub>v</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>s</sub></span></th><td>Oil supplied for a cycle</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>e</sub></span></th><td>Oil taken in extending</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>r</sub></span></th><td>Oil taken in retracting</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>v</sub></span></th><td>Share of the flow that moves the piston</td><td>–</td></tr></tbody></table></dd>
+<dt>Swing of the oil in the tank</dt><dd><span class="eq"><var>V</var><sub>d</sub> = <var>A</var><sub>d</sub> <var>s</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>d</sub></span></th><td>Volume of the rod</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Stroke</td><td>m</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-cylinder-force.html">Hydraulic Cylinder Force</a><span class="text-body-secondary">Force from the bore and pressure.</span></li><li><a href="hydraulic-regenerative-circuit.html">Hydraulic Regenerative Circuit</a><span class="text-body-secondary">A faster stroke for less force.</span></li><li><a href="hydraulic-pump-sizing.html">Hydraulic Pump Sizing</a><span class="text-body-secondary">Displacement, torque and power of the pump.</span></li><li><a href="hydraulic-reservoir-sizing.html">Hydraulic Reservoir Sizing</a><span class="text-body-secondary">Tank volume and oil levels.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hydraulic-cylinder-speed" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-cylinder.js?v=f1a02a9456"></script>
+<script src="hyd-cylinder.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydraulic Cylinder Speed. The calculation is in hyd-cylinder.js, the page handling in fluid-power-ui.js, the drawing in fluid-power-cylinder.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, HC = window.HYDCYL, CY = window.CYL, CH = window.HUI, C = window.CORE;
+    if (!U || !HC || !CY) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    U.page({
+        key: 'ct.hydspeed.v1', anchor: 'hydraulic-cylinder-speed', name: 'Hydraulic cylinder',
+        def: { u: 'si', mode: 'Q', t: 4, dir: 'e', Q: 40 / 60000, D: 0.08, d: 0.045, s: 0.5, ev: 100, leak: 'piston' },
+        rows: function (S) { $('r_t').hidden = $('r_dir').hidden = S.mode === 'Q'; $('r_Q').hidden = S.mode === 't'; $('r_leak').hidden = S.ev >= 100; },
+        calc: function (S) { return HC.speeds({ mode: S.mode, D: S.D, d: S.d, s: S.s, Q: S.Q, t: S.t, dir: S.dir, ev: S.ev / 100, leak: S.leak }); },
+        out: function (S, r, H) {
+            H.place(S.mode === 'Q' ? 'v ' + show('vms', r.ve, 4) : 'Q ' + show('lpm', r.Q, 4), 'Ø' + show('mmd', S.D, 4) + ' bore, Ø' + show('mmd', S.d, 4) + ' rod, ' + show('mmd', S.s, 4) + ' stroke');
+            H.status('Cycle ' + sig(r.tc, 3) + ' s');
+            H.facts([['Speed extending', show('vms', r.ve, 4), 'Q ÷ Ap'], ['Speed retracting', show('vms', r.vr, 4), 'Q ÷ Ar'], ['Time to extend', sig(r.te, 4) + U.NB + 's', 's ÷ ve'], ['Time to retract', sig(r.tr, 4) + U.NB + 's', 's ÷ vr'],
+                S.mode === 'Q' ? ['Speed ratio', sig(r.a.phi, 4), 'Retracting over extending'] : ['Flow needed', show('lpm', r.Q, 4), 'For ' + sig(S.t, 4) + ' s ' + (S.dir === 'e' ? 'extending' : 'retracting')], ['Highest return flow', show('lpm', r.Qrr, 4), 'At the cylinder port, retracting']]);
+            H.note('With ' + show('lpm', r.Q, 4) + ' the cylinder extends in ' + sig(r.te, 3) + ' s and retracts in ' + sig(r.tr, 3) + ' s. While it retracts, ' + show('lpm', r.Qrr, 4) + ' leaves the return port, ' + sig(r.Qrr / r.Q, 3) + ' times the flow supplied.');
+            H.table([['Piston area, ring area', show('cm2', r.a.Ap, 4) + ', ' + show('cm2', r.a.Ar, 4), 'Area ratio φ ' + sig(r.a.phi, 4)],
+                ['Oil taken in, extending and retracting', show('vol', r.Ve, 4) + ', ' + show('vol', r.Vr, 4), 'Ap s and Ar s'], ['Return flow at the cylinder port, extending and retracting', show('lpm', r.Qre, 4) + ', ' + show('lpm', r.Qrr, 4), S.ev < 100 && S.leak === 'piston' ? 'v Ar and v Ap, with the oil past the piston' : 'v Ar and v Ap']].concat(S.ev < 100 ? [['Leakage', show('lpm', r.Ql, 4), 'Does not move the piston'], ['Back to the tank in all, extending and retracting', show('lpm', r.Qte, 4) + ', ' + show('lpm', r.Qtr, 4), 'Leakage included']] : []).concat([
+                ['Swing of the oil in the tank', show('vol', r.Vd, 4), 'The volume of the rod'], ['Time out and back', sig(r.tc, 4) + ' s', 'At a steady flow, without pauses'], ['Oil for one cycle, swept and supplied', show('vol', r.Ve + r.Vr, 4) + ', ' + show('vol', r.Vsup, 4), 'Over ηv for the supply']]));
+            H.bar('Cylinder speed', 'Out ' + show('vms', r.ve, 3) + ', ' + sig(r.te, 3) + ' s · in ' + show('vms', r.vr, 3) + ', ' + sig(r.tr, 3) + ' s');
+        },
+        figs: function (S, r, H, w) {
+            var back = S.mode === 't' && S.dir === 'r';
+            $('figA').innerHTML = CY.draw({ W: Math.min(w, 500), H: 206, D: S.D, d: S.d, x: 0.6, press: back ? 'rod' : 'cap', out: back ? -1 : 1, t: { D: 'D ' + show('mmd', S.D, 4), d: 'd ' + show('mmd', S.d, 4), s: 's ' + show('mmd', S.s, 4),
+                q1: back ? 'Return' : 'Q in', p1: show('lpm', back ? r.Qrr : r.Q, 4), q2: back ? 'Q in' : 'Return', p2: show('lpm', back ? r.Q : r.Qre, 4), F: 'v ' + show('vms', back ? r.vr : r.ve, 4) }, label: 'The cylinder with its flows and speed' })
+                + H.legend([['hy-sw-press', 'Oil in', 1], ['hy-sw-ret', 'Oil back to the tank', 1]]);
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: [[0, 0], [r.te, C.fromSI('mmd', S.s)]], cls: 'hy-c1' }, { pts: [[r.te, C.fromSI('mmd', S.s)], [r.tc, 0]], cls: 'hy-c2' }], name: 'Position over a cycle, at a steady flow', unit: C.unit('mmd'), xName: 'Time (s)', xmin: 0, xmax: r.tc,
+                dots: [[r.te, C.fromSI('mmd', S.s), 'Fully out after ' + sig(r.te, 3) + ' s']] }) + H.legend([['hy-ln-1', 'Extending'], ['hy-ln-2', 'Retracting']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

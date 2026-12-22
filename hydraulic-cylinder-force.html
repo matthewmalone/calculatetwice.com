@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Cylinder Force Calculator – Calculate Twice</title>
+    <meta name="description" content="Extension and retraction force from bore, rod, pressure, back pressure and efficiency, or the ISO 3320 bore or pressure for a force.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hydraulic-cylinder-force.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hydraulic Cylinder Force Calculator – Calculate Twice">
+    <meta property="og:description" content="Extension and retraction force from bore, rod, pressure, back pressure and efficiency, or the ISO 3320 bore or pressure for a force.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hydraulic-cylinder-force.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydraulic Cylinder Force Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Extension and retraction force from bore, rod, pressure, back pressure and efficiency, or the ISO 3320 bore or pressure for a force.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hydraulic-cylinder-force.html#app", "name": "Hydraulic Cylinder Force", "url": "https://www.calculatetwice.com/hydraulic-cylinder-force.html", "description": "Extension and retraction force from bore, rod, pressure, back pressure and efficiency, or the ISO 3320 bore or pressure for a force.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hydraulic Cylinder Force", "item": "https://www.calculatetwice.com/hydraulic-cylinder-force.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hydraulic-cylinder-force">Hydraulic Cylinder Force</a>
+        <a href="#cylinder">Cylinder and Pressure</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hydraulic-cylinder-force">
+        <h1 class="mb-3">Hydraulic Cylinder Force</h1>
+        <p>Work out the push and pull of a hydraulic cylinder from its bore, rod and pressure, or the standard bore or the pressure that gives a force. Back pressure in the return line, seal friction and mechanical efficiency are taken off.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hydraulic Cylinder Force</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#cylinder" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="cylinder">
+        <h2 class="border-top pt-4 mt-5">Cylinder and Pressure</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_mode">
+            <label for="in_mode">Work out</label>
+            <select class="form-select" id="in_mode" data-k="mode"><option value="F">Forces from the bore and pressure</option><option value="D">Bore for a force</option><option value="p">Pressure for a force</option></select>
+        </div>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Force needed F, and its stroke</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="kn" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Force needed, F"><span class="input-group-text" data-unit="kn"></span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_dir">
+            <label for="in_dir">Stroke that needs the force</label>
+            <select class="form-select" id="in_dir" data-k="dir"><option value="e">Extending</option><option value="r">Retracting</option></select>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D">Bore, D</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Rod diameter, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="mmd" data-min="0.0001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Supply pressure p, gauge</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="pbar" data-min="1000.0" data-max="1000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_pr">
+            <label for="in_pr">Pressure rating of the cylinder, gauge<span class="calc-hint">Blank for no check</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pr" data-k="pr" data-kind="pbar" data-min="1000.0" data-max="1000000000.0" data-null step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_pb1">
+            <label for="in_pb1">Back pressure in the return line, extending and retracting<span class="calc-hint">Gauge, at the cylinder port</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_pb1" data-k="pb1" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Back pressure extending"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_pb2" data-k="pb2" data-kind="pbar" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal" aria-label="Back pressure retracting"><span class="input-group-text" data-unit="pbar"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_eta">
+            <label for="in_eta">Mechanical efficiency, η<span class="calc-hint">90 to 95 % is typical</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eta" data-k="eta" data-min="1" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_Fs">
+            <label for="in_Fs">Seal friction, FR<span class="calc-hint">Use this or the efficiency, not both, for the same friction</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Fs" data-k="Fs" data-kind="kn" data-min="0" data-max="1000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_series">
+            <label for="in_series">Standard bores</label>
+            <select class="form-select" id="in_series" data-k="series"><option value="iso">Metric, ISO 3320</option><option value="inch">Inch</option></select>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="partTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The supply pressure pushes on one side of the piston and the back pressure in the return line on the other. Extending, the oil acts on the full bore, and retracting on the ring around the rod, so the pull is smaller than the push.</li>
+            <li>The efficiency takes a share of the net pressure force for friction in the seals and guides. A fixed seal friction can be given instead.</li>
+            <li>For a force, the page solves the same balance for the bore and takes the next standard size that also takes the rod, or for the pressure. A small force can need less bore than the rod itself. The rod then sets the bore.</li>
+            <li>Back pressure rises with the return flow. When a cylinder retracts, more oil leaves the cap end than the pump delivers, so the back pressure is higher then.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Force from pressure and area: A. Esposito, Fluid Power with Applications, 7th edition, chapter 6, Hydraulic Cylinders and Cushioning Devices.</li>
+            <li>Bores: <a href='https://www.iso.org/standard/61647.html' rel='noopener'>ISO 3320:2013</a> for metric and ANSI B93.3 for inch cylinders.</li>
+            <li>The efficiency to start with is an assumption. It stands for the friction of seals and guides.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Areas</h3>
+<dl class="eq-list">
+<dt>Areas</dt><dd><span class="eq"><span class="eq-one"><var>A</var><sub>p</sub> = <span class="eq-fr"><span>π <var>D</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>d</sub> = <span class="eq-fr"><span>π <var>d</var><sup>2</sup></span><span>4</span></span></span><span class="eq-one"><var>A</var><sub>r</sub> = <var>A</var><sub>p</sub> − <var>A</var><sub>d</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bore</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Rod diameter</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+<dt>Area ratio</dt><dd><span class="eq"><var>φ</var> = <span class="eq-fr"><span><var>A</var><sub>p</sub></span><span><var>A</var><sub>r</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Area ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Forces</h3>
+<dl class="eq-list">
+<dt>Force extending</dt><dd><span class="eq"><var>F</var><sub>e</sub> = <var>η</var>(<var>p</var> <var>A</var><sub>p</sub> − <var>p</var><sub>b1</sub> <var>A</var><sub>r</sub>) − <var>F</var><sub>R</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>e</sub></span></th><td>Force extending</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>b1</sub></span></th><td>Back pressure extending</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>R</sub></span></th><td>Seal friction</td><td>N</td></tr></tbody></table></dd>
+<dt>Force retracting</dt><dd><span class="eq"><var>F</var><sub>r</sub> = <var>η</var>(<var>p</var> <var>A</var><sub>r</sub> − <var>p</var><sub>b2</sub> <var>A</var><sub>p</sub>) − <var>F</var><sub>R</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Force retracting</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>b2</sub></span></th><td>Back pressure retracting</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>R</sub></span></th><td>Seal friction</td><td>N</td></tr></tbody></table></dd>
+<dt>Force ratio</dt><dd><span class="eq"><var>R</var> = <span class="eq-fr"><span><var>F</var><sub>e</sub></span><span><var>F</var><sub>r</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Force ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>e</sub></span></th><td>Force extending</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>r</sub></span></th><td>Force retracting</td><td>N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Bore or Pressure for a Force</h3>
+<dl class="eq-list">
+<dt>Piston area for a push</dt><dd><span class="eq"><var>A</var><sub>p</sub> = <span class="eq-fr"><span>(<var>F</var> + <var>F</var><sub>R</sub>)/<var>η</var> − <var>p</var><sub>b1</sub> <var>A</var><sub>d</sub></span><span><var>p</var> − <var>p</var><sub>b1</sub></span></span></span><span class="eq-note">Then the next standard bore</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force needed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>R</sub></span></th><td>Seal friction</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>b1</sub></span></th><td>Back pressure extending</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Piston area for a pull</dt><dd><span class="eq"><var>A</var><sub>p</sub> = <span class="eq-fr"><span>(<var>F</var> + <var>F</var><sub>R</sub>)/<var>η</var> + <var>p</var> <var>A</var><sub>d</sub></span><span><var>p</var> − <var>p</var><sub>b2</sub></span></span></span><span class="eq-note">Then the next standard bore</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force needed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>R</sub></span></th><td>Seal friction</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>d</sub></span></th><td>Rod area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>b2</sub></span></th><td>Back pressure retracting</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Bore needed</dt><dd><span class="eq"><var>D</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>4 <var>A</var><sub>p</sub></span><span>π</span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bore</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr></tbody></table></dd>
+<dt>Pressure for a push</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span>(<var>F</var> + <var>F</var><sub>R</sub>)/<var>η</var> + <var>p</var><sub>b1</sub> <var>A</var><sub>r</sub></span><span><var>A</var><sub>p</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force needed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>R</sub></span></th><td>Seal friction</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>b1</sub></span></th><td>Back pressure extending</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr></tbody></table></dd>
+<dt>Pressure for a pull</dt><dd><span class="eq"><var>p</var> = <span class="eq-fr"><span>(<var>F</var> + <var>F</var><sub>R</sub>)/<var>η</var> + <var>p</var><sub>b2</sub> <var>A</var><sub>p</sub></span><span><var>A</var><sub>r</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Supply pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force needed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>R</sub></span></th><td>Seal friction</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>b2</sub></span></th><td>Back pressure retracting</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>p</sub></span></th><td>Piston area</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>r</sub></span></th><td>Ring area around the rod</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-cylinder-speed.html">Hydraulic Cylinder Speed</a><span class="text-body-secondary">Speeds and stroke times from the flow.</span></li><li><a href="hydraulic-cylinder-rod-buckling.html">Hydraulic Cylinder Rod Buckling</a><span class="text-body-secondary">The load a long rod carries.</span></li><li><a href="hydraulic-regenerative-circuit.html">Hydraulic Regenerative Circuit</a><span class="text-body-secondary">A faster stroke for less force.</span></li><li><a href="thick-walled-cylinder.html">Thick-Walled Cylinder</a><span class="text-body-secondary">Stresses in the barrel under pressure.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hydraulic-cylinder-force" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-cylinder.js?v=f1a02a9456"></script>
+<script src="hyd-cylinder.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydraulic Cylinder Force. The calculation is in hyd-cylinder.js, the page handling in fluid-power-ui.js, the drawing in fluid-power-cylinder.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, HC = window.HYDCYL, CY = window.CYL, CH = window.HUI, C = window.CORE;
+    if (!U || !HC || !CY) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    U.page({
+        key: 'ct.hydforce.v1', anchor: 'hydraulic-cylinder-force', name: 'Hydraulic cylinder',
+        def: { u: 'si', mode: 'F', F: 6e4, dir: 'e', D: 0.08, d: 0.045, p: 160e5, pr: null, pb1: 3e5, pb2: 5e5, eta: 95, Fs: 0, series: 'iso' },
+        rows: function (S) { $('r_F').hidden = $('r_dir').hidden = S.mode === 'F'; $('r_D').hidden = S.mode === 'D'; $('r_p').hidden = S.mode === 'p'; },
+        calc: function (S) { return HC.forces({ mode: S.mode, D: S.D, d: S.d, p: S.p, pb1: S.pb1, pb2: S.pb2, eta: S.eta / 100, Fs: S.Fs, F: S.F, dir: S.dir, series: S.series }); },
+        out: function (S, r, H) {
+            var ext = S.dir === 'e', both = r.Fe > 0 && r.Fr > 0, over = S.pr !== null && r.p > S.pr * (1 + 1e-9), eta = S.eta / 100;
+            H.place(S.mode === 'D' ? 'D ' + show('mmd', r.D, 4) : S.mode === 'p' ? 'p ' + show('pbar', r.p, 4) : 'F ' + show('kn', r.Fe, 4), 'Ø' + show('mmd', r.D, 4) + ' bore, Ø' + show('mmd', r.d, 4) + ' rod at ' + show('pbar', r.p, 4));
+            if (over) { H.status('Above the pressure rating', 'danger'); }
+            else if (!both) { var met = S.mode !== 'F' && (ext ? r.Fe : r.Fr) > 0, no = r.Fe > 0 ? 'oes not retract' : r.Fr > 0 ? 'oes not extend' : 'oes not move'; H.status(met ? 'Force met, d' + no : 'D' + no, met ? 'warning' : 'danger'); }
+            else { H.status(S.mode === 'F' ? 'Moves both ways' : 'Force met'); }
+            H.facts([['Force extending', show('kn', r.Fe, 4), 'η (p Ap − pb Ar) − FR', r.Fe > 0 ? null : false], ['Force retracting', show('kn', r.Fr, 4), 'η (p Ar − pb Ap) − FR', r.Fr > 0 ? null : false],
+                ['Piston area, Ap', show('cm2', r.a.Ap, 4), 'Bore ' + show('mmd', r.D, 4)], ['Ring area, Ar', show('cm2', r.a.Ar, 4), 'Bore less the rod'],
+                ['Force ratio', r.Fr > 0 ? sig(r.Fe / r.Fr, 4) : '–', 'Area ratio φ ' + sig(r.a.phi, 4)],
+                S.mode === 'D' ? ['Bore needed', r.Dreq ? show('mmd', r.Dreq, 4) : 'Over ' + show('mmd', r.d, 4), (r.Dreq ? '' : 'The rod sets the bore. ') + 'Next standard size ' + show('mmd', r.D, 4)] : S.mode === 'p' ? ['Pressure needed', show('pbar', r.p, 4), 'For ' + show('kn', S.F, 4) + (ext ? ' extending' : ' retracting')] : ['Nearest standard bore', show('mmd', r.near, 4), S.series === 'iso' ? 'Metric series' : 'Inch series']]);
+            H.note('At ' + show('pbar', r.p, 4) + ' the cylinder pushes ' + show('kn', r.Fe, 4) + ' and pulls ' + show('kn', r.Fr, 4) + '.' + (over ? ' The pressure is above the rating of ' + show('pbar', S.pr, 4) + '.' : '') + (S.mode === 'D' ? ' The ' + show('mmd', r.D, 4) + ' bore is the smallest standard size that gives ' + show('kn', S.F, 4) + (ext ? ' extending' : ' retracting') + '.' : '')
+                + (S.pb1 || S.pb2 ? ' The back pressure takes ' + show('kn', eta * r.Be, 3) + ' off the push and ' + show('kn', eta * r.Br, 3) + ' off the pull.' : ''));
+            var rows = [];
+            if (S.mode === 'D') { rows.push(['Piston area needed', r.Dreq ? show('cm2', r.Areq, 4) : 'Over ' + show('cm2', r.a.Ad, 4), r.Dreq ? 'For the force, friction and back pressure' : 'More than the rod area']); }
+            rows.push(['Rod area, Ad', show('cm2', r.a.Ad, 4), ''],
+                ['Pressure force, extending and retracting', show('kn', r.The, 4) + ', ' + show('kn', r.Thr, 4), 'p Ap and p Ar, before any loss'],
+                ['Back pressure force, extending and retracting', show('kn', r.Be, 4) + ', ' + show('kn', r.Br, 4), 'pb Ar and pb Ap, before any loss'],
+                ['Lost to friction', show('kn', r.Le, 4) + ', ' + show('kn', r.Lr, 4), 'Efficiency ' + sig(S.eta, 4) + ' %' + (S.Fs ? ' and seals ' + show('kn', S.Fs, 3) : '')],
+                ['Mass the push can hold', r.Fe > 0 ? show('mass', r.Fe / 9.80665, 4) : 'None', 'Straight up, at standard gravity']);
+            H.table(rows);
+            /* the standard bores around this one that take the rod, at this pressure */
+            var L = r.list.filter(function (D) { return D > S.d * (1 + 1e-9); }), i = L.indexOf(CY.nearest(L.length ? L : r.list, r.D)), a = Math.max(0, Math.min(L.length - 7, i - 3)), w = L.slice(a, a + 7);
+            H.grid(['Standard bore', 'Piston area', 'Force extending', 'Force retracting'], w.map(function (D) {
+                var b = CY.areas(D, S.d);
+                return [show('mmd', D, 4), show('cm2', b.Ap, 4), show('kn', eta * (r.p * b.Ap - S.pb1 * b.Ar) - S.Fs, 4), show('kn', eta * (r.p * b.Ar - S.pb2 * b.Ap) - S.Fs, 4)];
+            }), S.mode === 'D' ? w.indexOf(r.D) : w.findIndex(function (D) { return Math.abs(D - r.D) < 1e-7; }));
+            H.bar('Cylinder force', 'Out ' + show('kn', r.Fe, 4) + ' · in ' + show('kn', r.Fr, 4) + ' · Ø' + show('mmd', r.D, 4) + ' · ' + show('pbar', r.p, 4));
+        },
+        figs: function (S, r, H, w) {
+            var back = S.mode !== 'F' && S.dir === 'r';
+            $('figA').innerHTML = CY.draw({ W: Math.min(w, 500), H: 178, D: r.D, d: r.d, x: 0.6, press: back ? 'rod' : 'cap', out: back ? -1 : 1, t: { D: 'D ' + show('mmd', r.D, 4), d: 'd ' + show('mmd', r.d, 4),
+                p1: (back ? 'pb ' + show('pbar', S.pb2, 3) : 'p ' + show('pbar', r.p, 4)), p2: (back ? 'p ' + show('pbar', r.p, 4) : 'pb ' + show('pbar', S.pb1, 3)), F: 'F ' + show('kn', back ? r.Fr : r.Fe, 4) }, label: 'The cylinder with its pressures and force' })
+                + H.legend([['hy-sw-press', 'Supply pressure', 1], ['hy-sw-ret', 'Return line', 1]]);
+            var pm = r.p * 1.5, e = [], b = [], k;
+            /* below zero the pressure cannot move the cylinder that way */
+            for (k = 0; k <= 1; k++) { var p = pm * k; e.push([C.fromSI('pbar', p), C.fromSI('kn', S.eta / 100 * (p * r.a.Ap - S.pb1 * r.a.Ar) - S.Fs)]); b.push([C.fromSI('pbar', p), C.fromSI('kn', S.eta / 100 * (p * r.a.Ar - S.pb2 * r.a.Ap) - S.Fs)]); }
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: e, cls: 'hy-c1' }, { pts: b, cls: 'hy-c2' }], name: 'Force against the supply pressure', unit: C.unit('kn'), xName: 'Supply pressure (' + C.unit('pbar') + ')', xmin: 0, xmax: C.fromSI('pbar', pm),
+                hline: S.mode !== 'F' ? { v: C.fromSI('kn', S.F), label: 'Force needed' } : null, dots: [[C.fromSI('pbar', r.p), C.fromSI('kn', r.Fe), 'Extending ' + show('kn', r.Fe, 4)], [C.fromSI('pbar', r.p), C.fromSI('kn', r.Fr), 'Retracting ' + show('kn', r.Fr, 4)]] })
+                + H.legend([['hy-ln-1', 'Extending'], ['hy-ln-2', 'Retracting']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

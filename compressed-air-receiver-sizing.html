@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compressed Air Receiver Sizing Calculator – Calculate Twice</title>
+    <meta name="description" content="Receiver volume for a demand peak and for compressor cycling, stored free air, pressure drop in the peak and recovery time.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/compressed-air-receiver-sizing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Compressed Air Receiver Sizing Calculator – Calculate Twice">
+    <meta property="og:description" content="Receiver volume for a demand peak and for compressor cycling, stored free air, pressure drop in the peak and recovery time.">
+    <meta property="og:url" content="https://www.calculatetwice.com/compressed-air-receiver-sizing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Compressed Air Receiver Sizing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Receiver volume for a demand peak and for compressor cycling, stored free air, pressure drop in the peak and recovery time.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/compressed-air-receiver-sizing.html#app", "name": "Compressed Air Receiver Sizing", "url": "https://www.calculatetwice.com/compressed-air-receiver-sizing.html", "description": "Receiver volume for a demand peak and for compressor cycling, stored free air, pressure drop in the peak and recovery time.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Compressed Air Receiver Sizing", "item": "https://www.calculatetwice.com/compressed-air-receiver-sizing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#compressed-air-receiver-sizing">Compressed Air Receiver Sizing</a>
+        <a href="#equipment">Equipment</a>
+        <a href="#supply">Compressor and Pressure</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="compressed-air-receiver-sizing">
+        <h1 class="mb-3">Compressed Air Receiver Sizing</h1>
+        <p>Work out the receiver a compressed air system needs. One volume carries a peak of demand while the pressure falls within its band. Another keeps the compressor from loading too often. The page takes the larger and shows the pressure through the peak and the recovery.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Compressed Air Receiver Sizing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#equipment" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="equipment">
+        <h2 class="border-top pt-4 mt-5">Equipment</h2>
+        <p class="small text-body-secondary">The free air each uses while it runs, and the share of the time it runs.</p>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row">
+            <label for="nEq">Different equipment</label>
+            <select class="form-select" id="nEq"></select>
+        </div>
+        <div id="eqRows" class="hy-list"></div>
+        <div class="calc-row" id="r_sim">
+            <label for="in_sim">Share of the equipment that may run at once<span class="calc-hint">Sets the peak. 100 % when everything can run together</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sim" data-k="sim" data-min="1" data-max="100" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+
+    <section id="supply">
+        <h2 class="border-top pt-4 mt-5">Compressor and Pressure</h2>
+        <div class="calc-row" id="r_Qc">
+            <label for="in_Qc">Compressor delivery, free air, Qc</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Qc" data-k="Qc" data-kind="fadm" data-min="1e-07" data-max="10000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="fadm"></span></div>
+        </div>
+        <div class="calc-row" id="r_run">
+            <label for="in_run">Compressor during the peak</label>
+            <select class="form-select" id="in_run" data-k="run"><option value="1">Running</option><option value="0">Stopped or not yet loaded</option></select>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Length of the peak, t</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-min="0.1" data-max="100000.0" step="any" inputmode="decimal"><span class="input-group-text">s</span></div>
+        </div>
+        <div class="calc-row" id="r_p1">
+            <label for="in_p1">Highest and lowest pressure in the receiver, gauge</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_p1" data-k="p1" data-kind="pbar" data-min="1" data-max="100000000.0" step="any" inputmode="decimal" aria-label="Highest pressure"><span class="input-group-text" data-unit="pbar"></span></div><div class="input-group"><input type="number" class="form-control" id="in_p2" data-k="p2" data-kind="pbar" data-min="0" data-max="100000000.0" step="any" inputmode="decimal" aria-label="Lowest pressure"><span class="input-group-text" data-unit="pbar"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_dps">
+            <label for="in_dps">Pressure band of the compressor, and loadings an hour<span class="calc-hint">No more than one in 30 s, 120 an hour. Fewer is better</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_dps" data-k="dps" data-kind="pbar" data-min="100" data-max="10000000.0" step="any" inputmode="decimal" aria-label="Load to unload pressure band"><span class="input-group-text" data-unit="pbar"></span></div><input type="number" class="form-control" id="in_f" data-k="f" data-min="1" data-max="1000" step="any" inputmode="decimal" aria-label="Loadings an hour allowed"></div>
+        </div>
+        <div class="calc-row" id="r_T">
+            <label for="in_T">Temperature of the air in the receiver, and of the free air</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-40" data-max="150" step="any" inputmode="decimal" aria-label="Receiver temperature"><span class="input-group-text" data-unit="temp"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Tn" data-k="Tn" data-kind="temp" data-min="-40" data-max="60" step="any" inputmode="decimal" aria-label="Free air temperature"><span class="input-group-text" data-unit="temp"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_V">
+            <label for="in_V">Receiver to use, V<span class="calc-hint">Blank for the next common size in litres</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_V" data-k="V" data-kind="vol" data-min="0.0001" data-max="10000.0" data-null step="any" inputmode="decimal"><span class="input-group-text" data-unit="vol"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>While demand is above supply, the receiver makes up the difference and its pressure falls. The volume is the free air short, times the outside pressure, over the pressure band. At the lowest pressure the useful supply ends, and the rest of the demand is not met.</li>
+            <li>The compressor unloads at the highest pressure, so a surplus does not raise the pressure further. The air is taken at a steady temperature. In a fast draw it cools and gives somewhat less.</li>
+            <li>A compressor that loads and unloads fills the receiver over its own pressure band. It cycles most when demand is half of its delivery, which gives a quarter of the delivery over the number of loadings and the band in bar.</li>
+            <li>The page takes the larger of the two volumes and the next common size above it.</li>
+            <li>After the peak the pressure recovers with what the compressor delivers above the average demand. If the average demand is above the delivery, it never recovers and a larger compressor is needed, not a larger receiver.</li>
+            <li>A receiver is a pressure vessel. Its design, safety valve and inspection follow the rules of the country.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Volumes: a balance of the air that enters and leaves, by the gas law.</li>
+            <li>The common receiver sizes and the loadings an hour are typical values. Take the loadings from the manual of the compressor.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Demand</h3>
+<dl class="eq-list">
+<dt>Everything running, and the average</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>t</sub> = Σ(<var>n</var><sub>i</sub> <var>q</var><sub>i</sub>)</span><span class="eq-one"><var>Q</var><sub>a</sub> = Σ(<var>n</var><sub>i</sub> <var>q</var><sub>i</sub> <var>x</var><sub>i</sub>)</span></span><span class="eq-note">Over the equipment <span class="eq"><var>i</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>t</sub></span></th><td>Demand with everything running</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Number of a kind</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>i</sub></span></th><td>Free air each uses</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>a</sub></span></th><td>Average demand</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub></span></th><td>Share of the time it runs</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>A kind of equipment</td><td>–</td></tr></tbody></table></dd>
+<dt>Peak</dt><dd><span class="eq"><var>Q</var><sub>p</sub> = <var>Q</var><sub>t</sub> <var>y</var></span><span class="eq-note">Not less than <span class="eq"><var>Q</var><sub>a</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>p</sub></span></th><td>Peak demand</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>t</sub></span></th><td>Demand with everything running</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Share that may run at once</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>a</sub></span></th><td>Average demand</td><td>m³/s</td></tr></tbody></table></dd>
+<dt>Short in the peak</dt><dd><span class="eq"><var>Q</var><sub>s</sub> = <var>Q</var><sub>p</sub> − <var>Q</var><sub>c</sub></span><span class="eq-note">Not less than zero. <span class="eq"><var>Q</var><sub>c</sub></span> is zero when the compressor stands</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>s</sub></span></th><td>Short in the peak</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>p</sub></span></th><td>Peak demand</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>c</sub></span></th><td>Compressor delivery, free air</td><td>m³/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Volume</h3>
+<dl class="eq-list">
+<dt>Pressure one volume of free air adds</dt><dd><span class="eq"><var>p</var><sub>k</sub> = <var>p</var><sub>a</sub> <span class="eq-fr"><span><var>T</var></span><span><var>T</var><sub>n</sub></span></span></span><span class="eq-note">In a receiver of the same volume. Temperatures in kelvin</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Air pressure outside, 101 325</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Air temperature in the receiver</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>n</sub></span></th><td>Temperature of the free air</td><td>K</td></tr></tbody></table></dd>
+<dt>For the peak</dt><dd><span class="eq"><var>V</var><sub>p</sub> = <span class="eq-fr"><span><var>Q</var><sub>s</sub> <var>t</var> <var>p</var><sub>k</sub></span><span><var>p</var><sub>1</sub> − <var>p</var><sub>2</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>p</sub></span></th><td>Volume for the peak</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>s</sub></span></th><td>Short in the peak</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Length of the peak</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Highest pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Lowest pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>For the loadings</dt><dd><span class="eq"><var>V</var><sub>c</sub> = <span class="eq-fr"><span><var>Q</var><sub>c</sub> <var>p</var><sub>k</sub></span><span>4 <var>f</var> Δ<var>p</var></span></span></span><span class="eq-note">At half load, the worst case</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>c</sub></span></th><td>Volume for the loadings</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>c</sub></span></th><td>Compressor delivery, free air</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Loadings allowed</td><td>1/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure band of the compressor</td><td>Pa</td></tr></tbody></table></dd>
+<dt>At another demand</dt><dd><span class="eq"><span class="eq-one"><var>V</var><sub>c</sub> = <span class="eq-fr"><span><var>Q</var><sub>c</sub> <var>p</var><sub>k</sub> <var>z</var>(1 − <var>z</var>)</span><span><var>f</var> Δ<var>p</var></span></span></span><span class="eq-one"><var>z</var> = <span class="eq-fr"><span><var>Q</var><sub>a</sub></span><span><var>Q</var><sub>c</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>c</sub></span></th><td>Volume for the loadings</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>c</sub></span></th><td>Compressor delivery, free air</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Load of the compressor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Loadings allowed</td><td>1/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure band of the compressor</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>a</sub></span></th><td>Average demand</td><td>m³/s</td></tr></tbody></table></dd>
+<dt>Volume needed</dt><dd><span class="eq"><var>V</var><sub>n</sub> = <span class="eq-fn">max</span>(<var>V</var><sub>p</sub>, <var>V</var><sub>c</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>n</sub></span></th><td>Volume needed</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>p</sub></span></th><td>Volume for the peak</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>c</sub></span></th><td>Volume for the loadings</td><td>m³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">With the Receiver Chosen</h3>
+<dl class="eq-list">
+<dt>Pressure at the end of the peak</dt><dd><span class="eq"><var>p</var><sub>e</sub> = <var>p</var><sub>1</sub> − <span class="eq-fr"><span><var>Q</var><sub>s</sub> <var>t</var> <var>p</var><sub>k</sub></span><span><var>V</var></span></span></span><span class="eq-note">Not below <span class="eq"><var>p</var><sub>2</sub></span>, where the useful supply ends</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>e</sub></span></th><td>Pressure at the end of the peak</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Highest pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>s</sub></span></th><td>Short in the peak</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Length of the peak</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Receiver chosen</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Lowest pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Free air to draw on</dt><dd><span class="eq"><var>V</var><sub>a</sub> = <span class="eq-fr"><span><var>V</var>(<var>p</var><sub>1</sub> − <var>p</var><sub>2</sub>)</span><span><var>p</var><sub>k</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>a</sub></span></th><td>Free air to draw on</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Receiver chosen</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Highest pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Lowest pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Longest peak</dt><dd><span class="eq"><var>t</var><sub>m</sub> = <span class="eq-fr"><span><var>V</var><sub>a</sub></span><span><var>Q</var><sub>s</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>m</sub></span></th><td>Longest peak</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>a</sub></span></th><td>Free air to draw on</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>s</sub></span></th><td>Short in the peak</td><td>m³/s</td></tr></tbody></table></dd>
+<dt>Demand not met</dt><dd><span class="eq"><var>V</var><sub>u</sub> = <var>Q</var><sub>s</sub>(<var>t</var> − <var>t</var><sub>m</sub>)</span><span class="eq-note">When the peak lasts longer</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>u</sub></span></th><td>Free air not supplied</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>s</sub></span></th><td>Short in the peak</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Length of the peak</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>m</sub></span></th><td>Longest peak</td><td>s</td></tr></tbody></table></dd>
+<dt>Time to recover</dt><dd><span class="eq"><var>t</var><sub>r</sub> = <span class="eq-fr"><span><var>V</var>(<var>p</var><sub>1</sub> − <var>p</var><sub>e</sub>)</span><span><var>p</var><sub>k</sub>(<var>Q</var><sub>c</sub> − <var>Q</var><sub>a</sub>)</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>r</sub></span></th><td>Time to recover</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Receiver chosen</td><td>m³</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Highest pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>e</sub></span></th><td>Pressure at the end of the peak</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>c</sub></span></th><td>Compressor delivery, free air</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>a</sub></span></th><td>Average demand</td><td>m³/s</td></tr></tbody></table></dd>
+<dt>Loadings</dt><dd><span class="eq"><var>f</var><sub>a</sub> = <span class="eq-fr"><span><var>Q</var><sub>c</sub> <var>p</var><sub>k</sub> <var>z</var>(1 − <var>z</var>)</span><span><var>V</var> Δ<var>p</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>a</sub></span></th><td>Loadings at the average demand</td><td>1/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>c</sub></span></th><td>Compressor delivery, free air</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>k</sub></span></th><td>Pressure one volume of free air adds</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Load of the compressor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Receiver chosen</td><td>m³</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure band of the compressor</td><td>Pa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="compressed-air-pipe-sizing.html">Compressed Air Pipe Sizing</a><span class="text-body-secondary">Pressure loss and pipe size.</span></li><li><a href="pneumatic-cylinder-air-consumption.html">Pneumatic Cylinder Air Consumption</a><span class="text-body-secondary">Free air used by a group of cylinders.</span></li><li><a href="compressed-air-leakage-cost.html">Compressed Air Leakage Cost</a><span class="text-body-secondary">Air, energy and money lost to leaks.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#compressed-air-receiver-sizing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="air-receiver.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Compressed Air Receiver Sizing. The calculation and drawing are in air-receiver.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, AT = window.AIRTANK, CH = window.HUI, C = window.CORE;
+    if (!U || !AT) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    function time(t) { return t === null || !isFinite(t) ? '–' : t < 90 ? sig(t, 3) + U.NB + 's' : t < 5400 ? sig(t / 60, 3) + U.NB + 'min' : sig(t / 3600, 3) + U.NB + 'h'; }
+    U.page({
+        key: 'ct.airtank.v1', anchor: 'compressed-air-receiver-sizing', name: 'Air receiver',
+        def: { u: 'si', eq: [[6, 0.25 / 60, 0.4], [2, 0.9 / 60, 0.25], [1, 1.2 / 60, 0.1]].map(function (q) { return [q[0], q[1], q[2] * 100]; }), sim: 90, Qc: 2.2 / 60, run: '1', t: 30, p1: 7.5e5, p2: 6.5e5, dps: 0.8e5, f: 60, T: 30, Tn: 20, V: null },
+        lists: [{ key: 'eq', box: 'eqRows', count: 'nEq', max: 10, cls: 'hy-3', label: function (i) { return 'Equipment ' + (i + 1); }, cols: [{ name: 'Number', min: 0, max: 10000, d: 0 }, { name: 'Free air each', kind: 'fadm', min: 0, max: 1e4 }, { name: 'Running', unit: '% of the time', min: 0, max: 100, d: 1 }] }],
+        calc: function (S) { return AT.calc({ Qc: S.Qc, run: S.run === '1', eq: S.eq.map(function (q) { return [q[0], q[1], q[2] / 100]; }), sim: S.sim / 100, p1: S.p1, p2: S.p2, t: S.t, f: S.f / 3600, dps: S.dps, pa: 101325, T: S.T, Tn: S.Tn, V: S.V }); },
+        out: function (S, r, H) {
+            C.auto('in_V', r.V);
+            var short = r.short, own = S.V !== null, often = r.fc * 3600 > S.f * (1 + 1e-9), slim = own && r.V < r.Vcm * (1 - 1e-9), nx = [r.std ? C.num(r.std, 0) + U.NB + 'L' : '', r.gal ? C.num(r.gal, 0) + U.NB + 'US gal' : ''].filter(Boolean).join(' or ');      /* both series, whatever units the page shows */
+            H.place('V ' + show('vol', r.Vreq, 4), 'Peak ' + show('fadm', r.Qpk, 3) + ' for ' + time(S.t) + ' from ' + show('pbar', S.p1, 3) + ' to ' + show('pbar', S.p2, 3));
+            H.status(short ? 'Compressor too small' : !r.ok ? 'Receiver too small' : often ? 'Loads too often' : slim ? 'Little margin on loadings' : r.gov === 'peak' ? 'Peak governs' : 'Cycling governs', short || !r.ok ? 'danger' : often || slim ? 'warning' : 'success');
+            H.facts([['Volume needed', show('vol', r.Vreq, 4), nx ? 'Next common size ' + nx : 'Beyond the common sizes'], ['For the peak', show('vol', r.Vp, 4), r.Qnet > 0 ? 'Short by ' + show('fadm', r.Qnet, 3) : 'The compressor covers it'], ['For the loadings', show('vol', r.Vcm, 4), 'At half load, the worst case'], ['Lowest pressure in the peak', show('pbar', r.pend, 4), r.ok ? 'With ' + show('vol', r.V, 4) + (r.custom ? ', a custom size' : '') : 'Reached after ' + time(r.tmax) + ' with ' + show('vol', r.V, 4), r.ok],
+                ['Free air to draw on', show('vol', r.store, 4), 'Between the two pressures'], ['Time to recover', r.trec === null ? 'Never' : r.trec === 0 ? 'None' : time(r.trec), short ? 'The average demand leaves nothing over' : 'At the average demand', short ? false : null]]);
+            H.note(short ? 'The equipment uses ' + show('fadm', r.Qav, 3) + ' on average, ' + (r.Qav > S.Qc * (1 + 1e-9) ? 'more than' : 'as much as') + ' the compressor delivers. A larger receiver cannot make up for that.' : !r.ok ? 'A receiver of ' + show('vol', r.V, 4) + ' falls to the lowest pressure after ' + time(r.tmax) + '. From then on ' + show('fadm', r.Qnet, 3) + ' of the demand is not met, ' + show('vol', r.unmet, 3) + ' of free air by the end of the peak.' : 'A receiver of ' + show('vol', r.V, 4) + ' ' + (r.Qnet > 0 ? 'falls to ' + show('pbar', r.pend, 4) + ' in the peak' + (r.tmax !== null ? ' and could carry it for ' + time(r.tmax) : '') : 'sees no fall in the peak') + '. The compressor loads ' + sig(r.fc * 3600, 3) + ' times an hour at the average demand.' + (slim && !often ? ' At half load it would load ' + sig(S.Qc * 0.25 * r.k / (r.V * S.dps) * 3600, 3) + ' times, above the ' + sig(S.f, 3) + ' allowed.' : ''));
+            H.table([['Demand with everything running', show('fadm', r.Qall, 4), 'Σ n q'], ['Average demand', show('fadm', r.Qav, 4), sig(r.Qav / S.Qc * 100, 3) + ' % of the compressor delivery'], ['Peak demand', show('fadm', r.Qpk, 4), sig(r.simu * 100, 3) + ' % at once' + (r.simu > S.sim / 100 * (1 + 1e-9) ? ', set by the average demand' : '')], ['Short in the peak', show('fadm', Math.max(0, r.Qnet), 4), S.run === '1' ? 'Peak less the delivery' : 'The compressor stands'],
+                ['Volume for the loadings at this demand', show('vol', r.Vc, 4), 'Half load needs the most'], ['Free air held at the highest pressure', show('vol', r.held, 4), ''], ['Loadings an hour', sig(r.fc * 3600, 3), 'Up to ' + sig(S.f, 3) + ' allowed']]);
+            H.bar('Air receiver', 'V ' + show('vol', r.Vreq, 4) + ' · peak ' + show('vol', r.Vp, 3) + ' · loadings ' + show('vol', r.Vcm, 3));
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = AT.draw({ W: Math.min(w, 480), t: { Qc: 'Compressor', Qc2: show('fadm', S.Qc, 3), Qd: 'Peak', Qd2: show('fadm', r.Qpk, 3), p: show('pbar', S.p1, 3), V: show('vol', r.V, 4), store: 'Free air to draw on ' + show('vol', r.store, 3) } });
+            var pts = r.hist(r.trec > 0 ? Math.max(S.t * 0.6, Math.min(r.trec, S.t * 20)) : S.t * 2).map(function (q) { return [q[0], C.fromSI('pbar', q[1])]; }), lo = r.pend;
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: pts, cls: 'hy-c1' }], name: 'Pressure through the peak and after', unit: C.unit('pbar'), xName: 'Time (s)', xmin: 0, xmax: pts[pts.length - 1][0], vmin0: false, hline: { v: C.fromSI('pbar', S.p2), label: 'Lowest allowed' }, dots: [[r.tend, C.fromSI('pbar', lo), (r.ok ? 'End of the peak: ' : 'Lowest pressure reached: ') + show('pbar', lo, 4)]] });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

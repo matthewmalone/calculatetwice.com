@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydraulic Pump Sizing Calculator – Calculate Twice</title>
+    <meta name="description" content="Pump displacement for a flow or flow from displacement, theoretical and delivered flow, shaft torque, drive power, losses and motor rating.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/hydraulic-pump-sizing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Hydraulic Pump Sizing Calculator – Calculate Twice">
+    <meta property="og:description" content="Pump displacement for a flow or flow from displacement, theoretical and delivered flow, shaft torque, drive power, losses and motor rating.">
+    <meta property="og:url" content="https://www.calculatetwice.com/hydraulic-pump-sizing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hydraulic Pump Sizing Calculator – Calculate Twice">
+    <meta name="twitter:description" content="Pump displacement for a flow or flow from displacement, theoretical and delivered flow, shaft torque, drive power, losses and motor rating.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/hydraulic-pump-sizing.html#app", "name": "Hydraulic Pump Sizing", "url": "https://www.calculatetwice.com/hydraulic-pump-sizing.html", "description": "Pump displacement for a flow or flow from displacement, theoretical and delivered flow, shaft torque, drive power, losses and motor rating.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "datePublished": "2026-12-16", "dateModified": "2026-12-22", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Hydraulic Pump Sizing", "item": "https://www.calculatetwice.com/hydraulic-pump-sizing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "description": "Free machine design calculators: roller chain drives, V-belt and timing belt drives, ball screws and power screws, shafts, shaft-hub connections, brakes and clutches, rolling and plain bearings, springs, welded, pinned and bolted joints, flywheels, column buckling, beams, flat plates and pressure vessels, fluid mechanics, hydraulics, pneumatics and ballistics. Power ratings, safety factors, belt and chain lengths, screw life and buckling, shaft stresses and deflections, bearing life, brake torque and heating, spring rates, weld stresses, bolt preloads, beam, plate and shell stresses, and flow and pressure.", "inLanguage": "en-AU", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/"}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=f1a02a9456">
+    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#hydraulic-pump-sizing">Hydraulic Pump Sizing</a>
+        <a href="#pump">Pump</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="hydraulic-pump-sizing">
+        <h1 class="mb-3">Hydraulic Pump Sizing</h1>
+        <p>Work out the displacement a hydraulic pump needs for a flow, or the flow a pump delivers. See the shaft torque, the drive power, the hydraulic power, and what is lost to leakage and friction.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Hydraulic Pump Sizing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#pump" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="pump">
+        <h2 class="border-top pt-4 mt-5">Pump</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_mode">
+            <label for="in_mode">Work out</label>
+            <select class="form-select" id="in_mode" data-k="mode"><option value="V">Displacement for a flow</option><option value="Q">Flow from the displacement</option></select>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Flow to deliver, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="lpm" data-min="1e-09" data-max="1000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="lpm"></span></div>
+        </div>
+        <div class="calc-row" id="r_V">
+            <label for="in_V">Displacement, V</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_V" data-k="V" data-kind="disp" data-min="1e-09" data-max="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="disp"></span></div>
+        </div>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Speed, n</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_n" data-k="n" data-min="1" data-max="100000.0" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Outlet pressure p, gauge</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="pbar" data-min="1000.0" data-max="1000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_pin">
+            <label for="in_pin">Inlet pressure, gauge<span class="calc-hint">About zero for a pump beside an open tank, less with lift and a long suction line, more for a boosted inlet</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pin" data-k="pin" data-kind="pbar" data-min="-100000.0" data-max="1000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_ev">
+            <label for="in_ev">Volumetric efficiency ηv, and mechanical efficiency ηm<span class="calc-hint">From the data sheet, at this pressure and speed</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_ev" data-k="ev" data-min="1" data-max="100" step="any" inputmode="decimal" aria-label="Volumetric efficiency"><span class="input-group-text">%</span></div><div class="input-group"><input type="number" class="form-control" id="in_em" data-k="em" data-min="1" data-max="100" step="any" inputmode="decimal" aria-label="Mechanical efficiency"><span class="input-group-text">%</span></div></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+        <div class="table-responsive mt-3"><table class="table table-sm calc-table mb-0" id="partTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Each turn moves the displacement V. Leakage inside the pump takes a share, so the flow delivered is V n ηv.</li>
+            <li>The shaft torque is the pressure rise times the displacement of one radian, over the mechanical efficiency. Friction adds to the torque and leakage does not.</li>
+            <li>The drive power is torque times speed. The hydraulic power is flow times pressure rise. The difference heats the oil.</li>
+            <li>Both efficiencies fall at low speed and change with pressure and viscosity. Volumetric efficiency reaches about 95 % in gear pumps and more in piston pumps. Overall, gear pumps reach 70 to 90 % and axial piston pumps 80 to 90 %.</li>
+            <li>The next rated power compares power only. Check the starting torque, the duty, the pressure at which the relief valve opens and the derating of the motor. Check the inlet against the lowest absolute pressure the pump allows.</li>
+            <li>Gallons are US gallons.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Swept volume, torque, power and efficiency: <a href='https://www.iso.org/standard/10288.html' rel='noopener'>ISO 4391:1983</a>, and A. Esposito, Fluid Power with Applications, 7th edition, chapter 5, Hydraulic Pumps.</li>
+            <li>Rated powers of electric motors: IEC 60072-1 for kW and NEMA MG 1 for hp. The motor speeds and both efficiencies are typical values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are turned into these units first. Pressures are gauge unless a note says otherwise.</p>
+<h3 class="h6 mt-4">Flow</h3>
+<dl class="eq-list">
+<dt>Displacement for a flow</dt><dd><span class="eq"><var>V</var> = <span class="eq-fr"><span><var>Q</var></span><span><var>n</var> <var>η</var><sub>v</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Displacement</td><td>m³ a turn</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>turns/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>v</sub></span></th><td>Volumetric efficiency</td><td>–</td></tr></tbody></table></dd>
+<dt>Theoretical, delivered and leakage flow</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>th</sub> = <var>V</var> <var>n</var></span><span class="eq-one"><var>Q</var> = <var>Q</var><sub>th</sub> <var>η</var><sub>v</sub></span><span class="eq-one"><var>Q</var><sub>l</sub> = <var>Q</var><sub>th</sub> − <var>Q</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>th</sub></span></th><td>Theoretical flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Displacement</td><td>m³ a turn</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>turns/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>v</sub></span></th><td>Volumetric efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>l</sub></span></th><td>Leakage flow</td><td>m³/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Torque and Power</h3>
+<dl class="eq-list">
+<dt>Pressure rise</dt><dd><span class="eq">Δ<var>p</var> = <var>p</var><sub>2</sub> − <var>p</var><sub>1</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure difference</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>2</sub></span></th><td>Outlet pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Inlet pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Shaft torque</dt><dd><span class="eq"><var>T</var> = <span class="eq-fr"><span><var>V</var> Δ<var>p</var></span><span>2π <var>η</var><sub>m</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Shaft torque</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Displacement</td><td>m³ a turn</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure difference</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>m</sub></span></th><td>Mechanical efficiency</td><td>–</td></tr></tbody></table></dd>
+<dt>Drive power</dt><dd><span class="eq"><var>P</var> = 2π <var>n</var> <var>T</var> = <span class="eq-fr"><span><var>Q</var> Δ<var>p</var></span><span><var>η</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Shaft power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>turns/s</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Shaft torque</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure difference</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Overall efficiency</td><td>–</td></tr></tbody></table></dd>
+<dt>Hydraulic power</dt><dd><span class="eq"><var>P</var><sub>h</sub> = <var>Q</var> Δ<var>p</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Hydraulic power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure difference</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Overall efficiency</dt><dd><span class="eq"><var>η</var> = <var>η</var><sub>v</sub> <var>η</var><sub>m</sub> = <span class="eq-fr"><span><var>P</var><sub>h</sub></span><span><var>P</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Overall efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>v</sub></span></th><td>Volumetric efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>m</sub></span></th><td>Mechanical efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Hydraulic power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Shaft power</td><td>W</td></tr></tbody></table></dd>
+<dt>Losses</dt><dd><span class="eq"><span class="eq-one"><var>P</var><sub>l</sub> = <var>P</var> − <var>P</var><sub>h</sub></span><span class="eq-one"><var>P</var><sub>lv</sub> = <var>Q</var><sub>l</sub> Δ<var>p</var></span><span class="eq-one"><var>P</var><sub>lm</sub> = <var>P</var><sub>l</sub> − <var>P</var><sub>lv</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>l</sub></span></th><td>Power lost</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Shaft power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Hydraulic power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>lv</sub></span></th><td>Lost to leakage</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>l</sub></span></th><td>Leakage flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Pressure difference</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>lm</sub></span></th><td>Lost to friction</td><td>W</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-motor-sizing.html">Hydraulic Motor Sizing</a><span class="text-body-secondary">Displacement and flow for a torque and speed.</span></li><li><a href="hydraulic-reservoir-sizing.html">Hydraulic Reservoir Sizing</a><span class="text-body-secondary">Tank volume and oil levels.</span></li><li><a href="hydraulic-oil-cooler-sizing.html">Hydraulic Oil Cooler Sizing</a><span class="text-body-secondary">Heat made and the cooling it needs.</span></li><li><a href="pump-power.html">Pump Power</a><span class="text-body-secondary">Power from flow and head.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#hydraulic-pump-sizing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-16">16 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-22">22 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=f1a02a9456"></script>
+<script src="site.js?v=f1a02a9456"></script>
+<script src="calc-core.js?v=f1a02a9456"></script>
+<script src="form-ui.js?v=f1a02a9456"></script>
+<script src="fluid-power-ui.js?v=f1a02a9456"></script>
+<script src="hyd-pump.js?v=f1a02a9456"></script>
+<script src="chart-draw.js?v=f1a02a9456"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Hydraulic Pump Sizing. The calculation and drawing are in hyd-pump.js, the page handling in fluid-power-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, HP = window.HYDPUMP, CH = window.HUI, C = window.CORE;
+    if (!U || !HP) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$;
+    function run(S, over) { return HP.pump(Object.assign({ mode: S.mode, V: S.V, Q: S.Q, n: S.n / 60, dp: S.p - S.pin, ev: S.ev / 100, em: S.em / 100 }, over || {})); }
+    U.page({
+        key: 'ct.hydpump.v1', anchor: 'hydraulic-pump-sizing', name: 'Hydraulic pump',
+        def: { u: 'si', mode: 'V', Q: 40 / 60000, V: 28e-6, n: 1450, p: 160e5, pin: 0, ev: 93, em: 92 },
+        rows: function (S) { $('r_Q').hidden = S.mode === 'Q'; $('r_V').hidden = S.mode === 'V'; },
+        calc: function (S) { return S.p > S.pin ? run(S) : { err: 'The outlet pressure must be above the inlet pressure.' }; },
+        out: function (S, r, H) {
+            var mot = [HP.rated(r.P, false), HP.rated(r.P, true)].filter(Boolean).join(' or ');      /* both series, whatever units the page shows */
+            H.place(S.mode === 'V' ? 'V ' + show('disp', r.V, 4) : 'Q ' + show('lpm', r.Q, 4), show('lpm', r.Q, 4) + ' at ' + sig(S.n, 5) + ' rpm and ' + show('pbar', S.p, 4));
+            H.status('Overall ' + sig(r.eta * 100, 3) + ' %');
+            H.facts([['Displacement, V', show('disp', r.V, 4), S.mode === 'V' ? 'Q ÷ (n ηv)' : 'As given'], ['Flow delivered, Q', show('lpm', r.Q, 4), 'Theoretical ' + show('lpm', r.Qth, 4)], ['Shaft torque, T', show('moment', r.T, 4), 'V Δp ÷ (2 π ηm)'], ['Drive power, P', show('watt', r.P, 4), mot ? 'Next rated power ' + mot : 'Above the standard motors'],
+                ['Hydraulic power', show('watt', r.Ph, 4), 'Q Δp'], ['Power lost', show('watt', r.Pl, 4), 'Heats the oil']]);
+            H.note('The pump takes ' + show('watt', r.P, 4) + ' at the shaft and gives ' + show('watt', r.Ph, 4) + ' to the oil. ' + show('lpm', r.Ql, 3) + ' leaks past inside it.');
+            H.table([['Pressure rise, Δp', show('pbar', S.p - S.pin, 4), 'Outlet less inlet'], ['Theoretical flow, V n', show('lpm', r.Qth, 4), ''], ['Leakage flow', show('lpm', r.Ql, 4), 'Theoretical less delivered'], ['Torque without friction', show('moment', r.Tth, 4), 'V Δp ÷ 2 π'],
+                ['Lost to leakage, and to friction', show('watt', r.Plv, 4) + ', ' + show('watt', r.Plm, 4), ''], ['Overall efficiency, η', sig(r.eta * 100, 4) + ' %', 'ηv ηm']]);
+            /* the same duty at typical speeds of eight-, six-, four- and two-pole motors on 50 Hz and 60 Hz */
+            var N = [725, 960, 1450, 2900, 870, 1160, 1750, 3500];
+            H.grid(['Motor speed', 'Supply', S.mode === 'V' ? 'Displacement for this flow' : 'Flow delivered', 'Shaft torque', 'Drive power'], N.map(function (n, i) { var q = run(S, { n: n / 60 }); return [sig(n, 5) + ' rpm', i < 4 ? '50 Hz' : '60 Hz', S.mode === 'V' ? show('disp', q.V, 4) : show('lpm', q.Q, 4), show('moment', q.T, 4), show('watt', q.P, 4)]; }), N.indexOf(S.n));
+            H.bar('Hydraulic pump', 'V ' + show('disp', r.V, 4) + ' · Q ' + show('lpm', r.Q, 4) + ' · T ' + show('moment', r.T, 3) + ' · P ' + show('watt', r.P, 3));
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = HP.draw({ W: Math.min(w, 480), kind: 'pump', share: r.eta, t: { hi: 'p ' + show('pbar', S.p, 4), hq: 'Q ' + show('lpm', r.Q, 4), lo: 'Inlet ' + show('pbar', S.pin, 3), shaft: 'T ' + show('moment', r.T, 4), shaft2: 'n ' + sig(S.n, 5) + ' rpm',
+                pin: 'Shaft', pinv: show('watt', r.P, 4), pout: 'Oil ' + show('watt', r.Ph, 4), loss: 'Lost ' + show('watt', r.Pl, 3), loss2: 'Leakage ' + show('watt', r.Plv, 3) + ', friction ' + show('watt', r.Plm, 3) } });
+            var pm = S.p * 1.4, a = [], b = [], k;
+            for (k = 0; k <= 20; k++) { var p = Math.max(S.pin, 0) + (pm - Math.max(S.pin, 0)) * k / 20, q = run(S, { mode: 'Q', V: r.V, dp: p - S.pin }); a.push([C.fromSI('pbar', p), C.fromSI('watt', q.P)]); b.push([C.fromSI('pbar', p), C.fromSI('watt', q.Ph)]); }
+            $('figB').innerHTML = CH.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: a, cls: 'hy-c1' }, { pts: b, cls: 'hy-c2' }], name: 'Power against the outlet pressure', unit: C.unit('watt'), xName: 'Outlet pressure (' + C.unit('pbar') + ')', xmin: 0, xmax: C.fromSI('pbar', pm),
+                dots: [[C.fromSI('pbar', S.p), C.fromSI('watt', r.P), 'Drive power ' + show('watt', r.P, 4)]] }) + H.legend([['hy-ln-1', 'Drive power'], ['hy-ln-2', 'Hydraulic power']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>
