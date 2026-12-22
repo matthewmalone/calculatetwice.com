@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -237,10 +237,10 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="units-data.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="units-data.js?v=0f0977ae82"></script>
 <script>
 var QONLY = 'speed', QSLUG = 'speed-conversion', QSTART = {"f": 0, "t": 4, "v": 1};
 document.addEventListener('DOMContentLoaded', function () {
@@ -270,24 +270,25 @@ document.addEventListener('DOMContentLoaded', function () {
         if (a >= 1e12 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); if (Math.abs(mt) >= 9.9999995) { mt /= 10; ex++; } return mt.toFixed(n - 1).replace(/0+$/, '').replace(/\.$/, '') + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); }
         var d = Math.max(0, Math.min(12, n - 1 - Math.floor(Math.log10(a)))), t = num(x, d); return t.indexOf('.') >= 0 ? t.replace(/0+$/, '').replace(/\.$/, '') : t;
     }
+    var filled = false;                     /* an emptied box stays empty until a number is typed */
     function fill() {
         var q = qOf(S.q), opts = q[2].map(function (u, i) { return '<option value="' + i + '">' + esc(u[1] + ', ' + u[0]) + '</option>'; }).join('');
         $('inQ').value = S.q; $('inFrom').innerHTML = opts; $('inTo').innerHTML = opts; $('inFrom').value = String(S.f); $('inTo').value = String(S.t);
-        if (document.activeElement !== $('inV')) { $('inV').value = String(+S.v.toPrecision(12)); }
+        if (document.activeElement !== $('inV') && (!filled || C.readable($('inV')))) { filled = true; $('inV').value = String(+S.v.toPrecision(12)); }
     }
     var queued = false;
     function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
     $('inQ').addEventListener('change', function () { S.q = this.value; S.f = 0; S.t = 1; fixUnits(); fill(); changed(); });
     $('inFrom').addEventListener('change', function () { S.f = +this.value; changed(); });
     $('inTo').addEventListener('change', function () { S.t = +this.value; changed(); });
-    $('inV').addEventListener('input', function () { var x = parseFloat(this.value); if (this.value.trim() === '' || !fin(x) || Math.abs(x) > 1e300) { this.classList.add('is-invalid'); return; } this.classList.remove('is-invalid'); S.v = x; changed(); });
+    $('inV').addEventListener('input', function () { var x = parseFloat(this.value); if (this.value.trim() === '' || !fin(x) || Math.abs(x) > 1e300) { this.classList.add('is-invalid'); $('vHint').textContent = 'Enter a number'; return; } this.classList.remove('is-invalid'); S.v = x; changed(); });
     $('swapBtn').addEventListener('click', function () { var t = S.f; S.f = S.t; S.t = t; fill(); changed(); });
     function shareLink() { return C.link({ s: JSON.stringify(S) }) + '#' + SLUG; }
     C.shareButtons(shareLink);
     function render() {
         var q = qOf(S.q), uf = q[2][S.f], ut = q[2][S.t], si = toSI(q, uf, S.v), r = fromSI(q, ut, si), cold = q[3] === 't' && si < 0;
-        $('vHint').textContent = cold ? 'Below absolute zero, which no temperature can be' : q[3] === 'g' && S.v <= 0 ? 'A tooth size is more than zero' : '';
-        $('inV').classList.toggle('is-invalid', cold || (q[3] === 'g' && S.v <= 0));
+        $('vHint').textContent = !C.readable($('inV')) ? 'Enter a number' : cold ? 'Below absolute zero, which no temperature can be' : q[3] === 'g' && S.v <= 0 ? 'A tooth size is more than zero' : '';
+        C.mark($('inV'), cold || (q[3] === 'g' && S.v <= 0));
         $('status').className = 'badge text-bg-primary'; $('status').textContent = q[1];
         $('placeName').textContent = sig(S.v, 7) + NB + uf[1] + ' = ' + sig(r, 7) + NB + ut[1];
         $('placeSub').textContent = uf[0] + ' to ' + ut[0];

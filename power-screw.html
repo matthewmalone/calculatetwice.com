@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -305,7 +305,7 @@
             <div class="accordion-collapse collapse" id="how-body">
                 <div class="accordion-body">
         <ul class="mb-0">
-            <li>The lead L is the pitch times the starts, and the lead angle γ = atan(L ÷ (π d2)). The torque to raise the load is T = Q d2 ÷ 2 × (L cos α + π μ d2) ÷ (π d2 cos α − μ L), and to lower it T = Q d2 ÷ 2 × (π μ d2 − L cos α) ÷ (π d2 cos α + μ L), with α the angle of the flank that carries the load. A plain collar adds Q μc dc ÷ 2 to both.</li>
+            <li>The lead L is the pitch times the starts, and the lead angle γ = atan(L ÷ (π d2)). The torque to raise the load is T = Q d2 ÷ 2 × (L cos α + π μ d2) ÷ (π d2 cos α − μ L), and to lower it T = Q d2 ÷ 2 × (π μ d2 − L cos α) ÷ (π d2 cos α + μ L), with α the angle of the flank that carries the load. No torque raises the load once μ L reaches π d2 cos α. A plain collar adds Q μc dc ÷ 2 to both.</li>
             <li>The screw holds the load by itself while the torque to lower it stays above zero. The efficiency is Q L ÷ (2 π T), and the power to drive it Q v ÷ efficiency.</li>
             <li>The core of the screw, of the root diameter d3, carries the axial stress 4 Q ÷ (π d3²) and the shear stress 16 T ÷ (π d3³), joined by the von Mises formula and compared with the yield strength.</li>
             <li>A screw in compression is checked for buckling by the secant formula over its effective length K L, with the load a little off the axis. The critical stress is found exactly. The safety factor required rises from 1.75 for a short screw to 3.5 for a long one.</li>
@@ -340,7 +340,7 @@
 </dl>
 <h3 class="h6 mt-4">Torque and Efficiency</h3>
 <dl class="eq-list">
-<dt>Raising the load</dt><dd><span class="eq"><var>T</var><sub>r</sub> = <span class="eq-fr"><span><var>Q</var> <var>d</var><sub>2</sub></span><span>2000</span></span><span class="eq-fr"><span><var>P</var><sub>h</sub> <span class="eq-fn">cos</span> <var>α</var> + π <var>f</var> <var>d</var><sub>2</sub></span><span>π <var>d</var><sub>2</sub> <span class="eq-fn">cos</span> <var>α</var> − <var>f</var> <var>P</var><sub>h</sub></span></span></span><span class="eq-note"><span class="eq"><var>α</var></span> the flank angle on the loaded side</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Torque to raise</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Flank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr></tbody></table></dd>
+<dt>Raising the load</dt><dd><span class="eq"><var>T</var><sub>r</sub> = <span class="eq-fr"><span><var>Q</var> <var>d</var><sub>2</sub></span><span>2000</span></span><span class="eq-fr"><span><var>P</var><sub>h</sub> <span class="eq-fn">cos</span> <var>α</var> + π <var>f</var> <var>d</var><sub>2</sub></span><span>π <var>d</var><sub>2</sub> <span class="eq-fn">cos</span> <var>α</var> − <var>f</var> <var>P</var><sub>h</sub></span></span></span><span class="eq-note"><span class="eq"><var>α</var></span> the flank angle on the loaded side. Only while <span class="eq"><var>f</var> <var>P</var><sub>h</sub></span> is below <span class="eq">π <var>d</var><sub>2</sub> <span class="eq-fn">cos</span> <var>α</var></span>. From there on no torque raises the load.</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Torque to raise</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Flank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr></tbody></table></dd>
 <dt>Lowering the load</dt><dd><span class="eq"><var>T</var><sub>l</sub> = <span class="eq-fr"><span><var>Q</var> <var>d</var><sub>2</sub></span><span>2000</span></span><span class="eq-fr"><span>π <var>f</var> <var>d</var><sub>2</sub> − <var>P</var><sub>h</sub> <span class="eq-fn">cos</span> <var>α</var></span><span>π <var>d</var><sub>2</sub> <span class="eq-fn">cos</span> <var>α</var> + <var>f</var> <var>P</var><sub>h</sub></span></span></span><span class="eq-note">Self-locking when it is 0 or more</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>l</sub></span></th><td>Torque to lower</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Flank angle</td><td>°</td></tr></tbody></table></dd>
 <dt>Collar</dt><dd><span class="eq"><var>T</var><sub>c</sub> = <span class="eq-fr"><span><var>Q</var> <var>f</var><sub>c</sub> <var>d</var><sub>c</sub></span><span>2000</span></span></span><span class="eq-note">Added to both</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>c</sub></span></th><td>Collar torque</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>c</sub></span></th><td>Friction coefficient of the collar</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>c</sub></span></th><td>Mean collar diameter</td><td>mm</td></tr></tbody></table></dd>
 <dt>Efficiency</dt><dd><span class="eq"><span class="eq-one"><var>η</var> = <span class="eq-fr"><span><var>Q</var> <var>P</var><sub>h</sub></span><span>2000π <var>T</var><sub>r</sub></span></span></span><span class="eq-one"><var>η</var><sub>th</sub> = <span class="eq-fr"><span><span class="eq-fn">tan</span> <var>γ</var>(<span class="eq-fn">cos</span> <var>α</var> − <var>f</var> <span class="eq-fn">tan</span> <var>γ</var>)</span><span><span class="eq-fn">cos</span> <var>α</var> <span class="eq-fn">tan</span> <var>γ</var> + <var>f</var></span></span></span></span><span class="eq-note">With the collar, and of the thread alone</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>r</sub></span></th><td>Torque to raise</td><td>N m</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>th</sub></span></th><td>Efficiency of the thread alone</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Lead angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Flank angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Friction coefficient in the thread</td><td>–</td></tr></tbody></table></dd>
@@ -422,12 +422,12 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="buckling-engine.js?v=f1a02a9456"></script>
-<script src="powerscrew.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="buckling-engine.js?v=0f0977ae82"></script>
+<script src="powerscrew.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Power Screw. The calculation is in powerscrew.js (mm, N, MPa) with the secant formula from buckling-engine.js,
@@ -580,7 +580,7 @@ document.addEventListener('DOMContentLoaded', function () {
             collar: S.col ? { fj: S.fj, dj: S.dj === null ? g.d + 2 * g.P : S.dj } : null, L: S.L, rho: S.rho, E: S.E, Sy: S.Sy, mount: S.mount, K: S.K === null ? mt[2] : S.K,
             m: S.m, h: S.h, nz: S.nz, nzmax: S.nz, pD: S.pD, pair: pr, SFs: S.SFs, SFb: S.SFb, SFp: S.SFp, dx: S.dx, BK: BK };
     }
-    function passes(o) { var c = o.checks; return c.lock && c.strength && c.buckling && c.pressure && c.speed; }
+    function passes(o) { var c = o.checks; return c.raise && c.lock && c.strength && c.buckling && c.pressure && c.speed; }
     $('sizeBtn').addEventListener('click', function () {
         var list = SIZES[S.type], hit = -1;
         for (var i = 0; i < list.length; i++) { var o = E.solve(inputs(list[i])); if (passes(o)) { hit = i; break; } }
@@ -697,7 +697,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var fmax = Math.max(0.3, 2 * f), up = [], dn = [];
         for (var k = 0; k <= 60; k++) {
             var ff = fmax * k / 60, t = E.torques(S.Q, G.d2, R.lead, G.a1, ff);
-            up.push([ff, C.fromSI('moment', t.up + R.Tc)]); dn.push([ff, C.fromSI('moment', t.down + R.Tc)]);
+            if (t.up + R.Tc < 6 * R.Tup) { up.push([ff, C.fromSI('moment', t.up + R.Tc)]); }     /* it climbs without limit as the screw jams */ dn.push([ff, C.fromSI('moment', t.down + R.Tc)]);
         }
         list.push([{ series: [{ pts: dn, cls: 'bk-sec' }, { pts: up, cls: 'pl-curve' }], name: 'Torque against the friction', unit: C.unit('moment'), xName: 'Friction coefficient in the thread, μ', xmin: 0, xmax: fmax,
             dots: [[f, C.fromSI('moment', R.Tup), 'To raise ' + tq(R.Tup)], [f, C.fromSI('moment', R.Tdn), 'To lower ' + tq(R.Tdn)]] }, [['', 'To raise'], ['bk-ln-sec', 'To lower. Above zero it holds by itself']]]);
@@ -729,14 +729,12 @@ document.addEventListener('DOMContentLoaded', function () {
     function render() {
         G = SIZES[S.type][S.size]; PR = E.pair(S.ms, S.mn);
         var I = inputs(G);
-        if (I.f * R0(G) >= 1) { R = null; blank('The friction is too high for this thread: the screw would lock solid. Lower the friction or pick a steeper lead.'); return; }
         R = E.solve(I);
+        if (!R.checks.raise) { R = null; blank('No torque can raise this load: the friction coefficient times the lead is at least π d2 cos α, so the screw jams. Lower the friction, or use fewer starts or a larger diameter.'); return; }
         if (!fin(R.Tup) || R.Tup <= 0) { R = null; blank('These values give no result. Check the load and the friction.'); return; }
         var list = checkList();
         outputs(); plate(list); tables(list); figures(); charts();
     }
-    /* f L ÷ (π d2 cos α) at 1 or above means no torque can raise the load */
-    function R0(g) { return S.ns * g.P / (Math.PI * g.d2 * Math.cos(g.a1 * Math.PI / 180)); }
     fillInputs();
     render();
     var lastW = '';

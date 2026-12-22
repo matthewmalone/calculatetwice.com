@@ -212,7 +212,10 @@
             return { pts: pts, moments: moments };
         }
         /* the bearing forces, then shear, moment, slope and deflection along the shaft. Shear V and moment M at x come from
-           the loads to its right: V = −ΣF, M = ΣF·(a − x) − ΣM */
+           the loads to its right: V = −ΣF, M = ΣF·(a − x) − ΣM. Where a load stands on a slice they step, so each slice has the value
+           just to its right (V, M) and just to its left (VL, ML): the curvature is added up between the values inside each stretch, and at
+           the ends of the shaft only the value inside the shaft counts */
+        var near = dx * 1e-6;
         function solve(plane) {
             var P = planeLoads(plane), sF = 0, sFa = 0, sM = 0;
             P.pts.forEach(function (p) { sF += p.F; sFa += p.F * (p.x - a1); });
@@ -221,35 +224,48 @@
             var pts = P.pts.concat([{ x: a1, F: R1 }, { x: a2, F: R2 }]).sort(function (p, r) { return r.x - p.x; });
             var mts = P.moments.slice().sort(function (p, r) { return r.x - p.x; });
             var V = new Float64Array(N + 1), M = new Float64Array(N + 1), th = new Float64Array(N + 1), y = new Float64Array(N + 1);
-            var S0 = 0, S1 = 0, Ms = 0, ip = 0, im = 0, j;
-            for (j = N; j >= 1; j--) {
-                while (ip < pts.length && pts[ip].x > x[j]) { S0 += pts[ip].F; S1 += pts[ip].F * pts[ip].x; ip++; }
-                while (im < mts.length && mts[im].x > x[j]) { Ms += mts[im].M; im++; }
-                V[j] = -S0; M[j] = S1 - x[j] * S0 - Ms;
+            var VL = new Float64Array(N + 1), ML = new Float64Array(N + 1), j;
+            function side(tol, Vs, Mm) {
+                var S0 = 0, S1 = 0, Ms = 0, ip = 0, im = 0;
+                for (j = N; j >= 0; j--) {
+                    while (ip < pts.length && pts[ip].x > x[j] + tol) { S0 += pts[ip].F; S1 += pts[ip].F * pts[ip].x; ip++; }
+                    while (im < mts.length && mts[im].x > x[j] + tol) { Ms += mts[im].M; im++; }
+                    Vs[j] = -S0; Mm[j] = S1 - x[j] * S0 - Ms;
+                }
             }
+            side(near, V, M); side(-near, VL, ML);
+            V[N] = VL[N]; M[N] = ML[N]; VL[0] = V[0]; ML[0] = M[0];
             /* slope and deflection: the curvature M ÷ EI added up by the trapezoid rule, then set to zero deflection at the bearings */
             for (j = 1; j <= N; j++) {
-                th[j] = th[j - 1] + dx / 2 * (M[j - 1] / (E * I[j - 1]) + M[j] / (E * I[j]));
+                th[j] = th[j - 1] + dx / 2 * (M[j - 1] / (E * I[j - 1]) + ML[j] / (E * I[j]));
                 y[j] = y[j - 1] + dx / 2 * (th[j - 1] + th[j]);
             }
             function yAt(a) { var j0 = Math.min(N - 1, Math.floor(a / dx)); return y[j0] + (y[j0 + 1] - y[j0]) * (a - x[j0]) / dx; }
             var y1 = yAt(a1), tilt = (yAt(a2) - y1) / (a2 - a1);
             for (j = 0; j <= N; j++) { th[j] -= tilt; y[j] -= y1 + tilt * (x[j] - a1); }
-            return { V: V, M: M, th: th, y: y, R1: R1, R2: R2 };
+            return { V: V, M: M, VL: VL, ML: ML, th: th, y: y, R1: R1, R2: R2 };
         }
         var Pz = solve('z'), Py = solve('y');
 
         /* torque and axial force (tension positive), from the loads to the left of each slice; the axial loads are held by
            the fixed bearing */
-        var Tq = new Float64Array(N + 1), Nx = new Float64Array(N + 1), twist = new Float64Array(N + 1), sumFx = 0;
+        var Tq = new Float64Array(N + 1), Nx = new Float64Array(N + 1), TqL = new Float64Array(N + 1), NxL = new Float64Array(N + 1), twist = new Float64Array(N + 1), sumFx = 0;
         loads.forEach(function (l) { sumFx += l.Fx || 0; });
         var fixedAt = st.fixed === 1 ? st.R1 : st.R2, axial = loads.map(function (l) { return { x: l.X || 0, F: l.Fx || 0 }; }).concat([{ x: fixedAt, F: -sumFx }]);
         for (i = 0; i <= N; i++) {
-            var t = 0, f = 0;
-            loads.forEach(function (l) { if (x[i] > (l.X || 0) && l.Mt) { t += l.Mt * 1000; } });
-            axial.forEach(function (p) { if (x[i] > p.x && p.F) { f += p.F; } });
-            Tq[i] = t; Nx[i] = -f;
-            if (i > 0) { twist[i] = twist[i - 1] + dx / 2 * (Tq[i - 1] / (Gm * Ip[i - 1]) + t / (Gm * Ip[i])); }
+            var t = 0, f = 0, tL = 0, fL = 0, xR = i === N ? L - 2 * near : x[i], xL = i === 0 ? 2 * near : x[i];     /* inside the shaft at its ends */
+            loads.forEach(function (l) { if (l.Mt) { if (xR > (l.X || 0) - near) { t += l.Mt * 1000; } if (xL > (l.X || 0) + near) { tL += l.Mt * 1000; } } });
+            axial.forEach(function (p) { if (p.F) { if (xR > p.x - near) { f += p.F; } if (xL > p.x + near) { fL += p.F; } } });
+            Tq[i] = t; Nx[i] = -f; TqL[i] = tL; NxL[i] = -fL;
+            if (i > 0) { twist[i] = twist[i - 1] + dx / 2 * (Tq[i - 1] / (Gm * Ip[i - 1]) + tL / (Gm * Ip[i])); }
+        }
+        /* where a point load, a couple or a bearing makes a diagram step: on a slice, or between slice j and the next. The diagrams get two
+           values there at the same x */
+        var stepOn = {}, stepIn = {};
+        loads.forEach(function (l) { if (l.F || l.Mb || l.Mt || l.Fx) { stepAt(l.X || 0); } }); discs.forEach(function (d) { if (d.mass > 0 && !(d.b > 0)) { stepAt(d.X); } }); [a1, a2].forEach(stepAt);
+        function stepAt(X) {
+            if (!(X > near && X < L - near)) { return; }
+            var j = Math.round(X / dx); if (Math.abs(x[j] - X) <= near) { stepOn[j] = true; } else { stepIn[Math.floor(X / dx)] = X; }
         }
 
         /* stresses and safety factor */
@@ -263,8 +279,15 @@
         var rows = [], most = { y: 0, twist: 0, sb: 0, ss: 0, sn: 0, st: 0, sEq: 0, sfS: Infinity, sfF: Infinity, iy: 0, iS: 0, iF: 0 };
         function deg(r) { return r * 180 / PI; }
         for (i = 0; i <= N; i++) {
-            var sbz = Pz.M[i] / Z[i], sby = Py.M[i] / Z[i], ssz = Pz.V[i] / A[i], ssy = Py.V[i] / A[i];
-            var sb = Math.sqrt(sbz * sbz + sby * sby), ss = Math.sqrt(ssz * ssz + ssy * ssy), sn = Nx[i] / A[i], stq = Tq[i] / Zp[i];
+            if (stepOn[i]) { look(i, true, x[i]); }                       /* just left of a load on this slice, then just right of it */
+            if (stepIn[i - 1] !== undefined) { look(i, true, stepIn[i - 1]); }
+            look(i, false, stepOn[i] ? x[i] : null);
+            if (stepIn[i] !== undefined) { look(i, false, stepIn[i]); }
+        }
+        function look(i, left, at) {                                   /* the stresses at slice i; at: also a row for the diagrams at this x */
+            var zM = left ? Pz.ML[i] : Pz.M[i], yM = left ? Py.ML[i] : Py.M[i], zV = left ? Pz.VL[i] : Pz.V[i], yV = left ? Py.VL[i] : Py.V[i], Ti = left ? TqL[i] : Tq[i], Ni = left ? NxL[i] : Nx[i];
+            var sbz = zM / Z[i], sby = yM / Z[i], ssz = zV / A[i], ssy = yV / A[i];
+            var sb = Math.sqrt(sbz * sbz + sby * sby), ss = Math.sqrt(ssz * ssz + ssy * ssy), sn = Ni / A[i], stq = Ti / Zp[i];
             var sEq = Math.sqrt(Math.pow(Math.abs(sn) + sb, 2) + 3 * Math.pow(a0 * (Math.abs(stq) + ss), 2));
             var nB = sb * peak.B / mat.Reb, nC = Math.abs(sn) * peak.C / mat.Re, nS = ss * peak.S / mat.Res, nT = Math.abs(stq) * peak.T / mat.Res;
             var sfS = 1 / Math.max(Math.sqrt(Math.pow(nB + nC, 2) + Math.pow(nT + nS, 2)), 1e-6);
@@ -279,13 +302,13 @@
             if (Math.abs(stq) > Math.abs(most.st)) { most.st = stq; }
             if (sfS < most.sfS) { most.sfS = sfS; most.iS = i; }
             if (sfF < most.sfF) { most.sfF = sfF; most.iF = i; }
-            if (i % outStep === 0 || i === N) {
-                rows.push({ x: x[i],
-                    xz: { V: Pz.V[i], M: Pz.M[i] / 1000, slope: deg(Pz.th[i]), y: Pz.y[i], sb: sbz, ss: ssz },
-                    xy: { V: Py.V[i], M: Py.M[i] / 1000, slope: deg(Py.th[i]), y: Py.y[i], sb: sby, ss: ssy },
-                    all: { V: Math.sqrt(Pz.V[i] * Pz.V[i] + Py.V[i] * Py.V[i]), M: Math.sqrt(Pz.M[i] * Pz.M[i] + Py.M[i] * Py.M[i]) / 1000,
+            if (at !== null || i % outStep === 0 || i === N) {
+                rows.push({ x: at !== null ? at : x[i],
+                    xz: { V: zV, M: zM / 1000, slope: deg(Pz.th[i]), y: Pz.y[i], sb: sbz, ss: ssz },
+                    xy: { V: yV, M: yM / 1000, slope: deg(Py.th[i]), y: Py.y[i], sb: sby, ss: ssy },
+                    all: { V: Math.sqrt(zV * zV + yV * yV), M: Math.sqrt(zM * zM + yM * yM) / 1000,
                         slope: deg(Math.sqrt(Pz.th[i] * Pz.th[i] + Py.th[i] * Py.th[i])), y: yy, sb: sb, ss: ss },
-                    T: Tq[i] / 1000, sT: stq, twist: deg(twist[i]), N: Nx[i], sN: sn, sEq: sEq,
+                    T: Ti / 1000, sT: stq, twist: deg(twist[i]), N: Ni, sN: sn, sEq: sEq,
                     beta: { b: kb[i], c: kc[i], s: ks[i], t: kt[i] }, A: A[i], I: I[i], Z: Z[i], Ip: Ip[i], Zp: Zp[i],
                     sfUltimate: Math.min(Rm / Math.max(sEq, 1e-7), cap), sfStatic: Math.min(sfS, cap), sfFatigue: Math.min(sfF, cap) });
             }

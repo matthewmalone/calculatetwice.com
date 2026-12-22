@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -330,12 +330,12 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="shells-engine.js?v=f1a02a9456"></script>
-<script src="shells-draw.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="shells-engine.js?v=0f0977ae82"></script>
+<script src="shells-draw.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 var PART = 'spin', PSHAPE = '', PSLUG = 'rotating-ring-and-cylinder';
 document.addEventListener('DOMContentLoaded', function () {
@@ -442,7 +442,7 @@ document.addEventListener('DOMContentLoaded', function () {
         else if (id === 'snow') { l = row('lQ', 'Load on the projected area, w', 'Per area seen from above, as snow or a granular fill', 'press'); }
         else if (id === 'edge') { l = row('lP', 'Load along the wall in all, P', 'Spread round the edge and carried along the meridian', 'force'); }
         else if (id === 'spin') { l = row('lN', 'Speed, n', '', null, 'rpm'); }
-        else if (id === 'liquid') { l = row('lD', 'Depth of the liquid, d', 'From the bottom up', 'len') + row('lRho', 'Density of the liquid', 'Water about 1000 kg/m³', 'dens'); }
+        else if (id === 'liquid') { l = row('lD', 'Depth of the liquid, d', 'From the bottom up, at most to the edge', 'len') + row('lRho', 'Density of the liquid', 'Water about 1000 kg/m³', 'dens'); }
         else if (id === 'weight') { l = '<div class="calc-row"><span class="calc-label">Load</span><span class="small text-body-secondary">Its own weight, from the density of the material below.</span></div>'; }
         $('loadRows').innerHTML = l;
         if ($('lP')) { setVal('lP', S.P, imp() ? 1 : 0, 'force'); bindNum($('lP'), -1e12, 1e12, function (v) { S.P = v; }, 'force'); }
@@ -486,25 +486,49 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── The calculation: the shell at points along its meridian, from the bottom (pole or apex) to the edge ── */
     function solve() {
         var c = E.THIN[S.shape].indexOf(CASES[S.shape][cs()]), id = cid(), N = 80, g = S[S.shape], base = { t: S.t, E: S.E, nu: S.nu, q: S.q, g: S.rho * G * 1e-9, m: S.rho * 1e-12, w: S.n * PI / 30, gL: S.rhoL * G * 1e-9, d: S.d, P: S.P };
-        var pts = [], k, o, z, r, I;
-        for (k = 0; k <= N; k++) {
+        var z, r, I;
+        /* the shell at u, the share of the way from the bottom to the edge: of the height, the radius of a cone or the angle of a sphere */
+        function at(u) {
+            var o;
             if (S.shape === 'cyl') {
-                z = g.L * k / N; r = g.R;
+                z = g.L * u; r = g.R;
                 I = Object.assign({}, base, { R: g.R, l: g.L, y: id === 'linear' ? g.L - z : id === 'weight' ? z : g.L, p: S.P / (2 * PI * g.R) });
                 o = E.thinCyl(c, I);
             } else if (S.shape === 'cone') {
-                var a = g.a * D2R, r0 = id === 'edge' ? g.r : g.R / N * 0.5;
-                r = r0 + (g.R - r0) * k / N; z = (r - (id === 'edge' ? g.r : 0)) / Math.tan(a);    /* a truncated cone measured from its lower edge */
+                var a = g.a * D2R, r0 = id === 'edge' ? g.r : 0;
+                r = Math.max(r0 + (g.R - r0) * u, 1e-9 * g.R); z = (r - (id === 'edge' ? g.r : 0)) / Math.tan(a);    /* a truncated cone measured from its lower edge */
                 I = Object.assign({}, base, { R: r, y: z, a: a, r: id === 'edge' ? g.r : 0 });
                 o = E.thinCone(c, I);
             } else {
-                var th0 = id === 'edge' ? g.th0 * D2R : g.th * D2R / N * 0.5, th = th0 + (g.th * D2R - th0) * k / N;
+                var th0 = id === 'edge' ? g.th0 * D2R : 0, th = Math.max(th0 + (g.th * D2R - th0) * u, 1e-6);
                 I = Object.assign({}, base, { R2: g.R2, th: th, th0: id === 'edge' ? g.th0 * D2R : 0 });
                 o = E.thinSphere(c, I); r = o.R; z = g.R2 * ((id === 'edge' ? Math.cos(g.th0 * D2R) : 1) - Math.cos(th));   /* a band measured from its lower edge */
             }
-            o.r = r; o.z = z; o.vm = Math.sqrt(o.s1 * o.s1 - o.s1 * o.s2 + o.s2 * o.s2);
-            pts.push(o);
+            o.u = u; o.r = r; o.z = z; o.vm = Math.sqrt(o.s1 * o.s1 - o.s1 * o.s2 + o.s2 * o.s2);
+            return o;
         }
+        /* evenly along the shell, and under a liquid also evenly up to its surface, with the surface itself and the heights d ÷ 2 and 3 d ÷ 4
+           where the stresses of a cone peak, so that a shallow fill is seen as well as a deep one */
+        var us = [], k, uL = 0;
+        for (k = S.shape === 'cyl' || id === 'edge' ? 0 : 0.5; k <= N; k += k === 0.5 ? 0.5 : 1) { us.push(k / N); }
+        if (id === 'liquid' && S.d > 0) {
+            uL = S.shape === 'cone' ? S.d * Math.tan(g.a * D2R) / g.R : Math.acos(Math.max(-1, 1 - S.d / g.R2)) / (g.th * D2R);
+            for (k = 1; k <= 24; k++) { us.push(uL * k / 24); }
+            us.push(uL * 0.02, uL * (1 + 1e-9));                         /* close to the bottom, and just above the surface */
+        }
+        us = us.filter(function (u) { return u <= 1; }).sort(function (a, b) { return a - b; }).filter(function (u, i, a) { return i === 0 || u - a[i - 1] > 1e-12; });
+        var pts = us.map(at);
+        /* each hump of σ1, σ2 and the von Mises stress between two points narrowed down, within the liquid or above it */
+        ['s1', 's2', 'vm'].forEach(function (key) {
+            var best = 0;
+            pts.forEach(function (o, i) { if (Math.abs(o[key]) > Math.abs(pts[best][key])) { best = i; } });
+            if (best < 1 || best > pts.length - 2) { return; }
+            var lo = pts[best - 1].u, hi = pts[best + 1].u, f = 0.6180339887498949, u1, u2;
+            for (var j = 0; j < 60; j++) { u1 = hi - f * (hi - lo); u2 = lo + f * (hi - lo); if (Math.abs(at(u1)[key]) >= Math.abs(at(u2)[key])) { hi = u2; } else { lo = u1; } }
+            var top = at((lo + hi) / 2);
+            if (Math.abs(top[key]) > Math.abs(pts[best][key])) { pts.push(top); pts.sort(function (a, b) { return a.u - b.u; }); }
+        });
+        N = pts.length - 1;
         /* the change of length of a cylinder under a pressure rising from its free end: the whole length, not the free end alone */
         if (S.shape === 'cyl' && id === 'linear') { pts[N].dy = E.thinCyl(c, Object.assign({}, base, { R: g.R, l: g.L, y: g.L, p: S.P / (2 * PI * g.R) })).dy; }
         var top = pts[N], worst = pts.reduce(function (a, b) { return b.vm > a.vm ? b : a; }, pts[0]);
@@ -516,6 +540,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* ── Results ── */
     function where(o, key) {
         if (key) { var v = R.pts.map(function (p) { return p[key]; }), lo = Math.min.apply(null, v), hi = Math.max.apply(null, v); if (hi - lo <= 1e-9 * Math.max(Math.abs(hi), Math.abs(lo), 1e-30)) { return 'The same all along'; } }
+        if (cid() !== 'edge' && S.shape !== 'cyl' && o.z < 1e-3 * R.height) { return 'At the bottom'; }
         return 'At ' + lenTxt(o.z) + (cid() === 'edge' ? ' from the lower edge' : ' from the bottom');
     }
     function checks() {
@@ -538,7 +563,7 @@ document.addEventListener('DOMContentLoaded', function () {
             SPIN ? ['Highest speed for the safety factor required', spd(S.n * Math.sqrt(R.SF / S.SF)), 'It yields at ' + spd(S.n * Math.sqrt(R.SF)), R.SF >= S.SF]
                 : ['Mass of the shell', C.show('mass', R.mass, 2), 'R ÷ t ' + num(R.Rt, 1), R.Rt >= 10 ? null : false]];
         $('facts').innerHTML = F.map(function (f) { return '<div class="' + (f[3] === true ? 'sm-ok' : f[3] === false ? 'sm-bad' : '') + '"><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('shNote').textContent = (ok ? 'The shell passes: ' : 'The shell fails: ') + 'the von Mises stress reaches ' + stTxt(R.worst.vm) + ' ' + where(R.worst, 'vm').toLowerCase() + ', a safety factor of ' + sfTxt(R.SF) + ' against yield.'
+        $('shNote').textContent = cid() === 'liquid' && !(S.d > 0) ? 'The ' + (S.shape === 'cone' ? 'cone' : 'bowl') + ' is empty, so nothing loads the shell.' : (ok ? 'The shell passes: ' : 'The shell fails: ') + 'the von Mises stress reaches ' + stTxt(R.worst.vm) + ' ' + where(R.worst, 'vm').toLowerCase() + ', a safety factor of ' + sfTxt(R.SF) + ' against yield.'
             + (R.Rt < 10 ? ' The wall is thick for its radius, so the thin-shell formulas lose accuracy. Use the thick-walled page.' : '');
         $('barPlace').textContent = nm; $('barValue').textContent = (ok ? 'Passes' : 'Fails') + ' · σ1 ' + stTxt(R.big1.s1) + ' · σ2 ' + stTxt(R.big2.s2) + ' · safety factor ' + sfTxt(R.SF);
         $('calcBar').hidden = false;
@@ -615,7 +640,16 @@ document.addEventListener('DOMContentLoaded', function () {
         box.style.gridTemplateColumns = 'repeat(' + n2 + ', minmax(0, 1fr))';
         box.innerHTML = list.map(function (x) { x[0].W = W2; x[0].H = 230; return '<figure class="mb-0">' + CH.chart(x[0]) + (x[1] ? legend(x[1]) : '') + '</figure>'; }).join('');
     }
+    /* the liquid can be no deeper than the vessel */
+    function depthError() {
+        if (cid() !== 'liquid') { return null; }
+        var g = S[S.shape], h = S.shape === 'cone' ? g.R / Math.tan(g.a * D2R) : g.R2 * (1 - Math.cos(g.th * D2R));
+        return S.d > h * (1 + 1e-9) ? 'The liquid is deeper than the ' + (S.shape === 'cone' ? 'cone' : 'bowl') + ', which is ' + lenTxt(h) + ' high to its edge. Give a depth up to that.' : null;
+    }
     function render() {
+        var de = depthError(), ld = $('lD');
+        if (ld && ld.dataset.deep) { ld.classList.remove('is-invalid'); delete ld.dataset.deep; }
+        if (de) { if (ld) { ld.classList.add('is-invalid'); ld.dataset.deep = '1'; } $('status').textContent = 'Check the inputs'; $('status').className = 'badge text-bg-danger'; $('shNote').textContent = de; $('barValue').textContent = 'Check the inputs'; return; }
         R = solve();
         if (!fin(R.worst.vm) || !fin(R.top.dR)) { $('status').textContent = 'Check the sizes'; $('status').className = 'badge text-bg-danger'; $('shNote').textContent = 'These sizes give no result.'; return; }
         var list = checks();

@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -211,7 +211,7 @@
             <li>For each material group an empirical model gives how the mean coefficient from 20 °C rises in each 100 °C step from −200 °C to 1000 °C. Your known value for one range fixes the level of the curve. The model then gives the mean coefficient for any other range: α(TI→TE) = [α(20→TE)(TE − 20) − α(20→TI)(TI − 20)] ÷ (TE − TI).</li>
             <li>Steels show a dip near 700 to 900 °C where they change phase. Austenitic stainless steels, copper and aluminium alloys have none.</li>
             <li>Outside the range of temperatures the group's model was built on, the curve is an estimate and is drawn dashed. Above the usual melting range of the group the results mean nothing and are marked.</li>
-            <li>A chain of parts grows by the sum of the parts' growths. Comparing two groups shows, for example, how a steel bolt and an aluminium housing it clamps grow apart, or how a bearing's end float changes with temperature.</li>
+            <li>A chain of parts grows by the sum of the parts' growths. Comparing two groups shows, for example, how a steel bolt and an aluminium housing it clamps grow apart, or how a bearing's end float changes with temperature. A part heated above the start of its melting range, or outside −200 to 1000 °C on the model, has no result, and neither has the chain it is in. A coefficient you give is taken as constant.</li>
             <li>The model gives a reasoned estimate for a typical member of the group. The data of the material's maker, or a measurement, comes first wherever you have it.</li>
         </ul>
                 </div>
@@ -302,14 +302,14 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="thermal-data.js?v=f1a02a9456"></script>
-<script src="thermal-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
-<script src="thermal-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="thermal-data.js?v=0f0977ae82"></script>
+<script src="thermal-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
+<script src="thermal-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Thermal Expansion. The model is in thermal-engine.js (°C, 10⁻⁶/°C, mm), its data in thermal-data.js, the form handling in
@@ -357,10 +357,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function sig(x, n) { if (!fin(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } if (a >= 1e9 || a < 1e-6) { var ex = Math.floor(Math.log10(a)), mt = x / Math.pow(10, ex); return String(+mt.toFixed(Math.max(0, n - 1))) + '×10' + String(ex).replace(/-/g, '⁻').replace(/\d/g, function (c) { return '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]; }); } var d = Math.max(0, Math.min(8, n - 1 - Math.floor(Math.log10(a)))); return num(x, d); }
     function show(kind, v, n) { return sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind); }
-    function al(v) { return sig(C.fromSI('expan', v), 3) + NB + C.unit('expan').replace('/', '/\u2060'); }
+    function al(v) { return !fin(v) ? '–' : sig(C.fromSI('expan', v), 3) + NB + C.unit('expan').replace('/', '/\u2060'); }
     function tmp(v) { return num(C.fromSI('temp', v), 0) + NB + C.unit('temp'); }
     function rng(a, b) { return num(C.fromSI('temp', a), 0) + ' to ' + tmp(b); }
-    function len(v) { return show('len', v, 4); }
+    function len(v) { return !fin(v) ? '–' : show('len', v, 4); }
     function trim(x, d) { return fin(x) ? String(+(+x).toFixed(d)) : ''; }
     var queued = false, X = null;
     function changed() { C.save(KEY, S); if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
@@ -427,20 +427,25 @@ document.addEventListener('DOMContentLoaded', function () {
         var o = E.expansion({ gp: S.gp, aK: S.aK, t1: S.t1, t2: S.t2, tI: S.tI, tE: S.tE, L0: S.L0 }), g = o.g;
         var ch = E.chain({ tI: S.cI, tEA: S.cA, tEB: S.cB, sepB: S.sepB, parts: S.parts.map(function (p) { var rg = redGroup(p[2]); return { grp: p[0], L: p[1], id: rg.id, a100: p[3] === null ? rg.a100 : p[3], aOwn: p[4] }; }) });
         X = { o: o, ch: ch };
+        /* no result above the melting or outside the model, for the part and for the chain */
+        var bad = o.melt || o.err, chBad = S.parts.map(function (p, i) { return p[0] ? i : -1; }).filter(function (i) { return i >= 0 && (ch.parts[i].st === 'melt' || ch.parts[i].st === 'model'); });
+        if (bad) { o.a = NaN; o.dL = NaN; o.L = NaN; }
+        function why(i) { var id = redGroup(S.parts[i][2]).id, r = E.range(id); return 'Part ' + (i + 1) + ' of the chain ' + (ch.parts[i].st === 'melt' ? 'starts to melt at about ' + tmp(r.tlim) : 'is outside the model\'s range of ' + rng(E.TMIN, E.TMAX)); }
         $('gpHint').textContent = 'Model built for ' + rng(g.tmin, g.tmax) + '. Melts from about ' + tmp(g.tlim);
         $('aHint').textContent = 'Usual for this group ' + (C.units === 'imp' ? g.aRangeF + ' ×10⁻⁶/°F' : g.aRange + ' ×10⁻⁶/°C') + ' for ' + rng(20, 100);
-        var st = o.melt ? ['text-bg-danger', 'Above the melting range'] : o.err ? ['text-bg-danger', 'Fails'] : o.est ? ['text-bg-warning', 'Estimated'] : ['text-bg-success', 'Passes'];
+        var st = o.melt ? ['text-bg-danger', 'Above the melting range'] : o.err ? ['text-bg-danger', 'Fails'] : chBad.length ? ['text-bg-danger', ch.parts[chBad[0]].st === 'melt' ? 'Chain above a melting range' : 'Chain outside the model'] : o.est || ch.est ? ['text-bg-warning', 'Estimated'] : ['text-bg-success', 'Passes'];
         $('status').className = 'badge ' + st[0]; $('status').textContent = st[1];
-        $('placeName').textContent = 'ΔL ' + (o.dL >= 0 ? '+' : '') + len(o.dL);
+        $('placeName').textContent = bad ? 'No result' : 'ΔL ' + (o.dL >= 0 ? '+' : '') + len(o.dL);
         $('placeSub').textContent = g.name + ', ' + rng(S.tI, S.tE);
-        var F = [['Mean coefficient, TI to TE', al(o.a), rng(S.tI, S.tE)], ['Growth of the part, ΔL', len(o.dL), 'Strain ' + sig(o.a * (S.tE - S.tI), 4) + ' ×10⁻⁶'],
+        var F = [['Mean coefficient, TI to TE', al(o.a), rng(S.tI, S.tE)], ['Growth of the part, ΔL', len(o.dL), bad ? '' : 'Strain ' + sig(o.a * (S.tE - S.tI), 4) + ' ×10⁻⁶'],
             ['Length at TE', len(o.L), 'From ' + len(S.L0)], ['Basic coefficient, 20 to 100 °C', al(o.a100), 'From your ' + al(S.aK) + ' for ' + rng(S.t1, S.t2)],
-            ['Chain, group A − group B', len(ch.diff), 'A ' + len(ch.A) + ', B ' + len(ch.B)], ['Model range of the group', rng(g.tmin, g.tmax), 'Melts from about ' + tmp(g.tlim)]];
+            ['Chain, group A − group B', len(ch.diff), ch.bad ? 'No result' : 'A ' + len(ch.A) + ', B ' + len(ch.B) + (ch.est ? '. Estimated' : '')], ['Model range of the group', rng(g.tmin, g.tmax), 'Melts from about ' + tmp(g.tlim)]];
         $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('note').textContent = (o.melt ? 'A temperature is above the usual melting range of the group, so the results mean nothing there. '
-            : o.err ? 'A temperature is outside the model\'s range of ' + rng(E.TMIN, E.TMAX) + '. The values there are held at the limit. '
+        $('note').textContent = (o.melt ? 'A temperature is above the usual melting range of the group, so there is no result for a solid part. '
+            : o.err ? 'A temperature is outside the model\'s range of ' + rng(E.TMIN, E.TMAX) + ', so there is no result. '
             : o.est ? 'A temperature is outside the range of ' + rng(g.tmin, g.tmax) + ' the group\'s model was built on, so the result is an estimate. ' : '')
-            + 'The coefficient for ' + rng(S.tI, S.tE) + ' is ' + sig((o.a / S.aK - 1) * 100, 2) + ' % ' + (o.a >= S.aK ? 'above' : 'below') + ' the value you gave for ' + rng(S.t1, S.t2) + '.';
+            + (bad ? '' : 'The coefficient for ' + rng(S.tI, S.tE) + ' is ' + sig((o.a / S.aK - 1) * 100, 2) + ' % ' + (o.a >= S.aK ? 'above' : 'below') + ' the value you gave for ' + rng(S.t1, S.t2) + '. ')
+            + (chBad.length ? chBad.map(why).join('. ') + ', so the chain has no result.' : ch.est ? 'A part of the chain is outside the range its group\'s model was built on, so its growth is an estimate.' : '');
         var rows = [];
         function rw(n, v, c) { rows.push([n, v, c || '']); }
         rw('Material group', g.name, '');
@@ -456,9 +461,9 @@ document.addEventListener('DOMContentLoaded', function () {
         rw('Usual melting range of the group from', tmp(g.tlim), '');
         $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2]) + '</td></tr>'; }).join('') + '</tbody>';
         var tA = 0, tB = 0;
-        $('chainTable').innerHTML = '<thead><tr><th>Part</th><th>Group</th><th>Length</th><th>α this heating</th><th>Growth, ΔL</th><th>Share of its group</th></tr></thead><tbody>'
-            + S.parts.map(function (p, i) { var q = ch.parts[i], tot = p[0] === 1 ? ch.A : ch.B; return '<tr><td>' + (i + 1) + '</td><td>' + (p[0] === 1 ? 'A' : p[0] === 2 ? 'B' : '–') + '</td><td class="calc-num">' + esc(len(p[1])) + '</td><td class="calc-num">' + esc(al(q.a)) + (p[4] !== null ? ' (yours)' : '') + '</td><td class="calc-num">' + esc(len(q.dL)) + '</td><td class="calc-num">' + (p[0] ? esc(sig(Math.abs(tot) > 0 ? q.dL / tot * 100 : 0, 3)) + ' %' : '–') + '</td></tr>'; }).join('')
-            + '<tr class="fw-semibold"><td colspan="4">Group A, group B, and A − B</td><td class="calc-num" colspan="2">' + esc(len(ch.A) + ', ' + len(ch.B) + ', ' + len(ch.diff)) + '</td></tr></tbody>';
+        $('chainTable').innerHTML = '<thead><tr><th>Part</th><th>Group</th><th>Length</th><th>α this heating</th><th>Growth, ΔL</th><th>Share of its group</th><th>Validity</th></tr></thead><tbody>'
+            + S.parts.map(function (p, i) { var q = ch.parts[i], tot = p[0] === 1 ? ch.A : ch.B; return '<tr><td>' + (i + 1) + '</td><td>' + (p[0] === 1 ? 'A' : p[0] === 2 ? 'B' : '–') + '</td><td class="calc-num">' + esc(len(p[1])) + '</td><td class="calc-num">' + esc(al(q.a)) + (p[4] !== null ? ' (yours)' : '') + '</td><td class="calc-num">' + esc(len(q.dL)) + '</td><td class="calc-num">' + (p[0] && fin(q.dL) && fin(tot) ? esc(sig(Math.abs(tot) > 0 ? q.dL / tot * 100 : 0, 3)) + ' %' : '–') + '</td><td>' + esc(p[4] !== null && !q.st ? 'Your constant' : { '': 'Model range', est: 'Estimate', model: 'Outside the model', melt: 'Above the melting' }[q.st]) + '</td></tr>'; }).join('')
+            + '<tr class="fw-semibold"><td colspan="4">Group A, group B, and A − B</td><td class="calc-num" colspan="3">' + esc(len(ch.A) + ', ' + len(ch.B) + ', ' + len(ch.diff)) + '</td></tr></tbody>';
         $('barPlace').textContent = 'Thermal expansion'; $('barValue').textContent = 'α ' + al(o.a) + ' · ΔL ' + len(o.dL) + ' · A − B ' + len(ch.diff);
         $('calcBar').hidden = false;
         figures();

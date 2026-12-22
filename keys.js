@@ -23,6 +23,15 @@
     }
 
     /* ── Loads, factors, materials ── */
+    /* The smallest outside diameter of a hollow shaft for torsion: d^4 − bore^4 = k d, with k = 16 T Ka S ÷ (π τ Kf). The left side
+       grows faster than the right above the bore, so there is one root there, found by halving the interval round it */
+    function hollowDiameter(k, bore) {
+        var lo = bore, hi = Math.max(2 * bore, 2 * Math.pow(k, 1 / 3)), m, i;
+        while (Math.pow(hi, 4) - Math.pow(bore, 4) < k * hi) { hi *= 2; }
+        for (i = 0; i < 100; i++) { m = (lo + hi) / 2; if (Math.pow(m, 4) - Math.pow(bore, 4) < k * m) { lo = m; } else { hi = m; } }
+        return hi;
+    }
+
     function common(st) {
         var U = units(st.u), o = { U: U };
         o.T = U.si ? st.P * 30000 / (st.n * PI) : st.P * 30 * 550 / (st.n * PI);
@@ -38,16 +47,7 @@
         var dh = st.d0 || 0, tA = o.ms.tA;
         var solid = Math.pow(16 * U.torque * o.T * o.Ka * st.sf / (PI * U.milli * tA * o.Kf), 1 / 3), dmin = solid;
         if (dh > 0) {
-            var t = U.torque * o.T, tau = U.milli * tA / st.sf, d = solid, dold, dfix = 16 * t * o.Ka / (PI * tau * o.Kf), lo = dh, hi = 100000;
-            if (d <= dh) { d = 1.1 * dh; }
-            for (var j = 1; j <= 30; j++) {
-                dold = d; d = Math.pow(dfix / (1 - Math.pow(dh / d, 4)), 1 / 3);
-                if (Math.abs(d - dold) <= d / 1000) { break; }
-                if (d < dold) { hi = dold; } else { lo = dold; }
-                if (d < lo) { d = lo; } if (d > hi) { d = hi; }
-                d = (d + dold) / 2;
-            }
-            dmin = Math.max(solid, d);
+            dmin = hollowDiameter(solid * solid * solid, dh);
         }
         o.dminRaw = dmin;
         o.dmin = roundTo(dmin + 5 / Math.pow(10, U.dDec), U.dDec - 1);

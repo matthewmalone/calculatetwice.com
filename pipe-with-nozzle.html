@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -359,13 +359,13 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="fluid-engine.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="fluid-draw.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="fluid-engine.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="fluid-draw.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Pipe With Nozzle. The calculation is in fluid-engine.js (m, Pa, m³/s, W), the form handling in form-ui.js, the drawing in
@@ -415,7 +415,7 @@ document.addEventListener('DOMContentLoaded', function () {
         $('liqOut').textContent = 'Density ' + show('dens', L.rho, 4) + ' · kinematic viscosity ' + show('nu', L.nu, 4);
         var r = solve(L); X = { r: r, L: L };
         $('lossOut').textContent = 'Inlet ζi ' + sig(ziNow(), 3) + ' · bends ' + sig(zbNow(), 3) + (S.nb ? ' (' + S.nb + ' × ' + sig(F.bendZeta(S.d, S.Rb, S.phib), 3) + ')' : '') + ' · valves ' + sig(S.zv, 3) + ' · roughness ' + show('mmd', kNow(), 3) + ', k ÷ d ' + sig(kNow() / S.d, 3);
-        if (r.err) { $('status').hidden = false; $('status').textContent = 'No flow'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('note').textContent = r.err; $('resTable').innerHTML = ''; $('charts').innerHTML = ''; $('pipeFig').innerHTML = ''; $('lossFig').innerHTML = ''; $('barValue').textContent = r.err; $('calcBar').hidden = false; return; }
+        if (r.err) { $('placeName').textContent = 'No result'; $('placeSub').textContent = r.badL2 ? 'The cone does not fit in the pipe' : 'No head to drive the flow'; $('barPlace').textContent = 'Pipe with outlet'; $('status').hidden = false; $('status').textContent = r.badL2 ? 'Check the sizes' : 'No flow'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('note').textContent = r.err; $('resTable').innerHTML = ''; $('charts').innerHTML = ''; $('pipeFig').innerHTML = ''; $('lossFig').innerHTML = ''; $('barValue').textContent = r.err; $('calcBar').hidden = false; return; }
         $('status').hidden = false; $('status').textContent = r.laminar ? 'Flows, laminar' : 'Flows'; $('status').className = 'badge ' + (r.laminar ? 'text-bg-primary' : 'text-bg-success');
         $('placeName').textContent = 'Q ' + flow(r.Q); $('placeSub').textContent = 'Ø' + show('mmd', S.d, 4) + ' × ' + len(S.L) + ' pipe' + (S.noz ? ', ' + outName() + ' Ø' + show('mmd', S.d2, 4) : ', open end') + ' · ' + U.liquidName(S);
         var Fct = [['Flow, Q', flow(r.Q), imp() ? sig(r.Q * 35.3147, 4) + ' ft³/s' : sig(r.Q * 3600, 4) + ' m³/h', null], ['Speed at the outlet, vo', show('vel', r.vo, 4), 'In the pipe ' + show('vel', r.v1, 4), null],

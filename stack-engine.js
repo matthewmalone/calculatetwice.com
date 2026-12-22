@@ -43,7 +43,9 @@
     }
 
     /* ── Design of the tolerances ── the ISO standard tolerance of grade g for a size (mm), and the tolerance unit for sizes */
-    function itTol(size, g) { var T = window.TOL; if (!T) { return NaN; } return T.itGrade(Math.min(3150, Math.max(0.001, size)), g) / 1000; }
+    /* the grades end at 3150 mm: no tolerance (NaN) for a larger size */
+    var IT_MAX = 3150;
+    function itTol(size, g) { var T = window.TOL; if (!T || size > IT_MAX) { return NaN; } return T.itGrade(Math.max(0.001, size), g) / 1000; }
     function tolUnit(size) { var D = Math.max(1, size); return (0.45 * Math.cbrt(D) + 0.001 * D) / 1000; }
     function floorTo(x, st) { return Math.floor(x / st + 1e-9) * st; }
     function roundTo(x, st) { return Math.round(x / st) * st; }
@@ -55,6 +57,9 @@
         parts.forEach(function (p, j) { if (!p.fix) { free.push(j); } });
         var out = { free: free.length };
         if (!free.length) { out.err = 'nofree'; return out; }
+        /* a free part beyond the grades cannot be given one */
+        out.over = o.mode !== 'centre' && (o.tol !== 'dec' || o.itMin > 0) ? free.filter(function (j) { return parts[j].n > IT_MAX; }) : [];
+        if (out.over.length) { out.err = 'over'; return out; }
         ['wc', 'rss'].forEach(function (meth) {
             var P = parts.map(function (p) { return { n: p.n, d: p.d, up: p.up, lo: p.lo, k: p.k || 1, fix: p.fix }; }), r = { flags: [] };
             var step = o.tol === 'dec' ? o.step : (o.cstep || 1e-3) / 10;
@@ -149,13 +154,94 @@
         var P = parts.map(function (p) {
             var q = part(p), Cpk = p.cp * (1 - p.ks), se = Cpk > 0 ? q.T / (6 * Cpk) : Infinity, s = q.T / (6 * p.cp);
             m += q.d * q.k * q.mean; v += q.k * se * se; v0 += q.k * s * s; sh += q.k * q.T * p.ks / 2;
-            return { mean: q.mean, T: q.T, min: q.min, max: q.max, s: s, shift: q.T * p.ks / 2, Cpk: Cpk, se: se, ppm: yieldOf(q.min, q.max, q.mean, se).ppm };
+            return { mean: q.mean, T: q.T, min: q.min, max: q.max, k: q.k, shape: p.shape || 'n', s: s, shift: q.T * p.ks / 2, Cpk: Cpk, se: se };
         });
         /* s: the drifts taken at random, through the wider σe of each dimension; sShort and shift: each dimension's own σ with
            every drift the same way, added up, for the case where all the processes drift together */
         return { parts: P, mean: m, s: Math.sqrt(v), sShort: Math.sqrt(v0), shift: sh };
     }
-    function capability(LL, UL, m, s) { return s > 0 ? { Cp: (UL - LL) / (6 * s), Cpk: Math.min(UL - m, m - LL) / (3 * s) } : { Cp: Infinity, Cpk: Infinity }; }
+    /* with no spread the indices have no meaning: the size is then simply compared with the limits */
+    function capability(LL, UL, m, s) { return s > 0 ? { Cp: (UL - LL) / (6 * s), Cpk: Math.min(UL - m, m - LL) / (3 * s) } : { Cp: NaN, Cpk: NaN }; }
+
+    /* ── The distribution of a sum of independent dimensions about its mean ── items: [{ shape: 'n' normal, 'u' uniform or 't'
+       triangular, s: σ, k: pieces }]. The normal ones add to one normal of σ sn. A uniform one of half width h = σ√3 stays as it is, and a
+       triangular one of half width σ√6 is the sum of two uniform ones of half that. lower(x) is P(Z − mean < x): exact formulas for
+       the normal alone and for one or two uniform ones, and else the Fourier series of the distribution over a period that holds it
+       all, from its characteristic function Π sin(ω h) ÷ (ω h) × exp(−ω² sn² ÷ 2). ── */
+    function spread(items) {
+        var v = 0, vn = 0, h = [], i, j;
+        items.forEach(function (q) {
+            if (!(q.s > 0)) { return; }
+            var k = q.k || 1; v += k * q.s * q.s;
+            if (q.shape === 'u') { for (i = 0; i < k; i++) { h.push(q.s * Math.sqrt(3)); } }
+            else if (q.shape === 't') { for (i = 0; i < 2 * k; i++) { h.push(q.s * Math.sqrt(1.5)); } }
+            else { vn += k * q.s * q.s; }
+        });
+        var s = Math.sqrt(v), sn = Math.sqrt(vn), Bd, J, far, W = null, F = null, N = 0;
+        h = h.filter(function (x) { return x > 1e-7 * s; }).sort(function (a, b) { return b - a; });
+        J = h.length; Bd = h.reduce(function (a, x) { return a + x; }, 0); far = Bd + 9 * sn;
+        function H(z) { return z * ncdf(z) + Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI); }
+        function sq(x) { return x > 0 ? x * x : 0; }
+        var how = !(s > 0) ? 'point' : !J ? 'normal' : !(sn > 0) && J === 1 ? 'one' : !(sn > 0) && J === 2 ? 'two' : J === 1 && h[0] > 2e4 * sn ? 'edge' : 'series';
+        function series() {
+            W = Math.PI / (1.02 * far); F = [0];
+            for (var k = 1; k <= 1e5; k++) {
+                var w = k * W, f = Math.exp(-w * w * sn * sn / 2), env = f;
+                for (j = 0; j < J; j++) { var a = w * h[j]; f *= Math.sin(a) / a; env *= Math.min(1, 1 / a); }
+                F.push(f); if (env < 1e-10) { break; }
+            }
+            N = F.length - 1;
+        }
+        function lower(x) {
+            if (how === 'point') { return x > 1e-12 ? 1 : 0; }
+            if (how === 'normal') { return ncdf(x / s); }
+            if (x <= -far) { return 0; }
+            if (x >= far) { return 1; }
+            if (how === 'one') { return (x + h[0]) / (2 * h[0]); }
+            if (how === 'edge') { return Math.min(1, Math.max(0, sn / (2 * h[0]) * (H((x + h[0]) / sn) - H((x - h[0]) / sn)))); }
+            if (x > 0) { return 1 - lower(-x); }
+            if (how === 'two') { return (sq(x + Bd) - sq(x + h[0] - h[1]) - sq(x - h[0] + h[1])) / (8 * h[0] * h[1]); }
+            if (!F) { series(); }
+            var r = 0.5 + x * W / (2 * Math.PI);
+            for (var k = N; k >= 1; k--) { r += F[k] * Math.sin(k * W * x) / (Math.PI * k); }
+            return Math.min(1, Math.max(0, r));
+        }
+        function pdf(x) {
+            if (how === 'point') { return 0; }
+            if (how === 'normal') { return Math.exp(-0.5 * x * x / (s * s)) / (s * Math.sqrt(2 * Math.PI)); }
+            if (Math.abs(x) > far) { return 0; }
+            if (how !== 'series') { var e = 1e-4 * s; return (lower(x + e) - lower(x - e)) / (2 * e); }
+            if (!F) { series(); }
+            var r = 0.5, n = Math.min(N, 1500);
+            for (var k = 1; k <= n; k++) { r += F[k] * Math.cos(k * W * x); }
+            return Math.max(0, r * W / Math.PI);
+        }
+        /* the distance either side of the mean that leaves the share q outside, both tails together; z: the same for a normal one */
+        function half(q, z) {
+            if (how === 'point') { return 0; }
+            if (how === 'normal') { return z * s; }
+            var a = 0, b = far, m;
+            for (var n = 0; n < 60; n++) { m = (a + b) / 2; if (2 * lower(-m) > q) { a = m; } else { b = m; } if (b - a < 1e-9 * far) { break; } }
+            return (a + b) / 2;
+        }
+        return { s: s, normal: how === 'normal', point: how === 'point', reach: J ? far : Infinity, lower: lower, pdf: pdf, half: half };
+    }
+    /* rejects between LL and UL of a mean m with the distribution D of spread(): yield (%), rejects (parts per million) and the
+       larger tail */
+    function rejects(LL, UL, m, D) {
+        if (D.point) { var ok = m >= LL - 1e-12 && m <= UL + 1e-12; return { y: ok ? 100 : 0, ppm: ok ? 0 : 1e6, tail: ok ? 0 : 1 }; }
+        var a = D.lower(LL - m), c = D.lower(m - UL);
+        if (!D.normal) { if (a < 1e-13) { a = 0; } if (c < 1e-13) { c = 0; } }      /* rounding, where a limit sits at the end of the range */
+        var out = Math.min(1, a + c);
+        return { y: 100 * (1 - out), ppm: 1e6 * out, tail: Math.max(a, c) };
+    }
+    /* the number of σ of a normal process whose tail beyond one limit is q */
+    function zOf(q) {
+        if (!(q > 1e-15)) { return Infinity; }
+        if (q >= 1) { return -Infinity; }
+        var a = -9, b = 9; for (var i = 0; i < 60; i++) { var m = (a + b) / 2; if (ntail(m) > q) { a = m; } else { b = m; } }
+        return (a + b) / 2;
+    }
 
     /* ── Selective assembly ── each part sorted into ns subsets of equal width; a combination takes one subset of each part, and all
        k identical pieces of a part from the same subset */
@@ -251,7 +337,7 @@
         var tot = x.reduce(function (a, v) { return a + v; }, 0);
         return { n: tot, ub: Math.max(tot, ub), x: x, used: x.filter(function (v) { return v > 0; }).length, left: left, lp: !!lp };
     }
-    window.STACK = { erfc: erfc, ncdf: ncdf, yieldOf: yieldOf, YIELDS: YIELDS, part: part, analyse: analyse, shares: shares, itTol: itTol, design: design,
-        atTemp: atTemp, alphaAt: alphaAt, DISTS: DISTS, sixSigma: sixSigma, capability: capability, subsets: subsets, comboRange: comboRange, search: search,
+    window.STACK = { IT_MAX: IT_MAX, erfc: erfc, ncdf: ncdf, yieldOf: yieldOf, YIELDS: YIELDS, part: part, analyse: analyse, shares: shares, itTol: itTol, design: design,
+        atTemp: atTemp, alphaAt: alphaAt, DISTS: DISTS, sixSigma: sixSigma, capability: capability, spread: spread, rejects: rejects, zOf: zOf, subsets: subsets, comboRange: comboRange, search: search,
         lotShares: lotShares, simplex: simplex, mount: mount };
 })();

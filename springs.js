@@ -602,39 +602,29 @@
         o.sPA = C.sPA;
         o.xp = st.xp > 0 ? st.xp : 0.75;
         o.sPerm = o.xp * o.smax; o.FpermS = Math.max(1e-5, Fx(o.xp));
-        var Fsmax = 0, Fsmax2 = 0; o.table.forEach(function (q, j) { if (j <= 12) { Fsmax = Math.max(Fsmax, q[1]); } Fsmax2 = Math.max(Fsmax2, q[1]); });
-        o.Fsmax = Fsmax;
+        /* the peak of the load: with h0 over √2 t the load climbs to it, then falls and the disc snaps through. Where dF ÷ dx = 0:
+           x = 1 − √((1 − 2 ÷ r²) ÷ 3). A flatter disc climbs all the way to flat */
+        o.snaps = r > Math.SQRT2; o.xPeak = o.snaps ? 1 - Math.sqrt((1 - 2 / (r * r)) / 3) : 1;
+        var dFmax = Fx(o.xPeak), xmax = o.xPeak;
+        o.Fpeak = n * dFmax;
         o.kreq = (F8 - F1) / H;
         o.kfirst = 0 < h0 ? Fx(0.1) / (0.1 * h0) : 1000 * o.kreq;
         o.nSug = Math.min(1000, Math.max(1, 1 + Math.floor(F8 / o.FpermS), 1 + Math.floor(o.kreq / o.kfirst)));
-        /* the load-by-load solution */
-        function deformX(Freq, x0, x1) { var i = 0, dev = 1000, x = 0; if (x0 >= x1) { x0 = 0; } if (0 === Freq) { Freq = 0.00001; } while ((0.001 < dev / Freq || 0.01 < dev) && 16 > i) { i++; x = (x1 + x0) / 2; var F = Fx(x); dev = Math.abs(Freq - F); if (F < Freq) { x0 = x; } else { x1 = x; } } return x; }
+        /* the load-by-load solution, on the branch that climbs from nought to the peak. Over the peak the disc goes flat, or past flat
+           where nothing stops it */
         function exactX(Freq, x0, x1) { for (var j = 0; j < 100; j++) { var m = (x0 + x1) / 2; if (Fx(m) < Freq) { x0 = m; } else { x1 = m; } } return (x0 + x1) / 2; }
-        var dFmax = Fsmax, xmax = 1;
-        if (1.41 < r) {
-            var s0 = 0, F0 = 0, s1 = 0, Fa, Fm = 0, j;
-            for (j = 1; j <= 10; j++) { s1 = j / 10; Fa = Fx(s1); if (Fa <= F0) { break; } s0 = s1; F0 = Fa; }
-            for (j = 1; j <= 10; j++) { xmax = (s0 + s1) / 2; Fm = Fx(xmax); if (Fm > F0) { s0 = xmax; F0 = Fm; } else { s1 = xmax; } }
-            if (Fm > c1) { dFmax = Fm; } else { xmax = 1; }
-        }
         function xOf(Fs) {
-            if (Fs > dFmax) { return { x: 1, g: Fs >= Fsmax2 ? 2 : deformX(Fs, 1, 2) }; }
-            var est = exactX(Fs, 0, xmax), a = Math.floor(10 * est) / 10, b2 = Math.min(a + 0.1, xmax), x = deformX(Fs, a, b2);
-            return { x: x, g: x };
+            if (Fs > dFmax) { return { x: 1, g: Fs >= Fx(2) ? 2 : exactX(Fs, 2 - xmax, 2) }; }
+            var x = exactX(Fs, 0, xmax); return { x: x, g: x };
         }
         var X1 = xOf(F1 / n), X8 = xOf(F8 / n);
         var s1v = X1.x * h0 * ni, s8v = X8.x * h0 * ni, F1r, F8r, xr;
         if (H >= s8v) { F1r = 0; } else { xr = (s8v - H) / (h0 * ni); F1r = n * Fx(xr); }
         xr = (s1v + H) / (h0 * ni);
         F8r = 1 <= xr ? n * dFmax : n * Fx(xr);
-        var sigS = sI(1), x9;
-        if (o.sPA > sigS) {
-            var k, ip = 0; for (k = 0; k < o.table.length - 1; k++) { if (o.sPA <= o.table[k + 1][2]) { ip = k; break; } }
-            x9 = o.table[ip][0] + (o.table[ip + 1][0] - o.table[ip][0]) * (o.sPA - o.table[ip][2]) / (o.table[ip + 1][2] - o.table[ip][2]);
-        } else {
-            var lo = 0, hi = 1, dv = 1000, it = 0, sg = o.sPA === 0 ? 0.00001 : o.sPA; x9 = 1;
-            if (sg < sI(1)) { while ((0.001 < dv / sg || 0.01 < dv) && 16 > it) { it++; x9 = (hi + lo) / 2; var sv = sI(x9); dv = Math.abs(sg - sv); if (sv < sg) { lo = x9; } else { hi = x9; } } }
-        }
+        /* where the stress at the top inner edge reaches the allowed one: it rises with x to 1 + K3 ÷ (K2 r), past flat */
+        var xs = r > 0 ? Math.min(2, 1 + K3 / (K2 * r)) : 2, x9 = xs, lo = 0, hi = xs, it, mid;
+        if (o.sPA < sI(xs)) { for (it = 0; it < 100; it++) { mid = (lo + hi) / 2; if (sI(mid) < o.sPA) { lo = mid; } else { hi = mid; } } x9 = (lo + hi) / 2; }
         var F9 = n * Fx(x9);
         o.R = { s1: s1v, s8: s8v, s9: x9 * h0 * ni, smax: xmax * h0 * ni, F1: F1r, F8: F8r, F9: F9, Fmax: n * dFmax, s1G: X1.g * h0 * ni, s8G: X8.g * h0 * ni };
         o.Hr = s8v - s1v;
@@ -642,7 +632,8 @@
         var R = o.R, F9d = R.s9 < R.smax ? R.F9 : R.Fmax, s9d = Math.min(R.s9, R.smax);
         var x1 = R.s1 / o.smax, x8 = R.s8 / o.smax, x9d = s9d / o.smax;
         o.x8 = x8; o.xRatio = x8; o.overPerm = x8 > o.xp;
-        o.F8max = s9d < o.xp * o.smax ? F9d : n * o.FpermS;
+        o.F8max = n * Fx(Math.min(x9, o.xp, xmax));                    /* the allowed stress, the allowed deflection or the peak, whichever comes first */
+        o.overPeak = F8 / n > dFmax * (1 + 1e-9);
         var sT1II = sII(x1), sT8II = sII(x8), sT1III = sIII(x1), sT8III = sIII(x8);
         o.sigT1 = sT8II > sT8III ? sT1II : sT1III; o.sigT8 = Math.abs(Math.max(sT8II, sT8III));
         o.sigTpoint = sT8II > sT8III ? 'II' : 'III';

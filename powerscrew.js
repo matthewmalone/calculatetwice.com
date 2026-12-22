@@ -58,15 +58,16 @@
 
     /* ── The torque to turn the screw: raising the load (against it) and lowering it (with it) ── */
     function torques(Q, d2, L, a1, f) {
-        var c = Math.cos(a1 * PI / 180);
+        var c = Math.cos(a1 * PI / 180), k = PI * d2 * c - f * L;
+        /* π d2 cos α ≤ f L: the friction grows with the torque as fast as the push up the thread, so no torque raises the load */
         return {
-            up: Q * d2 / 2 * (L * c + PI * f * d2) / (PI * d2 * c - f * L) / 1000,
+            up: k > 1e-9 * PI * d2 * c ? Q * d2 / 2 * (L * c + PI * f * d2) / k / 1000 : Infinity,
             down: Q * d2 / 2 * (PI * f * d2 - L * c) / (PI * d2 * c + f * L) / 1000
         };
     }
     function efficiency(gammaDeg, a1, f) {
         var g = gammaDeg * PI / 180, c = Math.cos(a1 * PI / 180), t = Math.tan(g);
-        return t * (c - f * t) / (c * t + f);
+        return Math.max(0, t * (c - f * t) / (c * t + f));
     }
 
     /* ── The whole check. I: g (size: d, P, d2, d3, D1, D4, a1), ns (starts), Q (N), comp (load compresses the screw),
@@ -120,7 +121,7 @@
         /* the pitch diameter the pressure asks for, with the nut twice as high as d2 and the thread half the pitch deep */
         o.d2prop = Math.sqrt(I.SFp * Q / (PI * 2 * 0.5 * o.pD));
         o.checks = {
-            lock: o.selfLock, strength: o.SFs >= I.SFs, buckling: !I.comp || o.SFb >= o.SFbReq, pressure: o.SFp >= I.SFp, speed: o.n <= 0.8 * o.ncr
+            raise: isFinite(o.Tup), lock: o.selfLock, strength: o.SFs >= I.SFs, buckling: !I.comp || o.SFb >= o.SFbReq, pressure: o.SFp >= I.SFp, speed: o.n <= 0.8 * o.ncr
         };
         return o;
     }

@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -268,13 +268,13 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="heat-data.js?v=f1a02a9456"></script>
-<script src="heat-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="heat-data.js?v=0f0977ae82"></script>
+<script src="heat-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Molar Mass. The atomic masses are in heat-data.js, the mixture rules in heat-engine.js and the form handling in
@@ -317,43 +317,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function pct(x, n) { return sig(x * 100, n || 4) + NB + '%'; }
     function cnt(x) { return Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : sig(x, 4); }
 
-    /* a formula into its atoms: { M, n, el: { symbol: count } } or { err } */
-    function parse(s) {
-        s = String(s || '').replace(/\s+/g, '');
-        if (!s) { return { err: 'Give a formula.' }; }
-        var parts = s.split(/[·*.]/), out = { M: 0, n: 0, el: {} }, i;
-        for (i = 0; i < parts.length; i++) {
-            if (!parts[i]) { return { err: 'There is a dot with nothing after it in “' + s + '”.' }; }
-            var m = parts[i].match(/^(\d*)(.*)$/), mult = m[1] ? +m[1] : 1, r = group(m[2]);
-            if (r.err) { return r; }
-            if (!(mult > 0)) { return { err: 'A part of “' + s + '” is taken zero times.' }; }
-            Object.keys(r).forEach(function (k) { out.el[k] = (out.el[k] || 0) + mult * r[k]; });
-        }
-        Object.keys(out.el).forEach(function (k) { out.M += out.el[k] * EL[k].A; out.n += out.el[k]; });
-        if (!(out.M > 0)) { return { err: '“' + s + '” has no atoms in it.' }; }
-        return out;
-    }
-    function group(s) {
-        if (!s) { return { err: 'A part of the formula is empty.' }; }
-        var stack = [{}], k = 0, m;
-        function add(t, sym, c) { t[sym] = (t[sym] || 0) + c; }
-        while (k < s.length) {
-            var c = s[k];
-            if (c === '(' || c === '[') { stack.push({}); k++; continue; }
-            if (c === ')' || c === ']') {
-                if (stack.length < 2) { return { err: 'A bracket in “' + s + '” does not match.' }; }
-                m = s.slice(k + 1).match(/^\d*/); var mult = m[0] ? +m[0] : 1, g = stack.pop(), top = stack[stack.length - 1];
-                Object.keys(g).forEach(function (q) { add(top, q, g[q] * mult); }); k += 1 + m[0].length; continue;
-            }
-            m = s.slice(k).match(/^([A-Z][a-z]?)(\d*)/);
-            if (!m) { return { err: 'The formula has “' + s.slice(k, k + 3) + '” where an element should be. Elements start with a capital, as in Cl or Na.' }; }
-            var sym = m[1], n2 = m[2] ? +m[2] : 1;
-            if (!(sym in EL)) { return { err: 'There is no element “' + sym + '”. Check the capitals: a second letter is small, as in Cl.' }; }
-            add(stack[stack.length - 1], sym, n2); k += m[0].length;
-        }
-        if (stack.length !== 1) { return { err: 'A bracket in “' + s + '” does not match.' }; }
-        return stack[0];
-    }
+    /* a formula into its atoms, by the parser of heat-engine.js: { M, n, el: { symbol: count } } or { err } */
+    var parse = H.formula;
 
     $('inEx').innerHTML = '<option value="">Choose…</option>' + EX.map(function (e, i) { return '<option value="' + i + '">' + esc(e[0]) + ' · ' + esc(e[1]) + '</option>'; }).join('');
     var queued = false, X = null;

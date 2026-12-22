@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -327,13 +327,13 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="fluid-engine.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="fluid-draw.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="fluid-engine.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="fluid-draw.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Pipeline. The calculation is in fluid-engine.js (m, Pa, m³/s, W), the form handling in form-ui.js, the charts in
@@ -404,7 +404,7 @@ document.addEventListener('DOMContentLoaded', function () {
         var o = { H: S.H, dp: S.dp, p2: S.p2, v0: S.v0, ReCr: S.ReCr, method: S.meth, zi: S.zi, rho: L.rho, g: S.g, nu: L.nu,
             parts: S.parts.map(function (p) { return { L: p[0], d: p[1], rise: p[2], z: p[3], k: kNow(), th: p[4] }; }) };
         var r = F.pipeline(o); X = { r: r, L: L };
-        if (r.err) { $('status').textContent = 'No flow'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('note').textContent = r.err; $('resTable').innerHTML = ''; $('partTable').innerHTML = ''; $('headFig').innerHTML = ''; $('pressFig').innerHTML = ''; return; }
+        if (r.err) { $('placeName').textContent = 'No result'; $('placeSub').textContent = 'No head to drive the flow'; $('barValue').textContent = 'No flow'; $('calcBar').hidden = false; $('status').textContent = 'No flow'; $('status').className = 'badge text-bg-danger'; $('facts').innerHTML = ''; $('note').textContent = r.err; $('resTable').innerHTML = ''; $('partTable').innerHTML = ''; $('headFig').innerHTML = ''; $('pressFig').innerHTML = ''; return; }
         var pAbsMin = r.pMin + 101325, vac = pAbsMin < 0.1 * 101325;
         $('status').textContent = vac ? 'Pressure too low' : 'Flows'; $('status').className = 'badge ' + (vac ? 'text-bg-danger' : 'text-bg-success');
         var Ltot = S.parts.reduce(function (s, p) { return s + p[0]; }, 0);

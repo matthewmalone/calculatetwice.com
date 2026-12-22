@@ -41,7 +41,7 @@
         s += '<text x="' + f(ztx) + '" y="' + f(zY + 18) + '" class="sk-ztxt" text-anchor="middle">' + esc(zt) + '</text>';
         return svg(W, H, s, 'The dimensional chain') + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3"><span><span class="sm-sw sk-sw-up"></span> Increasing</span><span><span class="sm-sw sk-sw-dn"></span> Decreasing</span><span><span class="sm-sw sk-sw-z"></span> Closed size</span>' + (o.sub ? '<span>' + esc(o.sub) + '</span>' : '') + '</figcaption>';
     }
-    /* o: { W, curves: [{ m, s, cls, name }], bands: [{ a, b, cls, name }], LL, UL, fmt(v), k (shown units per mm), title }: normal curves of the closed size
+    /* o: { W, curves: [{ m, s, cls, name, pdf (density about the mean, normal when left out), reach (its end either side of the mean) }], bands: [{ a, b, cls, name }], LL, UL, fmt(v), k (shown units per mm), title }: normal curves of the closed size
        against its limits; bands for the worst-case ranges, drawn under the axis */
     function dist(o) {
         var W = Math.max(280, o.W), H = 262, L = 16, R = W - 16, top = 42, B = H - 34 - (o.bands || []).length * 12, s = '';
@@ -52,13 +52,13 @@
         if (!isFinite(lo) || !isFinite(hi)) { return ''; }
         var sp = (hi - lo) || Math.abs(hi) * 0.01 || 1; lo -= sp * 0.06; hi += sp * 0.06;
         function X(v) { return L + (v - lo) / (hi - lo) * (R - L); }
-        var pk = 0; (o.curves || []).forEach(function (c) { if (c.s > 0) { pk = Math.max(pk, 1 / (c.s * Math.sqrt(2 * Math.PI))); } });
+        var pk = 0; (o.curves || []).forEach(function (c) { if (c.s > 0) { pk = Math.max(pk, c.pdf ? c.pdf(0) : 1 / (c.s * Math.sqrt(2 * Math.PI))); } });
         function Y(p) { return B - (pk > 0 ? p / pk : 0) * (B - top); }
         /* the rejected tails, then the curves */
         (o.curves || []).forEach(function (c, ci) {
             if (!(c.s > 0)) { s += '<line x1="' + f(X(c.m)) + '" y1="' + B + '" x2="' + f(X(c.m)) + '" y2="' + top + '" class="' + c.cls + '"></line>'; return; }
-            var a = Math.max(lo, c.m - 4.5 * c.s), b = Math.min(hi, c.m + 4.5 * c.s), n = 120, pts = [], i;
-            for (i = 0; i <= n; i++) { var x = a + (b - a) * i / n, p = Math.exp(-0.5 * Math.pow((x - c.m) / c.s, 2)) / (c.s * Math.sqrt(2 * Math.PI)); pts.push([X(x), Y(p)]); }
+            var rc = Math.min(4.5 * c.s, c.reach > 0 ? c.reach * 1.0001 : Infinity), a = Math.max(lo, c.m - rc), b = Math.min(hi, c.m + rc), n = 120, pts = [], i;
+            for (i = 0; i <= n; i++) { var x = a + (b - a) * i / n, p = c.pdf ? c.pdf(x - c.m) : Math.exp(-0.5 * Math.pow((x - c.m) / c.s, 2)) / (c.s * Math.sqrt(2 * Math.PI)); pts.push([X(x), Y(p)]); }
             if (ci === 0 && isFinite(o.LL) && isFinite(o.UL)) {
                 var tl = pts.filter(function (p) { return p[0] <= X(o.LL); }), tr = pts.filter(function (p) { return p[0] >= X(o.UL); });
                 if (tl.length > 1) { s += '<path d="M' + f(tl[0][0]) + ' ' + B + tl.map(function (p) { return 'L' + f(p[0]) + ' ' + f(p[1]); }).join('') + 'L' + f(tl[tl.length - 1][0]) + ' ' + B + 'z" class="sk-rej"></path>'; }

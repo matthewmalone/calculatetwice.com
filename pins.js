@@ -32,15 +32,13 @@ window.PINS_DATA = {"materials":[{"k":"A","name":"Structural steel","hard":"","r
     };
 
     /* The taper pin of ANSI B18.8.2 is named by its large end; the smaller end, 1:48 on the diameter, takes the load */
-    E.dWork = function (d, L, taperAnsi) { return taperAnsi ? Math.max(d / 4, d - L / 50) : d; };
+    var TAPER_ANSI = 48;                                                   /* ANSI B18.8.2: 0.250 in on the diameter in 12 in of length */
+    E.dWork = function (d, L, taperAnsi) { return taperAnsi ? Math.max(0, d - L / TAPER_ANSI) : d; };
 
-    /* Shortest functional length of a longitudinal pin for the torque, when the pin is a taper (ANSI) */
+    /* Shortest functional length of a longitudinal taper pin (ANSI) for L (d − L/48) = k. Past the top of the curve no length is enough */
     function lfTaper(k, d) {
-        var Lmin = k / d, dmin = d / 4, dd = d - Lmin / 50, L, i = 0;
-        if (dd <= dmin) { return k / dmin; }
-        L = k / dd;
-        while (i < 25 && L - Lmin > 0.05) { dd = d - L / 50; if (dd < dmin) { dd = dmin; } Lmin = L; L = k / dd; i++; }
-        return L;
+        var h = d * TAPER_ANSI / 2, q = h * h - k * TAPER_ANSI;
+        return q >= 0 ? h - Math.sqrt(q) : Infinity;
     }
 
     /* inp: type, F (N), T (N·m), s1, s2 (mm), n, lt, pt, fit (1 fixed, 2 running), pf (clevis: 1, 2, 3), sf,
@@ -88,12 +86,12 @@ window.PINS_DATA = {"materials":[{"k":"A","name":"Structural steel","hard":"","r
             R.p1 = R.p2 = Lf > 0 ? KSp * 4 * T / (n * KL * a * dc * Lf) : Infinity;
             R.tau = Lf > 0 ? KSb * 2 * T / (n * KL * a * dc * Lf) : Infinity;
             R.tauT = dc < 2 * a / m2 ? KSb * 16 * T / (PI * Math.pow(a - m2 * dc / 2, 3)) : 0;
-            /* the shortest pin: pressure and shear (as twice the shear stress) against the lowest fixed allowed values */
-            var pLim = Math.min(2 * tA, inp.m1.pf, inp.m2.pf, inp.mp.pf), k = sf * KSp * 4 * T / (n * KL * a * pLim);
-            R.LfminRaw = inp.taperAnsi ? lfTaper(k, inp.d) : k / inp.d;
+            /* the shortest pin: the pressure and the shear each with its own service factor, the longer of the two lengths. A taper
+               pin works on the small end it has at its own length */
+            var k = sf / (n * KL * a) * Math.max(KSp * 4 * T / Math.min(pA1, pA2), KSb * 2 * T / tA);
+            R.LfminRaw = inp.taperAnsi ? Math.max(lfTaper(k, inp.d), dc > 0 ? k / dc : Infinity) : k / inp.d;
             var step = inp.imp ? 0.254 : 0.1;                                   /* rounded up to 0.1 mm or 0.01 in */
-            R.Lfmin = Math.round(R.LfminRaw / step + 0.5 - 1e-9) * step;
-            R.Lconst = k;
+            R.Lfmin = Math.ceil(R.LfminRaw / step - 1e-9) * step;
             R.dmax = (a - Math.cbrt(sf * KSb * 16 * T / (PI * tAs))) * 2 / m2;
             dm = [0];
         } else {
@@ -176,6 +174,15 @@ window.PINS_DATA = {"materials":[{"k":"A","name":"Structural steel","hard":"","r
         return lens[iMax];
     };
 
+    /* The shortest standard length whose complete check passes for one diameter, otherwise the one nearest to it */
+    E.bestLength = function (inp, src, i) {
+        function at(L) { var q = Object.assign({}, inp); q.d = src.ds[i]; q.L = L; q.Lf = src.user ? L : Math.max(0, L - src.Le[i]); return E.calc(q); }
+        var lens = E.lengthsFor(src, i), k, R;
+        for (k = 0; k < lens.length; k++) { R = at(lens[k]); if (R.ok) { return { L: lens[k], R: R }; } }
+        var L = E.autoLength(src, i, at(src.user ? 1 : src.Lmax[i]).Lfmin);
+        return { L: L, R: at(L) };
+    };
+
     /* Search for the smallest pin that passes: start from the diameter the stresses need,
        keep within the limits of the joint, take the shortest length that fits. Returns { i, L } or null. */
     E.search = function (inp, src) {
@@ -202,20 +209,19 @@ window.PINS_DATA = {"materials":[{"k":"A","name":"Structural steel","hard":"","r
         iStart = Math.max(1, iStart);
         var ok = 0, okL = 0, Llim = R0.Lfmin;
         for (var i = iStart; i <= iEnd; i++) {
-            var k = i - 1, L, bLen = false, bOpt = false;
-            if (t === 5) { Llim = at(k, src.user ? 1 : src.Lmax[k]).Lfmin; }
+            var k = i - 1, L, bLen = false, bOpt = false, best = E.bestLength(inp, src, k), Ls = best.L, R = best.R;
+            if (t === 5) { Llim = R.Lfmin; }
             if (!src.user) {
                 L = Llim + src.Le[k];
                 if (src.Lmax[k] >= L - eps) { bLen = true; if (src.Lmin[k] <= L + eps) { bOpt = true; } else { L = src.Lmin[k]; } }
             } else { L = Llim; bLen = bOpt = true; }
-            var Ls = E.autoLength(src, k, Llim), R = at(k, Ls);
             if (bB && !(R.checks.filter(function (c) { return c.key === 'tauT'; })[0].safety >= inp.sf - 1e-9)) { break; }
-            if (bLen) {
+            if (bLen && R.ok) {                                             /* only a pin that passes every check is offered */
                 if (t === 5) {
                     if (L > 2 * inp.s1 && !bOpt && ok > 0) { break; }
                     ok = i; okL = Ls;
                     if (!bOpt || L <= 1.5 * inp.s1 || (L <= 2 * inp.s1 && i >= iMax) || i + 1 >= iLim) { break; }
-                } else if (R.checks.every(function (c) { return c.key === 'tauT' || c.safety >= inp.sf - 1e-9; })) { ok = i; okL = Ls; break; }
+                } else { ok = i; okL = Ls; break; }
             }
         }
         return ok ? { i: ok - 1, L: okL } : null;

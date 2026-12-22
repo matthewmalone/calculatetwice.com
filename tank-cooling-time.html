@@ -57,8 +57,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=f1a02a9456">
-    <link rel="stylesheet" href="calc.css?v=f1a02a9456">
+    <link rel="stylesheet" href="site.css?v=0f0977ae82">
+    <link rel="stylesheet" href="calc.css?v=0f0977ae82">
 </head>
 <body>
 <div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
@@ -252,14 +252,14 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=f1a02a9456"></script>
-<script src="site.js?v=f1a02a9456"></script>
-<script src="calc-core.js?v=f1a02a9456"></script>
-<script src="form-ui.js?v=f1a02a9456"></script>
-<script src="heat-data.js?v=f1a02a9456"></script>
-<script src="heat-engine.js?v=f1a02a9456"></script>
-<script src="chart-draw.js?v=f1a02a9456"></script>
-<script src="heat-props.js?v=f1a02a9456"></script>
+<script src="calculators.js?v=0f0977ae82"></script>
+<script src="site.js?v=0f0977ae82"></script>
+<script src="calc-core.js?v=0f0977ae82"></script>
+<script src="form-ui.js?v=0f0977ae82"></script>
+<script src="heat-data.js?v=0f0977ae82"></script>
+<script src="heat-engine.js?v=0f0977ae82"></script>
+<script src="chart-draw.js?v=0f0977ae82"></script>
+<script src="heat-props.js?v=0f0977ae82"></script>
 <script>
 var PART = 'tank';
 document.addEventListener('DOMContentLoaded', function () {
@@ -297,7 +297,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function UL() { return S.ug === 'L' ? S.UL : S.UA * Math.PI * S.bore / 1000; }
     function render() {
         var ul = UL(), Tout = H.pipeAt(S.T1, S.T2, S.md, S.cp, ul, S.L), P = S.md * S.cp * (Tout - S.T1), Lx = H.pipeLength(S.T1, S.T2, S.md, S.cp, ul, S.Tx);
-        var okT = (S.Te - S.T2) * (S.Ts - S.T2) > 0 && Math.abs(S.Te - S.T2) < Math.abs(S.Ts - S.T2), t = okT ? H.coolTime(S.Ts, S.Te, S.T2, S.m, S.cp, S.Ut, S.A) : NaN, E = S.cp * S.m * (S.Te - S.Ts);
+        var there = S.Te === S.Ts, okT = there || ((S.Te - S.T2) * (S.Ts - S.T2) > 0 && Math.abs(S.Te - S.T2) < Math.abs(S.Ts - S.T2)), t = okT ? H.coolTime(S.Ts, S.Te, S.T2, S.m, S.cp, S.Ut, S.A) : NaN, E = S.cp * S.m * (S.Te - S.Ts);
         var tau = S.m * S.cp / (S.Ut * S.A);
         X = { ul: ul, Tout: Tout, t: t, tau: tau };
         var p = S.f >= 0 ? H.fluid(S.f, Tm()) : null;
@@ -308,11 +308,11 @@ document.addEventListener('DOMContentLoaded', function () {
         $('placeName').textContent = P_ === 'tank' ? (okT ? dur(t) + ' to ' + tmp(S.Te) : 'Cooling time') : 'Outlet ' + tmp(Tout);
         $('placeSub').textContent = P_ === 'tank' ? show('mass', S.m, 4) + ' from ' + tmp(S.Ts) + ', surroundings ' + tmp(S.T2) : show('m', S.L, 4) + ' of pipe, ' + show('kgs', S.md, 4) + ', surroundings ' + tmp(S.T2);
         var F = [['Temperature at the outlet', tmp(Tout), 'Drop ' + show('dtemp', S.T1 - Tout, 4)], ['Heat ' + (P <= 0 ? 'lost' : 'gained') + ' along the pipe', show('w', Math.abs(P), 4), show('wm', Math.abs(P) / S.L, 4) + ' on average'],
-            ['Length to reach ' + tmp(S.Tx), fin(Lx) ? show('m', Lx, 4) : 'Never', fin(Lx) ? 'From the inlet' : 'Not between the inlet and surroundings'], ['Cooling time in the tank', dur(t), okT ? tmp(S.Ts) + ' to ' + tmp(S.Te) : 'Te must lie between Ts and T2'],
+            ['Length to reach ' + tmp(S.Tx), fin(Lx) ? show('m', Lx, 4) : 'Never', Lx === 0 ? 'The inlet is at it already' : fin(Lx) ? 'From the inlet' : S.T1 === S.T2 ? 'The fluid stays at the temperature of the surroundings' : S.Tx === S.T2 ? 'The surroundings are only approached, never reached' : 'Not between the inlet and surroundings'], ['Cooling time in the tank', dur(t), there ? 'It starts at ' + tmp(S.Te) : okT ? tmp(S.Ts) + ' to ' + tmp(S.Te) : S.Ts === S.T2 ? 'The tank stays at the temperature of the surroundings' : S.Te === S.T2 ? 'The surroundings are only approached, never reached' : 'Te must lie between Ts and T2'],
             ['Heat ' + (E <= 0 ? 'given up' : 'taken in') + ' in the tank', en(Math.abs(E)), sig(Math.abs(E) / 3.6e6, 4) + ' kWh'], ['Time constant of the tank', dur(tau), 'm cp ÷ (U A)']];
         F = P_ === 'tank' ? F.slice(3) : F.slice(0, 3);
         $('facts').innerHTML = F.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '<small>' + esc(f[2]) + '</small></dd></div>'; }).join('');
-        $('note').textContent = P_ === 'tank' ? 'Standing still, the fluid falls ' + sig(63.2, 3) + ' % of the way to the surroundings in ' + dur(tau) + (okT ? ', and reaches ' + tmp(S.Te) + ' in ' + dur(t) + '.' : '.') : 'Along ' + show('m', S.L, 4) + ' the fluid ' + (Tout < S.T1 ? 'cools' : 'warms') + ' by ' + show('dtemp', Math.abs(S.T1 - Tout), 3) + '.';
+        $('note').textContent = P_ === 'tank' ? 'Standing still, the fluid falls ' + sig(63.2, 3) + ' % of the way to the surroundings in ' + dur(tau) + (there ? '. It is at ' + tmp(S.Te) + ' from the start.' : okT ? ', and reaches ' + tmp(S.Te) + ' in ' + dur(t) + '.' : '.') : 'Along ' + show('m', S.L, 4) + ' the fluid ' + (Tout < S.T1 ? 'cools' : 'warms') + ' by ' + show('dtemp', Math.abs(S.T1 - Tout), 3) + '.';
         var rows = [];
         function rw(n, v, c) { rows.push([n, v, c || '']); }
         rw('Specific heat capacity, cp', show('cp', S.cp, 5), p ? p.name + ' at ' + tmp(Tm()) : 'Your value');

@@ -93,6 +93,18 @@
     /* the first real group at or after a row (headers and separators point on to the next) */
     function realRow(list, gp) { while (gp <= list.length && list[gp - 1][1] !== 0) { gp++; } return Math.min(gp, list.length); }
 
+    /* the range a group's model was built on and where its metals start to melt, by the id of the group; null for an id not listed */
+    function range(id) { var r = AG.filter(function (q) { return q[2] === id && q[1] === 0; })[0]; return r ? { tmin: r[7], tmax: r[8], tlim: r[9] } : null; }
+    /* how far a solid part of group id can be trusted at the temperatures ts: '' within the group's range, 'est' outside it, 'model'
+       outside the model, 'melt' above the start of melting. own: its coefficient is given, so only the melting counts */
+    function state(id, ts, own) {
+        var g = id ? range(id) : null;
+        if (g && ts.some(function (t) { return t > g.tlim; })) { return 'melt'; }
+        if (own) { return ''; }
+        if (ts.some(function (t) { return t < TMIN || t > TMAX; })) { return 'model'; }
+        return g && ts.some(function (t) { return t < g.tmin || t > g.tmax; }) ? 'est' : '';
+    }
+
     /* ── One part heated from tI to tE, the expansion known as aK for t1 to t2 ── */
     function expansion(I) {
         var g = aGroup(I.gp), o = { g: g };
@@ -106,14 +118,17 @@
         o.melt = ts.some(function (t) { return t > g.tlim; });
         return o;
     }
-    /* a chain of parts: each {grp: 1 A, 2 B, 0 left out, L (mm), gp (row in the reduced list), a100, aOwn (null for the model)} */
+    /* a chain of parts: each {grp: 1 A, 2 B, 0 left out, L (mm), gp (row in the reduced list), a100, aOwn (null for the model)}.
+       A part that has no result ('model' or 'melt', from state()) leaves its group and the difference without one */
     function chain(I) {
-        var out = { parts: [], A: 0, B: 0 };
+        var out = { parts: [], A: 0, B: 0, bad: false, est: false };
         I.parts.forEach(function (p) {
             var id = p.id, tE = p.grp === 2 && I.sepB ? I.tEB : I.tEA;
-            var a = p.aOwn !== null && p.aOwn !== undefined ? p.aOwn : (id ? at(id, p.a100, I.tI, tE) : p.a100);
+            var own = p.aOwn !== null && p.aOwn !== undefined, st = state(id, [I.tI, tE], own), no = st === 'model' || st === 'melt';
+            var a = no ? NaN : own ? p.aOwn : (id ? at(id, p.a100, I.tI, tE) : p.a100);
             var dL = p.L * a * 1e-6 * (tE - I.tI);
-            out.parts.push({ a: a, dL: dL, tE: tE });
+            out.parts.push({ a: a, dL: dL, tE: tE, st: st });
+            if (p.grp && no) { out.bad = true; } if (p.grp && st === 'est') { out.est = true; }
             if (p.grp === 1) { out.A += dL; } else if (p.grp === 2) { out.B += dL; }
         });
         out.diff = out.A - out.B;
@@ -132,5 +147,5 @@
         return o;
     }
     window.THERMAL = { D: D, TMIN: TMIN, TMAX: TMAX, at20: at20, at: at, a100From: a100From, modulusFactor: modulusFactor, eAt: eAt, e20From: e20From,
-        aGroup: aGroup, eGroup: eGroup, realRow: realRow, expansion: expansion, chain: chain, modulus: modulus };
+        range: range, state: state, aGroup: aGroup, eGroup: eGroup, realRow: realRow, expansion: expansion, chain: chain, modulus: modulus };
 })();

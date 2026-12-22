@@ -57,6 +57,7 @@
         switch (c) {
             case 0: o = { s1: q * R / (2 * t * ca), s2: q * R / (t * ca), dR: q * R * R / (E * t * ca) * (1 - nu / 2), dy: q * R * R / (4 * E * t * sa) * (1 - 2 * nu - 3 * ta * ta), psi: 3 * q * R * ta / (2 * E * t * ca) }; break;
             case 1:
+                if (!(d > 0)) { o = { s1: 0, s2: 0, dR: 0, dy: 0, psi: 0, s1max: 0, s2max: 0 }; break; }      /* empty: no load */
                 if (y < d) {
                     o = { s1: gL * y * ta / (2 * t * ca) * (d - 2 * y / 3), s2: y * (d - y) * gL * ta / (t * ca),
                         dR: gL * y * y * ta * ta / (E * t * ca) * (d * (1 - nu / 2) - y * (1 - nu / 3)),
@@ -111,6 +112,7 @@
         switch (c) {
             case 0: o = { s1: q * R2 / (2 * t), s2: q * R2 / (2 * t), dR: q * R2 * R2 / (2 * E * t) * (1 - nu) * s, dR2: q * R2 * R2 / (2 * E * t) * (1 - nu), dy: q * R2 * R2 / (2 * E * t) * (1 - nu) * (1 - c0), psi: 0 }; break;
             case 1:
+                if (!(d > 0)) { o = { s1: 0, s2: 0, dR: 0, dy: 0, psi: 0, PL: 0 }; break; }                      /* empty: no load */
                 if (y < d) {
                     o = { s1: gL * R2 * R2 / (6 * t) * (3 * d / R2 - 1 + 2 * c0 * c0 / (1 + c0)), s2: gL * R2 * R2 / (6 * t) * (3 * d / R2 - 5 + (3 + 2 * c0) * 2 * c0 / (1 + c0)),
                         dR: gL * Math.pow(R2, 3) * s / (6 * t * E) * (3 * (1 - nu) * d / R2 - 5 + nu + 2 * c0 * ((3 + (2 - nu) * c0) / (1 + c0))),
@@ -249,7 +251,7 @@
         v.s1 = N1v / t; v.V = N1v / ta;
         v.s2 = Vn * sa * Math.pow(kr, 1.5) * kA / r2 * ex / C1A * (F11 * cm + F12 * sm) / t;
         v.M1 = Vn * sa * Math.pow(kr, 1.5) * kA * t / (r2 * beta) * ex / C1A * (-(F12 - r2 * nu / k * F10) * cm + (F11 + r2 * nu / k * F9) * sm);
-        v.M2 = Vn * nu * sa * Math.pow(kr, 1.5) * kA * t / (r2 * beta) * ex / C1A * (-(F12 - r2 / (nu * k) * F10) * cm + (F11 + r2 / (nu * k) * F9) * sm);
+        v.M2 = Vn * sa * Math.pow(kr, 1.5) * kA * t / (r2 * beta) * ex / C1A * (-(nu * F12 - r2 / k * F10) * cm + (nu * F11 + r2 / k * F9) * sm);   /* ν multiplied through, so it holds at ν = 0 */
         v.psi = Vn * RA * beta / (E * t * t) * Math.sqrt(kr) * ex / C1A * (F10 * cm + F9 * sm);
         v.dR = Vn * R / (E * t) * sa * Math.pow(kr, 1.5) * kA / r2 * ex / C1A * ((F11 - r2 * nu / k * F9) * cm + (F12 + r2 * nu / k * F10) * sm);
         /* the edge moment */
@@ -257,7 +259,7 @@
         m.s1 = N1m / t; m.V = N1m / ta;
         m.s2 = M0 * Math.pow(kr, 1.5) * beta / t * ex / C1A * (F7 * cm - F8 * sm) / t;
         m.M1 = M0 * Math.pow(kr, 1.5) * ex / C1A * ((F8 + 2 * r2 * nu / k * F2) * cm + (F7 + 2 * r2 * nu / k * F1) * sm);
-        m.M2 = M0 * Math.pow(kr, 1.5) * nu * ex / C1A * ((F8 + 2 * r2 / nu / k * F2) * cm + (F7 + 2 * r2 / nu / k * F1) * sm);
+        m.M2 = M0 * Math.pow(kr, 1.5) * ex / C1A * ((nu * F8 + 2 * r2 / k * F2) * cm + (nu * F7 + 2 * r2 / k * F1) * sm);
         m.psi = M0 * Math.sqrt(kr) * 2 * r2 * beta * beta * RA / (E * t * t * t * kA * sa) * ex / C1A * (F2 * cm + F1 * sm);
         m.dR = M0 * Math.pow(kr, 1.5) * beta * R / (E * t * t) * ex / C1A * ((F7 - 2 * r2 * nu / k * F1) * cm - (F8 - 2 * r2 * nu / k * F2) * sm);
         [v, m].forEach(function (o) { o.b1 = -6 * o.M1 / (t * t); o.b2 = -6 * o.M2 / (t * t); o.tau = o.V / t; });
@@ -276,7 +278,7 @@
         q.psi = q0 * r / (16 * D) * ((3 + nu) / (1 + nu) * a * a - r * r);
         q.M1 = q0 / 16 * (3 + nu) * (a * a - r * r); q.M2 = q0 / 16 * (a * a * (3 + nu) - r * r * (1 + 3 * nu)); q.V = -q0 * r / 2;
         m.y = M0 * (a * a - r * r) / (2 * D * (1 + nu)); m.psi = -M0 * r / (D * (1 + nu)); m.M1 = -M0; m.M2 = -M0; m.V = 0;
-        v.dR = -I.V0 * a * (1 - nu) / (E * t); v.s1 = -I.V0 / t; v.s2 = -I.V0 / t;
+        v.dR = -I.V0 * r * (1 - nu) / (E * t); v.s1 = -I.V0 / t; v.s2 = -I.V0 / t;
         [q, m].forEach(function (o) { o.b1 = 6 * o.M1 / (t * t); o.b2 = 6 * o.M2 / (t * t); o.tau = o.V / t; });
         var s = sum([q, p, v, m]); s.y = (q.y || 0) + (m.y || 0);
         return { cols: [q, p, v, m], s: s, D: D };

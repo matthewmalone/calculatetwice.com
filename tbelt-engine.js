@@ -62,12 +62,13 @@
         var c2 = inp.c2 > 0 ? inp.c2 : D.c2[(inp.driving - 1) * 8 + inp.driven - 1][inp.hours - 1], c3 = T.acc;
         var P0 = rating(T, dSmall, nFast), c7 = T.ratio ? lin(Math.max(i, 1 / i), T.ratio.curve) / (T.ratio.nref / nFast) * 0.7457 : 0;
         var c5 = T.lcoef ? lin(zb, T.lcoef) : 1, c6 = T.wcoef ? lin(inp.w, T.wcoef) : inp.w / T.w0;
-        var tim = (0.5 - Math.abs(d2 - d1) / (6 * C)) * zSmall, c1 = Math.max(0.01, lin(tim, TIM));
+        /* teeth in mesh from the wrap itself, not rounded: the usual short formula (0.5 − ΔD ÷ 6C) z reads a little high */
+        var tim = zSmall * bs / 360, c1 = Math.max(0.01, lin(tim, TIM));
         var Pd = inp.P * (c2 + c3), Pcap = (P0 + c7) * c1 * c5 * c6, SF = Pd / Pcap;
         var v = PI * d1 * inp.n1 / 60000, f2 = inp.f2 > 0 ? inp.f2 : 15 + (c2 - 1) * 40;
         var Fu = inp.P * 1000 / v, F2 = f2 / 100 * Fu, F1 = Fu + F2, cb = Math.cos(b1 * PI / 180);
         R.z1 = z1; R.z2 = z2; R.z2calc = z1 * iReq; R.z2set = inp.z2set > 0; R.d1 = d1; R.d2 = d2; R.zb = zb; R.zbCalc = Lc / p; R.L = L; R.Lcalc = Lc; R.C = C; R.Cvalid = isFinite(C);
-        R.b1 = b1; R.b2 = b2; R.bs = bs; R.n2 = n2; R.i = i; R.iReq = iReq; R.di = (i - iReq) / iReq * 100; R.nFast = nFast; R.dSmall = dSmall;
+        R.b1 = b1; R.b2 = b2; R.bs = bs; R.n2 = n2; R.i = i; R.iReq = iReq; R.di = (i - iReq) / iReq * 100; R.dn = (iReq / i - 1) * 100; R.nFast = nFast; R.dSmall = dSmall;
         R.c1 = c1; R.c2 = c2; R.c3 = c3; R.c5 = c5; R.c6 = c6; R.c7 = c7; R.P0 = P0; R.Pd = Pd; R.Pcap = Pcap; R.SF = SF; R.tim = tim;
         R.P2 = inp.P * inp.eff / 100; R.T1 = inp.P * 9550 / inp.n1; R.T2 = R.P2 * 9550 / n2;
         R.v = v; R.f2 = f2; R.Fu = Fu; R.F2 = F2; R.F1 = F1; R.Fo = F1 - Fu / 2; R.Fr = Math.sqrt(F1 * F1 + F2 * F2 - 2 * F1 * F2 * cb);

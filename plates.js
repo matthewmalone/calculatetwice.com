@@ -1,7 +1,7 @@
 /* plates.js – the Circular and Annular Plate and Rectangular Plate pages: the calculation and drawings. */
 /* ── Calculation ── flat plates after Roark's Formulas for Stress and Strain: solid and annular circular plates under a
    force on a circle, a uniform pressure, a pressure rising to the edge or a temperature difference between the faces, for
-   every pairing of edge supports; rectangular plates by the coefficients of the tables; and circular and rectangular
+   every pairing of edge supports; rectangular plates by series and finite difference solutions of their own; and circular and rectangular
    plates with large deflection, where the plate also stretches as a membrane. Everything is in mm, N, MPa. */
 (function () {
     'use strict';
@@ -179,15 +179,8 @@
         return res;
     }
 
-    /* ── Rectangular plates: the coefficients of Roark's table against the ratio of the sides ──
-       Between a ratio of 2 and the long strip, where the table gives no values, the points come from series solutions: a Lévy
-       series for the plate with fixed short edges (case 6), images of the load across the simply supported ends for the force
-       at the centre (case 2), and a fine finite difference solution of the plate fixed all round (case 8), each checked against
-       the table at 1 to 2 and against the long strip. Past the last point the values hold to the strip value. For the plates with a free
-       edge or fixed edges (cases 3 to 5 and 7) the table's coefficients are given to two figures, and one is out of line (β 0.45 at 0.667,
-       where the plate gives 0.50): their points are the Lévy series values, checked against a Ritz solution and finite differences.
-       Each list is [ratio, value, ratio, value, ...]; between the points it is linear, and beyond the ends it carries on
-       along the end segment, or past the last point along the line from the origin when fromOrigin is set. */
+    /* A table as a list [x, value, x, value, ...]: linear between the points, and beyond the ends it carries on along the end
+       segment, or past the last point along the line from the origin when fromOrigin is set. */
     function interp(list, x, fromOrigin) {
         var n = list.length / 2, X = function (k) { return list[2 * k]; }, Y = function (k) { return list[2 * k + 1]; }, k;
         if (x < X(0)) { return Y(0) - (Y(1) - Y(0)) / (X(1) - X(0)) * (X(0) - x); }
@@ -196,46 +189,6 @@
         if (fromOrigin) { return Y(n - 1) / X(n - 1) * x; }
         return Y(n - 1) + (Y(n - 1) - Y(n - 2)) / (X(n - 1) - X(n - 2)) * (x - X(n - 1));
     }
-    var BIG = 1e6;
-    /* α (deflection), β (largest stress) and, for the fixed plate, γ (stress at the centre), against a ÷ b */
-    var RECT = {
-        1: { load: 'pressure', alpha: [0, 0.0444, 1, 0.0444, 1.2, 0.0616, 1.4, 0.077, 1.6, 0.0906, 1.8, 0.1017, 2, 0.111, 3, 0.1335, 4, 0.14, 5, 0.1417, BIG, 0.1421],
-            beta: [0, 0.2874, 1, 0.2874, 1.2, 0.3762, 1.4, 0.453, 1.6, 0.5172, 1.8, 0.5688, 2, 0.6102, 3, 0.7134, 4, 0.741, 5, 0.7476, BIG, 0.75],
-            gamma: [0, 0.42, 1, 0.42, 1.2, 0.455, 1.4, 0.478, 1.6, 0.491, 1.8, 0.499, 2, 0.503, 3, 0.505, 4, 0.502, 5, 0.501, BIG, 0.5] },
-        2: { load: 'force', alpha: [0, 0.1267, 1, 0.1267, 1.2, 0.1478, 1.4, 0.1621, 1.6, 0.1715, 1.8, 0.177, 2, 0.1805, 2.25, 0.1828, 2.5, 0.184, 3, 0.1849, 3.5, 0.1851, 4, 0.1852, BIG, 0.1852],
-            beta: [0, 0.435, 1, 0.435, 1.2, 0.65, 1.4, 0.789, 1.6, 0.875, 1.8, 0.927, 2, 0.958, 2.25, 0.9788, 2.5, 0.9895, 3, 0.9975, 3.5, 0.9994, 4, 0.9999, BIG, 1] },
-        3: { load: 'pressure', alpha: [0.5, 0.0775, 0.5, 0.0775, 0.55, 0.0867, 0.6, 0.0953, 0.667, 0.1057, 0.733, 0.1148, 0.8, 0.1227, 0.9, 0.1326, 1, 0.1403, 1.125, 0.1477, 1.25, 0.153, 1.375, 0.1568, 1.5, 0.1595, 1.75, 0.1629, 2, 0.1646, 2.5, 0.1658, 3, 0.1661, 4, 0.1662, BIG, 0.1662],
-            beta: [0.5, 0.361, 0.5, 0.361, 0.55, 0.4063, 0.6, 0.4485, 0.667, 0.4997, 0.733, 0.5442, 0.8, 0.5834, 0.9, 0.632, 1, 0.6702, 1.125, 0.7064, 1.25, 0.7326, 1.375, 0.7514, 1.5, 0.7649, 1.75, 0.7814, 2, 0.7896, 2.5, 0.7958, 3, 0.7973, 4, 0.7977, BIG, 0.7977] },
-        4: { load: 'pressure', alpha: [1, 0.0312, 1, 0.0312, 1.1, 0.0393, 1.2, 0.0476, 1.3, 0.0558, 1.4, 0.0638, 1.5, 0.0715, 1.625, 0.0804, 1.75, 0.0885, 1.875, 0.0957, 2, 0.1021, 2.25, 0.1127, 2.5, 0.1207, 2.75, 0.1266, 3, 0.1309, 3.5, 0.1364, 4, 0.1393, 5, 0.1415, 6, 0.142, 8, 0.1422, BIG, 0.1422],
-            beta: [1, 0.5033, 1, 0.5033, 1.1, 0.5508, 1.2, 0.5909, 1.3, 0.624, 1.4, 0.6511, 1.5, 0.6728, 1.625, 0.6938, 1.75, 0.7094, 1.875, 0.7208, 2, 0.7291, 2.25, 0.7394, 2.5, 0.7447, 2.75, 0.7474, 3, 0.7487, 3.5, 0.7497, 4, 0.7499, 5, 0.75, 6, 0.75, 8, 0.75, BIG, 0.75] },
-        5: { load: 'pressure', alpha: [1, 0.0312, 1, 0.0312, 1.1, 0.0355, 1.2, 0.0394, 1.3, 0.0427, 1.4, 0.0455, 1.5, 0.0479, 1.625, 0.0504, 1.75, 0.0524, 2, 0.0552, 2.25, 0.057, 2.5, 0.058, 3, 0.0589, 3.5, 0.0591, 4, 0.0592, 5, 0.0592, BIG, 0.0592],
-            beta: [1, 0.5033, 1, 0.5033, 1.1, 0.5488, 1.2, 0.5873, 1.3, 0.6192, 1.4, 0.6456, 1.5, 0.6673, 1.625, 0.6887, 1.75, 0.7052, 2, 0.7271, 2.25, 0.7394, 2.5, 0.7458, 3, 0.7504, 3.5, 0.751, 4, 0.7506, 5, 0.7501, BIG, 0.7501] },
-        6: { load: 'pressure', alpha: [1, 0.021, 1.2, 0.0349, 1.4, 0.0502, 1.6, 0.0658, 1.8, 0.08, 2, 0.0922, 2.25, 0.1048, 2.5, 0.1146, 2.75, 0.122, 3, 0.1276, 3.5, 0.1346, 4, 0.1383, 5, 0.1412, 6, 0.1419, 8, 0.1422, BIG, 0.1422],
-            beta: [1, 0.4182, 1.2, 0.5208, 1.4, 0.5988, 1.6, 0.654, 1.8, 0.6912, 2, 0.7146, 2.25, 0.7316, 2.5, 0.7406, 2.75, 0.7453, 3, 0.7476, 3.5, 0.7494, 4, 0.7499, 5, 0.75, BIG, 0.75] },
-        7: { load: 'pressure', alpha: [1, 0.0209, 1, 0.0209, 1.1, 0.0228, 1.2, 0.0243, 1.3, 0.0255, 1.4, 0.0264, 1.5, 0.027, 1.625, 0.0277, 1.75, 0.0281, 2, 0.0285, 2.25, 0.0286, 2.5, 0.0287, 3, 0.0286, 3.5, 0.0285, 4, 0.0285, 5, 0.0285, BIG, 0.0285],
-            beta: [1, 0.419, 1, 0.419, 1.1, 0.4435, 1.2, 0.462, 1.3, 0.4758, 1.4, 0.4859, 1.5, 0.4932, 1.625, 0.4992, 1.75, 0.5028, 2, 0.5056, 2.25, 0.5053, 2.5, 0.5041, 3, 0.5018, 3.5, 0.5005, 4, 0.5001, 5, 0.5, BIG, 0.5] },
-        8: { load: 'pressure', up: true, alpha: [0, 0.0138, 1, 0.0138, 1.2, 0.0188, 1.4, 0.0226, 1.6, 0.0251, 1.8, 0.0267, 2, 0.0277, 2.5, 0.0285, 3, 0.0286, 4, 0.0285, BIG, 0.0284],
-            beta: [0, 0.3078, 1, 0.3078, 1.2, 0.3834, 1.4, 0.4356, 1.6, 0.468, 1.8, 0.4872, 2, 0.4974, 2.5, 0.504, 3, 0.5027, 4, 0.5004, BIG, 0.5],
-            gamma: [0, 0.1386, 1, 0.1386, 1.2, 0.1794, 1.4, 0.2094, 1.6, 0.2286, 1.8, 0.2406, 2, 0.2472, 2.5, 0.2518, 3, 0.2514, 4, 0.2502, BIG, 0.25] },
-        9: { load: 'force', up: true, alpha: [0, 0.0611, 1, 0.0611, 1.2, 0.0706, 1.4, 0.0754, 1.6, 0.0777, 1.8, 0.0786, 2, 0.0788, BIG, 0.0788],
-            beta: [0, -0.238, 1, -0.238, 1.2, -0.078, 1.4, 0.011, 1.6, 0.053, 1.8, 0.068, 2, 0.067, BIG, 0.067],
-            gamma: [0, 0.7542, 1, 0.7542, 1.2, 0.894, 1.4, 0.9624, 1.6, 0.9906, 1.8, 1, 2, 1.004, BIG, 1.004] }
-    };
-    function rect(st, mat) {
-        var c = RECT[st.n], t = st.t, a = st.a, b = st.b, k = a / b;
-        var al = interp(c.alpha, k), be = interp(c.beta, k), ga = c.gamma ? interp(c.gamma, k) : 0, sign = c.up ? 1 : -1, y, s;
-        var roEq = st.ro < 0.5 * t ? equivRadius(st.ro, t) : st.ro;
-        if (c.load === 'force') {
-            y = sign * al * st.W * b * b / (mat.E * pow(t, 3));
-            s = 3 * st.W / (2 * PI * t * t) * ((1 + mat.nu) * log(2 * b / (PI * roEq)) + be);
-        } else {
-            var q = st.q / (st.qm === 2 ? a * b : 1);
-            y = sign * al * q * pow(b, 4) / (mat.E * pow(t, 3)); s = be * q * b * b / (t * t);
-        }
-        var sf = mat.sy / abs(s);
-        return { mass: a * b * t * mat.rho * 1e-9, ymax: y, smax: s, sfmin: sf, alpha: al, beta: be, gamma: ga, kind: c.load === 'force' ? 1 : 2, roEq: roEq, area: a * b };
-    }
-
     /* ── Rectangular plates point by point, for the graphs along the two centre lines ──
        Where two opposite edges are simply supported (cases 1 to 7) Lévy's single series: w = Σ W_m(u) sin(m π s ÷ S) along those edges,
        each W_m the exact solution of D (W'''' − 2λ²W'' + λ⁴W) = q_m across the plate, written with terms that die away from each edge so
@@ -281,7 +234,10 @@
             terms.push({ lam: lam, qm: qm, c: solve4(rows, rhs), part: part, base: base, sig: sig });
         }
         /* w and its derivatives at (s, u): w, ∂w/∂s, ∂w/∂u, M along s, M along u, Q along s, Q along u */
-        return function (s, u) {
+        /* the twisting moment at (0, u), at the end of the simply supported pair: where that corner is simply supported both ways the
+           plate only twists there, and the largest stress in it is 6 M ÷ t² of this moment, at 45° to the edges */
+        function twist(u) { var o = 0; terms.forEach(function (T) { var B = T.base(u, T.lam), v = T.part(u, T.lam, T.qm)[1], k; for (k = 0; k < 4; k++) { v += T.c[k] * B[1][k]; } o += T.lam * v; }); return abs(D * (1 - nu) * o); }
+        var fn = function (s, u) {
             var o = [0, 0, 0, 0, 0, 0, 0];
             terms.forEach(function (T) {
                 var L = T.lam, B = T.base(u, L), Pp = T.part(u, L, T.qm), W = [], i, k;
@@ -293,6 +249,8 @@
             });
             return o;
         };
+        fn.corner = max(bc0 === 'ss' ? twist(0) : 0, bc1 === 'ss' ? twist(U) : 0);
+        return fn;
     }
     /* fixed all round: the plate cut into a grid, w on the edges nought and the row outside the edge equal to the row inside (no slope),
        the 13-point stencil of D ∇⁴w = q, solved as a band; the moments by central differences, at an edge from the two rows inside it */
@@ -348,8 +306,8 @@
        where a force's moment has no finite value, is held at the value at its equivalent radius */
     function rectLines(st, mat, at2) {
         var c = st.n, t = st.t, a = st.a, b = st.b, nu = mat.nu, D = mat.E * pow(t, 3) / (12 * (1 - nu * nu)), point = c === 2 || c === 9;
-        var P = point ? st.W : 0, q = point ? 0 : st.q / (st.qm === 2 ? a * b : 1), roEq = st.ro < 0.5 * t ? equivRadius(st.ro, t) : st.ro;
-        var lines = { a: [], b: [] }, sy = mat.sy;
+        var P = point ? st.W : 0, q = point ? 0 : st.q / (st.qm === 2 ? a * b : 1), roEq = st.re > 0 ? st.re : st.ro < 0.5 * t ? equivRadius(st.ro, t) : st.ro;
+        var lines = { a: [], b: [], corner: 0 }, sy = mat.sy;
         function row(pos, v, along) {                                  /* v: w, ∂w/∂x, ∂w/∂y, Mx, My, Qx, Qy in plate axes */
             var sl = along === 'x' ? v[1] : v[2], Ma = along === 'x' ? v[3] : v[4], Mc = along === 'x' ? v[4] : v[3], Qa = along === 'x' ? v[5] : v[6];
             var sa = 6 * Ma / (t * t), sc = 6 * Mc / (t * t);
@@ -358,6 +316,7 @@
         var N = 80, k;
         if (LEVY[c]) {
             var F = levy(c, a, b, D, nu, q, P, roEq), dir = LEVY[c][0];
+            lines.corner = 6 * F.corner / (t * t);
             /* the series works in (s, u): s along the simply supported pair, here x or y of the plate */
             var at = function (x, y) {
                 var s = dir === 'x' ? x : y, u = dir === 'x' ? y : x, o = F(s, u);
@@ -411,7 +370,7 @@
                     ps.sort(function (p1, p2) { return p1 - p2; });
                     pos[L] = ps.filter(function (x2, i) { return i === 0 || x2 - ps[i - 1] > 1e-9 * span; });
                 });
-                var S2 = rectLines({ n: 2, t: t, a: a, b: b, ro: st.ro, W: P, qm: 1, q: 0 }, mat, pos), out2 = { a: [], b: [] };
+                var S2 = rectLines({ n: 2, t: t, a: a, b: b, ro: st.ro, re: roEq, W: P, qm: 1, q: 0 }, mat, pos), out2 = { a: [], b: [] };
                 ['a', 'b'].forEach(function (L) {
                     [[fine, fineS], [coarse, coarseS]].forEach(function (pr) { pr[0][L].forEach(function (r2, i) { for (var j = 1; j <= 7; j++) { r2[j] -= pr[1][L][i][j]; } }); });
                     rich(fine[L], coarse[L]);
@@ -434,6 +393,50 @@
             lines = fine;
         }
         return lines;
+    }
+
+    /* ── Rectangular plates: the largest deflection and stress ──
+       From the same solution as the graphs, worked once for a plate of short side 1 and thickness 1 and kept, as the deflection goes with
+       q b⁴ ÷ (E t³) and the stress with q b² ÷ t² for a given ratio of the sides and Poisson's ratio:
+       y = α q b⁴ ÷ (E t³), σ = β q b² ÷ t², and for a force on a small circle y = α W b² ÷ (E t³) and
+       σ = 3 W ÷ (2π t²) ((1 + ν) ln(2b ÷ (π ro′)) + β) under it, or γ W ÷ t² at the middle of a fixed edge. */
+    var COEF = {}, COEFN = 0;
+    function rectCoef(n, k, nu, re) {                                  /* k = a ÷ b, re = ro′ ÷ b */
+        var key = [n, k, nu, re || 0].join(), o = COEF[key]; if (o) { return o; }
+        var force = n === 2 || n === 9, st = { n: n, t: 1, a: k, b: 1, ro: 0, re: re || 1, W: 1, q: 1, qm: 1 }, at2 = n === 2 ? { a: [k / 2], b: [0.5] } : undefined;
+        var L = rectLines(st, { E: 1, nu: nu, sy: 1 }, at2);
+        o = { alpha: 0, beta: 0, gamma: 0, where: '' };
+        var top = { v: 0, L: 'a', x: 0 }, mid = 0, edge = 0;
+        ['b', 'a'].forEach(function (ln) {
+            var span = ln === 'a' ? k : 1;
+            L[ln].forEach(function (r) {
+                var v = max(abs(r[6]), abs(r[7])), u = r[0] / span;
+                o.alpha = max(o.alpha, abs(r[1]));
+                if (v > top.v * (1 + 1e-9)) { top = { v: v, L: ln, x: u }; }
+                if (abs(u - 0.5) < 1e-9) { mid = max(mid, v); }
+                if (u < 1e-9 || u > 1 - 1e-9) { edge = max(edge, v); }
+            });
+        });
+        if (force) { o.beta = mid * 2 * PI / 3 - (1 + nu) * log(2 / (PI * re)); o.gamma = n === 9 ? edge : 0; }
+        else {
+            o.beta = max(top.v, L.corner || 0); o.gamma = mid;
+            o.where = L.corner > top.v ? 'corner' : top.x > 0.49 && top.x < 0.51 ? 'centre' : top.x > 0.01 && top.x < 0.99 ? 'line' : n === 3 ? 'free' : top.L === 'b' ? 'long' : 'short';
+        }
+        if (++COEFN > 400) { COEF = {}; COEFN = 0; }
+        COEF[key] = o; return o;
+    }
+    function rect(st, mat) {
+        var t = st.t, a = st.a, b = st.b, k = a / b, force = st.n === 2 || st.n === 9, y, s, where;
+        var roEq = st.ro < 0.5 * t ? equivRadius(st.ro, t) : st.ro, c = st.coef || rectCoef(st.n, k, mat.nu, force ? roEq / b : 0);
+        if (force) {
+            y = c.alpha * st.W * b * b / (mat.E * pow(t, 3));
+            var under = 3 * st.W / (2 * PI * t * t) * ((1 + mat.nu) * log(2 * b / (PI * roEq)) + c.beta), edge = c.gamma * st.W / (t * t);
+            s = max(under, edge); where = under >= edge ? 'load' : 'long';
+        } else {
+            var q = st.q / (st.qm === 2 ? a * b : 1);
+            y = c.alpha * q * pow(b, 4) / (mat.E * pow(t, 3)); s = c.beta * q * b * b / (t * t); where = c.where;
+        }
+        return { mass: a * b * t * mat.rho * 1e-9, ymax: -y, smax: s, where: where, sfmin: mat.sy / abs(s), alpha: c.alpha, beta: c.beta, gamma: c.gamma, kind: force ? 1 : 2, roEq: roEq, area: a * b, coef: c };
     }
 
     /* ── Large deflection of a circular plate: q a⁴ ÷ (E t⁴) = K1 (y/t) + K2 (y/t)³, and the stresses from y/t ──
@@ -489,8 +492,11 @@
         var area = a * b, q = st.q / (st.qm === 2 ? area : 1), load = q * pow(b, 4) / (mat.E * pow(t, 4));
         /* beyond the tables (a load factor over 250) the values carry on in proportion to the load */
         var yt = interp(c.y, load, true), k = mat.E * t * t / (b * b), sd = interp(c.sd, load, true) * k, s = interp(c.s, load, true) * k;
+        /* the fixed square has a table for its centre and one for the middle of its edges: the plate is judged by the larger of the two */
+        var sAll = s, other = st.n === 3 ? 4 : st.n === 4 ? 3 : 0, s2 = other ? interp(LARGE_RECT[other].s, load, true) * k : null;
+        if (other) { sAll = max(abs(s), abs(s2)); }
         var ratio = a / b, bad = (st.n === 6 && ratio < 2) || (st.n === 7 && ratio < 1.5) ? 1 : 0;
-        return { mass: a * b * t * mat.rho * 1e-9, ymax: -t * yt, sd: sd, ssum: s, sfmin: mat.sy / abs(s), bad: bad, load: load, area: area, b: b, yt: yt };
+        return { mass: a * b * t * mat.rho * 1e-9, ymax: -t * yt, sd: sd, ssum: s, sother: s2, smax: sAll, sfmin: mat.sy / abs(sAll), bad: bad, load: load, area: area, b: b, yt: yt };
     }
 
     /* st: { sec: 2 circular, 3 annular, 4 rectangular, 5 circular with large deflection, 6 rectangular with large deflection;
@@ -505,14 +511,26 @@
     /* the thickness that just gives the safety factor wanted, found by working the plate again at each trial thickness: the stress
        falls roughly with t², but not exactly, since a small loaded circle grows into its equivalent radius with t */
     function thickness(st, mat, guess) {
-        function sf(t) { var q = {}, k; for (k in st) { q[k] = st[k]; } q.t = t; var r = st.sec === 4 ? rect(q, mat) : round(q, mat); return r.sfmin; }
-        var lo = guess, hi = guess, i;
-        if (!(guess > 0) || !isFinite(guess)) { return NaN; }
-        for (i = 0; i < 80 && !(sf(hi) >= st.sf); i++) { hi *= 1.25; }
-        for (i = 0; i < 80 && sf(lo) >= st.sf; i++) { lo /= 1.25; }
-        if (!(sf(hi) >= st.sf) || sf(lo) >= st.sf) { return NaN; }
-        for (i = 0; i < 60 && hi - lo > hi * 1e-7; i++) { var m = (lo + hi) / 2; if (sf(m) >= st.sf) { hi = m; } else { lo = m; } }
-        return hi;
+        var held = null;
+        function at(t) { var q = {}, k; for (k in st) { q[k] = st[k]; } q.t = t; if (held) { q.coef = held; } return st.sec === 4 ? rect(q, mat) : round(q, mat); }
+        function search(from) {
+            var lo = from, hi = from, i, m;
+            if (!(from > 0) || !isFinite(from)) { return NaN; }
+            for (i = 0; i < 80 && !(at(hi).sfmin >= st.sf); i++) { hi *= 1.25; }
+            for (i = 0; i < 80 && at(lo).sfmin >= st.sf; i++) { lo /= 1.25; }
+            if (!(at(hi).sfmin >= st.sf) || at(lo).sfmin >= st.sf) { return NaN; }
+            for (i = 0; i < 60 && hi - lo > hi * 1e-7; i++) { m = (lo + hi) / 2; if (at(m).sfmin >= st.sf) { hi = m; } else { lo = m; } }
+            return hi;
+        }
+        if (st.sec !== 4 || (st.n !== 2 && st.n !== 9)) { return search(guess); }
+        /* under a force the coefficients of a rectangular plate change a little with the circle: held for a search, then worked again at the
+           thickness it gives, until that settles */
+        for (var n = 0, t = guess, was; n < 6; n++) {
+            if (!(t > 0) || !isFinite(t)) { return NaN; }
+            was = t; held = null; held = at(t).coef; t = search(t);
+            if (abs(t - was) <= 1e-6 * t) { break; }
+        }
+        return t;
     }
     function calc(st) {
         var mat = material(st), sec = st.sec, res;
