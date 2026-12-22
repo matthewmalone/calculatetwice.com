@@ -532,7 +532,7 @@
     window.PLATES = { MATS: MATS, calc: calc, rectLines: function (st) { return rectLines(st, material(st)); } };
 })();
 
-/* ── Drawings ── drawings for the Flat Plates page: the plate in section with its supports, loads and enlarged deflected
+/* ── Drawings ── drawings for the plate pages: the plate in section with its supports, loads and enlarged deflected
    shape; a rectangular plate seen from above with its edges; and the chart of a value along the radius.
    Shapes are worked in mm, y downwards, then scaled to fit. Shared code: calc-core.js. */
 (function () {

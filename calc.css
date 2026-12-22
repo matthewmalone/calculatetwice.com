@@ -894,6 +894,71 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
 .eq-where td:last-child { white-space: nowrap; padding-left: 1rem; }
 .eq-where th .eq { font-size: 1.15em; }
 
+/* ── Hydraulics and pneumatics ── */
+:root, [data-bs-theme="light"] { --c-oil: #f0a92b; --c-gas: #7950f2; }
+[data-bs-theme="dark"] { --c-oil: #ffc857; --c-gas: #b197fc; }
+.hy-press { fill: var(--c-hot); fill-opacity: 0.24; stroke: none; }
+.hy-ret { fill: var(--c-cold); fill-opacity: 0.2; stroke: none; }
+.hy-steel { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 0.9; }
+.hy-rod { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
+.hy-piston { fill: var(--c-chain); fill-opacity: 0.75; stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.hy-cush { fill: var(--c-ok); fill-opacity: 0.25; stroke: var(--c-ok); stroke-width: 1; stroke-dasharray: 3 2; }
+.hy-port { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 0.9; }
+.hy-portp { fill: color-mix(in srgb, var(--c-hot) 24%, var(--bs-body-bg)); }
+.hy-portr { fill: color-mix(in srgb, var(--c-cold) 20%, var(--bs-body-bg)); }
+.hy-mass { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1.2; }
+.hy-pin { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.6; }
+.hy-fixed { stroke: var(--c-steel-edge); stroke-width: 1.8; }
+.hy-hatch { stroke: var(--c-steel-edge); stroke-width: 0.8; }
+.hy-flowp { stroke: var(--c-hot); stroke-width: 2; fill: none; }
+.hy-flowph { fill: var(--c-hot); }
+.hy-flowr { stroke: var(--c-cold); stroke-width: 2; fill: none; }
+.hy-flowrh { fill: var(--c-cold); }
+.hy-linep { stroke: var(--c-hot); stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+.hy-liner { stroke: var(--c-cold); stroke-width: 2.4; fill: none; stroke-linejoin: round; }
+.hy-linea { stroke: var(--c-steel-edge); stroke-width: 4; fill: none; }
+.hy-node { fill: var(--c-hot); stroke: var(--c-steel-edge); stroke-width: 1; }
+.hy-sym { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.8; }
+.hy-power { fill: var(--c-ok); fill-opacity: 0.25; stroke: var(--c-ok); stroke-width: 1.2; stroke-linejoin: round; }
+.hy-lossf { fill: var(--c-hot); fill-opacity: 0.35; stroke: var(--c-hot); stroke-width: 1; stroke-linejoin: round; }
+.hy-heat { fill: var(--c-hot); fill-opacity: 0.55; }
+.hy-cool { fill: var(--c-cold); fill-opacity: 0.55; }
+.hy-oil { fill: var(--c-oil); fill-opacity: 0.38; stroke: none; }
+.hy-gasbg { fill: var(--bs-body-bg); }
+.hy-gas { fill: var(--c-gas); fill-opacity: 0.18; }
+.hy-bladder { stroke: var(--c-chain); stroke-width: 2.2; }
+.hy-shell { fill: none; stroke: var(--c-steel-edge); stroke-width: 3; }
+.hy-lvl { stroke: var(--c-oil); stroke-width: 1.8; }
+.hy-lvl2 { stroke: var(--c-oil); stroke-width: 1.4; stroke-dasharray: 6 3; }
+.hy-baffle { stroke: var(--c-steel-edge); stroke-width: 2; }
+.hy-pipe { stroke: var(--c-steel-edge); stroke-width: 5; }
+.hy-air { fill: url(#airFade); stroke: none; }
+.hy-fade1 { stop-color: var(--c-cold); stop-opacity: 0.5; }
+.hy-fade2 { stop-color: var(--c-cold); stop-opacity: 0.15; }
+.hy-tankair { fill: var(--c-cold); fill-opacity: 0.22; stroke: var(--c-steel-edge); stroke-width: 1.6; }
+.hy-jet { fill: var(--c-hot); fill-opacity: 0.16; stroke: none; }
+.fl-ltxt { fill: var(--c-load); font-size: 12px; font-weight: 600; }
+.hy-c1 { fill: none; stroke: var(--c-hot); stroke-width: 2; stroke-linejoin: round; }
+.hy-c2 { fill: none; stroke: var(--c-cold); stroke-width: 2; stroke-linejoin: round; }
+.hy-c3 { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.6; stroke-dasharray: 5 4; stroke-linejoin: round; }
+.sm-sw.hy-sw-press { background: color-mix(in srgb, var(--c-hot) 24%, transparent); border-color: var(--c-hot); }
+.sm-sw.hy-sw-ret { background: color-mix(in srgb, var(--c-cold) 20%, transparent); border-color: var(--c-cold); }
+.sm-sw.hy-sw-oil { background: color-mix(in srgb, var(--c-oil) 45%, transparent); border-color: var(--c-oil); }
+.sm-sw.hy-sw-gas { background: color-mix(in srgb, var(--c-gas) 18%, transparent); border-color: var(--c-gas); }
+.sm-sw.hy-sw-cush { background: color-mix(in srgb, var(--c-ok) 25%, transparent); border-color: var(--c-ok); }
+.sm-ln.hy-ln-1 { border-top: 2px solid var(--c-hot); }
+.sm-ln.hy-ln-2 { border-top: 2px solid var(--c-cold); }
+.sm-ln.hy-ln-3 { border-top: 2px dashed var(--bs-secondary-color); }
+.sm-ln.hy-ln-o { border-top: 2px solid var(--brand); }
+.hy-list .form-control, .hy-list .form-select { padding-left: 0.45rem; padding-right: 0.3rem; min-width: 0; }
+.hy-list .form-select { padding-right: 1.35rem; background-position: right 0.3rem center; background-size: 12px 10px; }
+.hy-list .hy-lhead span { overflow-wrap: anywhere; line-height: 1.2; align-self: end; }
+.hy-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4rem; }
+.hy-6 { display: grid; grid-template-columns: 0.85fr 1.5fr 1fr 1fr 1fr 1fr; gap: 0.35rem; }
+@media (max-width: 575.98px) { .hy-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hy-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4rem; }
+@media (max-width: 575.98px) { .hy-list .hy-lhead { display: grid; } .hy-list .hy-4 .form-control { padding-left: 0.35rem; } }
+
 /* Folded sections at the foot of a page: each opens and closes on its own, and only those the reader has open print */
 .sm-acc { --bs-accordion-bg: transparent; --bs-accordion-color: var(--bs-body-color); --bs-accordion-border-color: var(--bs-border-color); --bs-accordion-btn-padding-x: 0; --bs-accordion-btn-padding-y: 1.1rem; --bs-accordion-btn-bg: transparent; --bs-accordion-active-bg: transparent; --bs-accordion-active-color: var(--bs-body-color); --bs-accordion-body-padding-x: 0; --bs-accordion-body-padding-y: 0; border-top: 1px solid var(--bs-border-color); }
 .sm-acc .accordion-button { font-size: calc(1.325rem + 0.9vw); font-weight: 500; line-height: 1.2; }

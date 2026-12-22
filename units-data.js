@@ -1,4 +1,4 @@
-/* units-data.js – the unit conversion page: each quantity with its units, as the SI value of one unit (exact where the unit is
+/* units-data.js – the unit conversion pages: each quantity with its units, as the SI value of one unit (exact where the unit is
    defined exactly, NIST SP 811 and ISO 80000), and the reference tables of hardness, surface roughness and materials. */
 (function () {
     'use strict';

@@ -1,5 +1,5 @@
 /* shells-draw.js – drawings for the shell pages: a thin shell of revolution cut along its axis with its load, a thick
-   wall seen end on, and two shells joined, each with its deformed shape. The charts use ballistics-draw.js. Shared code:
+   wall seen end on, and two shells joined, each with its deformed shape. The charts use chart-draw.js. Shared code:
    calc-core.js. */
 (function () {
     'use strict';

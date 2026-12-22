@@ -1,4 +1,4 @@
-/* beam-draw.js – drawings for the Beam page: the beam to scale along its length with its supports, loads and the enlarged
+/* beam-draw.js – drawings for the Beam Deflection page: the beam to scale along its length with its supports, loads and the enlarged
    deflected shape; the chart of any value along the beam; and the cross-section with its bending axis. Shared code: calc-core.js. */
 (function () {
     'use strict';

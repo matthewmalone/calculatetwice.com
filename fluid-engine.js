@@ -201,7 +201,7 @@
     function changeZeta(S1, S2, th) {
         if (Math.abs(S1 - S2) < 1e-12) { return 0; }
         var t = Math.min(180, Math.max(0.1, th)) * D2R, s = Math.sin(t / 2);
-        if (S2 < S1) { var b2 = S2 / S1; return t <= Math.PI / 4 ? 0.8 * s * (1 - b2) : 0.5 * (1 - b2) * Math.sqrt(s); }   /* contraction, Crane TP-410 */
+        if (S2 < S1) { var b2 = S2 / S1; return t <= Math.PI / 4 ? 0.8 * s * (1 - b2) : 0.5 * (1 - b2) * Math.sqrt(s); }   /* contraction */
         var be = S1 / S2, Kup = t <= Math.PI / 4 ? 2.6 * s * Math.pow(1 - be, 2) : Math.pow(1 - be, 2);             /* expansion, for the upstream velocity */
         return Kup * Math.pow(S2 / S1, 2);
     }

@@ -1,5 +1,5 @@
 /* materials-data.js – typical density (kg/m³) and mean coefficient of linear expansion (10⁻⁶/K, with the range of
-   temperature in °C) of common engineering materials, for the density and thermal expansion page. Typical handbook values:
+   temperature in °C) of common engineering materials, for the density and thermal expansion page. Typical values:
    a particular grade can differ by a few per cent. [name, group, density, α or [α low, α high], range of α, second α, its range] */
 window.MATERIALS = {
     groups: [['steel', 'Steels and irons'], ['nonfer', 'Light and copper alloys'], ['metal', 'Other metals'], ['plastic', 'Plastics and rubbers'], ['mineral', 'Glass, ceramics, stone and building'], ['wood', 'Wood and natural']],

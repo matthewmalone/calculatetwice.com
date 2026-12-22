@@ -222,7 +222,7 @@ window.PINS_DATA = {"materials":[{"k":"A","name":"Structural steel","hard":"","r
     };
 })();
 
-/* ── Drawings ── drawings for the Pinned Joints page: the joint to scale with its pin, sizes and loads, and a side
+/* ── Drawings ── drawings for the pin pages: the joint to scale with its pin, sizes and loads, and a side
    view of the pin chosen with its length, diameter and functional length. Shapes are worked in mm, y downwards,
    then scaled to fit. Shared code: calc-core.js. */
 (function () {

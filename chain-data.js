@@ -1,4 +1,4 @@
-/* chain-data.js – roller chain sizes and the rating tables used by the Roller Chain Drive page.
+/* chain-data.js – roller chain sizes for the Roller Chain Drive, Roller Chain Sizes and Belt Length pages, and the rating tables of the drive.
    Chain fields: t type, no size, p pitch mm, n strands, FB breaking force N, q mass kg/m, f joint bearing area mm²,
    a and kr the link plate and bush rating coefficients, b1 inner width, b2 outer width, d1 pin, d3 roller, l1 l2 pin lengths,
    g plate height, s1 s2 plate thicknesses, e transverse pitch (all mm).

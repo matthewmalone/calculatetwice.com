@@ -1,5 +1,5 @@
-/* stack-ui.js – the table of dimensions shared by the tolerance analysis pages: one row per dimension, its columns given by each page,
-   values kept in millimetres and shown in the reader's units. Shared code: calc-core.js. */
+/* stack-ui.js – the table of rows shared by the tolerance analysis pages and the Belt Length page: one row per dimension
+   or pulley, its columns given by each page, values kept in millimetres and shown in the reader's units. Shared code: calc-core.js. */
 (function () {
     'use strict';
     var C = window.CORE;

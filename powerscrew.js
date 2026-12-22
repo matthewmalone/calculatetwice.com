@@ -129,7 +129,7 @@
 })();
 
 /* ── Drawings ── drawings for the Power Screw page: the screw in its nut in an axial section, and the thread profile
-   with its diameters. The charts use ballistics-draw.js. Shared code: calc-core.js. */
+   with its diameters. The charts use chart-draw.js. Shared code: calc-core.js. */
 (function () {
     'use strict';
     var C = window.CORE;

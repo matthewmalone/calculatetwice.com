@@ -387,7 +387,7 @@
     window.SHAFT = { calc: calc, material: material, prelim: prelim, MATS: MATS, TABLES: T };
 })();
 
-/* ── Drawings ── drawings for the Shaft page: the shaft to scale with its bearings, loads, discs and stress raisers and the
+/* ── Drawings ── drawings for the Stepped Shaft page: the shaft to scale with its bearings, loads, discs and stress raisers and the
    enlarged deflected shape; and the chart of any value along the shaft. Shared code: calc-core.js. */
 (function () {
     'use strict';

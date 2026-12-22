@@ -1,9 +1,9 @@
-/* tol-engine.js – limits and fits: ISO 286 fits (the deviations from fric-engine.js), ANSI B4.1 preferred fits, the design of an
+/* tol-engine.js – limits and fits: ISO 286 fits (the deviations from fits-engine.js), ANSI B4.1 preferred fits, the design of an
    ISO fit for a wanted clearance or interference, ISO 2768-1 general tolerances. Deviations in µm (ISO) and thousandths of an
    inch (ANSI); sizes in mm and inches. */
 (function () {
     'use strict';
-    var F = window.SHAFTFRIC, D = window.TOL_DATA;
+    var F = window.SHAFTFITS, D = window.TOL_DATA;
     if (!F || !D) { return; }
     var ANSI_MAX = 19.69, ISO_MAX = 3150;
     /* a fit from its two zones: limits, the maximum and minimum clearance (negative is interference), its kind */

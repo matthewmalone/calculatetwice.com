@@ -417,7 +417,7 @@
 })();
 
 /* ── Drawings ── drawings for the Ball Screw page: the drive between its bearings, the balls in the grooves seen in
-   an axial section, and the nut seen end on. The charts use ballistics-draw.js. Shared code: calc-core.js. */
+   an axial section, and the nut seen end on. The charts use chart-draw.js. Shared code: calc-core.js. */
 (function () {
     'use strict';
     var C = window.CORE;

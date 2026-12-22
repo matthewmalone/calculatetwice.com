@@ -809,7 +809,7 @@
     return { DATA: DATA, OPT: OPT, calc: calc, centroid: centroid, smallest: smallest, moments: moments };
 });
 
-/* ── Drawings ── drawings for the Welded Joints page: the joint to scale with its welds, sizes, loads and the points
+/* ── Drawings ── drawings for the weld pages: the joint to scale with its welds, sizes, loads and the points
    checked, and a second view (a section through the weld, or the side view of a beam welded to a base).
    Shapes are built in mm with the origin at the top left and y downwards, then scaled to fit. Shared code: calc-core.js. */
 (function () {

@@ -1,4 +1,5 @@
-/* gear-draw.js – a pair of involute gears drawn from their geometry: the whole pair, and the mesh enlarged with the line of action. */
+/* gear-draw.js – drawings for the gear pages, from the geometry of the gears: an external or internal pair with its mesh enlarged
+   and the line of action, a rack, a planetary set, bevel and hypoid pairs, and the teeth of one gear with their sizes. */
 (function () {
     'use strict';
     function f(v) { return isFinite(v) ? Math.round(v * 10) / 10 : 0; }

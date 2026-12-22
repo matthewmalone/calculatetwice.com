@@ -1,4 +1,4 @@
-/* V-belt drawings shared by the V-Belt Drive and V-Belt Sizes pages: the pulley grooves in section with the belts in them,
+/* vbelt-draw.js – V-belt drawings shared by the V-Belt Drive and V-Belt Sizes pages: the pulley grooves in section with the belts in them,
    and a belt in section. Sizes in mm; the text in the reader's units, through calc-core.js. */
 (function () {
     'use strict';

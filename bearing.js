@@ -1,5 +1,5 @@
 /* bearing.js – the Rolling Bearing page: the calculation and drawings. */
-/* ── Calculation ── rolling bearings: loads a maker's catalogue with its sizes (rb-<cat>.js) on demand, works out the equivalent loads with the factors of each design, the basic and modified rating life after ISO 281,
+/* ── Calculation ── rolling bearings: loads a maker's catalogue with its sizes (bearing-<cat>.js) on demand, works out the equivalent loads with the factors of each design, the basic and modified rating life after ISO 281,
    the static safety factor, the minimum load and the friction; and a varying load and a pair of angular contact bearings.
    Units inside: N, mm, rpm, mm²/s, W. The inch catalogue is worked in its own pounds and inches and the results converted. */
 (function () {
@@ -23,7 +23,7 @@
         el.onerror = function () { var w = waiting[name]; delete waiting[name]; document.head.removeChild(el); w.forEach(function (f) { f(new Error('load')); }); };
         document.head.appendChild(el);
     }
-    function load(cat, cb) { script('rb-' + cat + '.js', cb); }
+    function load(cat, cb) { script('bearing-' + cat + '.js', cb); }
     function cat(c) { return window.RBCAT && window.RBCAT[c]; }
     function have(c) { return !!(cat(c) && cat(c).rows); }
 

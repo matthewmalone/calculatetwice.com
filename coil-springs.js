@@ -1,7 +1,7 @@
 /* coil-springs.js – the Compression, Extension and Torsion Spring pages: the calculation and drawings. */
 /* ── Calculation ── design of cylindrical helical springs of round wire: compression, extension and torsion springs, in metric
    (mm, N, N·m, MPa, kg, J, °C) or inch units (in, lb, lb·ft, ksi, lb, ft·lb, °F), each with its own material tables
-   (sprd-comp-data.js, sprd-tens-data.js or sprd-tors-data.js: strength by wire diameter for cold formed springs, allowed stress
+   (coil-springs-compression-data.js, coil-springs-extension-data.js or coil-springs-torsion-data.js: strength by wire diameter for cold formed springs, allowed stress
    by wire diameter for hot formed springs). The spring's working cycle, its checks for strength, fatigue, buckling, limit
    length, hooks and legs, and the search for springs that meet a wanted working cycle within its tolerances. */
 (function () {

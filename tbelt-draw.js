@@ -1,4 +1,4 @@
-/* Timing belt drawings shared by the Timing Belt Drive and Timing Belt Sizes pages: the tooth profiles, and the belt teeth
+/* tbelt-draw.js – timing belt drawings shared by the Timing Belt Drive and Timing Belt Sizes pages: the tooth profiles, and the belt teeth
    laid flat in the pulley grooves. Sizes in mm; the text in the reader's units, through calc-core.js. */
 (function () {
     'use strict';

@@ -1,5 +1,5 @@
 /* buckling-draw.js – the strut on its end mountings with the shape it buckles into, for the Column Buckling page.
-   The section is drawn by beam-draw.js and the charts by ballistics-draw.js. Shared code: calc-core.js. */
+   The section is drawn by beam-draw.js and the charts by chart-draw.js. Shared code: calc-core.js. */
 (function () {
     'use strict';
     var C = window.CORE;

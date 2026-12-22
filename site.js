@@ -1,4 +1,5 @@
-/* site.js – mobile sidebar, sidebar menu toggles and scrollspy */
+/* site.js – shared by every page: the sidebar and its menu, the contents list, folded sections, the result bar on phones, long tables,
+   the key under a drawing, and the offline copy. */
 (function () {
     var sidebar = document.getElementById('sidebar');
     var sidebarToggle = document.getElementById('sidebarToggle');

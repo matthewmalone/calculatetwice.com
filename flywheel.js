@@ -202,7 +202,7 @@
 })();
 
 /* ── Drawings ── the flywheel in section, its rings and discs side by side along the shaft, for the Flywheel page.
-   The charts use ballistics-draw.js. Shared code: calc-core.js. */
+   The charts use chart-draw.js. Shared code: calc-core.js. */
 (function () {
     'use strict';
     var C = window.CORE;
