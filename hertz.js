@@ -54,7 +54,7 @@
             if (R < 0 && w < xm) { q.unshift([-xm, q[0][1]]); q.push([xm, q[q.length - 1][1]]); w = xm; } y = R > 0 && isFinite(r) ? Math.max(T, r - Math.sqrt(Math.max(0, r * r - w * w)) + 14) : 44; q.push([w, u * y], [-w, u * y]); P.poly(q, cls, false, name); return u * (R > 0 && isFinite(r) ? Math.min(y, T) * 0.62 + 6 : y / 2 + 4);
         }
         var c2 = body(V.R2, 1, 'sd-hub', 'Body 2'), c1 = body(V.R1, -1, 'wd-part', 'Body 1');
-        P.label(0, c1 + 4, V.n1, null, 'middle'); P.label(0, c2 + 4, V.n2, null, 'middle'); P.line(-9, 0, 9, 0, 'hz-patch'); if (V.F) { P.arrow(0, P.y0 - 34, 0, P.y0 - 4); P.label(9, P.y0 + 12, V.F, 'wd-ltxt'); }
+        P.label(0, c1 + 4, window.CORE.mm(V.n1), null, 'middle'); P.label(0, c2 + 4, window.CORE.mm(V.n2), null, 'middle'); P.line(-9, 0, 9, 0, 'hz-patch'); if (V.F) { P.arrow(0, P.y0 - 34, 0, P.y0 - 4); P.label(9, P.y0 + 12, V.F, 'wd-ltxt'); }
         return P.svg('The two bodies in contact', V.W);
     }
     /* the contact patch. V: kind, a, b, la, lb labels, W */

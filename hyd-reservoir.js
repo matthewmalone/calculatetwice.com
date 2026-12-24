@@ -43,7 +43,7 @@
         ys.forEach(function (q) { var y = Math.max(q[0] + 4, last + 15); last = y; P.line(x2 + 2, q[0], x2 + 10, y - 4, 'wd-ext'); P.text(x2 + 13, y, q[1], 'wd-dtxt'); });
         P.ext(x1 - 2, y1, x1 - 26, y1); P.ext(x1 - 2, y2, x1 - 26, y2); P.dimV(x1 - 22, y1, y2, t.H);
         P.ext(x1, y2 + 3, x1, y2 + 30); P.ext(x2, y2 + 3, x2, y2 + 30); P.dimH(x1, x2, y2 + 26, t.L, true);
-        return U.svg(W, H, P, 'Section of the tank, with its lowest and highest oil level');
+        return U.svg(W, H, P, 'Section of the tank, with its minimum and maximum oil level');
     }
     var PI2 = Math.PI / 2;
     window.HYDTANK = { calc: calc, draw: draw, SIZES: SIZES };

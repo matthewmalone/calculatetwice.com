@@ -83,6 +83,9 @@
     var THREADS = [[10, 1.5], [12, 1.75], [14, 2], [16, 2], [18, 2.5], [20, 2.5], [22, 2.5], [24, 3], [27, 3], [30, 3.5], [33, 3.5], [36, 4], [39, 4], [42, 4.5], [45, 4.5], [48, 5], [52, 5], [56, 5.5], [64, 6]].map(function (q) { return { id: 'M' + q[0], n: 'M' + q[0], d: q[0], P: q[1], k: 1.226869, a: 0.9382 }; })
         .concat([['3/8', 0.375, 16], ['7/16', 0.4375, 14], ['1/2', 0.5, 13], ['5/8', 0.625, 11], ['3/4', 0.75, 10], ['7/8', 0.875, 9], ['1', 1, 8], ['1 1/8', 1.125, 8], ['1 1/4', 1.25, 8], ['1 3/8', 1.375, 8], ['1 1/2', 1.5, 8], ['1 5/8', 1.625, 8], ['1 3/4', 1.75, 8], ['1 7/8', 1.875, 8], ['2', 2, 8], ['2 1/4', 2.25, 8], ['2 1/2', 2.5, 8], ['3', 3, 8]]
             .map(function (q) { return { id: 'U' + q[1], n: q[0] + '-' + q[2] + ' UN', inch: true, d: q[1] * 25.4, P: 25.4 / q[2], k: 1.299038, a: 0.9743 }; }));
+    /* the hole of a bolt in a flange in mm: EN 1092-1, and 1/8 in over the bolt for inch threads */
+    var HOLE = { 10: 11, 12: 14, 14: 16, 16: 18, 18: 20, 20: 22, 22: 24, 24: 26, 27: 30, 30: 33, 33: 36, 36: 39, 39: 42, 42: 45, 45: 48, 48: 52, 52: 56, 56: 62, 64: 70 };
+    function holeOf(t) { return t.inch ? t.d + 3.175 : HOLE[t.d] || 1.1 * t.d; }
     /* scatter of the load of one bolt by the way of tightening, prEN 1591-1:2021 Table B.1: name, share below, share above, factor of the friction added to both, whether the tool twists the bolt */
     var TIGHT = { feel: ['Spanner, by feel', 0.3, 0.3, 0.5, true], impact: ['Impact wrench', 0.2, 0.2, 0.5, true], torque: ['Torque wrench', 0.1, 0.1, 0.5, true], hyd: ['Hydraulic tensioner, by oil pressure', 0.2, 0.4, 0, false], length: ['Bolt elongation measured', 0.15, 0.15, 0, true], yield: ['By angle, close to yield', 0.1, 0.1, 0, true], both: ['By torque and angle, close to yield', 0.07, 0.07, 0, true] };
     /* scatter of one bolt and of all n bolts together, below and above */
@@ -91,6 +94,7 @@
     /* o: Gi, Go (contact), ring, m, y, thread, n, C, Sa, Sb, Re, P, FA, ME (N·mm), q1 (Qmin or null), q2 (QSmin as a value or a function of the stress at assembly, or null), qs, qh (highest stress cold and hot), k (fraction remaining after creep), tool (key of TIGHT), mu, Fb (load of a bolt, null for the least) */
     function calc(o) {
         var r = {}, t = o.thread;
+        if (!(o.n >= 1) || o.n !== Math.round(o.n)) { return { err: 'The number of bolts must be a whole number.' }; }
         if (o.Go <= o.Gi) { return { err: 'The outside diameter of the gasket must be larger than the inside diameter.' }; }
         /* ASME VIII */
         r.N = (o.Go - o.Gi) / 2; r.b0 = o.ring ? r.N / 8 : r.N / 2; r.wide = r.b0 > 6.35; r.b = r.wide ? 2.52 * Math.sqrt(r.b0) : r.b0; r.G = r.wide ? o.Go - 2 * r.b : (o.Go + o.Gi) / 2;
@@ -115,9 +119,9 @@
         r.ds = t.d - t.a * t.P; r.kt = t.P / (2 * PI) + 0.57735 * r.d2 * o.mu; r.IB = PI / 12 * Math.pow(r.ds, 3); r.tw = r.e.twist ? r.kt / r.IB : 0;
         r.per = Math.sqrt(1 / (r.As * r.As) + 3 * r.tw * r.tw); r.sb = [r.Fb / r.As, r.F1hi / r.As]; r.tau = r.F1hi * r.tw; r.se = r.F1hi * r.per;
         r.Fy = o.n * o.Re / 1.05 / r.per * (1 + r.e.hi) / (1 + r.e.hi1);                      /* load of all bolts at which the tightest one reaches its limit */
-        r.T = r.Fb * (r.kt + 0.65 * t.d * o.mu); r.pitch = PI * o.C / o.n;
+        r.T = r.Fb * (r.kt + 0.65 * t.d * o.mu); r.pitch = o.C * Math.sin(PI / o.n); r.dh = holeOf(t); r.web = r.pitch - r.dh;          /* distance of the bolt centres in a straight line, and the metal left between two holes */
         var e = 1 - 1e-9;
-        r.ck = { A: r.Ab >= r.Am * e ? 1 : -1, W: r.Flo >= r.Wa * e ? 1 : -1, s: r.se <= o.Re / 1.05 / e ? 1 : -1, h: o.tool === 'feel' ? 0 : 1, c: o.Go <= o.C - t.d + 1e-9 ? 1 : -1, w: r.pitch >= 2.2 * t.d ? 1 : 0, m: o.covered === false ? 0 : 1 };
+        r.ck = { A: r.Ab >= r.Am * e ? 1 : -1, W: r.Flo >= r.Wa * e ? 1 : -1, s: r.se <= o.Re / 1.05 / e ? 1 : -1, h: o.tool === 'feel' ? 0 : 1, c: o.Go <= o.C - t.d + 1e-9 ? 1 : -1, o: r.web > 1e-9 ? 1 : -1, w: r.pitch >= 2.2 * t.d ? 1 : 0, m: o.covered === false ? 0 : 1 };
         if (r.h1) { r.ck.q1 = r.Q[0] >= o.q1 * e ? 1 : -1; } r.Wk = r.k * r.Flo; r.ck.k = r.Wk >= r.Wt * e ? 1 : -1; r.ck.q2 = r.Qo <= 0 || (r.h2 && r.Qo < r.q2 * e) ? -1 : 1; r.ck.en = r.en ? 1 : 0;
         if (o.qs) { r.ck.qs = r.Q[2] <= o.qs / e ? 1 : -1; } if (o.qh) { r.ck.qh = r.Qh <= o.qh / e ? 1 : -1; }
         if (r.Nmin > 0 && !o.ring) { r.ck.n = r.N >= r.Nmin * e ? 1 : 0; }
@@ -162,6 +166,7 @@
     /* the loads needed as bars, with the range of the bolt load and the most the bolts take. V: rows [[name, value]], lo, hi, cap, W, name, f (text of a value), label */
     function bars(V) {
         var C = window.CORE, P = new D.Pen(), L = V.W < 420 ? 118 : 172, W = Math.max(280, V.W) - 14, top = Math.max(V.hi, V.cap && V.cap < 3 * V.hi ? V.cap : 0, Math.max.apply(null, V.rows.map(function (q) { return q[1]; }))) * 1.06 * V.k, H = V.rows.length * 28;
+        if (!(top > 1e-6)) { top = 1; }                                             /* no load at all: an empty scale */
         var s = top / (W < 420 ? 3 : 5), m = Math.pow(10, Math.floor(Math.log10(s))), st = [1, 2, 2.5, 5, 10].map(function (q) { return q * m; }).filter(function (q) { return q >= s; })[0];
         function X(v) { return L + v * V.k / top * (W - L); }
         P.label(L, -26, V.name, 'wd-gtxt');

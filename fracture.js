@@ -25,6 +25,7 @@
         var F = (M1 + M2 * x * x + M3 * x * x * x * x) * g * fp * fw / Math.sqrt(Q); return [F, F * H];
     }
     /* the ranges of these equations in NASA TM 85793, with b the half width: a surface crack c ÷ b below 0.5, a corner crack c ÷ W below 0.5, corner cracks at a hole (r + c) ÷ b below 0.5 and r ÷ t from 0.5 to 2. a ÷ c from 0.2 to 2 for all */
+    var QR = [0.2, 2];
     function wide(k, o) { return k === 's' ? 0.25 * o.W : k === 'c' ? 0.5 * o.W : o.W / 4 - o.D / 2; }
     function holeOk(o) { var x = o.D / 2 / o.t; return x >= 0.5 - 1e-9 && x <= 2 + 1e-9 && o.W > 2 * o.D; }
     /* ── The geometries ── lim(o) the crack size where the formula ends, Y(a, o) factors for tension and bending on S √(πa), net(a, o) mean and bending stress of the section left for 1 MPa of each.
@@ -39,7 +40,7 @@
         sf: { name: 'Surface crack', bend: true, ell: 's', lim: function (o) { return Math.min(0.99 * o.t, 0.25 * o.W * o.q); }, net: function (a, o) { var c = a / o.q, x = a / o.t / (1 + o.t / c); return part(Math.min(0.999, x)); } },
         co: { name: 'Corner crack', ell: 'c', lim: function (o) { return Math.min(0.99 * o.t, 0.5 * o.W * o.q); }, net: function (a, o) { return part(PI / 4 * a * a / o.q / (o.W * o.t)); } },
         k1: { name: 'Corner crack at one side of a hole', hole: true, ell: 'h', n: 1 }, k2: { name: 'Corner cracks at both sides of a hole', hole: true, ell: 'h', n: 2 },
-        own: { name: 'User-defined geometry factor', lim: function () { return 1e5; }, Y: function (a, o) { return [o.Y, o.Y]; }, net: function () { return [1, 1]; } }
+        own: { name: 'User-defined geometry factor', lim: function () { return 1e12; }, Y: function (a, o) { return [o.Y, o.Y]; }, net: function () { return [1, 1]; } }
     };
     ['h1', 'h2'].forEach(function (k) {
         var g = GEO[k]; g.Y = function (a, o) { var r = o.D / 2, s = a / (r + a), F = g.n === 2 ? 0.5 * (3 - s) * (1 + 1.243 * Math.pow(1 - s, 3)) : (1 + 0.2 * (1 - s) + 0.3 * Math.pow(1 - s, 6)) * (2.243 - 2.64 * s + 1.352 * s * s - 0.248 * s * s * s); return [F * Math.sqrt(sec(PI * r / o.W) * sec(PI * (2 * r + g.n * a) / (4 * (o.W / 2 - a) + 2 * g.n * a))), 0]; };
@@ -59,7 +60,7 @@
     function size(id, o, Sm, Sb, Kt) {
         var hi = GEO[id].lim(o), lo = 1e-6 * hi, i, m, p = lo, n = 160, Kl = K(id, lo, o, Sm, Sb).K;
         /* with a constant factor, and for a crack so small that the factor no longer changes, K grows with the root of the size */
-        if (Kl > 0 && (id === 'own' || Kl >= Kt)) { m = lo * Math.pow(Kt / Kl, 2); return m <= hi ? m : null; }
+        if (Kl > 0 && (id === 'own' || Kl >= Kt)) { m = lo * Math.pow(Kt / Kl, 2); return id === 'own' || m <= hi ? m : null; }
         for (i = 1; i <= n; i++) { m = hi * Math.pow(1e-6, 1 - i / n); if (K(id, m, o, Sm, Sb).K >= Kt) { lo = p; hi = m; for (i = 0; i < 60; i++) { m = (lo + hi) / 2; if (K(id, m, o, Sm, Sb).K >= Kt) { hi = m; } else { lo = m; } } return hi; } p = m; } return null;
     }
     /* the crack size where the section left reaches the stress s, or null. 0 when the stress reaches it without a crack */
@@ -79,10 +80,10 @@
         var g = GEO[o.id], e = !!g.ell, a = o.a0, c = e ? a / o.q : a, N = 0, P = [], why = '', n = 0, z = { W: o.g.W, t: o.g.t, D: o.g.D, Y: o.g.Y, q: o.q }, cl = e ? wide(g.ell, z) : Infinity;
         function k(a, c) { var u = Math.sqrt(PI * a / 1000), f; if (!e) { f = K(o.id, a, z, o.Sm, o.Sb); return [f.K, f.K, f.K]; } f = front(g, a, c, z); var v = function (q) { return (q[0] * o.Sm + (g.bend ? q[1] * o.Sb : 0)) * u; }, A = v(f.a), B = v(f.c), i, m = Math.max(A, B); for (i = 1; i < 6; i++) { m = Math.max(m, v(f.at(HALF * i / 6))); } return [A, B, m]; }
         function v(a, c) { var q = k(a, c); return [rate(o.L, Math.max(0, q[0]) * (1 - o.R), o.R, o.th, o.half), e ? rate(o.L, Math.max(0, q[1]) * (1 - o.R), o.R, o.th, o.half) : 0, q]; }
-        /* what ends the growth at the sizes a and c: fracture, yield of the section left, the last size, the back of the plate or the end of the equations */
+        /* what ends the growth at the sizes a and c: fracture, yield of the section left, the last size, the back of the plate, the shape range or the end of the equations */
         function ends(a, c) {
             z.q = a / c; if (!(k(a, c)[2] < o.KIC)) { return 'K'; } if (o.Sy && net(o.id, a, z, o.Sm, o.Sb) >= o.Sy) { return 'Y'; } if (o.af !== null && a >= o.af * (1 - 1e-9)) { return 'a'; }
-            return e && a >= 0.985 * z.t ? 't' : (e ? c >= cl * 0.999 || a / c > 2 : a >= g.lim(z) * 0.999) ? 'g' : '';
+            return e && a >= 0.985 * z.t ? 't' : e && (a / c > QR[1] * (1 + 1e-9) || a / c < QR[0] * (1 - 1e-9)) ? 's' : (e ? c >= cl * 0.999 : a >= g.lim(z) * 0.999) ? 'g' : '';
         }
         /* one step of h cycles by the fourth order method of Runge and Kutta: the sizes after it, or null where the growth is unbounded */
         function step(s, h) {

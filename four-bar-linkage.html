@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Bar Linkage Calculator: Motion and Torque</title>
+    <meta name="description" content="Analyse a four bar linkage through its motion: position, velocity, acceleration, transmission angle, Grashof condition, toggle positions and input torque.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/four-bar-linkage.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Four Bar Linkage Calculator: Motion and Torque">
+    <meta property="og:description" content="Analyse a four bar linkage through its motion: position, velocity, acceleration, transmission angle, Grashof condition, toggle positions and input torque.">
+    <meta property="og:url" content="https://www.calculatetwice.com/four-bar-linkage.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Four Bar Linkage Calculator: Motion and Torque">
+    <meta name="twitter:description" content="Analyse a four bar linkage through its motion: position, velocity, acceleration, transmission angle, Grashof condition, toggle positions and input torque.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/four-bar-linkage.html#app", "name": "Four Bar Linkage Calculator", "alternateName": "Four Bar Linkage", "url": "https://www.calculatetwice.com/four-bar-linkage.html", "description": "Analyse a four bar linkage through its motion: position, velocity, acceleration, transmission angle, Grashof condition, toggle positions and input torque.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Mechanisms", "keywords": ["four bar mechanism calculator", "Grashof condition", "transmission angle", "linkage kinematics", "crank rocker", "coupler curve", "toggle position"], "about": [{"@type": "Thing", "name": "Four Bar Linkage"}, {"@type": "Thing", "name": "Mechanisms"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Position, velocity and acceleration of the four bar linkage: R. L. Norton, Design of Machinery.", "Grashof condition, transmission angle and toggle positions: J. J. Uicker, G. R. Pennock and J. E. Shigley, Theory of Machines and Mechanisms."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/four-bar-linkage.html#webpage", "url": "https://www.calculatetwice.com/four-bar-linkage.html", "name": "Four Bar Linkage Calculator: Motion and Torque", "description": "Analyse a four bar linkage through its motion: position, velocity, acceleration, transmission angle, Grashof condition, toggle positions and input torque.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/four-bar-linkage.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/four-bar-linkage.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/four-bar-linkage.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Drives and Gears", "item": "https://www.calculatetwice.com/#sec-drives-and-gears"}, {"@type": "ListItem", "position": 3, "name": "Mechanisms", "item": "https://www.calculatetwice.com/#grp-mechanisms"}, {"@type": "ListItem", "position": 4, "name": "Four Bar Linkage", "item": "https://www.calculatetwice.com/four-bar-linkage.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#four-bar-linkage">Four Bar Linkage</a>
+        <a href="#linkage">Linkage</a>
+        <a href="#motion">Input Motion</a>
+        <a href="#load">Load</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#table">Motion Table</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="four-bar-linkage">
+        <h1 class="mb-3">Four Bar Linkage</h1>
+        <p>Analyse a plane four bar linkage through its motion. Enter the link lengths, the fixed pivots and the crank angle to get the position, angular velocity, angular acceleration, transmission angle, mechanical advantage and input torque.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Four Bar Linkage</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#linkage" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <div class="bm-span"><div class="text-center mt-2 d-print-none"><button type="button" class="btn btn-sm btn-outline-primary" id="btnPlay">Show the motion</button><div class="small text-body-secondary mt-1">Click a graph to move the mechanism to that position.</div></div></div>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+                <figure class="mb-0" id="figD"></figure>
+                <figure class="mb-0" id="figE"></figure>
+                <figure class="mb-0" id="figF"></figure>
+                <figure class="mb-0" id="figG"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="linkage">
+        <h2 class="border-top pt-4 mt-5">Linkage</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_a">
+            <label for="in_a">Crank, a<span class="calc-hint">Input link, from O<sub>2</sub> to A</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_a" data-k="a" data-kind="len" data-min="0.1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_b">
+            <label for="in_b">Coupler, b<span class="calc-hint">From A to B</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_b" data-k="b" data-kind="len" data-min="0.1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_c">
+            <label for="in_c">Rocker, c<span class="calc-hint">Output link, from O<sub>4</sub> to B</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c" data-k="c" data-kind="len" data-min="0.1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_x2">
+            <label for="in_x2">Crank pivot O<sub>2</sub>, x and y</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_x2" data-k="x2" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="x of the crank pivot"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_y2" data-k="y2" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="y of the crank pivot"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_x4">
+            <label for="in_x4">Rocker pivot O<sub>4</sub>, x and y</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_x4" data-k="x4" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="x of the rocker pivot"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_y4" data-k="y4" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="y of the rocker pivot"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_cfg">
+            <label for="in_cfg">Assembly<span class="calc-hint">Open: B lies to the left of the line from A to O<sub>4</sub></span></label>
+            <select class="form-select" id="in_cfg" data-k="cfg"><option value="open">Open</option><option value="cross">Crossed</option></select>
+        </div>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Coupler point, distance from A<span class="calc-hint">Zero for no coupler point</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="len" data-min="0" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_be">
+            <label for="in_be">Angle of the coupler point<span class="calc-hint">Anticlockwise from the coupler AB</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_be" data-k="be" data-min="-180" data-max="180" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+    </section>
+
+    <section id="motion">
+        <h2 class="border-top pt-4 mt-5">Input Motion</h2>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Crank angle, θ<sub>2</sub><span class="calc-hint">Anticlockwise from the x axis</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_th" data-k="th" data-min="-360" data-max="360" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Crank speed, n<sub>2</sub><span class="calc-hint">Positive anticlockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_n" data-k="n" data-min="-1e5" data-max="1e5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="r_al">
+            <label for="in_al">Crank angular acceleration, α<sub>2</sub><span class="calc-hint">Zero for constant speed</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_al" data-k="al" data-min="-1e6" data-max="1e6" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">rad/s²</span></div>
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row" id="r_T4">
+            <label for="in_T4">Torque on the rocker, T<sub>4</sub><span class="calc-hint">Load torque acting on the output link. Positive anticlockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_T4" data-k="T4" data-kind="moment" data-min="-1e6" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment"></span></div>
+        </div>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Force at the coupler point, F<span class="calc-hint">Outside force acting on the linkage</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="force" data-min="0" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_fa">
+            <label for="in_fa">Direction of the force<span class="calc-hint">Anticlockwise from the x axis</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_fa" data-k="fa" data-min="-360" data-max="360" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_mu0">
+            <label for="in_mu0">Minimum transmission angle<span class="calc-hint">40° is typical for a rocker that carries load</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_mu0" data-k="mu0" data-min="0" data-max="80" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="table">
+        <h2 class="border-top pt-4 mt-5">Motion Table</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The coupler and the rocker close the triangle between the crank pin and the rocker pivot. It can be closed in two ways, open and crossed. A linkage stays in the one in which it was assembled.</li>
+            <li>Grashof condition: the shortest link turns fully against the others when the shortest and longest link together are not longer than the other two. The position of the shortest link gives the type. With the crank shortest it is a crank rocker, with the fixed link shortest a double crank.</li>
+            <li>The transmission angle is the acute angle between coupler and rocker. Near 90° the coupler force turns the rocker. Near zero it only loads the pins, and the linkage can jam.</li>
+            <li>Toggle positions of the rocker occur where crank and coupler are in line. The rocker reverses and the mechanical advantage becomes infinite. Toggle positions of the input occur where coupler and rocker are in line, and limit its travel.</li>
+            <li>Mechanical advantage is the output torque divided by the input torque, which equals the crank speed divided by the rocker speed. The input torque balances the outside loads without friction, link weight or inertia. Add the acceleration torque for heavy links or high speed.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Position, velocity and acceleration of the four bar linkage: R. L. Norton, Design of Machinery.</li>
+            <li>Grashof condition, transmission angle and toggle positions: J. J. Uicker, G. R. Pennock and J. E. Shigley, Theory of Machines and Mechanisms.</li>
+            <li>The input torque follows from the balance of power at the input and at the loads.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first. Angles are measured anticlockwise from the line O<sub>2</sub>O<sub>4</sub>, and the page adds the angle of that line.</p>
+<h3 class="h6 mt-4">Position</h3>
+<dl class="eq-list">
+<dt>Distance from the crank pin to the rocker pivot</dt><dd><span class="eq"><var>f</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>a</var><sup>2</sup> + <var>d</var><sup>2</sup> − 2 <var>a</var> <var>d</var> cos <var>θ</var><sub>2</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Distance from A to O<sub>4</sub></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var>, <var>b</var>, <var>c</var></span></th><td>Crank, coupler and rocker</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Distance between the fixed pivots</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub></span></th><td>Angle of the crank</td><td>rad</td></tr></tbody></table></dd>
+<dt>Coupler angle</dt><dd><span class="eq"><var>θ</var><sub>3</sub> = <var>γ</var> ± arccos <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>b</var><sup>2</sup> + <var>f</var><sup>2</sup> − <var>c</var><sup>2</sup></span><span>2 <var>b</var> <var>f</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Plus for the open linkage, minus for the crossed one</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>3</sub></span></th><td>Angle of the coupler</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Angle of the line from A to O<sub>4</sub></td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Distance from A to O<sub>4</sub></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var>, <var>c</var></span></th><td>Coupler and rocker</td><td>mm</td></tr></tbody></table></dd>
+<dt>Rocker angle</dt><dd><span class="eq"><var>θ</var><sub>4</sub> = arctan <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>a</var> sin <var>θ</var><sub>2</sub> + <var>b</var> sin <var>θ</var><sub>3</sub></span><span><var>a</var> cos <var>θ</var><sub>2</sub> + <var>b</var> cos <var>θ</var><sub>3</sub> − <var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub>, <var>θ</var><sub>3</sub>, <var>θ</var><sub>4</sub></span></th><td>Angles of crank, coupler and rocker</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>a</var>, <var>b</var>, <var>c</var></span></th><td>Crank, coupler and rocker</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Distance between the fixed pivots</td><td>mm</td></tr></tbody></table></dd>
+<dt>Transmission angle</dt><dd><span class="eq"><var>μ</var> = |<var>θ</var><sub>3</sub> − <var>θ</var><sub>4</sub>|</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Transmission angle, taken as the acute angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>3</sub>, <var>θ</var><sub>4</sub></span></th><td>Angles of coupler and rocker</td><td>rad</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Velocity and Acceleration</h3>
+<dl class="eq-list">
+<dt>Coupler speed</dt><dd><span class="eq"><var>ω</var><sub>3</sub> = <span class="eq-fr"><span><var>a</var> <var>ω</var><sub>2</sub> sin(<var>θ</var><sub>4</sub> − <var>θ</var><sub>2</sub>)</span><span><var>b</var> sin(<var>θ</var><sub>3</sub> − <var>θ</var><sub>4</sub>)</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub>, <var>ω</var><sub>3</sub></span></th><td>Angular velocity of crank and coupler</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub>, <var>θ</var><sub>3</sub>, <var>θ</var><sub>4</sub></span></th><td>Angles of crank, coupler and rocker</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>a</var>, <var>b</var>, <var>c</var></span></th><td>Crank, coupler and rocker</td><td>mm</td></tr></tbody></table></dd>
+<dt>Rocker speed</dt><dd><span class="eq"><var>ω</var><sub>4</sub> = <span class="eq-fr"><span><var>a</var> <var>ω</var><sub>2</sub> sin(<var>θ</var><sub>2</sub> − <var>θ</var><sub>3</sub>)</span><span><var>c</var> sin(<var>θ</var><sub>4</sub> − <var>θ</var><sub>3</sub>)</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub>, <var>ω</var><sub>4</sub></span></th><td>Angular velocity of crank and rocker</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub>, <var>θ</var><sub>3</sub>, <var>θ</var><sub>4</sub></span></th><td>Angles of crank, coupler and rocker</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>a</var>, <var>b</var>, <var>c</var></span></th><td>Crank, coupler and rocker</td><td>mm</td></tr></tbody></table></dd>
+<dt>Angular accelerations</dt><dd><span class="eq"><var>b</var> <var>α</var><sub>3</sub> (−sin <var>θ</var><sub>3</sub>, cos <var>θ</var><sub>3</sub>) − <var>c</var> <var>α</var><sub>4</sub> (−sin <var>θ</var><sub>4</sub>, cos <var>θ</var><sub>4</sub>) = <b>q</b></span><span class="eq-note">Two equations, along x and y, for the two unknowns</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>3</sub>, <var>α</var><sub>4</sub></span></th><td>Angular acceleration of coupler and rocker</td><td>rad/s²</td></tr><tr><th scope="row"><span class="eq"><b>q</b></span></th><td>Vector of the known accelerations, from the next equation</td><td>mm/s²</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub>, <var>θ</var><sub>3</sub>, <var>θ</var><sub>4</sub></span></th><td>Angles of crank, coupler and rocker</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>b</var>, <var>c</var></span></th><td>Coupler and rocker</td><td>mm</td></tr></tbody></table></dd>
+<dt>Known accelerations</dt><dd><span class="eq"><b>q</b> = <var>a</var> <var>ω</var><sub>2</sub><sup>2</sup> <b>e</b><sub>2</sub> + <var>b</var> <var>ω</var><sub>3</sub><sup>2</sup> <b>e</b><sub>3</sub> − <var>c</var> <var>ω</var><sub>4</sub><sup>2</sup> <b>e</b><sub>4</sub> − <var>a</var> <var>α</var><sub>2</sub> <b>n</b><sub>2</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><b>q</b></span></th><td>Vector of the known accelerations</td><td>mm/s²</td></tr><tr><th scope="row"><span class="eq"><b>e</b><sub>i</sub></span></th><td>Unit vector along link i, (cos <var>θ</var><sub>i</sub>, sin <var>θ</var><sub>i</sub>)</td><td>–</td></tr><tr><th scope="row"><span class="eq"><b>n</b><sub>2</sub></span></th><td>Unit vector square to the crank, (−sin <var>θ</var><sub>2</sub>, cos <var>θ</var><sub>2</sub>)</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub>, <var>ω</var><sub>3</sub>, <var>ω</var><sub>4</sub></span></th><td>Angular velocities</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>2</sub></span></th><td>Angular acceleration of the crank</td><td>rad/s²</td></tr><tr><th scope="row"><span class="eq"><var>a</var>, <var>b</var>, <var>c</var></span></th><td>Crank, coupler and rocker</td><td>mm</td></tr></tbody></table></dd>
+<dt>Coupler point</dt><dd><span class="eq"><b>P</b> = <b>A</b> + <var>p</var> (cos(<var>θ</var><sub>3</sub> + <var>β</var>), sin(<var>θ</var><sub>3</sub> + <var>β</var>))</span><span class="eq-note">Its velocity and acceleration are the first and second derivative by time</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><b>P</b>, <b>A</b></span></th><td>Positions of the coupler point and the crank pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Distance of the coupler point from A</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>Angle from AB to the coupler point</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>3</sub></span></th><td>Angle of the coupler</td><td>rad</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Torque and Limits</h3>
+<dl class="eq-list">
+<dt>Input torque</dt><dd><span class="eq"><var>T</var><sub>2</sub> = −<span class="eq-fr"><span><var>T</var><sub>4</sub> <var>ω</var><sub>4</sub> + <b>F</b> · <b>v</b><sub>P</sub></span><span><var>ω</var><sub>2</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>2</sub></span></th><td>Torque at the crank that balances the loads</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>4</sub></span></th><td>Outside torque on the rocker</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><b>F</b></span></th><td>Outside force at the coupler point</td><td>N</td></tr><tr><th scope="row"><span class="eq"><b>v</b><sub>P</sub></span></th><td>Velocity of the coupler point</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub>, <var>ω</var><sub>4</sub></span></th><td>Angular velocity of crank and rocker</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Mechanical advantage</dt><dd><span class="eq"><var>MA</var> = |<span class="eq-fr"><span><var>ω</var><sub>2</sub></span><span><var>ω</var><sub>4</sub></span></span>|</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>MA</var></span></th><td>Rocker torque ÷ crank torque</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>2</sub>, <var>ω</var><sub>4</sub></span></th><td>Angular velocity of crank and rocker</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Grashof condition</dt><dd><span class="eq"><var>s</var> + <var>l</var> ≤ <var>p</var><sub>1</sub> + <var>p</var><sub>2</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var>, <var>l</var></span></th><td>Shortest and longest link</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub>, <var>p</var><sub>2</sub></span></th><td>The other two links</td><td>mm</td></tr></tbody></table></dd>
+<dt>Toggle positions of the input</dt><dd><span class="eq">cos <var>θ</var><sub>2</sub> = <span class="eq-fr"><span><var>a</var><sup>2</sup> + <var>d</var><sup>2</sup> − (<var>b</var> ± <var>c</var>)<sup>2</sup></span><span>2 <var>a</var> <var>d</var></span></span></span><span class="eq-note">No limit where the value lies outside −1 to 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>2</sub></span></th><td>Crank angle where coupler and rocker are in line</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>a</var>, <var>b</var>, <var>c</var></span></th><td>Crank, coupler and rocker</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Distance between the fixed pivots</td><td>mm</td></tr></tbody></table></dd>
+<dt>Ends of the rocker travel</dt><dd><span class="eq">cos <var>ψ</var> = <span class="eq-fr"><span>(<var>b</var> ± <var>a</var>)<sup>2</sup> + <var>d</var><sup>2</sup> − <var>c</var><sup>2</sup></span><span>2 (<var>b</var> ± <var>a</var>) <var>d</var></span></span></span><span class="eq-note">Plus with crank and coupler stretched, minus with them folded</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Angle of the line of crank and coupler</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>a</var>, <var>b</var>, <var>c</var></span></th><td>Crank, coupler and rocker</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Distance between the fixed pivots</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="slider-crank-mechanism.html">Slider Crank Mechanism</a><span class="text-body-secondary">Displacement, velocity, acceleration and crank torque.</span></li>
+            <li><a href="cam-and-follower-design.html">Cam and Follower Design</a><span class="text-body-secondary">Cam profile, pressure angle and base circle.</span></li>
+            <li><a href="scissor-lift-mechanism.html">Scissor Lift Mechanism</a><span class="text-body-secondary">Actuator force, stroke and pin forces.</span></li>
+            <li><a href="torque-and-power.html">Torque and Power</a><span class="text-body-secondary">Torque, speed and power of a rotating shaft.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#four-bar-linkage" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="mechanism.js?v=323e5bc8a6"></script>
+<script src="mech-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Four Bar Linkage. The kinematics are in mechanism.js, the drawing and its motion in mech-draw.js, the charts in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MECHDRAW, M = window.MECH, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    var last = null, play = null;
+    function mech(S) { return { a: S.a, b: S.b, c: S.c, x2: S.x2, y2: S.y2, x4: S.x4, y4: S.y4, open: S.cfg === 'open', p: S.p, be: S.be / DEG }; }
+    function dg(x, n) { return sig(x * DEG, n || 4) + '°'; }
+    function ang(x) { return dg(M.wrap(x)); }
+    function rad(x) { return sig(x, 4) + NB + 'rad/s'; }
+    function rad2(x) { return sig(x, 4) + NB + 'rad/s²'; }
+    function tq(x) { return show('moment', x, 4); }
+    U.page({
+        keep: true,
+        key: 'ct.fourbar.v1', anchor: 'four-bar-linkage', name: 'Four bar linkage',
+        def: { u: 'si', a: 40, b: 110, c: 90, x2: 0, y2: 0, x4: 120, y4: 0, cfg: 'open', p: 70, be: 35, th: 50, n: 120, al: 0, T4: -20, F: 0, fa: 270, mu0: 40 },
+        calc: function (S) {
+            var T = 2 * Math.PI, m = mech(S), g = M.link(m), th = S.th / DEG, w = S.n * Math.PI / 30, r = { m: m, g: g, w: w, ld: { T4: S.T4, Fx: S.F * Math.cos(S.fa / DEG) / 1000, Fy: S.F * Math.sin(S.fa / DEG) / 1000 } };
+            if (!(g.d > 0)) { return { err: 'The two fixed pivots are at the same point. Move one of them.', badge: 'Check the pivots' }; }
+            if (!g.fits) { return { err: 'The longest link is longer than the other three together, so the linkage cannot be assembled. The distance between the fixed pivots is ' + show('len', g.d, 4) + '.', badge: 'Cannot be assembled' }; }
+            r.R = M.range(m, g, th); r.now = r.R ? M.four(m, th, w, S.al) : null;
+            if (!r.now) { return { err: 'The coupler and the rocker cannot meet at a crank angle of ' + sig(S.th, 4) + '°. ' + limits(r), badge: 'Out of reach' }; }
+            r.sw = M.sweep(m, g, th, w, S.al, 360); r.T2 = M.torque(r.now, r.ld);
+            /* the smallest transmission angle lies where the crank is in one line with the fixed pivots, or at an end of the range */
+            var x0 = r.R[0], x1 = r.R[1], line = [g.th1 - Math.PI, g.th1, g.th1 + Math.PI, g.th1 + T].filter(function (t) { return t >= x0 - 1e-12 && t <= x1 + 1e-12; }), on = function (t) { return M.four(m, t, w, S.al); };
+            r.mu = r.sw.concat(line.map(on).filter(Boolean)).reduce(function (q, o) { return o.mu < q.mu ? o : q; }); r.change = g.full && r.mu.mu < 1e-6;
+            r.hi = r.sw.reduce(function (q, o) { return o.th4 > q.th4 ? o : q; }); r.lo = r.sw.reduce(function (q, o) { return o.th4 < q.th4 ? o : q; });
+            r.spin = g.full && Math.abs(r.sw[r.sw.length - 1].th4 - r.sw[0].th4) > 6; r.dead = M.dead(m, g);
+            if (g.full && !r.spin && !r.change) { r.dead.forEach(function (d) { var o = M.four(m, d[0], w, S.al), k; if (!o) { return; } o.th4 += T * Math.round((r.hi.th4 - o.th4) / T); if (Math.abs(M.near(o.th4 - r.hi.th4)) < 0.02 && o.th4 > r.hi.th4) { r.hi = o; } k = Object.assign({}, o); k.th4 += T * Math.round((r.lo.th4 - k.th4) / T); if (Math.abs(k.th4 - r.lo.th4) < 0.02 && k.th4 < r.lo.th4) { r.lo = k; } }); }
+            /* the largest torque. Next to a toggle position it grows without limit when the load moves the links there */
+            var tq1 = function (t) { var o = on(t); return o ? Math.abs(M.torque(o, r.ld)) : NaN; }, ends = g.full ? [] : [x0, x1], step = (x1 - x0) / 360;
+            r.wild = ends.filter(function (t) { return [1, -1].some(function (s) { var a = tq1(t + s * step * 1e-3), b = tq1(t + s * step * 1e-5); return isFinite(a) && isFinite(b) && b > 5 * a && b > 1e-9; }); });
+            if (!r.wild.length) { var e = g.full && !r.change ? 0 : 1e-6 * (x1 - x0), a0 = r.change ? r.mu.th2 - (r.mu.th2 > x0 + Math.PI ? T : 0) : x0, pk = C.peak(tq1, a0 + e, a0 + x1 - x0 - e, 720, line.concat([S.th / DEG, S.th / DEG - T])); r.tm = on(pk[0]) || r.now; if (Math.abs(M.torque(r.tm, r.ld)) < Math.abs(r.T2)) { r.tm = r.now; } }
+            r.ok = !r.change && (g.full ? r.mu.mu : r.now.mu) * DEG >= S.mu0;
+            return r;
+        },
+        out: function (S, r, H) {
+            var o = r.now, g = r.g, full = g.full, lim = full ? r.mu.mu : o.mu, pt = S.p > 0, i, rows = [];
+            H.place(g.type, 'a ' + sig(C.fromSI('len', S.a), 4) + ', b ' + sig(C.fromSI('len', S.b), 4) + ', c ' + sig(C.fromSI('len', S.c), 4) + ', d ' + show('len', g.d, 4) + ', crank at ' + sig(S.th, 4) + '°');
+            H.status(r.ok ? 'Passes' : r.change ? 'Change point in the turn' : 'Transmission angle too small', r.ok ? 'success' : 'warning', r.ok ? full ? 'Over the whole turn' : 'At this position' : '');
+            H.facts([['Rocker angle, θ4', ang(o.th4), 'Coupler angle θ3 ' + ang(o.th3)], ['Rocker angular velocity, ω4', rad(o.w4), 'Coupler ω3 ' + rad(o.w3)], ['Rocker angular acceleration, α4', rad2(o.al4), 'Coupler α3 ' + rad2(o.al3)], ['Transmission angle, μ', dg(o.mu, 3), 'Minimum ' + dg(r.mu.mu, 3) + ' at θ2 ' + ang(r.mu.th2), r.ok], ['Mechanical advantage', o.ma > 1e6 ? 'Infinite' : sig(o.ma, 4), 'Rocker torque ÷ crank torque'], ['Input torque, T2', tq(r.T2), r.T2 === 0 ? 'No load entered' : 'Balances the loads']]);
+            H.note((full ? 'The crank turns fully and the rocker ' + (r.spin ? 'rotates with it.' : 'swings through ' + dg(r.hi.th4 - r.lo.th4) + '.') : 'The crank cannot rotate fully. ' + limits(r)) + (r.change ? ' At θ2 ' + ang(r.mu.th2) + ' all links come into one line. The motion is not defined there, and the rocker can go either way. Change the link lengths.' : r.ok ? '' : ' The transmission angle falls to ' + dg(lim, 3) + '. The pins then carry high forces and the linkage can jam. Change the link lengths.'));
+            H.checks([[full ? 'Minimum transmission angle in the turn' : 'Transmission angle at this position', dg(lim, 3), 'At least ' + sig(S.mu0, 3) + '°', r.ok ? 1 : 0], ['Shortest and longest link together', show('len', g.sum, 5), (g.grashof > 0 ? 'Below ' : g.grashof === 0 ? 'Equal to ' : 'Above ') + show('len', g.other, 5) + ' of the other two', null], ['Crank turns fully', full ? 'Yes' : 'No', '–', null]]);
+            r.dead.sort(function (p, q) { return p[1] - q[1]; });
+            H.table([['Type of linkage', g.type, g.grashof > 0 ? 'Grashof condition met' : g.grashof === 0 ? 'Limit of the Grashof condition. The links can come into one line, where the motion is not defined' : 'Grashof condition not met, so no link turns fully'],
+                ['Range of the crank angle', full ? 'Full turn' : span(r.R), r.change ? 'With a change point at θ2 ' + ang(r.mu.th2) : full ? 'No toggle position of the input' : 'Coupler and rocker are in line at the ends'],
+                ['Range of the rocker angle', r.spin ? 'Full turn' : span([r.lo.th4, r.hi.th4]), r.spin ? '' : 'Rocker travel ' + dg(r.hi.th4 - r.lo.th4)]]
+                .concat(full && !r.spin ? toggles(r) : [])
+                .concat(pt ? [['Coupler point', show('len', o.P[0], 4) + ', ' + show('len', o.P[1], 4), 'x and y'], ['Velocity of the coupler point', show('vel', Math.hypot(o.vP[0], o.vP[1]) / 1000, 4), 'Direction ' + ang(Math.atan2(o.vP[1], o.vP[0]))], ['Acceleration of the coupler point', show('accel', Math.hypot(o.aP[0], o.aP[1]) / 1000, 4), 'Direction ' + ang(Math.atan2(o.aP[1], o.aP[0]))]] : [])
+                .concat([r.wild.length ? ['Maximum input torque in the motion', 'Unbounded', 'At the toggle position θ2 ' + ang(r.wild[0]) + '. Stop the crank clear of it'] : ['Maximum input torque in the motion', tq(M.torque(r.tm, r.ld)), 'At θ2 ' + ang(r.tm.th2)], ['Input power at this position', show('watt', r.T2 * r.w, 4), 'Torque × angular velocity'], ['Crank pin A', show('len', o.A[0], 4) + ', ' + show('len', o.A[1], 4), 'x and y'], ['Rocker pin B', show('len', o.B[0], 4) + ', ' + show('len', o.B[1], 4), 'x and y']]));
+            for (i = 0; i < r.sw.length; i += full ? 15 : 30) { var q = r.sw[i]; if (full && i === 360) { break; } rows.push([dg(q.th2), ang(q.th3), ang(q.th4), sig(q.w4, 4), sig(q.al4, 4), dg(q.mu, 3), q.ma > 1e4 ? 'Infinite' : sig(q.ma, 3), sig(C.fromSI('moment', M.torque(q, r.ld)), 4)]); }
+            H.grid(['θ2', 'θ3', 'θ4', 'ω4 (rad/s)', 'α4 (rad/s²)', 'μ', 'Mechanical advantage', 'T2 (' + C.unit('moment') + ')'], rows, -1, 'clsTable');
+            H.bar(g.type, 'θ4 ' + ang(o.th4) + ' · μ ' + dg(o.mu, 3) + ' · T2 ' + tq(r.T2));
+        },
+        figs: function (S, r, H, w) { last = [S, r, H, w]; if (!play || !play.on()) { draw(S, r, H, w); } }
+    });
+    function draw(S, r, H, w) {
+            var full = H.two() ? 2 * w + 24 : w, o = r.now, x0 = r.R[0] * DEG, x1 = r.R[1] * DEG, xt = o.th2 * DEG, W2 = Math.min(w, 520), T2 = M.torque(o, r.ld);
+            if (r.g.full) { xt = M.wrap(o.th2) * DEG; } else { while (xt > x1 + 1e-6) { xt -= 360; } while (xt < x0 - 1e-6) { xt += 360; } }
+            $('figA').innerHTML = D.linkage({ W: Math.min(full, 760), m: r.m, now: o, sweep: r.sw, T4: S.T4, T2: T2, F: [r.ld.Fx, r.ld.Fy], t: { F: 'F ' + show('force', S.F, 4), T4: 'T4 ' + tq(S.T4), T2: 'T2 ' + tq(T2) } }) + U.legend([['ax-driven', 'Crank', 1], ['ax-part', 'Coupler and rocker', 1], ['mk-lway', 'Paths of the pins']].concat(S.p > 0 ? [['mk-ltrack', 'Path of the coupler point']] : []));
+            function near4(a, ref) { var k = Math.round((ref - a) / (2 * Math.PI)); return a + k * 2 * Math.PI; }
+            var at = r.sw.reduce(function (p, q) { return Math.abs(q.th2 * DEG - xt) < Math.abs(p.th2 * DEG - xt) ? q : p; });
+            function ch(id, nm, un, f1, f2, h, lg) {
+                if (!r.g.full && id !== 'figB' && id !== 'figE') { var g1 = f1, g2 = f2, cut = function (g) { return function (q) { return q.mu < 0.1 && q !== v ? NaN : g(q); }; }; f1 = cut(g1); if (g2) { f2 = cut(g2); } }   /* near a toggle position the values run to infinity */
+                var v = Object.assign({}, o, { th3: near4(o.th3, at.th3), th4: near4(o.th4, at.th4) }), s = [{ pts: r.sw.map(function (q) { return [q.th2 * DEG, f1(q)]; }), cls: 'tp-s1' }], d = [[xt, f1(v), nm + ' ' + sig(f1(v), 4) + ' ' + un, 'pl-dot']];
+                if (f2) { s.unshift({ pts: r.sw.map(function (q) { return [q.th2 * DEG, f2(q)]; }), cls: 'tp-s2' }); d.push([xt, f2(v), 'Coupler ' + sig(f2(v), 4) + ' ' + un, 'ss-dot1', 3]); }
+                $(id).innerHTML = U.chart({ W: W2, H: 220, series: s, name: nm, unit: un, xName: 'Crank angle θ2 (°)', xmin: x0, xmax: x1, dots: d, hline: h, ylog: lg }) + (f2 ? U.legend([['tp-k1', 'Rocker'], ['tp-k2', 'Coupler']]) : '');
+            }
+            ch('figB', 'Angle', '°', function (q) { return q.th4 * DEG; }, function (q) { return q.th3 * DEG; });
+            ch('figC', 'Angular velocity', 'rad/s', function (q) { return q.w4; }, function (q) { return q.w3; });
+            ch('figD', 'Angular acceleration', 'rad/s²', function (q) { return q.al4; }, function (q) { return q.al3; });
+            ch('figE', 'Transmission angle', '°', function (q) { return q.mu * DEG; }, null, { v: S.mu0, label: 'Minimum' });
+            ch('figF', 'Input torque', C.unit('moment'), function (q) { return C.fromSI('moment', M.torque(q, r.ld)); });
+            ch('figG', 'Mechanical advantage', '', function (q) { return Math.min(q.ma, 1e3); }, null, null, true);
+    }
+    function span(R) { var a = M.wrap(R[0]) * DEG; return sig(a, 4) + '° to ' + sig(a + (R[1] - R[0]) * DEG, 4) + '°'; }
+    function limits(r) { var g = r.g, a = g.th1 * DEG; return g.lo > 0 && g.hi < Math.PI ? 'It rotates between ' + dg(g.lo) + ' and ' + dg(g.hi) + ' on either side of the line of the fixed pivots.' : g.lo > 0 ? 'It must stay at least ' + dg(g.lo) + ' away from the line of the fixed pivots.' : 'It turns up to ' + dg(g.hi) + ' to either side of the line of the fixed pivots.'; }
+    /* the two dead centres of this assembly, and the times of the two swings */
+    function toggles(r) {
+        var on = r.dead.filter(function (d) { var o = M.four(r.m, d[0], 1, 0); return o && Math.abs(M.near(o.th4 - d[1])) < 1e-6; }), out = on.map(function (d) { return ['Rocker reverses, crank and coupler ' + d[2].toLowerCase(), 'θ2 ' + ang(d[0]), 'Rocker at ' + ang(d[1])]; });
+        if (on.length === 2) { var a = M.wrap(on[1][0] - on[0][0]) * DEG; out.push(['Ratio of the times of the two swings', sig(Math.max(a, 360 - a) / Math.min(a, 360 - a), 4), 'At constant crank speed']); }
+        return out;
+    }
+    /* a click on a chart sets the crank angle. A crank that cannot turn fully stays just inside its range */
+    D.pick(['figB', 'figC', 'figD', 'figE', 'figF', 'figG'], function (x, a, b) { if (last) { play.stop(true); D.move('in_th', x, a, b, last[1].g.full ? 0 : 0.002 * (b - a)); } });
+    if ($('btnPlay')) {
+        play = D.player($('btnPlay'), 6, function (p) {
+            if (!last) { return; } var r = last[1], a, s = last[0].n < 0 ? -1 : 1;
+            if (r.g.full) { a = r.now.th2 + s * p * 2 * Math.PI; } else { var e = 0.002 * (r.R[1] - r.R[0]), q = (1 - Math.cos(2 * Math.PI * p)) / 2; a = r.R[0] + e + (r.R[1] - r.R[0] - 2 * e) * q; }
+            var o = M.four(r.m, a, r.w, last[0].al); if (o) { var k = last; draw(k[0], Object.assign({}, r, { now: o }), k[2], k[3]); last = k; }
+        }, function () { if (last) { draw(last[0], last[1], last[2], last[3]); } });
+    }
+})();
+});
+</script>
+</body>
+</html>

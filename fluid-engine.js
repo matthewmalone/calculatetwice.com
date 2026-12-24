@@ -226,11 +226,11 @@
     /* the 90° notch in a channel close to it (JIS B 8302): Q in m³/min = K h^2.5. Given here as the coefficient that goes with the head
        correction kh. The tests cover h 0.07 to 0.26 m, p 0.1 to 0.75 m, B 0.5 to 1.2 m and h up to B ÷ 3. A larger notch and channel take the
        coefficient of the same shape scaled down into that range, s, as ISO 1438 does by giving it by h/p and p/B alone. Past the range the
-       coefficient is held at its limit */
+       coefficient is held at its limit. big: the notch or the channel is larger than any that was tested */
     function jisV(o, kh) {
         var big = Math.max(1, o.B / 1.2, o.p / 0.75, o.h / 0.26), s = 1 / big, e = 1e-9, h = o.h * s, p = o.p * s, B = o.B * s, q = o.h / o.B,
             h2 = Math.min(0.26, Math.max(0.07, h)), p2 = Math.min(0.75, Math.max(0.1, p)), K = 81.2 + 0.24 / h2 + (8.4 + 12 / Math.sqrt(p2)) * Math.pow(Math.min(1 / 3, q) - 0.09, 2);
-        return { s: s, h: h, p: p, B: B, K: K, Ce: K / 60 / (8 / 15 * Math.sqrt(2 * 9.80665)) * Math.pow(h2 / (h2 + kh), 2.5), inB: q <= 1 / 3 + e, inS: h >= 0.07 - e && p >= 0.1 - e && B >= 0.5 - e };
+        return { s: s, h: h, p: p, B: B, K: K, Ce: K / 60 / (8 / 15 * Math.sqrt(2 * 9.80665)) * Math.pow(h2 / (h2 + kh), 2.5), inB: q <= 1 / 3 + e, inS: h >= 0.07 - e && p >= 0.1 - e && B >= 0.5 - e, big: big > 1 + e };
     }
     function vWeir(o) {
         var Ce = linCol(VN, o.theta, 1), kh = linCol(VN, o.theta, 2), he = o.h + kh;

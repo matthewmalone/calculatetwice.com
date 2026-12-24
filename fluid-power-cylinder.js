@@ -43,6 +43,12 @@
         }
         return { Do: Do, t: (Do - D) / 2, k: Do / D, S: S, sig: tubeStress(p, Do / D), p: p };
     }
+    /* a chamber that reaches the pressure pk above the supply pressure p: the sentence for the note, or nothing when pk does not exceed p. who: the chamber, when: ' while extending' or nothing */
+    function tubeNote(D, p, pk, air, who, when) {
+        if (!(pk > p * (1 + 1e-6))) { return ''; }
+        var a = tube(D, p, air), s = a ? tubeStress(pk, a.k) : null, st = function (v) { return U.show('stress', v / 1e6, 4); };
+        return ' ' + who + ' reaches ' + U.show('pbar', pk, 4) + (when || '') + ', above the supply pressure. ' + (!a || !(s > a.S) ? '' : 'A tube of ' + U.show('mmd', a.Do, 4) + ', typical for the supply pressure, then carries ' + st(s) + ', above the allowable ' + st(a.S) + '. ') + 'Check the pressure rating of the tube, end caps and seals against it.';
+    }
     /* the row of the results table for it */
     function tubeRow(tb) {
         return ['Tube outside diameter, typical', tb ? U.show('mmd', tb.Do, 4) : 'None', tb ? 'Wall ' + U.show('mmd', tb.t, 3) + ', ' + (tb.S === STEEL ? 'steel E355' : tb.S === ALU ? 'aluminium' : 'stainless steel') + '. Stress ' + U.show('stress', tb.sig / 1e6, 3) + ' at ' + U.show('pbar', tb.p, 3) : 'The pressure exceeds the strength of the tube'];
@@ -117,5 +123,5 @@
         if (t.s) { var ys = y9 + 14 + (t.sc ? 24 : 0), s1 = b.xe - b.pw; P.ext(b.xi, y9 + 3, b.xi, ys + 4); P.ext(s1, y9 + 3, s1, ys + 4); P.dimH(b.xi, s1, ys, t.s, true); H = Math.max(H, ys + 22); }
         return U.svg(W, H, P, o.label || 'The cylinder cut along its axis');
     }
-    window.CYL = { BORES: BORES, RODS: RODS, PNEU: PNEU, circle: circle, areas: areas, next: next, nearest: nearest, tube: tube, tubeRow: tubeRow, size: size, body: body, draw: draw };
+    window.CYL = { BORES: BORES, RODS: RODS, PNEU: PNEU, circle: circle, areas: areas, next: next, nearest: nearest, tube: tube, tubeRow: tubeRow, tubeNote: tubeNote, size: size, body: body, draw: draw };
 })();

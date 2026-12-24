@@ -8,6 +8,13 @@
     function sig(x, n) { if (!isFinite(x)) { return '–'; } var a = Math.abs(x); if (a === 0) { return '0'; } var d = Math.max(0, Math.min(8, (n || 4) - 1 - Math.floor(Math.log10(a)))); return C.num(x, d); }
     function show(kind, v, n) { return fin(v) ? sig(C.fromSI(kind, v), n || 4) + NB + C.unit(kind) : '–'; }
 
+    /* a minimum rounded up and a maximum rounded down, so that the figure shown works when it is entered. ok(si): a check the rounded value has to pass, in SI */
+    function least(kind, v, n, ok) { return fin(v) ? C.safe(kind, v, n || 4, 1, ok).t : '–'; }
+    function most(kind, v, n, ok) { return fin(v) ? C.safe(kind, v, n || 4, -1, ok).t : '–'; }
+
+    function mostN(kind, v, n) { if (!fin(v)) { return '–'; } var q = C.safe(kind, v, n || 4, -1); return C.num(q.x, q.d); }
+    function leastN(kind, v, n) { if (!fin(v)) { return '–'; } var q = C.safe(kind, v, n || 4, 1); return C.num(q.x, q.d); }          /* the same without its unit, for a table */
+
     /* the shared line chart. A page still gives its results when the chart file is missing */
     function chart(o) { return window.CHARTDRAW ? window.CHARTDRAW.chart(o) : ''; }
 
@@ -23,7 +30,7 @@
         circle: function (x, y, r, cls) { this.s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" class="' + cls + '"/>'; },
         rect: function (x, y, w, h, cls, r) { this.s += '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(Math.max(0, w)) + '" height="' + f(Math.max(0, h)) + '"' + (r ? ' rx="' + f(r) + '"' : '') + ' class="' + cls + '"/>'; },
         text: function (x, y, t, cls, anchor) { if (t) { this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + (cls || 'wd-dtxt') + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + C.esc(t) + '</text>'; } },
-        head: function (x, y, ang, cls, s) { s = s || 7; this.poly([[x, y], [x - s * Math.cos(ang - 0.42), y - s * Math.sin(ang - 0.42)], [x - s * Math.cos(ang + 0.42), y - s * Math.sin(ang + 0.42)]], cls); },
+        head: function (x, y, ang, cls, s) { if (cls === 'bs-dimhead') { window.CORE.slash(this, x, y, ang); return; } s = s || 7; this.poly([[x, y], [x - s * Math.cos(ang - 0.42), y - s * Math.sin(ang - 0.42)], [x - s * Math.cos(ang + 0.42), y - s * Math.sin(ang + 0.42)]], cls); },
         /* an arrow: the line stops inside the head */
         arrow: function (x1, y1, x2, y2, cls, hcls, s) { s = s || 8; var g = Math.atan2(y2 - y1, x2 - x1), c = s * 0.8; this.line(x1, y1, x2 - c * Math.cos(g), y2 - c * Math.sin(g), cls || 'fl-force'); this.head(x2, y2, g, hcls || 'fl-head', s); },
         ext: function (x1, y1, x2, y2) { this.line(x1, y1, x2, y2, 'wd-ext'); },
@@ -46,12 +53,13 @@
        rows(S) shows and hides boxes, lists (tables of rows to fill in), calc(S) gives the results or { err }, out(S, r, H) writes
        them, figs(S, r, H, w) draws, w the width of one figure ── */
     function page(o) {
-        var $ = C.$, esc = C.esc, DEF = o.def, X = null, queued = false;
+        var $ = C.$, esc = C.esc, DEF = o.def, X = null, Sx = null, queued = false;
         if (o.ready === false) { $('libAlert').hidden = false; return; }
         function fromQuery(q) { if (!q.has('s')) { return null; } try { var s = JSON.parse(q.get('s')); return s && typeof s === 'object' ? s : null; } catch (e) { return null; } }
         C.clears = true;                                                          /* calc-core.js then leaves out its note on old results, as there are none */
         if (o.init) { o.init(); }
         var S = C.load(o.key, DEF, fromQuery);
+        if (o.old) { o.old(S); }                                                  /* settings of an earlier version of the page, from a link or the browser */
         C.units = S.u = S.u === 'imp' ? 'imp' : 'si';
         U.valid(S, DEF);
         (o.lists || []).forEach(function (L) {
@@ -114,20 +122,20 @@
         C.shareButtons(function () { return C.link({ s: JSON.stringify(S) }) + '#' + o.anchor; });
         var H = {
             sig: sig, show: show, imp: function () { return S.u === 'imp'; },
-            status: function (t, c) { $('status').textContent = t; $('status').className = 'badge text-bg-' + (c || 'success'); },
+            status: function (t, c, n) { $('status').textContent = t; $('status').className = 'badge text-bg-' + (c || 'success'); C.aside(n); },   /* n: a detail shown beside the badge */
             place: function (a, b) { $('placeName').textContent = a; $('placeSub').textContent = b || ''; },
             facts: function (a) { $('facts').innerHTML = a.map(function (q) { return '<div class="' + (q[3] === false ? 'sm-bad' : q[3] ? 'sm-ok' : '') + '"><dt>' + esc(q[0]) + '</dt><dd>' + esc(q[1]) + '<small>' + esc(q[2] || '') + '</small></dd></div>'; }).join(''); },
             note: function (t) { $('note').textContent = t; },
             table: function (rows) { $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2] || '') + '</td></tr>'; }).join('') + '</tbody>'; },
-            /* a second table. mark: the row to pick out */
-            grid: function (heads, rows, mark) {
-                $('partTable').innerHTML = '<thead><tr>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
+            /* a second table. mark: the row to pick out, id: another table than the usual one */
+            grid: function (heads, rows, mark, id) {
+                $(id || 'partTable').innerHTML = '<thead><tr>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
                     + rows.map(function (r, i) { return '<tr' + (i === mark ? ' class="table-primary"' : '') + '>' + r.map(function (c, j) { return j ? '<td class="calc-num">' + esc(c) + '</td>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
             },
             /* the table of checks. rows: [name, value, allowed, 1 pass, 0 note, −1 fail or null for a value only] */
-            checks: function (rows, heads) {
+            checks: function (rows, heads, id) {
                 var R = { '1': '<span class="sm-pass">Pass</span>', '0': '<span class="text-warning-emphasis fw-semibold">Note</span>', '-1': '<span class="sm-fail">Fail</span>' };
-                $('partTable').innerHTML = '<thead><tr>' + (heads || ['Check', 'Value', 'Allowed', 'Result']).map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (x) {
+                $(id || 'partTable').innerHTML = '<thead><tr>' + (heads || ['Check', 'Value', 'Limit', 'Result']).map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (x) {
                     return '<tr' + (x[3] === 0 ? ' class="table-warning"' : x[3] === -1 ? ' class="table-danger"' : '') + '><th scope="row" class="fw-medium">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td><td class="text-body-secondary">' + esc(x[2]) + '</td><td>' + (R[x[3]] || '–') + '</td></tr>';
                 }).join('') + '</tbody>';
             },
@@ -138,21 +146,24 @@
         function clear(badge, why) {
             H.status(badge, 'danger'); $('facts').innerHTML = ''; H.note(why); H.place(o.name, ''); $('resTable').innerHTML = '';
             if ($('partTable')) { $('partTable').innerHTML = ''; }
-            ['figA', 'figB', 'figC', 'figD', 'figE', 'figF', 'fitTable', 'clsTable'].forEach(function (id) { var e = $(id); if (e) { e.innerHTML = ''; } }); H.bar(o.name, badge);
+            ['figA', 'figB', 'figC', 'figD', 'figE', 'figF', 'figG', 'fitTable', 'clsTable'].forEach(function (id) { var e = $(id); if (e) { e.innerHTML = ''; } }); H.bar(o.name, badge);
         }
+        /* o.keep: the results of the last inputs that work stay on the page, dimmed, until the inputs work again */
+        function hold(badge, why) { if (!o.keep || !X || X.err) { X = null; clear(badge, why); return; } H.status(badge, 'danger'); H.note(why + ' The page shows the results of the last valid inputs.'); document.body.classList.add('ct-old'); }
         function render() {
             var b = badBox(), r;
-            if (b) { X = null; clear('Check the inputs', asks(b)); return; }
-            r = o.calc(S); X = r;
-            if (r.err) { clear(r.badge || 'No result', r.err); return; }
+            if (b) { hold('Check the inputs', asks(b)); return; }
+            r = o.calc(S);
+            if (r.err) { hold(r.badge || 'No result', r.err); return; }
+            X = r; Sx = o.keep ? JSON.parse(JSON.stringify(S)) : S; document.body.classList.remove('ct-old');
             o.out(S, r, H); figures();
         }
-        function figures() { var box = $('figA').parentNode, Wb = box.clientWidth || 800, w = H.two() ? Math.floor((Wb - 24) / 2) : Wb; try { o.figs(S, X, H, w); } catch (e) { $('figA').innerHTML = ''; $('figB').innerHTML = ''; } }
+        function figures() { var box = $('figA').parentNode, Wb = box.clientWidth || 800, w = H.two() ? Math.floor((Wb - 24) / 2) : Wb; try { o.figs(Sx || S, X, H, w); } catch (e) { $('figA').innerHTML = ''; $('figB').innerHTML = ''; } }
         U.fill(S); (o.lists || []).forEach(fillList);
         if (o.rows) { o.rows(S); }
         render();
         var last = '';
         if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== last) { last = w; if (X && !X.err) { figures(); } } }).observe($('stage')); }
     }
-    window.HUI = { page: page, Pen: Pen, svg: svg, sig: sig, show: show, chart: chart, legend: legend, NB: NB };
+    window.HUI = { page: page, Pen: Pen, svg: svg, sig: sig, show: show, least: least, leastN: leastN, most: most, mostN: mostN, chart: chart, legend: legend, NB: NB };
 })();

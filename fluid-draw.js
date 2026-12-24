@@ -14,7 +14,7 @@
     Pen.prototype.circle = function (x, y, r, cls) { this.s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" class="' + cls + '"/>'; };
     Pen.prototype.rect = function (x, y, w, h, cls) { this.s += '<rect x="' + f(x) + '" y="' + f(y) + '" width="' + f(Math.max(0, w)) + '" height="' + f(Math.max(0, h)) + '" class="' + cls + '"/>'; };
     Pen.prototype.text = function (x, y, t, cls, anchor) { this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + C.esc(t) + '</text>'; };
-    Pen.prototype.head = function (x, y, ang, cls, s) { s = s || 7; this.poly([[x, y], [x - s * Math.cos(ang - 0.42), y - s * Math.sin(ang - 0.42)], [x - s * Math.cos(ang + 0.42), y - s * Math.sin(ang + 0.42)]], cls); };
+    Pen.prototype.head = function (x, y, ang, cls, s) { if (cls === 'bs-dimhead') { window.CORE.slash(this, x, y, ang); return; } s = s || 7; this.poly([[x, y], [x - s * Math.cos(ang - 0.42), y - s * Math.sin(ang - 0.42)], [x - s * Math.cos(ang + 0.42), y - s * Math.sin(ang + 0.42)]], cls); };
     /* a curved arrow: the curve stops inside the head, and the head points along the chord of the curve over its own length,
        so a tight curve never runs out past the sides of the head */
     Pen.prototype.curl = function (pts, cls, hcls, h) {
@@ -61,9 +61,9 @@
             P.arrow(px + nx * 70, py + ny * 70, px + nx * 3, py + ny * 3, 'fl-force', 'fl-head');
             if (o.t) {                                                   /* the label turns to the left of the arrow's tail where the right edge is near */
                 var tx = px + nx * 74, ty = py + ny * 74 - 4, flip = tx + 7 * String(o.t.F).length > W - 30;
-                P.text(flip ? Math.min(tx, W - 32) : tx, ty, o.t.F, 'wd-dtxt cd-bg', flip ? 'end' : 'start');
+                P.text(flip ? Math.min(tx, W - 32) : tx, ty, o.t.F, 'wd-ltxt cd-bg', flip ? 'end' : 'start');
             }
-        } else if (hor) { var mx = (ax + bx) / 2; P.arrow(mx, ay - 70, mx, ay - 3, 'fl-force', 'fl-head'); if (o.t) { P.text(mx + 6, ay - 60, o.t.F, 'wd-dtxt cd-bg', 'start'); } }
+        } else if (hor) { var mx = (ax + bx) / 2; P.arrow(mx, ay - 70, mx, ay - 3, 'fl-force', 'fl-head'); if (o.t) { P.text(mx + 6, ay - 60, o.t.F, 'wd-ltxt cd-bg', 'start'); } }
         if (o.t) { P.dimV(W - 24, ys, ay, o.t.h, -5); }
         return svg(W, H, P, 'The plate under the liquid, with the pressure on it and the force at its centre of pressure');
     }
@@ -96,15 +96,15 @@
         P.pline([[x0, yb - Ht * sc], [x0, yb], [xr, yb], [xr, yb - Ht * sc]], 'fl-tank');
         P.arrow(xr + 14, yb - Ht * sc * 0.5, xr + 52, yb - Ht * sc * 0.5, 'fl-force', 'fl-head');
         if (o.t) {
-            P.text(xr + 33, yb - Ht * sc * 0.5 - 8, o.t.a, 'wd-dtxt cd-bg', 'middle');
+            P.text(xr + 33, yb - Ht * sc * 0.5 - 8, o.t.a, 'wd-ltxt cd-bg', 'middle');
             P.circle(x0, yb, 4, 'fl-cg'); P.text(x0 - 6, yb + 16, 'A', 'wd-dtxt', 'middle');
             /* on the left, nearest first: the level at rest, the rear level, the tank's height; under it, its length */
             var lv = [[o.h0, o.t.h0], [r.hRear, r.spill ? '' : o.t.hr], [o.Ht || Ht, o.t.Ht]].filter(function (q) { return q[1]; }).sort(function (p, q) { return p[0] - q[0]; });
             lv.forEach(function (q, i) { var x = x0 - 18 - i * 30, yy = yb - q[0] * sc; P.line(x0 - 2, yy, x - 4, yy, 'wd-ext'); P.dimVt(x, yb, yy, q[1]); });
-            if (o.t.L) { P.dimH(x0, xr, yb + 22, o.t.L); }
+            if (o.t.L) { P.dimH(x0, xr, yb + 28, o.t.L); }
             P.text(x0 + o.L * sc * 0.5, yb - o.h0 * sc - 6, o.t.al, 'wd-dtxt cd-bg', 'middle');
         }
-        return svg(W, H, P, 'The tank accelerating, the liquid tilting back');
+        return svg(W, H + 8, P, 'The tank accelerating, the liquid tilting back');
     }
     /* ── a round tank turning. o: W, H, D, Ht, h0, r (from rotate), rr (radius for results), t ── */
     function rotate(o) {
@@ -123,9 +123,9 @@
             if (r.hCentre > 0) { P.dimV(cx - 10, yb, yb - r.hCentre * sc, o.t.hc, -5); }
             var xr = cx + Math.min(o.rr, R) * sc; P.circle(xr, yb - r.zr * sc, 4, 'fl-cg');
             [[o.h0, o.t.h0], [o.Ht || Ht, o.t.Ht]].filter(function (q) { return q[1]; }).forEach(function (q, i) { var x = cx - R * sc - 18 - i * 30, yy = yb - q[0] * sc; P.line(cx - R * sc - 2, yy, x - 4, yy, 'wd-ext'); P.dimVt(x, yb, yy, q[1]); });
-            if (o.t.D) { P.dimH(cx - R * sc, cx + R * sc, yb + 22, o.t.D); }
+            if (o.t.D) { P.dimH(cx - R * sc, cx + R * sc, yb + 28, o.t.D); }
         }
-        return svg(W, H, P, 'The rotating tank, with the surface in the form of a paraboloid');
+        return svg(W, H + 8, P, 'The rotating tank, with the surface in the form of a paraboloid');
     }
     /* ── a tank draining through a small hole. o: W, H, h1, h2, d1, hT, t ── */
     function tank(o) {
@@ -141,7 +141,7 @@
         if (o.t) {
             P.dimV(x0 - 14, yb, yb - o.h1 * sc, o.t.h1, -5);
             if (o.h2 < o.h1) { P.line(xr, yb - o.h2 * sc, xr + 14, yb - o.h2 * sc, 'fl-guide2'); P.text(xr + 17, yb - o.h2 * sc + 4, o.t.h2, 'wd-dtxt', 'start'); }
-            P.dimH(x0, xr, yb + 16, o.t.d1);
+            P.dimH(x0, xr, yb + 24, o.t.d1);
             /* the hole in the wall, named by a leader */
             P.line(xr - 3, jy, xr + 3, jy, 'fl-tank'); P.line(xr + 2, jy - 4, xr + 22, jy - 34, 'pb-lead'); P.text(xr + 24, jy - 36, o.t.d2, 'wd-dtxt', 'start');
         }
@@ -191,15 +191,15 @@
         if (o.t) {
             P.text(cxF, ys, 'Face on', 'wd-small', 'middle');
             var yo = circ ? cyF : cyF + a * scF / 2;
-            P.line(cxF - b * scF / 2, yo + 2, cxF - b * scF / 2, yBot + 20, 'wd-ext'); P.line(cxF + b * scF / 2, yo + 2, cxF + b * scF / 2, yBot + 20, 'wd-ext');
-            P.dimH(cxF - b * scF / 2, cxF + b * scF / 2, yBot + 16, circ ? o.t.d : o.t.b);
+            P.line(cxF - b * scF / 2, yo + 2, cxF - b * scF / 2, yBot + 32, 'wd-ext'); P.line(cxF + b * scF / 2, yo + 2, cxF + b * scF / 2, yBot + 32, 'wd-ext');
+            P.dimH(cxF - b * scF / 2, cxF + b * scF / 2, yBot + 28, circ ? o.t.d : o.t.b);
             if (!circ) {
                 var xd = fx0 + fw + 12;
                 P.line(cxF + b * scF / 2 + 2, cyF - a * scF / 2, xd + 4, cyF - a * scF / 2, 'wd-ext'); P.line(cxF + b * scF / 2 + 2, cyF + a * scF / 2, xd + 4, cyF + a * scF / 2, 'wd-ext');
                 P.dimV(xd, cyF - a * scF / 2, cyF + a * scF / 2, o.t.a, 5);
             }
         }
-        return svg(W, Math.max(Dd[1] + 10, yBot + 30), P, 'The large opening in the wall, in section and front view');
+        return svg(W, Math.max(Dd[1] + 10, yBot + 40), P, 'The large opening in the wall, in section and front view');
     }
     /* ── a sharp-crested weir from the side and from upstream. o: W, H, kind ('rect' | 'v'), h, p, b, B, theta, h2, t ── */
     function weir(o) {
@@ -275,19 +275,11 @@
         P.poly([[xe, y2 - d2 / 2], [jEnd, y2 - d2 * 0.38], [jEnd, y2 + d2 * 0.38], [xe, y2 + d2 / 2]], 'fl-jet');
         var yA = y2 - Math.max(dp, d2) / 2 - 12;
         P.arrow(xe + 4, yA, jEnd, yA, 'fl-force', 'fl-head');
-        if (t.vo) { P.text((xe + jEnd) / 2, yA - 7, 'vo ' + t.vo, 'wd-dtxt', 'middle'); }
+        if (t.vo) { P.text((xe + jEnd) / 2, yA - 7, 'vo ' + t.vo, 'fl-ltxt', 'middle'); }
         /* the head, from the water surface to the outlet */
         if (t.H) {
             P.line(xt + 4, ys, xH + 4, ys, 'fl-guide'); P.line(jEnd + 4, y2, xH + 4, y2, 'wd-ext');
             P.dimV(xH, ys, y2, t.H, 6);
-        }
-        /* names under the pipe: the pipe on the first row, the bends and valves and the outlet on the next */
-        var r1 = y2 + dp / 2 + 18, r2 = r1 + 16;
-        if (t.L) { P.text((xb + xn) / 2, r1, 'Pipe ' + t.L, 'wd-dtxt', 'middle'); }
-        if (t.bv) { P.text(xv, r2, t.bv, 'wd-dtxt', 'middle'); }
-        if (o.noz && t.noz) {
-            var lab = (o.d2 < o.d ? 'Nozzle ' : 'Diffuser ') + t.noz, w1 = t.bv ? t.bv.length * 3.2 : 0, w2 = lab.length * 3.2, xm = Math.min((xn + xe) / 2, W - w2 - 4);
-            P.text(xm, xv + w1 + 12 > xm - w2 ? r2 + 16 : r2, lab, 'wd-dtxt', 'middle');
         }
         return svg(W, H, P, 'The tank, the pipe with its bends and valves, and the outlet');
     }
@@ -307,14 +299,13 @@
         /* the wave speed over the front, the surge over the swollen run */
         var yA = y - dp / 2 - sw - 14;
         P.arrow(xw, yA, xw - 54, yA, 'fl-force', 'fl-head');
-        if (t.a) { P.text(xw - 27, yA - 7, t.a, 'wd-dtxt', 'middle'); }
+        if (t.a) { P.text(xw - 27, yA - 7, t.a, 'fl-ltxt', 'middle'); }
         if (t.dp) { P.text((xw + xv - 22) / 2 + 8, yA + 4, t.dp, 'fl-ptxt', 'middle'); }
         /* the length, under the pipe, from the tank to the valve */
         if (t.L) {
             var yL = y + dp / 2 + sw + 26;
             P.line(xt, yb + 2, xt, yL + 4, 'wd-ext'); P.line(xv, y + dp / 2 + 9, xv, yL + 4, 'wd-ext');
             P.dimH(xt, xv, yL, t.L);
-            if (t.pipe) { P.text((xt + xv) / 2, yL + 32, t.pipe, 'wd-dtxt', 'middle'); }
         }
         return svg(W, H, P, 'The pipe closed by a valve, the pressure wave travelling back to the tank');
     }

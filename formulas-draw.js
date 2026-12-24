@@ -204,12 +204,8 @@
         /* drawn on a fixed width and scaled down to fit a narrow screen, so its parts and sizes stay inside */
         var W = 440, H = 250, cx = W / 2, s = '', lab = o.lab, k = o.kind, show = Math.max(260, o.W || W);
         if (k === 'pump') {
-            s += '<rect x="' + f(cx + 40) + '" y="30" width="110" height="60" class="wd-wall"></rect>' + line([cx + 40, 50], [cx + 150, 50], 'wd-dimv');
-            s += '<rect x="' + f(cx - 150) + '" y="170" width="110" height="50" class="wd-wall"></rect>' + line([cx - 150, 185], [cx - 40, 185], 'wd-dimv');
-            s += '<circle cx="' + f(cx - 10) + '" cy="200" r="22" class="wd-part2"></circle>' + line([cx - 40, 200], [cx - 32, 200], 'wd-dimv');
-            s += '<polyline points="' + P([[cx + 12, 200], [cx + 60, 200], [cx + 60, 60]]) + '" class="wd-loadarc" stroke-width="3"></polyline>' + arrow([cx + 60, 140], [cx + 60, 100]) + txt(cx + 68, 130, lab('Q'), 'wd-ltxt', 'start');
-            s += dim([cx + 150, 185], [cx + 150, 50], lab('h'), 18) + txt(cx - 10, 240, lab('η'), 'wd-dtxt');
-            return svg(W, H, s, 'Pump lifting liquid to a height', show);
+            /* the pump page loads pump-draw.js for this drawing */
+            return window.PUMPDRAW ? window.PUMPDRAW.lift({ W: Math.min(show, 520), t: { P: lab('P'), Q: lab('Q'), h: lab('h'), e: lab('η') } }) : '';
         }
         if (k === 'fan') {
             /* a section along the duct, open at both ends, with an axial fan seen from the side: its hub and motor on the

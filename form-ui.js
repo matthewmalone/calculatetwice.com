@@ -6,8 +6,11 @@
     'use strict';
     var C = window.CORE, F = window.FLUID;
     function fin(x) { return typeof x === 'number' && isFinite(x); }
-    /* a number for a box: d decimals, or four figures when rounding to d decimals would change it by more than 0.1 % */
-    function trim(x, d) { if (!fin(x)) { return ''; } var r = +(+x).toFixed(d); return String(Math.abs(r - x) > 1e-3 * Math.abs(x) ? +(+x).toPrecision(4) : r); }
+    /* a number for a box: d decimals when that is the whole number, all figures of a number typed with up to seven, and six figures of a converted one */
+    function trim(x, d) {
+        if (!fin(x)) { return ''; } x = +x; var r = +x.toFixed(d), a = Math.abs(x), t = +x.toPrecision(7);
+        return String(Math.abs(r - x) <= 1e-11 * a ? r : Math.abs(t - x) <= 1e-12 * a ? t : +x.toPrecision(6));
+    }
     /* a box for a count takes whole numbers only */
     function whole(el, v) { return !el.hasAttribute('data-int') || Math.abs(v - Math.round(v)) < 1e-9; }
     /* the fields of a form */

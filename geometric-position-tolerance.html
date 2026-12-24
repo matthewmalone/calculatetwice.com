@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>True Position Calculator: Bonus Tolerance, MMC and LMC</title>
+    <meta name="description" content="Calculate true position error from measured coordinates, with bonus tolerance at MMC or LMC, virtual condition and remaining tolerance of each hole or pin.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/geometric-position-tolerance.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="True Position Calculator: Bonus Tolerance, MMC and LMC">
+    <meta property="og:description" content="Calculate true position error from measured coordinates, with bonus tolerance at MMC or LMC, virtual condition and remaining tolerance of each hole or pin.">
+    <meta property="og:url" content="https://www.calculatetwice.com/geometric-position-tolerance.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="True Position Calculator: Bonus Tolerance, MMC and LMC">
+    <meta name="twitter:description" content="Calculate true position error from measured coordinates, with bonus tolerance at MMC or LMC, virtual condition and remaining tolerance of each hole or pin.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/geometric-position-tolerance.html#app", "name": "True Position Calculator", "alternateName": "Geometric Position Tolerance", "url": "https://www.calculatetwice.com/geometric-position-tolerance.html", "description": "Calculate true position error from measured coordinates, with bonus tolerance at MMC or LMC, virtual condition and remaining tolerance of each hole or pin.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Dimensional Inspection", "keywords": ["geometric position tolerance", "true position calculator", "GD&T position", "bonus tolerance", "MMC", "virtual condition", "hole position"], "about": [{"@type": "Thing", "name": "Geometric Position Tolerance"}, {"@type": "Thing", "name": "Dimensional Inspection"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Position, bonus tolerance, virtual and resultant condition: ASME Y14.5 and ISO 1101 with ISO 2692.", "Conversion of coordinates to a position error: ASME Y14.5.1."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/geometric-position-tolerance.html#webpage", "url": "https://www.calculatetwice.com/geometric-position-tolerance.html", "name": "True Position Calculator: Bonus Tolerance, MMC and LMC", "description": "Calculate true position error from measured coordinates, with bonus tolerance at MMC or LMC, virtual condition and remaining tolerance of each hole or pin.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/geometric-position-tolerance.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/geometric-position-tolerance.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/geometric-position-tolerance.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://www.calculatetwice.com/#sec-manufacturing"}, {"@type": "ListItem", "position": 3, "name": "Dimensional Inspection", "item": "https://www.calculatetwice.com/#grp-dimensional-inspection"}, {"@type": "ListItem", "position": 4, "name": "Geometric Position Tolerance", "item": "https://www.calculatetwice.com/geometric-position-tolerance.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#geometric-position-tolerance">Geometric Position Tolerance</a>
+        <a href="#tolerance">Tolerance</a>
+        <a href="#features">Features</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#each">Each Feature</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="geometric-position-tolerance">
+        <h1 class="mb-3">Geometric Position Tolerance</h1>
+        <p>Calculate the true position error of holes, shafts and pins from their nominal and measured coordinates. The page adds the bonus tolerance at maximum or least material condition, gives the virtual and resultant condition and shows what remains of the tolerance.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Geometric Position Tolerance</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#tolerance" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="tolerance">
+        <h2 class="border-top pt-4 mt-5">Tolerance</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_ty">
+            <label for="in_ty">Feature</label>
+            <select class="form-select" id="in_ty" data-k="ty"><option value="hole">Hole</option><option value="shaft">Shaft or pin</option></select>
+        </div>
+        <div class="calc-row" id="r_lo">
+            <label for="in_lo">Limits of size, minimum and maximum</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_lo" data-k="lo" data-kind="len" data-min="1e-3" data-max="1e5" data-d="5" step="any" inputmode="decimal" aria-label="Minimum size"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_hi" data-k="hi" data-kind="len" data-min="1e-3" data-max="1e5" data-d="5" step="any" inputmode="decimal" aria-label="Maximum size"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Position tolerance<span class="calc-hint">Diameter of the tolerance zone, as in the feature control frame</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-kind="len" data-min="0" data-max="1000" data-d="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_mod">
+            <label for="in_mod">Tolerance applies<span class="calc-hint"><span id="modHint"></span></span></label>
+            <select class="form-select" id="in_mod" data-k="mod"><option value="mmc">At maximum material condition, Ⓜ</option><option value="lmc">At least material condition, Ⓛ</option><option value="rfs">Regardless of feature size</option></select>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2 class="border-top pt-4 mt-5">Features</h2>
+        <div class="calc-row">
+            <label for="nF">Number of features</label>
+            <select class="form-select" id="nF"></select>
+        </div>
+        <div id="featRows" class="hy-list"></div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="each">
+        <h2 class="border-top pt-4 mt-5">Each Feature</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The position error of an axis is twice its distance from the true position, because the tolerance is the diameter of a zone centred on that position. The feature passes when the error is no larger than the tolerance available at its actual size.</li>
+            <li>With the modifier Ⓜ, the tolerance grows by the departure of the actual size from the maximum material condition. A larger hole, or a smaller pin, leaves more clearance for the mating part. With Ⓛ it grows by the departure from the least material condition, which protects a minimum wall. Without a modifier there is no bonus.</li>
+            <li>A feature outside its limits of size fails, whatever its position. Its size is checked separately.</li>
+            <li>The virtual condition is the worst boundary from size and position together. With Ⓜ it is the size of a functional gauge pin or hole, and the mating part must stay clear of it. The resultant condition is the worst boundary on the other side. When it is not positive, the size and the position together guarantee no opening.</li>
+            <li>Enter coordinates from the datums of the feature control frame, measured on the axis of the actual mating envelope. For a hole deeper than its diameter, measure the axis at both ends. The larger error counts.</li>
+            <li>A datum of size with Ⓜ allows a shift of the whole pattern, which this page leaves out. The result is then conservative.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Position, bonus tolerance, virtual and resultant condition: ASME Y14.5 and ISO 1101 with ISO 2692.</li>
+            <li>Conversion of coordinates to a position error: ASME Y14.5.1.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Position</h3>
+<dl class="eq-list">
+<dt>Position error</dt><dd><span class="eq"><var>e</var> = 2 <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>x</var><sub>m</sub> − <var>x</var>)<sup>2</sup> + (<var>y</var><sub>m</sub> − <var>y</var>)<sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Position error, as a diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>m</sub>, <var>y</var><sub>m</sub></span></th><td>Measured coordinates of the axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var>, <var>y</var></span></th><td>True position</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bonus tolerance</dt><dd><span class="eq"><var>b</var> = |<var>D</var> − <var>D</var><sub>MMC</sub>|</span><span class="eq-note">With Ⓛ the least material condition takes its place. Regardless of feature size, and for a size outside its limits, the bonus is zero</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Bonus tolerance, at most the size tolerance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Actual size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>MMC</sub></span></th><td>Size at maximum material condition: the smallest hole or the largest shaft</td><td>mm</td></tr></tbody></table></dd>
+<dt>Position tolerance available</dt><dd><span class="eq"><var>t</var><sub>a</sub> = <var>t</var> + <var>b</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>a</sub></span></th><td>Available tolerance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Specified position tolerance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Bonus tolerance</td><td>mm</td></tr></tbody></table></dd>
+<dt>Remaining allowance</dt><dd><span class="eq"><var>r</var> = <var>t</var><sub>a</sub> − <var>e</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Remaining allowance, negative when the feature fails</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>a</sub></span></th><td>Available tolerance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Position error</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Boundaries</h3>
+<dl class="eq-list">
+<dt>Virtual condition with Ⓜ, or regardless of feature size</dt><dd><span class="eq"><var>V</var> = <var>D</var><sub>MMC</sub> ∓ <var>t</var></span><span class="eq-note">Minus for a hole, plus for a shaft</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Virtual condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>MMC</sub></span></th><td>Size at maximum material condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Specified position tolerance</td><td>mm</td></tr></tbody></table></dd>
+<dt>Resultant condition with Ⓜ</dt><dd><span class="eq"><var>R</var> = <var>D</var><sub>LMC</sub> ± (<var>t</var> + <var>T</var>)</span><span class="eq-note">Plus for a hole, minus for a shaft. Regardless of feature size T is neglected</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Resultant condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>LMC</sub></span></th><td>Size at least material condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Specified position tolerance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Size tolerance, the difference of the limits of size</td><td>mm</td></tr></tbody></table></dd>
+<dt>Virtual condition with Ⓛ</dt><dd><span class="eq"><var>V</var> = <var>D</var><sub>LMC</sub> ± <var>t</var></span><span class="eq-note">Plus for a hole, minus for a shaft</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Virtual condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>LMC</sub></span></th><td>Size at least material condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Specified position tolerance</td><td>mm</td></tr></tbody></table></dd>
+<dt>Resultant condition with Ⓛ</dt><dd><span class="eq"><var>R</var> = <var>D</var><sub>MMC</sub> ∓ (<var>t</var> + <var>T</var>)</span><span class="eq-note">Minus for a hole, plus for a shaft</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Resultant condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>MMC</sub></span></th><td>Size at maximum material condition</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Specified position tolerance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Size tolerance</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="go-and-no-go-gauge-dimensions.html">Go and No Go Gauge Dimensions</a><span class="text-body-secondary">Limits of plug, ring and snap gauges for a hole or a shaft.</span></li>
+            <li><a href="tolerance-stack-up.html">Tolerance Stack Up</a><span class="text-body-secondary">Worst case and statistical stack up of a chain of dimensions.</span></li>
+            <li><a href="2d-and-3d-tolerance-analysis.html">2D and 3D Tolerance Analysis</a><span class="text-body-secondary">Tolerance analysis where the dimensions meet at angles.</span></li>
+            <li><a href="iso-hole-and-shaft-tolerances.html">ISO Hole and Shaft Tolerances</a><span class="text-body-secondary">Limits of a hole or shaft for any ISO 286 class.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#geometric-position-tolerance" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="gauge.js?v=323e5bc8a6"></script>
+<script src="tool-draw.js?v=323e5bc8a6"></script>
+<script src="thread-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Geometric Position Tolerance. The rules are in gauge.js, the drawings in thread-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.THREADDRAW, M = window.GAUGE, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    /* sizes to 0.001 mm or 0.0001 in, tolerances to the same figure */
+    function mm(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 4 : 3); }
+    function L(v) { return isFinite(v) ? mm(v) + NB + C.unit('len') : '–'; }
+    function rg(a) { return isFinite(a[0]) ? mm(a[0]) + ' to ' + mm(a[1]) + NB + C.unit('len') : 'Maximum ' + L(a[1]); }
+    function dv(v) { var x = C.units === 'imp' ? v / 25.4 : v * 1000; return (x > 0 ? '+' : '') + C.num(x, C.units === 'imp' ? 4 : 0); }
+    function du() { return C.units === 'imp' ? 'in' : 'µm'; }
+    function frac_(s) { return s.replace(/-/g, '-'); }
+    var LEN = function (n) { return { name: n, kind: 'len', min: -1e5, max: 1e5 }; };
+    U.page({
+        key: 'ct.position.v1', anchor: 'geometric-position-tolerance', name: 'Position',
+        def: { u: 'si', ty: 'hole', lo: 10, hi: 10.2, t: 0.2, mod: 'mmc', f: [[0, 0, 0.06, -0.05, 10.08], [60, 0, 60.09, 0.07, 10.1], [60, 40, 59.95, 40.11, 10.06], [0, 40, -0.06, 40.07, 10.12]] },
+        rows: function (S) { $('modHint').textContent = S.mod === 'mmc' ? 'The tolerance grows as the feature departs from its maximum material condition' : S.mod === 'lmc' ? 'The tolerance grows as the feature departs from its least material condition' : 'No bonus tolerance'; },
+        lists: [{ key: 'f', box: 'featRows', count: 'nF', max: 12, cls: 'fl-parts5', label: function (i) { return 'Feature ' + (i + 1); }, cols: [LEN('True X'), LEN('True Y'), LEN('Measured X'), LEN('Measured Y'), { name: 'Actual size', kind: 'len', min: 1e-3, max: 1e5 }] }],
+        calc: function (S) {
+            if (!(S.hi > S.lo)) { return { err: 'The maximum size must be larger than the minimum size.', badge: 'Check the limits of size' }; }
+            var o = { hole: S.ty === 'hole', lo: S.lo, hi: S.hi, t: S.t, mod: S.mod }, r = { o: o, b: M.boundary(o) };
+            r.f = S.f.map(function (q, i) { var p = M.position(o, { x: q[0], y: q[1], mx: q[2], my: q[3], d: q[4] }); p.n = i + 1; p.x = q[0]; p.y = q[1]; p.mx = q[2]; p.my = q[3]; p.d = q[4]; return p; });
+            r.bad = r.f.filter(function (p) { return !p.ok; }); r.sel = r.f.reduce(function (m, p, i) { var q = r.f[m]; return (p.size ? p.rest : p.rest - 1e6) < (q.size ? q.rest : q.rest - 1e6) ? i : m; }, 0); r.w = r.f[r.sel]; r.ok = !r.bad.length;
+            if (r.b.vc <= 0) { return { err: 'The position tolerance is larger than the feature, so there is no virtual condition. Check the tolerance.', badge: 'Check the tolerance' }; }
+            return r;
+        },
+        out: function (S, r, H) {
+            var w = r.w, h = r.o.hole, nm = function (p) { return (h ? 'Hole ' : 'Shaft ') + p.n; }, md = { mmc: ' Ⓜ', lmc: ' Ⓛ', rfs: '' }[S.mod], why = function (p) { return !p.size ? 'Size outside its limits' : p.ok ? 'Passes' : 'Position error too large'; };
+            H.place('Position Ø' + L(S.t) + md, r.f.length + (h ? r.f.length > 1 ? ' holes' : ' hole' : r.f.length > 1 ? ' shafts' : ' shaft') + ' Ø' + mm(S.lo) + ' to ' + L(S.hi));
+            H.status(r.ok ? 'Passes' : !w.size ? 'Size outside its limits' : 'Outside the tolerance', r.ok ? 'success' : 'danger', r.ok ? 'Minimum allowance at ' + nm(w).toLowerCase() : r.bad.length + ' of ' + r.f.length + (r.bad.length > 1 ? ' fail' : ' fails'));
+            H.facts([['Position error', 'Ø' + L(w.e), 'Largest against its tolerance, ' + nm(w).toLowerCase(), w.size ? w.e <= w.tot + 1e-9 : undefined], ['Tolerance available', w.size ? 'Ø' + L(w.tot) : '–', w.size ? mm(S.t) + ' specified and ' + L(w.bonus) + ' bonus' : 'Size outside its limits'], ['Remaining allowance', w.size ? L(w.rest).replace('-', '−') : '–', !w.size ? 'Size outside its limits' : w.rest >= 0 ? 'On the diameter of the zone' : 'Error above the tolerance', w.size && w.rest >= -1e-9], ['Virtual condition', 'Ø' + L(r.b.vc), S.mod === 'lmc' ? 'Least material boundary' : h ? 'Largest pin that always enters' : 'Smallest hole that always clears'], ['Resultant condition', r.b.rc > 0 ? 'Ø' + L(r.b.rc) : 'None', r.b.rc > 0 ? 'Worst boundary on the other side' : h ? 'No positive opening is guaranteed' : 'No common core is guaranteed']]);
+            H.note(r.bad.map(function (p) { return nm(p) + (!p.size ? ' measures ' + L(p.d) + ', outside its limits of ' + mm(S.lo) + ' to ' + L(S.hi) + '. ' : ' is ' + L(p.e) + ' out of position and ' + L(p.tot) + ' is available. '); }).join(''));
+            H.checks([].concat.apply([], r.f.map(function (p) { return [[nm(p) + ', position error', 'Ø' + L(p.e), p.size ? 'Up to Ø' + L(p.tot) : 'Not judged, size outside its limits', p.size ? p.e <= p.tot + 1e-9 ? 1 : -1 : null], [nm(p) + ', actual size', L(p.d), mm(S.lo) + ' to ' + L(S.hi), p.size ? 1 : -1]]; })));
+            var sg = function (x) { return (x > 0 ? '+' : '') + mm(x).replace('-', '−'); }, u = ' (' + C.unit('len') + ')';
+            H.grid([h ? 'Hole' : 'Shaft', 'X error' + u, 'Y error' + u, 'Position error' + u, 'Bonus' + u, 'Available' + u, 'Remaining' + u, 'Result'], r.f.map(function (p) { return [String(p.n), sg(p.dx), sg(p.dy), mm(p.e), p.size ? mm(p.bonus) : '–', p.size ? mm(p.tot) : '–', p.size ? mm(p.rest).replace('-', '−') : '–', why(p)]; }), r.sel, 'clsTable');
+            H.table([['Maximum material condition', L(r.b.mmc), h ? 'Smallest hole' : 'Largest shaft'], ['Least material condition', L(r.b.lmc), h ? 'Largest hole' : 'Smallest shaft'], ['Size tolerance', L(S.hi - S.lo), 'Largest bonus with a modifier'], ['Virtual condition', L(r.b.vc), S.mod === 'mmc' ? 'Size of the functional gauge' : ''], ['Resultant condition', r.b.rc > 0 ? L(r.b.rc) : 'None', r.b.rc > 0 ? '' : h ? 'No positive opening is guaranteed' : 'No common core is guaranteed'], ['Maximum possible tolerance', 'Ø' + L(S.t + (S.mod === 'rfs' ? 0 : S.hi - S.lo)), S.mod === 'rfs' ? 'No bonus tolerance' : S.mod === 'mmc' ? 'At least material condition' : 'At maximum material condition'], ['Features that pass', (r.f.length - r.bad.length) + ' of ' + r.f.length, ''], ['Coordinate tolerance of the same error', '±' + L(S.t / 2 / Math.SQRT2), 'Square that fits inside the zone, without bonus']]);
+            H.bar('Position error ' + L(w.e), !w.size ? 'Size outside its limits' : r.ok ? 'Available ' + L(w.tot) : 'Fails, ' + L(w.tot) + ' available');
+        },
+        figs: function (S, r, H, w) {
+            var W2 = Math.min(w, 420), X = function (v) { return C.fromSI('len', v); }, a = r.b.mmc, b = r.b.lmc, T = Math.abs(b - a), f = function (d) { return S.t + (S.mod === 'rfs' ? 0 : S.mod === 'mmc' ? Math.abs(d - a) : Math.abs(d - b)); };
+            $('figA').innerHTML = D.target({ W: W2, t: S.t, pts: r.f, sel: r.sel }) + U.legend([['th-lon', 'Measured axis', 1]].concat(r.ok ? [] : [['th-lout', 'Outside the tolerance', 1]], [ ['th-szone', 'Specified zone Ø' + L(S.t), 1]], r.w.bonus > 0 ? [['th-ltotal', 'With bonus Ø' + L(r.w.tot)]] : []));
+            $('figB').innerHTML = D.pattern({ W: W2, pts: r.f, hole: r.o.hole, frame: 'Ø' + L(S.t) + { mmc: ' Ⓜ', lmc: ' Ⓛ', rfs: '' }[S.mod] }) + U.legend([['th-lhole' + (r.o.hole ? '' : ' th-lpin'), r.o.hole ? 'Hole that passes' : 'Shaft that passes', 1]].concat(r.ok ? [] : [['th-lbad', 'Fails', 1]], [['th-laxis', 'True position']]));
+            $('figC').innerHTML = U.chart({ W: Math.min(H.two() ? 2 * w + 24 : w, 700), H: 230, series: [{ pts: [[X(S.lo), X(f(S.lo))], [X(S.hi), X(f(S.hi))]], cls: 'pl-lim' }], name: 'Position error against the tolerance available', unit: C.unit('len'), xName: 'Actual size (' + C.unit('len') + ')', xmin: X(S.lo), xmax: X(S.hi), dots: r.f.filter(function (p) { return p.size; }).map(function (p) { return [X(p.d), X(p.e), 'Feature ' + p.n + ', ' + L(p.e), p.ok ? 'pl-dot rb-dot-ok' : 'pl-dot', 4]; }) }) + U.legend([['fr-ln-max', 'Tolerance available']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

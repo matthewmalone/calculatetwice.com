@@ -137,7 +137,7 @@
     function film(f, t1, t2, p) { return H.fluid(f, (t1 + t2) / 2, p); }
     /* the configurations: kind 'in' inside a passage, 'out' forced flow outside, 'free' free convection */
     H.CONV = [
-        ['pipe', 'in', 'Inside a round pipe'], ['rect', 'in', 'Inside a rectangular duct'], ['annulus', 'in', 'Inside an annulus, on its inner or outer wall'], ['duct', 'in', 'Inside any duct, by its flow area and wetted perimeter'],
+        ['pipe', 'in', 'Inside a round pipe'], ['rect', 'in', 'Inside a rectangular duct'], ['annulus', 'in', 'Inside an annulus, on its inside or outside wall'], ['duct', 'in', 'Inside any duct, by its flow area and wetted perimeter'],
         ['cyl', 'out', 'Across a round tube or cylinder'], ['square', 'out', 'Across a square bar, face on'], ['hexagon', 'out', 'Across a hexagonal bar, face on'], ['sphere', 'out', 'Past a sphere'],
         ['plate', 'out', 'Along a flat plate'], ['bank', 'out', 'Across a bank of tubes'],
         ['vplate', 'free', 'Free convection, upright plate'], ['vcyl', 'free', 'Free convection, upright cylinder'], ['tilt', 'free', 'Free convection, sloping plate'],

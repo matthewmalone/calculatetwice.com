@@ -101,10 +101,9 @@
         }
         P.pline(pts, 'pl-defl');
         /* the bore and the rod, each with a leader from below, then the length between the mountings */
-        function lead(x, y, s) { if (!s) { return; } P.line(x, yn - 13, x, y + 5, 'wd-dim'); P.head(x, y, -PI / 2, 'bs-dimhead', 6); P.text(x, yn, s, 'wd-dtxt', 'middle'); }
+        function lead(x, y, s) { if (!s) { return; } P.line(x, yn - 13, x, y + 5, 'wd-dim'); P.head(x, y, -PI / 2, 'wd-dimhead', 6); P.text(x, yn, s, 'wd-dtxt', 'middle'); }
         var yn = yc + Rb + 42, xD = b.xi + (b.xe - b.xi) * (pinB && back === 0.5 ? 0.12 : 0.42), xd = xb + (xF - xb) * 0.5; lead(Math.max(xD, 40), yc + b.R, t.D); lead(xd, yc + r, t.d);
-        var yd = yn + 26, H = yd + 44; P.ext(xL, yc + Rb + 27, xL, yd + 4); P.ext(xF, end === 'free' ? yc + r + 3 : yc + rg + 13, xF, yd + 4); P.dimH(xL, xF, yd, t.L, true);
-        P.text((xL + xF) / 2, yd + 35, t.Lk, 'wd-dtxt', 'middle');
+        var yd = yn + 26, H = yd + 24; P.ext(xL, yc + Rb + 27, xL, yd + 4); P.ext(xF, end === 'free' ? yc + r + 3 : yc + rg + 13, xF, yd + 4); P.dimH(xL, xF, yd, t.L, true);
         return U.svg(W, H, P, 'The cylinder with its rod extended and the buckled shape');
     }
     window.HYDROD = { MOUNTS: MOUNTS, MATS: MATS, SMAX: SMAX, yieldAt: yieldAt, steps: steps, critical: critical, calc: calc, draw: draw };

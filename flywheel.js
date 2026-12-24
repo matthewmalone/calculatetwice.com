@@ -241,7 +241,8 @@
         var xl = (W - B * sc) / 2 - 18, ro2 = big.D / 2 * sc, ri2 = big.d / 2 * sc;
         function vdim(xx, r, t, side) {
             s += '<line x1="' + f(xx) + '" y1="' + f(cy - r) + '" x2="' + f(xx) + '" y2="' + f(cy + r) + '" class="wd-dim"/>';
-            s += '<polygon points="' + f(xx) + ',' + f(cy - r) + ' ' + f(xx - 3.5) + ',' + f(cy - r + 8) + ' ' + f(xx + 3.5) + ',' + f(cy - r + 8) + '" class="bs-dimhead"/><polygon points="' + f(xx) + ',' + f(cy + r) + ' ' + f(xx - 3.5) + ',' + f(cy + r - 8) + ' ' + f(xx + 3.5) + ',' + f(cy + r - 8) + '" class="bs-dimhead"/>';
+var T = { line: function (a, b, c, d, k) { s += '<line x1="' + f(a) + '" y1="' + f(b) + '" x2="' + f(c) + '" y2="' + f(d) + '" class="' + k + '"/>'; } };
+            window.CORE.slash(T, xx, cy - r, 0); window.CORE.slash(T, xx, cy + r, 0);
             s += '<text x="' + f(xx + side * 5) + '" y="' + f(cy - r * 0.45) + '" class="wd-dtxt cd-bg" text-anchor="' + (side < 0 ? 'end' : 'start') + '">' + esc(t) + '</text>';
         }
         vdim(xl, ro2, o.t.D, -1);

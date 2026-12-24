@@ -56,11 +56,11 @@
     function calc(o) {
         var G = o.gas === 'ideal' ? IDEAL : REAL, P1 = o.p1 + PA, P2 = o.p2 + PA, T = o.T + 273.15, Tf = o.Tf + 273.15, r = {}, res = o.res || 0;
         var OUT = { err: 'The gas temperature would be outside the range of the nitrogen data. Bring the two pressures closer together.', badge: 'Out of range' };
-        if (!(P2 > P1)) { return { err: 'The highest pressure must be above the lowest one.' }; }
+        if (!(P2 > P1)) { return { err: 'The maximum pressure must be above the minimum pressure.' }; }
         var D0 = o.p0 === null ? density(G, 0.9 * P1, T) : density(G, o.p0 + PA, Tf), P0 = G.p(D0, T); r.P0 = P0;
         r.p0w = P0 - PA; r.p0f = G.p(D0, Tf) - PA;                                /* precharge at the working and at the filling temperature, gauge */
-        if (r.p0f < -1) { return { err: 'The calculated precharge is below atmospheric pressure. Raise the lowest oil pressure.', badge: 'No precharge' }; }
-        if (!(P0 < P1)) { return { err: 'The precharge at the working temperature is ' + U.show('pbar', P0 - PA, 4) + ', as high as the lowest pressure. The accumulator would empty before it is reached. Lower the precharge.', badge: 'Precharge too high' }; }
+        if (r.p0f < -1) { return { err: 'The calculated precharge is below atmospheric pressure. Raise the minimum oil pressure.', badge: 'No precharge' }; }
+        if (!(P0 < P1)) { return { err: 'The precharge at the working temperature is ' + U.show('pbar', P0 - PA, 4) + ', as high as the minimum pressure. The accumulator would empty before it is reached. Lower the precharge.', badge: 'Precharge too high' }; }
         var a = { D: D0, T: T }, b = reach(G, a, P2, o.chg, o.nc), e = b, PE = P2;
         if (!good(G, a, P0) || !good(G, b, P2)) { return OUT; }
         /* slow discharge runs at the working temperature: gas warmed by charging cools first, shut in at its volume, and its pressure falls */
@@ -68,17 +68,17 @@
         r.PE = PE; r.cool = e !== b;
         /* the charged gas shut in at its volume comes to the working temperature: a warm gas loses pressure, a cold one gains it. The highest pressure of all states counts */
         r.Peq = G.p(b.D, T); r.PM = Math.max(P2, PE, r.Peq); r.rise = r.PM > P2 * (1 + 1e-6);
-        if (!(PE > P1)) { return { err: 'Fast charging warms the gas. When it cools again the pressure falls to ' + U.show('pbar', PE - PA, 4) + ', below the lowest pressure, and no oil is delivered. Raise the highest pressure or lower the lowest one.', badge: 'No oil delivered' }; }
+        if (!(PE > P1)) { return { err: 'Fast charging warms the gas. When it cools again the pressure falls to ' + U.show('pbar', PE - PA, 4) + ', below the minimum pressure, and no oil is delivered. Raise the maximum pressure or lower the minimum pressure.', badge: 'No oil delivered' }; }
         var c = reach(G, e, P1, o.dis, o.nd), s2 = o.dis === 'adi' ? G.s(e.D, e.T) : 0;
         if (!good(G, c, P1)) { return OUT; }
         /* pressure on the way out at a density D */
         function along(D) { return o.dis === 'iso' ? G.p(D, T) : o.dis === 'adi' ? G.p(D, tempAtS(G, D, s2)) : PE * Math.pow(D / e.D, o.nd); }
         r.x2 = D0 / b.D; r.x1 = D0 / c.D; r.share = r.x1 - r.x2;                  /* gas volumes as a share of the shell */
         /* the gas cannot take up more than the shell, less the oil that has to stay in */
-        if (r.x2 >= 1 - res) { return { err: 'The minimum retained oil volume exceeds the oil volume of the accumulator. Lower that share or raise the highest pressure.', badge: 'No oil delivered' }; }
+        if (r.x2 >= 1 - res) { return { err: 'The minimum retained oil volume exceeds the oil volume of the accumulator. Lower that share or raise the maximum pressure.', badge: 'No oil delivered' }; }
         if (r.x1 > (1 - res) * (1 + 1e-9)) {
             r.pend = along(D0 / (1 - res)) - PA;
-            return { pend: r.pend, err: 'The oil is exhausted at ' + U.show('pbar', r.pend, 4) + ', before the pressure falls to ' + U.show('pbar', o.p1, 4) + (res > 0 ? ', with the minimum retained oil volume' : '') + '. Raise the lowest pressure to that value or lower the precharge.', badge: 'Oil exhausted' };
+            return { pend: r.pend, err: 'The oil is exhausted at ' + U.show('pbar', r.pend, 4) + ', before the pressure falls to ' + U.show('pbar', o.p1, 4) + (res > 0 ? ', with the minimum retained oil volume' : '') + '. Raise the minimum pressure to that value or lower the precharge.', badge: 'Oil exhausted' };
         }
         r.V0 = o.mode === 'V' ? o.dV / r.share : o.V0; r.dV = r.V0 * r.share; r.V2 = r.V0 * r.x2; r.V1 = r.V0 * r.x1;
         r.std = o.type === 'bladder' ? pick(SIZES, r.V0, 1) : null; r.gal = o.type === 'bladder' ? pick(GAL, r.V0, 3.785411784) : null;

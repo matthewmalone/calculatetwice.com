@@ -32,14 +32,14 @@
     function slash(x, y) { return pl(x - 3, y + 3, x + 3, y - 3, 'gd-dim'); }
     function dtx(x, y, t, anchor, rot) { return '<text x="' + f(x) + '" y="' + f(y) + '" class="gd-dtxt"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (rot ? ' transform="rotate(' + rot + ' ' + f(x) + ' ' + f(y) + ')"' : '') + '>' + esc(t) + '</text>'; }
     /* horizontal: from (xa, ya) and (xb, yb) to a line at y; the figure on the far side of the line from the part */
-    function hdimP(xa, ya, xb, yb, y, t) {
+    function hdimP(xa, ya, xb, yb, y, t) { t = window.CORE.mm(t);
         var dn = y > Math.max(ya, yb), e = dn ? 4 : -4, lo = Math.min(xa, xb), hi = Math.max(xa, xb), tw = t.length * 6.2 + 8;
         var s = pl(xa, ya + (dn ? 3 : -3), xa, y + e, 'gd-ext') + pl(xb, yb + (dn ? 3 : -3), xb, y + e, 'gd-ext') + pl(lo, y, hi, y, 'gd-dim') + slash(xa, y) + slash(xb, y);
         if (hi - lo >= tw) { return s + dtx((lo + hi) / 2, y + (dn ? 16 : -6), t, 'middle'); }
         return s + pl(hi, y, hi + 12, y, 'gd-dim') + dtx(hi + 15, y + 4, t, 'start');
     }
     /* vertical: from (xa, ya) and (xb, yb) to a line at x; the figure turned, on the far side */
-    function vdimP(xa, ya, xb, yb, x, t) {
+    function vdimP(xa, ya, xb, yb, x, t) { t = window.CORE.mm(t);
         var rt = x > Math.max(xa, xb), e = rt ? 4 : -4, lo = Math.min(ya, yb), hi = Math.max(ya, yb), tw = t.length * 6.2 + 8;
         var s = pl(xa + (rt ? 3 : -3), ya, x + e, ya, 'gd-ext') + pl(xb + (rt ? 3 : -3), yb, x + e, yb, 'gd-ext') + pl(x, lo, x, hi, 'gd-dim') + slash(x, ya) + slash(x, yb);
         if (hi - lo >= tw) { var tx = x + (rt ? 13 : -6); return s + dtx(tx, (lo + hi) / 2, t, 'middle', -90); }
@@ -53,7 +53,7 @@
             + (at ? dtx(at[0], at[1], t, at[2]) : dtx(tp[0], tp[1], t, ca > 0.3 ? 'start' : ca < -0.3 ? 'end' : 'middle'));
     }
     /* an aligned dimension from pixel points a to b, moved off by `off` along the unit normal nv; its extension lines start ga and gb from the points */
-    function adimP(a, b, nv, off, t, ga, gb) {
+    function adimP(a, b, nv, off, t, ga, gb) { t = window.CORE.mm(t);
         var A = [a[0] + nv[0] * off, a[1] + nv[1] * off], B = [b[0] + nv[0] * off, b[1] + nv[1] * off], ux = B[0] - A[0], uy = B[1] - A[1], L = Math.hypot(ux, uy) || 1;
         ux /= L; uy /= L;
         var k = [(ux + nv[0]) * 2.2, (uy + nv[1]) * 2.2], s = pl(a[0] + nv[0] * ga, a[1] + nv[1] * ga, a[0] + nv[0] * (off + 4), a[1] + nv[1] * (off + 4), 'gd-ext')
@@ -189,7 +189,7 @@
         var all = []; shapes.forEach(function (q) { all = all.concat(q[0]); }); all.push([0, 0]);
         var xs = all.map(function (p) { return p[0]; }), ys = all.map(function (p) { return p[1]; });
         var x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs), y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys), pad = 0.06 * Math.max(x1 - x0, y1 - y0);
-        x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+        x0 -= pad * 3; x1 += pad; y0 -= pad; y1 += pad;
         var H = Math.round(Math.min(W * (y1 - y0) / (x1 - x0), 380)), sc = Math.min(W / (x1 - x0), H / (y1 - y0));
         var ox = (W - (x1 - x0) * sc) / 2 - x0 * sc, oy = (H + (y1 - y0) * sc) / 2 + y0 * sc;
         function X(x) { return ox + x * sc; } function Y(y) { return oy - y * sc; }
@@ -211,7 +211,7 @@
             return '<text x="' + f(cx) + '" y="' + f(y) + '" class="gd-txt" text-anchor="middle">' + t + '</text>';
         }
         var dg2 = sig - d1, de1 = 2 * bv.Re * Math.sin(d1), de2 = 2 * bv.Re * Math.sin(dg2);
-        s += lab(shapes[1][0], true, 'Pinion, de1 Ø' + num3(de1)) + lab(gear, false, 'Gear, de2 Ø' + num3(de2));
+        s += lab(shapes[1][0], true, window.CORE.mm('Pinion, de1 Ø' + num3(de1))) + lab(gear, false, window.CORE.mm('Gear, de2 Ø' + num3(de2)));
         function ang(v) { return Math.atan2(-v[1], v[0]); }
         /* the pinion's angle arc is small enough for its figure to end before the pinion's teeth */
         var tD1 = 'δ1 ' + num3(Math.round(d1 * 18000 / Math.PI) / 100) + '°';
@@ -243,7 +243,7 @@
         /* along the gear's other pitch line, on the side away from its body: the face width nearer, the outer cone distance beyond */
         var pE = refl(P(bv.Re, 0), u2), pI = refl(P(bv.Ri, 0), u2), nd = refl([-n[0], -n[1]], u2), nv = [nd[0], -nd[1]], hE = ha2(bv.Re) * sc, hI = ha2(bv.Ri) * sc;
         var PE = [X(pE[0]), Y(pE[1])], PI = [X(pI[0]), Y(pI[1])], o1 = Math.max(hE, hI) + 12;
-        s += adimP(PI, PE, nv, o1, 'b ' + num3(b), hI + 3, hE + 3) + adimP(Op, PE, nv, o1 + 20, 'Re ' + num3(bv.Re), 5, hE + 3);
+        s += adimP(PE, PI, nv, o1, 'b ' + num3(b), hE + 3, hI + 3) + adimP(Op, PE, nv, o1 + 20, 'Re ' + num3(bv.Re), 5, hE + 3);
         var cap2 = '<span><span class="sm-sw gd-sw-pin"></span> Pinion</span><span><span class="sm-sw gd-sw-gear"></span> Gear</span><span><span class="sm-ln gd-l-pitch"></span> Pitch cones from the apex O</span>';
         return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The bevel pair in section through its axes">' + s + '</svg>'
             + '<figcaption class="small text-body-secondary d-flex flex-wrap justify-content-center column-gap-3">' + cap2 + '</figcaption>';
@@ -369,7 +369,7 @@
                 return '<text x="' + f(cx) + '" y="' + f(Math.max(13, Math.min(H - 4, y))) + '" class="gd-txt" text-anchor="middle">' + esc(t) + '</text>';
             }
             var lowP = P[0].blank[0][1] < P[1].blank[0][1] ? P[0] : P[1], upQ = Q[0].blank[0][1] > Q[1].blank[0][1] ? Q[0] : Q[1];
-            s += nameAt(lowP.blank, true, 'Pinion, de1 Ø' + num3(h.de1)) + nameAt(upQ.blank, false, 'Wheel, de2 Ø' + num3(h.de2));
+            s += nameAt(lowP.blank, true, window.CORE.mm('Pinion, de1 Ø' + num3(h.de1))) + nameAt(upQ.blank, false, window.CORE.mm('Wheel, de2 Ø' + num3(h.de2)));
             cap = '<span><span class="sm-sw gd-sw-pin"></span> Pinion</span><span><span class="sm-sw gd-sw-gear"></span> Wheel</span><span><span class="sm-ln gd-l-pitch"></span> Pitch cones and their apexes</span>';
         } else {
             /* along the wheel axis: the wheel face, and the pinion with its axis the offset away from the wheel centre */
@@ -384,7 +384,7 @@
             s += line([bb[0], 0], [bb[1], 0], 'gd-axis') + line([bb[0], yp], [bb[1], yp], 'gd-axis') + line([0, bb[2]], [0, bb[3]], 'gd-axis');
             if (Math.abs(a) > 1e-9) { s += vdimP(X(-Ro), Y(0), X(-Ro), Y(yp), X(-Ro) - 18, 'a ' + num3(Math.abs(a))); }   /* the offset, out to the left */
             var q45 = [-Math.SQRT1_2 * h.de2 / 2, Math.SQRT1_2 * h.de2 / 2];
-            s += leadP([X(q45[0]), Y(q45[1])], [X(-Ro * 0.98), Y(Ro * 1.07)], 'de2 Ø' + num3(h.de2), 'start');
+            s += leadP([X(q45[0]), Y(q45[1])], [X(-Ro * 0.98), Y(Ro * 1.07)], window.CORE.mm('de2 Ø' + num3(h.de2)), 'start');
             s += '<line x1="' + f(X(0) - 6) + '" y1="' + f(Y(0)) + '" x2="' + f(X(0) + 6) + '" y2="' + f(Y(0)) + '" class="gd-cross"></line><line x1="' + f(X(0)) + '" y1="' + f(Y(0) - 6) + '" x2="' + f(X(0)) + '" y2="' + f(Y(0) + 6) + '" class="gd-cross"></line>';
             cap = '<span><span class="sm-sw gd-sw-pin"></span> Pinion</span><span><span class="sm-sw gd-sw-gear"></span> Wheel face</span><span><span class="sm-ln gd-l-pitch"></span> Outer pitch circle</span>';
         }
@@ -398,9 +398,9 @@
     function tooth(o) {
         var W = Math.max(280, o.W || 420), L = o.L || function (v) { return String(Math.round(v * 1000) / 1000); }, kind = o.kind || 'ext';
         var rack = kind === 'rack', inner = kind === 'int', r = o.d / 2, ra = o.da / 2, rf = o.df / 2, rb = o.db / 2, pt = o.pt, st = o.st;
-        var ha = Math.abs(ra - r), hf = Math.abs(r - rf), hh = ha + hf, mR = 118, top = 48;
+        var ha = Math.abs(ra - r), hf = Math.abs(r - rf), hh = ha + hf, wD = 6.3 * Math.max(window.CORE.mm('ha ' + L(ha)).length, window.CORE.mm('hf ' + L(hf)).length), mR = Math.max(106, wD + 50), top = 48;
         /* the diameters are named at the left edge: room for the longest name */
-        var labTxt = rack ? ['tip line', 'reference line', 'root line'] : ['Ø' + L(o.da) + ' tip', 'Ø' + L(o.d) + ' reference', 'Ø' + L(o.db) + ' base', 'Ø' + L(o.df) + ' root'];
+        var labTxt = rack ? ['Tip line', 'Reference line', 'Root line'] : ['Ø' + L(o.da) + ' tip', 'Ø' + L(o.d) + ' reference', 'Ø' + L(o.db) + ' base', 'Ø' + L(o.df) + ' root'].map(window.CORE.mm);
         var mL = Math.max(116, 20 + 6.6 * Math.max.apply(null, labTxt.map(function (t) { return t.length; })));
         var sc = Math.min((W - mL - mR) / (2.6 * pt), 190 / (hh * 1.9)), Hh, s = '';
         /* gear coordinates: x across, y up from the reference line (circle or rack line) at the middle tooth */
@@ -451,27 +451,25 @@
         labs.forEach(function (q) { var y = Math.max(q[0], last + 13); last = y; s += '<line x1="' + f(X(x0) - 2) + '" y1="' + f(q[0]) + '" x2="' + f(X(x0) - 8) + '" y2="' + f(y - 4) + '" class="gd-ext"></line><text x="' + f(X(x0) - 10) + '" y="' + f(y) + '" class="gd-dtxt" text-anchor="end">' + esc(q[1]) + '</text>'; });
         /* the depths at the right: addendum, dedendum and the whole depth, read at the right edge of the view */
         var xr = X(x1), yTe = Y(rack ? yT : (inner ? lvl(ra) : lvl(ra))), yRe = Y(rack ? 0 : lvl(r)), yFe = Y(rack ? yR : lvl(rf));
-        function vd(x, ya, yb, t2, below) { return '<line x1="' + f(xr) + '" y1="' + f(ya) + '" x2="' + f(x + 4) + '" y2="' + f(ya) + '" class="gd-ext"></line><line x1="' + f(xr) + '" y1="' + f(yb) + '" x2="' + f(x + 4) + '" y2="' + f(yb) + '" class="gd-ext"></line><line x1="' + f(x) + '" y1="' + f(ya) + '" x2="' + f(x) + '" y2="' + f(yb) + '" class="gd-dim"></line>' + [ya, yb].map(function (y) { return '<line x1="' + f(x - 3) + '" y1="' + f(y + 3) + '" x2="' + f(x + 3) + '" y2="' + f(y - 3) + '" class="gd-dim"></line>'; }).join('') + (Math.abs(yb - ya) >= 15 ? '<text x="' + f(x + 5) + '" y="' + f((ya + yb) / 2 + 4) + '" class="gd-dtxt">' + esc(t2) + '</text>'
+        function vd(x, ya, yb, t2, below, turned) { t2 = window.CORE.mm(t2); return '<line x1="' + f(xr) + '" y1="' + f(ya) + '" x2="' + f(x + 4) + '" y2="' + f(ya) + '" class="gd-ext"></line><line x1="' + f(xr) + '" y1="' + f(yb) + '" x2="' + f(x + 4) + '" y2="' + f(yb) + '" class="gd-ext"></line><line x1="' + f(x) + '" y1="' + f(ya) + '" x2="' + f(x) + '" y2="' + f(yb) + '" class="gd-dim"></line>' + [ya, yb].map(function (y) { return '<line x1="' + f(x - 3) + '" y1="' + f(y + 3) + '" x2="' + f(x + 3) + '" y2="' + f(y - 3) + '" class="gd-dim"></line>'; }).join('') + (turned ? '<text transform="translate(' + f(x + 14) + ' ' + f((ya + yb) / 2) + ') rotate(-90)" text-anchor="middle" class="gd-dtxt">' + esc(t2) + '</text>' : Math.abs(yb - ya) >= 15 ? '<text x="' + f(x + 5) + '" y="' + f((ya + yb) / 2 + 4) + '" class="gd-dtxt">' + esc(t2) + '</text>'
             : '<text x="' + f(x + 5) + '" y="' + f(below ? Math.max(ya, yb) + 13 : Math.min(ya, yb) - 5) + '" class="gd-dtxt">' + esc(t2) + '</text>'); }   /* too short to hold its figure: above it, or below for the lower one */
-        s += vd(xr + 10, yTe, yRe, 'ha ' + L(ha), inner) + vd(xr + 10, yRe, yFe, 'hf ' + L(hf), !inner) + vd(xr + 62, yTe, yFe, 'h ' + L(hh));
+        s += vd(xr + 10, yTe, yRe, 'ha ' + L(ha), inner) + vd(xr + 10, yRe, yFe, 'hf ' + L(hf), !inner) + vd(xr + Math.max(78, wD + 22), yTe, yFe, 'h ' + L(hh), false, true);
         /* across the top: the tooth thickness on the reference circle, then the pitch between tooth centres */
         function at(x2, R) { return rack ? 0 : arcY(R, x2); }
-        var xs0 = -st / 2, xs1 = st / 2, ySt = inner ? Y(Math.min(yT, yR)) + 18 : Y(yMax) - 8, yPt = inner ? ySt + 18 : ySt - 19;
+        var xs0 = -st / 2, xs1 = st / 2, ySt = inner ? Y(Math.min(yT, yR)) + 18 : Y(yMax) - 8, yPt = inner ? ySt + 18 : ySt - 22;
         var t0 = Y(at(xs0, r)), t1 = Y(at(xs1, r));
-        function hd(xa, xb, ya, yb, y, t2) { return '<line x1="' + f(xa) + '" y1="' + f(ya) + '" x2="' + f(xa) + '" y2="' + f(y + (y < ya ? -4 : 4)) + '" class="gd-ext"></line><line x1="' + f(xb) + '" y1="' + f(yb) + '" x2="' + f(xb) + '" y2="' + f(y + (y < yb ? -4 : 4)) + '" class="gd-ext"></line><line x1="' + f(xa) + '" y1="' + f(y) + '" x2="' + f(xb) + '" y2="' + f(y) + '" class="gd-dim"></line>' + [xa, xb].map(function (x) { return '<line x1="' + f(x - 3) + '" y1="' + f(y + 3) + '" x2="' + f(x + 3) + '" y2="' + f(y - 3) + '" class="gd-dim"></line>'; }).join('') + dtext(xa, xb, y, y + (y < ya ? -6 : 16), t2); }
-        /* the figure over its dimension line, or, when the line is too short to hold it, beside it on the left with the line run out to it */
+        function hd(xa, xb, ya, yb, y, t2) { t2 = window.CORE.mm(t2); return '<line x1="' + f(xa) + '" y1="' + f(ya) + '" x2="' + f(xa) + '" y2="' + f(y + (y < ya ? -4 : 4)) + '" class="gd-ext"></line><line x1="' + f(xb) + '" y1="' + f(yb) + '" x2="' + f(xb) + '" y2="' + f(y + (y < yb ? -4 : 4)) + '" class="gd-ext"></line><line x1="' + f(xa) + '" y1="' + f(y) + '" x2="' + f(xb) + '" y2="' + f(y) + '" class="gd-dim"></line>' + [xa, xb].map(function (x) { return '<line x1="' + f(x - 3) + '" y1="' + f(y + 3) + '" x2="' + f(x + 3) + '" y2="' + f(y - 3) + '" class="gd-dim"></line>'; }).join('') + dtext(xa, xb, y, y + (y < ya ? -6 : 16), t2); }
+        /* the figure over the middle of its dimension line, on a ground of its own */
         function dtext(xa, xb, y, yt, t2) {
-            var tw = t2.length * 6.4 + 6, lo = Math.min(xa, xb);
-            if (Math.abs(xb - xa) >= tw) { return '<text x="' + f((xa + xb) / 2) + '" y="' + f(yt) + '" class="gd-dtxt" text-anchor="middle">' + esc(t2) + '</text>'; }
-            return '<line x1="' + f(lo - 12) + '" y1="' + f(y) + '" x2="' + f(lo) + '" y2="' + f(y) + '" class="gd-dim"></line><text x="' + f(lo - 15) + '" y="' + f(y + 4) + '" class="gd-dtxt" text-anchor="end">' + esc(t2) + '</text>';
+            return '<text x="' + f((xa + xb) / 2) + '" y="' + f(yt) + '" class="gd-dtxt cd-bg" text-anchor="middle">' + esc(t2) + '</text>';
         }
         if (inner) {
-            s += hd(X(xs0), X(xs1), t0, t1, ySt + 14, 'space ' + L(pt - st)) ;
+            s += hd(X(xs0), X(xs1), t0, t1, ySt + 14, 'Space ' + L(pt - st)) ;
             s += hd(X(xs0), X(xs0 + pt), t0, Y(at(xs0 + pt, r)), yPt + 30, 'p ' + L(pt));   /* flank to flank, on the same extension line as the space */
-            Hh += 44;
+            Hh += 56;
         } else {
-            s += hd(X(xs0), X(xs1), t0, t1, ySt, 's ' + L(st));
             s += hd(X(xs0), X(xs0 + pt), t0, Y(at(xs0 + pt, r)), yPt, 'p ' + L(pt));   /* flank to flank, on the same extension line as s */
+            s += hd(X(xs0), X(xs1), t0, t1, ySt, 's ' + L(st));
         }
         var title = (o.name || '') + (o.note ? ', ' + o.note : '');
         return '<svg viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc('Teeth of the ' + (o.name || 'gear') + ', enlarged, with their sizes') + '">' + s + '</svg>'

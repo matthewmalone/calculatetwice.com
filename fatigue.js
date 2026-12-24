@@ -39,7 +39,8 @@
     function slope(a, b) { return Math.log(b[0] / a[0]) / Math.log(a[1] / b[1]); }
     function curve(o) {
         if (o.ty === 'ec3') { var D = o.cat / o.gam * Math.pow(0.4, 1 / 3), L = D * Math.pow(0.05, 0.2); return { pts: [[2e6, o.cat / o.gam], [5e6, D]].concat(o.vary ? [[1e8, L]] : []), after: 0, limit: o.vary ? L : D, k: 3, range: true, D: D, L: L }; }
-        if (o.ty === 'bas') { var p = [[1e3, o.sf * Math.pow(2e3, o.b)], [1e6, o.sf * Math.pow(2e6, o.b)]]; if (o.Se) { var n = Math.pow(o.Se / o.sf, 1 / o.b) / 2; return { pts: [[Math.min(1e3, n / 10), o.sf * Math.pow(2 * Math.min(1e3, n / 10), o.b)], [n, o.Se]], after: o.vary === 'h' ? 'h' : o.vary === 'e' ? null : 0, limit: o.vary ? 0 : o.Se, k: -1 / o.b, knee: n }; } return { pts: p, after: null, limit: 0, k: -1 / o.b }; }
+        if (o.ty === 'bas') { var p = [[1e3, o.sf * Math.pow(2e3, o.b)], [1e6, o.sf * Math.pow(2e6, o.b)]]; if (o.Se) { var l = Math.min(290, Math.log10(o.Se / o.sf) / o.b - Math.log10(2)), n = Math.pow(10, l), n0 = Math.min(1e3, n / 10);          /* the knee, from the logarithm: a very low limit may lie past any number */
+            return { pts: [[n0, o.sf * Math.pow(2 * n0, o.b)], [n, l < 290 ? o.Se : o.sf * Math.pow(10, o.b * (l + Math.log10(2)))]], after: o.vary === 'h' ? 'h' : o.vary === 'e' ? null : 0, limit: o.vary ? 0 : o.Se, k: -1 / o.b, knee: n, Sk: o.Se }; } return { pts: p, after: null, limit: 0, k: -1 / o.b }; }
         /* two points, the second one at the knee */
         var k = slope(o.p1, o.p2); return { pts: [o.p1, o.p2], after: o.vary === 'h' ? 'h' : o.vary === 'e' || o.open ? null : 0, limit: o.vary || o.open ? 0 : o.p2[1], k: k, knee: o.p2[0] };
     }
@@ -48,13 +49,13 @@
     function past(N0, q, k) { var l = Math.log10(N0) + k * Math.log10(q); return l > 300 ? 1e300 : N0 * Math.pow(q, k); }
     function life(c, S) {
         var p = c.pts, n = p.length, i, k; if (!(S > 0) || S <= c.limit * (1 + 1e-12)) { return Infinity; } for (i = 1; i < n; i++) { k = slope(p[i - 1], p[i]); if (S >= p[i][1]) { return past(p[i][0], p[i][1] / S, k); } }
-        k = slope(p[n - 2], p[n - 1]); if (c.after === 0) { return Infinity; } if (c.after === 'h') { k = 2 * k - 1; } return past(p[n - 1][0], p[n - 1][1] / S, k);
+        k = slope(p[n - 2], p[n - 1]); if (c.after === 'h') { k = 2 * k - 1; } return past(p[n - 1][0], p[n - 1][1] / S, k);
     }
     /* the same in the logarithm of the life, with no ceiling, and the way back */
     function lifeLog(c, S) {
         var p = c.pts, n = p.length, i, k; if (!(S > 0) || S <= c.limit * (1 + 1e-12)) { return Infinity; }
         for (i = 1; i < n; i++) { k = slope(p[i - 1], p[i]); if (S >= p[i][1]) { return Math.log10(p[i][0]) + k * Math.log10(p[i][1] / S); } }
-        k = slope(p[n - 2], p[n - 1]); if (c.after === 0) { return Infinity; } return Math.log10(p[n - 1][0]) + (c.after === 'h' ? 2 * k - 1 : k) * Math.log10(p[n - 1][1] / S);
+        k = slope(p[n - 2], p[n - 1]); return Math.log10(p[n - 1][0]) + (c.after === 'h' ? 2 * k - 1 : k) * Math.log10(p[n - 1][1] / S);
     }
     function strengthLog(c, L) { var p = c.pts, q = p[p.length - 1], k; if (L <= Math.log10(q[0])) { return strength(c, Math.pow(10, L)); } if (c.after === 0) { return q[1]; } k = slope(p[p.length - 2], q); return q[1] * Math.pow(10, (Math.log10(q[0]) - L) / (c.after === 'h' ? 2 * k - 1 : k)); }
     /* the amplitude for a life of N cycles */
