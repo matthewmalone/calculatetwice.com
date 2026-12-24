@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhesive Joint Strength Calculator: Lap Shear and Peel</title>
+    <meta name="description" content="Calculate adhesive bond strength of single lap, double lap, butt and sleeve joints: shear, tensile and peel stress, allowable load and bonded area.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/adhesive-joint-strength.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Adhesive Joint Strength Calculator: Lap Shear and Peel">
+    <meta property="og:description" content="Calculate adhesive bond strength of single lap, double lap, butt and sleeve joints: shear, tensile and peel stress, allowable load and bonded area.">
+    <meta property="og:url" content="https://www.calculatetwice.com/adhesive-joint-strength.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Adhesive Joint Strength Calculator: Lap Shear and Peel">
+    <meta name="twitter:description" content="Calculate adhesive bond strength of single lap, double lap, butt and sleeve joints: shear, tensile and peel stress, allowable load and bonded area.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/adhesive-joint-strength.html#app", "name": "Adhesive Joint Strength Calculator", "alternateName": "Adhesive Joint Strength", "url": "https://www.calculatetwice.com/adhesive-joint-strength.html", "description": "Calculate adhesive bond strength of single lap, double lap, butt and sleeve joints: shear, tensile and peel stress, allowable load and bonded area.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Welded and Adhesive Joints", "keywords": ["adhesive joint calculator", "lap shear strength", "bonded joint design", "peel stress", "glue bond area", "overlap length"], "about": [{"@type": "Thing", "name": "Adhesive Joint Strength"}, {"@type": "Thing", "name": "Welded and Adhesive Joints"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/adhesive-joint-strength.html#webpage", "url": "https://www.calculatetwice.com/adhesive-joint-strength.html", "name": "Adhesive Joint Strength Calculator: Lap Shear and Peel", "description": "Calculate adhesive bond strength of single lap, double lap, butt and sleeve joints: shear, tensile and peel stress, allowable load and bonded area.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/adhesive-joint-strength.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/adhesive-joint-strength.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/adhesive-joint-strength.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Springs, Fasteners and Joints", "item": "https://www.calculatetwice.com/#sec-springs-fasteners-and-joints"}, {"@type": "ListItem", "position": 3, "name": "Welded and Adhesive Joints", "item": "https://www.calculatetwice.com/#grp-welded-and-adhesive-joints"}, {"@type": "ListItem", "position": 4, "name": "Adhesive Joint Strength", "item": "https://www.calculatetwice.com/adhesive-joint-strength.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#adhesive-joint-strength">Adhesive Joint Strength</a>
+        <a href="#joint">Joint</a>
+        <a href="#load">Load</a>
+        <a href="#parts">Parts</a>
+        <a href="#adhesive">Adhesive</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="adhesive-joint-strength">
+        <h1 class="mb-3">Adhesive Joint Strength</h1>
+        <p>Calculate the stresses and preliminary strength of adhesive joints: single lap, double lap, butt and shaft in sleeve. The page gives the mean and maximum shear stress, the tensile and peel stress, the allowable load and the bonded area that the joint needs.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Adhesive Joint Strength</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#joint" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Joint</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_ty">
+            <label for="in_ty">Type of joint</label>
+            <select class="form-select" id="in_ty" data-k="ty"><option value="single">Single lap</option><option value="double">Double lap</option><option value="butt">Butt</option><option value="round">Shaft or tube in a sleeve</option></select>
+        </div>
+        <div class="calc-row" id="r_b">
+            <label for="in_b">Width of the joint, b</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_b" data-k="b" data-kind="len" data-min="0.5" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Overlap, L<span class="calc-hint"><span id="LHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="0.2" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_h">
+            <label for="in_h">Depth of the joint section, h<span class="calc-hint">In the plane of the bending moment</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_h" data-k="h" data-kind="len" data-min="0.2" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Diameter of the shaft, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="len" data-min="0.5" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_do2">
+            <label for="in_do2">Outside diameter of the sleeve<span class="calc-hint">More than the bore, d + 2 η</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_do2" data-k="do2" data-kind="len" data-min="0.6" data-max="20000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_di">
+            <label for="in_di">Bore of the shaft<span class="calc-hint">Zero for a solid shaft</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_di" data-k="di" data-kind="len" data-min="0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Tensile load, F<span class="calc-hint"><span id="FHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="kn" data-min="0" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_M">
+            <label for="in_M">Bending moment, M</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_M" data-k="M" data-kind="moment" data-min="0" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment"></span></div>
+        </div>
+        <div class="calc-row" id="r_Tq">
+            <label for="in_Tq">Torque, T</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Tq" data-k="Tq" data-kind="moment" data-min="0" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment"></span></div>
+        </div>
+    </section>
+
+    <section id="parts">
+        <h2 class="border-top pt-4 mt-5">Parts</h2>
+        <div class="calc-row" id="r_m1">
+            <label for="in_m1">Material of part 1</label>
+            <select class="form-select" id="in_m1" data-k="m1"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_E1">
+            <label for="in_E1">Elastic modulus of part 1</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_E1" data-k="E1" data-kind="gpa" data-min="10" data-max="1000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa"></span></div>
+        </div>
+        <div class="calc-row" id="r_t1">
+            <label for="in_t1">Thickness of part 1, t<sub>1</sub><span class="calc-hint"><span id="t1Hint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t1" data-k="t1" data-kind="len" data-min="0.05" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_m2">
+            <label for="in_m2">Material of part 2</label>
+            <select class="form-select" id="in_m2" data-k="m2"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_E2">
+            <label for="in_E2">Elastic modulus of part 2</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_E2" data-k="E2" data-kind="gpa" data-min="10" data-max="1000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa"></span></div>
+        </div>
+        <div class="calc-row" id="r_t2">
+            <label for="in_t2">Thickness of part 2, t<sub>2</sub><span class="calc-hint"><span id="t2Hint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t2" data-k="t2" data-kind="len" data-min="0.05" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="adhesive">
+        <h2 class="border-top pt-4 mt-5">Adhesive</h2>
+        <div class="calc-row" id="r_ad">
+            <label for="in_ad">Adhesive<span class="calc-hint">Typical values at room temperature. Use the data sheet of the adhesive for a design</span></label>
+            <select class="form-select" id="in_ad" data-k="ad"></select>
+        </div>
+        <div class="calc-row" id="r_eta">
+            <label for="in_eta">Thickness of the adhesive layer, η<span class="calc-hint">0.1 mm to 0.3 mm is typical</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eta" data-k="eta" data-kind="len" data-min="0.01" data-max="10" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_crit">
+            <label for="in_crit">Strength applies to<span class="calc-hint">A lap shear test divides the load by the bonded area</span></label>
+            <select class="form-select" id="in_crit" data-k="crit"><option value="mean">The mean stress, from a lap shear test</option><option value="peak">The maximum stress, of the adhesive itself</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_ta">
+            <label for="in_ta">Shear strength</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ta" data-k="ta" data-kind="stress" data-min="0.01" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_sa">
+            <label for="in_sa">Tensile strength<span class="calc-hint">Also used for the peel stress</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sa" data-k="sa" data-kind="stress" data-min="0.01" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_Ga">
+            <label for="in_Ga">Shear and elastic modulus of the adhesive</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_Ga" data-k="Ga" data-kind="stress" data-min="0.1" data-max="100000.0" step="any" inputmode="decimal" aria-label="Shear modulus"><span class="input-group-text" data-unit="stress"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Ea" data-k="Ea" data-kind="stress" data-min="0.1" data-max="100000.0" step="any" inputmode="decimal" aria-label="Elastic modulus"><span class="input-group-text" data-unit="stress"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_sf">
+            <label for="in_sf">Safety factor<span class="calc-hint">Include ageing, temperature and fatigue. 3 or more is typical for a static load</span></label>
+            <input type="number" class="form-control" id="in_sf" data-k="sf" data-min="1" data-max="20" data-d="2" step="any" inputmode="decimal">
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The adhesive carries the load from one part to the other as shear. The mean shear stress is the load divided by the bonded area.</li>
+            <li>The parts stretch along the overlap, so the ends of the adhesive carry more shear than the middle. A stiffer or thicker part and a softer adhesive even out the stress.</li>
+            <li>A longer overlap therefore helps only up to a point. Beyond it the middle of the adhesive carries almost nothing and the peak at the ends stays the same.</li>
+            <li>The load on a single lap joint is off centre and bends the parts. This pulls the ends of the adhesive open and adds peel stress. A double lap bends far less.</li>
+            <li>Adhesives are weak in peel. Taper the ends of the parts, make them thicker there, or leave a fillet of adhesive to lower the peel stress.</li>
+            <li>A ductile adhesive yields at the ends before it fails and uses most of the overlap. Its joints agree best with the mean stress. For a brittle adhesive use the maximum stress.</li>
+            <li>The results are for a preliminary design. The surface treatment decides the strength of the bond, so confirm the joint by a test.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Shear along the overlap: O. Volkersen, for parts of different stiffness. Bending and shear of a single lap: M. Goland and E. Reissner.</li>
+            <li>Peel stress: beam on an elastic layer, as used by L. J. Hart-Smith for double lap joints.</li>
+            <li>Adhesive properties: typical published test results of a rigid epoxy, a ductile epoxy and a structural polyurethane.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Mean Stress</h3>
+<dl class="eq-list">
+<dt>Mean shear stress</dt><dd><span class="eq"><var>τ</var><sub>m</sub> = <span class="eq-fr"><span><var>F</var></span><span><var>n</var> <var>b</var> <var>L</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>m</sub></span></th><td>Mean shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of bonded faces, 2 for a double lap</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var>, <var>L</var></span></th><td>Width and overlap</td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean shear stress of a round joint</dt><dd><span class="eq"><var>τ</var><sub>m</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>F</var></span><span>π <var>d</var> <var>L</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup> + <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>2 <var>T</var></span><span>π <var>d</var><sup>2</sup> <var>L</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>m</sub></span></th><td>Mean shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var>, <var>L</var></span></th><td>Diameter of the shaft and overlap</td><td>mm</td></tr></tbody></table></dd>
+<dt>Tensile stress of a butt joint</dt><dd><span class="eq"><var>σ</var> = <span class="eq-fr"><span><var>F</var></span><span><var>b</var> <var>h</var></span></span> + <span class="eq-fr"><span>6 <var>M</var></span><span><var>b</var> <var>h</var><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Maximum tensile stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Bending moment</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var>, <var>h</var></span></th><td>Width and depth of the section</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Stress Along the Overlap</h3>
+<dl class="eq-list">
+<dt>Shear lag</dt><dd><span class="eq"><var>ω</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>G</var><sub>a</sub></span><span><var>η</var></span></span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>1</span><span><var>E</var><sub>1</sub> <var>t</var><sub>1</sub></span></span> + <span class="eq-fr"><span>1</span><span><var>E</var><sub>2</sub> <var>t</var><sub>2</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span><span class="eq-note">For a round joint E t is replaced by E A ÷ (π d). The sleeve has the bore d + 2 η, and the bonded area is taken on the shaft</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Decay of the shear stress from the end</td><td>1/mm</td></tr><tr><th scope="row"><span class="eq"><var>G</var><sub>a</sub></span></th><td>Shear modulus of the adhesive</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Thickness of the adhesive</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>1</sub>, <var>E</var><sub>2</sub></span></th><td>Elastic modulus of the parts</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>1</sub>, <var>t</var><sub>2</sub></span></th><td>Thickness of the parts, half of the middle part of a double lap</td><td>mm</td></tr></tbody></table></dd>
+<dt>Maximum shear stress</dt><dd><span class="eq"><var>τ</var><sub>max</sub> = <var>τ</var><sub>m</sub> <var>ω</var> <var>L</var> <span class="eq-fr"><span><var>r</var> cosh <var>ω</var><var>L</var> + 1 − <var>r</var></span><span>sinh <var>ω</var><var>L</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>max</sub></span></th><td>Shear stress at the end of the overlap</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>m</sub></span></th><td>Mean shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>ω</var> <var>L</var></span></th><td>Decay times overlap</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Larger share of 1 ÷ (E t) of the two parts</td><td>–</td></tr></tbody></table></dd>
+<dt>Bending of a single lap</dt><dd><span class="eq"><var>k</var> = <span class="eq-fr"><span>1</span><span>1 + 2 √2 tanh <var>u</var></span></span>, <var>u</var> = <span class="eq-fr"><span><var>L</var></span><span>2 <var>t</var></span></span> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>3 (1 − <var>ν</var><sup>2</sup>) <var>F</var></span><span>2 <var>E</var> <var>b</var> <var>t</var></span></span></span></span></span><span class="eq-note">The moment at the end of the overlap is k F t ÷ (2 b) for each unit of width</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Bending factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Overlap</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var>, <var>E</var></span></th><td>Thickness and elastic modulus of the more flexible part</td><td>mm, MPa</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson’s ratio of the parts, 0.3</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var>, <var>b</var></span></th><td>Load and width</td><td>N, mm</td></tr></tbody></table></dd>
+<dt>Shear of a single lap with the bending</dt><dd><span class="eq"><var>τ</var><sub>max</sub> = <span class="eq-fr"><span><var>τ</var><sub>m</sub></span><span>4</span></span> [<var>β</var> (1 + 3 <var>k</var>) coth <var>β</var> + 3 (1 − <var>k</var>)], <var>β</var> = <var>ω</var> <var>L</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>max</sub></span></th><td>Maximum shear stress. Unequal parts use the factor of the shear lag as well</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>m</sub></span></th><td>Mean shear stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Bending factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Decay of the shear stress</td><td>1/mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Overlap</td><td>mm</td></tr></tbody></table></dd>
+<dt>Peel stress of a double lap</dt><dd><span class="eq"><var>σ</var><sub>p</sub> = <var>τ</var><sub>e</sub> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3 <var>E</var><sub>a</sub> (1 − <var>ν</var><sup>2</sup>) <var>t</var><sub>2</sub></span><span><var>E</var><sub>2</sub> <var>η</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1/4</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>p</sub></span></th><td>Peel stress at the end of the outer part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>e</sub></span></th><td>Shear stress at that end</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>a</sub></span></th><td>Elastic modulus of the adhesive</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>2</sub>, <var>E</var><sub>2</sub></span></th><td>Thickness and elastic modulus of the outer part</td><td>mm, MPa</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Thickness of the adhesive</td><td>mm</td></tr></tbody></table></dd>
+<dt>Peel stress of a single lap</dt><dd><span class="eq"><var>σ</var><sub>p</sub> = <span class="eq-fr"><span><var>E</var><sub>a</sub></span><span><var>η</var></span></span> <var>y</var>, <var>y</var>⁗ + <span class="eq-fr"><span><var>E</var><sub>a</sub></span><span><var>η</var></span></span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>1</span><span><var>D</var><sub>1</sub></span></span> + <span class="eq-fr"><span>1</span><span><var>D</var><sub>2</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> <var>y</var> = 0, <var>D</var> = <span class="eq-fr"><span><var>E</var> <var>t</var><sup>3</sup></span><span>12</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>p</sub></span></th><td>Peel stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>y</var></span></th><td>Opening between the parts, with the moment and shear force at the ends of the overlap</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Bending stiffness of a part for each unit of width</td><td>N·mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Size of the Joint</h3>
+<dl class="eq-list">
+<dt>Required bonded area</dt><dd><span class="eq"><var>A</var><sub>req</sub> = <span class="eq-fr"><span><var>S</var> <var>F</var></span><span><var>τ</var><sub>a</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>req</sub></span></th><td>Bonded area for the mean stress</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>a</sub></span></th><td>Shear strength, or the tensile strength for a butt joint</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="bolt-group-load-distribution.html">Bolt Group Load Distribution</a><span class="text-body-secondary">Tension and shear of each bolt of a group.</span></li>
+            <li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups with eccentric loads.</span></li>
+            <li><a href="press-fit.html">Press Fit</a><span class="text-body-secondary">Pressure, torque and axial force of a press fit.</span></li>
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">Preload, working loads, yield, slip and fatigue of a joint.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#adhesive-joint-strength" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="adhesive.js?v=323e5bc8a6"></script>
+<script src="joint-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Adhesive Joint Strength. The method is in adhesive.js, the drawings in joint-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.JOINTDRAW, M = window.ADHESIVE, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(id) { $(id || 'in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Entered allowable stress</option>'; }
+    function P_(v, n) { return show('press', v, n || 4); }
+    function st(v, n) { return show('stress', v, n || 4); }
+    function dn(v) { var a = Math.abs(v); return C.num(C.fromSI('len', v), C.units === 'imp' ? a < 254 ? 4 : 3 : a < 1 ? 3 : a < 100 ? 2 : 1); }
+    function dl(v) { return isFinite(v) ? dn(v) + NB + C.unit('len') : '–'; }
+    function ar(v) { return C.num(C.fromSI('area', v), C.units === 'imp' ? 4 : 1) + NB + C.unit('area'); }
+    /* a share in per cent, with more figures when it would read 100 % although the limit is not met or not reached */
+    function pct(v) { var n = 3, t = sig(100 * v, n); while (t === '100' && Math.abs(v - 1) > 1e-7 && n < 8) { n++; t = sig(100 * v, n); } return t + ' %'; }
+    /* a value beside its limit: more figures when both would read the same although the check fails */
+    function vs(f, v, lim, ok) { return C.tell(f, v, lim, 4, ok); }
+    /* a thickness rounded up, so that the figure shown passes when it is entered. ok(t): the check that it has to pass */
+    function need(v, ok) { return U.least('len', v, 4, ok); }
+    /* a pressure rounded down, so that the figure shown is always on the safe side */
+    function low(v) { return v > 0 ? C.safe('press', v, 4, -1).t : '0' + NB + C.unit('press'); }
+    /* the thickness of plate reads as a fraction in inches */
+    function plt(v) { var x = v / 25.4, n = Math.round(x * 32); if (C.units !== 'imp' || Math.abs(n / 32 - x) > 1e-6) { return dl(v); } var w = Math.floor(n / 32), r = n - 32 * w, d = 32; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w || !r ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + NB + 'in'; }
+    /* the material at the design temperature, or the entered stresses */
+    function mval(S, id, T) {
+        var k = id || S.mat; if (k === 'own') { return { S: S.S, S0: S.S0, name: 'Entered material', fam: 'own' }; }
+        var q = M.at(k, T === undefined ? S.T : T); if (!q.ok) { return { err: 'The allowable stresses of ' + q.name + ' on this page end at ' + show('temp', q.top, 3) + '. Choose the entered allowable stress for a higher temperature.', badge: 'Too hot' }; } return q;
+    }
+    function tolOf(S) { return { pc: S.tol === 'pipe' ? 12.5 : S.tol === 'form' ? S.pc : 0, mm: S.tol === 'mm' ? S.mm : 0 }; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 440; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    function Y(v) { return C.fromSI('press', v); }
+    function X(v) { return C.fromSI('len', v); }
+    function kn(v, n) { return show('kn', v, n || 4); }
+    function nm(v) { return show('moment', v / 1000, 4); }
+    function opts(a) { return a.map(function (q) { return '<option value="' + q[0] + '">' + q[1] + '</option>'; }).join(''); }
+    /* parts: id, name, elastic modulus in MPa */
+    var MATS = [['st', 'Steel', 210000], ['ss', 'Stainless steel', 195000], ['al', 'Aluminium', 70000], ['ti', 'Titanium', 110000], ['cf', 'Carbon fibre laminate, quasi-isotropic', 55000], ['gf', 'Glass fibre laminate, woven', 20000]];
+    /* adhesives: id, name, elastic and shear modulus, shear strength, tensile strength, strength in a lap shear test */
+    var ADH = [['epr', 'Epoxy, rigid', 4700, 1700, 30, 40, 16], ['epd', 'Epoxy, ductile', 1800, 700, 18, 22, 15], ['pu', 'Polyurethane, structural', 490, 190, 10, 10, 10]];
+    function find(L, id) { return L.filter(function (q) { return q[0] === id; })[0]; }
+    function inp(S) {
+        var m1 = find(MATS, S.m1), m2 = find(MATS, S.m2), a = find(ADH, S.ad), o = { ty: S.ty, crit: S.crit, F: S.F, b: S.b, L: S.ty === 'butt' ? S.h : S.L, t1: S.t1, t2: S.t2, E1: m1 ? m1[2] : S.E1, E2: m2 ? m2[2] : S.E2, nu: 0.3, eta: S.eta, Ga: a ? a[3] : S.Ga, Ea: a ? a[2] : S.Ea, ta: a ? (S.crit === 'mean' ? a[6] : a[4]) : S.ta, sa: a ? a[5] : S.sa, sf: S.sf, M: S.M * 1000, d: S.d, Tq: S.ty === 'round' ? S.Tq * 1000 : 0, di: S.di, do2: S.do2 }; return o;
+    }
+    U.page({
+        key: 'ct.adhesive.v1', anchor: 'adhesive-joint-strength', name: 'Adhesive joint',
+        def: { u: 'si', ty: 'single', b: 25, L: 25, h: 40, d: 25, do2: 35, di: 0, F: 2500, M: 0, Tq: 100, m1: 'al', E1: 70000, t1: 2, m2: 'al', E2: 70000, t2: 2, ad: 'epd', eta: 0.2, crit: 'mean', ta: 20, sa: 25, Ga: 700, Ea: 1850, sf: 3 },
+        init: function () { ['in_m1', 'in_m2'].forEach(function (i) { $(i).innerHTML = opts(MATS) + '<option value="own">Entered elastic modulus</option>'; }); $('in_ad').innerHTML = opts(ADH) + '<option value="own">Entered values</option>'; },
+        rows: function (S) {
+            var t = S.ty, lap = t === 'single' || t === 'double', bu = t === 'butt', ro = t === 'round', own = S.ad === 'own'; row('b', !ro); row('L', !bu); row('h', bu); row('d', ro); row('do2', ro); row('di', ro); row('M', bu); row('Tq', ro);
+            row('m1', !bu); row('m2', !bu); row('E1', !bu && S.m1 === 'own'); row('E2', !bu && S.m2 === 'own'); row('t1', lap); row('t2', lap); row('eta', !bu); row('crit', !bu); row('ta', own && !bu); row('sa', own && (bu || S.crit === 'peak' || lap)); row('Ga', own && !bu); $('parts').hidden = bu;
+            $('LHint').textContent = t === 'double' ? 'On each side of the middle part' : ''; $('t1Hint').textContent = t === 'double' ? 'The middle part' : ''; $('t2Hint').textContent = t === 'double' ? 'Each of the two outer parts' : ''; $('FHint').textContent = ro ? 'Along the axis' : bu ? 'Square to the bonded face' : 'Along the overlap';
+            document.querySelector('label[for="in_m1"]').firstChild.nodeValue = ro ? 'Material of the shaft' : 'Material of part 1'; document.querySelector('label[for="in_m2"]').firstChild.nodeValue = ro ? 'Material of the sleeve' : 'Material of part 2';
+        },
+        calc: function (S) {
+            var o = inp(S), r; if (S.ty === 'round') { var db = S.d + 2 * S.eta; if (S.do2 <= db + 1e-9) { return { err: 'The bore of the sleeve is ' + dl(db) + ', the shaft with the adhesive on both sides. The outside diameter must be larger.', badge: 'Sleeve has no wall' }; } if (S.di >= S.d) { return { err: 'The bore must be smaller than the shaft.', badge: 'Check the diameters' }; } }
+            if (!(S.F > 0 || (S.ty === 'round' && S.Tq > 0) || (S.ty === 'butt' && S.M > 0))) { return { err: 'Enter a load.', badge: 'No load' }; }
+            if (S.F === 0 && S.ty === 'butt') { o.F = 1e-6; } r = M.calc(o); r.inp = o; r.n = S.ty === 'double' ? 2 : 1; r.fa = o.sa / o.sf; r.fv = o.ta / o.sf;
+            if (S.ty === 'butt') { r.Lr = (o.F + Math.sqrt(o.F * o.F + 24 * o.b * r.fa * o.M)) / (2 * o.b * r.fa); r.Areq = o.b * r.Lr; } else { r.Lr = r.Lmin; r.Areq = r.need * r.n; } r.A = S.ty === 'double' ? r.area : r.area; r.good = r.ok; return r;
+        },
+        out: function (S, r, H) {
+            var o = r.inp, t = S.ty, lap = t === 'single' || t === 'double', bu = t === 'butt', ro = t === 'round', nm_ = { single: 'Single lap', double: 'Double lap', butt: 'Butt joint', round: 'Shaft in a sleeve' }[t], pk = S.crit === 'peak' && !bu, a = find(ADH, S.ad), onlyT = ro && S.F === 0, onlyM = bu && S.F === 0;
+            var lowM = function (v) { return U.most('moment', v / 1000, 4); }, none = r.cap === null, cap = none ? 'Not found' : onlyT ? lowM(o.Tq * r.cap) : onlyM ? lowM(o.M * r.cap) : U.most('kn', o.F * r.cap, 4), works = function (x) { var q = Object.assign({}, o, { L: x }); return M.calc(q).ok; }, Lr = r.Lr === null ? 'None is long enough' : U.least('len', r.Lr, 4, works), Ar = U.least('area', r.Areq, 4);
+            H.place(cap + ' allowable load', nm_ + ', ' + (a ? a[1].replace(/^[A-Z]/, function (x) { return x.toLowerCase(); }) : 'entered adhesive'));
+            H.status(r.ok ? 'Passes' : 'Joint too small', r.ok ? 'success' : 'danger', 'Safety factor ' + C.fac(r.sf, 2) + ', at least ' + sig(S.sf, 3));
+            H.facts([['Allowable load', cap, ro && S.F > 0 && S.Tq > 0 ? 'With ' + nm(o.Tq * r.cap) + ' torque at the same time' : bu && S.F > 0 && S.M > 0 ? 'With ' + nm(o.M * r.cap) + ' at the same time' : none ? 'No load was found that just keeps the safety factor' : 'With the safety factor', r.ok], bu ? ['Tensile stress', st(r.p), S.M > 0 ? 'Load ' + st(r.st) + ', bending ' + st(r.sb) : 'Even over the section'] : ['Mean shear stress', vs(st, r.mean, r.fv, r.ut * S.sf <= 1 + 1e-9), 'Allowable ' + st(r.fv)], bu ? ['Safety factor', C.fac(r.sf, 2), 'At least ' + sig(S.sf, 3), r.ok] : ['Maximum shear stress', st(r.max), sig(r.max / r.mean, 3) + ' × the mean'], ['Bonded area', ar(r.A), 'Required ' + Ar + (pk ? ' for the mean stress' : '')]].concat(lap ? [['Maximum peel stress', st(r.p), 'At the ends of the overlap']] : []));
+            H.note((lap && !pk && r.p > r.inp.sa / o.sf ? 'The peel stress at the ends is above the allowable tensile stress of the adhesive. A strength from a lap shear test covers this only for joints like the test specimen. Taper the ends or use thicker parts to lower it. ' : '') + (S.ad === 'epr' && !pk && !bu && o.L > 15 ? 'The mean strength of a rigid adhesive falls with the overlap. At 50 mm it is less than half of the value at 12.5 mm. Use the maximum stress for a long overlap. ' : '') + (pk && r.Lr === null ? 'A longer overlap does not lower the maximum stress enough. Use a thicker or softer adhesive layer, thicker parts, or a double lap. ' : '') + (t === 'single' && Math.abs(o.t1 * o.E1 / (o.t2 * o.E2) - 1) > 0.2 ? 'The parts differ in stiffness. The bending of the joint then follows from the more flexible part, which is approximate. ' : ''));
+            var rows = bu ? [['Tensile stress', vs(st, r.p, r.fa, r.ok), 'Up to ' + st(r.fa), r.ok ? 1 : -1]] : pk ? [['Maximum shear stress', vs(st, r.max, r.fv, r.ut * S.sf <= 1 + 1e-9), 'Up to ' + st(r.fv), r.ut * S.sf <= 1 + 1e-9 ? 1 : -1]].concat(lap ? [['Maximum peel stress', st(r.p), 'Up to ' + st(r.fa), r.up * S.sf <= 1 + 1e-9 ? 1 : -1]] : []) : [['Mean shear stress', vs(st, r.mean, r.fv, r.ut * S.sf <= 1 + 1e-9), 'Up to ' + st(r.fv), r.ut * S.sf <= 1 + 1e-9 ? 1 : -1]].concat(lap ? [['Maximum peel stress', st(r.p), 'Compared with ' + st(r.fa), r.p <= r.fa ? 1 : 0]] : []); H.checks(rows);
+            H.table([['Required bonded area', Ar, bu ? '' : 'For the mean stress'], [bu ? 'Required depth of the section' : 'Required overlap', Lr, pk ? 'For the maximum stresses' : bu ? 'With the same width' : 'For the mean stress']].concat(bu ? [] : [['Length that carries the load, 5 ÷ ω', dl(5 / r.w), 'A longer overlap lowers the maximum stress very little'], ['Shear strength of the adhesive', st(o.ta), S.crit === 'mean' ? 'From a lap shear test' : 'Of the adhesive itself']]).concat(t === 'butt' || lap ? [['Tensile strength of the adhesive', st(o.sa), '']] : []).concat(bu ? [] : [['Elastic and shear modulus of the adhesive', st(o.Ea) + ', ' + st(o.Ga), '']]).concat(t === 'single' ? [['Bending factor k', sig(r.g.k, 3), '1 without bending of the joint under load'], ['Stress in part ' + r.thin + ' at the end of the overlap', st(r.sb), 'Tension and bending. Compare it with the yield strength']] : t === 'double' ? [['Stress in the middle part and in each outer part', st(o.F / o.b / o.t1) + ', ' + st(o.F / 2 / o.b / o.t2), 'Tension']] : []));
+            H.bar(cap, 'Allowable load');
+        },
+        figs: function (S, r, H, w) {
+            var o = r.inp, t = S.ty, bu = t === 'butt', ro = t === 'round', lap = !bu && !ro, i, a = [], b = [], n = 120, full = H.two() ? Math.min(2 * w + 24, 640) : w, two = H.two() && !bu, wc = two ? w : Math.min(full, 720); $('figB').classList.toggle('bm-span', !two); $('figC').classList.toggle('bm-span', !two); $('figC').hidden = bu;
+            $('figA').innerHTML = D.glue({ W: full, ty: t, L: o.L, t1: o.t1, t2: o.t2, d: o.d, do2: o.do2, t: { L: dl(o.L), t1: dl(o.t1), t2: dl(o.t2), F: S.F > 0 ? kn(S.F) : '', F2: kn(S.F / 2), M: S.M > 0 ? nm(o.M) : '', T: S.Tq > 0 && ro ? nm(o.Tq) : '', do2: 'Ø' + dl(o.do2) } }) + U.legend([['ax-driven', 'Adhesive', 1], ['wd-sw-part', ro ? 'Shaft' : 'Part 1', 1], ['vs-lhub', ro ? 'Sleeve' : 'Part 2', 1], ['wd-ln-load', 'Load']]);
+            if (bu) { $('figB').innerHTML = U.chart({ W: wc, H: 240, series: [{ pts: [[0, Y_(r.fa)], [X(o.L), Y_(r.fa)]], cls: 'pl-lim' }, { pts: [[0, Y_(r.st - r.sb)], [X(o.L), Y_(r.st + r.sb)]], cls: 'tp-s1' }], name: 'Tensile stress', unit: C.unit('stress'), xName: 'Position in the section (' + C.unit('len') + ')', xmin: 0, xmax: X(o.L), ymin: Math.min(0, Y_(r.st - r.sb)) }) + U.legend([['tp-k1', 'Tensile stress'], ['fr-ln-max', 'Allowable']]); $('figC').innerHTML = ''; return; }
+            for (i = 0; i <= n; i++) { var x = o.L * i / n; a.push([X(x), Y_(r.at(x))]); if (t === 'single') { b.push([X(x), Y_(r.pe.at(x))]); } }
+            var lo = b.length ? Math.min.apply(null, b.map(function (q) { return q[1]; })) : 0;
+            $('figB').innerHTML = U.chart({ W: wc, H: 260, series: [{ pts: [[0, Y_(r.mean)], [X(o.L), Y_(r.mean)]], cls: 'pl-curve2' }, { pts: a, cls: 'tp-s1' }].concat(b.length ? [{ pts: b, cls: 'tp-s2' }] : []), name: 'Stress in the adhesive', unit: C.unit('stress'), xName: 'Position along the overlap (' + C.unit('len') + ')', xmin: 0, xmax: X(o.L), ymin: Math.min(0, lo) }) + U.legend([['tp-k1', 'Shear']].concat(b.length ? [['tp-k2', 'Peel']] : [], [['pl-ln-free', 'Mean shear']]));
+            var top = Math.max(2 * o.L, 6 / r.w, r.Lr && r.Lr < 6 * o.L ? 1.2 * r.Lr : 0), c = [], K = function (v) { return onlyT ? C.fromSI('moment', v / 1000) : C.fromSI('kn', v); }, onlyT = S.F === 0, ref = onlyT ? o.Tq : o.F; for (i = 1; i <= 40; i++) { var q = {}, l = top * i / 40; Object.keys(o).forEach(function (k) { q[k] = o[k]; }); q.L = l; c.push([X(l), K(ref * M.calc(q).cap)]); }
+            $('figC').innerHTML = U.chart({ W: wc, H: 260, series: [{ pts: [[0, K(ref)], [X(top), K(ref)]], cls: 'pl-req' }, { pts: [[0, 0]].concat(c), cls: 'tp-s1' }], name: 'Allowable load', unit: C.unit(onlyT ? 'moment' : 'kn'), xName: 'Overlap (' + C.unit('len') + ')', xmin: 0, xmax: X(top), dots: [[X(o.L), K(ref * r.cap), onlyT ? nm(ref * r.cap) : kn(ref * r.cap), r.ok ? 'pl-dot rb-dot-ok' : 'pl-dot', 5]] }) + U.legend([['tp-k1', 'Allowable load'], ['fr-ln-req', 'Load on the joint']]);
+        }
+    });
+    function Y_(v) { return C.fromSI('stress', v); }
+})();
+});
+</script>
+</body>
+</html>

@@ -38,6 +38,8 @@
         if (Math.abs(m - 2.5) < 1e-6 && step < 10) { d += 1; }
         return C.num(v, Math.min(d, 8));
     }
+    /* the class of a level line from its label: a maximum, a required minimum or a reference */
+    function limit(t) { t = String(t || ''); return /minimum|needed|required|hlim|÷ 0\.8|×|^(Fm1|nm1|Load|F ÷ A)$|Locks|Vapour|Vacuum/i.test(t) ? 'pl-req' : /allow|maximum|yield|capacity/i.test(t) ? 'pl-lim' : 'pl-req'; }
     /* o: W, H, series [{pts [[x, v]], cls, tip}], name, unit, xName, xmin, xmax, zeroLine, hline {v, label}, dots [[x, v, tip, cls, r, attr]], vmin0 (keep 0 in range),
        xint (whole-number ticks on x), xlog and ylog (logarithmic scales; values of nought or less are left out) */
     function chart(o) {
@@ -83,7 +85,7 @@
         ticks.forEach(function (v) { P.line(L, Y(v), R, Y(v), v === 0 && o.zeroLine !== false ? 'pl-zero' : 'pl-grid'); P.text(L - 5, Y(v) + 4, ylab(v), 'pl-ctxt', 'end'); });
         var xe = -1e9; xn.forEach(function (v) { var t = xlab(v), h = t.length * 3.1; P.line(X(v), B, X(v), B + 4, 'pl-grid'); if (xlog && X(v) - h < xe + 5) { return; } xe = X(v) + h; P.text(X(v), B + 15, t, 'pl-ctxt', 'middle'); });      /* on a logarithmic scale a figure that would touch the one before it is left out */
         P.line(L, T, L, B, 'pl-axis'); P.line(L, B, R, B, 'pl-axis');
-        if (o.hline && isFinite(o.hline.v) && o.hline.v >= y0 && o.hline.v <= y1) { P.line(L, Y(o.hline.v), R, Y(o.hline.v), 'pl-req'); var hy = Y(o.hline.v), wide = String((o.name || '') + ' (' + (o.unit || '') + ')').length * 6.6 + String(o.hline.label || '').length * 6.2 + 12 > R - L; P.text(R - 2, hy < Y(y1) + 10 && wide ? hy + 13 : hy - 4, o.hline.label, 'pl-ctxt', 'end'); }      /* below its line where the title of the chart leaves no room above it */
+        if (o.hline && isFinite(o.hline.v) && o.hline.v >= y0 && o.hline.v <= y1) { P.line(L, Y(o.hline.v), R, Y(o.hline.v), limit(o.hline.label)); var hy = Y(o.hline.v), wide = String((o.name || '') + ' (' + (o.unit || '') + ')').length * 6.6 + String(o.hline.label || '').length * 6.2 + 12 > R - L; P.text(R - 2, hy < Y(y1) + 10 && wide ? hy + 13 : hy - 4, o.hline.label, 'pl-ctxt', 'end'); }      /* below its line where the title of the chart leaves no room above it */
         o.series.forEach(function (s) {
             var up = true, n = 0, path = '';
             s.pts.forEach(function (p) {

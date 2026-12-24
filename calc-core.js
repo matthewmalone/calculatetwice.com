@@ -3,6 +3,22 @@
 (function () {
     'use strict';
     var C = window.CORE = {};
+    /* the length of a text at 12 px by the kind of its letters, on the wide side */
+    C.tl = function (s) { var w = 0, i, c; for (i = 0; i < s.length; i++) { c = s.charAt(i); w += /[ØODGQHNUM]/.test(c) ? 9.3 : /[A-VX-Z]/.test(c) ? 8 : /[0-9]/.test(c) ? 7.3 : /[ .,'ijlt()]/.test(c) ? 3.9 : /[mwW]/.test(c) ? 11.5 : /[+±×−–]/.test(c) ? 8 : 6.6; } return w; };
+    /* the figure of a length on a drawing with its unit: after the number, before a tolerance class, and left as it is when it has a unit or no number.
+       L: a string, or { t, up, lo } for a size with its deviations */
+    C.mm = function (L) {
+        if (!L) { return L; }
+        if (typeof L === 'object') { return L.t ? Object.assign({}, L, { t: C.mm(L.t) }) : L; }
+        var t = String(L).replace(/(^|[^\d.,])(\d{4,})(?!\d)/g, function (q, a, b) { return a + b.replace(/\B(?=(\d{3})+$)/g, ','); }), u = '\u00a0' + C.unit('len'), m;
+        if (t.charAt(0) === '\u2060') { return t; }                                                                             /* a figure kept without its unit, where the drawing has no room for it */
+        if (!/\d/.test(t) || /°|%|\d[\s\u00a0]*(mm|cm|m|in|ft|µm|µin|N|kN|kg|lb|lbf)\b/.test(t)) { return t; }
+        m = /^(.*\d)( [A-Za-z]{1,3}\d{1,2}(?:\/[A-Za-z]{1,3}\d{1,2})?)$/.exec(t); if (m) { return m[1] + u + m[2]; }       /* 30 h7, 4 H7/m6 */
+        m = /^(.*\d)(\)?)$/.exec(t); if (m) { return m[1] + u + m[2]; }                                                       /* d 12, ±0.1, (Lf 52) */
+        m = /^(.*?\d[\d.,]*)( [^\d]*)$/.exec(t); return m ? m[1] + u + m[2] : t;                                              /* 0.36 max, 57.86 over the plates */
+    };
+    /* the end of a dimension line: a slash, leaning the same way on level and upright lines. P: the pen, g: the direction of the line there */
+    C.slash = function (P, x, y, g) { var d = 3, a = Math.abs(Math.sin(2 * g)) < 1e-6 ? -Math.PI / 4 : g - Math.PI / 4, u = d * Math.SQRT2 * Math.cos(a), v = d * Math.SQRT2 * Math.sin(a); P.line(x - u, y - v, x + u, y + v, 'wd-dim'); };
     function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     C.$ = $; C.esc = esc;
@@ -11,7 +27,7 @@
     function num(x, d) {                                           /* to d decimals at most: trailing zeros are dropped, so 4.750 shows as 4.75 and 26.000 as 26 */
         if (x === null || x === undefined || !isFinite(x)) { return '–'; }
         var s = x.toLocaleString('en-AU', { minimumFractionDigits: 0, maximumFractionDigits: d });
-        return s === '-0' ? '0' : s;
+        return s === '-0' ? '0' : s.replace('-', '−');             /* a true minus sign */
     }
     C.num = num;
     /* a safety factor to d decimals. One just below a round value keeps a further digit, so 1.997 does not read as 2 */
@@ -110,6 +126,16 @@
         pbar:   { si: ['bar', 1e-5, 2],  imp: ['psi', 1.4503774e-4, 1] },
         lpm:    { si: ['L/min', 60000, 2], imp: ['gal/min', 15850.323, 3] },
         disp:   { si: ['cm³/rev', 1e6, 2], imp: ['in³/rev', 61023.744, 3] },
+        /* welding and sheet metal: heat input in kJ/mm, travel speed in mm/min, press forces in N and N/mm */
+        hin:    { si: ['kJ/mm', 1, 3],   imp: ['kJ/in', 25.4, 1] },
+        mmin:   { si: ['mm/min', 1, 0],  imp: ['in/min', 1 / 25.4, 2] },
+        /* machining: cutting speed in m/min, feeds in mm, removal rate in cm³/min */
+        vc:     { si: ['m/min', 1, 1],   imp: ['ft/min', 3.2808399, 0] },
+        frev:   { si: ['mm/rev', 1, 3],  imp: ['in/rev', 1 / 25.4, 4] },
+        ftooth: { si: ['mm/tooth', 1, 4], imp: ['in/tooth', 1 / 25.4, 5] },
+        mrr:    { si: ['cm³/min', 1, 2], imp: ['in³/min', 1 / 16.387064, 3] },
+        press2: { si: ['kN', 0.001, 1],  imp: ['tonf', 1 / 8896.4432, 1] },
+        press1: { si: ['kN/m', 1, 0],    imp: ['tonf/ft', 304.8 / 8896.4432, 2] },
         kn:     { si: ['kN', 0.001, 3],  imp: ['lbf', 0.2248089, 1] },
         cm2:    { si: ['cm²', 1e4, 2],   imp: ['in²', 1550.0031, 3] },
         vms:    { si: ['m/s', 1, 3],     imp: ['in/s', 39.370079, 2] },
@@ -155,10 +181,43 @@
         return v / KINDS[kind][sys()][1];
     };
     C.dec = function (kind) { return KINDS[kind][sys()][2]; };
+    /* The detail beside the status badge, e.g. 'Passes' and beside it 'Clear of resonance' */
+    C.aside = function (t) {
+        var s = $('status'), n = $('statusNote');
+        if (!n && t && s) { n = document.createElement('span'); n.id = 'statusNote'; n.className = 'text-body-secondary'; s.insertAdjacentElement('afterend', n); }
+        if (n) { n.textContent = t || ''; n.hidden = !t; }
+    };
     /* A value in the reader's units: show('len', 170.42) gives "170.4 mm" or "6.710 in" */
     C.show = function (kind, v, d, bare) {
         var x = C.fromSI(kind, v), dd = d === undefined || d === null ? C.dec(kind) : d;
-        return num(x, dd) + (bare ? '' : (kind === 'temp' ? '' : ' ') + C.unit(kind));
+        return num(x, dd) + (bare ? '' : ' ' + C.unit(kind));
+    };
+
+    /* A limit rounded to n figures towards the safe side, up for a minimum (side 1) and down for a maximum (side -1), as a number in the reader's units and back in SI:
+       ok, when given, is the check that the rounded value has to pass. It moves on by one step until it does */
+    C.safe = function (kind, v, n, side, ok) {
+        var x = kind ? C.fromSI(kind, v) : v; if (!isFinite(x) || x === 0) { return { x: x, si: v, d: 0, t: x === 0 ? '0' + (kind ? '\u00a0' + C.unit(kind) : '') : '–' }; }
+        var d = Math.max(0, Math.min(9, n - 1 - Math.floor(Math.log10(Math.abs(x))))), p = Math.pow(10, d), f = side > 0 ? Math.ceil : Math.floor, i = f(x * p * (1 - side * 1e-12)), k, si;
+        for (k = 0; k < 50; k++, i += side) { si = kind ? C.toSI(kind, i / p) : i / p; if (!ok || ok(si)) { break; } }
+        return { x: i / p, si: si, d: d, t: num(i / p, d) + (kind ? '\u00a0' + C.unit(kind) : '') };
+    };
+    /* the value v as text f(v, n), with more figures while it fails its limit but reads the same as the limit */
+    C.tell = function (f, v, lim, n, ok) { var m = n; while (!ok && m < 9 && v !== lim && f(v, m) === f(lim, m)) { m++; } return f(v, m); };
+    /* The largest value of f between a and b: n steps, closer and closer steps on both sides of the critical points crit, then each peak refined. [x, f(x)] */
+    C.peak = function (f, a, b, n, crit) {
+        var h = (b - a) / n, xs = [], ys, i, j, best = [a, -Infinity], G = (Math.sqrt(5) - 1) / 2, top = [];
+        function g(x) { var y = f(x); return typeof y === 'number' && y === y ? y : -Infinity; }
+        for (i = 0; i <= n; i++) { xs.push(a + h * i); }
+        (crit || []).forEach(function (c) { if (c >= a && c <= b) { xs.push(c); } for (var k = 0; k < 40; k++) { var e = h * Math.pow(2, -k); if (c - e >= a && c - e <= b) { xs.push(c - e); } if (c + e >= a && c + e <= b) { xs.push(c + e); } } });
+        xs.sort(function (p, q) { return p - q; }); ys = xs.map(g);
+        for (i = 0; i < xs.length; i++) { if (ys[i] > best[1]) { best = [xs[i], ys[i]]; } if (isFinite(ys[i]) && (!i || ys[i] >= ys[i - 1]) && (i === xs.length - 1 || ys[i] >= ys[i + 1])) { top.push(i); } }
+        if (best[1] === Infinity) { return best; }
+        top.sort(function (p, q) { return ys[q] - ys[p]; }).slice(0, 12).forEach(function (m) {
+            var lo = xs[Math.max(0, m - 1)], hi = xs[Math.min(xs.length - 1, m + 1)], p = hi - G * (hi - lo), q = lo + G * (hi - lo), fp = g(p), fq = g(q);
+            for (j = 0; j < 70; j++) { if (fp >= fq) { hi = q; q = p; fq = fp; p = hi - G * (hi - lo); fp = g(p); } else { lo = p; p = q; fp = fq; q = lo + G * (hi - lo); fq = g(q); } }
+            [[p, fp], [q, fq]].forEach(function (z) { if (z[1] > best[1]) { best = z; } });
+        });
+        return best;
     };
 
     /* ── A box left blank takes an automatic value: its placeholder shows it, "Auto 0.97", in the reader's units ── */

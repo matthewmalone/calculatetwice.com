@@ -65,7 +65,7 @@
     function sprocketMass(Dout, Dshaft, W, t, rho) {
         var d1 = Dshaft + 2 * t, d2 = Dout - 2 * t, vol = Dout * Dout / 4 * PI * W;
         if (d1 < d2) { vol -= (d2 * d2 - d1 * d1) / 4 * PI * (W - t); }
-        if (Dshaft < 0.5 * Dout) { vol -= Dshaft * Dshaft / 4 * PI * W; }
+        vol -= Math.pow(Math.min(Dshaft, Dout), 2) / 4 * PI * W;           /* the bore for the shaft. One that does not fit is a failed check */
         return vol * rho;
     }
 
@@ -236,7 +236,8 @@
             { id: 'power', label: 'Design power', ok: R.Pd <= R.Prated, value: R.Pd, limit: R.Prated, kind: 'max' },
             { id: 'static', label: 'Static safety factor against breaking', ok: R.SB >= R.SBmin, value: R.SB, limit: R.SBmin, kind: 'min' },
             { id: 'dynamic', label: 'Dynamic safety factor against breaking', ok: R.SD >= R.SDmin, value: R.SD, limit: R.SDmin, kind: 'min' },
-            { id: 'joint', label: 'Pressure in the joints', ok: R.SP >= 1, value: R.pj, limit: R.pAllow, kind: 'max' }
+            { id: 'joint', label: 'Pressure in the joints', ok: R.SP >= 1, value: R.pj, limit: R.pAllow, kind: 'max' },
+            { id: 'bore', label: 'Estimated shaft inside the sprocket', ok: R.shaft1 < R.s1.Df && R.shaft2 < R.s2.Df, value: R.shaft1 / R.s1.Df >= R.shaft2 / R.s2.Df ? R.shaft1 : R.shaft2, limit: R.shaft1 / R.s1.Df >= R.shaft2 / R.s2.Df ? R.s1.Df : R.s2.Df, kind: 'max' }
         ];
         R.fails = R.checks.filter(function (c) { return !c.ok; });
         R.ok = !R.fails.length;

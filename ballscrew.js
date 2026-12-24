@@ -441,17 +441,17 @@
     Pen.prototype.poly = function (pts, cls, open) { this.s += '<' + (open ? 'polyline' : 'polygon') + ' points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" class="' + cls + '"/>'; };
     Pen.prototype.path = function (d, cls) { this.s += '<path d="' + d + '" class="' + cls + '"/>'; };
     Pen.prototype.text = function (x, y, t, cls, anchor) { this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>'; };
-    Pen.prototype.arrowHead = function (x, y, ang, cls, size) {
+    Pen.prototype.arrowHead = function (x, y, ang, cls, size) { if (cls === 'bs-dimhead') { window.CORE.slash(this, x, y, ang); return; }
         var s = size || 7, a1 = ang + 2.7, a2 = ang - 2.7;
         this.poly([[x, y], [x + s * Math.cos(a1), y + s * Math.sin(a1)], [x + s * Math.cos(a2), y + s * Math.sin(a2)]], cls);
     };
     /* a horizontal dimension with arrows at both ends and the text above */
-    Pen.prototype.hdim = function (x1, x2, y, t, below) {
+    Pen.prototype.hdim = function (x1, x2, y, t, below) { t = window.CORE.mm(t);
         this.line(x1, y, x2, y, 'wd-dim');
         this.arrowHead(x1, y, Math.PI, 'bs-dimhead', 6); this.arrowHead(x2, y, 0, 'bs-dimhead', 6);
         this.text((x1 + x2) / 2, below ? y + 16 : y - 6, t, 'wd-dtxt cd-bg', 'middle');
     };
-    Pen.prototype.vdim = function (x, y1, y2, t, side) {
+    Pen.prototype.vdim = function (x, y1, y2, t, side) { t = window.CORE.mm(t);
         this.line(x, y1, x, y2, 'wd-dim');
         this.arrowHead(x, y1, -Math.PI / 2, 'bs-dimhead', 6); this.arrowHead(x, y2, Math.PI / 2, 'bs-dimhead', 6);
         this.text(side === 'l' ? x - 5 : x + 5, (y1 + y2) / 2 + 4, t, 'wd-dtxt cd-bg', side === 'l' ? 'end' : 'start');

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cam Design Calculator: Follower Motion, Profile and DXF</title>
+    <meta name="description" content="Design a plate cam with a roller, flat face or oscillating follower: lift, velocity, acceleration, jerk, pressure angle, curvature and DXF profile.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/cam-and-follower-design.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Cam Design Calculator: Follower Motion, Profile and DXF">
+    <meta property="og:description" content="Design a plate cam with a roller, flat face or oscillating follower: lift, velocity, acceleration, jerk, pressure angle, curvature and DXF profile.">
+    <meta property="og:url" content="https://www.calculatetwice.com/cam-and-follower-design.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cam Design Calculator: Follower Motion, Profile and DXF">
+    <meta name="twitter:description" content="Design a plate cam with a roller, flat face or oscillating follower: lift, velocity, acceleration, jerk, pressure angle, curvature and DXF profile.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/cam-and-follower-design.html#app", "name": "Cam Design Calculator", "alternateName": "Cam and Follower Design", "url": "https://www.calculatetwice.com/cam-and-follower-design.html", "description": "Design a plate cam with a roller, flat face or oscillating follower: lift, velocity, acceleration, jerk, pressure angle, curvature and DXF profile.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Mechanisms", "keywords": ["cam and follower calculator", "cam profile generator", "cam DXF", "cycloidal motion", "pressure angle", "base circle", "polynomial 3-4-5"], "about": [{"@type": "Thing", "name": "Cam and Follower Design"}, {"@type": "Thing", "name": "Mechanisms"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Motion laws, pressure angle and radius of curvature: R. L. Norton, Design of Machinery.", "Cam profile coordinates: H. A. Rothbart, Cam Design Handbook."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/cam-and-follower-design.html#webpage", "url": "https://www.calculatetwice.com/cam-and-follower-design.html", "name": "Cam Design Calculator: Follower Motion, Profile and DXF", "description": "Design a plate cam with a roller, flat face or oscillating follower: lift, velocity, acceleration, jerk, pressure angle, curvature and DXF profile.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/cam-and-follower-design.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/cam-and-follower-design.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/cam-and-follower-design.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Drives and Gears", "item": "https://www.calculatetwice.com/#sec-drives-and-gears"}, {"@type": "ListItem", "position": 3, "name": "Mechanisms", "item": "https://www.calculatetwice.com/#grp-mechanisms"}, {"@type": "ListItem", "position": 4, "name": "Cam and Follower Design", "item": "https://www.calculatetwice.com/cam-and-follower-design.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#cam-and-follower-design">Cam and Follower Design</a>
+        <a href="#follower">Cam and Follower</a>
+        <a href="#profile">Motion of the Follower</a>
+        <a href="#limits">Speed and Limits</a>
+        <a href="#download">Download</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#table">Motion Table</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="cam-and-follower-design">
+        <h1 class="mb-3">Cam and Follower Design</h1>
+        <p>Design a plate cam for a translating or oscillating follower. Enter the rise, dwell and return with their motion laws to get the lift, velocity, acceleration, jerk, pressure angle, radius of curvature and the required base circle, and download the cam profile as DXF or points.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Cam and Follower Design</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#follower" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <div class="bm-span"><div class="text-center mt-2 d-print-none"><button type="button" class="btn btn-sm btn-outline-primary" id="btnPlay">Show the motion</button><div class="small text-body-secondary mt-1">Click a graph to move the cam to that position.</div></div></div>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+                <figure class="mb-0" id="figD"></figure>
+                <figure class="mb-0" id="figE"></figure>
+                <figure class="mb-0" id="figF"></figure>
+                <figure class="mb-0" id="figG"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="follower">
+        <h2 class="border-top pt-4 mt-5">Cam and Follower</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_type">
+            <label for="in_type">Follower</label>
+            <select class="form-select" id="in_type" data-k="type"><option value="roller">Translating, with a roller</option><option value="flat">Translating, with a flat face</option><option value="arm">Oscillating, with a roller</option></select>
+        </div>
+        <div class="calc-row" id="r_Db">
+            <label for="in_Db">Base circle diameter<span class="calc-hint">Smallest circle of the cam surface about its centre</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Db" data-k="Db" data-kind="len" data-min="0.1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Dr">
+            <label for="in_Dr">Roller diameter</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Dr" data-k="Dr" data-kind="len" data-min="0.01" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_e">
+            <label for="in_e">Offset of the follower, e<span class="calc-hint">Distance of the follower axis to the right of the cam centre</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_e" data-k="e" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_c">
+            <label for="in_c">Centre distance, c<span class="calc-hint">From the cam centre to the pivot of the arm</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c" data-k="c" data-kind="len" data-min="0.1" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_La">
+            <label for="in_La">Length of the arm, L<span class="calc-hint">From the pivot to the roller centre</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_La" data-k="La" data-kind="len" data-min="0.1" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_dir">
+            <label for="in_dir">Cam turns<span class="calc-hint">Seen as drawn</span></label>
+            <select class="form-select" id="in_dir" data-k="dir" data-num><option value="1">Anticlockwise</option><option value="-1">Clockwise</option></select>
+        </div>
+    </section>
+
+    <section id="profile">
+        <h2 class="border-top pt-4 mt-5">Motion of the Follower</h2>
+        <p class="small text-body-secondary mb-2">Each segment runs from the lift before it to the lift at its end. A dwell holds the lift before it. The angles add up to 360°.</p>
+        <div id="boxT">
+        <div class="calc-row">
+            <label for="nM">Segments</label>
+            <select class="form-select" id="nM"></select>
+        </div>
+        <div id="mRows" class="hy-list"></div>
+        </div>
+        <div id="boxA">
+        <div class="calc-row">
+            <label for="nMa">Segments</label>
+            <select class="form-select" id="nMa"></select>
+        </div>
+        <div id="maRows" class="hy-list"></div>
+        </div>
+    </section>
+
+    <section id="limits">
+        <h2 class="border-top pt-4 mt-5">Speed and Limits</h2>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Cam speed, n</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_n" data-k="n" data-min="0" data-max="1e5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="r_pam">
+            <label for="in_pam">Maximum allowable pressure angle<span class="calc-hint">30° is typical for a translating follower, 45° for an oscillating one</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pam" data-k="pam" data-min="1" data-max="80" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_rmin">
+            <label for="in_rmin">Minimum allowable radius of the cam surface<span class="calc-hint">Limits the contact stress on convex parts</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_rmin" data-k="rmin" data-kind="len" data-min="0" data-max="1e4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Cam angle to show, θ<span class="calc-hint">From the start of the first segment</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_th" data-k="th" data-min="0" data-max="360" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+    </section>
+
+    <section id="download">
+        <h2 class="border-top pt-4 mt-5">Download</h2>
+        <div class="calc-row">
+            <label for="in_st">Step of the points<span class="calc-hint">Cam angle between two points of the profile</span></label>
+            <select class="form-select" id="in_st" data-k="st" data-num><option value="0.1">0.1°</option><option value="0.25">0.25°</option><option value="0.5">0.5°</option><option value="1">1°</option><option value="2">2°</option></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Cam profile<span class="calc-hint" id="dlHint"></span></span>
+            <div class="calc-btns">
+                <button type="button" class="btn btn-outline-primary" id="btnDxf">DXF drawing</button>
+                <button type="button" class="btn btn-outline-primary" id="btnCsv">Points, CSV</button>
+            </div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="table">
+        <h2 class="border-top pt-4 mt-5">Motion Table</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The follower motion is joined from segments. Each law describes the lift between its two ends. The page turns this motion into the path of the roller centre around the cam, the pitch curve, and moves it inwards by the roller radius to get the cam surface.</li>
+            <li>Cycloidal and polynomial motion start and end without a step in the acceleration. Harmonic motion has a step where it meets a dwell. Linear motion has a step in the velocity, which gives a theoretically infinite acceleration and a shock.</li>
+            <li>The pressure angle is the angle between the common normal at the contact and the direction in which the follower moves. A high angle pushes the follower sideways and can jam it in its guide. A larger base circle reduces it. An offset lowers it on the rise and raises it on the return, or the reverse.</li>
+            <li>Where the convex pitch curve has a smaller radius than the roller, the cutter removes part of the profile and the follower cannot make its motion. This is undercutting. A larger base circle or a smaller roller prevents it.</li>
+            <li>A flat face has no pressure angle, but it needs a convex cam everywhere. The contact point moves across the face, so the face needs the width given. The required base circle keeps both the pressure angle and the radius of the surface within the limits entered.</li>
+            <li>The page covers the geometry and motion only. Check the contact stress, the spring force that holds the follower on the cam and the torque separately.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Motion laws, pressure angle and radius of curvature: R. L. Norton, Design of Machinery.</li>
+            <li>Base circle and pressure angle of translating and oscillating followers: E. Söylemez, Mechanisms, Middle East Technical University.</li>
+            <li>Cam profile coordinates: H. A. Rothbart, Cam Design Handbook.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first. For an oscillating follower the lift is an angle in radians.</p>
+<h3 class="h6 mt-4">Motion Laws</h3>
+<dl class="eq-list">
+<dt>Linear</dt><dd><span class="eq"><var>s</var> = <var>h</var> <var>z</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Lift from the start of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Lift of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Share of the segment, 0 to 1, <var>z</var> = <var>θ</var> ÷ <var>β</var></td><td>–</td></tr></tbody></table></dd>
+<dt>Harmonic</dt><dd><span class="eq"><var>s</var> = <span class="eq-fr"><span><var>h</var></span><span>2</span></span> (1 − cos π<var>z</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Lift from the start of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Lift of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Share of the segment, 0 to 1, <var>z</var> = <var>θ</var> ÷ <var>β</var></td><td>–</td></tr></tbody></table></dd>
+<dt>Cycloidal</dt><dd><span class="eq"><var>s</var> = <var>h</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>z</var> − <span class="eq-fr"><span>sin 2π<var>z</var></span><span>2π</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Lift from the start of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Lift of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Share of the segment, 0 to 1, <var>z</var> = <var>θ</var> ÷ <var>β</var></td><td>–</td></tr></tbody></table></dd>
+<dt>Polynomial 3-4-5</dt><dd><span class="eq"><var>s</var> = <var>h</var> (10<var>z</var><sup>3</sup> − 15<var>z</var><sup>4</sup> + 6<var>z</var><sup>5</sup>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Lift from the start of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Lift of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Share of the segment, 0 to 1, <var>z</var> = <var>θ</var> ÷ <var>β</var></td><td>–</td></tr></tbody></table></dd>
+<dt>Polynomial 4-5-6-7</dt><dd><span class="eq"><var>s</var> = <var>h</var> (35<var>z</var><sup>4</sup> − 84<var>z</var><sup>5</sup> + 70<var>z</var><sup>6</sup> − 20<var>z</var><sup>7</sup>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Lift from the start of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Lift of the segment</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Share of the segment, 0 to 1, <var>z</var> = <var>θ</var> ÷ <var>β</var></td><td>–</td></tr></tbody></table></dd>
+<dt>Velocity, acceleration and jerk</dt><dd><span class="eq"><var>v</var> = <var>s</var>′ <var>ω</var>, <var>a</var> = <var>s</var>″ <var>ω</var><sup>2</sup>, <var>j</var> = <var>s</var>‴ <var>ω</var><sup>3</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity of the follower</td><td>mm/s</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Acceleration</td><td>mm/s²</td></tr><tr><th scope="row"><span class="eq"><var>j</var></span></th><td>Jerk</td><td>mm/s³</td></tr><tr><th scope="row"><span class="eq"><var>s</var>′</span></th><td>First derivative of the lift by the cam angle</td><td>mm/rad</td></tr><tr><th scope="row"><span class="eq"><var>s</var>″</span></th><td>Second derivative of the lift by the cam angle</td><td>mm/rad²</td></tr><tr><th scope="row"><span class="eq"><var>s</var>‴</span></th><td>Third derivative of the lift by the cam angle</td><td>mm/rad³</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular velocity of the cam</td><td>rad/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Translating Follower</h3>
+<dl class="eq-list">
+<dt>Pressure angle</dt><dd><span class="eq">tan <var>α</var> = <span class="eq-fr"><span><var>s</var>′ − <var>e</var></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>R</var><sub>b</sub> + <var>R</var><sub>r</sub>)<sup>2</sup> − <var>e</var><sup>2</sup></span></span> + <var>s</var></span></span></span><span class="eq-note">With the sign of e reversed for a cam that rotates clockwise</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Pressure angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>s</var>′</span></th><td>First derivative of the lift by the cam angle</td><td>mm/rad</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Offset of the follower, for a cam that turns anticlockwise</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>b</sub></span></th><td>Radius of the base circle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>r</sub></span></th><td>Radius of the roller</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Lift from the base circle</td><td>mm</td></tr></tbody></table></dd>
+<dt>Radius of a flat faced cam</dt><dd><span class="eq"><var>ρ</var> = <var>R</var><sub>b</sub> + <var>s</var> + <var>s</var>″</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Radius of curvature of the cam surface</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>b</sub></span></th><td>Radius of the base circle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Lift from the base circle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var>″</span></th><td>Second derivative of the lift by the cam angle</td><td>mm/rad²</td></tr></tbody></table></dd>
+<dt>Width of the flat face</dt><dd><span class="eq"><var>b</var> = <var>s</var>′<sub>max</sub> − <var>s</var>′<sub>min</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Width covered by the contact point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var>′</span></th><td>First derivative of the lift by the cam angle</td><td>mm/rad</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Oscillating Follower</h3>
+<dl class="eq-list">
+<dt>Angle of the arm at the base circle</dt><dd><span class="eq">cos <var>ψ</var><sub>0</sub> = <span class="eq-fr"><span><var>L</var><sup>2</sup> + <var>c</var><sup>2</sup> − (<var>R</var><sub>b</sub> + <var>R</var><sub>r</sub>)<sup>2</sup></span><span>2 <var>L</var> <var>c</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ψ</var><sub>0</sub></span></th><td>Angle between the arm and the line to the cam centre</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the arm</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>b</sub></span></th><td>Radius of the base circle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>r</sub></span></th><td>Radius of the roller</td><td>mm</td></tr></tbody></table></dd>
+<dt>Point on the line of centres where the bodies roll</dt><dd><span class="eq"><var>x</var> = <span class="eq-fr"><span><var>c</var> <var>ψ</var>′</span><span>1 + <var>ψ</var>′</span></span></span><span class="eq-note">The common normal passes through this point. The pressure angle is the angle between it and the path of the roller centre</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the cam centre towards the pivot</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Centre distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var>′</span></th><td>Turn of the arm for a turn of the cam</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Cam Profile</h3>
+<dl class="eq-list">
+<dt>Pitch curve</dt><dd><span class="eq"><b>C</b> = <b>R</b>(−<var>θ</var>) <b>u</b></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><b>C</b></span></th><td>Roller centre in the turning cam</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><b>R</b>(−<var>θ</var>)</span></th><td>Turn by the cam angle against the rotation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><b>u</b></span></th><td>Roller centre seen from the frame, from the lift</td><td>mm</td></tr></tbody></table></dd>
+<dt>Radius of the pitch curve</dt><dd><span class="eq"><var>ρ</var><sub>p</sub> = <span class="eq-fr"><span>|<b>C</b>′|<sup>3</sup></span><span>|<b>C</b>′ × <b>C</b>″|</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var><sub>p</sub></span></th><td>Radius of curvature of the pitch curve</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><b>C</b>′, <b>C</b>″</span></th><td>First and second derivative of the pitch curve by the cam angle</td><td>mm/rad, mm/rad²</td></tr></tbody></table></dd>
+<dt>Cam surface</dt><dd><span class="eq"><b>P</b> = <b>C</b> + <var>R</var><sub>r</sub> <b>n</b>, <var>ρ</var> = <var>ρ</var><sub>p</sub> − <var>R</var><sub>r</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><b>P</b></span></th><td>Point of the cam surface</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><b>n</b></span></th><td>Unit normal of the pitch curve towards the cam</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Radius of curvature of a convex cam surface</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var><sub>p</sub></span></th><td>Radius of curvature of the pitch curve</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>r</sub></span></th><td>Radius of the roller</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="four-bar-linkage.html">Four Bar Linkage</a><span class="text-body-secondary">Position, speed, transmission angle and input torque.</span></li>
+            <li><a href="slider-crank-mechanism.html">Slider Crank Mechanism</a><span class="text-body-secondary">Displacement, velocity, acceleration and crank torque.</span></li>
+            <li><a href="hertzian-contact-stress.html">Hertzian Contact Stress</a><span class="text-body-secondary">Contact stress between the roller and the cam.</span></li>
+            <li><a href="compression-spring.html">Compression Spring</a><span class="text-body-secondary">The spring that holds the follower on the cam.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#cam-and-follower-design" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="cam-engine.js?v=323e5bc8a6"></script>
+<script src="mech-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Cam and Follower Design. The motion laws and the shape of the cam are in cam-engine.js, the drawing and its motion in mech-draw.js, the charts in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MECHDRAW, M = window.CAM, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    var last = null, play = null, X = null, T = 2 * Math.PI;
+    var LAW = Object.keys(M.LAWS).map(function (k) { return [k, M.LAWS[k][0]]; });
+    function cols(c) { return [{ name: 'Motion', opts: LAW }, { name: 'Cam angle', unit: '°', min: 0.1, max: 360, d: 3 }, c]; }
+    function dg(x, n) { return sig(x * DEG, n || 4) + '°'; }
+    U.page({
+        keep: true,
+        key: 'ct.cam.v1', anchor: 'cam-and-follower-design', name: 'Cam and follower',
+        def: { u: 'si', type: 'roller', Db: 80, Dr: 20, e: 0, c: 100, La: 80, dir: 1, n: 120, pam: 30, rmin: 8, th: 50, st: 0.5, m: [['p5', 110, 25], ['dwell', 60, 25], ['cyc', 120, 0], ['dwell', 70, 0]], ma: [['p5', 110, 20], ['dwell', 60, 20], ['cyc', 120, 0], ['dwell', 70, 0]] },
+        lists: [{ key: 'm', box: 'mRows', count: 'nM', max: 12, cls: 'hy-3', label: function (i) { return 'Segment ' + (i + 1); }, cols: cols({ name: 'Lift at the end', kind: 'len', min: 0, max: 1e4 }) }, { key: 'ma', box: 'maRows', count: 'nMa', max: 12, cls: 'hy-3', label: function (i) { return 'Segment ' + (i + 1); }, cols: cols({ name: 'Lift at the end', unit: '°', min: 0, max: 150, d: 3 }) }],
+        rows: function (S) { $('r_Dr').hidden = S.type === 'flat'; $('r_e').hidden = S.type !== 'roller'; $('r_c').hidden = $('r_La').hidden = S.type !== 'arm'; $('r_pam').hidden = S.type === 'flat'; $('boxT').hidden = S.type === 'arm'; $('boxA').hidden = S.type !== 'arm'; },
+        calc: function (S) {
+            X = null;
+            var arm = S.type === 'arm', key = arm ? 'ma' : 'm', rows = S[key], n = rows.length, lift = [], i, k, sum = rows.reduce(function (p, q) { return p + q[1]; }, 0);
+            /* a dwell holds the lift before it. Its box shows that lift */
+            var from = -1; for (i = 0; i < n; i++) { if (rows[i][0] !== 'dwell') { from = i; } }
+            for (k = 0, i = from; k < n && from >= 0; k++) { i = (from + k) % n; lift[i] = rows[i][0] === 'dwell' ? lift[(i + n - 1) % n] : rows[i][2]; }
+            rows.forEach(function (q, j) { var el = $(key + j + '_2'), dw = q[0] === 'dwell'; if (el) { el.disabled = dw; if (dw && from >= 0) { el.value = String(+(arm ? lift[j] : C.fromSI('len', lift[j])).toFixed(4)); el.classList.remove('is-invalid'); } } });
+            if (from < 0) { return { err: 'Every segment is a dwell, so the follower does not move. Choose a motion law for at least one segment.', badge: 'No motion' }; }
+            if (Math.abs(sum - 360) > 0.005) { return { err: 'The angles of the segments add up to ' + sig(sum, 5) + '°. They must add up to 360°.', badge: 'Check the angles' }; }
+            if (S.m.length && Math.max.apply(null, lift) - Math.min.apply(null, lift) <= 0) { return { err: 'The lift is the same at the end of every segment, so the follower does not move.', badge: 'No motion' }; }
+            var lo = Math.min.apply(null, lift), mo = M.motion(rows.map(function (q, j) { return [q[0], q[1] / sum * T, (lift[j] - lo) / (arm ? DEG : 1)]; })), g = { type: S.type, Rb: S.Db / 2, Rr: S.type === 'flat' ? 0 : S.Dr / 2, e: S.type === 'roller' ? S.e : 0, c: S.c, La: S.La, dir: S.dir }, bad = M.fits(g, mo);
+            if (bad === 'offset') { return { err: 'The offset is larger than the base circle radius and the roller radius together, so the follower does not reach the cam.', badge: 'Offset too large' }; }
+            if (bad === 'arm') { return { err: 'The arm cannot place the roller on the base circle. With a centre distance of ' + show('len', S.c, 4) + ' and an arm of ' + show('len', S.La, 4) + ', the base circle radius and the roller radius together must lie between ' + show('len', Math.abs(S.c - S.La), 4) + ' and ' + show('len', S.c + S.La, 4) + '.', badge: 'Arm does not fit' }; }
+            if (bad === 'swing') { return { err: 'The arm swings past the line of the two centres. Reduce the lift or change the centre distance.', badge: 'Swing too large' }; }
+            var r = { g: g, mo: mo, arm: arm, flat: S.type === 'flat', w: S.n * Math.PI / 30, sh: M.shape(g, mo), sc: M.scan(g, mo, 720), lo: lo };
+            r.vj = mo.jumps.some(function (q) { return q[1] === 'v'; }); r.aj = mo.jumps.some(function (q) { return q[1] === 'a'; });
+            r.pok = r.flat || Math.abs(r.sc.pa) * DEG <= S.pam; r.rok = r.sc.rho >= S.rmin; r.cut = r.sc.under || !r.sc.sure;
+            var L = r.sc.lift[1] - r.sc.lift[0], rm = Math.max(S.rmin, 1e-6); r.end = arm ? S.c + S.La : 40 * L + 10 * Math.abs(g.e) + 10 * g.Rr + 4 * S.rmin; r.base = M.base(g, mo, S.pam / DEG, rm, r.end);
+            /* rounded up to four figures, so that the diameter shown meets both limits when it is entered */
+            r.bd = r.base === null ? null : C.safe('len', 2 * r.base, 4, 1, function (d) { return M.within(g, mo, S.pam / DEG, rm, d / 2); });
+            r.now = r.sh.at(S.th / DEG); r.pts = mo.nodes(720, 60).map(function (q) { var o = r.sh.at(q[0], q[1]); o.t = q[0] * DEG; return o; });
+            r.R = r.pts.reduce(function (p, q) { var d = Math.hypot(q.P[0], q.P[1]); return [Math.min(p[0], d), Math.max(p[1], d)]; }, [Infinity, 0]);
+            X = [S, r]; return r;
+        },
+        out: function (S, r, H) {
+            var o = r.now, m = o.m, w = r.w, bad = r.cut ? 'Undercut' : r.vj ? 'Shock at a joint' : !r.pok ? 'Pressure angle too high' : !r.rok ? 'Radius too small' : '', K = kinds(r), rows = [], i, q, base = r.bd === null ? 'None found' : r.bd.t;
+            H.place('Base circle ' + show('len', S.Db, 4), (r.arm ? 'Oscillating follower with a roller' : r.flat ? 'Translating follower with a flat face' : 'Translating follower with a roller') + ', lift ' + lift(r, r.sc.lift[1]));
+            H.status(bad || 'Passes', !bad ? 'success' : r.cut || r.vj ? 'danger' : 'warning');
+            H.facts([[r.flat ? 'Width of the flat face' : 'Maximum pressure angle', r.flat ? show('len', r.sc.con[1] - r.sc.con[0], 4) : dg(Math.abs(r.sc.pa), 3), r.flat ? 'Covered by the contact point' : 'At θ ' + dg(r.sc.pat), r.flat ? undefined : r.pok], ['Minimum radius of the cam surface', r.cut ? 'Undercut' : isFinite(r.sc.rho) ? show('len', r.sc.rho, 4) : '–', 'Convex part, at θ ' + dg(r.sc.rhot), r.rok && !r.cut], ['Required base circle diameter', base, 'For both limits entered'], ['Maximum velocity', K.v(Math.abs(r.sc.max[1]) * w), 'At constant cam speed'], ['Maximum acceleration', r.vj ? 'Infinite' : K.a(Math.abs(r.sc.max[2]) * w * w), r.vj ? 'Step in the velocity' : ''], ['Maximum jerk', r.vj || r.aj ? 'Infinite' : K.j(Math.abs(r.sc.max[3]) * w * w * w), r.aj && !r.vj ? 'Step in the acceleration' : '']]);
+            H.note((r.cut ? 'The pitch curve is tighter than the roller radius, so the cam surface crosses itself and the follower cannot make this motion. ' : r.vj ? 'The velocity jumps where a linear segment meets the next one. The follower receives a shock there. Use harmonic, cycloidal or polynomial motion. ' : '') + (!r.pok ? 'The pressure angle exceeds the limit of ' + sig(S.pam, 3) + '°. ' : '') + (r.base === null ? 'No base circle up to ' + show('len', 2 * r.end, 3) + ' keeps both limits. Spread the rise over a larger cam angle' + (r.arm ? ' or change the arm.' : '.') : bad && r.bd.si > S.Db ? 'A base circle of ' + base + ' or more meets the limits.' : !bad && r.bd.si < S.Db * (1 - 1e-9) ? 'The base circle can be reduced to ' + base + ' within the limits entered.' : '') + (r.lo > 0 ? ' The minimum lift entered is taken as zero, so the follower rests on the base circle there.' : ''));
+            H.checks([r.flat ? null : ['Maximum pressure angle', C.tell(dg, Math.abs(r.sc.pa), S.pam / DEG, 3, r.pok), 'Up to ' + sig(S.pam, 3) + '°', r.pok ? 1 : 0], ['Minimum radius of the convex cam surface', r.cut ? 'None' : C.tell(function (x, n) { return show('len', x, n); }, r.sc.rho, S.rmin, 4, r.rok), 'At least ' + show('len', S.rmin, 4), r.cut ? -1 : r.rok ? 1 : 0], r.flat ? ['Cam surface is convex everywhere', r.cut ? 'No' : 'Yes', 'Needed for a flat face', r.cut ? -1 : 1] : ['Radius of the pitch curve against the roller', isFinite(r.sc.rp) ? show('len', r.sc.rp, 4) : '–', 'Above ' + show('len', r.g.Rr, 4), r.cut ? -1 : 1], ['Velocity runs on without steps', r.vj ? 'No' : 'Yes', 'No steps', r.vj ? -1 : 1], ['Acceleration runs on without steps', r.vj || r.aj ? 'No' : 'Yes', 'No steps at high speed', r.vj ? -1 : r.aj ? 0 : 1]].filter(Boolean));
+            H.table([['Lift at θ ' + dg(S.th / DEG), lift(r, m[0]), 'Segment ' + (m[4] + 1) + ', ' + M.LAWS[r.mo.list[m[4]].law][0].toLowerCase()], ['Velocity', K.v(m[1] * w), 'Positive on a rise'], ['Acceleration', K.a(m[2] * w * w), ''], ['Jerk', K.j(m[3] * w * w * w), '']].concat(r.flat ? [['Contact point from the follower axis', show('len', o.con, 4), '']] : [['Pressure angle', dg(o.pa, 3), 'Positive when the normal leans towards the push on a rise']])
+                .concat([['Radius of the cam surface', Math.abs(o.rho) > 1e5 ? 'Straight' : show('len', Math.abs(o.rho), 4), o.rho < 0 && !r.flat ? 'Concave' : 'Convex'], ['Cam surface', show('len', o.P[0], 5) + ', ' + show('len', o.P[1], 5), 'x and y in the cam, the first segment starts on the y axis'], ['Maximum radius of the cam', show('len', r.R[1], 5), 'From its centre'], ['Minimum concave radius', isFinite(r.sc.hol) && !r.flat ? show('len', r.sc.hol, 4) : 'No concave part', r.flat ? '' : 'Larger than the roller radius by geometry']])
+                .concat(r.flat ? [['Contact point travel', show('len', r.sc.con[0], 4) + ' to ' + show('len', r.sc.con[1], 4), 'To the left and right of the follower axis']] : r.arm ? [['Arm at the base circle', dg(r.sh.ps0), 'From the line of the two centres']] : [['Roller centre at the base circle', show('len', r.sh.Y0, 5), 'Above the cam centre']]));
+            for (i = 0; i < 720; i += 20) { q = r.sh.at(T * i / 720); rows.push([sig(i / 2, 4) + '°', num(r, q.m[0]), K.n(q.m[1] * w), K.n(q.m[2] * w * w), r.flat ? sig(C.fromSI('len', q.con), 3) : dg(q.pa, 3), Math.abs(q.rho) > 1e5 ? 'Straight' : sig(C.fromSI('len', q.rho), 4), C.num(C.fromSI('len', q.P[0]), C.dec('len') + 2), C.num(C.fromSI('len', q.P[1]), C.dec('len') + 2)]); }
+            H.grid(['θ', 'Lift (' + K.u[0] + ')', 'Velocity (' + K.u[1] + ')', 'Acceleration (' + K.u[2] + ')', r.flat ? 'Contact point (' + C.unit('len') + ')' : 'Pressure angle', 'Radius (' + C.unit('len') + ')', 'x (' + C.unit('len') + ')', 'y (' + C.unit('len') + ')'], rows, -1, 'clsTable');
+            $('dlHint').textContent = points().length + ' points in ' + C.unit('len') + '. The DXF has the base circle and the pitch curve on their own layers'; $('btnDxf').disabled = $('btnCsv').disabled = r.cut;
+            H.bar('Cam', (r.flat ? 'Face ' + show('len', r.sc.con[1] - r.sc.con[0], 3) : 'Pressure angle ' + dg(Math.abs(r.sc.pa), 3)) + ' · radius ' + (r.cut ? 'undercut' : show('len', r.sc.rho, 3)));
+        },
+        figs: function (S, r, H, w) { last = [S, r, H, w]; if (!play || !play.on()) { draw(S, r, H, w, S.th / DEG); } }
+    });
+    /* lift, velocity, acceleration and jerk in the units of the follower: lengths, or angles for an arm */
+    function lift(r, x) { return r.arm ? dg(x) : show('len', x, 4); }
+    function num(r, x) { return r.arm ? sig(x * DEG, 4) : sig(C.fromSI('len', x), 4); }
+    function kinds(r) {
+        if (r.arm) { return { v: function (x) { return sig(x, 4) + NB + 'rad/s'; }, a: function (x) { return sig(x, 4) + NB + 'rad/s²'; }, j: function (x) { return sig(x, 4) + NB + 'rad/s³'; }, n: function (x) { return sig(x, 4); }, k: function (x) { return x; }, u: ['°', 'rad/s', 'rad/s²', 'rad/s³'] }; }
+        var f = function (x) { return C.fromSI('vms', x / 1000); }, L = C.units === 'imp' ? 'in' : 'm';
+        return { v: function (x) { return sig(f(x), 4) + NB + L + '/s'; }, a: function (x) { return sig(f(x), 4) + NB + L + '/s²'; }, j: function (x) { return sig(f(x), 4) + NB + L + '/s³'; }, n: function (x) { return sig(f(x), 4); }, k: f, u: [C.unit('len'), L + '/s', L + '/s²', L + '/s³'] };
+    }
+    function draw(S, r, H, w, th) {
+        var full = H.two() ? 2 * w + 24 : w, W2 = Math.min(w, 520), o = r.sh.at(th), t = ((th * DEG) % 360 + 360) % 360, K = kinds(r), top = 6 * r.R[1];
+        $('figA').innerHTML = D.cam({ W: Math.min(full, 620), g: r.g, S: r.sh, th: th, pts: r.pts, lift: r.sc.lift, face: r.sc.con, t: { pa: 'α ' + dg(Math.abs(o.pa), 3) } }) + U.legend([['ax-driven', 'Cam', 1], ['ax-part', 'Follower', 1], ['mk-lway', r.flat ? 'Base circle' : 'Base circle and pitch curve']].concat(r.flat ? [] : [['mk-lnormal', 'Common normal']]));
+        function ch(id, nm, un, f, h, v0) { $(id).innerHTML = U.chart({ W: W2, H: 210, series: [{ pts: r.pts.map(function (q) { return [q.t, f(q)]; }), cls: 'tp-s1' }], name: nm, unit: un, xName: 'Cam angle θ (°)', xmin: 0, xmax: 360, dots: [[t, f(o), nm + ' ' + sig(f(o), 4) + ' ' + un, 'pl-dot']], hline: h, vmin0: v0 }); }
+        ch('figB', 'Lift', K.u[0], function (q) { return r.arm ? q.m[0] * DEG : C.fromSI('len', q.m[0]); });
+        ch('figC', 'Velocity', K.u[1], function (q) { return K.k(q.m[1] * r.w); });
+        ch('figD', 'Acceleration', K.u[2], function (q) { return K.k(q.m[2] * r.w * r.w); });
+        ch('figE', 'Jerk', K.u[3], function (q) { return K.k(q.m[3] * r.w * r.w * r.w); });
+        if (r.flat) { ch('figF', 'Contact point from the axis', C.unit('len'), function (q) { return C.fromSI('len', q.con); }); }
+        else { ch('figF', 'Pressure angle', '°', function (q) { return Math.abs(q.pa) * DEG; }, { v: S.pam, label: 'Maximum allowable' }); }
+        ch('figG', 'Radius of the cam surface, convex positive', C.unit('len'), function (q) { return Math.abs(q.rho) > top ? NaN : C.fromSI('len', q.rho); }, { v: C.fromSI('len', S.rmin), label: 'Minimum' });
+    }
+    /* a click on a chart sets the cam angle */
+    D.pick(['figB', 'figC', 'figD', 'figE', 'figF', 'figG'], function (x, a, b) { if (last) { play.stop(true); D.move('in_th', x, a, b); } });
+    if ($('btnPlay')) { play = D.player($('btnPlay'), 7, function (p) { if (last) { draw(last[0], last[1], last[2], last[3], last[0].th / DEG + p * T); } }, function () { if (last) { draw(last[0], last[1], last[2], last[3], last[0].th / DEG); } }); }
+
+    /* ── Downloads: the profile as a closed polyline in a DXF (R12) and as points in a CSV, in the reader's units ── */
+    function save(name, text, type) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: type })); a.download = name; document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    }
+    function g6(x) { return (Math.abs(x) < 5e-10 ? 0 : x).toFixed(6); }
+    /* the points at the steps entered, the ends of the segments, and at least 40 points in every segment with a motion */
+    function points() {
+        var S = X[0], r = X[1], n = Math.round(360 / S.st), a = [], out = [], i; for (i = 0; i < n; i++) { a.push(T * i / n); }
+        r.mo.list.forEach(function (q) { var k = q.h && q.b * n / T < 40 ? 40 : 1, j; for (j = 0; j < k; j++) { a.push(q.a + q.b * j / k); } });
+        a.sort(function (p, q) { return p - q; }).forEach(function (t) { if (!out.length || t * DEG - out[out.length - 1][0] > 1e-7) { out.push([t * DEG, r.sh.at(t)]); } }); return out;
+    }
+    $('btnDxf').addEventListener('click', function () {
+        if (!X || X[1].cut) { return; }
+        var imp = C.units === 'imp', k = imp ? 1 / 25.4 : 1, q = points(), g = X[1].g, out = ['0', 'SECTION', '2', 'HEADER', '9', '$ACADVER', '1', 'AC1009', '9', '$INSUNITS', '70', imp ? '1' : '4', '9', '$MEASUREMENT', '70', imp ? '0' : '1', '0', 'ENDSEC',
+            '0', 'SECTION', '2', 'TABLES', '0', 'TABLE', '2', 'LTYPE', '70', '1', '0', 'LTYPE', '2', 'CONTINUOUS', '70', '0', '3', 'Solid line', '72', '65', '73', '0', '40', '0.0', '0', 'ENDTAB', '0', 'TABLE', '2', 'LAYER', '70', '4'];
+        [['PROFILE', 1], ['PITCH', 8], ['BASE', 3], ['CENTRE', 5]].forEach(function (l) { out.push('0', 'LAYER', '2', l[0], '70', '0', '62', String(l[1]), '6', 'CONTINUOUS'); });
+        out.push('0', 'ENDTAB', '0', 'ENDSEC', '0', 'SECTION', '2', 'ENTITIES');
+        [['PROFILE', 'P'], ['PITCH', 'C']].forEach(function (p) {
+            if (!q[0][1][p[1]]) { return; }
+            out.push('0', 'POLYLINE', '8', p[0], '66', '1', '70', '1', '10', '0.0', '20', '0.0', '30', '0.0');
+            q.forEach(function (v) { out.push('0', 'VERTEX', '8', p[0], '10', g6(v[1][p[1]][0] * k), '20', g6(v[1][p[1]][1] * k), '30', '0.0'); });
+            out.push('0', 'SEQEND', '8', p[0]);
+        });
+        out.push('0', 'CIRCLE', '8', 'BASE', '10', '0.0', '20', '0.0', '30', '0.0', '40', g6(g.Rb * k), '0', 'POINT', '8', 'CENTRE', '10', '0.0', '20', '0.0', '30', '0.0', '0', 'ENDSEC', '0', 'EOF');
+        save('cam-profile.dxf', out.join('\r\n') + '\r\n', 'application/dxf');
+    });
+    $('btnCsv').addEventListener('click', function () {
+        if (!X || X[1].cut) { return; }
+        var r = X[1], u = C.unit('len'), k = C.units === 'imp' ? 1 / 25.4 : 1, rows = ['cam_angle_deg,lift_' + (r.arm ? 'deg' : u) + ',x_' + u + ',y_' + u + ',radius_of_curvature_' + u + (r.flat ? '' : ',pressure_angle_deg')];
+        points().forEach(function (v) { var q = v[1]; rows.push([+v[0].toFixed(6), g6(r.arm ? q.m[0] * DEG : q.m[0] * k), g6(q.P[0] * k), g6(q.P[1] * k), Math.abs(q.rho) > 1e6 ? '' : g6(q.rho * k)].concat(r.flat ? [] : [g6(q.pa * DEG)]).join(',')); });
+        save('cam-profile.csv', rows.join('\r\n') + '\r\n', 'text/csv');
+    });
+})();
+});
+</script>
+</body>
+</html>

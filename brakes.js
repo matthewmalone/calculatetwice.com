@@ -90,7 +90,7 @@
         } else {
             var Ro = o.Ro, Ri = o.Ro - o.H, al = o.shape === 2 ? 2 * PI : o.al * D2R;
             r.Ri = Ri; r.Rout = Ro; r.al = al;
-            if (!(Ri > 0)) { r.err = 'The pad must be lower than the outer radius.'; return r; }
+            if (!(Ri > 0)) { r.err = 'The pad must be lower than the outside radius.'; return r; }
             r.Re = o.wear ? (Ro + Ri) / 2 : 2 / 3 * (Ro * Ro * Ro - Ri * Ri * Ri) / (Ro * Ro - Ri * Ri);
             r.S = 0.5 * al * (Ro * Ro - Ri * Ri) * o.cF; r.S2 = PI * (Ro * Ro - Ri * Ri);
             r.Ft = Mp / r.Re; r.Fn = r.Ft / o.f;
@@ -118,7 +118,7 @@
         b.deep = o.N > 1 ? b.Th / 2 : b.Th;                             /* the metal behind each face: half the disc with a pad on both sides */
         if (!(b.Di < b.Do)) { b.err = 'The bore of the disc must be smaller than its outside diameter.'; }
         else if (!(b.Th > 0) || !(b.m > 0)) { b.err = 'The disc needs a thickness.'; }
-        else if (pOut > b.Do / 2 + 1e-6 || pIn < b.Di / 2 - 1e-6) { b.err = 'The disc does not reach over the whole pad. Its outside diameter must be at least twice the outer radius of the pad, and its bore at most twice the inner radius.'; }
+        else if (pOut > b.Do / 2 + 1e-6 || pIn < b.Di / 2 - 1e-6) { b.err = 'The disc does not reach over the whole pad. Its outside diameter must be at least twice the outside radius of the pad, and its bore at most twice the inside radius.'; }
         return b;
     }
 
@@ -136,9 +136,14 @@
         r.pmax = (o.wear ? 8 * Mp * Math.sin(b) / (PI * o.f * Di * (Do * Do - Di * Di)) : 12 * Mp * Math.sin(b) / (PI * o.f * (Do * Do * Do - Di * Di * Di))) / fr;
         r.pav = r.Ft / o.f / r.S;
         r.Mp = Mp / 1000; r.v = o.w * Do / 2000;
-        r.sticks = Math.tan(b) < o.f;
         r.pAt = function (rad) { return o.wear ? r.pmax * r.Ri / rad : r.pmax; };
         return r;
+    }
+    /* Release of a cone from rest: it lets go unaided only when tan β is above the static friction. m: the lining, f: the friction in use.
+       'free' above the whole range of the static friction, 'may' within it, 'sticks' at or below its nominal value, 'open' without a listed value */
+    function release(be, m, f) {
+        var q = m && m.f0R ? m.f0R.split('–').filter(function (x) { return x.trim() !== ''; }).map(Number).filter(fin) : [], mid = m && fin(m.f0) ? Math.max(m.f0, f) : f, r = { known: !!(m && fin(m.f0)), mid: mid, lo: Math.min(q.length ? q[0] : mid, mid), hi: Math.max(q.length > 1 ? q[1] : mid, mid) }, t = Math.tan(be * D2R);
+        r.state = t <= mid * (1 + 1e-9) ? 'sticks' : t <= r.hi * (1 + 1e-9) ? 'may' : r.known ? 'free' : 'open'; return r;
     }
     function coneBody(o, r) {
         var b = {};
@@ -181,6 +186,8 @@
         if (!(n > 0)) { r.err = 'Enter at least one shoe.'; return r; }
         if (o.nL > 0 && o.nT > 0 && o.nL !== o.nT) { r.err = 'With leading and trailing shoes together, use equal numbers of each.'; return r; }
         if (!(o.th2 > o.th1)) { r.err = 'The lining must end at a larger angle than it starts.'; return r; }
+        /* all shoes run on one track of the drum */
+        r.arc = n * (o.th2 - o.th1); if (r.arc > 360 + 1e-9) { r.err = 'The ' + n + ' shoes need ' + Math.round(r.arc * 10) / 10 + '° of the drum, and its track has 360°. Use fewer or shorter shoes.'; return r; }
         r.S = PI * o.D * o.b / 360 * (o.th2 - o.th1) * o.cF;
         if (o.kind === 'sym') {
             var th = (o.th2 - o.th1) / 2 * D2R;
@@ -318,16 +325,16 @@
         h.rise = (lo + hi) / 2; h.Tmax = o.TA + h.rise; h.Tmin = h.Tmax - h.dT1;
         h.alpha = alphaAt(h.rise, h.fv); h.beta = beta(h.rise);
         h.Tsurf = h.Tmin + h.dT2;
-        /* the cycles one by one, from the air temperature, until the peak settles (at most 100) */
-        var T0 = o.TA, time = 0, pts = [[0, o.TA]], peaks = [];
-        for (var c = 0; c < 100; c++) {
-            var Tp = T0 + h.dT1; time += o.t; pts.push([time, Tp]); peaks.push(Tp);
+        /* the cycles one by one, from the air temperature, until the peak settles to within 0.2 % of the rise. Up to 100 cycles the curve shows each cooling, beyond them the peaks alone */
+        var T0 = o.TA, time = 0, pts = [[0, o.TA]], peaks = [], tops = [[0, o.TA]], LIM = 50000, step = 1; h.settled = false;
+        for (var c = 0; c < LIM; c++) {
+            var Tp = T0 + h.dT1; time += o.t; if (c < 100) { pts.push([time, Tp]); } peaks.push(Tp); if (c % step === 0) { tops.push([time, Tp]); if (tops.length > 600) { tops = tops.filter(function (q, i) { return i % 2 === 0; }); step *= 2; } }
             var bb = beta(Tp - o.TA);
-            for (var j = 1; j <= 12; j++) { pts.push([time + o.t1 * j / 12, o.TA + (Tp - o.TA) * Math.exp(-bb * o.t1 * j / 12)]); }
+            if (c < 100) { for (var j = 1; j <= 12; j++) { pts.push([time + o.t1 * j / 12, o.TA + (Tp - o.TA) * Math.exp(-bb * o.t1 * j / 12)]); } }
             time += o.t1; T0 = o.TA + (Tp - o.TA) * Math.exp(-bb * o.t1);
-            if (Math.abs(Tp - h.Tmax) < 0.002 * h.rise && c >= 2) { break; }
+            if (Math.abs(Tp - h.Tmax) < 0.002 * h.rise && c >= 2) { h.settled = true; break; }
         }
-        h.cycles = pts; h.peaks = peaks;
+        h.long = peaks.length > 100; if (h.long) { tops.push([time - o.t1, peaks[peaks.length - 1]]); } h.cycles = h.long ? tops : pts; h.peaks = peaks;
         return h;
     }
 
@@ -374,7 +381,7 @@
     }
 
     window.BRAKES = { T: T, MATS: MATS, DISCS: DISCS, G: G, RPM: RPM, lin: lin, lagr: lagr, kaFor: kaFor, duty: duty,
-        disc: disc, discBody: discBody, cone: cone, coneBody: coneBody, shoe: shoe, drum: drum, drumBody: drumBody, band: band, bandBody: bandBody,
+        disc: disc, discBody: discBody, cone: cone, release: release, coneBody: coneBody, shoe: shoe, drum: drum, drumBody: drumBody, band: band, bandBody: bandBody,
         alphaAt: alphaAt, ventFactor: ventFactor, flash: flash, heat: heat, rotPart: rotPart, inertPart: inertPart, linePart: linePart, slope: slope,
         shaft: shaft, solveFor: solveFor };
 })();
@@ -393,18 +400,18 @@
     Pen.prototype.path = function (d, cls, tip) { this.s += '<path d="' + d + '" class="' + cls + '"' + (tip ? ' data-tip="' + esc(tip) + '"' : '') + '/>'; };
     Pen.prototype.circle = function (x, y, r, cls, tip) { this.s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" class="' + cls + '"' + (tip ? ' data-tip="' + esc(tip) + '"' : '') + '/>'; };
     Pen.prototype.text = function (x, y, t, cls, anchor) { this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>'; };
-    Pen.prototype.head = function (x, y, ang, cls, s) { s = s || 6; var a1 = ang + 2.7, a2 = ang - 2.7; this.poly([[x, y], [x + s * Math.cos(a1), y + s * Math.sin(a1)], [x + s * Math.cos(a2), y + s * Math.sin(a2)]], cls); };
-    Pen.prototype.hdim = function (x1, x2, y, t, below) {
+    Pen.prototype.head = function (x, y, ang, cls, s) { if (cls === 'bs-dimhead') { window.CORE.slash(this, x, y, ang); return; } s = s || 6; var a1 = ang + 2.7, a2 = ang - 2.7; this.poly([[x, y], [x + s * Math.cos(a1), y + s * Math.sin(a1)], [x + s * Math.cos(a2), y + s * Math.sin(a2)]], cls); };
+    Pen.prototype.hdim = function (x1, x2, y, t, below) { t = window.CORE.mm(t);
         this.line(x1, y, x2, y, 'wd-dim'); this.head(x1, y, PI, 'bs-dimhead'); this.head(x2, y, 0, 'bs-dimhead');
         this.text((x1 + x2) / 2, below ? y + 16 : y - 6, t, 'wd-dtxt cd-bg', 'middle');
     };
-    Pen.prototype.vdim = function (x, y1, y2, t, side, ty) {
+    Pen.prototype.vdim = function (x, y1, y2, t, side, ty) { t = window.CORE.mm(t);
         this.line(x, y1, x, y2, 'wd-dim'); this.head(x, y1, -PI / 2, 'bs-dimhead'); this.head(x, y2, PI / 2, 'bs-dimhead');
         this.text(side === 'l' ? x - 5 : x + 5, ty === undefined ? (y1 + y2) / 2 + 4 : ty, t, 'wd-dtxt cd-bg', side === 'l' ? 'end' : 'start');
     };
     /* a vertical size with its figure turned to read up, just left of the line, so sizes side by side each keep their own
        figure between the lines */
-    Pen.prototype.vdimUp = function (x, y1, y2, t, xFrom, yMid) {
+    Pen.prototype.vdimUp = function (x, y1, y2, t, xFrom, yMid) { t = window.CORE.mm(t);
         if (xFrom !== undefined) { this.line(xFrom - 2, y2, x - 4, y2, 'wd-ext'); }
         this.line(x, y1, x, y2, 'wd-dim'); this.head(x, y1, y1 < y2 ? -PI / 2 : PI / 2, 'bs-dimhead'); this.head(x, y2, y1 < y2 ? PI / 2 : -PI / 2, 'bs-dimhead');
         var ym = yMid === undefined ? (y1 + y2) / 2 : yMid, w = t.length * 6.2;
@@ -500,9 +507,8 @@
         var yF = Y((rIn + rOut) / 2), first = faces[0][0] - (o.N > 1 ? tl : 0), last = faces[Math.min(o.N, faces.length) - 1];
         var lastX = last[1] > 0 ? last[0] + tl : last[0];
         P.arrow(first - 30, yF, first - 2, yF); P.arrow(lastX + 30, yF, lastX + 2, yF);
-        P.text((first + lastX) / 2, Y(o.Do / 2) - 8, o.t.Fn, 'wd-dtxt cd-bg', 'middle');
+        P.text((first + lastX) / 2, Y(o.Do / 2) - 8, o.t.Fn, 'wd-ltxt cd-bg', 'middle');
         P.vdimUp(x1 - 6, Y(o.Do / 2), Yb(o.Do / 2), o.t.Do, undefined, cy + X(o.Do / 4) + 4);
-        if (o.t.Th) { P.text(xm, Yb(o.Do / 2) + 16, o.t.Th, 'wd-dtxt cd-bg', 'middle'); }   /* too thin to dimension: named under the section */
         /* the pad's radii from the axis, left of the stack, the smaller nearer (a round pad: its size, then its centre) */
         var xl = Math.min(first, xsh0) - 14, padL = first;
         if (o.shape === 1) {
@@ -537,7 +543,7 @@
         P.line(14, cy, W - 10, cy, 'wd-axis');
         /* the axial force on the cone */
         var xF = X(o.w * 1.25 + o.Do * 0.3) + 4;
-        P.arrow(xF + 32, cy - 12, xF + 2, cy - 12); P.text(xF + 36, cy - 8, o.t.Fn, 'wd-dtxt cd-bg', 'start');
+        P.arrow(xF + 32, cy - 12, xF + 2, cy - 12); P.text(xF + 36, cy - 8, o.t.Fn, 'wd-ltxt cd-bg', 'start');
         /* sizes */
         P.vdim(X(-back) - 10, Y(o.Di / 2), Yb(o.Di / 2), o.t.Di, 'l', cy + o.Di / 4 * sc + 4);
         var xDo = X(o.w * 1.25 + o.Do * 0.3) + 14;              /* beyond the hub, clear of the cup */
@@ -561,8 +567,8 @@
         var reach = Math.max(R + o.Th1, ext ? Math.max(o.a, o.Rf, R * 1.18) : R + o.Th1, o.kind === 'sym' ? R * 1.25 : 0) * 1.08;
         var sc = Math.min((W - 60) / 2, (H - 36) / 2) / reach, cx = W / 2, cy = H / 2, X = function (r) { return r * sc; };
         /* room on the right for the name of the shoe, then the diameter with its figure */
-        function offD() { return ext ? Math.max(X(reach) + 4, o.kind === 'sym' ? 0 : X(R) + Math.max(3, X(R) * 0.05) + Math.max(4, X(R) * 0.08) + 20 + o.t.lead.length * 6.6) : 0; }
-        while (ext && offD() + 6 > W / 2 && sc > 1e-6 && X(R) > 40) { sc *= 0.97; }
+        function offD() { return !ext ? X(R + o.Th1) + 22 : ext ? Math.max(X(reach) + 4, o.kind === 'sym' ? 0 : X(R) + Math.max(3, X(R) * 0.05) + Math.max(4, X(R) * 0.08) + 20 + o.t.lead.length * 6.6) : 0; }
+        while (offD() + 6 > W / 2 && sc > 1e-6 && X(R) > 40) { sc *= 0.97; }
         /* the drum */
         if (ext) { P.path(band(cx, cy, X(R - o.Th1), X(R), 0, 2 * PI), 'bc-rotor'); P.circle(cx, cy, X(R - o.Th1), 'bc-hub'); }
         else { P.path(band(cx, cy, X(R), X(R + o.Th1), 0, 2 * PI), 'bc-rotor'); }
@@ -594,17 +600,14 @@
             /* the force, level and toward the drum */
             var dir = (ext ? -1 : 1) * m, L = 30;
             P.arrow(pf[0] - dir * (L + 2), pf[1], pf[0] - dir * 2, pf[1]);
-            if (!ext && shoes.length === 2) { if (m > 0) { P.text(cx, pf[1] - 9, o.t.F, 'wd-dtxt cd-bg', 'middle'); } }
-            else { P.text(pf[0] - dir * (L + 4), pf[1] - 7, o.t.F, 'wd-dtxt cd-bg', dir > 0 ? 'end' : 'start'); }
+            if (!ext && shoes.length === 2) { if (m > 0) { P.text(cx, pf[1] + 18, o.t.F, 'wd-ltxt cd-bg', 'middle'); } }
+            else { P.text(pf[0] - dir * (L + 4), pf[1] - 7, o.t.F, 'wd-ltxt cd-bg', dir > 0 ? 'end' : 'start'); }
         });
         /* the drum turns clockwise: the shoe on the right leads */
         turn(P, cx, cy, X(ext ? R - o.Th1 : R) * 0.45, -PI * 0.95, PI * 0.42);
-        if (ext) {                                             /* off the drum to the right, clear of the shoes */
-            var xD = cx + offD();
-            [cy - X(R), cy + X(R)].forEach(function (y) { P.line(cx + 4, y, xD + 4, y, 'wd-ext'); });
-            P.vdimUp(xD, cy - X(R), cy + X(R), o.t.D, undefined, cy + X(R) * 0.55);
-        } else { P.vdimUp(cx + X(R) * 0.32, cy - X(R), cy + X(R), o.t.D, undefined, cy + X(R) * 0.42); }   /* inside the drum, its figure turned along it, clear of the shoes and the centre line */
-        if (o.t.a) { P.text(W / 2, H + 12, o.t.a, 'wd-dtxt', 'middle'); return svg(W, H + 22, P, 'The drum and its shoes, in front view'); }   /* the pins and forces, named under the drum */
+        var xD = cx + offD();                                  /* off the drum to the right, clear of the shoes */
+        [cy - X(R), cy + X(R)].forEach(function (y) { P.line(cx + 4, y, xD + 4, y, 'wd-ext'); });
+        P.vdimUp(xD, cy - X(R), cy + X(R), o.t.D, undefined, cy + X(R) * 0.55);
         return svg(W, H, P, 'The drum and its shoes, in front view');
     }
 
@@ -637,10 +640,10 @@
         P.circle(X(0), yl, 5, 'bc-pin', 'Pivot of the lever');
         P.poly([[X(0) - 8, yl + 14], [X(0) + 8, yl + 14], [X(0), yl + 5]], 'bc-fix');
         [X(xL), X(xR)].forEach(function (x) { P.circle(x, yl, 2.6, 'bc-pin'); });
-        P.arrow(X(o.L), yl - 34, X(o.L), yl - 5); P.text(X(o.L) - 5, yl - 38, o.t.F, 'wd-dtxt cd-bg', 'end');
+        P.arrow(X(o.L), yl - 34, X(o.L), yl - 5); P.text(X(o.L) - 5, yl - 38, o.t.F, 'wd-ltxt cd-bg', 'end');
         /* tight and slack ends: the drum drags the band away from the tight end */
         var mA = [(X(xL) + pA[0]) / 2, (yl + pA[1]) / 2], mB = [(X(xR) + pB[0]) / 2, (yl + pB[1]) / 2];
-        P.text(mA[0] - 6, mA[1], o.cw ? o.t.P1 : o.t.P2, 'wd-dtxt cd-bg', 'end'); P.text(mB[0] + 6, mB[1], o.cw ? o.t.P2 : o.t.P1, 'wd-dtxt cd-bg', 'start');
+        P.text(mA[0] - 6, mA[1], o.cw ? o.t.P1 : o.t.P2, 'wd-ltxt cd-bg', 'end'); P.text(mB[0] + 6, mB[1], o.cw ? o.t.P2 : o.t.P1, 'wd-ltxt cd-bg', 'start');
         turn(P, cx, cy, R * sc * 0.45, o.cw ? -PI * 0.95 : -PI * 0.53, o.cw ? PI * 0.42 : -PI * 0.42);
         /* sizes along the lever, a row each below it; a short one has its text beside it */
         var rowsY = [yl + 26, yl + 51, yl + 76], dims = [], k = 0;

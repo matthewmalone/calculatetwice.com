@@ -62,9 +62,8 @@
         var dx = cx - amp - 40;
         P.line(dx - 6, y0, cx - 10, y0, 'wd-ext'); P.line(dx - 6, y1, cx - 10, y1, 'wd-ext');
         P.line(dx, y0, dx, y1, 'wd-dim');
-        P.poly([[dx, y1], [dx - 3.5, y1 + 8], [dx + 3.5, y1 + 8]], 'bs-dimhead'); P.poly([[dx, y0], [dx - 3.5, y0 - 8], [dx + 3.5, y0 - 8]], 'bs-dimhead');
+        C.slash(P, dx, y1, 0); C.slash(P, dx, y0, 0);
         P.text(dx - 6, (y0 + y1) / 2 + 4, o.t.L, 'wd-dtxt cd-bg', 'end');
-        P.text(W / 2, H - 8, o.t.Leff, 'wd-small', 'middle');
         return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The strut on its end mountings, with the shape it buckles into">' + P.s + '</svg>';
     }
     window.BKDRAW = { column: column, MODES: MODES };

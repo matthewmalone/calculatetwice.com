@@ -35,7 +35,7 @@
         for (i = -1; i <= 1; i++) { P.arrow(cx + i * 3, yc - hb / 2 - 12, cx + i * 17, 62, 'hy-flowp', 'hy-flowph', 7); }
         P.arrow(22, yc, 58, yc, 'hy-flowp', 'hy-flowph', 9); P.arrow(W - 60, yc, W - 24, yc, 'hy-flowp', 'hy-flowph', 9);
         P.text(cx + 40, yc + 5, t.p, 'wd-gtxt');
-        P.text(cx + 40, 60, t.q, 'fl-ltxt'); P.text(cx + 40, 77, t.v, 'wd-dtxt'); P.text(cx + 40, 93, t.v2, 'wd-dtxt'); P.line(cx + g + 1, yc - hb / 2 - 3, cx + 40, yc - hb / 2 - 26, 'pb-lead'); P.text(cx + 43, yc - hb / 2 - 26, t.d, 'wd-dtxt');
+        P.text(cx + 40, 60, t.q, 'fl-ltxt'); P.text(cx + 40, 77, t.v, 'wd-dtxt'); P.line(cx + g + 1, yc - hb / 2 - 3, cx + 40, yc - hb / 2 - 26, 'pb-lead'); P.text(cx + 43, yc - hb / 2 - 26, t.d, 'wd-dtxt');
         return U.svg(W, H, P, 'The pipe with air escaping from the leak');
     }
     window.AIRLEAK = { calc: calc, mass: mass, comp: comp, draw: draw, PN: PN, TN: TN };

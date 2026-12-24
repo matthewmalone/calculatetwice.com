@@ -66,7 +66,7 @@
         for (i = 1; i < 4; i++) { y[i] = Math.max(y[i], y[i - 1] + 17); } var sh = Math.min(0, -8 - y[3]); if (sh < 0) { for (i = 0; i < 4; i++) { y[i] += sh; } for (i = 2; i >= 0; i--) { y[i] = Math.min(ys[i][0] + 2, y[i], y[i + 1] - 17); } }
         ys.forEach(function (q, j) { P.line(q[1] + 4, q[0], 24, y[j], 'oc-lead'); P.line(24, y[j], 20, y[j], 'oc-lead'); P.circle(q[1] + 4, q[0], 1.6, 'oc-dot'); P.label(16, y[j] + 4, q[2], null, 'end'); });
         /* a size with its figure always along the line. The deviations go when even the next size line up would cross it */
-        function dim(x, y, from, L, room) { var o = L, q; if (typeof L === 'object' && D.width(L) / 2 > room - 4) { o = L.t; } P.dimV(x, -y, y, from, null); q = new D.Pen(); q.label(0, 0, o, null, 'middle'); P.ext(x + 24, -D.width(o) / 2); P.ext(x + 24, D.width(o) / 2); P.s += '<g transform="translate(' + (x + (o.t ? 19 : 15)).toFixed(1) + ' 0) rotate(-90)">' + q.s + '</g>'; }
+        function dim(x, y, from, L, room) { L = window.CORE.mm(L); var o = L, q; if (typeof L === 'object' && D.width(L) / 2 > room - 4) { o = L.t; } P.dimV(x, -y, y, from, null); q = new D.Pen(); q.label(0, 0, o, null, 'middle'); P.ext(x + 24, -D.width(o) / 2); P.ext(x + 24, D.width(o) / 2); P.s += '<g transform="translate(' + (x + (o.t ? 19 : 15)).toFixed(1) + ' 0) rotate(-90)">' + q.s + '</g>'; }
         var X = xb + 16; dim(X, r, xb, V.lab.d, a); dim(X + 32, a, x2, V.lab.F, b); dim(X + 60, b, x2, V.lab.E, R); dim(X + 88, R, x2 + 10, V.lab.D, 1e9);
         return P.svg('The bearing in section between the shaft and the housing', V.W);
     }
@@ -79,7 +79,7 @@
         if (mn < 0) { P.box(X(mn), top, X(0), bot, 'oc-pre', 'Preload'); }
         [[V.lo, 'oc-lim'], [V.hi, 'oc-lim']].forEach(function (q) { if (q[0] !== null) { P.line(X(q[0]), top, X(q[0]), bot, q[1]); } }); P.line(X(0), top, X(0), bot, 'pl-axis');
         V.steps.forEach(function (q, i) {
-            var y = top + dy * i + 17, l = V.lab(q[1][0]), g = V.lab(q[1][1]); P.label(x0 - 10, y + 4, q[0], null, 'end'); P.box(X(q[1][0]), y - 6, X(q[1][1]), y + 6, 'oc-bar', q[0] + ', least to greatest'); if (q[2]) { P.box(X(q[2][0]), y - 6, X(q[2][1]), y + 6, 'oc-barp', q[0] + ', probable'); }
+            var y = top + dy * i + 17, l = V.lab(q[1][0]), g = V.lab(q[1][1]); P.label(x0 - 10, y + 4, q[0], null, 'end'); P.box(X(q[1][0]), y - 6, X(q[1][1]), y + 6, 'oc-bar', q[0] + ', minimum to maximum'); if (q[2]) { P.box(X(q[2][0]), y - 6, X(q[2][1]), y + 6, 'oc-barp', q[0] + ', probable'); }
             P.label(W - rw + 10, y + 4, l + ' to ' + g);
         });
         P.line(x0, bot, W - rw, bot, 'pl-axis'); P.label(X(0), bot + 15, '0', null, 'middle'); if (mn < 0) { P.label(Math.max(X(mn), X(0) - 12), bot + 15, 'Preload', null, X(0) - X(mn) > 60 ? 'end' : 'end'); } P.label(X(0) + 12, bot + 15, 'Clearance'); P.ext(W, 0);

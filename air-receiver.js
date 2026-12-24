@@ -12,7 +12,7 @@
        pa, T (air in the receiver, °C), Tn (free air stated at, °C), V (chosen, or null for the next size in litres) */
     function calc(o) {
         var r = {}, k = o.pa * (o.T + 273.15) / (o.Tn + 273.15);                    /* pressure a volume of free air adds, for each volume of receiver */
-        if (!(o.p1 > o.p2)) { return { err: 'The highest pressure must be above the lowest one.' }; }
+        if (!(o.p1 > o.p2)) { return { err: 'The maximum pressure must be above the minimum pressure.' }; }
         r.band = Math.min(o.dps, o.p1 - o.p2); r.clash = o.dps > (o.p1 - o.p2) * (1 + 1e-9);      /* the compressor can switch only within the interval of the receiver */
         r.Qall = o.eq.reduce(function (s, q) { return s + q[0] * q[1]; }, 0); r.Qav = o.eq.reduce(function (s, q) { return s + q[0] * q[1] * q[2]; }, 0);
         r.Qpk = Math.max(r.Qall * o.sim, r.Qav); r.simu = r.Qall > 0 ? r.Qpk / r.Qall : 0; r.Qs = o.run ? o.Qc : 0; r.Qnet = Math.max(0, r.Qpk - r.Qs); if (r.Qnet < 1e-9 * o.Qc) { r.Qnet = 0; }      /* the compressor unloads at the highest pressure, so a surplus adds nothing */
@@ -52,7 +52,7 @@
         P.circle(cx, y0 - 10, 9, 'hy-sym'); P.line(cx, y0 - 10, cx + 5, y0 - 15, 'hy-node'); P.text(cx + 15, y0 - 8, t.p, 'wd-dtxt');
         P.text(cx, y0 + 62, t.V, 'wd-gtxt', 'middle');
         P.text(xc - 18, yo + 36, t.Qc, 'wd-dtxt'); P.text(xc - 18, yo + 52, t.Qc2, 'wd-dtxt'); P.text(W - 4, yi - 26, t.Qd, 'wd-dtxt', 'end'); P.text(W - 4, yi - 11, t.Qd2, 'wd-dtxt', 'end');
-        P.text(cx, yb + 38, t.store, 'wd-dtxt', 'middle');
+        
         return U.svg(W, H, P, 'The receiver between the compressor and the equipment');
     }
     window.AIRTANK = { calc: calc, draw: draw, SIZES: SIZES };

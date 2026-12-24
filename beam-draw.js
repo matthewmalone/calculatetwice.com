@@ -30,14 +30,14 @@
         this.line(x1, y1, x2 - Math.cos(a) * 3, y2 - Math.sin(a) * 3, cls || 'wd-load');
         this.poly([[x2, y2], [x2 - h * Math.cos(a - w), y2 - h * Math.sin(a - w)], [x2 - h * Math.cos(a + w), y2 - h * Math.sin(a + w)]], 'wd-loadhead', true, tip);
     };
-    Pen.prototype.dimH = function (xa, xb, yFrom, yAt, t) {
+    Pen.prototype.dimH = function (xa, xb, yFrom, yAt, t) { t = window.CORE.mm(t);
         var me = this, y = yAt;
         [xa, xb].forEach(function (x) { me.line(x, yFrom + (y > yFrom ? 2 : -2), x, y + (y > yFrom ? 4 : -4), 'wd-ext'); });
         this.line(xa, y, xb, y, 'wd-dim');
         [xa, xb].forEach(function (x) { me.line(x - 3.5, y + 3.5, x + 3.5, y - 3.5, 'wd-dim'); });
         if (t) { this.text((xa + xb) / 2, y - 6, t, 'wd-dtxt', 'middle'); }
     };
-    Pen.prototype.dimV = function (ya, yb, xFrom, xAt, t) {
+    Pen.prototype.dimV = function (ya, yb, xFrom, xAt, t) { t = window.CORE.mm(t);
         var me = this, x = xAt;
         [ya, yb].forEach(function (y) { me.line(xFrom + (x > xFrom ? 2 : -2), y, x + (x > xFrom ? 4 : -4), y, 'wd-ext'); });
         this.line(x, ya, x, yb, 'wd-dim');
@@ -136,8 +136,10 @@
             P.text(lx, y, l.t, 'sh-ltxt', 'middle');
         });
         /* field lengths and the whole */
-        var yd = bot + 50;
-        for (i = 0; i < n; i++) { P.dimH(X(V.bnd[i]), X(V.bnd[i + 1]), bot + 22, yd, (V.bnd[i + 1] - V.bnd[i]) * sc > 34 ? V.fmt.lenBare(V.bnd[i + 1] - V.bnd[i]) : ''); }
+        /* the figure of a span: with its unit where it fits, the number alone in a short span, none in a very short one */
+        function spanTxt(t, w) { return C.tl(C.mm(t)) + 4 <= w ? t : C.tl(C.mm(t)) - 20 <= w ? '\u2060' + t : ''; }
+        var yd = bot + 58;
+        for (i = 0; i < n; i++) { P.dimH(X(V.bnd[i]), X(V.bnd[i + 1]), bot + 22, yd, spanTxt(V.fmt.lenBare(V.bnd[i + 1] - V.bnd[i]), (V.bnd[i + 1] - V.bnd[i]) * sc)); }
         if (n > 1) { P.dimH(X(0), X(Lt), bot + 22, yd + 22, V.fmt.lenBare(Lt)); }
         return P.svgW('The beam along its length, with its supports and loads', W);
     }
@@ -188,8 +190,8 @@
             P.text(W - 2, two ? T - 21 : T - 7, o.right.unit, 'pl-ctxt', 'end');
         }
         (o.marks || []).forEach(function (m) { P.line(X(m[0]), T, X(m[0]), B, 'sh-mark'); P.text(X(m[0]) + 3, T + 9, m[1], 'pl-ctxt'); });
-        if (limOn) { [o.lim, -o.lim].forEach(function (v) { P.line(L, Y(v), R, Y(v), 'pl-req'); }); }
-        if (segsOn) { o.segs.forEach(function (s, i) { if (segOn[i]) { [s[2], -s[2]].forEach(function (v) { P.line(X(s[0]), Y(v), X(s[1]), Y(v), 'pl-req'); }); } }); }
+        if (limOn) { [o.lim, -o.lim].forEach(function (v) { P.line(L, Y(v), R, Y(v), 'pl-lim'); }); }
+        if (segsOn) { o.segs.forEach(function (s, i) { if (segOn[i]) { [s[2], -s[2]].forEach(function (v) { P.line(X(s[0]), Y(v), X(s[1]), Y(v), 'pl-lim'); }); } }); }
         if (pts.length > 1) { P.path(pts.map(function (p, i) { return (i ? 'L' : 'M') + f(X(p[0])) + ' ' + f(Y(p[1])); }).join(''), 'pl-curve'); }
         if (o.at && isFinite(o.at[1])) { P.line(X(o.at[0]), T, X(o.at[0]), B, 'pl-mark'); P.circle(X(o.at[0]), Y(o.at[1]), 3.5, 'pl-dot', o.at[2]); }
         var note = o.lim > 0 ? (limOn ? ' · ' + o.limName : ' · ' + o.limName + ', off the scale') : o.segs ? (segOn.every(Boolean) ? ' · ' + o.segName : segsOn ? ' · ' + o.segName + ', where near' : ' · ' + o.segName + ', off the scale') : '';
@@ -304,7 +306,7 @@
         details(V.id, V.dims).forEach(function (q) {
             var p1 = rot(q[1]), p2 = rot(q[2]), s1 = [X(p1[0]), Y(p1[1])], s2 = [X(p2[0]), Y(p2[1])], side = q[3] === 'in' ? 'in' : V.weak ? TURN[q[3]] : q[3];
             var val = Math.abs(q[0] === 'Ø' ? V.dims[1] : (Math.abs(s1[0] - s2[0]) > Math.abs(s1[1] - s2[1]) ? p2[0] - p1[0] : p2[1] - p1[1]));
-            var t = q[0] === 'Ø' ? 'Ø' + V.fmt(val) : q[0] + (q[4] && V.approx ? ' ≈ ' : ' ') + V.fmt(val);
+            var t = C.mm(q[0] === 'Ø' ? 'Ø' + V.fmt(val) : q[0] + (q[4] && V.approx ? ' ≈ ' : ' ') + V.fmt(val));
             var horiz = Math.abs(s1[0] - s2[0]) > Math.abs(s1[1] - s2[1]), tw = t.length * 6.2, k = side === 'in' ? 0 : used[side]++;
             var off = 16 + 20 * k, xa, xb, ya, yb, at;
             if (horiz) {
@@ -338,10 +340,13 @@
         function named(n, t) { return n === null ? null : !n ? t : n === 'Ø' ? 'Ø' + t : n + ' ' + t; }
         var wT = named(nm[0], V.wTxt), hT = named(nm[1], V.hTxt);
         if (wT !== null) {
+            wT = window.CORE.mm(wT);
             var yw = h + 18 + 20 * used.B;
             /* below the part only an upright axis comes down the middle */
             var midB = V.axisAngle !== undefined && Math.abs(Math.cos(V.axisAngle)) < 0.3;
-            P.dimH(0, w, h, yw, midB ? '' : wT);
+            var side = !midB && window.CORE.tl(wT) > w - 8;                 /* too short for its figure: the figure stands beside it */
+            P.dimH(0, w, h, yw, midB || side ? '' : wT);
+            if (side) { P.text(w + 8, yw + 4, wT, 'wd-dtxt'); }
             if (midB) { if (wT.length * 6.6 + 12 < w / 2) { P.text(w / 2 - 7, yw - 4, wT, 'wd-dtxt', 'end'); } else { P.text(w + 8, yw + 4, wT, 'wd-dtxt'); } }
         }
         if (hT !== null) { P.dimV(0, h, w, w + Math.max(30 + 22 * used.R, far), hT); }

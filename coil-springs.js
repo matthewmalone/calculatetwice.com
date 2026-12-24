@@ -195,7 +195,7 @@
         o.checks = [];
         check(o, o.nG < 2, 'ends', 'Ground coils fewer than two');
         check(o, d >= o.dmin - 1e-9 && d <= o.dmax + 1e-9, 'd', 'Wire within the range for the spring index and the material');
-        check(o, o.De <= L.Demax, 'De', 'Outer diameter within the largest standard size');
+        check(o, o.De <= L.Demax, 'De', 'Outside diameter within the largest standard size');
         check(o, o.c >= L.cmin && o.c <= L.cmax, 'c', 'Spring index between ' + L.cmin + ' and ' + L.cmax);
         check(o, n >= L.nmin, 'n', 'At least ' + L.nmin + ' active coils');
         check(o, L0 >= o.L0min - 1e-9 && L0 <= o.L0max + 1e-9, 'L0', 'Free length within the range for the pitch');
@@ -287,7 +287,7 @@
         o.cycle = [{ i: 0, F: o.F0, s: 0, L: o.L0, t: o.t0 }, { i: 1, F: F1, s: o.s1, L: o.L1, t: o.t1 }, { i: 8, F: F8, s: o.s8, L: o.L8, t: o.t8 }, { i: 9, F: o.F9, s: o.s9, L: o.L9, t: tau(o.F9) }];
         o.checks = [];
         check(o, d >= o.dmin - 1e-9 && d <= o.dmax + 1e-9, 'd', 'Wire within the range for the spring index and the material');
-        check(o, o.De <= L.Demax && o.Di > 0, 'De', 'Outer diameter within the largest standard size');
+        check(o, o.De <= L.Demax && o.Di > 0, 'De', 'Outside diameter within the largest standard size');
         check(o, o.c >= L.cmin && o.c <= L.cmax, 'c', 'Spring index between ' + L.cmin + ' and ' + L.cmax);
         check(o, n >= L.nmin, 'n', 'At least ' + L.nmin + ' active coils');
         check(o, LH >= o.LHmin - 1e-9 && LH <= o.LHmax + 1e-9 || hook === 16, 'LH', 'Hook height within the range for the hook');
@@ -907,8 +907,6 @@
             tags.push([lx, ly]);
             P.text(lx, ly, q[1] + ' ' + F.deg(q[0]), 'wd-dtxt', c >= 0 ? 'start' : 'end');
         });
-        P.text(0, R + 34, 'The torque winds the working leg ' + (sgn === 1 ? 'in the winding direction' : 'in the unwinding direction'), 'wd-small', 'middle');
-        P.text(0, R + 50, 'The coil diameter ' + (sgn === 1 ? 'decreases' : 'increases'), 'wd-small', 'middle');
         return P.svg('The angles between the legs, free and at the two torques', 320);
     }
     function torsionSide(o, S, F) {
@@ -927,7 +925,7 @@
         P.line(b[0], b[1], e1[0], e1[1], 'sg-wire', lw); P.line(a[0], a[1], e2[0], e2[1], 'sg-wire', lw);
         P.line(-12, 0, LK * sc + 12, 0, 'wd-axis');
         var yB = D / 2 * sc + d * sc;
-        P.dimH(0, LK * sc, yB, yB + 22, 'LK ' + F.len(LK)); P.text(LK * sc / 2, yB + 58, 'Wire d ' + F.len(d) + ', ' + (Math.round(n * 100) / 100) + ' coils', 'wd-dtxt', 'middle');
+        P.dimH(0, LK * sc, yB, yB + 22, 'LK ' + F.len(LK));
         /* the legs' lengths, beside each leg standing up from the body */
         if ((S.arm1 || 1) !== 2 && e1[1] < b[1]) { var xr = LK * sc + 16; P.line(b[0] + ww / 2 + 2, e1[1], xr + 4, e1[1], 'wd-ext'); P.line(b[0] + ww / 2 + 2, b[1], xr + 4, b[1], 'wd-ext'); P.line(xr, e1[1], xr, b[1], 'wd-dim'); P.line(xr - 3, e1[1] + 3, xr + 3, e1[1] - 3, 'wd-dim'); P.line(xr - 3, b[1] + 3, xr + 3, b[1] - 3, 'wd-dim'); P.text(xr + 6, (e1[1] + b[1]) / 2 + 4, 'LR1 ' + F.len(o.LR1), 'wd-dtxt', 'start'); }
         if ((S.arm2 || 1) !== 2 && e2[1] < a[1]) { var xl = -16; P.line(a[0] - ww / 2 - 2, e2[1], xl - 4, e2[1], 'wd-ext'); P.line(xl, e2[1], xl, a[1], 'wd-dim'); P.line(xl - 3, e2[1] + 3, xl + 3, e2[1] - 3, 'wd-dim'); P.text(xl - 6, (e2[1] + a[1]) / 2 + 4, 'LR2 ' + F.len(o.LR2), 'wd-dtxt', 'end'); }

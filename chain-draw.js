@@ -5,6 +5,7 @@
     'use strict';
     var C = window.CORE;
     function f(v) { return +v.toFixed(1); }
+    function dm(v) { return d(v) + '\u00a0' + C.unit('len'); }
     function d(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 3 : 2); }
     function name(c) { return c.no.replace(/\s*-\s*/g, '-'); }
     /* a dimension line with ticks at both ends */
@@ -46,16 +47,16 @@
         /* the pitch over the middle link and the plate height at the right */
         var yp = top - 14, xa = X(p), xb = X(2 * p);
         o += '<line x1="' + f(xa) + '" y1="' + f(yc - 4) + '" x2="' + f(xa) + '" y2="' + f(yp - 4) + '" class="cd-ext"/><line x1="' + f(xb) + '" y1="' + f(yc - 4) + '" x2="' + f(xb) + '" y2="' + f(yp - 4) + '" class="cd-ext"/>';
-        o += dimLine(xa, yp, xb, yp) + '<text x="' + f((xa + xb) / 2) + '" y="' + f(yp - 5) + '" text-anchor="middle" class="cd-t cd-ts cd-bg">p ' + d(p) + '</text>';
+        o += dimLine(xa, yp, xb, yp) + '<text x="' + f((xa + xb) / 2) + '" y="' + f(yp - 5) + '" text-anchor="middle" class="cd-t cd-ts cd-bg">p ' + dm(p) + '</text>';
         var xh = cx1 + 14;
         o += '<line x1="' + f(X(3 * p)) + '" y1="' + f(yc - R2) + '" x2="' + f(xh + 4) + '" y2="' + f(yc - R2) + '" class="cd-ext"/><line x1="' + f(X(3 * p)) + '" y1="' + f(yc + R2) + '" x2="' + f(xh + 4) + '" y2="' + f(yc + R2) + '" class="cd-ext"/>';
-        o += dimLine(xh, yc - R2, xh, yc + R2) + '<text x="' + f(xh + 5) + '" y="' + f(yc) + '" text-anchor="middle" dy="0.9em" transform="rotate(-90 ' + f(xh + 5) + ' ' + f(yc) + ')" class="cd-t cd-ts cd-bg">h ' + d(g) + '</text>';
+        o += dimLine(xh, yc - R2, xh, yc + R2) + '<text x="' + f(xh + 5) + '" y="' + f(yc) + '" text-anchor="middle" dy="0.9em" transform="rotate(-90 ' + f(xh + 5) + ' ' + f(yc) + ')" class="cd-t cd-ts cd-bg">h ' + dm(g) + '</text>';
         /* roller and pin diameters, with leaders */
         var yl = yc + R2 + 24, ar = P.rol / 2 * sc, an = 2.2;
         o += '<line x1="' + f(X(p) + ar * Math.cos(an)) + '" y1="' + f(yc + ar * Math.sin(an)) + '" x2="' + f(X(p) - 8) + '" y2="' + f(yl - 10) + '" class="cd-lead"/>';
-        o += '<text x="' + f(X(p) - 4) + '" y="' + f(yl) + '" text-anchor="end" class="cd-t cd-ts cd-bg">d1 ' + d(P.rol) + (P.word ? ' ' + P.word : '') + '</text>';
+        o += '<text x="' + f(Math.max(X(p) - 4, 8.2 * ('d1 ' + dm(P.rol) + ' ' + (P.word || '')).length)) + '" y="' + f(yl) + '" text-anchor="end" class="cd-t cd-ts cd-bg">d1 ' + dm(P.rol) + (P.word ? ' ' + P.word : '') + '</text>';
         o += '<line x1="' + f(X(2 * p) + 1) + '" y1="' + f(yc + 1) + '" x2="' + f(X(2 * p) + 8) + '" y2="' + f(yl - 10) + '" class="cd-lead"/>';
-        o += '<text x="' + f(X(2 * p) + 4) + '" y="' + f(yl) + '" class="cd-t cd-ts cd-bg">d2 ' + d(P.pin) + ' pin</text>';
+        o += '<text x="' + f(Math.max(X(2 * p) + 4, Math.max(X(p) - 4, 8.2 * ('d1 ' + dm(P.rol) + ' ' + (P.word || '')).length) + 12)) + '" y="' + f(yl) + '" class="cd-t cd-ts cd-bg">d2 ' + dm(P.pin) + ' pin</text>';
         var H = Math.round(yl + 10);
         return { svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +
             C.esc('Side view of chain ' + name(ch) + ': pitch ' + d(p) + ', roller diameter ' + d(P.rol) + ', pin diameter ' + d(P.pin) + ', plate height ' + d(g) + ' ' + P.unit) + '">' + o + '</svg>', scale: sc };
@@ -89,34 +90,34 @@
            strand spacing over the first two. A name goes over its dimension when it fits clear of any centre line, or else
            out to the right, beyond the width over the plates, on the dimension line drawn on to it */
         var c0 = centres[0], cN = centres[centres.length - 1], yPl = yc - R2 - 2, xOut = U(cN + b2 / 2) + 9, crossed = P.multi && P.n === 2;
-        function hdim(u0, u1, y, label) {
+        function hdim(u0, u1, y, label) { label = window.CORE.mm(label);
             var xa = U(u0), xb = U(u1), w = tw(label), mid = (xa + xb) / 2;
             var s = '<line x1="' + f(xa) + '" y1="' + f(yPl) + '" x2="' + f(xa) + '" y2="' + f(y - 4) + '" class="cd-ext"/><line x1="' + f(xb) + '" y1="' + f(yPl) + '" x2="' + f(xb) + '" y2="' + f(y - 4) + '" class="cd-ext"/>' + dimLine(xa, y, xb, y);
             if (!crossed && xb - xa - 10 >= w) { return s + txt(mid, y - 5, label); }
             return s + '<line x1="' + f(xb) + '" y1="' + f(y) + '" x2="' + f(xOut - 3) + '" y2="' + f(y) + '" class="cd-dim"/>' + txt(xOut, y + 4, label, 'start');
         }
-        o += hdim(cN - b1 / 2, cN + b1 / 2, top - 14, 'b1 ' + d(b1));
-        o += hdim(cN - b2 / 2, cN + b2 / 2, top - 36, 'b2 ' + d(b2));
+        o += hdim(cN - b1 / 2, cN + b1 / 2, top - 14, 'b1 ' + dm(b1));
+        o += hdim(cN - b2 / 2, cN + b2 / 2, top - 36, 'b2 ' + dm(b2));
         if (P.multi) {
             var ye = top - 58;
-            o += dimLine(U(centres[0]), ye, U(centres[1]), ye) + txt((U(centres[0]) + U(centres[1])) / 2, ye - 5, 'pt ' + d(P.e));
+            o += dimLine(U(centres[0]), ye, U(centres[1]), ye) + txt((U(centres[0]) + U(centres[1])) / 2, ye - 5, 'pt ' + dm(P.e));
         }
         /* on the right, smallest nearest the part: the pin diameter, then the plate height */
         var xEnd = U(uR), xd = xEnd + 14, xh = xd + 26, xPl = U(plateHalf);
         /* the pin's name runs along its dimension, so it must stay between the extension lines of the plate height */
-        if (tw('d2 ' + d(P.pin)) / 2 <= R2 - 3) {
+        if (tw('d2 ' + dm(P.pin)) / 2 <= R2 - 3) {
             o += '<line x1="' + f(xEnd + 2) + '" y1="' + f(yc - hp) + '" x2="' + f(xd + 4) + '" y2="' + f(yc - hp) + '" class="cd-ext"/><line x1="' + f(xEnd + 2) + '" y1="' + f(yc + hp) + '" x2="' + f(xd + 4) + '" y2="' + f(yc + hp) + '" class="cd-ext"/>';
-            o += dimLine(xd, yc - hp, xd, yc + hp) + txt(xd + 5, yc, 'd2 ' + d(P.pin), 'middle', true);
+            o += dimLine(xd, yc - hp, xd, yc + hp) + txt(xd + 5, yc, 'd2 ' + dm(P.pin), 'middle', true);
         }
         o += '<line x1="' + f(xPl + 2) + '" y1="' + f(yc - R2) + '" x2="' + f(xh + 4) + '" y2="' + f(yc - R2) + '" class="cd-ext"/><line x1="' + f(xPl + 2) + '" y1="' + f(yc + R2) + '" x2="' + f(xh + 4) + '" y2="' + f(yc + R2) + '" class="cd-ext"/>';
-        o += dimLine(xh, yc - R2, xh, yc + R2) + txt(xh + 5, yc, 'h ' + d(g), 'middle', true);
+        o += dimLine(xh, yc - R2, xh, yc + R2) + txt(xh + 5, yc, 'h ' + dm(g), 'middle', true);
         /* below: the plate thicknesses with leaders, then, smallest nearest the part, the width over the outer plates, the pin
            length and the pin of a connecting link */
         var yS = yc + R2 + 20, cN = centres[centres.length - 1];
         var xo = U(c0 - b2 / 2 - 0.15 - s2 / 2), xi = U(cN + (b1 + b2) / 4);
-        var t2 = 's2 ' + d(s2) + ' outer plate', t1 = 's1 ' + d(s1) + ' inner plate';
-        if (xi - xo < tw(t1) + tw(t2) + 16) { t2 = 's2 ' + d(s2) + ' outer'; t1 = 's1 ' + d(s1) + ' inner'; }
-        if (xi - xo < tw(t1) + tw(t2) + 16) { t2 = 's2 ' + d(s2); t1 = 's1 ' + d(s1); }
+        var t2 = 's2 ' + dm(s2) + ' outer plate', t1 = 's1 ' + dm(s1) + ' inner plate';
+        if (xi - xo < tw(t1) + tw(t2) + 16) { t2 = 's2 ' + dm(s2) + ' outer'; t1 = 's1 ' + dm(s1) + ' inner'; }
+        if (xi - xo < tw(t1) + tw(t2) + 16) { t2 = 's2 ' + dm(s2); t1 = 's1 ' + dm(s1); }
         o += '<line x1="' + f(xo) + '" y1="' + f(yc + R2 + 1) + '" x2="' + f(xo + 6) + '" y2="' + f(yS - 10) + '" class="cd-lead"/>' + txt(xo + 4, yS, t2, 'start');
         /* where even the short names meet, the inner plate's name goes a row lower */
         var y1 = xi - xo < tw(t1) + tw(t2) + 8 ? yS + 15 : yS;
@@ -129,13 +130,13 @@
         function fitName(full, short, room) { return tw(full) <= room ? full : short; }
         if (hasB) {
             o += '<line x1="' + f(ba) + '" y1="' + f(yc + R2 + 2) + '" x2="' + f(ba) + '" y2="' + f(yB + 4) + '" class="cd-ext"/><line x1="' + f(bb) + '" y1="' + f(yc + R2 + 2) + '" x2="' + f(bb) + '" y2="' + f(yB + 4) + '" class="cd-ext"/>';
-            o += dimLine(ba, yB, bb, yB) + txt((ba + bb) / 2, yB + 14, fitName('B ' + d(Bw) + ' over the plates', 'B ' + d(Bw), (bFirst ? lb - la : bb - ba) - 8));
+            o += dimLine(ba, yB, bb, yB) + txt((ba + bb) / 2, yB + 14, fitName('B ' + dm(Bw) + ' over the plates', 'B ' + dm(Bw), (bFirst ? lb - la : bb - ba) - 8));
         }
         o += '<line x1="' + f(la) + '" y1="' + f(yc + hp + 2) + '" x2="' + f(la) + '" y2="' + f((l2 ? yl2 : yl1) + 4) + '" class="cd-ext"/><line x1="' + f(lb) + '" y1="' + f(yc + hp + 2) + '" x2="' + f(lb) + '" y2="' + f(yl1 + 4) + '" class="cd-ext"/>';
-        o += dimLine(la, yl1, lb, yl1) + txt((la + lb) / 2, yl1 + 14, fitName('l1 ' + d(l1) + ' pin length', 'l1 ' + d(l1), (hasB && !bFirst ? bb - ba : lb - la) - 8));
+        o += dimLine(la, yl1, lb, yl1) + txt((la + lb) / 2, yl1 + 14, fitName('l1 ' + dm(l1) + ' pin length', 'l1 ' + dm(l1), (hasB && !bFirst ? bb - ba : lb - la) - 8));
         if (l2) {
             o += '<line x1="' + f(lc) + '" y1="' + f(yc + hp + 2) + '" x2="' + f(lc) + '" y2="' + f(yl2 + 4) + '" class="cd-ext"/>';
-            o += dimLine(la, yl2, lc, yl2) + txt((la + lc) / 2, yl2 + 14, 'l2 ' + d(l2) + ' at a connecting link');
+            o += dimLine(la, yl2, lc, yl2) + txt((la + lc) / 2, yl2 + 14, 'l2 ' + dm(l2) + ' at a connecting link');
         }
         var H = Math.round(Math.max(l2 ? yl2 : yl1, hasB ? yB : 0) + 22);
         return { svg: '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +

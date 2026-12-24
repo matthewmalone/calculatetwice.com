@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anchor Bolt Capacity Calculator: ACI 318 Tension and Shear</title>
+    <meta name="description" content="Calculate concrete anchor bolt capacity to ACI 318 chapter 17: breakout, pullout, pryout, side-face blowout, bond and steel strength in tension and shear.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/anchor-bolt-capacity.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Anchor Bolt Capacity Calculator: ACI 318 Tension and Shear">
+    <meta property="og:description" content="Calculate concrete anchor bolt capacity to ACI 318 chapter 17: breakout, pullout, pryout, side-face blowout, bond and steel strength in tension and shear.">
+    <meta property="og:url" content="https://www.calculatetwice.com/anchor-bolt-capacity.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Anchor Bolt Capacity Calculator: ACI 318 Tension and Shear">
+    <meta name="twitter:description" content="Calculate concrete anchor bolt capacity to ACI 318 chapter 17: breakout, pullout, pryout, side-face blowout, bond and steel strength in tension and shear.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/anchor-bolt-capacity.html#app", "name": "Anchor Bolt Capacity Calculator", "alternateName": "Anchor Bolt Capacity", "url": "https://www.calculatetwice.com/anchor-bolt-capacity.html", "description": "Calculate concrete anchor bolt capacity to ACI 318 chapter 17: breakout, pullout, pryout, side-face blowout, bond and steel strength in tension and shear.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Base Plates and Anchors", "keywords": ["concrete anchor calculator", "ACI 318 chapter 17", "concrete breakout strength", "pullout strength", "pryout", "adhesive anchor", "anchor group"], "about": [{"@type": "Thing", "name": "Anchor Bolt Capacity"}, {"@type": "Thing", "name": "Base Plates and Anchors"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Steel: ISO 898-1, ISO 3506-1, ASTM F1554 and AWS D1.1. Post-installed anchors: the product approval gives the category, the pullout and the bond strength."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/anchor-bolt-capacity.html#webpage", "url": "https://www.calculatetwice.com/anchor-bolt-capacity.html", "name": "Anchor Bolt Capacity Calculator: ACI 318 Tension and Shear", "description": "Calculate concrete anchor bolt capacity to ACI 318 chapter 17: breakout, pullout, pryout, side-face blowout, bond and steel strength in tension and shear.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/anchor-bolt-capacity.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/anchor-bolt-capacity.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/anchor-bolt-capacity.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Strength", "item": "https://www.calculatetwice.com/#sec-structures-and-strength"}, {"@type": "ListItem", "position": 3, "name": "Base Plates and Anchors", "item": "https://www.calculatetwice.com/#grp-base-plates-and-anchors"}, {"@type": "ListItem", "position": 4, "name": "Anchor Bolt Capacity", "item": "https://www.calculatetwice.com/anchor-bolt-capacity.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#anchor-bolt-capacity">Anchor Bolt Capacity</a>
+        <a href="#anchor">Anchor</a>
+        <a href="#group">Group and Edges</a>
+        <a href="#concrete">Concrete</a>
+        <a href="#loads">Loads</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#failures">Failure Modes</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="anchor-bolt-capacity">
+        <h1 class="mb-3">Anchor Bolt Capacity</h1>
+        <p>Calculate the tension and shear strength of anchor bolts in concrete after ACI 318, chapter 17. The page checks the steel, concrete breakout, pullout, side-face blowout, bond and pryout of cast-in and post-installed anchors, for single anchors and groups near edges, and combines tension and shear.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Anchor Bolt Capacity</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#anchor" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+            <div class="alert alert-warning mt-3 mb-0" id="limitWarn">Take the minimum edge distance, spacing and concrete thickness of post-installed anchors from the product approval. The page compares the edge distance and the spacing with general values only.</div>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="anchor">
+        <h2 class="border-top pt-4 mt-5">Anchor</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_kd">
+            <label for="in_kd">Type of anchor</label>
+            <select class="form-select" id="in_kd" data-k="kd"><option value="head">Cast in, bolt with a head or nut</option><option value="stud">Cast in, welded headed stud</option><option value="hook">Cast in, hooked bolt</option><option value="exp">Post installed, expansion or undercut</option><option value="bond">Post installed, adhesive</option></select>
+        </div>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Size</label>
+            <select class="form-select" id="in_th" data-k="th"></select>
+        </div>
+        <div class="calc-row" id="r_ds">
+            <label for="in_ds">Diameter of the stud</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ds" data-k="ds" data-kind="len" data-min="3" data-max="60" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_gr">
+            <label for="in_gr">Steel<span class="calc-hint"><span id="grHint"></span></span></label>
+            <select class="form-select" id="in_gr" data-k="gr"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_fu">
+            <label for="in_fu">Tensile and yield strength of the steel</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_fu" data-k="fu" data-kind="stress" data-min="200" data-max="1500" step="any" inputmode="decimal" aria-label="Tensile strength of the steel"><span class="input-group-text" data-unit="stress"></span></div><div class="input-group"><input type="number" class="form-control" id="in_fy" data-k="fy" data-kind="stress" data-min="100" data-max="1500" step="any" inputmode="decimal" aria-label="Yield strength of the steel"><span class="input-group-text" data-unit="stress"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_du">
+            <label for="in_du">Ductile steel</label>
+            <select class="form-select" id="in_du" data-k="du"><option value="y">Yes, at least 14 % elongation</option><option value="n">No</option></select>
+        </div>
+        <div class="calc-row" id="r_h">
+            <label for="in_h">Embedment depth, h<sub>ef</sub><span class="calc-hint">From the surface to the head, the end of the sleeve or the end of the adhesive</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_h" data-k="h" data-kind="len" data-min="20" data-max="2000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Ab">
+            <label for="in_Ab">Bearing area of the head<span class="calc-hint">Leave blank for a hexagon head</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Ab" data-k="Ab" data-null placeholder="Automatic" data-kind="area" data-min="10" data-max="100000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="area"></span></div>
+        </div>
+        <div class="calc-row" id="r_eh">
+            <label for="in_eh">Length of the hook<span class="calc-hint">From the inside of the bolt to the end of the hook</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eh" data-k="eh" data-kind="len" data-min="5" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Np">
+            <label for="in_Np">Pullout strength of one anchor<span class="calc-hint">From the product approval. Leave blank when pullout does not govern</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Np" data-k="Np" data-null placeholder="Not governing" data-kind="kn" data-min="0.01" data-max="1000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_tc">
+            <label for="in_tc">Bond strength in cracked and in uncracked concrete<span class="calc-hint">From the product approval. 1.4 MPa and 6.9 MPa are the minimum values of ACI 318</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_tc" data-k="tc" data-kind="stress" data-min="0.2" data-max="60" step="any" inputmode="decimal" aria-label="Bond strength in cracked concrete"><span class="input-group-text" data-unit="stress"></span></div><div class="input-group"><input type="number" class="form-control" id="in_tu" data-k="tu" data-kind="stress" data-min="0.2" data-max="60" step="any" inputmode="decimal" aria-label="Bond strength in uncracked concrete"><span class="input-group-text" data-unit="stress"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_ca">
+            <label for="in_ca">Anchor category<span class="calc-hint">From the product approval</span></label>
+            <select class="form-select" id="in_ca" data-k="ca"><option value="1">1, low sensitivity to the installation</option><option value="2">2, medium</option><option value="3">3, high</option></select>
+        </div>
+    </section>
+
+    <section id="group">
+        <h2 class="border-top pt-4 mt-5">Group and Edges</h2>
+        <div class="calc-row" id="r_nx">
+            <label for="in_nx">Rows along the shear, and anchors in a row</label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_nx" data-k="nx" data-min="1" data-max="8" data-d="0" data-int step="any" inputmode="decimal" aria-label="Rows of anchors along the shear"><input type="number" class="form-control" id="in_ny" data-k="ny" data-min="1" data-max="8" data-d="0" data-int step="any" inputmode="decimal" aria-label="Anchors in a row"></div>
+        </div>
+        <div class="calc-row" id="r_sx">
+            <label for="in_sx">Spacing along and across the shear</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_sx" data-k="sx" data-kind="len" data-min="10" data-max="5000" data-d="3" step="any" inputmode="decimal" aria-label="Spacing along the shear"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_sy" data-k="sy" data-kind="len" data-min="10" data-max="5000" data-d="3" step="any" inputmode="decimal" aria-label="Spacing across the shear"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_c1">
+            <label for="in_c1">Edge in the direction of the shear, c<sub>a1</sub><span class="calc-hint">From the first row of anchors. Leave blank without an edge nearby</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c1" data-k="c1" data-null placeholder="No edge" data-kind="len" data-min="10" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_c2">
+            <label for="in_c2">Edge behind the anchors</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c2" data-k="c2" data-null placeholder="No edge" data-kind="len" data-min="10" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_c3">
+            <label for="in_c3">Edge on the left side</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c3" data-k="c3" data-null placeholder="No edge" data-kind="len" data-min="10" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_c4">
+            <label for="in_c4">Edge on the right side</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c4" data-k="c4" data-null placeholder="No edge" data-kind="len" data-min="10" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="concrete">
+        <h2 class="border-top pt-4 mt-5">Concrete</h2>
+        <div class="calc-row" id="r_fc">
+            <label for="in_fc">Compressive strength, f<sub>c</sub>′<span class="calc-hint">Cylinder strength at 28 days</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_fc" data-k="fc" data-kind="stress" data-min="10" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_ha">
+            <label for="in_ha">Thickness of the concrete</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ha" data-k="ha" data-kind="len" data-min="30" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_cr">
+            <label for="in_cr">State of the concrete</label>
+            <select class="form-select" id="in_cr" data-k="cr"><option value="y">Cracked</option><option value="n">Uncracked under service loads</option></select>
+        </div>
+        <div class="calc-row" id="r_su">
+            <label for="in_su">Reinforcement across the breakout</label>
+            <select class="form-select" id="in_su" data-k="su"><option value="n">None</option><option value="y">Supplementary reinforcement</option></select>
+        </div>
+        <div class="calc-row" id="r_eg">
+            <label for="in_eg">Reinforcement along the edge<span class="calc-hint">For a breakout towards the edge in cracked concrete</span></label>
+            <select class="form-select" id="in_eg" data-k="eg" data-num><option value="1">None, or bars smaller than 13 mm</option><option value="1.2">Bars of at least 13 mm</option><option value="1.4">Bars of at least 13 mm with stirrups</option></select>
+        </div>
+        <div class="calc-row" id="r_la">
+            <label for="in_la">Type of concrete</label>
+            <select class="form-select" id="in_la" data-k="la" data-num><option value="1">Normal weight</option><option value="0.85">Sand and lightweight aggregate</option><option value="0.75">All lightweight</option></select>
+        </div>
+    </section>
+
+    <section id="loads">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <div class="calc-row" id="r_N">
+            <label for="in_N">Tension on the group, N<span class="calc-hint">Factored load</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_N" data-k="N" data-kind="kn" data-min="0" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_V">
+            <label for="in_V">Shear on the group, V<span class="calc-hint">Factored load, towards the edge</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_V" data-k="V" data-kind="kn" data-min="0" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_en">
+            <label for="in_en">Eccentricity of the tension, along and across the shear<span class="calc-hint">From the centre of the group. Positive towards the edge in the direction of the shear, and towards the left</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_en" data-k="en" data-kind="len" data-min="-5000" data-max="5000" data-d="3" step="any" inputmode="decimal" aria-label="Offset of the tension along the shear"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_ey" data-k="ey" data-kind="len" data-min="-5000" data-max="5000" data-d="3" step="any" inputmode="decimal" aria-label="Offset of the tension across the shear"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_ev">
+            <label for="in_ev">Eccentricity of the shear<span class="calc-hint">Across the shear, from the centre of the group. Positive towards the left. It adds a torsion</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ev" data-k="ev" data-kind="len" data-min="-5000" data-max="5000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_gt">
+            <label for="in_gt">Grout under the plate</label>
+            <select class="form-select" id="in_gt" data-k="gt" data-num><option value="n">No</option><option value="y">Yes, lowers the shear strength by 20 %</option></select>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="failures">
+        <h2 class="border-top pt-4 mt-5">Failure Modes</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>An anchor fails in the steel or in the concrete. The page calculates each way with its own resistance factor, and the lowest result governs.</li>
+            <li>The plate counts as stiff and all anchors as equal. A tension beside the centre loads the anchors on that side more, and can press the plate down on the other side. Only the anchors in tension then count for the breakout. A shear beside the centre adds a torsion, which loads each anchor square to its distance from the centre.</li>
+            <li>Breakout pulls a cone out of the concrete. The cone reaches 1.5 times the embedment to each side. Edges and other anchors inside this distance cut its area.</li>
+            <li>Pullout draws a single anchor through the concrete. For cast-in anchors it follows from the bearing area of the head or the hook, for post-installed anchors from tests of the product.</li>
+            <li>Adhesive anchors can also fail along the bond. This strength depends on the product, the temperature, the hole and the load over time. For a load that stays on, reduce the bond strength to 55 %.</li>
+            <li>Shear towards an edge breaks out a wedge of concrete. Away from edges a short and stiff anchor levers a cone out behind it, which is called pryout.</li>
+            <li>Tension and shear act together. Up to 20 % use of one, the other can use its full strength. Above that, the two shares may add up to 1.2.</li>
+            <li>The anchor must lie inside the concrete. The page rejects an edge closer than the head, or than the shank of an anchor without a head, and heads that touch each other. The cover needed over a cast-in anchor is 20 mm to 75 mm by ACI 318, depending on the exposure.</li>
+            <li>The loads are factored loads. Earthquake loads, the design of reinforcement that carries the anchor force and the bending of a stand-off anchor are not included.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Method: ACI 318-19, chapter 17, with the concrete breakout, pullout, side-face blowout, bond and pryout strength and the resistance factors of its tables.</li>
+            <li>Steel: ISO 898-1, ISO 3506-1, ASTM F1554 and AWS D1.1. Post-installed anchors: the product approval gives the category, the pullout and the bond strength.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Load of an Anchor</h3>
+<dl class="eq-list">
+<dt>Tension</dt><dd><span class="eq"><var>N</var><sub>i</sub> = <span class="eq-fr"><span><var>N</var></span><span><var>n</var></span></span> + <span class="eq-fr"><span><var>N</var> <var>e</var><sub>x</sub> <var>x</var><sub>i</sub></span><span>Σ <var>x</var><sub>i</sub><sup>2</sup></span></span> + <span class="eq-fr"><span><var>N</var> <var>e</var><sub>y</sub> <var>y</var><sub>i</sub></span><span>Σ <var>y</var><sub>i</sub><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>i</sub></span></th><td>Tension of the anchor i</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Tension on the group</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of anchors</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>x</sub>, <var>e</var><sub>y</sub></span></th><td>Eccentricity of the tension along and across the shear</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub>, <var>y</var><sub>i</sub></span></th><td>Distance of the anchor from the centre of the group</td><td>mm</td></tr></tbody></table></dd>
+<dt>Shear</dt><dd><span class="eq"><var>V</var><sub>i</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>V</var></span><span><var>n</var></span></span> + <span class="eq-fr"><span><var>V</var> <var>e</var><sub>V</sub> <var>y</var><sub>i</sub></span><span><var>I</var><sub>p</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup> + <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>V</var> <var>e</var><sub>V</sub> <var>x</var><sub>i</sub></span><span><var>I</var><sub>p</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>i</sub></span></th><td>Shear of the anchor i</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Shear on the group</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of anchors</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>V</sub></span></th><td>Eccentricity of the shear</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub>, <var>y</var><sub>i</sub></span></th><td>Distance of the anchor from the centre of the group</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>p</sub></span></th><td>Σ (x<sub>i</sub>² + y<sub>i</sub>²)</td><td>mm²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Tension</h3>
+<dl class="eq-list">
+<dt>Steel</dt><dd><span class="eq"><var>N</var><sub>sa</sub> = <var>A</var><sub>se</sub> <var>f</var><sub>uta</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>sa</sub></span></th><td>Strength of one anchor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>se</sub></span></th><td>Stress area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>uta</sub></span></th><td>Tensile strength, up to 1.9 f<sub>ya</sub> and 860 MPa</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Concrete breakout</dt><dd><span class="eq"><var>N</var><sub>cb</sub> = <span class="eq-fr"><span><var>A</var><sub>Nc</sub></span><span>9 <var>h</var><sub>ef</sub><sup>2</sup></span></span> <var>ψ</var> <var>k</var><sub>c</sub> <var>λ</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>f</var><sub>c</sub>′</span></span> <var>h</var><sub>ef</sub><sup>1.5</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>cb</sub></span></th><td>Strength of the group</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>Nc</sub></span></th><td>Area of the cone at the surface, cut by the edges</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>ef</sub></span></th><td>Embedment depth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Factors for eccentricity, edges, cracks and splitting</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>10 for cast-in and 7 for post-installed anchors</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Factor for lightweight concrete, reduced to 0.8 of it for post-installed anchors</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>c</sub>′</span></th><td>Compressive strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Pullout</dt><dd><span class="eq"><var>N</var><sub>p</sub> = 8 <var>A</var><sub>brg</sub> <var>f</var><sub>c</sub>′, or 0.9 <var>f</var><sub>c</sub>′ <var>e</var><sub>h</sub> <var>d</var><sub>a</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>p</sub></span></th><td>Strength of one anchor with a head, or with a hook. 1.4 times as much in uncracked concrete</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>brg</sub></span></th><td>Bearing area of the head</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>c</sub>′</span></th><td>Compressive strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>h</sub>, <var>d</var><sub>a</sub></span></th><td>Length of the hook, up to 4.5 diameters, and diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Side-face blowout</dt><dd><span class="eq"><var>N</var><sub>sb</sub> = 13 <var>c</var><sub>a1</sub> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>A</var><sub>brg</sub></span></span> <var>λ</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>f</var><sub>c</sub>′</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>sb</sub></span></th><td>Strength of one headed anchor deeper than 2.5 times its edge distance</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>a1</sub></span></th><td>Minimum edge distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>brg</sub></span></th><td>Bearing area of the head</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Factor for lightweight concrete</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>c</sub>′</span></th><td>Compressive strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Bond</dt><dd><span class="eq"><var>N</var><sub>a</sub> = <span class="eq-fr"><span><var>A</var><sub>Na</sub></span><span>4 <var>c</var><sub>Na</sub><sup>2</sup></span></span> <var>ψ</var> <var>λ</var> <var>τ</var> π <var>d</var><sub>a</sub> <var>h</var><sub>ef</sub>, <var>c</var><sub>Na</sub> = 10 <var>d</var><sub>a</sub> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>τ</var><sub>uncr</sub></span><span>7.6</span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>a</sub></span></th><td>Strength of the group of adhesive anchors</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>Na</sub></span></th><td>Influence area of the bond, cut by the edges</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>Na</sub></span></th><td>Reach of the bond</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Factors for eccentricity, edges and splitting</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>0.6 times the factor for lightweight concrete, 1 for normal weight</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>τ</var>, <var>τ</var><sub>uncr</sub></span></th><td>Bond strength, and in uncracked concrete</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>a</sub>, <var>h</var><sub>ef</sub></span></th><td>Diameter and embedment depth</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Shear</h3>
+<dl class="eq-list">
+<dt>Steel</dt><dd><span class="eq"><var>V</var><sub>sa</sub> = 0.6 <var>A</var><sub>se</sub> <var>f</var><sub>uta</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>sa</sub></span></th><td>Strength of one anchor. A welded stud has 1.0 instead of 0.6</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>se</sub></span></th><td>Stress area</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>uta</sub></span></th><td>Tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Breakout towards the edge</dt><dd><span class="eq"><var>V</var><sub>cb</sub> = <span class="eq-fr"><span><var>A</var><sub>Vc</sub></span><span>4.5 <var>c</var><sub>a1</sub><sup>2</sup></span></span> <var>ψ</var> <var>V</var><sub>b</sub>, <var>V</var><sub>b</sub> = min <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>0.6 <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>l</var><sub>e</sub></span><span><var>d</var><sub>a</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>0.2</sup> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>d</var><sub>a</sub></span></span>, 3.7<span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> <var>λ</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>f</var><sub>c</sub>′</span></span> <var>c</var><sub>a1</sub><sup>1.5</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>cb</sub>, <var>V</var><sub>b</sub></span></th><td>Strength of the group and of one anchor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>Vc</sub></span></th><td>Area of the breakout at the edge face</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>a1</sub></span></th><td>Distance to the edge along the shear</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ψ</var></span></th><td>Factors for eccentricity, side edges, cracks and thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>e</sub></span></th><td>Embedment depth, up to 8 diameters</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>a</sub></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Factor for lightweight concrete</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>c</sub>′</span></th><td>Compressive strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Pryout</dt><dd><span class="eq"><var>V</var><sub>cp</sub> = <var>k</var><sub>cp</sub> <var>N</var><sub>cp</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>cp</sub></span></th><td>Strength of the group</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>cp</sub></span></th><td>1 for an embedment below 65 mm, otherwise 2</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>cp</sub></span></th><td>Breakout strength, or the bond strength when it is lower</td><td>N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Tension and Shear Together</h3>
+<dl class="eq-list">
+<dt>Interaction</dt><dd><span class="eq"><span class="eq-fr"><span><var>N</var></span><span><var>φ</var> <var>N</var><sub>n</sub></span></span> + <span class="eq-fr"><span><var>V</var></span><span><var>φ</var> <var>V</var><sub>n</sub></span></span> ≤ 1.2</span><span class="eq-note">Applies when both shares are above 0.2</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var>, <var>V</var></span></th><td>Factored tension and shear</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>φ</var> <var>N</var><sub>n</sub>, <var>φ</var> <var>V</var><sub>n</sub></span></th><td>Minimum design strengths</td><td>N</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="steel-base-plate-design.html">Steel Base Plate Design</a><span class="text-body-secondary">Plate thickness and anchor tension under a column.</span></li>
+            <li><a href="bolt-group-load-distribution.html">Bolt Group Load Distribution</a><span class="text-body-secondary">Tension and shear of each bolt of a group.</span></li>
+            <li><a href="thread-engagement-and-stripping.html">Thread Engagement and Stripping</a><span class="text-body-secondary">Minimum length of a tapped hole.</span></li>
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">Preload, working loads, yield, slip and fatigue of a joint.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#anchor-bolt-capacity" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="thread.js?v=323e5bc8a6"></script>
+<script src="fastening.js?v=323e5bc8a6"></script>
+<script src="anchorage.js?v=323e5bc8a6"></script>
+<script src="joint-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Anchor Bolt Capacity. The method is in anchorage.js, the sizes of the threads in fastening.js, the drawings in joint-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.JOINTDRAW, M = window.ANCHORAGE, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(id) { $(id || 'in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Entered allowable stress</option>'; }
+    function P_(v, n) { return show('press', v, n || 4); }
+    function st(v, n) { return show('stress', v, n || 4); }
+    function dn(v) { var a = Math.abs(v); return C.num(C.fromSI('len', v), C.units === 'imp' ? a < 254 ? 4 : 3 : a < 1 ? 3 : a < 100 ? 2 : 1); }
+    function dl(v) { return isFinite(v) ? dn(v) + NB + C.unit('len') : '–'; }
+    function ar(v) { return C.num(C.fromSI('area', v), C.units === 'imp' ? 4 : 1) + NB + C.unit('area'); }
+    /* a share in per cent, with more figures when it would read 100 % although the limit is not met or not reached */
+    function pct(v) { var n = 3, t = sig(100 * v, n); while (t === '100' && Math.abs(v - 1) > 1e-7 && n < 8) { n++; t = sig(100 * v, n); } return t + ' %'; }
+    /* a value beside its limit: more figures when both would read the same although the check fails */
+    function vs(f, v, lim, ok) { return C.tell(f, v, lim, 4, ok); }
+    /* a thickness rounded up, so that the figure shown passes when it is entered. ok(t): the check that it has to pass */
+    function need(v, ok) { return U.least('len', v, 4, ok); }
+    /* a pressure rounded down, so that the figure shown is always on the safe side */
+    function low(v) { return v > 0 ? C.safe('press', v, 4, -1).t : '0' + NB + C.unit('press'); }
+    /* the thickness of plate reads as a fraction in inches */
+    function plt(v) { var x = v / 25.4, n = Math.round(x * 32); if (C.units !== 'imp' || Math.abs(n / 32 - x) > 1e-6) { return dl(v); } var w = Math.floor(n / 32), r = n - 32 * w, d = 32; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w || !r ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + NB + 'in'; }
+    /* the material at the design temperature, or the entered stresses */
+    function mval(S, id, T) {
+        var k = id || S.mat; if (k === 'own') { return { S: S.S, S0: S.S0, name: 'Entered material', fam: 'own' }; }
+        var q = M.at(k, T === undefined ? S.T : T); if (!q.ok) { return { err: 'The allowable stresses of ' + q.name + ' on this page end at ' + show('temp', q.top, 3) + '. Choose the entered allowable stress for a higher temperature.', badge: 'Too hot' }; } return q;
+    }
+    function tolOf(S) { return { pc: S.tol === 'pipe' ? 12.5 : S.tol === 'form' ? S.pc : 0, mm: S.tol === 'mm' ? S.mm : 0 }; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 440; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    function Y(v) { return C.fromSI('press', v); }
+    function X(v) { return C.fromSI('len', v); }
+    function kn(v, n) { return show('kn', v, n || 4); }
+    function nm(v) { return show('moment', v / 1000, 4); }
+    function opts(a) { return a.map(function (q) { return '<option value="' + q[0] + '">' + q[1] + '</option>'; }).join(''); }
+    function threads(id) { var g = [], F = window.FASTENING; F.LIST.forEach(function (t) { if (g.indexOf(t.g) < 0) { g.push(t.g); } }); $(id).innerHTML = g.map(function (x) { return '<optgroup label="' + x + '">' + F.LIST.filter(function (t) { return t.g === x; }).map(function (t) { return '<option value="' + t.id + '">' + t.n + '</option>'; }).join('') + '</optgroup>'; }).join(''); }
+    /* steel: id, name, tensile and yield strength in MPa, at least 14 % elongation */
+    var ST = [['F36', 'ASTM F1554, grade 36', 400, 248, 1], ['F55', 'ASTM F1554, grade 55', 517, 379, 1], ['F105', 'ASTM F1554, grade 105', 862, 724, 1], ['4.6', 'ISO 898-1, class 4.6', 400, 240, 1], ['5.8', 'ISO 898-1, class 5.8', 500, 400, 0], ['8.8', 'ISO 898-1, class 8.8', 800, 640, 0], ['A70', 'ISO 3506-1, A2-70 or A4-70', 700, 450, 0], ['stud', 'AWS D1.1, stud type B', 450, 350, 1]];
+    var NM = { steel: 'Steel in tension', 'break': 'Concrete breakout', pull: 'Pullout', side: 'Side-face blowout', bond: 'Bond', steelv: 'Steel in shear', edge1: 'Edge breakout, first row', edge2: 'Edge breakout, last row', pry: 'Pryout' };
+    function inf(v) { return v === null ? Infinity : v; }
+    function inp(S) {
+        var t = window.FASTENING.thread(S.th), stud = S.kd === 'stud', g = ST.filter(function (q) { return q[0] === S.gr; })[0], d = stud ? S.ds : t.d, hx = window.FASTENING.head(t).Do / (t.u ? 1 : 0.95), Ab = stud ? Math.PI / 4 * (Math.pow(1.6 * d, 2) - d * d) : 0.866 * hx * hx - Math.PI / 4 * d * d;
+        return { t: t, name: stud ? 'Ø' + dl(d) : t.n, Ab: Ab, o: { kind: stud ? 'head' : S.kd, stud: stud, plate: stud, da: d, futa: g ? g[2] : S.fu, fya: g ? g[3] : S.fy, duct: g ? !!g[4] : S.du === 'y', Ase: stud ? Math.PI / 4 * d * d : t.As, hef: S.h, Abrg: S.Ab === null ? Ab : S.Ab, eh: S.eh, Np: S.Np, tcr: S.tc, tun: S.tu, cat: +S.ca, nx: S.nx, ny: S.ny, sx: S.sx, sy: S.sy, cx1: inf(S.c1), cx2: inf(S.c2), cy1: inf(S.c3), cy2: inf(S.c4), ha: S.ha, fc: S.fc, crack: S.cr === 'y', sup: S.su === 'y', edge: +S.eg, lam: +S.la, N: S.N, V: S.V, eN: S.en, eNy: S.ey, eV: S.ev, grout: S.gt === 'y' } };
+    }
+    U.page({
+        key: 'ct.anchor.v1', anchor: 'anchor-bolt-capacity', name: 'Anchor bolts',
+        def: { u: 'si', kd: 'head', th: 'M20x2.5', ds: 19, gr: 'F36', fu: 400, fy: 240, du: 'y', h: 150, Ab: null, eh: 60, Np: null, tc: 1.4, tu: 6.9, ca: '1', nx: 2, ny: 2, sx: 200, sy: 200, c1: 200, c2: null, c3: null, c4: null, fc: 25, ha: 400, cr: 'y', su: 'n', eg: '1', la: '1', N: 40000, V: 20000, en: 0, ey: 0, ev: 0, gt: 'n' },
+        init: function () { threads('in_th'); $('in_gr').innerHTML = opts(ST) + '<option value="own">Entered strength</option>'; },
+        after: function (S, k) { if (k === 'kd') { if (S.kd === 'stud' && S.gr !== 'stud') { S.gr = 'stud'; return true; } if (S.kd !== 'stud' && S.gr === 'stud') { S.gr = 'F36'; return true; } } return false; },
+        rows: function (S) { var k = S.kd, own = S.gr === 'own', post = k === 'exp' || k === 'bond'; row('th', k !== 'stud'); row('ds', k === 'stud'); row('fu', own); row('du', own); row('Ab', k === 'head' || k === 'stud'); row('eh', k === 'hook'); row('Np', k === 'exp'); row('tc', k === 'bond'); row('ca', post); row('sx', S.nx > 1 || S.ny > 1); row('ev', S.V > 0); row('en', S.N > 0); $('in_sx').disabled = S.nx < 2; $('in_sy').disabled = S.ny < 2; },
+        calc: function (S) {
+            var i = inp(S), r; if (S.N === 0 && S.V === 0) { return { err: 'Enter a tension or a shear.', badge: 'No load' }; } if (i.o.hef >= S.ha) { return { err: 'The embedment must be less than the thickness of the concrete.', badge: 'Check the embedment' }; }
+            if ((S.nx > 1 && S.sx <= i.o.da) || (S.ny > 1 && S.sy <= i.o.da)) { return { err: 'The spacing must be larger than the diameter of the anchors.', badge: 'Check the spacing' }; }
+            r = M.anchors(i.o); if (r.err) { return r; } r.i = i; r.all = r.t.map(function (q) { q.T = 1; return q; }).concat(r.v); var least = function (L, load, k) { var b = null, c = Infinity; L.forEach(function (q) { var x = load > 0 ? load / q.u : q.d * k(q.id); if (x < c) { c = x; b = q; } }); return [b, c]; }, a = least(r.t, S.N, function (d) { return d === 'steel' || d === 'pull' ? r.n : 1; }), b = least(r.v, S.V, function (d) { return d === 'steelv' ? r.n : d === 'edge1' ? S.nx : 1; }); r.nb = a[0]; r.dN = a[1]; r.vb = b[0]; r.dV = b[1]; r.gov = r.uv > r.un ? r.vb : r.nb; return r;
+        },
+        out: function (S, r, H) {
+            var i = r.i, o = i.o, ecc = (S.N > 0 && (S.en || S.ey)) || (S.V > 0 && S.ev), lift = r.a.length - r.T.length, post = o.kind === 'exp' || o.kind === 'bond', c0 = Math.min(o.cx1, o.cx2, o.cy1, o.cy2), smin = (post ? 6 : 4) * o.da, cm = (o.kind === 'exp' ? 8 : 6) * o.da, sp = Math.min(o.nx > 1 ? o.sx : Infinity, o.ny > 1 ? o.sy : Infinity);
+            $('grHint').textContent = S.gr === 'own' ? '' : 'Tensile strength ' + st(o.futa) + ', yield ' + st(o.fya); C.auto('in_Ab', +C.fromSI('area', i.Ab).toFixed(C.units === 'imp' ? 3 : 0), 1);
+            H.place((S.N > 0 && S.V > 0 ? pct(r.use) + ' used' : S.N > 0 ? U.most('kn', r.dN, 4) + ' in tension' : U.most('kn', r.dV, 4) + ' in shear'), r.n + ' × ' + i.name + ', embedment ' + dl(S.h)); H.status(!r.ok ? 'Anchors overloaded' : r.gap === 'pull' ? 'Pullout strength needed' : r.gap === 'depth' ? 'Outside the range of the method' : 'Passes', !r.ok ? 'danger' : r.gap ? 'warning' : 'success', NM[r.gov.id] + ' governs' + (r.gap && r.ok ? ' the failure modes that are checked' : ''));
+            H.facts([['Design strength in tension', U.most('kn', r.dN, 4), NM[r.nb.id], S.N > 0 ? r.un <= 1 + 1e-9 : undefined], ['Design strength in shear', U.most('kn', r.dV, 4), NM[r.vb.id], S.V > 0 ? r.uv <= 1 + 1e-9 : undefined], ['Tension and shear together', pct(r.use), r.both ? 'Shares add up to ' + sig(r.sum, 3) + ', limit 1.2' : 'The larger share counts', r.ok], [ecc ? 'Maximum load of an anchor' : 'Load of each anchor', kn(r.each), 'Tension. Shear ' + kn(r.eachV)]]);
+            H.note((r.gap === 'pull' ? 'Pullout is not checked. Enter the pullout strength from the product approval. Until then the strength shown is that of the other failure modes. ' : o.kind === 'exp' && S.Np === null ? 'Pullout is not checked without a pullout strength from the product approval. ' : '') + (r.gap === 'depth' ? 'The method for adhesive anchors holds for an embedment from ' + dl(4 * o.da) + ' to ' + dl(20 * o.da) + ', 4 to 20 diameters. The strength shown is not verified for ' + dl(S.h) + '. ' : '') + (lift && S.N > 0 ? r.T.length + ' of the ' + r.a.length + ' anchors are in tension. On the far side the plate presses on the concrete. ' : '') + (S.V > 0 && S.ev && (isFinite(o.cy1) || isFinite(o.cy2)) ? 'The torsion also pushes anchors towards the side edges. Check this breakout separately. ' : '') + (r.back && S.V > 0 ? 'The torsion turns the shear of some anchors around. Check the pryout of each anchor on its own as well. ' : '') + (!isFinite(o.cx1) && S.V > 0 ? 'Without an edge in the direction of the shear, only the steel and pryout count. ' : '') + (r.fix ? 'The studs are welded to the plate, so the last row carries the whole shear towards the edge. ' : ''));
+            H.checks([['Tension', vs(kn, S.N, r.dN, r.un <= 1 + 1e-9), 'Up to ' + U.most('kn', r.dN, 4), r.un <= 1 + 1e-9 ? 1 : -1], ['Shear', vs(kn, S.V, r.dV, r.uv <= 1 + 1e-9), 'Up to ' + U.most('kn', r.dV, 4), r.uv <= 1 + 1e-9 ? 1 : -1], ['Tension and shear together', r.both ? sig(r.sum, 3) : pct(r.use), r.both ? 'Up to 1.2' : 'Up to 100 %', r.ok ? 1 : -1]].concat(isFinite(sp) ? [['Spacing', dl(sp), 'At least ' + dl(smin), sp >= smin - 1e-6 ? 1 : 0]] : [], o.kind === 'exp' && S.N > 0 ? [['Pullout', S.Np === null ? 'Not checked' : 'Included in the tension', 'Pullout strength of the product approval', S.Np === null ? 0 : 1]] : [], o.kind === 'bond' ? [['Embedment', dl(S.h), dl(4 * o.da) + ' to ' + dl(20 * o.da), r.gap === 'depth' ? 0 : 1]] : [], isFinite(c0) ? [['Edge distance', dl(c0), 'At least ' + dl(cm) + (post ? ', or by the product approval' : ' for tightened anchors'), c0 >= cm - 1e-6 ? 1 : 0]].concat(post ? [] : [['Concrete over the anchor at the edge', dl(r.cov), 'At least ' + dl(40) + ', typical cover', r.cov >= 40 - 1e-6 ? 1 : 0]]) : []));
+            H.table((ecc ? [['Anchors in tension', r.T.length + ' of ' + r.a.length, 'Resultant ' + kn(r.Nt) + ', ' + dl(Math.hypot(r.ec[0], r.ec[1])) + ' from the centre of these anchors'], ['Maximum shear of an anchor', kn(r.eachV), 'Mean ' + kn(S.V / r.n) + ', with the torsion of ' + dl(S.ev) + ' offset']] : []).concat([['Stress area of an anchor', ar(o.Ase), 'Tensile strength used ' + st(r.fut)], ['Area of the breakout cone', ar(r.AN), 'Single anchor ' + ar(r.ANo)], ['Embedment used for the breakout', dl(r.hb), r.hb < S.h ? 'Reduced, close to three or more edges' : ''], ['Factors for the tension: eccentricity, edge, cracks, splitting', [r.psi.ec, r.psi.ed, r.psi.c, r.psi.cp].map(function (x) { return sig(x, 3); }).join(', '), '']]).concat(o.kind === 'head' ? [['Bearing area of the head', ar(o.Abrg), '']] : [], o.kind === 'bond' ? [['Reach of the bond, cNa', dl(r.cna), 'Area ' + ar(r.ANa)]] : [], r.b1 ? [['Factors for the shear: eccentricity, edge, cracks, thickness', [r.b2.ec, r.b2.ed, r.b2.c, r.b2.h].map(function (x) { return sig(x, 3); }).join(', '), 'Last row']] : [], [['Resistance factors', 'Steel ' + r.ph.s.join(' and ') + ', concrete ' + r.ph.c + ' and ' + r.ph.v, 'Tension and shear' + (r.ph.p !== r.ph.c ? '. Pullout ' + r.ph.p : '')]]));
+            var kk = C.unit('kn'), f = function (v) { return C.num(C.fromSI('kn', v), C.units === 'imp' ? 0 : 2); }; H.grid(['Failure', 'Strength (' + kk + ')', 'Factor φ', 'Design strength (' + kk + ')', 'Load (' + kk + ')', 'Use'], r.all.map(function (q) { return [NM[q.id] + (q.id === 'steel' || q.id === 'pull' || q.id === 'steelv' ? ', one anchor' : ''), f(q.R), String(q.ph), f(q.d), f(q.L), pct(q.u)]; }), r.all.indexOf(r.gov), 'clsTable');
+            H.bar(NM[r.gov.id], pct(r.use) + ' used');
+        },
+        figs: function (S, r, H, w) {
+            var i = r.i, o = i.o, two = H.two(), K = function (v) { return C.fromSI('kn', v); }, N1 = r.dN, V1 = r.dV; ['figA', 'figB'].forEach(function (k) { $(k).classList.toggle('bm-span', !two); });
+            $('figA').innerHTML = D.anchor({ W: w, eN: S.N > 0 ? S.en : 0, kind: o.kind, h: S.h, hb: r.hb, cx1: o.cx1, cx2: o.cx2, nx: o.nx, sx: o.sx, da: o.da, ha: S.ha, N: S.N, V: S.V, t: { h: dl(S.h), c: isFinite(o.cx1) ? dl(o.cx1) : '', s: dl(S.sx), N: kn(S.N), V: kn(S.V) } }) + U.legend([['ax-driven', 'Anchor', 1]].concat(o.kind === 'bond' ? [['jd-lbond', 'Adhesive', 1]] : [], [['jd-lconc', 'Concrete', 1], ['jd-lcone', 'Breakout cone'], ['wd-ln-load', 'Load']]));
+            $('figB').innerHTML = U.chart({ W: w, H: 280, series: [{ pts: [[0, K(N1)], [K(0.2 * V1), K(N1)], [K(V1), K(0.2 * N1)], [K(V1), 0]], cls: 'tp-s1' }], name: 'Tension', unit: C.unit('kn'), xName: 'Shear (' + C.unit('kn') + ')', xmin: 0, xmax: K(Math.max(V1, S.V) * 1.15), dots: [[K(S.V), K(S.N), pct(r.use), r.ok ? 'pl-dot rb-dot-ok' : 'pl-dot', 5]] }) + U.legend([['tp-k1', 'Limit for tension and shear together'], [r.ok ? 'jd-ldot' : 'jd-ldotbad', 'Load', 1]]);
+            $('figC').innerHTML = D.bars({ W: two ? Math.min(2 * w + 24, 640) : w, name: 'Share of the design strength', lim: 1, rows: r.all.map(function (q) { return [NM[q.id], q.u, pct(q.u), q === r.gov]; }) }) + U.legend([['ax-driven', 'Governs', 1], ['fr-ln-max', 'Limit']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

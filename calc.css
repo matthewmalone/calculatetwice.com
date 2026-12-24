@@ -69,7 +69,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 .cd-plate { fill: none; stroke: var(--c-chain); stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 .cd-roller { fill: var(--c-roller); stroke: var(--c-chain); stroke-width: 0.8; }
 .cd-pin { fill: var(--c-chain); }
-.cd-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.cd-ext { stroke: var(--bs-secondary-color); stroke-width: 0.6; opacity: 0.8; }
 .cd-dim { stroke: var(--bs-body-color); stroke-width: 0.9; fill: none; }
 .cd-t { font-size: 12px; font-family: inherit; fill: var(--bs-body-color); }
 .cd-tb { font-weight: 600; }
@@ -132,8 +132,8 @@ td.sm-fail-cell { color: var(--c-bad); }
 @media print { .cd-figs { grid-template-columns: minmax(0, 1fr) 36%; } }
 
 /* ── Welded joints: the joint drawing ── */
-:root, [data-bs-theme="light"] { --c-load: #1971c2; --c-weld: #f76707; }
-[data-bs-theme="dark"] { --c-load: #74c0fc; --c-weld: #ff922b; }
+:root, [data-bs-theme="light"] { --c-load: #1971c2; --c-weld: var(--brand); --c-barb: #f76707; }
+[data-bs-theme="dark"] { --c-load: #74c0fc; --c-weld: var(--brand); --c-barb: #ff922b; }
 .wd-fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .wd-part { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; }
 .wd-part2 { fill: var(--c-steel); fill-opacity: 0.55; stroke: var(--c-steel-edge); stroke-width: 1; }
@@ -205,11 +205,11 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sm-ln.vb-ln-belt { border-top: 4px solid var(--c-belt); }
 
 /* ── Pinned joints ── */
-.pn-pin { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.pn-pin { fill: var(--c-weld); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
 .pn-hole { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 0.9; }
 .pn-groove { stroke: var(--c-steel-edge); stroke-width: 0.8; opacity: 0.7; }
 .pn-spring { fill: none; stroke: var(--c-steel-edge); stroke-width: 1.4; stroke-linejoin: round; }
-.sm-sw.pn-sw-pin { background: var(--c-weld); opacity: 0.85; }
+.sm-sw.pn-sw-pin { background: var(--c-weld); }
 
 /* ── Bolted joint ── */
 :root, [data-bs-theme="light"] { --c-cone: #7048e8; }
@@ -356,11 +356,11 @@ td.sm-fail-cell { color: var(--c-bad); }
 @media (max-width: 575.98px) { .fr-figs { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── Keys and splines ── */
-:root, [data-bs-theme="light"] { --c-key: #f08c00; }
-[data-bs-theme="dark"] { --c-key: #ffc078; }
+:root, [data-bs-theme="light"] { --c-key: var(--brand); --c-amber: #f08c00; }
+[data-bs-theme="dark"] { --c-key: var(--brand); --c-amber: #ffc078; }
 .kj-cut { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 0.8; }
 .kj-edge { stroke: var(--c-steel-edge); stroke-width: 0.8; fill: none; }
-.kj-key { fill: var(--c-key); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; }
+.kj-key { fill: var(--c-key); stroke: var(--c-steel-edge); stroke-width: 1; }
 .kj-bore { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
 .kj-disc { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 5 3; }
 .kp-figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.75rem 1.25rem; align-items: start; }
@@ -406,7 +406,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sg-arc8 { fill: none; stroke: var(--c-load); stroke-width: 1.2; }
 .sg-arc1 { fill: none; stroke: var(--c-load); stroke-width: 1.2; opacity: 0.5; }
 .sg-arcfree { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.sg-figs3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem 1.25rem; align-items: end; margin: 0.5rem 0 0.75rem; }
+.sg-figs3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 0.75rem 1.25rem; align-items: end; margin: 0.5rem 0 0.75rem; }
 .sg-figs3 figure { margin: 0; } .sg-figs3 svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 @media (max-width: 767.98px) { .sg-figs3 { grid-template-columns: minmax(0, 1fr); } }
 .sg-arbor { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
@@ -425,7 +425,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sg-atxt { fill: var(--bs-secondary-color); font-size: 11px; }
 .sg-max { stroke: var(--c-bad); stroke-width: 1.3; stroke-dasharray: 6 3; }
 .sg-maxtxt { fill: var(--c-bad); font-size: 11px; font-weight: 600; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
-.sg-curve { fill: none; stroke: var(--c-load); stroke-width: 2; stroke-linejoin: round; }
+.sg-curve { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
 .sg-pt { fill: var(--bs-body-bg); stroke: var(--c-load); stroke-width: 2; }
 .sg-ptxt { fill: var(--c-load); font-size: 11.5px; font-weight: 700; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
 .sg-own { max-width: 34rem; }
@@ -484,7 +484,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 .bs-motor { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
 .bs-thread { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.7; opacity: 0.55; }
 .bs-brg { stroke: var(--c-steel-edge); stroke-width: 1; }
-.bs-nut { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1.1; }
+.bs-nut { fill: var(--c-weld); stroke: var(--c-steel-edge); stroke-width: 1.1; }
 .bs-split { stroke: var(--c-steel-edge); stroke-width: 2.2; }
 .bs-dimhead { fill: var(--bs-secondary-color); stroke: none; }
 .bs-break { stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 2 3; }
@@ -510,7 +510,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 
 /* ── Power screw ── */
 .ps-screw { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
-.ps-nut { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.ps-nut { fill: var(--c-weld); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
 .ps-pitch { stroke: var(--brand); stroke-width: 1; stroke-dasharray: 8 3 2 3; }
 .ps-ref { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
 
@@ -527,8 +527,8 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sh-fix { fill: var(--c-steel-edge); fill-opacity: 0.25; stroke: var(--c-steel-edge); stroke-width: 1; }
 .sh-joint { fill: var(--c-bad); stroke: var(--bs-body-bg); stroke-width: 1.5; }
 /* the shaded shell of revolution: nine shades from the dark to the lit side, steel and, for a second part, tinted */
-:root, [data-bs-theme="light"] { --sh-lo: var(--c-steel); --sh-hi: var(--c-steel); --shb-lo: #e8a46a; --shb-hi: #e8a46a; }
-[data-bs-theme="dark"] { --sh-lo: var(--c-steel); --sh-hi: var(--c-steel); --shb-lo: #a8602a; --shb-hi: #a8602a; }
+:root, [data-bs-theme="light"] { --sh-lo: var(--c-steel); --sh-hi: var(--c-steel); --shb-lo: var(--brand); --shb-hi: var(--brand); }
+[data-bs-theme="dark"] { --sh-lo: var(--c-steel); --sh-hi: var(--c-steel); --shb-lo: var(--brand); --shb-hi: var(--brand); }
 .sh-face { stroke-width: 0.6; stroke-linejoin: round; }
 .sh-q0 { fill: color-mix(in srgb, var(--sh-hi) 0%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 0%, var(--sh-lo)); }
 .sh-q1 { fill: color-mix(in srgb, var(--sh-hi) 6%, var(--sh-lo)); stroke: color-mix(in srgb, var(--sh-hi) 6%, var(--sh-lo)); }
@@ -570,12 +570,12 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sm-ln.sh-ln-b { border-top-color: var(--brand); }
 
 /* ── Brakes and clutches ── */
-:root, [data-bs-theme="light"] { --c-lining: #b86b3a; }
-[data-bs-theme="dark"] { --c-lining: #e0915c; }
+:root, [data-bs-theme="light"] { --c-lining: var(--brand); }
+[data-bs-theme="dark"] { --c-lining: var(--brand); }
 .bc-rotor { fill: var(--c-steel); fill-rule: evenodd; stroke: var(--c-steel-edge); stroke-width: 1; }
 .bc-hub { fill: var(--c-steel-2); fill-opacity: 0.5; stroke: var(--c-steel-edge); stroke-width: 0.8; }
 .bc-swept { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 4 3; opacity: 0.7; }
-.bc-lining { fill: var(--c-lining); fill-opacity: 0.85; fill-rule: evenodd; stroke: var(--c-lining); stroke-width: 1; }
+.bc-lining { fill: var(--c-lining); fill-rule: evenodd; stroke: var(--c-steel-edge); stroke-width: 1; }
 .bc-shoe { fill: var(--c-steel-2); fill-rule: evenodd; stroke: var(--c-steel-edge); stroke-width: 1; }
 .bc-plate { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 0.8; }
 .bc-web { stroke: var(--c-steel-edge); stroke-width: 2.4; stroke-linecap: round; }
@@ -589,7 +589,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 :root, [data-bs-theme="light"] { --c-oil: #f2c14e; }
 [data-bs-theme="dark"] { --c-oil: #b8902c; }
 .pb-house { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; }
-.pb-bush { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; }
+.pb-bush { fill: var(--c-weld); stroke: var(--c-steel-edge); stroke-width: 1; }
 .pb-void { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 0.6; stroke-dasharray: 3 2; }
 .pb-voidc { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
 .pb-oil { fill: var(--c-oil); fill-opacity: 0.55; stroke: var(--c-steel-edge); stroke-width: 1; }
@@ -606,8 +606,8 @@ td.sm-fail-cell { color: var(--c-bad); }
 .pb-turntxt { fill: var(--brand); font-size: 11.5px; font-weight: 600; }
 .pb-lead { stroke: var(--bs-body-color); stroke-width: 0.8; fill: none; }
 .pb-loadhalo { stroke: var(--bs-body-bg); stroke-width: 6; stroke-linecap: round; opacity: 0.9; }
-.pb-pad { fill: var(--c-weld); fill-opacity: 0.85; stroke: var(--c-steel-edge); stroke-width: 1; }
-.sm-sw.pb-sw-bush { background: var(--c-weld); opacity: 0.85; border-color: var(--c-steel-edge); }
+.pb-pad { fill: var(--c-weld); stroke: var(--c-steel-edge); stroke-width: 1; }
+.sm-sw.pb-sw-bush { background: var(--c-weld); border-color: var(--c-steel-edge); }
 .sm-sw.pb-sw-oil { background: color-mix(in srgb, var(--c-oil) 55%, transparent); border-color: var(--c-steel-edge); }
 .sm-sw.pb-sw-press { background: color-mix(in srgb, var(--c-load) 20%, transparent); border-color: var(--c-load); }
 .pb-taper { fill: color-mix(in srgb, var(--brand) 12%, var(--c-steel)); stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 3 2; }
@@ -623,17 +623,17 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sm-sw.pb-sw-taper { background: color-mix(in srgb, var(--brand) 12%, var(--c-steel)); border-color: var(--c-steel-edge); border-style: dashed; }
 /* rolling bearings */
 .rb-ring { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
-.rb-roll { fill: var(--c-key); fill: color-mix(in srgb, var(--c-key) 85%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.rb-roll { fill: var(--c-key); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
 .rb-split { stroke: var(--c-steel-edge); stroke-width: 1; }
 .rb-contact { stroke: var(--c-bad); stroke-width: 1; stroke-dasharray: 5 3; }
 .rb-seal { stroke: var(--c-steel-edge); stroke-width: 2.4; stroke-linecap: round; }
 .rb-shield { stroke: var(--c-steel-edge); stroke-width: 1.3; }
 .rb-shaft { stroke: var(--bs-secondary-color); stroke-width: 1; stroke-dasharray: 4 3; }
 .sm-sw.rb-sw-ring { background: var(--c-steel-2); border-color: var(--c-steel-edge); }
-.sm-sw.rb-sw-roll { background: var(--c-key); background: color-mix(in srgb, var(--c-key) 85%, var(--bs-body-bg)); border-color: var(--c-steel-edge); }
-.rb-curve2 { fill: none; stroke: var(--c-defl); stroke-width: 2; stroke-linejoin: round; }
+.sm-sw.rb-sw-roll { background: var(--c-key); border-color: var(--c-steel-edge); }
+.rb-curve2 { fill: none; stroke: var(--c-load); stroke-width: 2; stroke-linejoin: round; }
 .sm-ln.rb-ln-1 { border-top: 2px solid var(--brand); }
-.sm-ln.rb-ln-2 { border-top: 2px solid var(--c-defl); }
+.sm-ln.rb-ln-2 { border-top: 2px solid var(--c-load); }
 .rb-none { fill: none; stroke: none; }
 .rb-part { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
 @media (max-width: 575.98px) { .rb-part { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -684,6 +684,13 @@ td.sm-fail-cell { color: var(--c-bad); }
 .cm-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
 .fl-parts5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.4rem; }
 @media (max-width: 575.98px) { .fl-parts5 { gap: 0.25rem; } .fl-parts5 .form-control { padding-left: 0.4rem; padding-right: 0.2rem; } }
+/* pump pages */
+.pu-on { fill: var(--brand); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.pu-old { fill: none; stroke: var(--c-steel-edge); stroke-width: 1.4; stroke-dasharray: 5 3; }
+.pu-vane { fill: none; stroke: var(--c-steel-edge); stroke-width: 2.4; stroke-linecap: round; }
+.pu-eye { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; }
+/* the direction of flow */ .pu-flow { stroke: var(--c-load); stroke-width: 2.2; } .pu-min { stroke: var(--c-ok); stroke-width: 1.4; stroke-dasharray: 5 3; } .sm-ln.ax-min { border-top: 2px dashed var(--c-ok); } .sm-sw.ax-pump { background: var(--brand); border-color: var(--c-steel-edge); }
+.pu-bar { fill: var(--brand); } .pu-bar2 { fill: var(--c-load); }
 /* spring design pages */
 .sd-fig svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 #oilOut { overflow-wrap: anywhere; }
@@ -697,7 +704,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sm-ln.tp-k1 { border-top-color: var(--brand); } .sm-ln.tp-k2 { border-top-color: var(--c-load); } .sm-ln.tp-k3 { border-top-color: var(--c-defl); } .sm-ln.tp-k4 { border-top-color: var(--c-ok); }
 .sm-ln.tp-kd { border-top-style: dashed; border-top-width: 2px; border-top-color: var(--brand); }
 .tp-barA { fill: var(--c-load); stroke: var(--bs-body-bg); stroke-width: 1; }
-.tp-barB { fill: var(--c-weld); stroke: var(--bs-body-bg); stroke-width: 1; }
+.tp-barB { fill: var(--c-barb); stroke: var(--bs-body-bg); stroke-width: 1; }
 .tp-btxt { font-size: 12px; fill: var(--bs-body-color); }
 .tp-parts { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem; }
 @media (max-width: 575.98px) { .tp-parts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.25rem; } .tp-parts > :nth-child(3) { grid-column: 1 / -1; order: -1; } .tp-parts .form-control, .tp-parts .form-select { padding-left: 0.4rem; padding-right: 0.2rem; } }
@@ -722,7 +729,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 .tz-shaft { fill: var(--brand); fill-opacity: 0.35; stroke: var(--brand); stroke-width: 1.5; }
 .tz-zero { stroke: var(--bs-body-color); stroke-width: 1.6; }
 .tz-dim { stroke: var(--bs-body-color); stroke-width: 1; }
-.tz-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.tz-ext { stroke: var(--bs-secondary-color); stroke-width: 0.6; opacity: 0.8; }
 .tz-clear { fill: var(--c-ok, #198754); fill-opacity: 0.35; stroke: var(--c-ok, #198754); stroke-width: 1.2; }
 .tz-intf { fill: var(--c-bad); fill-opacity: 0.3; stroke: var(--c-bad); stroke-width: 1.2; }
 .sm-sw.tz-sw-clear { background: var(--c-ok, #198754); opacity: 0.5; } .sm-sw.tz-sw-intf { background: var(--c-bad); opacity: 0.5; }
@@ -730,7 +737,7 @@ td.sm-fail-cell { color: var(--c-bad); }
 .tz-halo { paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; stroke-linejoin: round; }
 .sm-sw.tz-sw-hole { background: var(--c-load); opacity: 0.5; } .sm-sw.tz-sw-shaft { background: var(--brand); opacity: 0.5; }
 /* tolerance analysis: the chain and the spread of the closed size */
-.sk-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; }
+.sk-ext { stroke: var(--bs-secondary-color); stroke-width: 0.6; opacity: 0.8; }
 .sk-up { stroke: var(--brand); stroke-width: 1.8; } .sk-uph { fill: var(--brand); }
 .sk-dn { stroke: var(--c-load); stroke-width: 1.8; } .sk-dnh { fill: var(--c-load); }
 .sk-z { stroke: var(--bs-body-color); stroke-width: 2.4; } .sk-zh { fill: var(--bs-body-color); }
@@ -755,18 +762,18 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sk-share { fill: var(--c-load); fill-opacity: 0.7; }
 .sk-c-form { min-width: 16rem; } .sk-c-kind { min-width: 6.5rem; }
 /* involute gears */
-.gd-pin { fill: var(--brand); fill-opacity: 0.32; stroke: var(--brand); stroke-width: 1.1; stroke-linejoin: round; }
-.gd-gear { fill: var(--c-load); fill-opacity: 0.22; stroke: var(--c-load); stroke-width: 1.1; stroke-linejoin: round; }
+.gd-pin { fill: var(--brand); stroke: var(--c-steel-edge); stroke-width: 1.1; stroke-linejoin: round; }
+.gd-gear { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1.1; stroke-linejoin: round; }
 .gd-pitch { fill: none; stroke: var(--bs-body-color); stroke-width: 0.9; stroke-dasharray: 6 3 1.5 3; }
 .gd-base { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 2 3; }
 .gd-loa { stroke: var(--c-ok); stroke-width: 1.4; } .gd-path { stroke: var(--c-bad); stroke-width: 3; stroke-linecap: round; }
 .gd-pt { fill: var(--c-bad); } .gd-ptc { fill: var(--bs-body-color); }
 .gd-txt { font-size: 12px; font-weight: 600; fill: var(--bs-body-color); paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3px; }
 .gd-axis { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 10 3 2 3; } .gd-cross { stroke: var(--bs-body-color); stroke-width: 1; }
-.sm-sw.gd-sw-pin { background: var(--brand); opacity: 0.6; } .sm-sw.gd-sw-gear { background: var(--c-load); opacity: 0.5; }
+.sm-sw.gd-sw-pin { background: var(--brand); border-color: var(--c-steel-edge); } .sm-sw.gd-sw-gear { background: var(--c-steel); border-color: var(--c-steel-edge); }
 .gd-carrier { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1; stroke-dasharray: 8 4; }
 .gd-break { fill: var(--bs-body-bg); stroke: var(--c-gear-edge, var(--bs-secondary-color)); stroke-width: 1; }
-.gd-sun { fill: var(--c-ok); fill-opacity: 0.3; stroke: var(--c-ok); stroke-width: 1.1; stroke-linejoin: round; } .sm-sw.gd-sw-sun { background: var(--c-ok); opacity: 0.5; } .sm-ln.gd-l-axis { border-top: 2px dashed var(--bs-secondary-color); }
+.gd-sun { fill: var(--brand); stroke: var(--c-steel-edge); stroke-width: 1.1; stroke-linejoin: round; } .sm-sw.gd-sw-sun { background: var(--brand); border-color: var(--c-steel-edge); } .sm-ln.gd-l-axis { border-top: 2px dashed var(--bs-secondary-color); }
 .sm-ln.gd-l-loa { border-top-color: var(--c-ok); } .sm-ln.gd-l-path { border-top-color: var(--c-bad); } .sm-ln.gd-l-pitch { border-top: 2px dashed var(--bs-body-color); }
 .mp-belt { fill: none; stroke: var(--bs-body-color); stroke-width: 2; stroke-linejoin: round; } .sm-ln.mp-l-belt { border-top: 2px solid var(--bs-body-color); }
 .mp-sizefig { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0.75rem 1.5rem; align-items: start; }
@@ -795,12 +802,12 @@ td.sm-fail-cell { color: var(--c-bad); }
 
 /* gear tooth views: sizes and their lines */
 .gd-dtxt { font-size: 11px; fill: var(--bs-body-color); }
-.gd-ext { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 3 3; fill: none; }
+.gd-ext { stroke: var(--bs-secondary-color); stroke-width: 0.6; opacity: 0.8; fill: none; }
 .gd-dim { stroke: var(--bs-body-color); stroke-width: 0.9; fill: none; }
 .gd-lead { stroke: var(--bs-secondary-color); stroke-width: 0.8; fill: none; }
 .gd-leaddot { fill: var(--bs-secondary-color); }
 .gd-frame { fill: none; stroke: var(--bs-border-color); stroke-width: 0.8; }
-.gd-space { fill: var(--bs-body-bg); stroke: var(--c-load); stroke-width: 1.1; stroke-linejoin: round; }
+.gd-space { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.1; stroke-linejoin: round; }
 /* Belt Length layout: grid, dragging, shaft loads, clearances and the tensioner's travel */
 .mp-layout svg { touch-action: pan-y; }
 .mp-grid { fill: none; stroke: var(--bs-border-color); stroke-width: 0.6; opacity: 0.7; }
@@ -844,9 +851,9 @@ td.sm-fail-cell { color: var(--c-bad); }
 .sm-sw.ax-part { background: var(--c-steel); border-color: var(--c-steel-edge); }
 .sm-sw.ax-part2 { background: var(--c-steel-2); border-color: var(--c-steel-edge); }
 .sm-sw.ax-part-b { background: var(--shb-lo); border-color: var(--c-steel-edge); }
-.sm-sw.ax-key { background: var(--c-weld); opacity: 0.85; border-color: var(--c-steel-edge); }
+.sm-sw.ax-key { background: var(--c-weld); border-color: var(--c-steel-edge); }
 .sm-sw.ax-liquid { background: color-mix(in srgb, var(--c-water) 40%, transparent); border-color: var(--c-water); }
-.sm-sw.ax-lining { background: var(--c-lining); opacity: 0.85; }
+.sm-sw.ax-lining { background: var(--c-lining); }
 .sm-sw.ax-oil { background: color-mix(in srgb, var(--c-oil) 55%, transparent); border-color: var(--c-steel-edge); }
 .sm-sw.ax-press { background: color-mix(in srgb, var(--c-load) 20%, transparent); border-color: var(--c-load); }
 .sm-ln.ax-load { border-top: 2px solid var(--c-load); }
@@ -1008,21 +1015,21 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
 .sm-sw.or-sw-back { background: var(--c-load); opacity: 0.55; }
 .sm-ln.or-ln-nom { border-top: 2px solid var(--bs-body-color); }
 .os-a { fill: var(--c-load); stroke: var(--bs-body-bg); stroke-width: 0.8; }
-.os-d { fill: var(--c-key); stroke: var(--bs-body-bg); stroke-width: 0.8; }
+.os-d { fill: var(--c-amber); stroke: var(--bs-body-bg); stroke-width: 0.8; }
 .os-j { fill: var(--c-sec); stroke: var(--bs-body-bg); stroke-width: 0.8; }
 .os-b { fill: var(--c-ok); stroke: var(--bs-body-bg); stroke-width: 0.8; }
 .os-cross { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 4 3; }
 .sm-sw.os-sw-a { background: var(--c-load); border-radius: 50%; width: 0.75rem; height: 0.75rem; }
-.sm-sw.os-sw-d { background: var(--c-key); width: 0.7rem; height: 0.7rem; }
+.sm-sw.os-sw-d { background: var(--c-amber); width: 0.7rem; height: 0.7rem; }
 .sm-sw.os-sw-j { background: var(--c-sec); clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 0.8rem; height: 0.75rem; }
 .sm-sw.os-sw-b { background: var(--c-ok); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); width: 0.85rem; height: 0.85rem; }
 .sm-sw.os-sw-tol { background: var(--c-ok); opacity: 0.25; }
 /* ── Seal pages ── */
-.sl-c1 { fill: none; stroke: var(--c-load); stroke-width: 2; stroke-linejoin: round; }
-.sl-c2 { fill: none; stroke: var(--c-key); stroke-width: 2; stroke-linejoin: round; }
+.sl-c1 { fill: none; stroke: var(--brand); stroke-width: 2; stroke-linejoin: round; }
+.sl-c2 { fill: none; stroke: var(--c-load); stroke-width: 2; stroke-linejoin: round; }
 .sl-c3 { fill: none; stroke: var(--c-sec); stroke-width: 2; stroke-linejoin: round; }
 .sm-ln.sl-ln1 { border-top-color: var(--c-load); }
-.sm-ln.sl-ln2 { border-top-color: var(--c-key); }
+.sm-ln.sl-ln2 { border-top-color: var(--c-load); }
 .sm-ln.sl-ln3 { border-top-color: var(--c-sec); }
 .sm-sw.sl-sw-dot { background: var(--c-bad); border-radius: 50%; width: 0.6rem; height: 0.6rem; }
 .gk-bolt { fill: var(--c-roller); stroke: var(--c-steel-edge); stroke-width: 1; }
@@ -1056,14 +1063,14 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
 .vi-trial { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.6; }
 .vi-fix { fill: var(--c-ok); fill-opacity: 0.9; stroke: var(--c-steel-edge); stroke-width: 1; }
 .vi-ring { fill: none; stroke: var(--bs-border-color); stroke-width: 1; }
-.vi-v1 { stroke: var(--c-load); } .vi-v2 { stroke: var(--c-key); } .vi-v3 { stroke: var(--c-sec); } .vi-v4 { stroke: var(--c-ok); } .vi-v5 { stroke: var(--c-hot); }
-.vi-v1-tip { fill: var(--c-load); } .vi-v2-tip { fill: var(--c-key); } .vi-v3-tip { fill: var(--c-sec); } .vi-v4-tip { fill: var(--c-ok); } .vi-v5-tip { fill: var(--c-hot); }
+.vi-v1 { stroke: var(--c-load); } .vi-v2 { stroke: var(--c-amber); } .vi-v3 { stroke: var(--c-sec); } .vi-v4 { stroke: var(--c-ok); } .vi-v5 { stroke: var(--c-hot); }
+.vi-v1-tip { fill: var(--c-load); } .vi-v2-tip { fill: var(--c-amber); } .vi-v3-tip { fill: var(--c-sec); } .vi-v4-tip { fill: var(--c-ok); } .vi-v5-tip { fill: var(--c-hot); }
 .sm-sw.vi-sw-heavy { background: var(--c-hot); border-radius: 50%; }
 .sm-sw.vi-sw-fix { background: var(--c-ok); border-radius: 50%; }
 .sm-sw.vi-sw-trial { background: transparent; border: 2px solid var(--c-steel-edge); border-radius: 50%; }
 .vi-pitch { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1; stroke-dasharray: 9 3 2 3; }
 .vi-stem { stroke-width: 2.2; } .vi-side { stroke-width: 1.3; opacity: 0.75; }
-.vi-so { stroke: var(--c-load); } .vi-si { stroke: var(--c-key); } .vi-sb { stroke: var(--c-sec); } .vi-sc { stroke: var(--c-ok); } .vi-ss { stroke: var(--bs-secondary-color); }
+.vi-so { stroke: var(--c-load); } .vi-si { stroke: var(--c-amber); } .vi-sb { stroke: var(--c-sec); } .vi-sc { stroke: var(--c-ok); } .vi-ss { stroke: var(--bs-secondary-color); }
 .vi-peak { fill: var(--c-bad); } .vi-peak0 { fill: var(--bs-secondary-color); }
 .vi-pline { stroke: var(--c-bad); stroke-width: 0.8; stroke-dasharray: 3 3; opacity: 0.7; }
 .sm-ln.vi-lns { border-top-color: var(--bs-secondary-color); }
@@ -1073,7 +1080,7 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
 .st-lab { fill: var(--bs-secondary-color); font-size: 10.5px; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3.5px; stroke-linejoin: round; }
 .st-pt { fill: var(--bs-body-color); font-size: 12px; font-weight: 600; paint-order: stroke; stroke: var(--bs-body-bg); stroke-width: 3.5px; stroke-linejoin: round; }
 .st-dome { fill: none; stroke: var(--c-load); stroke-width: 2.2; }
-.st-p { fill: none; stroke: var(--c-key); stroke-width: 1; }
+.st-p { fill: none; stroke: var(--c-amber); stroke-width: 1; }
 .st-t { fill: none; stroke: var(--c-hot); stroke-width: 1; opacity: 0.75; }
 .st-x { fill: none; stroke: var(--bs-secondary-color); stroke-width: 0.9; stroke-dasharray: 4 3; }
 .st-s { fill: none; stroke: var(--c-ok); stroke-width: 1; }
@@ -1081,8 +1088,8 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
 .st-cyc { fill: none; stroke: var(--bs-body-color); stroke-width: 2.4; stroke-linejoin: round; }
 .st-wet { fill: var(--c-load); fill-opacity: 0.07; stroke: none; }
 .st-pick { cursor: crosshair; }
-.sm-ln.st-lnp { border-top-color: var(--c-key); } .sm-ln.st-lnt { border-top-color: var(--c-hot); } .sm-ln.st-lnd { border-top-color: var(--c-load); } .sm-ln.st-lns { border-top-color: var(--c-ok); } .sm-ln.st-lnv { border-top: 2px dashed var(--c-sec); } .sm-ln.st-lnc { border-top-color: var(--bs-body-color); }
-.st-now { fill: none; stroke: var(--c-key); stroke-width: 2; }
+.sm-ln.st-lnp { border-top-color: var(--c-amber); } .sm-ln.st-lnt { border-top-color: var(--c-hot); } .sm-ln.st-lnd { border-top-color: var(--c-load); } .sm-ln.st-lns { border-top-color: var(--c-ok); } .sm-ln.st-lnv { border-top: 2px dashed var(--c-sec); } .sm-ln.st-lnc { border-top-color: var(--bs-body-color); }
+.st-now { fill: none; stroke: var(--c-amber); stroke-width: 2; }
 .vi-c1t { fill: none; stroke: var(--c-load); stroke-width: 0.9; }
 .du-air { fill: var(--c-cold); fill-opacity: 0.12; stroke: var(--c-steel-edge); stroke-width: 1; }
 .du-3 { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.4rem; }
@@ -1097,42 +1104,42 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
 .oc-roll { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1.2; }
 .oc-lead { stroke: var(--bs-secondary-color); stroke-width: 0.8; opacity: 0.8; }
 .oc-dot { fill: var(--bs-body-color); }
-.oc-bar { fill: var(--c-key); fill-opacity: 0.35; }
-.oc-barp { fill: var(--c-key); }
+.oc-bar { fill: var(--c-amber); fill-opacity: 0.35; }
+.oc-barp { fill: var(--c-amber); }
 .oc-pre { fill: var(--c-hot); fill-opacity: 0.12; }
 .oc-lim { stroke: var(--bs-secondary-color); stroke-width: 1.2; stroke-dasharray: 4 4; }
-.sm-sw.oc-swp { background: var(--c-key); } .sm-sw.oc-swl { background: var(--c-key); opacity: 0.4; } .sm-sw.oc-swx { background: var(--c-hot); opacity: 0.25; }
+.sm-sw.oc-swp { background: var(--c-amber); } .sm-sw.oc-swl { background: var(--c-amber); opacity: 0.4; } .sm-sw.oc-swx { background: var(--c-hot); opacity: 0.25; }
 /* rings and clips: a flat, opaque fill */
-.rg-ring { fill: var(--c-key); fill: color-mix(in srgb, var(--c-key) 85%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
+.rg-ring { fill: var(--c-key); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
 .rg-line { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.8; }
 /* states of stress and strain */
 .mc-circle { fill: var(--c-steel); fill-opacity: 0.35; stroke: var(--c-load); stroke-width: 1.8; }
 .mc-field { fill: var(--c-steel); stroke: var(--c-load); stroke-width: 1.8; }
 .mc-hole { fill: var(--bs-body-bg); stroke: var(--c-load); stroke-width: 1.4; }
 .mc-head { fill: var(--bs-secondary-color); }
-.mc-ray { stroke: var(--c-key); stroke-width: 1.6; }
+.mc-ray { stroke: var(--c-amber); stroke-width: 1.6; }
 .mc-ray0 { stroke: var(--c-steel-edge); stroke-width: 1; stroke-dasharray: 5 3; }
-.mc-pt { fill: var(--c-key); stroke: var(--bs-body-bg); stroke-width: 1; }
+.mc-pt { fill: var(--c-amber); stroke: var(--bs-body-bg); stroke-width: 1; }
 .mc-ptg { fill: var(--c-steel-edge); stroke: var(--bs-body-bg); stroke-width: 1; }
 .mc-elem { fill: var(--c-steel); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
 .mc-side { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
 .mc-top { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; }
 .mc-turn { stroke: var(--c-steel-edge); stroke-width: 0.8; stroke-dasharray: 3 3; }
-.mc-shear { stroke: var(--c-key); stroke-width: 1.8; fill: none; } .mc-shhead { fill: var(--c-key); } .mc-shtxt { fill: var(--c-key); font-size: 12px; font-weight: 600; font-style: italic; }
+.mc-shear { stroke: var(--c-amber); stroke-width: 1.8; fill: none; } .mc-shhead { fill: var(--c-amber); } .mc-shtxt { fill: var(--c-amber); font-size: 12px; font-weight: 600; font-style: italic; }
 [data-bs-theme="light"] .mc-shtxt, :root:not([data-bs-theme="dark"]) .mc-shtxt { fill: #b86900; }
-.mc-dir1 { stroke: var(--c-load); stroke-width: 2; fill: none; } .mc-dir2 { stroke: var(--c-key); stroke-width: 2; fill: none; } .mc-dir3 { stroke: var(--c-ok); stroke-width: 2; fill: none; } .mc-back { stroke-width: 1; stroke-dasharray: 4 3; }
-.mc-pad { fill: var(--c-key); fill-opacity: 0.22; stroke: var(--c-key); stroke-width: 1; stroke-linejoin: round; }
+.mc-dir1 { stroke: var(--c-load); stroke-width: 2; fill: none; } .mc-dir2 { stroke: var(--c-amber); stroke-width: 2; fill: none; } .mc-dir3 { stroke: var(--c-ok); stroke-width: 2; fill: none; } .mc-back { stroke-width: 1; stroke-dasharray: 4 3; }
+.mc-pad { fill: var(--c-amber); fill-opacity: 0.22; stroke: var(--c-amber); stroke-width: 1; stroke-linejoin: round; }
 .mc-grid { fill: none; stroke: var(--c-steel-edge); stroke-width: 1.3; stroke-linejoin: round; }
-.sm-ln.mc-ln1 { border-top-color: var(--c-load); } .sm-ln.mc-ln2 { border-top-color: var(--c-key); } .sm-ln.mc-ln3 { border-top-color: var(--c-ok); }
+.sm-ln.mc-ln1 { border-top-color: var(--c-load); } .sm-ln.mc-ln2 { border-top-color: var(--c-amber); } .sm-ln.mc-ln3 { border-top-color: var(--c-ok); }
 .hz-area { fill: var(--c-load); fill-opacity: 0.18; stroke: var(--c-load); stroke-width: 1.5; }
 .hz-press { fill: var(--c-load); fill-opacity: 0.1; stroke: var(--c-load); stroke-width: 1.2; }
 .hz-patch { stroke: var(--c-load); stroke-width: 3; stroke-linecap: round; }
-.hz-x { fill: none; stroke: var(--c-key); stroke-width: 1.8; } .hz-y { fill: none; stroke: var(--c-ok); stroke-width: 1.8; } .hz-z { fill: none; stroke: var(--c-load); stroke-width: 1.8; } .hz-t { fill: none; stroke: var(--c-bad); stroke-width: 2.4; } .hz-v { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.6; stroke-dasharray: 5 4; }
-.sm-ln.hz-lx { border-top-color: var(--c-key); } .sm-ln.hz-ly { border-top-color: var(--c-ok); } .sm-ln.hz-lz { border-top-color: var(--c-load); } .sm-ln.hz-lt { border-top-color: var(--c-bad); } .sm-ln.hz-lv { border-top: 2px dashed var(--bs-secondary-color); }
+.hz-x { fill: none; stroke: var(--c-amber); stroke-width: 1.8; } .hz-y { fill: none; stroke: var(--c-ok); stroke-width: 1.8; } .hz-z { fill: none; stroke: var(--c-load); stroke-width: 1.8; } .hz-t { fill: none; stroke: var(--c-bad); stroke-width: 2.4; } .hz-v { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.sm-ln.hz-lx { border-top-color: var(--c-amber); } .sm-ln.hz-ly { border-top-color: var(--c-ok); } .sm-ln.hz-lz { border-top-color: var(--c-load); } .sm-ln.hz-lt { border-top-color: var(--c-bad); } .sm-ln.hz-lv { border-top: 2px dashed var(--bs-secondary-color); }
 /* fatigue and fracture */
-.fa-wave { fill: none; stroke: var(--c-load); stroke-width: 2; }
-.fa-c1 { fill: none; stroke: var(--c-load); stroke-width: 2; } .fa-c2 { fill: none; stroke: var(--c-key); stroke-width: 2; } .fa-c3 { fill: none; stroke: var(--c-ok); stroke-width: 2; } .fa-c4 { fill: none; stroke: var(--c-hot); stroke-width: 1.8; } .fa-cy { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.6; stroke-dasharray: 6 4; } .fa-path { fill: none; stroke: var(--bs-body-color); stroke-width: 1.2; stroke-dasharray: 3 3; } .fa-safe { fill: var(--c-ok); fill-opacity: 0.1; stroke: none; }
-.sm-ln.fa-l1 { border-top-color: var(--c-load); } .sm-ln.fa-l2 { border-top-color: var(--c-key); } .sm-ln.fa-l3 { border-top-color: var(--c-ok); } .sm-ln.fa-l4 { border-top-color: var(--c-hot); } .sm-ln.fa-ly { border-top: 2px dashed var(--bs-secondary-color); } .sm-sw.fa-ls { background: var(--c-ok); opacity: 0.25; }
+.fa-wave { fill: none; stroke: var(--brand); stroke-width: 2; }
+.fa-c1 { fill: none; stroke: var(--brand); stroke-width: 2; } .fa-c2 { fill: none; stroke: var(--c-load); stroke-width: 2; } .fa-c3 { fill: none; stroke: var(--c-ok); stroke-width: 2; } .fa-c4 { fill: none; stroke: var(--c-hot); stroke-width: 1.8; } .fa-cy { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.6; stroke-dasharray: 6 4; } .fa-path { fill: none; stroke: var(--bs-body-color); stroke-width: 1.2; stroke-dasharray: 3 3; } .fa-safe { fill: var(--c-ok); fill-opacity: 0.1; stroke: none; }
+.sm-ln.fa-l1 { border-top-color: var(--brand); } .sm-ln.fa-l2 { border-top-color: var(--c-load); } .sm-ln.fa-l3 { border-top-color: var(--c-ok); } .sm-ln.fa-l4 { border-top-color: var(--c-hot); } .sm-ln.fa-ly { border-top: 2px dashed var(--bs-secondary-color); } .sm-sw.fa-ls { background: var(--c-ok); opacity: 0.25; }
 .fa-bar { fill: var(--c-load); fill-opacity: 0.75; }
 .fr-crack { fill: var(--c-bad); stroke: var(--c-bad); stroke-width: 1.4; stroke-linejoin: round; }
 .fr-front { fill: var(--c-bad); fill-opacity: 0.3; stroke: var(--c-bad); stroke-width: 1.4; }
@@ -1160,3 +1167,56 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
     .bj-pair { flex-wrap: wrap; }
     .bj-pair > input { flex: 1 1 40%; }
 }
+/* loads: bold italic blue */
+.fl-ltxt, .mp-loadtxt, .sh-ltxt { font-style: italic; }
+/* limits on a chart: red for a maximum, green for a required minimum */
+.pl-lim { stroke: var(--c-bad); stroke-width: 1.2; stroke-dasharray: 5 3; }
+/* a part drawn in a shared grey class: the balls of a ball screw and of a bearing, and the planets and the worm among gears */
+.hl-part .wd-part, .hl-ball .cd-roll2 { fill: var(--brand); } .hl-part .sm-sw.ax-part { background: var(--brand); }
+.hl-planet .gd-pin { fill: var(--c-steel-2); } .hl-planet .sm-sw.gd-sw-pin { background: var(--c-steel-2); }
+.hl-worm .gd-pin { fill: var(--c-steel); } .hl-worm .gd-gear { fill: var(--brand); } .hl-worm .gd-sun { fill: var(--c-steel-2); } .hl-worm .sm-sw.gd-sw-pin { background: var(--c-steel); } .hl-worm .sm-sw.gd-sw-gear { background: var(--brand); }
+/* the pulleys of the belt length page */
+.hl-pulley .gd-pin { fill: var(--brand); fill-opacity: 0.32; stroke: var(--brand); } .hl-pulley .gd-gear { fill: var(--c-load); fill-opacity: 0.22; stroke: var(--c-load); } .hl-pulley .gd-sun { fill: var(--c-ok); fill-opacity: 0.3; stroke: var(--c-ok); }
+.hl-pulley .sm-sw.gd-sw-pin { background: var(--brand); opacity: 0.6; } .hl-pulley .sm-sw.gd-sw-gear { background: var(--c-load); opacity: 0.5; } .hl-pulley .sm-sw.gd-sw-sun { background: var(--c-ok); opacity: 0.5; }
+/* ── Mechanisms: the driven part in orange, the others grey, the paths of moving points ── */
+.mk-on, .mk-cam { fill: var(--brand); stroke: var(--c-steel-edge); stroke-width: 1; stroke-linejoin: round; } .mk-worst { stroke-width: 2.6; }
+.mk-pin { fill: var(--bs-body-bg); stroke: var(--c-steel-edge); stroke-width: 1; } .mk-hub, .mk-rod { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; } .mk-keyway { stroke: var(--c-steel-edge); stroke-width: 4; }
+.mk-way { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1; stroke-dasharray: 4 3; opacity: 0.75; } .mk-track { fill: none; stroke: var(--brand); stroke-width: 1.6; stroke-dasharray: 6 3; }
+.mk-point { fill: var(--c-bad); stroke: var(--bs-body-bg); stroke-width: 1; } .mk-num { fill: #1a1d20; font-size: 12px; font-weight: 700; }
+.mk-turn { fill: none; stroke: var(--bs-body-color); stroke-width: 1.4; } .mk-turnhead { fill: var(--bs-body-color); }
+.mk-normal { stroke: var(--c-bad); stroke-width: 1.4; } .mk-dir { stroke: var(--bs-body-color); stroke-width: 1; stroke-dasharray: 5 3; } .mk-table { fill: var(--c-steel); fill-opacity: 0.35; stroke: var(--c-steel-edge); stroke-width: 1; }
+.sm-sw.ax-driven { background: var(--brand); border-color: var(--c-steel-edge); } .ct-old #facts, .ct-old .bm-figs, .ct-old .table-responsive { opacity: 0.5; } .mk-pick svg[data-plot] { cursor: pointer; } .sm-ln.mk-lway { border-top: 1.5px dashed var(--bs-secondary-color); } .sm-ln.mk-ltrack { border-top: 2px dashed var(--brand); } .sm-ln.mk-lnormal { border-top: 2px solid var(--c-bad); }
+.sm-sw.mk-lpoint { background: var(--c-bad); border-color: var(--bs-body-bg); border-radius: 50%; width: 0.6rem; height: 0.6rem; }
+.hy-6.mk-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } @media (max-width: 575.98px) { .hy-6.mk-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } } .hy-1 { display: grid; grid-template-columns: minmax(0, 1fr); }
+
+/* ── Welding and sheet metal ── */
+.fb-ripple { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.8; opacity: 0.45; } .fb-arc { fill: var(--brand); fill-opacity: 0.3; stroke: var(--brand); stroke-width: 0.8; }
+.fb-flux { fill: var(--c-steel-2); fill-opacity: 0.75; stroke: var(--c-steel-edge); stroke-width: 0.9; } .fb-grain { fill: var(--c-steel-edge); opacity: 0.6; }
+.fb-zone { fill: var(--brand); stroke: none; } .fb-line { stroke: var(--bs-body-color); stroke-width: 1.2; stroke-dasharray: 10 3 2 3; } .fb-neutral { fill: none; stroke: var(--bs-body-color); stroke-width: 1.1; stroke-dasharray: 9 3 2 3; }
+.fb-dimhead { fill: var(--bs-secondary-color); } .sm-ln.fb-lneutral { border-top: 1.5px dashed var(--bs-body-color); }
+.sm-sw.fb-sw-tool { background: var(--c-steel-2); border-color: var(--c-steel-edge); }
+.wc-comp { display: grid; align-items: end; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem 0.5rem; } .wc-comp .form-control { min-width: 0; padding-left: 0.45rem; padding-right: 0.2rem; } .wc-comp .input-group-text { padding-left: 0.35rem; padding-right: 0.35rem; } .wc-line { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.6; }
+@media (max-width: 575.98px) { .wc-comp { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ── Threads, gauges and position ── */
+.th-level { stroke: var(--bs-secondary-color); stroke-width: 0.8; stroke-dasharray: 5 3; fill: none; } .th-zero { stroke: var(--bs-body-color); stroke-width: 1.2; } .th-pitch { stroke: var(--bs-body-color); stroke-width: 0.9; stroke-dasharray: 10 3 2 3; }
+.th-lead { stroke: var(--brand); stroke-width: 2.4; } .th-start { stroke: var(--c-steel-edge); stroke-width: 1.3; } .th-cut { fill: var(--brand); stroke: none; }
+.th-dot { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1; } .sm-sw.th-ldot { background: var(--c-steel-2); border-color: var(--c-steel-edge); border-radius: 50%; width: 0.6rem; height: 0.6rem; }
+.th-red { fill: var(--c-bad); stroke: none; } .th-redring { fill: none; stroke: var(--c-bad); stroke-width: 2.4; } .th-zone { fill: var(--c-steel); fill-opacity: 0.7; stroke: var(--c-steel-edge); stroke-width: 1.2; } .th-total { fill: none; stroke: var(--c-ok); stroke-width: 1.5; stroke-dasharray: 6 3; }
+.th-err { stroke: var(--bs-body-color); stroke-width: 1.2; } .th-hole { fill: var(--bs-body-bg); stroke: var(--brand); stroke-width: 2.4; } .th-holebad { fill: var(--bs-body-bg); stroke: var(--c-bad); stroke-width: 2.4; } .sm-ln.th-ltotal { border-top: 2px dashed var(--c-ok); } .sm-sw.th-lhole { background: var(--bs-body-bg); border: 2px solid var(--brand); } .sm-sw.th-lhole.th-lpin { background: var(--c-steel); } .sm-sw.th-lbad { background: var(--bs-body-bg); border: 2px solid var(--c-bad); } .sm-sw.th-lon, .sm-sw.th-lout { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--brand); border: 1px solid var(--c-steel-edge); } .sm-sw.th-lout { background: var(--c-bad); } .sm-sw.th-szone { background: var(--c-steel); } .sm-ln.th-laxis { border-top: 1.5px dashed var(--bs-secondary-color); } .th-hole.th-pin, .th-holebad.th-pin { fill: var(--c-steel); }
+.bm-figs.pa-row { justify-content: center; align-items: start; } .bm-figs.pa-row > .bm-span { grid-column: auto; } .bm-figs.pa-row > #figB { order: -1; }
+.pu-wallfill { fill: var(--c-steel-edge); } .pu-waterfill { fill: color-mix(in srgb, var(--c-water) 35%, var(--bs-body-bg)); }
+
+/* ── Machining ── */
+.mc-flute { fill: none; stroke: var(--c-steel-edge); stroke-width: 1; stroke-linecap: round; } .mc-edge { stroke: var(--c-steel-edge); stroke-width: 1; } .mc-cut { fill: none; stroke: var(--c-steel-edge); stroke-width: 1; } .mc-ghost { fill: none; stroke: var(--bs-secondary-color); stroke-width: 1.2; stroke-dasharray: 5 3; } .mc-hide { stroke: var(--c-steel); stroke-width: 3; }
+.mc-on { fill: var(--brand); stroke: #5b4632; stroke-width: 0.8; stroke-linejoin: round; } .mc-dark { fill: color-mix(in srgb, var(--brand) 68%, #3a2a1a); stroke: #5b4632; stroke-width: 0.8; stroke-linejoin: round; } .mc-ring { fill: none; stroke: var(--bs-body-color); stroke-width: 1.2; } .mc-lead { stroke: var(--bs-secondary-color); stroke-width: 0.8; } .mc-frame { fill: var(--bs-body-bg); stroke: var(--bs-body-color); stroke-width: 1; } .mc-sym { fill: none; stroke: var(--bs-body-color); stroke-width: 1; } .mc-line { fill: none; stroke: var(--c-steel-edge); stroke-width: 0.9; }
+
+/* ── Pressure vessels and flanges ── */
+.vs-lobe { fill: color-mix(in srgb, var(--brand) 22%, var(--bs-body-bg)); stroke: var(--brand); stroke-width: 3; }
+.vs-inbar { fill: #1b1b1b; font-size: 12px; } .vs-edge { fill: none; stroke: #5b4632; stroke-width: 0.8; } .vs-pcd { fill: none; stroke: #5b4632; stroke-width: 0.8; stroke-dasharray: 9 3 2 3; }
+.sm-sw.vs-lhub { background: var(--c-steel-2); } .sm-ln.vs-llobe { border-top: 3px solid var(--brand); }
+
+/* ── Bolts, adhesive joints, anchors and lifting ── */
+.jd-turn { fill: none; stroke: var(--c-load); stroke-width: 2.2; } .jd-arrow { stroke: var(--c-load); stroke-width: 1.8; } .jd-cross { stroke: var(--bs-body-color); stroke-width: 1.2; } .jd-top { fill: var(--brand); stroke: var(--c-bad); stroke-width: 2.6; }
+.jd-conc { fill: color-mix(in srgb, var(--bs-secondary-color) 16%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 1; } .jd-wave { fill: none; stroke: var(--bs-body-bg); stroke-width: 3; } .jd-cut { stroke: var(--bs-body-bg); stroke-width: 3; } .jd-cone { fill: none; stroke: var(--c-bad); stroke-width: 1.4; stroke-dasharray: 6 4; } .jd-bond { fill: color-mix(in srgb, var(--brand) 38%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 0.6; } .sm-sw.jd-lbond { background: color-mix(in srgb, var(--brand) 38%, var(--bs-body-bg)); } .jd-press { fill: color-mix(in srgb, var(--c-load) 28%, transparent); stroke: none; }
+.jd-sling { stroke: var(--brand); stroke-width: 3; stroke-linecap: round; } .jd-slingtop { stroke-width: 5; } .jd-slack { stroke-width: 2; stroke-dasharray: 7 5; stroke-linecap: butt; opacity: 0.75; } .sm-ln.jd-lslack { border-top: 2px dashed var(--brand); } .jd-hook { fill: none; stroke: var(--c-steel-edge); stroke-width: 4; stroke-linecap: round; } .jd-hookdot { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1.5; } .jd-cg { fill: var(--bs-body-bg); stroke: var(--bs-body-color); stroke-width: 1.2; } .jd-cgfill { fill: var(--bs-body-color); }
+.sm-sw.jd-lconc { background: color-mix(in srgb, var(--bs-secondary-color) 16%, var(--bs-body-bg)); } .sm-sw.jd-ltop { background: var(--brand); border: 2px solid var(--c-bad); } .sm-ln.jd-lcone { border-top: 2px dashed var(--c-bad); } .sm-sw.jd-lbolt { background: var(--c-roller); } .sm-sw.jd-lpress { background: color-mix(in srgb, var(--c-load) 28%, var(--bs-body-bg)); } .jd-pressp { fill: color-mix(in srgb, var(--c-load) 28%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 0.8; } .jd-pressf { fill: color-mix(in srgb, var(--c-load) 28%, var(--bs-body-bg)); stroke: none; } .sm-sw.jd-ldot { background: var(--c-ok); border-radius: 50%; width: 0.65rem; height: 0.65rem; border: 0; } .sm-sw.jd-ldotbad { background: var(--c-bad); border-radius: 50%; width: 0.65rem; height: 0.65rem; border: 0; } .sm-ln.jd-lsling { border-top: 3px solid var(--brand); } .sm-ln.jd-lslingtop { border-top: 5px solid var(--brand); } .sm-sw.jd-lcheek { background: color-mix(in srgb, var(--brand) 68%, #3a2a1a); border-color: var(--c-steel-edge); }

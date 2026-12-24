@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolt Group Calculator: Eccentric Load, Tension and Shear</title>
+    <meta name="description" content="Calculate the tension and shear of every bolt in a bolt group under eccentric loads, torsion and overturning moments, for any bolt pattern.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/bolt-group-load-distribution.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Bolt Group Calculator: Eccentric Load, Tension and Shear">
+    <meta property="og:description" content="Calculate the tension and shear of every bolt in a bolt group under eccentric loads, torsion and overturning moments, for any bolt pattern.">
+    <meta property="og:url" content="https://www.calculatetwice.com/bolt-group-load-distribution.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bolt Group Calculator: Eccentric Load, Tension and Shear">
+    <meta name="twitter:description" content="Calculate the tension and shear of every bolt in a bolt group under eccentric loads, torsion and overturning moments, for any bolt pattern.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/bolt-group-load-distribution.html#app", "name": "Bolt Group Calculator", "alternateName": "Bolt Group Load Distribution", "url": "https://www.calculatetwice.com/bolt-group-load-distribution.html", "description": "Calculate the tension and shear of every bolt in a bolt group under eccentric loads, torsion and overturning moments, for any bolt pattern.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Bolts", "keywords": ["bolt group calculator", "bolt pattern force distribution", "eccentrically loaded bolt group", "bolt circle load", "bolt tension from moment", "elastic method"], "about": [{"@type": "Thing", "name": "Bolt Group Load Distribution"}, {"@type": "Thing", "name": "Bolts"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Tilting about the edge: rigid plate on a rigid support with bolts that only pull. Minimum spacing and edge distance: EN 1993-1-8, Table 3.3. Combined tension and shear: elliptical interaction. Stress area: ISO 898-1 and ASME B1.1."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/bolt-group-load-distribution.html#webpage", "url": "https://www.calculatetwice.com/bolt-group-load-distribution.html", "name": "Bolt Group Calculator: Eccentric Load, Tension and Shear", "description": "Calculate the tension and shear of every bolt in a bolt group under eccentric loads, torsion and overturning moments, for any bolt pattern.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/bolt-group-load-distribution.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/bolt-group-load-distribution.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/bolt-group-load-distribution.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Springs, Fasteners and Joints", "item": "https://www.calculatetwice.com/#sec-springs-fasteners-and-joints"}, {"@type": "ListItem", "position": 3, "name": "Bolts", "item": "https://www.calculatetwice.com/#grp-bolts"}, {"@type": "ListItem", "position": 4, "name": "Bolt Group Load Distribution", "item": "https://www.calculatetwice.com/bolt-group-load-distribution.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#bolt-group-load-distribution">Bolt Group Load Distribution</a>
+        <a href="#pattern">Bolt Pattern</a>
+        <a href="#loads">Loads</a>
+        <a href="#bolts">Bolts</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#each">Bolt Forces</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="bolt-group-load-distribution">
+        <h1 class="mb-3">Bolt Group Load Distribution</h1>
+        <p>Calculate the tension and shear of every bolt in a group under direct tension, direct shear, eccentric loads, torsion and overturning moments. Choose rows and columns, a bolt circle or user-defined coordinates. The page finds the most heavily loaded bolt and its combined use.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Bolt Group Load Distribution</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#pattern" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0 bm-span" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="pattern">
+        <h2 class="border-top pt-4 mt-5">Bolt Pattern</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_pt">
+            <label for="in_pt">Arrangement</label>
+            <select class="form-select" id="in_pt" data-k="pt"><option value="rect">Rows and columns</option><option value="circ">Bolt circle</option><option value="own">Entered coordinates</option></select>
+        </div>
+        <div class="calc-row" id="r_nx">
+            <label for="in_nx">Bolts along x and along y</label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_nx" data-k="nx" data-min="1" data-max="20" data-d="0" data-int step="any" inputmode="decimal" aria-label="Bolts along x"><input type="number" class="form-control" id="in_ny" data-k="ny" data-min="1" data-max="20" data-d="0" data-int step="any" inputmode="decimal" aria-label="Bolts along y"></div>
+        </div>
+        <div class="calc-row" id="r_sx">
+            <label for="in_sx">Spacing along x and along y</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_sx" data-k="sx" data-kind="len" data-min="1" data-max="10000" data-d="3" step="any" inputmode="decimal" aria-label="Spacing along x"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_sy" data-k="sy" data-kind="len" data-min="1" data-max="10000" data-d="3" step="any" inputmode="decimal" aria-label="Spacing along y"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Number of bolts</label>
+            <input type="number" class="form-control" id="in_n" data-k="n" data-min="2" data-max="60" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_dc">
+            <label for="in_dc">Bolt circle diameter</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dc" data-k="dc" data-kind="len" data-min="2" data-max="20000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_a0">
+            <label for="in_a0">Angle of the first bolt<span class="calc-hint">From the x axis, anticlockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_a0" data-k="a0" data-min="-360" data-max="360" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_nb">
+            <label for="nb">Number of bolts</label>
+            <select class="form-select" id="nb"></select>
+        </div>
+        <div id="bRows" class="hy-list"></div>
+    </section>
+
+    <section id="loads">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <div class="calc-row" id="r_Fx">
+            <label for="in_Fx">Shear force along x and along y, F<sub>x</sub> and F<sub>y</sub><span class="calc-hint">Positive to the right and up</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_Fx" data-k="Fx" data-kind="kn" data-min="-1e9" data-max="1e9" step="any" inputmode="decimal" aria-label="Shear force along x"><span class="input-group-text" data-unit="kn"></span></div><div class="input-group"><input type="number" class="form-control" id="in_Fy" data-k="Fy" data-kind="kn" data-min="-1e9" data-max="1e9" step="any" inputmode="decimal" aria-label="Shear force along y"><span class="input-group-text" data-unit="kn"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_Fz">
+            <label for="in_Fz">Tension on the group, F<sub>z</sub><span class="calc-hint">Positive away from the joint. Negative values press the parts together</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Fz" data-k="Fz" data-kind="kn" data-min="-1e9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_lx">
+            <label for="in_lx">Point where the forces act, x and y<span class="calc-hint">Measured from the origin. An offset from the centroid adds a moment</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_lx" data-k="lx" data-kind="len" data-min="-1e5" data-max="1e5" data-d="3" step="any" inputmode="decimal" aria-label="Load point, x"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_ly" data-k="ly" data-kind="len" data-min="-1e5" data-max="1e5" data-d="3" step="any" inputmode="decimal" aria-label="Load point, y"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_Mx">
+            <label for="in_Mx">Overturning moments, M<sub>x</sub> and M<sub>y</sub><span class="calc-hint">M<sub>x</sub> pulls on the bolts with a large y, M<sub>y</sub> on those with a large x</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_Mx" data-k="Mx" data-kind="moment" data-min="-1e9" data-max="1e9" step="any" inputmode="decimal" aria-label="Moment about x"><span class="input-group-text" data-unit="moment"></span></div><div class="input-group"><input type="number" class="form-control" id="in_My" data-k="My" data-kind="moment" data-min="-1e9" data-max="1e9" step="any" inputmode="decimal" aria-label="Moment about y"><span class="input-group-text" data-unit="moment"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_Mz">
+            <label for="in_Mz">Torsional moment in the plane, M<sub>z</sub><span class="calc-hint">Positive anticlockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Mz" data-k="Mz" data-kind="moment" data-min="-1e9" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment"></span></div>
+        </div>
+        <div class="calc-row" id="r_way">
+            <label for="in_way">The plate tilts about<span class="calc-hint">The centroid suits a preloaded joint. The edge suits a stiff plate that rests on its support</span></label>
+            <select class="form-select" id="in_way" data-k="way"><option value="c">The centroid of the bolts</option><option value="e">The edge of the plate that is pressed</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_bx">
+            <label for="in_bx">Width of the plate along x and along y<span class="calc-hint">Centred on the bolt group</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_bx" data-k="bx" data-kind="len" data-min="1" data-max="20000" data-d="3" step="any" inputmode="decimal" aria-label="Width of the plate along x"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_by" data-k="by" data-kind="len" data-min="1" data-max="20000" data-d="3" step="any" inputmode="decimal" aria-label="Width of the plate along y"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+    </section>
+
+    <section id="bolts">
+        <h2 class="border-top pt-4 mt-5">Bolts</h2>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Thread</label>
+            <select class="form-select" id="in_th" data-k="th"></select>
+        </div>
+        <div class="calc-row" id="r_sp">
+            <label for="in_sp">Shear plane<span class="calc-hint">Sets the area in shear</span></label>
+            <select class="form-select" id="in_sp" data-k="sp"><option value="t">Through the thread</option><option value="s">Through the shank</option></select>
+        </div>
+        <div class="calc-row" id="r_ns">
+            <label for="in_ns">Number of shear planes</label>
+            <input type="number" class="form-control" id="in_ns" data-k="ns" data-min="1" data-max="4" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_ft">
+            <label for="in_ft">Allowable stress in tension and in shear<span class="calc-hint">From the design code of the joint, including the safety factor</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_ft" data-k="ft" data-kind="stress" data-min="1" data-max="3000" step="any" inputmode="decimal" aria-label="Allowable tensile stress"><span class="input-group-text" data-unit="stress"></span></div><div class="input-group"><input type="number" class="form-control" id="in_fv" data-k="fv" data-kind="stress" data-min="1" data-max="3000" step="any" inputmode="decimal" aria-label="Allowable shear stress"><span class="input-group-text" data-unit="stress"></span></div></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="each">
+        <h2 class="border-top pt-4 mt-5">Bolt Forces</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Every load is moved to the centroid of the bolts. A force that acts away from the centroid adds a moment there.</li>
+            <li>The shear force divides evenly between the bolts. The torsional moment loads each bolt square to the line from the centroid, in proportion to its distance.</li>
+            <li>The tension divides evenly. An overturning moment pulls each bolt in proportion to its distance from the axis of tilting. This axis goes through the centroid, or lies at the pressed edge of the plate.</li>
+            <li>With the axis at the edge, the plate rests on a stiff support and the bolts only pull. The page finds the edge or corner that stays pressed. Without one, the whole plate lifts and the bolts share the load about their centroid.</li>
+            <li>A compressive load that keeps the whole plate pressed puts no tension in the bolts. The support carries it, and its bearing pressure needs its own check.</li>
+            <li>The combined use adds the shares of tension and shear as squares. Bolts of friction-grip joints transfer the shear through the friction and need another check.</li>
+            <li>The plate counts as stiff and all bolts as equal. Prying of a thin plate adds to the bolt tension and is not included. Bearing on the plate and tear-out need their own checks.</li>
+            <li>The page rejects bolts whose shanks overlap. It compares the spacing with 2.2 and the edge distance with 1.2 hole diameters, the minimum values of EN 1993-1-8.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Elastic distribution of the loads: typical method of machine and structural design for bolt groups in shear, torsion and bending.</li>
+            <li>Tilting about the edge: rigid plate on a rigid support with bolts that only pull. Minimum spacing and edge distance: EN 1993-1-8, Table 3.3. Combined tension and shear: elliptical interaction. Stress area: ISO 898-1 and ASME B1.1.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Group</h3>
+<dl class="eq-list">
+<dt>Centroid</dt><dd><span class="eq"><var>x</var><sub>c</sub> = <span class="eq-fr"><span>Σ <var>x</var><sub>i</sub></span><span><var>n</var></span></span>, <var>y</var><sub>c</sub> = <span class="eq-fr"><span>Σ <var>y</var><sub>i</sub></span><span><var>n</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var><sub>c</sub>, <var>y</var><sub>c</sub></span></th><td>Centroid of the bolts</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub>, <var>y</var><sub>i</sub></span></th><td>Position of a bolt</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of bolts</td><td>–</td></tr></tbody></table></dd>
+<dt>Moments at the centroid</dt><dd><span class="eq"><var>M</var><sub>z,c</sub> = <var>M</var><sub>z</sub> + <var>F</var><sub>y</sub> (<var>x</var><sub>F</sub> − <var>x</var><sub>c</sub>) − <var>F</var><sub>x</sub> (<var>y</var><sub>F</sub> − <var>y</var><sub>c</sub>), <var>M</var><sub>x,c</sub> = <var>M</var><sub>x</sub> + <var>F</var><sub>z</sub> (<var>y</var><sub>F</sub> − <var>y</var><sub>c</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>z,c</sub>, <var>M</var><sub>x,c</sub></span></th><td>Torsional and overturning moment at the centroid. M<sub>y,c</sub> follows with x</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>x</sub>, <var>F</var><sub>y</sub>, <var>F</var><sub>z</sub></span></th><td>Forces</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>F</sub>, <var>y</var><sub>F</sub></span></th><td>Point where the forces act</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Shear</h3>
+<dl class="eq-list">
+<dt>Shear force of a bolt</dt><dd><span class="eq"><var>V</var><sub>x</sub> = <span class="eq-fr"><span><var>F</var><sub>x</sub></span><span><var>n</var></span></span> − <span class="eq-fr"><span><var>M</var><sub>z,c</sub> (<var>y</var><sub>i</sub> − <var>y</var><sub>c</sub>)</span><span><var>I</var><sub>p</sub></span></span>, <var>V</var><sub>y</sub> = <span class="eq-fr"><span><var>F</var><sub>y</sub></span><span><var>n</var></span></span> + <span class="eq-fr"><span><var>M</var><sub>z,c</sub> (<var>x</var><sub>i</sub> − <var>x</var><sub>c</sub>)</span><span><var>I</var><sub>p</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var><sub>x</sub>, <var>V</var><sub>y</sub></span></th><td>Shear force of the bolt i</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>x</sub>, <var>F</var><sub>y</sub></span></th><td>Shear forces on the group</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of bolts</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>z,c</sub></span></th><td>Torsional moment at the centroid</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>p</sub></span></th><td>Σ (x<sub>i</sub> − x<sub>c</sub>)² + (y<sub>i</sub> − y<sub>c</sub>)²</td><td>mm²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Tension</h3>
+<dl class="eq-list">
+<dt>Tilting about the centroid</dt><dd><span class="eq"><var>N</var><sub>i</sub> = <span class="eq-fr"><span><var>F</var><sub>z</sub></span><span><var>n</var></span></span> + <span class="eq-fr"><span><var>M</var><sub>x,c</sub> (<var>y</var><sub>i</sub> − <var>y</var><sub>c</sub>)</span><span><var>I</var><sub>x</sub></span></span> + <span class="eq-fr"><span><var>M</var><sub>y,c</sub> (<var>x</var><sub>i</sub> − <var>x</var><sub>c</sub>)</span><span><var>I</var><sub>y</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>i</sub></span></th><td>Tension of the bolt i. Unsymmetrical groups also use the product Σ x y</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>z</sub></span></th><td>Tension on the group</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of bolts</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>x,c</sub>, <var>M</var><sub>y,c</sub></span></th><td>Overturning moments at the centroid</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>x</sub>, <var>I</var><sub>y</sub></span></th><td>Σ (y<sub>i</sub> − y<sub>c</sub>)², Σ (x<sub>i</sub> − x<sub>c</sub>)²</td><td>mm²</td></tr></tbody></table></dd>
+<dt>Tilting about the edge</dt><dd><span class="eq"><var>N</var><sub>i</sub> = <span class="eq-fr"><span>(<var>M</var><sub>x,c</sub> + <var>F</var><sub>z</sub> <var>z</var><sub>c</sub>) <var>z</var><sub>i</sub></span><span>Σ <var>z</var><sub>i</sub><sup>2</sup></span></span></span><span class="eq-note">It holds while the support still pushes, Σ N<sub>i</sub> &gt; F<sub>z</sub>. Otherwise the plate lifts and the equation for the centroid applies. With moments about both axes the plate can rest on one corner. The tensions then follow from the least strain energy of the bolts</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>i</sub></span></th><td>Tension of the bolt i</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>x,c</sub></span></th><td>Overturning moment at the centroid</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>z</sub></span></th><td>Tension on the group, negative for compression</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>c</sub></span></th><td>Distance of the centroid from the pressed edge</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>i</sub></span></th><td>Distance of the bolt from the pressed edge</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Use of a Bolt</h3>
+<dl class="eq-list">
+<dt>Combined use</dt><dd><span class="eq"><var>u</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>N</var><sub>i</sub></span><span><var>A</var><sub>s</sub> <var>f</var><sub>t</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup> + <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>V</var><sub>i</sub></span><span><var>A</var><sub>v</sub> <var>f</var><sub>v</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Share of the allowable load, up to 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>i</sub>, <var>V</var><sub>i</sub></span></th><td>Tension and shear of the bolt</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>s</sub>, <var>A</var><sub>v</sub></span></th><td>Stress area, and area of all shear planes</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>t</sub>, <var>f</var><sub>v</sub></span></th><td>Allowable stress in tension and in shear</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="bolt-torque-and-preload.html">Bolt Torque and Preload</a><span class="text-body-secondary">Torque, preload and friction of one bolt.</span></li>
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">Preload, working loads, yield, slip and fatigue of a joint.</span></li>
+            <li><a href="steel-base-plate-design.html">Steel Base Plate Design</a><span class="text-body-secondary">Plate thickness and anchor tension under a column.</span></li>
+            <li><a href="anchor-bolt-capacity.html">Anchor Bolt Capacity</a><span class="text-body-secondary">Anchors in concrete under tension and shear.</span></li>
+            <li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups with eccentric loads.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#bolt-group-load-distribution" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="thread.js?v=323e5bc8a6"></script>
+<script src="fastening.js?v=323e5bc8a6"></script>
+<script src="joint-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Bolt Group Load Distribution. The method is in fastening.js, the drawings in joint-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.JOINTDRAW, M = window.FASTENING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(id) { $(id || 'in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Entered allowable stress</option>'; }
+    function P_(v, n) { return show('press', v, n || 4); }
+    function st(v, n) { return show('stress', v, n || 4); }
+    function dn(v) { var a = Math.abs(v); return C.num(C.fromSI('len', v), C.units === 'imp' ? a < 254 ? 4 : 3 : a < 1 ? 3 : a < 100 ? 2 : 1); }
+    function dl(v) { return isFinite(v) ? dn(v) + NB + C.unit('len') : '–'; }
+    function ar(v) { return C.num(C.fromSI('area', v), C.units === 'imp' ? 4 : 1) + NB + C.unit('area'); }
+    /* a share in per cent, with more figures when it would read 100 % although the limit is not met or not reached */
+    function pct(v) { var n = 3, t = sig(100 * v, n); while (t === '100' && Math.abs(v - 1) > 1e-7 && n < 8) { n++; t = sig(100 * v, n); } return t + ' %'; }
+    /* a value beside its limit: more figures when both would read the same although the check fails */
+    function vs(f, v, lim, ok) { return C.tell(f, v, lim, 4, ok); }
+    /* a thickness rounded up, so that the figure shown passes when it is entered. ok(t): the check that it has to pass */
+    function need(v, ok) { return U.least('len', v, 4, ok); }
+    /* a pressure rounded down, so that the figure shown is always on the safe side */
+    function low(v) { return v > 0 ? C.safe('press', v, 4, -1).t : '0' + NB + C.unit('press'); }
+    /* the thickness of plate reads as a fraction in inches */
+    function plt(v) { var x = v / 25.4, n = Math.round(x * 32); if (C.units !== 'imp' || Math.abs(n / 32 - x) > 1e-6) { return dl(v); } var w = Math.floor(n / 32), r = n - 32 * w, d = 32; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w || !r ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + NB + 'in'; }
+    /* the material at the design temperature, or the entered stresses */
+    function mval(S, id, T) {
+        var k = id || S.mat; if (k === 'own') { return { S: S.S, S0: S.S0, name: 'Entered material', fam: 'own' }; }
+        var q = M.at(k, T === undefined ? S.T : T); if (!q.ok) { return { err: 'The allowable stresses of ' + q.name + ' on this page end at ' + show('temp', q.top, 3) + '. Choose the entered allowable stress for a higher temperature.', badge: 'Too hot' }; } return q;
+    }
+    function tolOf(S) { return { pc: S.tol === 'pipe' ? 12.5 : S.tol === 'form' ? S.pc : 0, mm: S.tol === 'mm' ? S.mm : 0 }; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 440; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    function Y(v) { return C.fromSI('press', v); }
+    function X(v) { return C.fromSI('len', v); }
+    function kn(v, n) { return show('kn', v, n || 4); }
+    function nm(v) { return show('moment', v / 1000, 4); }
+    function opts(a) { return a.map(function (q) { return '<option value="' + q[0] + '">' + q[1] + '</option>'; }).join(''); }
+    function threads(id) { var g = [], F = window.FASTENING; F.LIST.forEach(function (t) { if (g.indexOf(t.g) < 0) { g.push(t.g); } }); $(id).innerHTML = g.map(function (x) { return '<optgroup label="' + x + '">' + F.LIST.filter(function (t) { return t.g === x; }).map(function (t) { return '<option value="' + t.id + '">' + t.n + '</option>'; }).join('') + '</optgroup>'; }).join(''); }
+    function bolts(S) {
+        var b = [], i, j; if (S.pt === 'own') { return S.b.map(function (q) { return [q[0], q[1]]; }); }
+        if (S.pt === 'circ') { for (i = 0; i < S.n; i++) { var g = (S.a0 + 360 * i / S.n) / DEG; b.push([S.dc / 2 * Math.cos(g), S.dc / 2 * Math.sin(g)]); } return b; }
+        for (j = 0; j < S.ny; j++) { for (i = 0; i < S.nx; i++) { b.push([(i - (S.nx - 1) / 2) * S.sx, (j - (S.ny - 1) / 2) * S.sy]); } } return b;
+    }
+    var CO = function (n) { return { name: n, kind: 'len', min: -1e5, max: 1e5 }; };
+    U.page({
+        key: 'ct.boltgroup.v1', anchor: 'bolt-group-load-distribution', name: 'Bolt group',
+        def: { u: 'si', pt: 'rect', nx: 2, ny: 3, sx: 120, sy: 80, n: 8, dc: 250, a0: 22.5, b: [[0, 0], [120, 0], [0, 90], [120, 90]], Fx: 0, Fy: -40000, Fz: 0, lx: 250, ly: 0, Mx: 3000, My: 0, Mz: 0, way: 'c', bx: 200, by: 260, th: 'M20x2.5', sp: 't', ns: 1, ft: 240, fv: 160 },
+        lists: [{ key: 'b', box: 'bRows', count: 'nb', max: 24, cls: 'cm-grid', label: function (i) { return 'Bolt ' + (i + 1); }, cols: [CO('x'), CO('y')] }],
+        init: function () { threads('in_th'); },
+        rows: function (S) { var p = S.pt; row('nx', p === 'rect'); row('sx', p === 'rect'); row('n', p === 'circ'); row('dc', p === 'circ'); row('a0', p === 'circ'); row('nb', p === 'own'); $('bRows').hidden = p !== 'own'; row('bx', S.way === 'e'); },
+        calc: function (S) {
+            var b = bolts(S), t = M.thread(S.th), Mm = 1000, g, c, box; if (b.length < 1) { return { err: 'Enter at least one bolt.' }; } if (b.length > 100) { return { err: 'The page takes up to 100 bolts.', badge: 'Too many bolts' }; }
+            var cl = M.close(b), hd = M.head(t).Dh; if (cl[0] < t.d - 1e-6) { return { err: 'Bolts ' + (cl[1] + 1) + ' and ' + (cl[2] + 1) + ' are ' + dl(cl[0]) + ' apart, so their shanks of ' + dl(t.d) + ' overlap. Increase the spacing or use smaller bolts.', badge: 'Bolts overlap' }; }
+            c = [b.reduce(function (a, q) { return a + q[0]; }, 0) / b.length, b.reduce(function (a, q) { return a + q[1]; }, 0) / b.length]; box = S.way === 'e' ? [c[0] - S.bx / 2, c[0] + S.bx / 2, c[1] - S.by / 2, c[1] + S.by / 2] : null;
+            if (box && b.some(function (q) { return q[0] < box[0] - 1e-6 || q[0] > box[1] + 1e-6 || q[1] < box[2] - 1e-6 || q[1] > box[3] + 1e-6; })) { return { err: 'The plate must be large enough to cover all bolts.', badge: 'Check the plate' }; }
+            g = M.group(b, { Fx: S.Fx, Fy: S.Fy, Fz: S.Fz, x: S.lx, y: S.ly, Mx: S.Mx * Mm, My: S.My * Mm, Mz: S.Mz * Mm }, S.way, box); if (g.err) { g.badge = 'Check the pattern'; return g; }
+            g.As = t.As; g.Av = (S.sp === 's' ? Math.PI / 4 * t.d * t.d : t.As) * S.ns; g.use = g.b.map(function (q) { return M.use(q, g.As, g.Av, S.ft, S.fv); }); g.u = g.use.map(function (q) { return q.u; }); g.top = g.u.indexOf(Math.max.apply(null, g.u)); g.box = box; g.t = t; g.max = g.u[g.top]; g.ok = g.max <= 1 + 1e-9; g.min = Math.min.apply(null, g.b.map(function (q) { return q.N; }));
+            g.cl = cl; g.hd = hd; g.gap = 2.2 * hd; g.ed = box ? Math.min.apply(null, b.map(function (q) { return Math.min(q[0] - box[0], box[1] - q[0], q[1] - box[2], box[3] - q[1]); })) : null; g.cut = g.ed !== null && g.ed < hd / 2 - 1e-6; if (g.cut) { g.ok = false; }
+            g.press = g.R !== undefined ? g.R : Math.max(0, -g.b.reduce(function (a, q) { return a + Math.min(0, q.N); }, 0)); g.none = Math.abs(S.Fx) + Math.abs(S.Fy) + Math.abs(S.Fz) + Math.abs(S.Mx) + Math.abs(S.My) + Math.abs(S.Mz) === 0; g.hT = Math.max.apply(null, g.b.map(function (q) { return q.N; })); g.hV = Math.max.apply(null, g.b.map(function (q) { return q.V; })); return g;
+        },
+        out: function (S, r, H) {
+            var q = r.b[r.top], a = r.use[r.top], zero = r.max < 1e-9, same = r.b.filter(function (x, i) { return r.u[i] > r.max * (1 - 1e-6); }).map(function (x) { return x.i + 1; }), nm_ = (same.length > 1 ? 'Bolts ' + (same.length > 6 ? same.slice(0, 5).join(', ') + ' and others' : same.join(', ').replace(/, (\d+)$/, ' and $1')) : 'Bolt ' + same[0]);
+            H.place(r.none ? 'No load' : zero ? 'No load on the bolts' : nm_ + (same.length > 1 ? ' govern' : ' governs'), r.n + ' × ' + r.t.n); H.status(r.ok ? 'Passes' : r.max <= 1 + 1e-9 ? 'Hole cuts the edge' : 'Bolt overloaded', r.ok ? 'success' : 'danger', pct(r.max) + ' of the allowable load used');
+            H.facts([['Tension of this bolt', kn(q.N), 'Maximum of the group ' + kn(r.hT)], ['Shear of this bolt', kn(q.V), 'Maximum of the group ' + kn(r.hV)], ['Combined use', pct(r.max), 'Tension ' + pct(a.ut) + ', shear ' + pct(a.uv), r.ok], ['Torsional moment at the centroid', nm(r.Mz), 'With the offset of the load']]);
+            H.note((r.cut ? 'The hole of a bolt cuts the edge of the plate. ' : '') + (S.way === 'e' && r.at === 'face' ? 'The whole plate stays pressed. The support carries ' + kn(r.R) + ' of compression and the bolts carry no tension. Check the bearing pressure of the support separately. ' : S.way === 'e' && r.at === 'none' && !r.none && r.hT > 0 ? 'The load lifts the whole plate, so no edge stays pressed. The bolts share the load about their centroid. ' : '')
+                + (r.min < -1e-6 && S.way === 'c' ? 'Bolts with a negative tension lie on the pressed side. There the plate pushes on the support, not the bolt. ' + (zero ? 'The support carries ' + kn(r.press) + ' of compression. Check its bearing pressure separately. ' : '') : '') + (r.cl[0] < r.gap - 1e-6 ? 'Bolts ' + (r.cl[1] + 1) + ' and ' + (r.cl[2] + 1) + ' are closer than the typical minimum spacing. Check the net section, the edge of the holes and the room for the tool. ' : ''));
+            H.checks([['Tension', st(a.s), 'Up to ' + st(S.ft), a.ut <= 1 + 1e-9 ? 1 : -1], ['Shear', st(a.t), 'Up to ' + st(S.fv), a.uv <= 1 + 1e-9 ? 1 : -1], ['Tension and shear combined', pct(a.u), 'Up to 100 %', a.u <= 1 + 1e-9 ? 1 : -1]].concat(r.n > 1 ? [['Minimum spacing of the bolts', dl(r.cl[0]), 'At least ' + dl(r.gap) + ', 2.2 × the hole', r.cl[0] >= r.gap - 1e-6 ? 1 : 0]] : [], r.ed !== null ? [['Minimum edge distance', dl(r.ed), 'At least ' + dl(1.2 * r.hd) + ', 1.2 × the hole', r.cut ? -1 : r.ed >= 1.2 * r.hd - 1e-6 ? 1 : 0]] : []));
+            H.table([['Centroid of the bolts', dl(r.x) + ', ' + dl(r.y), 'x, y'], ['Moments at the centroid, about x and y', nm(r.Mx) + ', ' + nm(r.My), 'With the offset of the load'], ['Σ x², Σ y² about the centroid', ar(r.Iy) + ', ' + ar(r.Ix), ''], ['Polar sum, Ip', ar(r.Ip), ''], ['Stress area of a bolt', ar(r.As), ''], ['Compression on the support', kn(r.press), S.way === 'e' ? { face: 'Under the whole plate', edge: 'At the pressed edge', corner: 'At the pressed corner', none: 'The plate has no contact' }[r.at] : 'Sum of the negative bolt forces'], ['Area in shear of a bolt', ar(r.Av), S.ns + (S.ns > 1 ? ' planes, ' : ' plane, ') + (S.sp === 's' ? 'through the shank' : 'through the thread')]]);
+            var kk = C.unit('kn'), f = function (v) { return C.num(C.fromSI('kn', Math.abs(v) < 1e-9 * (r.hT + r.hV + 1) ? 0 : v), C.units === 'imp' ? 0 : 2); }; H.grid(['Bolt', 'x (' + C.unit('len') + ')', 'y (' + C.unit('len') + ')', 'Tension (' + kk + ')', 'Shear along x (' + kk + ')', 'Shear along y (' + kk + ')', 'Shear (' + kk + ')', 'Use'], r.b.map(function (x, i) { return [String(i + 1), dn(x.x), dn(x.y), f(x.N), f(x.vx), f(x.vy), f(x.V), pct(r.u[i])]; }), r.top, 'clsTable');
+            H.bar(r.none ? 'No load' : zero ? 'No load on the bolts' : nm_, pct(r.max) + ' used');
+        },
+        figs: function (S, r, H, w) {
+            var full = H.two() ? Math.min(2 * w + 24, 640) : w, mz = S.Mz, act = S.Fx || S.Fy, L = r.b.map(function (q, i) { return i; }).sort(function (a, b) { return r.u[b] - r.u[a]; }).slice(0, 10);
+            $('figA').innerHTML = D.group({ W: full, b: r.b, box: r.box, load: act ? { x: S.lx, y: S.ly, fx: S.Fx, fy: S.Fy } : null, ring: S.pt === 'circ', u: r.u, top: r.top, c: [r.x, r.y], tip: function (q, i) { return 'Bolt ' + (i + 1) + ': tension ' + kn(q.N) + ', shear ' + kn(q.V); }, t: { V: kn(Math.hypot(S.Fx, S.Fy)) } }) + U.legend([['ax-driven', 'Bolt, darker with a higher use', 1], ['jd-ltop', 'Most heavily loaded', 1], ['wd-ln-load', 'Shear force']]);
+            $('figB').innerHTML = D.bars({ W: full, name: 'Share of the allowable load' + (r.n > 10 ? ', 10 most loaded bolts' : ''), lim: 1, rows: L.map(function (i) { return ['Bolt ' + (i + 1), r.u[i], pct(r.u[i]), true]; }) }) + U.legend([['ax-driven', 'Tension and shear combined', 1], ['fr-ln-max', 'Limit']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

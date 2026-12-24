@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bolt Torque Calculator: Preload, Friction and Proof Load</title>
+    <meta name="description" content="Calculate bolt tightening torque from preload, or preload from torque, with thread and head friction, lubrication, property class and share of proof load.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/bolt-torque-and-preload.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Bolt Torque Calculator: Preload, Friction and Proof Load">
+    <meta property="og:description" content="Calculate bolt tightening torque from preload, or preload from torque, with thread and head friction, lubrication, property class and share of proof load.">
+    <meta property="og:url" content="https://www.calculatetwice.com/bolt-torque-and-preload.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bolt Torque Calculator: Preload, Friction and Proof Load">
+    <meta name="twitter:description" content="Calculate bolt tightening torque from preload, or preload from torque, with thread and head friction, lubrication, property class and share of proof load.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/bolt-torque-and-preload.html#app", "name": "Bolt Torque Calculator", "alternateName": "Bolt Torque and Preload", "url": "https://www.calculatetwice.com/bolt-torque-and-preload.html", "description": "Calculate bolt tightening torque from preload, or preload from torque, with thread and head friction, lubrication, property class and share of proof load.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Bolts", "keywords": ["bolt torque and preload", "tightening torque", "clamp force", "K factor", "nut factor", "proof load", "property class 8.8 10.9 12.9"], "about": [{"@type": "Thing", "name": "Bolt Torque and Preload"}, {"@type": "Thing", "name": "Bolts"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Torque and preload: VDI 2230 Part 1 and ISO 16047. Stress area: ISO 898-1 and ASME B1.1.", "Strength: ISO 898-1, ISO 3506-1, SAE J429 and ASTM A193. Bearing face and hole: ISO 4014 and ISO 273.", "Friction coefficients: classes A to E of VDI 2230 Part 1. The standard gives class E no upper limit, and the page takes 0.5, the upper value for dry stainless steel bolts of grade A2."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/bolt-torque-and-preload.html#webpage", "url": "https://www.calculatetwice.com/bolt-torque-and-preload.html", "name": "Bolt Torque Calculator: Preload, Friction and Proof Load", "description": "Calculate bolt tightening torque from preload, or preload from torque, with thread and head friction, lubrication, property class and share of proof load.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/bolt-torque-and-preload.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/bolt-torque-and-preload.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/bolt-torque-and-preload.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Springs, Fasteners and Joints", "item": "https://www.calculatetwice.com/#sec-springs-fasteners-and-joints"}, {"@type": "ListItem", "position": 3, "name": "Bolts", "item": "https://www.calculatetwice.com/#grp-bolts"}, {"@type": "ListItem", "position": 4, "name": "Bolt Torque and Preload", "item": "https://www.calculatetwice.com/bolt-torque-and-preload.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#bolt-torque-and-preload">Bolt Torque and Preload</a>
+        <a href="#bolt">Bolt</a>
+        <a href="#tightening">Tightening</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#lubrication">Lubrication Compared</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="bolt-torque-and-preload">
+        <h1 class="mb-3">Bolt Torque and Preload</h1>
+        <p>Calculate the preload of a bolt from its tightening torque, or the torque for a preload. The page includes the friction in the thread and under the head, the property class, the pitch, the lubrication and the bearing diameter, and gives the share of the proof load and the range of the preload.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Bolt Torque and Preload</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#bolt" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="bolt">
+        <h2 class="border-top pt-4 mt-5">Bolt</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Thread</label>
+            <select class="form-select" id="in_th" data-k="th"></select>
+        </div>
+        <div class="calc-row" id="r_gr">
+            <label for="in_gr">Property class or grade<span class="calc-hint"><span id="grHint"></span></span></label>
+            <select class="form-select" id="in_gr" data-k="gr"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_Sp">
+            <label for="in_Sp">Proof strength</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sp" data-k="Sp" data-kind="stress" data-min="10" data-max="3000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_Re">
+            <label for="in_Re">Yield strength</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Re" data-k="Re" data-kind="stress" data-min="10" data-max="3000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Do">
+            <label for="in_Do">Outside diameter of the bearing face<span class="calc-hint">Under the part that turns. Leave blank for a hexagon head or nut</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Do" data-k="Do" data-null placeholder="Automatic" data-kind="len" data-min="1" data-max="500" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Dh">
+            <label for="in_Dh">Diameter of the clearance hole<span class="calc-hint">Leave blank for a medium fit</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Dh" data-k="Dh" data-null placeholder="Automatic" data-kind="len" data-min="1" data-max="400" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="tightening">
+        <h2 class="border-top pt-4 mt-5">Tightening</h2>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Calculate</label>
+            <select class="form-select" id="in_by" data-k="by"><option value="T">The preload from the torque</option><option value="p">The torque for a share of the proof load</option><option value="F">The torque for a preload</option></select>
+        </div>
+        <div class="calc-row" id="r_T">
+            <label for="in_T">Tightening torque, T</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="moment" data-min="0.001" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment"></span></div>
+        </div>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Share of the proof load<span class="calc-hint">Leave room for the spread of the friction, so that the maximum preload stays below the proof load</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-min="1" data-max="100" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Preload, F</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="kn" data-min="1" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_fr">
+            <label for="in_fr">Surfaces and lubrication<span class="calc-hint">Sets the friction in the thread and under the head</span></label>
+            <select class="form-select" id="in_fr" data-k="fr"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_mg">
+            <label for="in_mg">Friction coefficient in the thread, μ<sub>t</sub>, and under the head, μ<sub>b</sub></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_mg" data-k="mg" data-min="0.02" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Friction in the thread"><input type="number" class="form-control" id="in_mb" data-k="mb" data-min="0.02" data-max="1" data-d="3" step="any" inputmode="decimal" aria-label="Friction under the head"></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_ms">
+            <label for="in_ms">Spread of the friction, plus and minus</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ms" data-k="ms" data-min="0" data-max="90" data-d="0" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_tl">
+            <label for="in_tl">Tightening tool</label>
+            <select class="form-select" id="in_tl" data-k="tl"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_ts">
+            <label for="in_ts">Spread of the torque, plus and minus</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ts" data-k="ts" data-min="0" data-max="90" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="lubrication">
+        <h2 class="border-top pt-4 mt-5">Lubrication Compared</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The torque stretches the bolt through the slope of the thread and overcomes the friction in the thread and under the head. With normal friction only about 10 % of the torque becomes preload.</li>
+            <li>The preload follows from the friction, which is never known exactly. The page uses the mean of the range for the surfaces, and the ends of the range together with the spread of the tool for the minimum and maximum preload.</li>
+            <li>The nut factor K puts all of this in one number, T = K d F. It holds only for the friction and the size it was found for.</li>
+            <li>The torque in the thread also twists the bolt. The combined stress adds this torsion to the tension. It falls when the wrench is taken off, and the tension stays.</li>
+            <li>The friction in the thread and under the head can lie anywhere in the range, each on its own. The page tries all four pairs of the limits at the maximum torque and uses the highest combined stress.</li>
+            <li>A bolt keeps no permanent set up to its proof load. Keep the maximum preload below it, and the minimum preload above the load that the joint needs.</li>
+            <li>This page covers the tightening only. The Bolted Joint page adds the clamped parts, the working loads, embedding and fatigue.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Torque and preload: VDI 2230 Part 1 and ISO 16047. Stress area: ISO 898-1 and ASME B1.1.</li>
+            <li>Strength: ISO 898-1, ISO 3506-1, SAE J429 and ASTM A193. Bearing face and hole: ISO 4014 and ISO 273.</li>
+            <li>Friction coefficients: classes A to E of VDI 2230 Part 1. The standard gives class E no upper limit, and the page takes 0.5, the upper value for dry stainless steel bolts of grade A2.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Torque and Preload</h3>
+<dl class="eq-list">
+<dt>Tightening torque</dt><dd><span class="eq"><var>T</var> = <var>F</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>P</var></span><span>2 π</span></span> + <span class="eq-fr"><span><var>μ</var><sub>t</sub> <var>d</var><sub>2</sub></span><span>2 cos 30°</span></span> + <span class="eq-fr"><span><var>μ</var><sub>b</sub> <var>D</var><sub>b</sub></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tightening torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Pitch</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>t</sub>, <var>μ</var><sub>b</sub></span></th><td>Friction coefficient in the thread and under the head</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>2</sub></span></th><td>Pitch diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>b</sub></span></th><td>Friction diameter under the head</td><td>mm</td></tr></tbody></table></dd>
+<dt>Friction diameter under the head</dt><dd><span class="eq"><var>D</var><sub>b</sub> = <span class="eq-fr"><span>2</span><span>3</span></span> <span class="eq-fr"><span><var>D</var><sub>o</sub><sup>3</sup> − <var>D</var><sub>h</sub><sup>3</sup></span><span><var>D</var><sub>o</sub><sup>2</sup> − <var>D</var><sub>h</sub><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>b</sub></span></th><td>Friction diameter for even pressure</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>o</sub></span></th><td>Outside diameter of the bearing face</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var><sub>h</sub></span></th><td>Diameter of the hole</td><td>mm</td></tr></tbody></table></dd>
+<dt>Nut factor</dt><dd><span class="eq"><var>K</var> = <span class="eq-fr"><span><var>T</var></span><span><var>d</var> <var>F</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Nut factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tightening torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Nominal diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Preload</td><td>N</td></tr></tbody></table></dd>
+<dt>Range of the preload</dt><dd><span class="eq"><var>F</var><sub>min, max</sub> = <var>F</var>(<var>T</var> (1 ∓ <var>s</var>), <var>μ</var><sub>max, min</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>min, max</sub></span></th><td>Minimum and maximum preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tightening torque</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Spread of the tool, 0 to 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>μ</var><sub>max, min</sub></span></th><td>Maximum and minimum friction of the range</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Strength</h3>
+<dl class="eq-list">
+<dt>Proof load</dt><dd><span class="eq"><var>F</var><sub>p</sub> = <var>S</var><sub>p</sub> <var>A</var><sub>s</sub>, <var>A</var><sub>s</sub> = <span class="eq-fr"><span>π</span><span>4</span></span> (<var>d</var> − 0.9382 <var>P</var>)<sup>2</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>p</sub></span></th><td>Proof load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>p</sub></span></th><td>Proof strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>s</sub></span></th><td>Stress area. The factor is 0.9743 for unified threads</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>d</var>, <var>P</var></span></th><td>Nominal diameter and pitch</td><td>mm</td></tr></tbody></table></dd>
+<dt>Combined stress</dt><dd><span class="eq"><var>σ</var><sub>v</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>F</var></span><span><var>A</var><sub>s</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup> + 3 <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>12 <var>T</var><sub>t</sub></span><span>π <var>d</var><sub>s</sub><sup>3</sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>v</sub></span></th><td>Equivalent stress of tension and torsion</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Preload</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>s</sub>, <var>d</var><sub>s</sub></span></th><td>Stress area and its diameter</td><td>mm², mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>t</sub></span></th><td>Part of the torque in the thread</td><td>N·mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="bolted-joint.html">Bolted Joint</a><span class="text-body-secondary">Preload, working loads, yield, slip and fatigue of a joint.</span></li>
+            <li><a href="bolt-group-load-distribution.html">Bolt Group Load Distribution</a><span class="text-body-secondary">Tension and shear of each bolt of a group.</span></li>
+            <li><a href="thread-engagement-and-stripping.html">Thread Engagement and Stripping</a><span class="text-body-secondary">Minimum length of a tapped hole.</span></li>
+            <li><a href="metric-thread-dimensions.html">Metric Thread Dimensions</a><span class="text-body-secondary">Limits of ISO metric threads for any tolerance class.</span></li>
+            <li><a href="unified-inch-thread-dimensions.html">Unified Inch Thread Dimensions</a><span class="text-body-secondary">Limits of UNC, UNF and UNEF threads.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#bolt-torque-and-preload" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="thread.js?v=323e5bc8a6"></script>
+<script src="fastening.js?v=323e5bc8a6"></script>
+<script src="joint-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Bolt Torque and Preload. The formulas, grades and friction ranges are in fastening.js, the drawings in joint-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.JOINTDRAW, M = window.FASTENING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(id) { $(id || 'in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Entered allowable stress</option>'; }
+    function P_(v, n) { return show('press', v, n || 4); }
+    function st(v, n) { return show('stress', v, n || 4); }
+    function dn(v) { var a = Math.abs(v); return C.num(C.fromSI('len', v), C.units === 'imp' ? a < 254 ? 4 : 3 : a < 1 ? 3 : a < 100 ? 2 : 1); }
+    function dl(v) { return isFinite(v) ? dn(v) + NB + C.unit('len') : '–'; }
+    function ar(v) { return C.num(C.fromSI('area', v), C.units === 'imp' ? 4 : 1) + NB + C.unit('area'); }
+    /* a share in per cent, with more figures when it would read 100 % although the limit is not met or not reached */
+    function pct(v) { var n = 3, t = sig(100 * v, n); while (t === '100' && Math.abs(v - 1) > 1e-7 && n < 8) { n++; t = sig(100 * v, n); } return t + ' %'; }
+    /* a value beside its limit: more figures when both would read the same although the check fails */
+    function vs(f, v, lim, ok) { return C.tell(f, v, lim, 4, ok); }
+    /* a thickness rounded up, so that the figure shown passes when it is entered. ok(t): the check that it has to pass */
+    function need(v, ok) { return U.least('len', v, 4, ok); }
+    /* a pressure rounded down, so that the figure shown is always on the safe side */
+    function low(v) { return v > 0 ? C.safe('press', v, 4, -1).t : '0' + NB + C.unit('press'); }
+    /* the thickness of plate reads as a fraction in inches */
+    function plt(v) { var x = v / 25.4, n = Math.round(x * 32); if (C.units !== 'imp' || Math.abs(n / 32 - x) > 1e-6) { return dl(v); } var w = Math.floor(n / 32), r = n - 32 * w, d = 32; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w || !r ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + NB + 'in'; }
+    /* the material at the design temperature, or the entered stresses */
+    function mval(S, id, T) {
+        var k = id || S.mat; if (k === 'own') { return { S: S.S, S0: S.S0, name: 'Entered material', fam: 'own' }; }
+        var q = M.at(k, T === undefined ? S.T : T); if (!q.ok) { return { err: 'The allowable stresses of ' + q.name + ' on this page end at ' + show('temp', q.top, 3) + '. Choose the entered allowable stress for a higher temperature.', badge: 'Too hot' }; } return q;
+    }
+    function tolOf(S) { return { pc: S.tol === 'pipe' ? 12.5 : S.tol === 'form' ? S.pc : 0, mm: S.tol === 'mm' ? S.mm : 0 }; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 440; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    function Y(v) { return C.fromSI('press', v); }
+    function X(v) { return C.fromSI('len', v); }
+    function kn(v, n) { return show('kn', v, n || 4); }
+    function nm(v) { return show('moment', v / 1000, 4); }
+    function opts(a) { return a.map(function (q) { return '<option value="' + q[0] + '">' + q[1] + '</option>'; }).join(''); }
+    function threads(id) { var g = [], F = window.FASTENING; F.LIST.forEach(function (t) { if (g.indexOf(t.g) < 0) { g.push(t.g); } }); $(id).innerHTML = g.map(function (x) { return '<optgroup label="' + x + '">' + F.LIST.filter(function (t) { return t.g === x; }).map(function (t) { return '<option value="' + t.id + '">' + t.n + '</option>'; }).join('') + '</optgroup>'; }).join(''); }
+    function data(S) {
+        var t = M.thread(S.th), g = S.gr === 'own' ? { name: 'Entered strength', Sp: S.Sp, Re: S.Re, ok: true } : M.grade(S.gr, t.d), h = M.head(t), f = M.FRICTION.filter(function (q) { return q[0] === S.fr; })[0], u = M.TOOLS.filter(function (q) { return q[0] === S.tl; })[0], o = { t: t, g: g, Do: S.Do === null ? h.Do : S.Do, Dh: S.Dh === null ? h.Dh : S.Dh, h: h };
+        if (S.fr === 'own') { o.mg = S.mg; o.mb = S.mb; o.mg0 = S.mg * (1 - S.ms / 100); o.mg1 = S.mg * (1 + S.ms / 100); o.mb0 = S.mb * (1 - S.ms / 100); o.mb1 = S.mb * (1 + S.ms / 100); } else { o.mg = o.mb = (f[2] + f[3]) / 2; o.mg0 = o.mb0 = f[2]; o.mg1 = o.mb1 = f[3]; }
+        o.tool = S.tl === 'own' ? S.ts / 100 : u[2]; o.Sp = g.Sp; o.Re = g.Re; return o;
+    }
+    U.page({
+        key: 'ct.torque.v1', anchor: 'bolt-torque-and-preload', name: 'Bolt torque',
+        def: { u: 'si', th: 'M12x1.75', gr: '8.8', Sp: 600, Re: 660, Do: null, Dh: null, by: 'p', T: 80, p: 65, F: 35000, fr: 'oil', mg: 0.14, mb: 0.14, ms: 20, tl: 'tw', ts: 10 },
+        init: function () { threads('in_th'); $('in_gr').innerHTML = opts(M.GRADES) + '<option value="own">Entered strength</option>'; $('in_fr').innerHTML = opts(M.FRICTION); $('in_tl').innerHTML = opts(M.TOOLS); },
+        rows: function (S) { var g = S.gr === 'own'; row('Sp', g); row('Re', g); row('T', S.by === 'T'); row('p', S.by === 'p'); row('F', S.by === 'F'); row('mg', S.fr === 'own'); row('ms', S.fr === 'own'); row('ts', S.tl === 'own'); },
+        calc: function (S) {
+            var o = data(S), r; if (o.Do <= o.Dh) { return { err: 'The bearing face must be larger than the hole of ' + dl(o.Dh) + '.', badge: 'Check the diameters' }; } if (o.Dh < o.t.d) { return { err: 'The hole must be at least as large as the thread of ' + dl(o.t.d) + '.', badge: 'Check the hole' }; }
+            o.by = S.by === 'T' ? 'T' : 'F'; o.T = S.T * 1000; o.F = S.by === 'p' ? S.p / 100 * o.Sp * o.t.As : S.F; r = M.torque(o); r.inp = o; r.ok = r.umax <= 1 + 1e-9 && r.uy <= 1 + 1e-9 && o.g.ok; return r;
+        },
+        out: function (S, r, H) {
+            var o = r.inp, t = o.t, g = o.g; $('grHint').textContent = S.gr === 'own' ? '' : 'Proof strength ' + st(o.Sp) + ', yield ' + st(o.Re); C.auto('in_Do', +o.h.Do.toFixed(2)); C.auto('in_Dh', +o.h.Dh.toFixed(2));
+            H.place(S.by === 'T' ? kn(r.F) + ' preload' : nm(r.T), t.n + ', ' + g.name + (S.by === 'T' ? ', ' + nm(r.T) : ', ' + kn(r.F) + ' preload'));
+            H.status(r.ok ? 'Passes' : !g.ok ? 'Size not covered' : r.umax > 1 ? 'Above the proof load' : 'Above the yield strength', r.ok ? 'success' : 'danger', pct(r.u) + ' of the proof load at the mean friction');
+            H.facts([['Tightening torque', nm(r.T), 'Nut factor K = ' + sig(r.K, 3)], ['Preload', kn(r.F), 'At the mean friction ' + sig(o.mg, 3)], ['Range of the preload', C.num(C.fromSI('kn', r.Fmin), C.units === 'imp' ? 0 : 1) + ' to ' + C.num(C.fromSI('kn', r.Fmax), C.units === 'imp' ? 0 : 1) + NB + C.unit('kn'), 'From the friction and the tool'], ['Maximum share of the proof load', pct(r.umax), 'Proof load ' + kn(r.Fp), r.umax <= 1 + 1e-9], ['Tightening factor', sig(r.alpha, 3), 'Maximum ÷ minimum preload']]);
+            var good = function (x) { var q = Object.assign({}, o, { by: 'T', T: x * 1000 }), z = M.torque(q); return z.umax <= 1 + 1e-9 && z.uy <= 1 + 1e-9; }, top = U.most('moment', r.Tm / 1000, 4, good), Fm = U.most('kn', r.Fm, 4);
+            H.note(!g.ok ? 'This grade is not specified for a thread larger than ' + dl(g.top) + '. ' : r.umax > 1 + 1e-9 || r.uy > 1 + 1e-9 ? (r.umax > 1 + 1e-9 ? 'At the minimum friction the bolt passes its proof load. ' : 'Tension and torsion together pass the yield strength. ') + 'Reduce the torque to ' + top + (S.by === 'T' ? '' : S.by === 'p' ? ', which is ' + U.most('', 100 * r.Fm / r.Fp, 4) + ' % of the proof load' : ', which is a preload of ' + Fm) + ', or use a better lubricant and a more accurate tool. This torque keeps both the proof load and the yield strength. ' : '');
+            H.checks([['Maximum preload', kn(r.Fmax), 'Up to ' + kn(r.Fp) + ', the proof load', r.umax <= 1 + 1e-9 ? 1 : -1], ['Maximum combined stress', st(r.em.v), 'Up to ' + st(o.Re) + ', the yield strength', r.uy <= 1 + 1e-9 ? 1 : -1], ['Size for this grade', t.n, S.gr === 'own' ? 'Entered strength' : 'Up to ' + dl(g.top), g.ok ? 1 : -1]]);
+            H.table([['Maximum torque for this friction and tool', top, r.Tp <= r.Ty ? 'Limited by the proof load' : 'Limited by the yield strength in tension and torsion'], ['Maximum combined stress', st(r.em.v), 'At friction ' + sig(r.em.g, 3) + ' in the thread and ' + sig(r.em.b, 3) + ' under the head, preload ' + kn(r.em.F)], ['Stress area, As', ar(t.As), 'Pitch ' + dl(t.P)], ['Pitch diameter, d2', dl(t.d2), ''], ['Friction diameter under the head, Db', dl(r.Db), 'Bearing face ' + dl(o.Do) + ', hole ' + dl(o.Dh)], ['Friction coefficients', sig(o.mg, 3) + ', ' + sig(o.mb, 3), 'Thread from ' + sig(o.mg0, 3) + ' to ' + sig(o.mg1, 3) + ', head from ' + sig(o.mb0, 3) + ' to ' + sig(o.mb1, 3)], ['Tension at the preload', st(r.e.s), ''], ['Torsion while tightening', st(r.e.tau), ''], ['Pressure under the head at the maximum preload', st(r.pb), 'Compare it with the strength of the clamped part'], ['Torque to loosen', nm(r.loose), 'With the same friction']]);
+            H.grid(['Surfaces', 'Friction', 'Nut factor K', 'Torque for this preload (' + C.unit('moment') + ')'], M.FRICTION.filter(function (q) { return q[2]; }).map(function (q) { var m = (q[2] + q[3]) / 2, k = M.factor(t, m, m, r.Db).k; return [q[1], sig(q[2], 2) + ' to ' + sig(q[3], 2), sig(k / t.d, 3), sig(C.fromSI('moment', k * r.F / 1000), 4)]; }), M.FRICTION.map(function (q) { return q[0]; }).indexOf(S.fr) < M.FRICTION.length - 1 ? M.FRICTION.map(function (q) { return q[0]; }).indexOf(S.fr) : -1, 'clsTable');
+            H.bar(nm(r.T), kn(r.F) + ' preload');
+        },
+        figs: function (S, r, H, w) {
+            var o = r.inp, top = r.T * 1.6, X_ = function (v) { return C.fromSI('moment', v / 1000); }, F_ = function (v) { return C.fromSI('kn', v); }, side = H.two(), W2 = side ? w : w; ['figA', 'figB', 'figC'].forEach(function (i) { $(i).classList.remove('bm-span'); }); $('figC').classList.add('bm-span');
+            $('figA').innerHTML = D.bolt({ W: W2, t: { d: o.t.n, F: kn(r.F), T: nm(r.T) } }) + U.legend([['ax-driven', 'Bolt and nut', 1], ['wd-sw-part', 'Clamped parts', 1], ['wd-ln-load', 'Torque and preload']]);
+            $('figB').innerHTML = U.chart({ W: Math.min(W2, 720), H: 260, series: [{ pts: [[0, F_(r.Fp)], [X_(top), F_(r.Fp)]], cls: 'pl-lim' }, { pts: [[0, 0], [X_(top), F_(r.Fmax * top / r.T)]], cls: 'tp-s2' }, { pts: [[0, 0], [X_(top), F_(r.Fmin * top / r.T)]], cls: 'tp-s2' }, { pts: [[0, 0], [X_(top), F_(r.F * top / r.T)]], cls: 'tp-s1' }], name: 'Preload', unit: C.unit('kn'), xName: 'Tightening torque (' + C.unit('moment') + ')', xmin: 0, xmax: X_(top), dots: [[X_(r.T), F_(r.F), kn(r.F), r.ok ? 'pl-dot rb-dot-ok' : 'pl-dot', 5]] }) + U.legend([['tp-k1', 'Mean friction'], ['tp-k2', 'Maximum and minimum'], ['fr-ln-max', 'Proof load']]);
+            $('figC').innerHTML = D.bars({ W: side ? Math.min(2 * w + 24, 640) : w, name: 'Where the torque goes', rows: [['Preload, slope of the thread', r.part[0], pct(r.part[0]), true], ['Friction in the thread', r.part[1], pct(r.part[1]), false], ['Friction under the head', r.part[2], pct(r.part[2]), false]] });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>
