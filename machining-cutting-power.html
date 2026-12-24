@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cutting Power Calculator: Turning, Milling, Drilling</title>
+    <meta name="description" content="Calculate cutting force, spindle torque and motor power for turning, milling and drilling from the specific cutting force, with maximum removal rate.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/machining-cutting-power.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Cutting Power Calculator: Turning, Milling, Drilling">
+    <meta property="og:description" content="Calculate cutting force, spindle torque and motor power for turning, milling and drilling from the specific cutting force, with maximum removal rate.">
+    <meta property="og:url" content="https://www.calculatetwice.com/machining-cutting-power.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cutting Power Calculator: Turning, Milling, Drilling">
+    <meta name="twitter:description" content="Calculate cutting force, spindle torque and motor power for turning, milling and drilling from the specific cutting force, with maximum removal rate.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/machining-cutting-power.html#app", "name": "Cutting Power Calculator", "alternateName": "Machining Cutting Power", "url": "https://www.calculatetwice.com/machining-cutting-power.html", "description": "Calculate cutting force, spindle torque and motor power for turning, milling and drilling from the specific cutting force, with maximum removal rate.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Machining", "keywords": ["machining power calculator", "cutting force calculator", "specific cutting force kc1.1", "spindle power", "milling power", "turning power", "spindle torque"], "about": [{"@type": "Thing", "name": "Machining Cutting Power"}, {"@type": "Thing", "name": "Machining"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Specific cutting force and its exponent: Kienzle values for the material groups of VDI 3323. Terms: ISO 3002-4."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/machining-cutting-power.html#webpage", "url": "https://www.calculatetwice.com/machining-cutting-power.html", "name": "Cutting Power Calculator: Turning, Milling, Drilling", "description": "Calculate cutting force, spindle torque and motor power for turning, milling and drilling from the specific cutting force, with maximum removal rate.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/machining-cutting-power.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/machining-cutting-power.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/machining-cutting-power.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://www.calculatetwice.com/#sec-manufacturing"}, {"@type": "ListItem", "position": 3, "name": "Machining", "item": "https://www.calculatetwice.com/#grp-machining"}, {"@type": "ListItem", "position": 4, "name": "Machining Cutting Power", "item": "https://www.calculatetwice.com/machining-cutting-power.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#machining-cutting-power">Machining Cutting Power</a>
+        <a href="#operation">Operation</a>
+        <a href="#machine">Tool and Machine</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#materials">Materials Compared</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="machining-cutting-power">
+        <h1 class="mb-3">Machining Cutting Power</h1>
+        <p>Calculate the cutting force, torque and power of turning, milling and drilling from the specific cutting force of the material. The page gives the spindle motor power with the losses of the drive and the maximum removal rate for the available power and torque.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Machining Cutting Power</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#operation" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0 bm-span" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="operation">
+        <h2 class="border-top pt-4 mt-5">Operation</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_op">
+            <label for="in_op">Operation</label>
+            <select class="form-select" id="in_op" data-k="op"><option value="turn">Turning</option><option value="mill">Milling</option><option value="drill">Drilling</option><option value="Q">Removal rate and chip thickness</option></select>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Work material<span class="calc-hint">Sets the specific cutting force</span></label>
+            <select class="form-select" id="in_mat" data-k="mat"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_k1">
+            <label for="in_k1">Specific cutting force, k<sub>c1.1</sub><span class="calc-hint">For a chip 1 mm thick and 1 mm wide</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_k1" data-k="k1" data-kind="stress" data-min="50" data-max="10000" data-d="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_mc">
+            <label for="in_mc">Exponent, m<sub>c</sub></label>
+            <input type="number" class="form-control" id="in_mc" data-k="mc" data-min="0" data-max="0.6" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D"><span id="DName">Diameter, D</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="len" data-min="0.05" data-max="10000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_vc">
+            <label for="in_vc">Cutting speed, v<sub>c</sub><span class="calc-hint"><span id="nHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_vc" data-k="vc" data-kind="vc" data-min="0.1" data-max="10000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vc"></span></div>
+        </div>
+        <div class="calc-row" id="r_f">
+            <label for="in_f">Feed per revolution, f</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_f" data-k="f" data-kind="frev" data-min="0.0005" data-max="20" step="any" inputmode="decimal"><span class="input-group-text" data-unit="frev"></span></div>
+        </div>
+        <div class="calc-row" id="r_fz">
+            <label for="in_fz">Feed per tooth, f<sub>z</sub></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_fz" data-k="fz" data-kind="ftooth" data-min="0.0001" data-max="10" step="any" inputmode="decimal"><span class="input-group-text" data-unit="ftooth"></span></div>
+        </div>
+        <div class="calc-row" id="r_z">
+            <label for="in_z">Number of teeth, z</label>
+            <input type="number" class="form-control" id="in_z" data-k="z" data-min="1" data-max="100" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_ae">
+            <label for="in_ae">Radial engagement, a<sub>e</sub><span class="calc-hint">Width of the cut, on one side of the cutter</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ae" data-k="ae" data-kind="len" data-min="0.001" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_ap">
+            <label for="in_ap"><span id="apName">Depth of cut, a<sub>p</sub></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ap" data-k="ap" data-kind="len" data-min="0.001" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_kr">
+            <label for="in_kr">Cutting edge angle, κ<sub>r</sub><span class="calc-hint">Between the cutting edge and the feed</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_kr" data-k="kr" data-min="10" data-max="90" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_tip">
+            <label for="in_tip">Point angle of the drill, σ</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tip" data-k="tip" data-min="60" data-max="180" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Material removal rate, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="mrr" data-min="0.0001" data-max="100000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mrr"></span></div>
+        </div>
+        <div class="calc-row" id="r_h">
+            <label for="in_h">Chip thickness, h</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_h" data-k="h" data-kind="len" data-min="0.0001" data-max="20" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="machine">
+        <h2 class="border-top pt-4 mt-5">Tool and Machine</h2>
+        <div class="calc-row" id="r_g">
+            <label for="in_g">Rake angle, γ<span class="calc-hint">The specific cutting force falls by 1 % for each degree of positive rake. Use 0° if it is not known</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_g" data-k="g" data-min="-30" data-max="40" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_w">
+            <label for="in_w">Allowance for a worn tool<span class="calc-hint">20 % to 50 % is typical at the end of the tool life</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_w" data-k="w" data-min="0" data-max="200" data-d="0" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_Pm">
+            <label for="in_Pm">Rated power of the spindle motor</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Pm" data-k="Pm" data-kind="watt" data-min="1" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="watt"></span></div>
+        </div>
+        <div class="calc-row" id="r_eta">
+            <label for="in_eta">Efficiency of the drive<span class="calc-hint">About 95 % for a direct drive, and 80 % to 90 % for gears and belts</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eta" data-k="eta" data-min="5" data-max="100" data-d="0" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_Mm">
+            <label for="in_Mm">Rated torque of the spindle<span class="calc-hint">Leave blank if it is not known</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Mm" data-k="Mm" data-null placeholder="Not checked" data-kind="moment" data-min="0.01" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="materials">
+        <h2 class="border-top pt-4 mt-5">Materials Compared</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The cutting force is the cross-section of the chip times the specific cutting force. This force is higher for a thin chip, so it is corrected for the chip thickness with the exponent m<sub>c</sub>.</li>
+            <li>In milling, the chip thickness changes along the cut. The page uses its mean value, which gives the mean power. The force on one tooth peaks above the mean, and so does the torque of a cutter with few teeth in the cut.</li>
+            <li>In drilling, each of the two cutting edges cuts half of the feed. The force of the chisel edge is not included. It adds little to the power, but much to the feed force.</li>
+            <li>The motor must supply the cutting power and the losses of the drive. A spindle has its full power only above its base speed. Below that speed the torque is the limit, so enter the rated torque for slow, heavy cuts.</li>
+            <li>The torque of a cut depends on the chip section and the diameter. At the same feed and depth, a higher cutting speed raises the power and leaves the torque as it is.</li>
+            <li>In turning, the cutting speed falls along the cutting edge from the outside of the work to the bottom of the cut. The page takes the mean diameter of the chip for the removal rate, the power and the torque.</li>
+            <li>In milling the torque rises and falls with each tooth. The rated torque is compared with the mean value. The page also gives the peak of the cutting torque for straight teeth. Whether a spindle carries this peak depends on its inertia and its short time rating.</li>
+            <li>A worn tool needs more force. Use the allowance for the end of the tool life when you size a machine.</li>
+            <li>The specific cutting force of a material varies by about 15 % to 25 % between data tables, tools and heats. Allow a margin, or enter a measured value.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Specific cutting force and its exponent: Kienzle values for the material groups of VDI 3323. Terms: ISO 3002-4.</li>
+            <li>Power, torque and mean chip thickness: typical formulas of machining.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Specific Cutting Force</h3>
+<dl class="eq-list">
+<dt>Specific cutting force</dt><dd><span class="eq"><var>k</var><sub>c</sub> = <var>k</var><sub>c1.1</sub> <var>h</var><sup>−<var>m</var><sub>c</sub></sup> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>γ</var></span><span>100</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> (1 + <var>w</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Specific cutting force</td><td>N/mm²</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c1.1</sub></span></th><td>Specific cutting force of a chip 1 mm by 1 mm</td><td>N/mm²</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Chip thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Exponent of the material</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Rake angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Allowance for wear, 0 to 2</td><td>–</td></tr></tbody></table></dd>
+<dt>Chip thickness in turning</dt><dd><span class="eq"><var>h</var> = <var>f</var> sin <var>κ</var><sub>r</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Chip thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Feed per revolution</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>κ</var><sub>r</sub></span></th><td>Cutting edge angle</td><td>°</td></tr></tbody></table></dd>
+<dt>Mean chip thickness in milling</dt><dd><span class="eq"><var>h</var> = <var>f</var><sub>z</sub> sin <var>κ</var><sub>r</sub> <span class="eq-fr"><span>2 <var>a</var><sub>e</sub></span><span><var>D</var> <var>φ</var></span></span>, <var>φ</var> = arccos <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span>2 <var>a</var><sub>e</sub></span><span><var>D</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Mean chip thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>z</sub></span></th><td>Feed per tooth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>κ</var><sub>r</sub></span></th><td>Cutting edge angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub></span></th><td>Radial engagement</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the cutter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Engagement angle</td><td>rad</td></tr></tbody></table></dd>
+<dt>Chip thickness in drilling</dt><dd><span class="eq"><var>h</var> = <span class="eq-fr"><span><var>f</var></span><span>2</span></span> sin <span class="eq-fr"><span><var>σ</var></span><span>2</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Chip thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Feed per revolution</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Point angle</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Removal Rate</h3>
+<dl class="eq-list">
+<dt>Turning</dt><dd><span class="eq"><var>Q</var> = <var>v</var><sub>c</sub> <var>a</var><sub>p</sub> <var>f</var> <span class="eq-fr"><span><var>D</var> − <var>a</var><sub>p</sub></span><span><var>D</var></span></span></span><span class="eq-note">The last factor is the mean diameter of the chip ÷ the diameter of the work</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Material removal rate</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Cutting speed at the diameter D</td><td>m/min</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>p</sub></span></th><td>Depth of cut</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Feed per revolution</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the work</td><td>mm</td></tr></tbody></table></dd>
+<dt>Milling</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span><var>a</var><sub>e</sub> <var>a</var><sub>p</sub> <var>n</var> <var>z</var> <var>f</var><sub>z</sub></span><span>1000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Material removal rate</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub>, <var>a</var><sub>p</sub></span></th><td>Radial and axial engagement</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Number of teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>z</sub></span></th><td>Feed per tooth</td><td>mm</td></tr></tbody></table></dd>
+<dt>Drilling</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span>π <var>D</var><sup>2</sup> <var>f</var> <var>n</var></span><span>4000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Material removal rate</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the drill</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Feed per revolution</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Power, Force and Torque</h3>
+<dl class="eq-list">
+<dt>Cutting power</dt><dd><span class="eq"><var>P</var><sub>c</sub> = <span class="eq-fr"><span><var>Q</var> <var>k</var><sub>c</sub></span><span>60 000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Power at the tool</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Material removal rate</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Specific cutting force</td><td>N/mm²</td></tr></tbody></table></dd>
+<dt>Cutting force in turning</dt><dd><span class="eq"><var>F</var><sub>c</sub> = <var>k</var><sub>c</sub> <var>a</var><sub>p</sub> <var>f</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Force in the direction of the cutting speed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Specific cutting force</td><td>N/mm²</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>p</sub></span></th><td>Depth of cut</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Feed per revolution</td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean cutting force in milling and drilling</dt><dd><span class="eq"><var>F</var><sub>c</sub> = <span class="eq-fr"><span>60 000 <var>P</var><sub>c</sub></span><span><var>v</var><sub>c</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>c</sub></span></th><td>Mean force in the direction of the cutting speed</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Power at the tool</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Cutting speed</td><td>m/min</td></tr></tbody></table></dd>
+<dt>Torque</dt><dd><span class="eq"><var>M</var> = <span class="eq-fr"><span>30 000 <var>P</var><sub>c</sub></span><span>π <var>n</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Torque at the spindle</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Power at the tool</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Spindle speed</dt><dd><span class="eq"><var>n</var> = <span class="eq-fr"><span>1000 <var>v</var><sub>c</sub></span><span>π <var>D</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Cutting speed</td><td>m/min</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the work or the tool</td><td>mm</td></tr></tbody></table></dd>
+<dt>Peak cutting torque in milling</dt><dd><span class="eq"><var>M</var><sub>max</sub> = max <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>D</var></span><span>2000</span></span> ∑ <var>k</var><sub>c</sub>(<var>h</var>) <var>b</var> <var>h</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span>, <var>h</var> = <var>f</var><sub>z</sub> sin <var>κ</var><sub>r</sub> sin <var>θ</var></span><span class="eq-note">The sum covers all teeth in the cut, with straight teeth</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>max</sub></span></th><td>Maximum torque while the cutter turns by one tooth</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the cutter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub>(<var>h</var>)</span></th><td>Specific cutting force at the chip thickness of the tooth</td><td>N/mm²</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Length of the cutting edge in the work, a<sub>p</sub> ÷ sin κ<sub>r</sub></td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Chip thickness of the tooth at the angle θ</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>z</sub></span></th><td>Feed per tooth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>κ</var><sub>r</sub></span></th><td>Cutting edge angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the tooth from the feed direction</td><td>°</td></tr></tbody></table></dd>
+<dt>Spindle motor power</dt><dd><span class="eq"><var>P</var><sub>m</sub> = <span class="eq-fr"><span><var>P</var><sub>c</sub></span><span><var>η</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>m</sub></span></th><td>Power the motor must supply</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Power at the tool</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the drive, 0 to 1</td><td>–</td></tr></tbody></table></dd>
+<dt>Maximum removal rate</dt><dd><span class="eq"><var>Q</var><sub>max</sub> = <span class="eq-fr"><span>60 000</span><span><var>k</var><sub>c</sub></span></span> min <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>η</var> <var>P</var><sub>r</sub>, <span class="eq-fr"><span>π <var>n</var> <var>M</var><sub>r</sub></span><span>30 000</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">In drilling the feed changes the chip thickness, so the specific cutting force is taken at the maximum feed</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>max</sub></span></th><td>Removal rate at the rated power or torque, at the same chip thickness and cutting speed</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Specific cutting force</td><td>N/mm²</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Efficiency of the drive, 0 to 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>r</sub></span></th><td>Rated power of the motor</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>r</sub></span></th><td>Rated torque of the spindle, when it is entered</td><td>N·m</td></tr></tbody></table></dd>
+<dt>Maximum depth of cut in turning</dt><dd><span class="eq"><var>a</var><sub>max</sub> = <span class="eq-fr"><span><var>D</var> − <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>D</var><sup>2</sup> − 4 <var>D</var> <var>g</var></span></span></span><span>2</span></span>, <var>g</var> = <span class="eq-fr"><span><var>Q</var><sub>max</sub></span><span><var>v</var><sub>c</sub> <var>f</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var><sub>max</sub></span></th><td>Depth of cut at the maximum removal rate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the work</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Depth of a cut with the same removal rate at the full cutting speed</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>max</sub></span></th><td>Maximum removal rate</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Cutting speed</td><td>m/min</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Feed per revolution</td><td>mm</td></tr></tbody></table></dd>
+<dt>Maximum feed in drilling</dt><dd><span class="eq"><var>f</var><sub>max</sub> = <var>f</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>Q</var><sub>r</sub></span><span><var>Q</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1 ÷ (1 − <var>m</var><sub>c</sub>)</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>max</sub></span></th><td>Feed at the rated power or torque</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Feed per revolution now</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>r</sub> ÷ <var>Q</var></span></th><td>Rated power or torque ÷ the power or torque now, whichever is smaller</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Exponent of the material</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="milling-speeds-and-feeds.html">Milling Speeds and Feeds</a><span class="text-body-secondary">Speed, feed, chip thinning and time of a milling cut.</span></li>
+            <li><a href="turning-speeds-and-feeds.html">Turning Speeds and Feeds</a><span class="text-body-secondary">Speed, feed and time of turning, boring and facing.</span></li>
+            <li><a href="drilling-speeds-and-feeds.html">Drilling Speeds and Feeds</a><span class="text-body-secondary">Speed, feed and time for holes and peck cycles.</span></li>
+            <li><a href="machining-tool-deflection.html">Machining Tool Deflection</a><span class="text-body-secondary">Deflection and stress of a tool from its cutting force.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#machining-cutting-power" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="machining.js?v=323e5bc8a6"></script>
+<script src="tool-draw.js?v=323e5bc8a6"></script>
+<script src="machining-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Machining Cutting Power. The formulas and the materials are in machining.js, the drawings in machining-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MACHDRAW, M = window.MACHINING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, PI = Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(own) { $('in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + (own ? '<option value="own">Entered values</option>' : ''); }
+    function mname(S) { var m = M.mat(S.mat); return m ? m[1].split(',')[0] : 'Entered material'; }
+    /* the constants of the material: from the list or as entered */
+    function cons(S) { var m = M.mat(S.mat); return m ? [m[3], m[4]] : [S.k1, S.mc]; }
+    function typ(a) { return a ? (a.own ? 'Tool data ' : 'Typical ') + sig(C.fromSI('vc', a[0]), 3) + ' to ' + show('vc', a[1], 3) : 'No typical value for this tool and material'; }
+    /* the range of cutting speeds: from the list, or that of the tool maker where the list has none. Without either the speed cannot be judged */
+    function vrange(S, op) { var a = M.speeds(S.mat, op, S.tl), q; if (a) { return a; } if (S.vt0 === null || S.vt1 === null || S.vt1 < S.vt0) { return null; } q = [S.vt0, S.vt1]; q.own = true; return q; }
+    function vfits(v, a) { return a ? v >= a[0] * 0.98 && v <= a[1] * 1.02 : null; }
+    var NOV = 'The list has no cutting speed for this tool and material, so the speed is not verified. Enter the range from the data of the tool manufacturer. ';
+    function dn(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 4 : 3); }
+    function dl(v) { return dn(v) + NB + C.unit('len'); }
+    function feed(v) { return C.num(C.fromSI('frev', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('frev'); }
+    function tooth(v) { return C.num(C.fromSI('ftooth', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('ftooth'); }
+    function rp(n) { return C.num(n, n < 100 ? 1 : 0) + NB + 'rpm'; }
+    function tm(s) { return s < 100 ? sig(s, 3) + NB + 's' : s < 7200 ? sig(s / 60, 4) + NB + 'min' : sig(s / 3600, 4) + NB + 'h'; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 600; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    /* a new material or tool brings its typical cutting speed */
+    function speed(S, k, op) { if (k !== 'mat' && k !== 'tl') { return false; } if (S.mat === 'own') { return true; } var a = M.speeds(S.mat, op, S.tl); if (a) { S.vc = M.start(a); } var m = M.mat(S.mat); S.k1 = m[3]; S.mc = m[4]; return true; }
+    var OP = { turn: 'Turning', mill: 'Milling', drill: 'Drilling', Q: 'Cut' };
+    U.page({
+        key: 'ct.cutpower.v1', anchor: 'machining-cutting-power', name: 'Cutting power',
+        def: { u: 'si', op: 'turn', mat: 'med', k1: 1500, mc: 0.22, D: 60, vc: 160, f: 0.3, fz: 0.1, z: 4, ae: 10, ap: 3, kr: 90, tip: 118, Q: 100, h: 0.2, g: 0, w: 30, Pm: 11000, eta: 85, Mm: null },
+        init: function () { mats(true); },
+        after: function (S, k) {
+            if (k === 'op') { if (S.op === 'mill') { S.D = 20; S.vc = 140; S.ae = 10; S.ap = 10; S.fz = 0.08; } else if (S.op === 'drill') { S.D = 12; S.vc = 25; S.f = 0.2; } else if (S.op === 'turn') { S.D = 60; S.vc = 160; S.f = 0.3; S.ap = 3; } return true; }
+            if (k === 'mat' && S.mat !== 'own') { var m = M.mat(S.mat); S.k1 = m[3]; S.mc = m[4]; return true; } return false;
+        },
+        rows: function (S) { var o = S.op, own = S.mat === 'own'; row('k1', own); row('mc', own); row('f', o === 'turn' || o === 'drill'); row('fz', o === 'mill'); row('z', o === 'mill'); row('ae', o === 'mill'); row('ap', o === 'turn' || o === 'mill'); row('kr', o === 'turn' || o === 'mill'); row('tip', o === 'drill'); row('Q', o === 'Q'); row('h', o === 'Q'); $('DName').textContent = o === 'turn' ? 'Diameter of the work, D' : o === 'mill' ? 'Diameter of the cutter, D' : o === 'drill' ? 'Diameter of the drill, D' : 'Diameter of the work or the cutter, D'; $('apName').innerHTML = o === 'mill' ? 'Axial engagement, a<sub>p</sub>' : 'Depth of cut, a<sub>p</sub>'; $('nHint').textContent = 'Spindle speed ' + rp(M.rpm(S.vc, S.D)); },
+        calc: function (S) {
+            var c = cons(S), o = { k1: c[0], mc: c[1], g: S.g, w: 1 + S.w / 100, vc: S.vc, D: S.D }, r = { n: M.rpm(S.vc, S.D), k1: c[0], mc: c[1] }, x;
+            if (S.op === 'turn') { if (S.ap > S.D / 2) { return { err: 'The depth of cut is larger than the radius of the work.', badge: 'Check the depth of cut' }; } o.f = S.f; o.ap = S.ap; o.kr = S.kr; x = M.turnForce(o); }
+            else if (S.op === 'mill') { if (S.ae > S.D * (1 + 1e-9)) { return { err: 'The radial engagement cannot be larger than the cutter diameter of ' + dl(S.D) + '.', badge: 'Check the engagement' }; } o.z = S.z; o.fz = S.fz; o.ae = S.ae; o.ap = S.ap; o.kr = S.kr; o.pos = 'side'; x = M.millForce(o); r.zc = x.m.zc; r.pk = M.millPeak(o) / 1000; r.Fx = x.Fx; }
+            else if (S.op === 'drill') { o.f = S.f; o.tip = S.tip; x = M.drillForce(o); r.Ff = x.Ff; x.F = x.P / (S.vc / 60); }
+            else { x = { h: S.h, kc: M.kc(c[0], c[1], S.h, S.g, o.w), Q: S.Q }; x.P = x.Q * x.kc / 60; x.F = x.P / (S.vc / 60); }
+            r.x = x; r.P = x.P; r.M = x.P / (2 * PI * r.n / 60); r.Pm = r.P / (S.eta / 100); r.u = r.Pm / S.Pm; r.um = S.Mm === null ? null : r.M / S.Mm; r.ok = r.u <= 1 + 1e-9 && (r.um === null || r.um <= 1 + 1e-9); r.use = Math.max(r.u, r.um || 0); r.tq = r.um !== null && r.um > r.u;
+            /* the largest cut at the same cutting speed: more depth in turning and milling, more feed in drilling */
+            r.hit = function (q) { var p = {}, y; Object.keys(o).forEach(function (n) { p[n] = o[n]; }); p[S.op === 'drill' ? 'f' : 'ap'] = q; y = S.op === 'turn' ? M.turnForce(p) : S.op === 'mill' ? M.millForce(p) : M.drillForce(p); return y.P / (S.eta / 100) <= S.Pm * (1 + 1e-9) && (S.Mm === null || y.P / (2 * PI * r.n / 60) <= S.Mm * (1 + 1e-9)) ? y : null; };
+            if (S.op === 'turn') { var g = S.ap * x.m / r.use, q = S.D * S.D - 4 * S.D * g; r.full = q <= 0; r.max = r.full ? S.D / 2 : (S.D - Math.sqrt(q)) / 2; r.Qx = M.turnForce({ k1: c[0], mc: c[1], g: S.g, w: o.w, vc: S.vc, D: S.D, f: S.f, kr: S.kr, ap: r.max }).Q; }
+            else if (S.op === 'mill') { r.max = S.ap / r.use; r.full = r.max > 1000; r.max = Math.min(1000, r.max); r.Qx = x.Q * r.max / S.ap; }
+            else if (S.op === 'drill') { r.max = S.f * Math.pow(1 / r.use, 1 / (1 - r.mc)); r.full = r.max > 20; r.max = Math.min(20, r.max); r.Qx = x.Q * r.max / S.f; }
+            else { r.Qx = x.Q / r.use; r.full = false; }
+            return r;
+        },
+        out: function (S, r, H) {
+            var x = r.x, o = S.op, t = [], by = r.tq ? 'At the rated torque' : 'At the rated power', lim = r.full ? o === 'turn' ? 'Down to the centre of the work' : 'End of the range of the page' : by + ', same ' + (o === 'drill' ? 'cutting speed' : 'feed and speed');
+            H.place(show('watt', r.Pm, 4) + ' at the motor', OP[o] + ', ' + mname(S).toLowerCase() + ', ' + show('mrr', x.Q, 4));
+            H.status(r.ok ? o === 'mill' && S.Mm !== null ? 'Passes for the mean load' : 'Passes' : r.u > 1 ? 'Motor overloaded' : 'Torque too high', r.ok ? 'success' : 'danger', r.tq ? sig(100 * r.um, 3) + ' % of the rated torque' : sig(100 * r.u, 3) + ' % of the rated power');
+            H.facts([['Cutting power', show('watt', r.P, 4), 'At the tool'], ['Spindle motor power', show('watt', r.Pm, 4), 'Rated ' + show('watt', S.Pm, 4), r.u <= 1 + 1e-9], [o === 'mill' ? 'Mean torque' : 'Torque', show('moment', r.M, 4), rp(r.n), r.um === null ? undefined : r.um <= 1 + 1e-9], ['Cutting force', show('force', x.F, 4), o === 'mill' ? 'Mean value' : o === 'drill' ? 'At the outside of the drill' : ''], ['Maximum removal rate', U.most('mrr', r.Qx, 4), r.full ? lim : by]]);
+            H.note((r.u > 1 ? 'Reduce the ' + (o === 'drill' ? 'feed or the cutting speed. ' : o === 'Q' ? 'removal rate. ' : (o === 'mill' ? 'engagement' : 'depth of cut') + ', the feed or the cutting speed, or divide the cut into passes. ') : '') + (r.um !== null && r.um > 1 ? o === 'Q' ? 'The torque is too high. Reduce the removal rate, or keep it and raise the cutting speed so that the chip section becomes smaller. ' : 'The torque is too high. Reduce the ' + (o === 'turn' ? 'depth of cut or the feed per revolution' : o === 'mill' ? 'engagement or the feed per tooth' : 'feed per revolution') + '. The cutting speed does not change the torque. ' : '') + (o === 'mill' && r.ok && S.Mm !== null && r.pk > S.Mm ? 'The torque peaks at ' + show('moment', r.pk, 4) + ' with each tooth, above the rated value. Check the short time rating of the spindle. ' : ''));
+            H.checks([['Spindle motor power', show('watt', r.Pm, 4), 'Up to ' + show('watt', S.Pm, 4), r.u <= 1 + 1e-9 ? 1 : -1], [o === 'mill' ? 'Mean torque at the spindle' : 'Torque at the spindle', show('moment', r.M, 4), S.Mm === null ? 'Not entered' : 'Up to ' + show('moment', S.Mm, 4), r.um === null ? null : r.um <= 1 + 1e-9 ? 1 : -1]].concat(o === 'mill' ? [['Peak cutting torque, straight teeth', show('moment', r.pk, 4), 'By the short time rating of the spindle', S.Mm !== null && r.pk <= S.Mm ? 1 : S.Mm !== null ? 0 : null]] : []));
+            if (o === 'turn') { t.push(['Maximum depth of cut', r.full ? dl(r.max) : U.most('len', r.max, 4, r.hit), lim], ['Mean diameter of the chip', dl(S.D - S.ap), 'Lever arm of the torque ' + dl((S.D - S.ap) / 2)]); } if (o === 'mill') { t.push(['Maximum axial engagement', r.full ? dl(r.max) : U.most('len', r.max, 4, r.hit), lim], ['Maximum force on one tooth', show('force', r.Fx, 4), 'Mean ' + sig(r.zc, 3) + ' teeth in the cut']); } if (o === 'drill') { t.push(['Maximum feed per revolution', r.full ? feed(r.max) : U.most('frev', r.max, 4, r.hit), lim], ['Feed force', show('force', r.Ff, 4), 'Cutting edges only, without the chisel edge']); }
+            H.table([['Material removal rate', show('mrr', x.Q, 5), ''], ['Chip thickness', dl(x.h), o === 'mill' ? 'Mean value' : ''], ['Specific cutting force at 1 mm, kc1.1', show('stress', r.k1, 4), 'mc = ' + sig(r.mc, 3)], ['Specific cutting force of this cut', show('stress', x.kc, 4), 'With rake and wear'], ['Spindle speed', rp(r.n), ''], ['Drive losses', show('watt', r.Pm - r.P, 3), sig(100 - S.eta, 3) + ' % of the motor power'], ['Energy for each unit of volume', C.units === 'imp' ? sig(x.kc / 2730.4, 3) + ' hp·min/in³' : sig(x.kc / 1000, 4) + ' J/mm³', 'At the tool']].concat(t));
+            H.grid(['Material', 'ISO 513', 'kc1.1 (' + C.unit('stress') + ')', 'mc', 'Motor power (' + C.unit('watt') + ')', 'Maximum removal rate (' + C.unit('mrr') + ')'], M.MAT.map(function (m) { var q = M.kc(m[3], m[4], x.h, S.g, 1 + S.w / 100), p = x.Q * q / 60 / (S.eta / 100); return [m[1], m[2], C.num(C.fromSI('stress', m[3]), 0), sig(m[4], 2), sig(C.fromSI('watt', p), 3), U.mostN('mrr', Math.min(S.Pm * S.eta / 100, S.Mm === null ? Infinity : S.Mm * 2 * PI * r.n / 60) * 60 / q, 3)]; }), M.MAT.indexOf(M.mat(S.mat)), 'clsTable');
+            H.bar(show('watt', r.Pm, 4) + ' at the motor', show('moment', r.M, 4) + ' · ' + show('mrr', x.Q, 4));
+        },
+        figs: function (S, r, H, w) {
+            var full = room(H, w, ['figA', 'figB']), leg = [['ax-driven', 'Tool', 1], ['wd-sw-part', 'Work and machine', 1], ['wd-ln-load', 'Feed']], o = S.op;
+            $('figA').hidden = o === 'Q'; if (o === 'Q') { $('figB').classList.add('bm-span'); }
+            if (o === 'turn') { $('figA').innerHTML = D.turn({ W: Math.min(full, 620), op: 'ext', d1: S.D, d2: Math.max(0.05 * S.D, S.D - 2 * S.ap), t: { d1: 'Ø' + dl(S.D), d2: 'Ø' + dl(Math.max(0, S.D - 2 * S.ap)), L: '', ap: '', n: rp(r.n), f: 'f ' + feed(S.f) } }) + U.legend(leg); }
+            else if (o === 'mill') { $('figA').innerHTML = D.mill({ W: full, D: S.D, z: S.z, ae: S.ae, ap: S.ap, pos: 'side', t: { D: 'Ø' + dl(S.D), ae: 'ae ' + dl(S.ae), ap: 'ap ' + dl(S.ap), n: rp(r.n), vf: show('mmin', r.n * S.z * S.fz, 4) } }) + U.legend(leg); }
+            else if (o === 'drill') { $('figA').innerHTML = D.hole({ W: Math.min(full, 460), kind: 'thru', D: S.D, H: 2.5 * S.D, lp: S.D / 2 / Math.tan(S.tip * PI / 360), out: 0, near: 0.3 * S.D, np: 1, tap: 0, t: { D: 'Ø' + dl(S.D), H: '', near: '', out: '', n: rp(r.n), vf: show('mmin', r.n * S.f, 4), q: '' } }) + U.legend(leg); }
+            var cap = S.Mm === null ? S.Pm : Math.min(S.Pm, S.Mm * 2 * PI * r.n / 60 / (S.eta / 100)), top = Math.max(r.x.Q, Math.min(r.x.Q * cap / r.Pm, r.x.Q * 20)) * 1.15, X = function (v) { return C.fromSI('mrr', v); }, Y = function (v) { return C.fromSI('watt', v); };
+            $('figB').innerHTML = U.chart({ W: full, H: 250, series: [{ pts: [[0, Y(cap)], [X(top), Y(cap)]], cls: 'pl-lim' }, { pts: [[0, 0], [X(top), Y(r.Pm * top / r.x.Q)]], cls: 'tp-s1' }], name: 'Spindle motor power at this chip thickness', unit: C.unit('watt'), xName: 'Material removal rate (' + C.unit('mrr') + ')', xmin: 0, xmax: X(top), dots: [[X(r.x.Q), Y(r.Pm), show('watt', r.Pm, 4), r.ok ? 'pl-dot rb-dot-ok' : 'pl-dot', 5]] }) + U.legend([['tp-k1', 'Motor power'], ['fr-ln-max', cap < S.Pm ? 'Rated torque at this speed' : 'Rated power']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NPSH Calculator: NPSHa, Suction Lift and Margin</title>
+    <meta name="description" content="Calculate pump NPSH available (NPSHa) from liquid level, temperature, pressure and suction losses, the margin over NPSHr and the maximum suction lift.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/pump-npsh-and-suction-lift.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="NPSH Calculator: NPSHa, Suction Lift and Margin">
+    <meta property="og:description" content="Calculate pump NPSH available (NPSHa) from liquid level, temperature, pressure and suction losses, the margin over NPSHr and the maximum suction lift.">
+    <meta property="og:url" content="https://www.calculatetwice.com/pump-npsh-and-suction-lift.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NPSH Calculator: NPSHa, Suction Lift and Margin">
+    <meta name="twitter:description" content="Calculate pump NPSH available (NPSHa) from liquid level, temperature, pressure and suction losses, the margin over NPSHr and the maximum suction lift.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html#app", "name": "NPSH Calculator", "alternateName": "Pump NPSH and Suction Lift", "url": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html", "description": "Calculate pump NPSH available (NPSHa) from liquid level, temperature, pressure and suction losses, the margin over NPSHr and the maximum suction lift.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Pumps", "keywords": ["NPSH calculator", "NPSHa calculation", "net positive suction head", "cavitation", "vapour pressure", "maximum suction lift", "NPSH margin"], "about": [{"@type": "Thing", "name": "Pump NPSH and Suction Lift"}, {"@type": "Thing", "name": "Pumps"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["NPSH available and its margin: ANSI/HI 9.6.1, Rotodynamic Pumps Guideline for NPSH Margin.", "Minimum submergence of a suction inlet: ANSI/HI 9.8, Rotodynamic Pumps for Pump Intake Design.", "Atmospheric pressure against altitude: International Standard Atmosphere, ISO 2533."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html#webpage", "url": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html", "name": "NPSH Calculator: NPSHa, Suction Lift and Margin", "description": "Calculate pump NPSH available (NPSHa) from liquid level, temperature, pressure and suction losses, the margin over NPSHr and the maximum suction lift.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Fluids and Heat", "item": "https://www.calculatetwice.com/#sec-fluids-and-heat"}, {"@type": "ListItem", "position": 3, "name": "Pumps", "item": "https://www.calculatetwice.com/#grp-pumps"}, {"@type": "ListItem", "position": 4, "name": "Pump NPSH and Suction Lift", "item": "https://www.calculatetwice.com/pump-npsh-and-suction-lift.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#pump-npsh-and-suction-lift">Pump NPSH and Suction Lift</a>
+        <a href="#duty">Liquid and Flow</a>
+        <a href="#vessel">Suction Vessel</a>
+        <a href="#pipe">Suction Pipe</a>
+        <a href="#required">NPSH Required by the Pump</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="pump-npsh-and-suction-lift">
+        <h1 class="mb-3">Pump NPSH and Suction Lift</h1>
+        <p>Calculate the net positive suction head available at a pump, and compare it with the value the pump requires. The page also gives the maximum suction lift, the minimum liquid level and the submergence of the inlet.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Pump NPSH and Suction Lift</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#duty" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="duty">
+        <h2 class="border-top pt-4 mt-5">Liquid and Flow</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_fl">
+            <label for="in_fl">Liquid</label>
+            <select class="form-select" id="in_fl" data-k="fl" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_T">
+            <label for="in_T">Temperature<span class="calc-hint">Sets the density, viscosity and vapour pressure</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-30" data-max="150" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_rho">
+            <label for="in_rho">Density, and kinematic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_rho" data-k="rho" data-kind="dens" data-min="1" data-max="30000" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens"></span></div><div class="input-group"><input type="number" class="form-control" id="in_nu" data-k="nu" data-kind="nu" data-min="1e-9" data-max="1" step="any" inputmode="decimal" aria-label="Kinematic viscosity"><span class="input-group-text" data-unit="nu"></span></div></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_pv">
+            <label for="in_pv">Vapour pressure, absolute<span class="calc-hint">At the pumping temperature</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pv" data-k="pv" data-kind="pa" data-min="0" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa"></span></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The liquid</span>
+            <span class="small" id="liqOut"></span>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Flow, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="m3h" data-min="1e-6" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m3h"></span></div>
+        </div>
+    </section>
+
+    <section id="vessel">
+        <h2 class="border-top pt-4 mt-5">Suction Vessel</h2>
+        <div class="calc-row" id="r_am">
+            <label for="in_am">Atmospheric pressure from</label>
+            <select class="form-select" id="in_am" data-k="am"><option value="alt">Altitude</option><option value="own">Entered value</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_alt">
+            <label for="in_alt">Altitude above sea level</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_alt" data-k="alt" data-kind="alt" data-min="-500" data-max="9000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="alt"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_pa">
+            <label for="in_pa">Atmospheric pressure, absolute</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pa" data-k="pa" data-kind="pa" data-min="10000" data-max="110000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa"></span></div>
+        </div>
+        <div class="calc-row" id="r_ps">
+            <label for="in_ps">Pressure on the liquid, gauge<span class="calc-hint">0 for an open vessel, negative for a vacuum</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ps" data-k="ps" data-kind="pa" data-min="-109000" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa"></span></div>
+        </div>
+        <div class="calc-row" id="r_z">
+            <label for="in_z">Liquid level above the pump, z<span class="calc-hint">From the NPSH datum of the pump, on a horizontal shaft its centre line. Negative for a suction lift</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_z" data-k="z" data-kind="m" data-min="-100" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m"></span></div>
+        </div>
+        <div class="calc-row" id="r_hi">
+            <label for="in_hi">Depth of the inlet below the liquid level, and inlet diameter<span class="calc-hint">Diameter of the bell mouth, or the bore of a plain pipe</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_hi" data-k="hi" data-kind="m" data-min="0" data-max="1000" step="any" inputmode="decimal" aria-label="Depth of the inlet below the liquid level"><span class="input-group-text" data-unit="m"></span></div><div class="input-group"><input type="number" class="form-control" id="in_db" data-k="db" data-kind="mmd" data-min="0.001" data-max="10" step="any" inputmode="decimal" aria-label="Diameter of the inlet"><span class="input-group-text" data-unit="mmd"></span></div></div>
+        </div>
+    </section>
+
+    <section id="pipe">
+        <h2 class="border-top pt-4 mt-5">Suction Pipe</h2>
+        <div class="calc-row" id="r_lm">
+            <label for="in_lm">Suction losses from</label>
+            <select class="form-select" id="in_lm" data-k="lm"><option value="pipe">Pipe data</option><option value="own">Entered value</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_hs">
+            <label for="in_hs">Loss of the suction pipe, as head<span class="calc-hint">At the design flow</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_hs" data-k="hs" data-kind="m" data-min="0" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m"></span></div>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Bore of the suction pipe, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Length of the suction pipe, L</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="m" data-min="0" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m"></span></div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Pipe surface</label>
+            <select class="form-select" id="in_mat" data-k="mat" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_kk">
+            <label for="in_kk">Mean roughness, k</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_kk" data-k="kk" data-kind="mmd" data-min="0" data-max="0.05" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_Kin">
+            <label for="in_Kin">Loss coefficient of the inlet<span class="calc-hint">0.5 for a square edge, 0.78 for a pipe that projects into the vessel, 0.04 for a well rounded inlet</span></label>
+            <input type="number" class="form-control" id="in_Kin" data-k="Kin" data-min="0" data-max="100" data-d="2" step="any" inputmode="decimal">
+        </div>
+        <div id="fitRows" class="hy-list"></div>
+        <div class="calc-row" id="r_K1">
+            <label for="in_K1">Other loss coefficients, ΣK<span class="calc-hint">Reducers and other fittings, based on the velocity in the pipe</span></label>
+            <input type="number" class="form-control" id="in_K1" data-k="K1" data-min="0" data-max="1e5" data-d="2" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_f1">
+            <label for="in_f1">Pressure loss of filters and strainers<span class="calc-hint">At the design flow, with the filter in its dirty condition</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_f1" data-k="f1" data-kind="pa" data-min="0" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pa"></span></div>
+        </div>
+    </section>
+
+    <section id="required">
+        <h2 class="border-top pt-4 mt-5">NPSH Required by the Pump</h2>
+        <div class="calc-row" id="r_rm">
+            <label for="in_rm">NPSH required from<span class="calc-hint">From the manufacturer of the pump, at the 3 % head drop</span></label>
+            <select class="form-select" id="in_rm" data-k="rm"><option value="curve">Pump curve</option><option value="one">One value at the design flow</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_r1">
+            <label for="in_r1">NPSH required at the design flow</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_r1" data-k="r1" data-kind="m" data-min="0.01" data-max="200" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m"></span></div>
+        </div>
+        <div class="calc-row">
+            <label for="nR">Points of the NPSH required curve</label>
+            <select class="form-select" id="nR"></select>
+        </div>
+        <div id="reqRows" class="hy-list"></div>
+        <div class="calc-row" id="r_mg">
+            <label for="in_mg">Minimum margin, and minimum ratio of available to required<span class="calc-hint">1.0 m and 1.1 for water pumps near the best efficiency flow. Condition and pump type can need more</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_mg" data-k="mg" data-kind="m" data-min="0" data-max="100" step="any" inputmode="decimal" aria-label="Minimum margin"><span class="input-group-text" data-unit="m"></span></div><input type="number" class="form-control" id="in_mr" data-k="mr" data-min="1" data-max="10" data-d="2" step="any" inputmode="decimal" aria-label="Minimum ratio of available to required"></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The NPSH available is the absolute pressure at the pump inlet above the vapour pressure of the liquid, as a head. It is calculated from the pressure on the liquid, the level and the suction losses.</li>
+            <li>The NPSH required is taken from the pump data at the flow of the pump. It is usually the value at which the head has already dropped by 3 %, so a margin above it is always needed.</li>
+            <li>Both the margin and the ratio must be met. ANSI/HI 9.6.1 gives ratios of 1.05 to 1.3 with a minimum margin of 0.6 m to 1.5 m, by application, pump size and distance from the best efficiency flow.</li>
+            <li>The maximum suction lift is the greatest height of the pump above the liquid that still meets the margin. A negative lift means the liquid level must stand above the pump.</li>
+            <li>The minimum submergence keeps surface vortices from drawing air into a suction inlet. It is a separate limit from the NPSH, and an inlet needs the greater depth of the two.</li>
+            <li>The vapour pressure of water and seawater is calculated from the temperature. Enter it for any other liquid. Dissolved gas that comes out of the liquid reduces the NPSH available further and is not included.</li>
+            <li>The filter loss is taken as proportional to the square of the flow in the chart.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>NPSH available and its margin: ANSI/HI 9.6.1, Rotodynamic Pumps Guideline for NPSH Margin.</li>
+            <li>Minimum submergence of a suction inlet: ANSI/HI 9.8, Rotodynamic Pumps for Pump Intake Design.</li>
+            <li>Atmospheric pressure against altitude: International Standard Atmosphere, ISO 2533.</li>
+            <li>Friction factor of Colebrook and White. Transition from laminar flow: E. J. Dunlop, as used in EPANET 2.2. Loss coefficients: Crane Technical Paper 410.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first. Levels are measured from the NPSH datum of the pump.</p>
+<h3 class="h6 mt-4">Suction Head</h3>
+<dl class="eq-list">
+<dt>NPSH available</dt><dd><span class="eq"><var>NPSH</var><sub>a</sub> = <span class="eq-fr"><span><var>p</var><sub>a</sub> + <var>p</var><sub>s</sub> − <var>p</var><sub>v</sub></span><span><var>ρ</var> <var>g</var></span></span> + <var>z</var> − <var>H</var><sub>s</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>NPSH</var><sub>a</sub></span></th><td>Net positive suction head available</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Atmospheric pressure, absolute</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>s</sub></span></th><td>Gauge pressure on the liquid</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>v</sub></span></th><td>Vapour pressure of the liquid, absolute</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Liquid level above the pump, negative for a lift</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>s</sub></span></th><td>Losses of the suction pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Atmospheric pressure from the altitude</dt><dd><span class="eq"><var>p</var><sub>a</sub> = 101325 (1 − 2.25577 × 10<sup>−5</sup> <var>h</var>)<sup>5.2559</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Atmospheric pressure, absolute</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Altitude above sea level</td><td>m</td></tr></tbody></table></dd>
+<dt>Margin and ratio</dt><dd><span class="eq"><span class="eq-one"><var>M</var> = <var>NPSH</var><sub>a</sub> − <var>NPSH</var><sub>r</sub></span><span class="eq-one"><var>R</var> = <span class="eq-fr"><span><var>NPSH</var><sub>a</sub></span><span><var>NPSH</var><sub>r</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Margin</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Ratio of available to required</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>NPSH</var><sub>a</sub></span></th><td>NPSH available</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>NPSH</var><sub>r</sub></span></th><td>NPSH required by the pump</td><td>m</td></tr></tbody></table></dd>
+<dt>Minimum liquid level, and maximum suction lift</dt><dd><span class="eq"><span class="eq-one"><var>N</var> = max(<var>NPSH</var><sub>r</sub> + <var>M</var><sub>m</sub>, <var>R</var><sub>m</sub> <var>NPSH</var><sub>r</sub>)</span><span class="eq-one"><var>z</var><sub>m</sub> = <var>N</var> + <var>H</var><sub>s</sub> − <span class="eq-fr"><span><var>p</var><sub>a</sub> + <var>p</var><sub>s</sub> − <var>p</var><sub>v</sub></span><span><var>ρ</var> <var>g</var></span></span></span><span class="eq-one"><var>h</var><sub>m</sub> = −<var>z</var><sub>m</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>NPSH needed with the margin</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>m</sub></span></th><td>Minimum margin</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Minimum ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>m</sub></span></th><td>Minimum liquid level above the pump</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>m</sub></span></th><td>Maximum suction lift</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>NPSH</var><sub>r</sub></span></th><td>NPSH required by the pump</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>s</sub></span></th><td>Losses of the suction pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>a</sub></span></th><td>Atmospheric pressure, absolute</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>s</sub></span></th><td>Gauge pressure on the liquid</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>v</sub></span></th><td>Vapour pressure, absolute</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Minimum submergence of the inlet</dt><dd><span class="eq"><var>S</var> = <var>D</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 + 2.3 <span class="eq-fr"><span><var>v</var><sub>D</sub></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>g</var> <var>D</var></span></span></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Minimum submergence</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the inlet</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>D</sub></span></th><td>Velocity at the inlet diameter</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Suction Losses</h3>
+<dl class="eq-list">
+<dt>Losses of the suction pipe</dt><dd><span class="eq"><var>H</var><sub>s</sub> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>λ</var> <span class="eq-fr"><span><var>L</var></span><span><var>d</var></span></span> + Σ<var>K</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> <span class="eq-fr"><span><var>v</var><sup>2</sup></span><span>2 <var>g</var></span></span> + <span class="eq-fr"><span>Δ<var>p</var><sub>f</sub></span><span><var>ρ</var> <var>g</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var><sub>s</sub></span></th><td>Losses of the suction pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq">Σ<var>K</var></span></th><td>Sum of the loss coefficients, with the inlet</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity in the pipe</td><td>m/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var><sub>f</sub></span></th><td>Pressure loss of filters</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Friction factor (Colebrook and White)</dt><dd><span class="eq"><span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> = −2 <span class="eq-fn">log</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>2.51</span><span><var>Re</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> + <span class="eq-fr"><span><var>k</var></span><span>3.7 <var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Above a Reynolds number of 2300. Below it 64 over the Reynolds number</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Mean roughness</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Loss coefficient of a fitting</dt><dd><span class="eq"><span class="eq-one"><var>K</var> = <var>n</var> <var>e</var> <var>f</var><sub>T</sub></span><span class="eq-one"><var>f</var><sub>T</sub> = <span class="eq-fr"><span>0.25</span><span><span class="eq-fn">log</span><sup>2</sup><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3.7 <var>d</var></span><span><var>ε</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Loss coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of these fittings</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Equivalent length in bores, as on the Pump Total Dynamic Head page</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>T</sub></span></th><td>Friction factor of commercial steel pipe in fully rough flow</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Roughness of commercial steel pipe, 0.0000457</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pump-total-dynamic-head.html">Pump Total Dynamic Head</a><span class="text-body-secondary">Head and differential pressure a system needs.</span></li>
+            <li><a href="pump-operating-point.html">Pump Operating Point</a><span class="text-body-secondary">Where a pump curve meets the system curve.</span></li>
+            <li><a href="pump-affinity-laws.html">Pump Affinity Laws</a><span class="text-body-secondary">Change of speed and impeller diameter.</span></li>
+            <li><a href="pumps-in-parallel-and-series.html">Pumps in Parallel and Series</a><span class="text-body-secondary">Combined curves and the share of each pump.</span></li>
+            <li><a href="pipe-pressure-drop.html">Pipe Pressure Drop</a><span class="text-body-secondary">The head lost along a line of pipes.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#pump-npsh-and-suction-lift" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="fluid-engine.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="psychro.js?v=323e5bc8a6"></script>
+<script src="pump.js?v=323e5bc8a6"></script>
+<script src="pump-draw.js?v=323e5bc8a6"></script>
+<script src="pump-ui.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Pump NPSH and Suction Lift. The calculation is in pump.js, the friction factor and vapour pressure in fluid-engine.js, the air pressure in psychro.js, the drawing in pump-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, P = window.PUMP, D = window.PUMPDRAW, UI = window.PUMPUI, F = window.FLUID, C = window.CORE, PS = window.PSYCHRO;
+    if (!U || !P || !D || !UI || !F || !PS) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, G = P.G;
+    U.page({
+        key: 'ct.pumpnpsh.v1', anchor: 'pump-npsh-and-suction-lift', name: 'Pump NPSH and suction lift',
+        def: { u: 'si', fl: 0, T: 20, rho: 998, nu: 1e-6, pv: 5000, Q: 120, am: 'alt', alt: 100, pa: 101325, ps: 0, z: -3, hi: 1.2, db: 0.25, lm: 'pipe', hs: 1, d: 0.1541, L: 7, mat: 2, kk: 0.0001, Kin: 0.04, K1: 0, f1: 0, rm: 'curve', r1: 4, mg: 1, mr: 1.1,
+            fit: [[1], [0], [0], [0], [0], [0], [0], [0], [0], [0], [1]], rc: [[0, 2], [60, 2.3], [120, 3.4], [180, 5.8]] },
+        init: UI.init,
+        rows: function (S) { UI.rows(S); $('r_alt').hidden = S.am !== 'alt'; $('r_pa').hidden = S.am === 'alt'; var own = S.lm === 'own'; $('r_hs').hidden = !own; ['r_L', 'r_mat', 'r_Kin', 'fitRows', 'r_K1', 'r_f1'].forEach(function (k) { $(k).hidden = own; }); $('r_d').hidden = own; if (own) { $('r_kk').hidden = true; }
+            $('r_r1').hidden = S.rm !== 'one'; $('reqRows').hidden = S.rm === 'one'; $('nR').closest('.calc-row').hidden = S.rm === 'one'; },
+        lists: [{ key: 'fit', box: 'fitRows', max: 11, cls: 'hy-one', label: function (i) { return P.FIT[i][0]; }, cols: [{ name: 'Number', min: 0, max: 1000, d: 0 }] },
+            { key: 'rc', box: 'reqRows', count: 'nR', max: 10, cls: 'cm-grid', label: function (i) { return 'Point ' + (i + 1); }, cols: [{ name: 'Flow', kind: 'm3h', min: 0, max: 1e6 }, { name: 'NPSH required', kind: 'm', min: 0.01, max: 200 }] }],
+        calc: function (S) {
+            var L = UI.liquid(S), k = UI.rough(S), Q = S.Q / 3600, patm = S.am === 'alt' ? PS.pAlt(S.alt) : S.pa, own = S.lm === 'own', R, i, n = S.rc.length;
+            if (!own && F.rough(k, S.d, 'D') === 'bad') { return { err: F.ROUGHERR, badge: 'Roughness too high' }; }
+            if (S.rm === 'curve') {
+                if (n < 2) { return { err: 'The NPSH required curve needs at least two points. For a single value choose one value at the design flow.', badge: 'Add curve points' }; }
+                for (i = 1; i < n; i++) { if (!(S.rc[i][0] > S.rc[i - 1][0])) { return { err: 'The NPSH required curve needs a higher flow at each point than at the one before. Point ' + (i + 1) + ' does not have it.', badge: 'Check the curve points' }; } }
+                var sm = P.smooth(S.rc.map(function (q) { return q[0] / 3600; }), S.rc.map(function (q) { return q[1]; })); R = sm;
+                if (!isFinite(R(Q))) { return { err: 'The flow of ' + UI.flow(Q) + ' lies outside the NPSH required curve, which runs from ' + show('m3h', S.rc[0][0], 4) + ' to ' + show('m3h', S.rc[n - 1][0], 4) + '. Add a point of the pump curve that covers it.', badge: 'Outside the pump curve' }; }
+            } else { R = function () { return S.r1; }; }
+            if (patm + S.ps <= L.pv) { return { err: 'The pressure on the liquid, ' + show('pa', patm + S.ps, 4) + ' absolute, does not exceed the vapour pressure of ' + show('pa', L.pv, 4) + '. The liquid boils in the vessel. Raise the pressure or lower the temperature.', badge: 'Liquid boils in the vessel' }; }
+            var pp = { d: S.d, L: S.L, k: k, n: S.fit.map(function (q) { return q[0]; }), K: S.Kin + S.K1, dp: S.f1 };
+            function loss(q) { return !(q > 0) ? 0 : own ? S.hs * q * q / (Q * Q) : P.pipe(Object.assign({}, pp, { dp: S.f1 * q * q / (Q * Q) }), q, L).h; }
+            function at(q) { return P.npsh({ patm: patm, ps: S.ps, pv: L.pv, z: S.z, hf: loss(q), r: R(q), margin: S.mg, ratio: S.mr }, L); }
+            var r = at(Q); r.L = L; r.patm = patm; r.R = R; r.at = at; r.pipe = own ? null : P.pipe(pp, Q, L); r.sub = P.submerge(Q, S.db); r.vb = Q / (Math.PI * S.db * S.db / 4); r.r = R(Q);
+            /* every range of flow that keeps the margin, within the curve. The ends are rounded into the range */
+            if (S.rm === 'curve') {
+                var a = S.rc[0][0] / 3600, b = S.rc[n - 1][0] / 3600, f = function (q) { var x = at(q); return x.a - x.need; }, ok3 = function (x) { return f(x / 3600) >= -1e-9; };
+                r.zone = P.ranges(f, a, b, S.rc.map(function (q) { return q[0] / 3600; }));
+                r.zt = r.zone.map(function (q) { return [q[0] <= a ? show('m3h', a * 3600, 4) : C.safe('m3h', q[0] * 3600, 4, 1, ok3).t, q[1] >= b ? show('m3h', b * 3600, 4) : C.safe('m3h', q[1] * 3600, 4, -1, ok3).t]; });
+                r.all = r.zone.length === 1 && r.zone[0][0] <= a && r.zone[0][1] >= b; r.up = r.zone.length === 1 && r.zone[0][0] <= a;
+                r.zones = r.zt.map(function (q) { return q[0] + ' to ' + q[1]; }).join(' and ');
+            }
+            r.ok = r.a >= r.need - 1e-9; r.sok = S.hi >= r.sub - 1e-9;
+            return r;
+        },
+        out: function (S, r, H) {
+            var cav = r.a < r.r, lift = r.zmin < 0;
+            H.place('NPSH available ' + show('m', r.a, 3), UI.flow(S.Q / 3600) + ' of ' + window.FUI.liquidName(S));
+            H.status(cav ? 'Pump will cavitate' : !r.ok ? 'Margin too small' : !r.sok ? 'Inlet too shallow' : 'Passes', cav ? 'danger' : r.ok && r.sok ? 'success' : 'warning');
+            H.facts([['NPSH available', show('m', r.a, 3), 'At ' + UI.flow(S.Q / 3600), r.ok], ['NPSH required', show('m', r.r, 3), 'From the pump data'], ['Margin', show('m', r.m, 3), 'Ratio ' + sig(r.k, 3) + ', minimum ' + sig(S.mr, 3), r.ok],
+                [lift ? 'Maximum suction lift' : 'Minimum liquid level', show('m', Math.abs(r.zmin), 3), lift ? 'Pump above the liquid, with the margin' : 'Above the pump, with the margin', S.z >= r.zmin - 1e-9], ['Suction losses', show('m', r.hf, 3), r.pipe ? 'Velocity ' + show('vel', r.pipe.v, 3) : 'As entered'], ['Minimum submergence', show('m', r.sub, 3), show('m', S.hi, 3) + ' provided', r.sok]]);
+            H.note((cav ? 'The NPSH available is below the NPSH required, so the pump cavitates at this flow. ' : r.ok ? 'The NPSH available exceeds the NPSH required by ' + show('m', r.m, 3) + '. ' : 'The NPSH available exceeds the NPSH required, but by less than the minimum margin. ')
+                + (r.ok ? '' : 'Raise the liquid by ' + show('m', r.zmin - S.z, 3) + ', lower the pump by the same height, or reduce the suction losses. ') + (r.sok ? '' : 'The inlet needs ' + show('m', r.sub, 3) + ' of liquid above it to keep out air. Lower it, or fit a larger bell mouth. ')
+                + (S.rm === 'curve' ? r.all ? 'The margin holds over the whole curve entered.' : r.up ? 'The margin holds up to ' + r.zt[0][1] + '.' : r.zone.length ? 'The margin holds only from ' + r.zones + '. Outside ' + (r.zone.length > 1 ? 'these ranges' : 'this range') + ' the margin is too small.' : 'The margin is not reached at any flow of the curve.' : '') + (r.pipe && r.pipe.mid ? ' The flow in the suction pipe lies between laminar and turbulent, so its friction factor is uncertain.' : '') + (UI.thick(r.L) ? ' The liquid is thicker than 4.3 mm²/s, and the NPSH required for it can differ from the value for water.' : ''));
+            H.checks([['Margin of NPSH available over required', show('m', r.m, 3), 'At least ' + show('m', S.mg, 3), r.m >= S.mg - 1e-9 ? 1 : -1], ['Ratio of NPSH available to required', sig(r.k, 3), 'At least ' + sig(S.mr, 3), r.k >= S.mr - 1e-9 ? 1 : -1], ['Depth of the inlet below the liquid', show('m', S.hi, 3), 'At least ' + show('m', r.sub, 3), r.sok ? 1 : -1]]);
+            H.table([['Atmospheric pressure', show('pa', r.patm, 4), S.am === 'alt' ? 'Absolute, at ' + show('alt', S.alt, 4) : 'Absolute, as entered'], ['Pressure on the liquid', show('m', r.hs, 4), 'Absolute, as head of the liquid'], ['Vapour pressure', show('m', r.hv, 3), show('pa', r.L.pv, 3) + ' absolute'], ['Liquid level above the pump', show('m', S.z, 3), S.z < 0 ? 'Suction lift of ' + show('m', -S.z, 3) : 'Flooded suction'],
+                ['Losses of the suction pipe', show('m', r.hf, 3), r.pipe ? 'Friction ' + show('m', r.pipe.hf, 2) + ', fittings ' + show('m', r.pipe.hK + r.pipe.hfit, 2) + ', filters ' + show('m', r.pipe.he, 2) : 'As entered']]
+                .concat(r.pipe ? [['Reynolds number, and friction factor λ', sig(r.pipe.Re, 3) + ', ' + sig(r.pipe.lam, 3), r.pipe.mid ? 'Between laminar and turbulent, so uncertain' : '']] : [])
+                .concat([['Level needed without any margin', show('m', r.z3, 3), r.z3 < 0 ? 'Lift of ' + show('m', -r.z3, 3) + ', at the 3 % head drop' : 'Above the pump, at the 3 % head drop'], ['Minimum liquid level with the margin', show('m', r.zmin, 3), 'From the pump datum'], ['Velocity at the inlet', show('vel', r.vb, 3), 'At the inlet diameter']])
+                .concat(S.rm === 'curve' ? [['Flows that keep the margin', r.zone.length ? r.zones : 'None', r.all ? 'The whole curve entered' : 'Within the curve entered, at this liquid level']] : []));
+            H.bar('NPSH available', show('m', r.a, 3) + ' · required ' + show('m', r.r, 3)); window.FUI.icy(r.L);
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = D.plant({ W: Math.min(w, 460), z1: S.z, z2: null, zmin: r.zmin, c1: S.ps !== 0, label: 'Suction side of the pump with the liquid level', t: { z1: 'z ' + show('m', S.z, 3), p1: S.ps ? 'ps ' + show('pa', S.ps, 3) : '', Q: 'Q ' + UI.flow(S.Q / 3600) } });
+            var b = S.rm === 'curve' ? S.rc[S.rc.length - 1][0] / 3600 : S.Q / 3600 * 1.5, a = S.rm === 'curve' ? S.rc[0][0] / 3600 : 0;
+            $('figB').innerHTML = U.chart({ W: Math.min(w, 520), H: 270, series: [{ pts: UI.line(function (q) { return r.at(q).a; }, 0, b, 'm').map(function (p) { return p; }), cls: 'tp-s1' }, { pts: UI.line(r.R, a, b, 'm'), cls: 'tp-s2' }], name: 'NPSH available and required', unit: C.unit('m'), xName: 'Flow (' + C.unit('m3h') + ')', xmin: 0, xmax: UI.xq(b), dots: [[UI.xq(S.Q / 3600), C.fromSI('m', r.a), 'Available ' + show('m', r.a, 3), r.ok ? 'pl-dot rb-dot-ok' : 'pl-dot'], [UI.xq(S.Q / 3600), C.fromSI('m', r.r), 'Required ' + show('m', r.r, 3), 'ss-dot2']] })
+                + U.legend([['tp-k1', 'Available'], ['tp-k2', 'Required']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

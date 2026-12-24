@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sling Length Calculator: Hook Height and Headroom</title>
+    <meta name="description" content="Calculate lifting sling lengths from the lifting points, centre of gravity and sling angle, with hook height, headroom and clearances for the lift.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/lifting-sling-length.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Sling Length Calculator: Hook Height and Headroom">
+    <meta property="og:description" content="Calculate lifting sling lengths from the lifting points, centre of gravity and sling angle, with hook height, headroom and clearances for the lift.">
+    <meta property="og:url" content="https://www.calculatetwice.com/lifting-sling-length.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sling Length Calculator: Hook Height and Headroom">
+    <meta name="twitter:description" content="Calculate lifting sling lengths from the lifting points, centre of gravity and sling angle, with hook height, headroom and clearances for the lift.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/lifting-sling-length.html#app", "name": "Sling Length Calculator", "alternateName": "Lifting Sling Length", "url": "https://www.calculatetwice.com/lifting-sling-length.html", "description": "Calculate lifting sling lengths from the lifting points, centre of gravity and sling angle, with hook height, headroom and clearances for the lift.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Lifting", "keywords": ["lifting sling length calculator", "rigging sling length", "hook height", "sling angle", "headroom", "crane lift plan"], "about": [{"@type": "Thing", "name": "Lifting Sling Length"}, {"@type": "Thing", "name": "Lifting"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Geometry of straight slings that meet in one hook. Minimum sling angle: ASME B30.9."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/lifting-sling-length.html#webpage", "url": "https://www.calculatetwice.com/lifting-sling-length.html", "name": "Sling Length Calculator: Hook Height and Headroom", "description": "Calculate lifting sling lengths from the lifting points, centre of gravity and sling angle, with hook height, headroom and clearances for the lift.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/lifting-sling-length.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/lifting-sling-length.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/lifting-sling-length.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Strength", "item": "https://www.calculatetwice.com/#sec-structures-and-strength"}, {"@type": "ListItem", "position": 3, "name": "Lifting", "item": "https://www.calculatetwice.com/#grp-lifting"}, {"@type": "ListItem", "position": 4, "name": "Lifting Sling Length", "item": "https://www.calculatetwice.com/lifting-sling-length.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#lifting-sling-length">Lifting Sling Length</a>
+        <a href="#load">Load</a>
+        <a href="#points">Lifting Points</a>
+        <a href="#slings">Slings</a>
+        <a href="#headroom">Headroom</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#each">Sling Lengths</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="lifting-sling-length">
+        <h1 class="mb-3">Lifting Sling Length</h1>
+        <p>Calculate the length of each lifting sling from the lifting points, the centre of gravity and the angle, the height of the hook or the longest sling. The page gives the sling lengths and angles, the height of the hook, the headroom and the clearances, and draws the lift from the side and from above.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Lifting Sling Length</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#load" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_lx">
+            <label for="in_lx">Length and width of the load<span class="calc-hint">The corner of the load at the bottom left is the origin. x runs along the length, y across it and z upwards</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_lx" data-k="lx" data-kind="len" data-min="1" data-max="1000000.0" data-d="3" step="any" inputmode="decimal" aria-label="Length of the load"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_ly" data-k="ly" data-kind="len" data-min="1" data-max="1000000.0" data-d="3" step="any" inputmode="decimal" aria-label="Width of the load"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_lz">
+            <label for="in_lz">Height of the load</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_lz" data-k="lz" data-kind="len" data-min="1" data-max="1000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_cx">
+            <label for="in_cx">Centre of gravity, x and y<span class="calc-hint">The hook goes above this point</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_cx" data-k="cx" data-kind="len" data-min="-1e6" data-max="1e6" data-d="3" step="any" inputmode="decimal" aria-label="Centre of gravity, x"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_cy" data-k="cy" data-kind="len" data-min="-1e6" data-max="1e6" data-d="3" step="any" inputmode="decimal" aria-label="Centre of gravity, y"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_cz">
+            <label for="in_cz">Centre of gravity, z<span class="calc-hint">For one or two lifting points. The load can rotate about them</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_cz" data-k="cz" data-null placeholder="Not entered" data-kind="len" data-min="-1e6" data-max="1e6" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="points">
+        <h2 class="border-top pt-4 mt-5">Lifting Points</h2>
+        <div class="calc-row">
+            <label for="nb">Number of lifting points</label>
+            <select class="form-select" id="nb"></select>
+        </div>
+        <div id="pRows" class="hy-list"></div>
+    </section>
+
+    <section id="slings">
+        <h2 class="border-top pt-4 mt-5">Slings</h2>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Calculate from</label>
+            <select class="form-select" id="in_by" data-k="by"><option value="a">The minimum angle to the horizontal</option><option value="H">The height of the hook</option><option value="L">The longest sling</option></select>
+        </div>
+        <div class="calc-row" id="r_a">
+            <label for="in_a">Angle to the horizontal<span class="calc-hint">60° is a good choice. ASME B30.9 does not allow less than 30°</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_a" data-k="a" data-min="10" data-max="88" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_H">
+            <label for="in_H">Height of the hook above the highest lifting point</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_H" data-k="H" data-kind="len" data-min="1" data-max="1000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Lm">
+            <label for="in_Lm">Length of the longest sling<span class="calc-hint">Without the fittings</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Lm" data-k="Lm" data-kind="len" data-min="1" data-max="1000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_hw">
+            <label for="in_hw">Length of the fittings in each sling line<span class="calc-hint">Shackles, hooks and master link</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_hw" data-k="hw" data-kind="len" data-min="0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_st">
+            <label for="in_st">Standard lengths, in steps of<span class="calc-hint">The slings are rounded up. Zero for the exact length</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_st" data-k="st" data-kind="len" data-min="0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="headroom">
+        <h2 class="border-top pt-4 mt-5">Headroom</h2>
+        <div class="calc-row" id="r_Hm">
+            <label for="in_Hm">Maximum height of the hook above the ground<span class="calc-hint">Leave blank to skip the check</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Hm" data-k="Hm" data-null placeholder="Not checked" data-kind="len" data-min="1" data-max="1000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_li">
+            <label for="in_li">Lifting height<span class="calc-hint">From the ground to the underside of the load</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_li" data-k="li" data-kind="len" data-min="0" data-max="1000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="each">
+        <h2 class="border-top pt-4 mt-5">Sling Lengths</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A free load hangs with its centre of gravity below the hook. The page therefore places the hook above the centre of gravity, and the load stays level.</li>
+            <li>The lifting point furthest from the centre of gravity has the flattest sling. It sets the height of the hook for a chosen angle.</li>
+            <li>Unequal distances need slings of different length. Equal slings would tilt the load until the centre of gravity hangs below the hook.</li>
+            <li>Standard lengths are longer than the exact ones. Each sling then must be shortened to its exact length, with a shortening clutch or a turnbuckle. Without this the hook must go higher, and the page checks that height as well.</li>
+            <li>With the longest sling given, the page uses the longest standard length up to that limit.</li>
+            <li>A load on two points can rotate about the line between them. It stays level only when its centre of gravity lies below this line, so the page asks for its height.</li>
+            <li>A steeper sling carries less tension but needs more height. At 60° the tension is 1.15 times the vertical part, at 45° it is 1.41 times and at 30° twice as much.</li>
+            <li>The headroom is the distance from the top of the load to the hook. Add the lifting height and the height of the load to find the height of the crane hook.</li>
+            <li>Slings from points below the top of the load can touch its edges. The page gives the clearance there. A negative clearance needs a spreader beam.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Geometry of straight slings that meet in one hook. Minimum sling angle: ASME B30.9.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Hook</h3>
+<dl class="eq-list">
+<dt>Horizontal distance</dt><dd><span class="eq"><var>d</var><sub>i</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>x</var><sub>i</sub> − <var>x</var><sub>G</sub>)<sup>2</sup> + (<var>y</var><sub>i</sub> − <var>y</var><sub>G</sub>)<sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Horizontal distance from the lifting point to the hook</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub>, <var>y</var><sub>i</sub></span></th><td>Position of the lifting point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>G</sub>, <var>y</var><sub>G</sub></span></th><td>Position of the centre of gravity</td><td>mm</td></tr></tbody></table></dd>
+<dt>Height of the hook</dt><dd><span class="eq"><var>z</var><sub>H</sub> = max (<var>z</var><sub>i</sub> + <var>d</var><sub>i</sub> tan <var>α</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>H</sub></span></th><td>Height of the hook above the bottom of the load</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>i</sub></span></th><td>Height of the lifting point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Horizontal distance to the hook</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Minimum angle to the horizontal</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Slings</h3>
+<dl class="eq-list">
+<dt>Length of a sling</dt><dd><span class="eq"><var>L</var><sub>i</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>d</var><sub>i</sub><sup>2</sup> + (<var>z</var><sub>H</sub> − <var>z</var><sub>i</sub>)<sup>2</sup></span></span> − <var>l</var><sub>f</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>i</sub></span></th><td>Length of the sling</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Horizontal distance to the hook</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>H</sub>, <var>z</var><sub>i</sub></span></th><td>Height of the hook and of the lifting point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>f</sub></span></th><td>Length of the fittings</td><td>mm</td></tr></tbody></table></dd>
+<dt>Hook with full standard lengths</dt><dd><span class="eq"><var>z</var><sub>f</sub> = max (<var>z</var><sub>i</sub> + <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>L</var><sub>s,i</sub> + <var>l</var><sub>f</sub>)<sup>2</sup> − <var>d</var><sub>i</sub><sup>2</sup></span></span>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>z</var><sub>f</sub></span></th><td>Height of the hook when no sling is shortened</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>i</sub></span></th><td>Height of the lifting point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>s,i</sub></span></th><td>Standard length of the sling</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>f</sub></span></th><td>Length of the fittings</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Horizontal distance to the hook</td><td>mm</td></tr></tbody></table></dd>
+<dt>Angle of a sling</dt><dd><span class="eq">tan <var>α</var><sub>i</sub> = <span class="eq-fr"><span><var>z</var><sub>H</sub> − <var>z</var><sub>i</sub></span><span><var>d</var><sub>i</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>i</sub></span></th><td>Angle to the horizontal</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>H</sub>, <var>z</var><sub>i</sub></span></th><td>Height of the hook and of the lifting point</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>i</sub></span></th><td>Horizontal distance to the hook</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Headroom</h3>
+<dl class="eq-list">
+<dt>Headroom</dt><dd><span class="eq"><var>H</var><sub>r</sub> = <var>z</var><sub>H</sub> − <var>h</var>, <var>H</var><sub>c</sub> = <var>z</var><sub>H</sub> + <var>H</var><sub>l</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var><sub>r</sub></span></th><td>Distance from the top of the load to the hook</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>c</sub></span></th><td>Height of the crane hook above the ground</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>H</sub></span></th><td>Height of the hook above the bottom of the load</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Height of the load</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>l</sub></span></th><td>Lifting height</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="lifting-sling-load.html">Lifting Sling Load</a><span class="text-body-secondary">Tension in each sling of a lift.</span></li>
+            <li><a href="lifting-lug-design.html">Lifting Lug Design</a><span class="text-body-secondary">Allowable load of a plate lug with a pin.</span></li>
+            <li><a href="scissor-lift-mechanism.html">Scissor Lift Mechanism</a><span class="text-body-secondary">Cylinder force and link loads of a scissor lift.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#lifting-sling-length" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="lifting.js?v=323e5bc8a6"></script>
+<script src="joint-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Lifting Sling Length. The geometry is in lifting.js, the drawings in joint-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.JOINTDRAW, M = window.LIFTING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(id) { $(id || 'in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Entered allowable stress</option>'; }
+    function P_(v, n) { return show('press', v, n || 4); }
+    function st(v, n) { return show('stress', v, n || 4); }
+    function dn(v) { var a = Math.abs(v); return C.num(C.fromSI('len', v), C.units === 'imp' ? a < 254 ? 4 : 3 : a < 1 ? 3 : a < 100 ? 2 : 1); }
+    function dl(v) { return isFinite(v) ? dn(v) + NB + C.unit('len') : '–'; }
+    function ar(v) { return C.num(C.fromSI('area', v), C.units === 'imp' ? 4 : 1) + NB + C.unit('area'); }
+    /* a share in per cent, with more figures when it would read 100 % although the limit is not met or not reached */
+    function pct(v) { var n = 3, t = sig(100 * v, n); while (t === '100' && Math.abs(v - 1) > 1e-7 && n < 8) { n++; t = sig(100 * v, n); } return t + ' %'; }
+    /* a value beside its limit: more figures when both would read the same although the check fails */
+    function vs(f, v, lim, ok) { return C.tell(f, v, lim, 4, ok); }
+    /* a thickness rounded up, so that the figure shown passes when it is entered. ok(t): the check that it has to pass */
+    function need(v, ok) { return U.least('len', v, 4, ok); }
+    /* a pressure rounded down, so that the figure shown is always on the safe side */
+    function low(v) { return v > 0 ? C.safe('press', v, 4, -1).t : '0' + NB + C.unit('press'); }
+    /* the thickness of plate reads as a fraction in inches */
+    function plt(v) { var x = v / 25.4, n = Math.round(x * 32); if (C.units !== 'imp' || Math.abs(n / 32 - x) > 1e-6) { return dl(v); } var w = Math.floor(n / 32), r = n - 32 * w, d = 32; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w || !r ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + NB + 'in'; }
+    /* the material at the design temperature, or the entered stresses */
+    function mval(S, id, T) {
+        var k = id || S.mat; if (k === 'own') { return { S: S.S, S0: S.S0, name: 'Entered material', fam: 'own' }; }
+        var q = M.at(k, T === undefined ? S.T : T); if (!q.ok) { return { err: 'The allowable stresses of ' + q.name + ' on this page end at ' + show('temp', q.top, 3) + '. Choose the entered allowable stress for a higher temperature.', badge: 'Too hot' }; } return q;
+    }
+    function tolOf(S) { return { pc: S.tol === 'pipe' ? 12.5 : S.tol === 'form' ? S.pc : 0, mm: S.tol === 'mm' ? S.mm : 0 }; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 440; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    function Y(v) { return C.fromSI('press', v); }
+    function X(v) { return C.fromSI('len', v); }
+    function kn(v, n) { return show('kn', v, n || 4); }
+    function nm(v) { return show('moment', v / 1000, 4); }
+    function opts(a) { return a.map(function (q) { return '<option value="' + q[0] + '">' + q[1] + '</option>'; }).join(''); }
+    var CO = function (n) { return { name: n, kind: 'len', min: -1e6, max: 1e6 }; }, LIST = [{ key: 'p', box: 'pRows', count: 'nb', max: 8, cls: 'hy-3', label: function (i) { return 'Point ' + (i + 1); }, cols: [CO('x'), CO('y'), CO('z')] }];
+    function ang(a) { return (Math.abs(a) < 1e-7 ? '0' : sig(a * DEG, 3)) + '°'; }
+    function names(a) { var n = a.map(function (i) { return i + 1; }); return (n.length > 1 ? 'Slings ' : 'Sling ') + n.join(', ').replace(/, (\d+)$/, ' and $1'); }
+    function ms(v) { return show('mass', v, 4); }
+    U.page({
+        key: 'ct.slinglength.v1', anchor: 'lifting-sling-length', name: 'Sling length',
+        def: { u: 'si', lx: 3000, ly: 1500, lz: 1200, cx: 1650, cy: 750, cz: null, p: [[300, 200, 1200], [2700, 200, 1200], [2700, 1300, 1200], [300, 1300, 1200]], by: 'a', a: 60, H: 2500, Lm: 3000, hw: 200, st: 50, Hm: 6000, li: 1000 },
+        lists: LIST,
+        rows: function (S) { row('cz', S.p.length < 3); row('a', S.by === 'a'); row('H', S.by === 'H'); row('Lm', S.by === 'L'); },
+        calc: function (S) {
+            var b = { x0: 0, x1: S.lx, y0: 0, y1: S.ly, z0: 0, z1: S.lz }, c = [S.cx, S.cy, 0], r = M.lengths({ p: S.p, c: c, by: S.by, a: S.a / DEG, H: S.H, Lmax: S.Lm, hw: S.hw, step: S.st, box: b }), hu; if (r.err) { r.badge = 'Check the slings'; return r; }
+            if (r.legs.some(function (l) { return l.sling <= 0; })) { return { err: 'The fittings are longer than a sling line. Raise the hook or use shorter fittings.', badge: 'Check the fittings' }; } if (r.h[2] <= S.lz) { return { err: 'The hook would lie below the top of the load.', badge: 'Hook too low' }; }
+            r.box = b; r.c = c; r.long = r.legs.map(function (l) { return l.sling; }).indexOf(Math.max.apply(null, r.legs.map(function (l) { return l.sling; }))); r.flat = r.legs.map(function (l) { return l.ang; }).indexOf(r.min); r.crane = r.h[2] + S.li; r.okH = S.Hm === null || r.crane <= S.Hm + 1e-6; r.okA = r.min * DEG >= 30 - 1e-9; hu = S.p.length > 2 ? M.hull(S.p, c) : null;
+            /* one or two points: the load turns about them, which needs the height of the centre of gravity. Three or more: it has to lie between them */
+            if (S.p.length < 3) {
+                if (S.p.length === 2 && Math.hypot(S.p[1][0] - S.p[0][0], S.p[1][1] - S.p[0][1]) < 1) { return { err: 'The two lifting points lie above each other.', badge: 'Check the points' }; }
+                r.hg = M.hang(S.p, [S.cx, S.cy, S.cz === null ? Math.min.apply(null, S.p.map(function (q) { return q[2]; })) - 1000 : S.cz]); r.known = S.cz !== null; r.end = true;
+                if (S.p.length === 2) { var e = [S.p[1][0] - S.p[0][0], S.p[1][1] - S.p[0][1]], t = ((c[0] - S.p[0][0]) * e[0] + (c[1] - S.p[0][1]) * e[1]) / (e[0] * e[0] + e[1] * e[1]); r.end = t > 0 && t < 1; }
+                r.bal = r.end && (r.known ? !r.hg.free && r.hg.ang <= 2 / DEG : r.hg.off < 5);
+            } else { r.known = true; r.bal = hu.in > 0; }
+            r.low = r.full + S.li; r.short = r.legs.map(function (l) { return l.cut; }); r.cut = Math.max.apply(null, r.short) > 0.5; r.okF = S.Hm === null || !r.cut || r.low <= S.Hm + 1e-6;
+            r.cl = r.legs.map(function (l) { return l.clear; }).filter(function (x) { return x !== null; }); r.clr = r.cl.length ? Math.min.apply(null, r.cl) : null; r.ok = r.bal && r.okH && r.okA && (r.clr === null || r.clr >= 0); r.full_ = r.ok && r.known && r.okF; return r;
+        },
+        out: function (S, r, H) {
+            var two = S.p.length === 2, line = two ? 'the line of the two points' : 'the lifting point', l = r.legs[r.long], eq = r.legs.every(function (x) { return Math.abs(x.sling - l.sling) < 1; });
+            H.place(dl(l.buy) + ' longest sling', S.p.length + (S.p.length > 1 ? ' slings' : ' sling') + (eq ? ' of equal length' : ' of different length')); H.status(r.ok ? !r.known ? 'Height of the centre of gravity needed' : !r.okF ? 'Slings must be shortened' : 'Passes' : !r.bal ? r.hg && r.end ? 'Load turns' : 'Load not balanced' : !r.okA ? 'Slings too flat' : r.clr !== null && r.clr < 0 ? 'Sling touches the load' : 'Insufficient headroom', r.full_ ? 'success' : r.ok ? 'warning' : 'danger', 'Hook above the centre of gravity');
+            H.facts([['Longest sling', dl(l.buy), S.st > 0 ? 'Exact ' + dl(l.sling) + (r.cut ? ', shorten by ' + dl(l.cut) : '') : 'Point ' + (r.long + 1)], ['Hook above the lifting points', dl(r.H), 'Above the highest point'], ['Headroom above the load', dl(r.head), 'From the top of the load to the hook'], ['Minimum angle to the horizontal', ang(r.min), 'Point ' + (r.flat + 1), r.okA], ['Height of the crane hook', dl(r.crane), 'With ' + dl(S.li) + ' lifting height', S.Hm === null ? undefined : r.okH]]);
+            H.note((r.hg && !r.end ? 'The centre of gravity does not lie between the lifting points, so the load does not hang level. Move the lifting points. ' : r.hg && r.known && !r.bal ? (r.hg.free ? 'The centre of gravity lies at ' + line + ', so the load has no stable position. ' : 'The centre of gravity lies ' + dl(r.hg.off) + ' beside and ' + dl(Math.abs(r.hg.down)) + (r.hg.down < 0 ? ' above ' : ' below ') + line + ', so the load turns by ' + ang(r.hg.ang) + '. ') + 'Move the lifting points or add a third sling. ' : r.hg && !r.known ? (r.hg.off > 0.05 ? 'The centre of gravity lies ' + dl(r.hg.off) + ' beside ' + line + ', so the load turns until it hangs below. ' : '') + 'Enter the height of the centre of gravity to find whether the load stays level. ' : !r.bal ? 'The centre of gravity does not lie between the lifting points, so the load does not hang level. Move the lifting points. ' : '')
+                + (S.by === 'L' && r.Lm < S.Lm - 0.01 ? 'The longest standard length up to ' + dl(S.Lm) + ' is ' + dl(r.Lm) + ', which the page uses. ' : '')
+                + (r.cut ? (eq ? 'Shorten each sling by ' + dl(l.cut) + ' to its exact length' : 'Shorten each sling to its exact length in the table') + '. ' + (S.p.length > 1 ? 'Without this the hook needs up to ' + dl(r.low) + ' of height' + (eq ? '. ' : ' and the load tilts. ') : 'Without this the hook needs ' + dl(r.low) + ' of height. ') : '') + (r.clr !== null && r.clr < 0 ? 'Use a spreader beam, or move the lifting points outwards. ' : ''));
+            H.checks([['Minimum angle to the horizontal', ang(r.min), 'At least 30°', r.okA ? 1 : -1], ['Centre of gravity', r.hg ? !r.end ? 'Beyond the lifting points' : dl(r.hg.off) + ' beside ' + line : r.bal ? 'Between the lifting points' : 'Outside the lifting points', r.hg ? 'Below ' + line : 'Between the lifting points', r.bal && !(r.hg && r.hg.off > 0.05 && !r.known) ? 1 : r.bal ? 0 : -1]].concat(r.hg ? [['Turn of the load', r.known && !r.hg.free ? ang(r.hg.ang) : r.known ? 'No fixed position' : 'Not known', r.known ? 'Up to 2°' : 'Needs the height of the centre of gravity', !r.known ? 0 : r.bal ? 1 : -1]] : []).concat(S.Hm === null ? [] : [['Height of the crane hook', vs(dl, r.crane, S.Hm, r.okH), 'Up to ' + dl(S.Hm), r.okH ? 1 : -1]].concat(r.cut ? [['Crane hook with slings that are not shortened', dl(r.low), 'Up to ' + dl(S.Hm), r.okF ? 1 : 0]] : []), r.clr === null ? [] : [['Clearance between sling and load', dl(r.clr), 'At least 0 ' + C.unit('len'), r.clr >= 0 ? 1 : -1]]));
+            H.table([['Position of the hook', r.h.map(dn).join(', ') + NB + C.unit('len'), 'x, y, z'], ['Height from the bottom of the load to the hook', dl(r.lift), ''], ['Difference between the longest and shortest sling', dl(l.sling - Math.min.apply(null, r.legs.map(function (x) { return x.sling; }))), 'Exact lengths'], ['Tension ÷ vertical part of the flattest sling', sig(1 / Math.sin(r.min), 3), '']]);
+            var ex = r.cl.length > 0; H.grid(['Point', 'Horizontal distance to the hook (' + C.unit('len') + ')', 'Angle to the horizontal', 'Exact sling length (' + C.unit('len') + ')'].concat(S.st > 0 ? ['Standard length (' + C.unit('len') + ')', 'Shorten by (' + C.unit('len') + ')'] : [], ex ? ['Clearance to the load (' + C.unit('len') + ')'] : []), r.legs.map(function (x, i) { return [String(i + 1), dn(x.d), ang(x.ang), dn(x.sling)].concat(S.st > 0 ? [dn(x.buy), dn(x.cut < 1e-6 ? 0 : x.cut)] : [], ex ? [x.clear === null ? '–' : dn(x.clear)] : []); }), r.long, 'clsTable');
+            H.bar(dl(l.buy) + ' longest sling', dl(r.head) + ' headroom');
+        },
+        figs: function (S, r, H, w) {
+            var two = H.two(), o = { W: w, p: S.p, c: [S.cx, S.cy, S.p.length < 3 && S.cz !== null ? S.cz : S.lz / 2], h: r.h, box: r.box, tops: r.legs.map(function (l, i) { return l.sling > r.legs[r.long].sling - 0.01 ? i : -1; }).filter(function (i) { return i >= 0; }) }, g = function (k) { var q = { plane: k, t: { W: '' } }; Object.keys(o).forEach(function (n) { q[n] = o[n]; }); if (k === 'xz') { q.dims = { H: dl(r.head) }; } return q; }, a = [], i, lg = [['jd-lsling', 'Sling'], ['jd-lslingtop', 'Longest sling'], ['wd-sw-part', 'Load', 1]]; ['figA', 'figB'].forEach(function (k) { $(k).classList.toggle('bm-span', !two); });
+            $('figA').innerHTML = D.rig(g('xz')) + U.legend(lg); $('figB').innerHTML = D.rig(g('xy')) + U.legend([lg[0], lg[1], ['wd-sw-part', 'Load from above', 1]]);
+            for (i = 30; i <= 80; i++) { var q = M.lengths({ p: S.p, c: r.c, by: 'a', a: i / DEG, hw: S.hw, step: 0, box: r.box }); if (!q.err) { a.push([i, X(q.head), X(Math.max.apply(null, q.legs.map(function (l) { return l.sling; })))]); } }
+            var m = r.min * DEG, show_ = m >= 30 && m <= 80; $('figC').innerHTML = a.length < 2 ? '' : U.chart({ W: two ? Math.min(2 * w + 24, 720) : w, H: 260, series: [{ pts: a.map(function (x) { return [x[0], x[1]]; }), cls: 'tp-s1' }, { pts: a.map(function (x) { return [x[0], x[2]]; }), cls: 'tp-s2' }], name: 'Length', unit: C.unit('len'), xName: 'Minimum angle to the horizontal (°)', xmin: 30, xmax: 80, dots: show_ ? [[m, X(r.head), dl(r.head), 'pl-dot rb-dot-ok', 5]] : [] }) + U.legend([['tp-k1', 'Headroom above the load'], ['tp-k2', 'Longest sling']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

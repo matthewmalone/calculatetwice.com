@@ -40,7 +40,7 @@
        s, m, FL (load against the motion), Fg (weight along the motion), Ff, ps, pa, T, n (exponent of the gas), V1, V2 (volumes at the ends), sup and exh
        (conductances) */
     function stroke(o) {
-        var RT = R * o.T, y = [0, 0, o.pa, o.ps], t = 0, h = 1e-5, out = [[0, 0, 0, o.pa, o.ps]], tol = 2e-5, tMax = 600, most = 200000, steps = 0, t0 = null, vm = 0, last = 0, mass = 0, done = false, hang = false;
+        var RT = R * o.T, y = [0, 0, o.pa, o.ps], t = 0, h = 1e-5, out = [[0, 0, 0, o.pa, o.ps]], tol = 2e-5, tMax = 600, most = 200000, steps = 0, t0 = null, vm = 0, last = 0, mass = 0, done = false, hang = false, m1 = o.pa, m2 = o.ps;                 /* m1, m2: the highest pressure of each chamber over the stroke */
         var Fatm = o.ext ? -o.pa * o.Ad : o.pa * o.Ad;                             /* the air outside on the rod */
         function net(p1, p2) { return p1 * o.A1 - p2 * o.A2 + Fatm - o.FL + o.Fg; }
         var rest = net(o.ps, o.pa) - o.Ff;                                         /* force left once both chambers have settled. None left: it can never go on from a standstill */
@@ -67,7 +67,7 @@
             if (z[0] > o.s * (1 + 1e-8) && h > 1e-9) { h *= Math.max(0.05, Math.min(0.999999, (o.s - y[0]) / (z[0] - y[0]))); continue; }
             if (t0 === null && z[1] > 0) { t0 = t; }                             /* it breaks away */
             t += h; mass += h * (k1[4] + k4[4]) / 2; y = z; done = z[0] >= o.s * (1 - 1e-8); if (done) { y[0] = o.s; } else { k1 = deriv(y); }
-            vm = Math.max(vm, y[1]);
+            vm = Math.max(vm, y[1]); m1 = Math.max(m1, y[2]); m2 = Math.max(m2, y[3]);
             if (done || t - last > 0) { out.push([t, y[0], y[1], y[2], y[3]]); last = t; }
             if (done) { break; }
             /* both chambers have settled, the piston does not move and the settled force cannot move it either */
@@ -76,7 +76,7 @@
         }
         /* points enough for a curve, the first and last always kept */
         var k = Math.ceil(out.length / 400), pts = out.filter(function (p, i) { return i % k === 0 || i === out.length - 1; });
-        return { done: done, hang: hang, lim: done || hang ? null : steps >= most ? 'steps' : 'time', rest: rest, t: t, t0: t0, v: y[1], vm: vm, vav: o.s / t, x: y[0], p1: y[2], p2: y[3], pts: pts, m: mass, steps: steps };
+        return { done: done, hang: hang, lim: done || hang ? null : steps >= most ? 'steps' : 'time', rest: rest, t: t, t0: t0, v: y[1], vm: vm, vav: o.s / t, x: y[0], p1: y[2], p2: y[3], m1: m1, m2: m2, pts: pts, m: mass, steps: steps };
     }
     /* both strokes, each from a standstill with its chambers settled: the filled one at the supply pressure and the other at that of the air outside. o: D, d, s, m, F1, F2 (loads against extending and retracting), ang, Ff, p (gauge), pa, T (°C), n, v0 (dead volume as
        a share of the stroke volume), valve { C, b }, dt, Lt, nf, df (fittings and ports on each line, and their bore), Cr (exhaust flow control or null), tv (valve response) */
@@ -89,7 +89,9 @@
         var exh = chain(ex), Vp = o.v0 * a.Ap * o.s + Vt, Vr = o.v0 * a.Ar * o.s + Vt, W = o.m * G * Math.sin(o.ang * Math.PI / 180), ps = o.p + o.pa;
         var q = { s: o.s, m: o.m, Ff: o.Ff, ps: ps, pa: o.pa, T: T, n: o.n, sup: sup, exh: exh, Ad: a.Ad };
         var e = stroke(Object.assign({ A1: a.Ap, A2: a.Ar, ext: true, FL: o.F1, Fg: -W, V1: Vp, V2: Vr }, q)), b = stroke(Object.assign({ A1: a.Ar, A2: a.Ap, ext: false, FL: o.F2, Fg: W, V1: Vr, V2: Vp }, q));
-        return { a: a, e: e, b: b, sup: sup, exh: exh, tube: tb, fit: ft, nf: nf, Vt: Vt, W: W, tc: e.t + b.t + 2 * o.tv,
+        /* the highest pressure of either chamber in both strokes, gauge */
+        var pk = [[e.m1, 'Cap end, extending'], [e.m2, 'Rod end, extending'], [b.m1, 'Rod end, retracting'], [b.m2, 'Cap end, retracting']].reduce(function (x, y) { return y[0] > x[0] * (1 + 1e-9) ? y : x; }); pk = pk[0] - o.pa > 1.005 * o.p ? [pk[0] - o.pa, pk[1]] : [o.p, 'Supply'];
+        return { pk: pk, a: a, e: e, b: b, sup: sup, exh: exh, tube: tb, fit: ft, nf: nf, Vt: Vt, W: W, tc: e.t + b.t + 2 * o.tv,
             vb: [exh.C * RHO0 * R * T0 * Math.sqrt(T / T0) / a.Ar, exh.C * RHO0 * R * T0 * Math.sqrt(T / T0) / a.Ap],       /* speed at which the choked exhaust alone holds the piston */
             /* free air to fill each end once to the supply pressure, less what the empty end still held. Nothing when a stroke does not end */
             air: !(e.done && b.done) ? null : ((Vp + a.Ap * o.s + Vr + a.Ar * o.s) * ps - (Vp + Vr) * o.pa) / P0 * T0 / T };

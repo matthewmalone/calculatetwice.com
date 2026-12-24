@@ -66,7 +66,7 @@
         r.G = groove(r.dg);
         /* the usual width, made wider in steps of 0.1 mm where the ring would fill over 85 % of it */
         if (o.b === null) { var bw = r.bA, fw; while (bw < 1.6 * r.bA) { fw = state(r.d1, r.t1, r.dg, bw, 20, 0); if (!(fw.t.lo > 0) || fw.f.hi <= 85) { break; } bw = Math.round(bw * 10 + 1) / 10; } r.wider = bw > r.bA; r.b = r.bA = bw; }
-        r.fit = state(r.d1, r.t1, r.dg, r.b, 20, 0); r.cold = state(r.d1, r.t1, r.dg, r.b, o.T0, Math.min(0, o.sw)); r.hot = state(r.d1, r.t1, r.dg, r.b, o.T1, o.sw);
+        r.fit = state(r.d1, r.t1, r.dg, r.b, 20, 0); r.cold = state(r.d1, r.t1, r.dg, r.b, o.T0, Math.min(0, o.sw)); r.hot = state(r.d1, r.t1, r.dg, r.b, o.T1, o.sw); r.dry = state(r.d1, r.t1, r.dg, r.b, o.T1, Math.min(0, o.sw));          /* hot before the fluid swells the ring: the least compression at the highest temperature */
         if (r.fit.t.lo <= 0) { return { err: 'The groove has no remaining depth at its limits. Make it deeper.' }; }
         r.g = Math.max(r.fit.g, r.cold.g, r.hot.g); r.gA = R.gapMax(o.sh, o.p, d2, o.mat);
         r.cl = Math.min(r.cold.cl, r.hot.cl); r.jamT = r.cold.cl <= r.hot.cl ? o.T0 : o.T1;
@@ -77,7 +77,7 @@
         r.ck = { lo: c.lo >= range[0] - eps ? 1 : c.lo >= range[0] - 3 ? 0 : -1, hi: c.hi <= range[1] + eps ? 1 : c.hi <= range[1] + 3 ? 0 : -1, hh: r.hot.C.hi <= range[1] + eps ? 1 : 0,
             S: r.fit.S.n > smax + (r.d1 < 20 ? 7 : 2) ? -1 : r.fit.S.n > smax + eps ? 0 : o.rod ? 1 : r.fit.S.n < 0 ? -1 : r.fit.S.n < 2 - eps ? 0 : 1,
             I: !o.rod ? 1 : r.I < 0 ? -1 : r.I <= r.Imax + eps ? 1 : r.d1 < 20 || r.I <= r.Imax + 2 ? 0 : -1,
-            f: r.fit.f.hi <= 85 + 1e-9 ? 1 : -1, fh: r.hot.f.hi <= 95 + 1e-9 ? 1 : -1, cold: r.cold.q <= 0 ? -1 : r.cold.q < 0.18 ? 0 : 1,
+            f: r.fit.f.hi <= 85 + 1e-9 ? 1 : -1, fh: r.hot.f.hi <= 95 + 1e-9 ? 1 : -1, cold: r.cold.q <= 0 ? -1 : r.cold.q < 0.18 ? 0 : 1, dry: r.dry.q <= 0 ? -1 : r.dry.q < 0.18 ? 0 : 1,
             g: r.g <= r.gA + 1e-6 ? 1 : !o.back ? -1 : o.gb ? r.g <= o.gb + 1e-9 ? 1 : -1 : o.p > r.pb ? -1 : 0, side: o.back === 1 && o.both ? -1 : 1, cl: r.cl > -1e-6 ? 1 : dyn ? -1 : 0, T: m && (o.T0 < m[2] || o.T1 > m[3]) ? 0 : 1 };
         var vals = Object.keys(r.ck).map(function (k) { return r.ck[k]; });
         r.level = Math.min.apply(null, vals);

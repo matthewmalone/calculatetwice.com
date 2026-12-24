@@ -141,7 +141,7 @@
     Pen.prototype.poly = function (pts, cls, open) { this.s += '<' + (open ? 'polyline' : 'polygon') + ' points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" class="' + cls + '"/>'; };
     Pen.prototype.path = function (d, cls) { this.s += '<path d="' + d + '" class="' + cls + '"/>'; };
     Pen.prototype.text = function (x, y, t, cls, anchor) { this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>'; };
-    Pen.prototype.head = function (x, y, ang, cls, s) { s = s || 6; var a1 = ang + 2.7, a2 = ang - 2.7; this.poly([[x, y], [x + s * Math.cos(a1), y + s * Math.sin(a1)], [x + s * Math.cos(a2), y + s * Math.sin(a2)]], cls); };
+    Pen.prototype.head = function (x, y, ang, cls, s) { if (cls === 'bs-dimhead') { window.CORE.slash(this, x, y, ang); return; } s = s || 6; var a1 = ang + 2.7, a2 = ang - 2.7; this.poly([[x, y], [x + s * Math.cos(a1), y + s * Math.sin(a1)], [x + s * Math.cos(a2), y + s * Math.sin(a2)]], cls); };
     /* a curved arrow: the curve stops inside the head, and the head points along the chord of the curve over its own length,
        so a tight curve never runs out past the sides of the head */
     Pen.prototype.curl = function (pts, cls, hcls, h) {
@@ -153,11 +153,11 @@
         this.poly(pts.slice(0, k + 1).concat([s]), cls, true);
         this.head(e[0], e[1], Math.atan2(e[1] - s[1], e[0] - s[0]), hcls, h);
     };
-    Pen.prototype.hdim = function (x1, x2, y, t, below) {
+    Pen.prototype.hdim = function (x1, x2, y, t, below) { t = window.CORE.mm(t);
         this.line(x1, y, x2, y, 'wd-dim'); this.head(x1, y, Math.PI, 'bs-dimhead'); this.head(x2, y, 0, 'bs-dimhead');
         this.text((x1 + x2) / 2, below ? y + 16 : y - 6, t, 'wd-dtxt cd-bg', 'middle');
     };
-    Pen.prototype.vdim = function (x, y1, y2, t, side, ty) {
+    Pen.prototype.vdim = function (x, y1, y2, t, side, ty) { t = window.CORE.mm(t);
         this.line(x, y1, x, y2, 'wd-dim'); this.head(x, y1, -Math.PI / 2, 'bs-dimhead'); this.head(x, y2, Math.PI / 2, 'bs-dimhead');
         this.text(side === 'l' ? x - 5 : x + 5, ty === undefined ? (y1 + y2) / 2 + 4 : ty, t, 'wd-dtxt cd-bg', side === 'l' ? 'end' : 'start');
     };
@@ -246,13 +246,13 @@
         var ax = X(xb) + 4, ay = cy, al = 34;
         if (o.comp) { P.line(ax + al, ay, ax + 7, ay, 'wd-load'); P.head(ax, ay, Math.PI, 'wd-loadhead', 8); }
         else { P.line(ax, ay, ax + al - 7, ay, 'wd-load'); P.head(ax + al, ay, 0, 'wd-loadhead', 8); }
-        P.text(ax + al + 4, ay + 4, o.t.Q, 'wd-dtxt cd-bg', 'start');          /* beyond the end of the arrow, clear of the screw */
+        P.text(ax + al + 4, ay + 4, o.t.Q, 'wd-ltxt cd-bg', 'start');          /* beyond the end of the arrow, clear of the screw */
         var tx = X(xa) - 8, rr = Math.min(g.d / 2 * sc + 8, H / 2 - 26);
         var tp = []; for (var k3 = 0; k3 <= 36; k3++) { var ph = Math.PI * k3 / 36; tp.push([tx - rr * 0.35 * Math.sin(ph), cy - rr * Math.cos(ph)]); }
         P.curl(tp, 'wd-loadarc', 'wd-loadhead', 8);
         /* the torque label above the arc, or below it where it would run into the nut height's extension line */
         var xT = Math.max(4, tx - rr * 0.35 - 2), yT = cy - rr - 8, hitsH = xT + 6.8 * String(o.t.T).length > X(-nh) - 4 && yT + 3 > Yt(ro) - 24 && yT - 11 < Yt(ro) - 1;
-        P.text(xT, hitsH ? Math.max(cy + rr, Yb(ro)) + 17 : yT, o.t.T, 'wd-dtxt cd-bg', 'start');
+        P.text(xT, hitsH ? Math.max(cy + rr, Yb(ro)) + 17 : yT, o.t.T, 'wd-ltxt cd-bg', 'start');
         /* sizes: d off the right-hand end beyond the load, its figure turned along it; the nut height above */
         var xd = ax + al + 12 + String(o.t.Q).length * 6.6;
         [Yt(g.d / 2), Yb(g.d / 2)].forEach(function (y) { P.line(X(xb) + 2, y, xd + 4, y, 'wd-ext'); });
@@ -261,12 +261,6 @@
         P.line(X(-nh), Yt(ro) - 3, X(-nh), Yt(ro) - 22, 'wd-dim'); P.line(X(nh), Yt(ro) - 3, X(nh), Yt(ro) - 22, 'wd-dim');
         P.hdim(X(-nh), X(nh), Yt(ro) - 16, o.t.h);
         if (k > 1) { P.text(W / 2, H - 6, 'Teeth drawn ' + k + ' times wider than they are', 'wd-dtxt', 'middle'); }
-        if (o.t.L) {
-            /* on a narrow figure the note breaks after its first part */
-            var note = String(o.t.L), cut = note.indexOf(', '), two = note.length * 6.8 > W - 8 && cut > 0;
-            if (two) { P.text(W / 2, H + 10, note.slice(0, cut), 'wd-dtxt', 'middle'); P.text(W / 2, H + 27, note.slice(cut + 2), 'wd-dtxt', 'middle'); return svg(W, H + 35, P, 'The screw in its nut'); }
-            P.text(W / 2, H + 10, note, 'wd-dtxt', 'middle'); return svg(W, H + 18, P, 'The screw in its nut');
-        }   /* the screw's length and travel, named under the part drawn */
         return svg(W, H, P, 'The screw in its nut');
     }
 

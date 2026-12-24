@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milling Speeds and Feeds Calculator: rpm and Chip Load</title>
+    <meta name="description" content="Calculate milling spindle speed (rpm), table feed, chip load with chip thinning, material removal rate (MRR) and machining time for any cutter.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/milling-speeds-and-feeds.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Milling Speeds and Feeds Calculator: rpm and Chip Load">
+    <meta property="og:description" content="Calculate milling spindle speed (rpm), table feed, chip load with chip thinning, material removal rate (MRR) and machining time for any cutter.">
+    <meta property="og:url" content="https://www.calculatetwice.com/milling-speeds-and-feeds.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Milling Speeds and Feeds Calculator: rpm and Chip Load">
+    <meta name="twitter:description" content="Calculate milling spindle speed (rpm), table feed, chip load with chip thinning, material removal rate (MRR) and machining time for any cutter.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/milling-speeds-and-feeds.html#app", "name": "Milling Speeds and Feeds Calculator", "alternateName": "Milling Speeds and Feeds", "url": "https://www.calculatetwice.com/milling-speeds-and-feeds.html", "description": "Calculate milling spindle speed (rpm), table feed, chip load with chip thinning, material removal rate (MRR) and machining time for any cutter.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Machining", "keywords": ["speeds and feeds calculator", "milling rpm calculator", "feed rate calculator", "chip load", "chip thinning", "material removal rate", "CNC feeds and speeds"], "about": [{"@type": "Thing", "name": "Milling Speeds and Feeds"}, {"@type": "Thing", "name": "Machining"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Spindle speed, feed, chip thickness and removal rate: ISO 3002 terms and the typical formulas of milling.", "Cutting speeds and feeds: common workshop tables. Specific cutting force: Kienzle values for the material groups of VDI 3323."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/milling-speeds-and-feeds.html#webpage", "url": "https://www.calculatetwice.com/milling-speeds-and-feeds.html", "name": "Milling Speeds and Feeds Calculator: rpm and Chip Load", "description": "Calculate milling spindle speed (rpm), table feed, chip load with chip thinning, material removal rate (MRR) and machining time for any cutter.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/milling-speeds-and-feeds.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/milling-speeds-and-feeds.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/milling-speeds-and-feeds.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://www.calculatetwice.com/#sec-manufacturing"}, {"@type": "ListItem", "position": 3, "name": "Machining", "item": "https://www.calculatetwice.com/#grp-machining"}, {"@type": "ListItem", "position": 4, "name": "Milling Speeds and Feeds", "item": "https://www.calculatetwice.com/milling-speeds-and-feeds.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#milling-speeds-and-feeds">Milling Speeds and Feeds</a>
+        <a href="#work">Work and Tool</a>
+        <a href="#cut">Cut</a>
+        <a href="#data">Cutting Data</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#thinning">Chip Thinning</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="milling-speeds-and-feeds">
+        <h1 class="mb-3">Milling Speeds and Feeds</h1>
+        <p>Calculate the spindle speed, table feed, chip thickness, material removal rate and machining time of a milling cut. The page corrects the feed for chip thinning, keeps to the spindle limit and finds the cutting data for a target removal rate.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Milling Speeds and Feeds</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#work" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0 bm-span" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="work">
+        <h2 class="border-top pt-4 mt-5">Work and Tool</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Work material<span class="calc-hint">Sets the specific cutting force and the typical cutting speed</span></label>
+            <select class="form-select" id="in_mat" data-k="mat"></select>
+        </div>
+        <div class="calc-row" id="r_tl">
+            <label for="in_tl">Tool material</label>
+            <select class="form-select" id="in_tl" data-k="tl"><option value="c">Coated carbide</option><option value="h">High speed steel</option></select>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D">Cutter diameter, D<span class="calc-hint">At the depth of the cut</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="len" data-min="0.2" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_z">
+            <label for="in_z">Number of teeth, z<span class="calc-hint">Effective teeth around the cutter</span></label>
+            <input type="number" class="form-control" id="in_z" data-k="z" data-min="1" data-max="100" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_kr">
+            <label for="in_kr">Cutting edge angle, κ<sub>r</sub><span class="calc-hint">90° for a shoulder or end mill, 45° for a common face mill</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_kr" data-k="kr" data-min="10" data-max="90" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+    </section>
+
+    <section id="cut">
+        <h2 class="border-top pt-4 mt-5">Cut</h2>
+        <div class="calc-row" id="r_pos">
+            <label for="in_pos">Engagement</label>
+            <select class="form-select" id="in_pos" data-k="pos"><option value="side">Side milling, the cut on one side</option><option value="mid">Face milling, the cutter centred on the work</option></select>
+        </div>
+        <div class="calc-row" id="r_ae">
+            <label for="in_ae">Radial engagement, a<sub>e</sub><span class="calc-hint">Width of the cut, up to the cutter diameter</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ae" data-k="ae" data-kind="len" data-min="0.001" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_ap">
+            <label for="in_ap">Axial engagement, a<sub>p</sub><span class="calc-hint">Depth of the cut along the axis</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ap" data-k="ap" data-kind="len" data-min="0.001" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Length of the cut, L</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="0.1" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_np">
+            <label for="in_np">Number of passes</label>
+            <input type="number" class="form-control" id="in_np" data-k="np" data-min="1" data-max="1000" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_cl">
+            <label for="in_cl">Clearance before and after the cut<span class="calc-hint">At each end</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_cl" data-k="cl" data-kind="len" data-min="0" data-max="1000" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_vr">
+            <label for="in_vr">Rapid traverse<span class="calc-hint">For the return after each pass</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_vr" data-k="vr" data-kind="mmin" data-min="10" data-max="2e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmin"></span></div>
+        </div>
+    </section>
+
+    <section id="data">
+        <h2 class="border-top pt-4 mt-5">Cutting Data</h2>
+        <div class="calc-row" id="r_vc">
+            <label for="in_vc">Cutting speed, v<sub>c</sub><span class="calc-hint"><span id="vcHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_vc" data-k="vc" data-kind="vc" data-min="0.1" data-max="10000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vc"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_vt0">
+            <label for="in_vt0">Cutting speed of the tool data, minimum and maximum<span class="calc-hint">The list has no value for this tool and material</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_vt0" data-k="vt0" data-null placeholder="Minimum" data-kind="vc" data-min="0.1" data-max="10000" step="any" inputmode="decimal" aria-label="Minimum cutting speed of the tool data"><span class="input-group-text" data-unit="vc"></span></div><div class="input-group"><input type="number" class="form-control" id="in_vt1" data-k="vt1" data-null placeholder="Maximum" data-kind="vc" data-min="0.1" data-max="10000" step="any" inputmode="decimal" aria-label="Maximum cutting speed of the tool data"><span class="input-group-text" data-unit="vc"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Feed from<span class="calc-hint">A given chip thickness raises the feed of a narrow cut</span></label>
+            <select class="form-select" id="in_by" data-k="by"><option value="fz">Feed per tooth</option><option value="hx">Maximum chip thickness, with chip thinning</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_fz">
+            <label for="in_fz">Feed per tooth, f<sub>z</sub></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_fz" data-k="fz" data-kind="ftooth" data-min="0.0001" data-max="10" step="any" inputmode="decimal"><span class="input-group-text" data-unit="ftooth"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_hx">
+            <label for="in_hx">Maximum chip thickness, h<sub>ex</sub></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_hx" data-k="hx" data-kind="len" data-min="0.0001" data-max="10" data-d="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_find">
+            <label for="in_find">Find from a target removal rate</label>
+            <select class="form-select" id="in_find" data-k="find"><option value="no">Nothing, use the values above</option><option value="fz">Feed per tooth</option><option value="vc">Cutting speed</option><option value="ap">Axial engagement</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_Qt">
+            <label for="in_Qt">Target removal rate, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Qt" data-k="Qt" data-kind="mrr" data-min="0.0001" data-max="100000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mrr"></span></div>
+        </div>
+        <div class="calc-row" id="r_nx">
+            <label for="in_nx">Maximum spindle speed<span class="calc-hint">Of the machine or the cutter, whichever is lower</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_nx" data-k="nx" data-kind="rpm" data-min="10" data-max="200000" data-d="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="rpm"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="thinning">
+        <h2 class="border-top pt-4 mt-5">Chip Thinning</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The spindle speed follows from the cutting speed and the cutter diameter, and the table feed from the spindle speed, the number of teeth and the feed per tooth.</li>
+            <li>With a radial engagement below half the diameter, the teeth leave the cut before the chip reaches its full thickness. The chip is then thinner than the feed per tooth. The feed can rise until the chip has its typical thickness again. Too thin a chip rubs, heats the edge and shortens its life.</li>
+            <li>A cutting edge angle below 90° also thins the chip, by its sine, and spreads it over a longer edge.</li>
+            <li>The spindle limit takes precedence. When the calculated speed is above it, the page works with the maximum spindle speed, and the cutting speed falls.</li>
+            <li>The machining time covers the length of the cut, the approach of the cutter, the clearance at both ends and the rapid return. Tool changes and acceleration are not included.</li>
+            <li>The correction for chip thinning holds for a feed per tooth that is small against the length of the cut along the feed. For a radial engagement below about 3 % of the diameter the calculated feed is more than three times the chip thickness. Use it only within the feed limits of the tool manufacturer.</li>
+            <li>An axial engagement from the target removal rate must also fit the cutting length of the tool.</li>
+            <li>The typical cutting speeds are starting values for a tool life of about 15 min to 45 min with coolant. The data of the tool manufacturer and a trial cut take precedence.</li>
+            <li>The typical chip thickness applies to cutters of 13 mm to 38 mm and is reduced for smaller ones. Reduce the feed for a long tool or a weak setup.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Spindle speed, feed, chip thickness and removal rate: ISO 3002 terms and the typical formulas of milling.</li>
+            <li>Cutting speeds and feeds: common workshop tables. Specific cutting force: Kienzle values for the material groups of VDI 3323.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Speed and Feed</h3>
+<dl class="eq-list">
+<dt>Spindle speed</dt><dd><span class="eq"><var>n</var> = <span class="eq-fr"><span>1000 <var>v</var><sub>c</sub></span><span>π <var>D</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Cutting speed</td><td>m/min</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the cutter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Table feed</dt><dd><span class="eq"><var>v</var><sub>f</sub> = <var>n</var> <var>z</var> <var>f</var><sub>z</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>f</sub></span></th><td>Table feed</td><td>mm/min</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Number of teeth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>z</sub></span></th><td>Feed per tooth</td><td>mm</td></tr></tbody></table></dd>
+<dt>Material removal rate</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span><var>a</var><sub>e</sub> <var>a</var><sub>p</sub> <var>v</var><sub>f</sub></span><span>1000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Material removal rate</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub>, <var>a</var><sub>p</sub></span></th><td>Radial and axial engagement</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>f</sub></span></th><td>Table feed</td><td>mm/min</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Chip Thickness</h3>
+<dl class="eq-list">
+<dt>Maximum chip thickness, side milling below half the diameter</dt><dd><span class="eq"><var>h</var><sub>ex</sub> = <var>f</var><sub>z</sub> sin <var>κ</var><sub>r</sub> × 2 <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>a</var><sub>e</sub></span><span><var>D</var></span></span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span><var>a</var><sub>e</sub></span><span><var>D</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span><span class="eq-note">From half the diameter, and in centred face milling, h<sub>ex</sub> = f<sub>z</sub> sin κ<sub>r</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>ex</sub></span></th><td>Maximum chip thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>z</sub></span></th><td>Feed per tooth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>κ</var><sub>r</sub></span></th><td>Cutting edge angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub></span></th><td>Radial engagement</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the cutter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Engagement angle</dt><dd><span class="eq"><var>φ</var> = arccos <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>1 − <span class="eq-fr"><span>2 <var>a</var><sub>e</sub></span><span><var>D</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">In centred face milling φ = 2 arcsin(a<sub>e</sub> ÷ D)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle a tooth turns in the cut, side milling</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub></span></th><td>Radial engagement</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the cutter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Mean chip thickness</dt><dd><span class="eq"><var>h</var><sub>m</sub> = <var>f</var><sub>z</sub> sin <var>κ</var><sub>r</sub> <span class="eq-fr"><span>2 <var>a</var><sub>e</sub></span><span><var>D</var> <var>φ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>m</sub></span></th><td>Mean chip thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>z</sub></span></th><td>Feed per tooth</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>κ</var><sub>r</sub></span></th><td>Cutting edge angle</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub></span></th><td>Radial engagement</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the cutter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Engagement angle</td><td>rad</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Time and Power</h3>
+<dl class="eq-list">
+<dt>Machining time</dt><dd><span class="eq"><var>t</var> = 60 <var>i</var> (<var>L</var> + <var>l</var><sub>a</sub> + 2 <var>c</var>) <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>1</span><span><var>v</var><sub>f</sub></span></span> + <span class="eq-fr"><span>1</span><span><var>v</var><sub>r</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time with the rapid return</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Number of passes</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the cut</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>a</sub></span></th><td>Approach of the cutter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Clearance at each end</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>f</sub>, <var>v</var><sub>r</sub></span></th><td>Table feed and rapid traverse</td><td>mm/min</td></tr></tbody></table></dd>
+<dt>Approach of the cutter</dt><dd><span class="eq"><var>l</var><sub>a</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>a</var><sub>e</sub> (<var>D</var> − <var>a</var><sub>e</sub>)</span></span></span><span class="eq-note">D ÷ 2 above half the diameter, and D in centred face milling</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>l</var><sub>a</sub></span></th><td>Approach in side milling</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>e</sub></span></th><td>Radial engagement, at most half the diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter of the cutter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Specific cutting force</dt><dd><span class="eq"><var>k</var><sub>c</sub> = <var>k</var><sub>c1.1</sub> <var>h</var><sup>−<var>m</var><sub>c</sub></sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Specific cutting force</td><td>N/mm²</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c1.1</sub></span></th><td>Specific cutting force of a chip 1 mm by 1 mm</td><td>N/mm²</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Chip thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Exponent of the material</td><td>–</td></tr></tbody></table></dd>
+<dt>Cutting power</dt><dd><span class="eq"><var>P</var><sub>c</sub> = <span class="eq-fr"><span><var>Q</var> <var>k</var><sub>c</sub></span><span>60 000</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Power at the cutter, sharp tool</td><td>kW</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Material removal rate</td><td>cm³/min</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Specific cutting force at the mean chip thickness</td><td>N/mm²</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="machining-cutting-power.html">Machining Cutting Power</a><span class="text-body-secondary">Force, torque and spindle motor power of a cut.</span></li>
+            <li><a href="machining-tool-deflection.html">Machining Tool Deflection</a><span class="text-body-secondary">Deflection and stress of an end mill or a boring bar.</span></li>
+            <li><a href="drilling-speeds-and-feeds.html">Drilling Speeds and Feeds</a><span class="text-body-secondary">Speed, feed and time for holes and peck cycles.</span></li>
+            <li><a href="surface-roughness.html">Surface Roughness</a><span class="text-body-secondary">Roughness grades and the finish of machining processes.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#milling-speeds-and-feeds" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="machining.js?v=323e5bc8a6"></script>
+<script src="tool-draw.js?v=323e5bc8a6"></script>
+<script src="machining-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Milling Speeds and Feeds. The formulas and the materials are in machining.js, the drawing in machining-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MACHDRAW, M = window.MACHINING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, PI = Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(own) { $('in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + (own ? '<option value="own">Entered values</option>' : ''); }
+    function mname(S) { var m = M.mat(S.mat); return m ? m[1].split(',')[0] : 'Entered material'; }
+    /* the constants of the material: from the list or as entered */
+    function cons(S) { var m = M.mat(S.mat); return m ? [m[3], m[4]] : [S.k1, S.mc]; }
+    function typ(a) { return a ? (a.own ? 'Tool data ' : 'Typical ') + sig(C.fromSI('vc', a[0]), 3) + ' to ' + show('vc', a[1], 3) : 'No typical value for this tool and material'; }
+    /* the range of cutting speeds: from the list, or that of the tool maker where the list has none. Without either the speed cannot be judged */
+    function vrange(S, op) { var a = M.speeds(S.mat, op, S.tl), q; if (a) { return a; } if (S.vt0 === null || S.vt1 === null || S.vt1 < S.vt0) { return null; } q = [S.vt0, S.vt1]; q.own = true; return q; }
+    function vfits(v, a) { return a ? v >= a[0] * 0.98 && v <= a[1] * 1.02 : null; }
+    var NOV = 'The list has no cutting speed for this tool and material, so the speed is not verified. Enter the range from the data of the tool manufacturer. ';
+    function dn(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 4 : 3); }
+    function dl(v) { return dn(v) + NB + C.unit('len'); }
+    function feed(v) { return C.num(C.fromSI('frev', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('frev'); }
+    function tooth(v) { return C.num(C.fromSI('ftooth', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('ftooth'); }
+    function rp(n) { return C.num(n, n < 100 ? 1 : 0) + NB + 'rpm'; }
+    function tm(s) { return s < 100 ? sig(s, 3) + NB + 's' : s < 7200 ? sig(s / 60, 4) + NB + 'min' : sig(s / 3600, 4) + NB + 'h'; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 600; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    /* a new material or tool brings its typical cutting speed */
+    function speed(S, k, op) { if (k !== 'mat' && k !== 'tl') { return false; } if (S.mat === 'own') { return true; } var a = M.speeds(S.mat, op, S.tl); if (a) { S.vc = M.start(a); } var m = M.mat(S.mat); S.k1 = m[3]; S.mc = m[4]; return true; }
+    U.page({
+        key: 'ct.milling.v1', anchor: 'milling-speeds-and-feeds', name: 'Milling',
+        def: { u: 'si', mat: 'med', tl: 'c', D: 16, z: 4, kr: 90, pos: 'side', ae: 4, ap: 12, L: 200, np: 1, cl: 2, vr: 10000, vc: 140, by: 'hx', fz: 0.06, hx: 0.06, find: 'no', Qt: 50, nx: 10000, vt0: null, vt1: null },
+        init: function () { mats(false); },
+        after: function (S, k) { return speed(S, k, 'mill'); },
+        rows: function (S) { row('fz', S.find !== 'fz' && S.by === 'fz'); row('hx', S.find !== 'fz' && S.by === 'hx'); row('by', S.find !== 'fz'); row('Qt', S.find !== 'no'); row('vt0', !M.speeds(S.mat, 'mill', S.tl)); $('vcHint').textContent = typ(vrange(S, 'mill')); },
+        calc: function (S) {
+            if (S.ae > S.D * (1 + 1e-9)) { return { err: 'The radial engagement cannot be larger than the cutter diameter of ' + dl(S.D) + '.', badge: 'Check the engagement' }; }
+            var o = { D: S.D, z: S.z, ae: S.ae, ap: S.ap, kr: S.kr, pos: S.pos, fz: 1 }, r = { o: o }, q = M.mill(o); r.thin = 1 / q.kx;
+            r.fz = S.by === 'hx' ? S.hx / q.kx : S.fz; r.nc = M.rpm(S.vc, S.D); r.n = Math.min(r.nc, S.nx); r.ap = S.ap;
+            if (S.find === 'fz') { r.fz = S.Qt * 1000 / (S.ae * S.ap) / (r.n * S.z); }
+            if (S.find === 'vc') { r.nc = S.Qt * 1000 / (S.ae * S.ap) / (S.z * r.fz); if (r.nc > S.nx) { return { err: 'The target needs ' + rp(r.nc) + ', above the maximum of ' + rp(S.nx) + '. Raise the feed, the engagement or the number of teeth.', badge: 'Above the spindle limit' }; } r.n = r.nc; }
+            if (S.find === 'ap') { r.ap = S.Qt * 1000 / (S.ae * r.n * S.z * r.fz); }
+            /* a calculated value has to stay within the limits of its own box */
+            if (r.fz > 10 * (1 + 1e-9)) { return { err: (S.find === 'fz' ? 'The target' : 'Chip thinning') + ' gives a feed of ' + tooth(r.fz) + ', above the limit of ' + tooth(10) + '. ' + (S.find === 'fz' ? 'Lower the target or raise the engagement.' : 'Raise the radial engagement or lower the chip thickness.'), badge: 'Feed too high' }; }
+            if (r.ap > 1000 * (1 + 1e-9)) { return { err: 'The target needs an axial engagement of ' + dl(r.ap) + ', above the limit of ' + dl(1000) + '. The most at this feed is ' + U.most('mrr', S.ae * 1000 * r.n * S.z * r.fz / 1000, 4) + '.', badge: 'Engagement too large' }; }
+            o.fz = r.fz; o.ap = r.ap; r.m = M.mill(o); r.arc = Math.sqrt(Math.max(0, S.ae * (S.D - S.ae))); r.rad = S.pos === 'side' && S.ae < S.D / 2 ? S.D / (2 * r.arc) : 1; r.geo = S.pos !== 'side' || S.ae >= S.D / 2 || r.fz <= 0.5 * r.arc; r.thok = r.geo && (r.rad <= 3 || S.by !== 'hx' || S.find === 'fz'); r.apok = r.ap <= 4 * S.D * (1 + 1e-9); r.vc = M.vel(r.n, S.D); r.vf = r.n * S.z * r.fz; r.Q = S.ae * r.ap * r.vf / 1000; r.lim = r.nc > S.nx * (1 + 1e-9);
+            r.app = M.millRun(o); r.trav = S.L + r.app + 2 * S.cl; r.cut = S.np * r.trav / r.vf * 60; r.ret = S.np * r.trav / S.vr * 60; r.t = r.cut + r.ret;
+            var c = cons(S); r.kc = M.kc(c[0], c[1], r.m.hm); r.P = r.Q * r.kc / 60; r.M = r.P / (2 * PI * r.n / 60); r.use = M.chip(S.mat, S.D); r.sp = vrange(S, 'mill'); r.hok = r.m.hex >= r.use[0] * 0.98 && r.m.hex <= r.use[1] * 1.02; r.vok = vfits(r.vc, r.sp);
+            return r;
+        },
+        out: function (S, r, H) {
+            var ok = r.hok && r.vok && !r.lim && r.thok && r.apok, sfm = show('vc', r.vc, 4);
+            H.place(rp(r.n) + ', ' + show('mmin', r.vf, 4), mname(S) + ', cutter Ø' + dl(S.D) + ' with ' + S.z + (S.z > 1 ? ' teeth' : ' tooth'));
+            H.status(r.lim ? 'At the spindle limit' : !r.thok ? 'Feed not verified' : r.vok === null ? 'Cutting speed not verified' : !r.apok ? 'Check the cutting length' : ok ? 'Passes' : 'Outside the typical range', ok ? 'success' : 'warning', S.find !== 'no' ? 'For a removal rate of ' + show('mrr', S.Qt, 4) : '');
+            H.facts([['Spindle speed', rp(r.n), r.lim ? 'Calculated ' + rp(r.nc) : 'Cutting speed ' + sfm, r.lim ? false : undefined], ['Table feed', show('mmin', r.vf, 4), tooth(r.fz)], ['Maximum chip thickness', dl(r.m.hex), 'Typical ' + dn(r.use[0]) + ' to ' + dl(r.use[1]), r.hok], ['Material removal rate', show('mrr', r.Q, 4), 'Cutting power ' + show('watt', r.P, 3)], ['Machining time', tm(r.t), S.np > 1 ? S.np + ' passes' : 'One pass']]);
+            H.note((r.lim ? 'The cutting speed of ' + show('vc', S.vc, 4) + ' needs ' + rp(r.nc) + '. At the maximum spindle speed it is ' + sfm + '. ' : '') + (!r.hok ? r.m.hex < r.use[0] ? 'The chip is thin, so the edge can rub. Raise the feed per tooth. ' : 'The chip is thick for this cutter. Lower the feed per tooth. ' : '') + (!r.geo ? 'The feed is too large for this narrow cut, so the equation for chip thinning does not hold. Use the feed limits of the tool manufacturer. ' : !r.thok ? 'Chip thinning raises the feed to ' + sig(r.rad, 3) + ' times the chip thickness. Use it only when the tool manufacturer allows this feed. ' : '') + (!r.apok ? 'The axial engagement is ' + sig(r.ap / S.D, 3) + ' diameters. Check that the cutting length of the tool reaches it. ' : '') + (r.vok === null ? NOV : '') + (r.vok === false && !r.lim ? 'The cutting speed is ' + (r.vc > r.sp[1] ? 'above' : 'below') + ' the typical range for this tool material. ' : '') + (S.by === 'hx' && S.find !== 'fz' && r.thin > 1.02 ? 'Chip thinning allows ' + sig(r.thin, 3) + ' times the feed of a full cut. ' : ''));
+            H.checks([['Spindle speed', rp(r.nc), 'Up to ' + rp(S.nx), r.lim ? 0 : 1], ['Cutting speed', sfm, typ(r.sp), r.vok ? 1 : 0], ['Maximum chip thickness', dl(r.m.hex), 'Typical ' + dn(r.use[0]) + ' to ' + dl(r.use[1]), r.hok ? 1 : 0], ['Radial engagement ÷ diameter', sig(100 * S.ae / S.D, 3) + ' %', 'Up to 100 %', 1], ['Feed per tooth', tooth(r.fz), S.pos === 'side' && S.ae < S.D / 2 ? 'Up to ' + tooth(0.5 * r.arc) + ' for the chip thinning equation' : 'Up to ' + tooth(10), r.geo ? r.thok ? 1 : 0 : -1], ['Axial engagement ÷ diameter', sig(r.ap / S.D, 3), 'Up to 4, by the cutting length of the tool', r.apok ? 1 : 0]]);
+            H.table([['Cutting speed', sfm, 'At the spindle speed'], ['Feed per tooth', tooth(r.fz), S.find === 'fz' ? 'For the target removal rate' : ''], ['Feed per revolution', feed(r.fz * S.z), ''], ['Chip thinning factor', sig(r.thin, 4), 'Feed per tooth ÷ maximum chip thickness'], ['Mean chip thickness', dl(r.m.hm), ''], ['Engagement angle', sig(r.m.phi * 180 / PI, 4) + '°', sig(r.m.zc, 3) + ' teeth in the cut on average'], ['Axial engagement', dl(r.ap), S.find === 'ap' ? 'For the target removal rate' : ''], ['Travel for each pass', dl(r.trav), 'Approach ' + dl(r.app)], ['Cutting time', tm(r.cut), ''], ['Return time', tm(r.ret), 'At the rapid traverse'], ['Material removed', show('cm3', S.ae * r.ap * S.L * S.np / 1000, 4), ''], ['Specific cutting force', show('stress', r.kc, 4), 'At the mean chip thickness'], ['Torque at the spindle', show('moment', r.M, 3), 'Mean value, sharp tool']]);
+            var a = [0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 1], now = -1; H.grid(['Radial engagement', 'Width (' + C.unit('len') + ')', 'Thinning factor', 'Feed per tooth (' + C.unit('ftooth') + ')', 'Table feed (' + C.unit('mmin') + ')'], a.map(function (x, i) { var q = M.mill({ D: S.D, z: S.z, ae: x * S.D, ap: 1, fz: 1, kr: S.kr, pos: S.pos }), f = r.m.hex / q.kx; if (Math.abs(x - S.ae / S.D) < 0.002) { now = i; } return [sig(100 * x, 3) + ' %', dn(x * S.D), sig(1 / q.kx, 4), C.num(C.fromSI('ftooth', f), C.units === 'imp' ? 5 : 4), C.num(C.fromSI('mmin', f * S.z * r.n), C.units === 'imp' ? 2 : 0)]; }), now, 'clsTable');
+            H.bar(rp(r.n) + ' · ' + show('mmin', r.vf, 4), show('mrr', r.Q, 4) + ' · ' + tm(r.t));
+        },
+        figs: function (S, r, H, w) {
+            var full = room(H, w, ['figA', 'figB']), X = function (v) { return C.fromSI('len', v); }, a = [], b = [], i;
+            $('figA').innerHTML = D.mill({ W: full, D: S.D, z: S.z, ae: S.ae, ap: r.ap, pos: S.pos, t: { D: 'Ø' + dl(S.D), ae: 'ae ' + dl(S.ae), ap: 'ap ' + dl(r.ap), n: rp(r.n), vf: show('mmin', r.vf, 4) } }) + U.legend([['ax-driven', 'Cutter', 1], ['wd-sw-part', 'Work', 1], ['wd-ln-load', 'Table feed']]);
+            for (i = 1; i <= 100; i++) { var q = M.mill({ D: S.D, z: S.z, ae: i / 100 * S.D, ap: 1, fz: r.fz, kr: S.kr, pos: S.pos }); a.push([X(i / 100 * S.D), X(q.hex)]); b.push([X(i / 100 * S.D), X(q.hm)]); }
+            $('figB').innerHTML = U.chart({ W: full, H: 240, series: [{ pts: b, cls: 'tp-s2' }, { pts: a, cls: 'tp-s1' }], name: 'Chip thickness at this feed per tooth', unit: C.unit('len'), xName: 'Radial engagement (' + C.unit('len') + ')', xmin: 0, xmax: X(S.D), dots: [[X(S.ae), X(r.m.hex), dl(r.m.hex), 'pl-dot']] }) + U.legend([['tp-k1', 'Maximum'], ['tp-k2', 'Mean']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

@@ -139,15 +139,16 @@
     }
 
     /* ── The cycle with a gas cooler, above the critical pressure ── o: id, Te, Tg (gas cooler outlet, °C), pg (Pa, null for the best COP), sh, eta, em, by, Q */
+    var PTOP = 25e6;
     function gas(o) {
         var F = fluid(o.id), K = 273.15, r = { F: F, gas: true }, Te = o.Te + K, Tg = o.Tg + K, i, n = 0;
         if (Te < F.T0) { return { err: 'cold', T: F.T0 - K }; } if (Te > F.T1) { return { err: 'hot', T: F.T1 - K, crit: F.Tc - K }; } if (Tg <= Te) { return { err: 'order' }; } if (o.pg !== null && o.pg <= F.pc) { return { err: 'low', p: F.pc }; }
         r.pe = Math.exp(at(F, 2, Te)); r.E = satP(F, r.pe); r.s1 = o.sh > 1e-9 ? pT(F, r.pe, r.E.g.T + o.sh, false, 1000 / (r.E.g.v * F.M)) : r.E.g; r.s1.p = r.pe;
         function cop(p) { n++; return (r.s1.h - pT(F, p, Tg, true).h) * o.eta / (pk1(F, p, 's', r.s1.s).h - r.s1.h); }
         /* the pressure of the best COP, by golden section between the critical pressure and 250 bar */
-        var a = F.pc * 1.001, b = 25e6, g = (Math.sqrt(5) - 1) / 2, c = b - g * (b - a), d = a + g * (b - a), fc = cop(c), fd = cop(d);
+        var a = F.pc * 1.001, b = PTOP, g = (Math.sqrt(5) - 1) / 2, c = b - g * (b - a), d = a + g * (b - a), fc = cop(c), fd = cop(d);
         for (i = 0; i < 40 && b - a > 200; i++) { if (fc > fd) { b = d; d = c; fd = fc; c = b - g * (b - a); fc = cop(c); } else { a = c; c = d; fc = fd; d = a + g * (b - a); fd = cop(d); } }
-        r.popt = (a + b) / 2; r.copt = cop(r.popt); r.edge = r.popt < F.pc * 1.003;
+        r.popt = (a + b) / 2; r.cap = r.popt > PTOP * (1 - 1e-4); if (r.cap) { r.popt = PTOP; } r.copt = cop(r.popt);          /* cap: the COP still rises where the search ends, so this is no optimum */ r.edge = r.popt < F.pc * 1.003;
         r.pc = o.pg === null ? r.popt : o.pg; r.s2s = pk1(F, r.pc, 's', r.s1.s); r.h2 = r.s1.h + (r.s2s.h - r.s1.h) / o.eta; r.s2 = pk1(F, r.pc, 'h', r.h2); if (!good(F, r.s2s, 's', r.s1.s) || !good(F, r.s2, 'h', r.h2)) { return { err: 'over', T: TMAX[F.id] - K }; } r.s3 = pT(F, r.pc, Tg, true); r.T3 = Tg;
         var h4 = r.s3.h, x = r.E.f, y = r.E.g; r.x4 = (h4 - x.h) / (y.h - x.h); if (h4 >= r.s1.h) { return { err: 'none' }; }
         r.dry4 = r.x4 > 1; if (r.dry4) { r.s4 = pk(F, r.pe, 'h', h4); if (!good(F, r.s4, 'h', h4)) { return { err: 'none' }; } } else if (r.x4 >= 0) { r.s4 = { p: r.pe, T: x.T, h: h4, s: x.s + r.x4 * (y.s - x.s), v: x.v + r.x4 * (y.v - x.v) }; } else { var lo = F.T0, hi = x.T, m, q; for (i = 0; i < 50; i++) { m = (lo + hi) / 2; q = pT(F, r.pe, m, true); if (q.h > h4) { hi = m; } else { lo = m; } } r.s4 = q; }

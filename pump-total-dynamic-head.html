@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Total Dynamic Head Calculator: Pump TDH and Losses</title>
+    <meta name="description" content="Calculate pump total dynamic head (TDH) and differential pressure from levels, vessel pressures, pipes, fittings, valves and equipment losses.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/pump-total-dynamic-head.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Total Dynamic Head Calculator: Pump TDH and Losses">
+    <meta property="og:description" content="Calculate pump total dynamic head (TDH) and differential pressure from levels, vessel pressures, pipes, fittings, valves and equipment losses.">
+    <meta property="og:url" content="https://www.calculatetwice.com/pump-total-dynamic-head.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Total Dynamic Head Calculator: Pump TDH and Losses">
+    <meta name="twitter:description" content="Calculate pump total dynamic head (TDH) and differential pressure from levels, vessel pressures, pipes, fittings, valves and equipment losses.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/pump-total-dynamic-head.html#app", "name": "Total Dynamic Head Calculator", "alternateName": "Pump Total Dynamic Head", "url": "https://www.calculatetwice.com/pump-total-dynamic-head.html", "description": "Calculate pump total dynamic head (TDH) and differential pressure from levels, vessel pressures, pipes, fittings, valves and equipment losses.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Pumps", "keywords": ["TDH calculator", "pump head calculation", "static head", "friction head", "pipe friction loss", "differential pressure", "suction and discharge head"], "about": [{"@type": "Thing", "name": "Pump Total Dynamic Head"}, {"@type": "Thing", "name": "Pumps"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Total head of a pump system: F. M. White, Fluid Mechanics. ISO 17769-1 for the terms."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/pump-total-dynamic-head.html#webpage", "url": "https://www.calculatetwice.com/pump-total-dynamic-head.html", "name": "Total Dynamic Head Calculator: Pump TDH and Losses", "description": "Calculate pump total dynamic head (TDH) and differential pressure from levels, vessel pressures, pipes, fittings, valves and equipment losses.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/pump-total-dynamic-head.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/pump-total-dynamic-head.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/pump-total-dynamic-head.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Fluids and Heat", "item": "https://www.calculatetwice.com/#sec-fluids-and-heat"}, {"@type": "ListItem", "position": 3, "name": "Pumps", "item": "https://www.calculatetwice.com/#grp-pumps"}, {"@type": "ListItem", "position": 4, "name": "Pump Total Dynamic Head", "item": "https://www.calculatetwice.com/pump-total-dynamic-head.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#pump-total-dynamic-head">Pump Total Dynamic Head</a>
+        <a href="#duty">Liquid and Flow</a>
+        <a href="#vessels">Vessels and Levels</a>
+        <a href="#pipes">Pipes</a>
+        <a href="#fittings">Fittings, Valves and Equipment</a>
+        <a href="#results">Results</a>
+        <a href="#parts">Contributions</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="pump-total-dynamic-head">
+        <h1 class="mb-3">Pump Total Dynamic Head</h1>
+        <p>Calculate the total dynamic head and differential pressure a pump needs to move a liquid between two vessels. The elevation, the vessel pressures and each loss of the suction and discharge pipes are listed separately.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Pump Total Dynamic Head</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#duty" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="duty">
+        <h2 class="border-top pt-4 mt-5">Liquid and Flow</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_fl">
+            <label for="in_fl">Liquid</label>
+            <select class="form-select" id="in_fl" data-k="fl" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_T">
+            <label for="in_T">Temperature<span class="calc-hint">Sets the density, viscosity and vapour pressure</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-30" data-max="150" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_rho">
+            <label for="in_rho">Density, and kinematic viscosity</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_rho" data-k="rho" data-kind="dens" data-min="1" data-max="30000" step="any" inputmode="decimal" aria-label="Density"><span class="input-group-text" data-unit="dens"></span></div><div class="input-group"><input type="number" class="form-control" id="in_nu" data-k="nu" data-kind="nu" data-min="1e-9" data-max="1" step="any" inputmode="decimal" aria-label="Kinematic viscosity"><span class="input-group-text" data-unit="nu"></span></div></div>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">The liquid</span>
+            <span class="small" id="liqOut"></span>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Flow, Q</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="m3h" data-min="1e-6" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="m3h"></span></div>
+        </div>
+    </section>
+
+    <section id="vessels">
+        <h2 class="border-top pt-4 mt-5">Vessels and Levels</h2>
+        <div class="calc-row" id="r_z1">
+            <label for="in_z1">Suction liquid level, and discharge level, above the pump<span class="calc-hint">From the pump centre line. Negative below it. For an outlet above the liquid, use the height of the outlet</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_z1" data-k="z1" data-kind="m" data-min="-1000" data-max="10000" step="any" inputmode="decimal" aria-label="Level of the suction liquid"><span class="input-group-text" data-unit="m"></span></div><div class="input-group"><input type="number" class="form-control" id="in_z2" data-k="z2" data-kind="m" data-min="-10000" data-max="10000" step="any" inputmode="decimal" aria-label="Level of the discharge liquid or outlet"><span class="input-group-text" data-unit="m"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_p1">
+            <label for="in_p1">Pressure on the suction liquid, and at the discharge, gauge<span class="calc-hint">0 for an open vessel</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_p1" data-k="p1" data-kind="pa" data-min="-101000" data-max="1e9" step="any" inputmode="decimal" aria-label="Pressure on the suction liquid"><span class="input-group-text" data-unit="pa"></span></div><div class="input-group"><input type="number" class="form-control" id="in_p2" data-k="p2" data-kind="pa" data-min="-101000" data-max="1e9" step="any" inputmode="decimal" aria-label="Pressure on the discharge liquid"><span class="input-group-text" data-unit="pa"></span></div></div>
+        </div>
+    </section>
+
+    <section id="pipes">
+        <h2 class="border-top pt-4 mt-5">Pipes</h2>
+        <div class="calc-row" id="r_d1">
+            <label for="in_d1">Bore of the suction and discharge pipes</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_d1" data-k="d1" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal" aria-label="Bore of the suction pipe"><span class="input-group-text" data-unit="mmd"></span></div><div class="input-group"><input type="number" class="form-control" id="in_d2" data-k="d2" data-kind="mmd" data-min="0.001" data-max="5" step="any" inputmode="decimal" aria-label="Bore of the discharge pipe"><span class="input-group-text" data-unit="mmd"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_L1">
+            <label for="in_L1">Length of the suction and discharge pipes</label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_L1" data-k="L1" data-kind="m" data-min="0" data-max="1e6" step="any" inputmode="decimal" aria-label="Length of the suction pipe"><span class="input-group-text" data-unit="m"></span></div><div class="input-group"><input type="number" class="form-control" id="in_L2" data-k="L2" data-kind="m" data-min="0" data-max="1e6" step="any" inputmode="decimal" aria-label="Length of the discharge pipe"><span class="input-group-text" data-unit="m"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Pipe surface</label>
+            <select class="form-select" id="in_mat" data-k="mat" data-num></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_kk">
+            <label for="in_kk">Mean roughness, k</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_kk" data-k="kk" data-kind="mmd" data-min="0" data-max="0.05" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mmd"></span></div>
+        </div>
+        <div class="calc-row" id="r_Kin">
+            <label for="in_Kin">Loss coefficient of the suction inlet<span class="calc-hint">0.5 for a square edge, 0.78 for a pipe that projects into the vessel, 0.04 for a well rounded inlet</span></label>
+            <input type="number" class="form-control" id="in_Kin" data-k="Kin" data-min="0" data-max="100" data-d="2" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="fittings">
+        <h2 class="border-top pt-4 mt-5">Fittings, Valves and Equipment</h2>
+        <div id="fitRows" class="hy-list"></div>
+        <div class="calc-row" id="r_K1">
+            <label for="in_K1">Other loss coefficients, ΣK, suction and discharge<span class="calc-hint">Reducers, control valves and other fittings, based on the velocity in the pipe</span></label>
+            <div class="cm-grid"><input type="number" class="form-control" id="in_K1" data-k="K1" data-min="0" data-max="1e5" data-d="2" step="any" inputmode="decimal" aria-label="Other loss coefficients, suction"><input type="number" class="form-control" id="in_K2" data-k="K2" data-min="0" data-max="1e5" data-d="2" step="any" inputmode="decimal" aria-label="Other loss coefficients, discharge"></div>
+        </div>
+        <div class="calc-row" id="r_f1">
+            <label for="in_f1">Pressure loss of filters and strainers, suction and discharge<span class="calc-hint">At the design flow, with the filter in its dirty condition</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_f1" data-k="f1" data-kind="pa" data-min="0" data-max="1e9" step="any" inputmode="decimal" aria-label="Pressure loss of the suction filter"><span class="input-group-text" data-unit="pa"></span></div><div class="input-group"><input type="number" class="form-control" id="in_f2" data-k="f2" data-kind="pa" data-min="0" data-max="1e9" step="any" inputmode="decimal" aria-label="Pressure loss of the discharge filter"><span class="input-group-text" data-unit="pa"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_e1">
+            <label for="in_e1">Pressure loss of equipment, suction and discharge<span class="calc-hint">Heat exchangers, flow meters and control valves, at the design flow</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_e1" data-k="e1" data-kind="pa" data-min="0" data-max="1e9" step="any" inputmode="decimal" aria-label="Pressure loss of the suction equipment"><span class="input-group-text" data-unit="pa"></span></div><div class="input-group"><input type="number" class="form-control" id="in_e2" data-k="e2" data-kind="pa" data-min="0" data-max="1e9" step="any" inputmode="decimal" aria-label="Pressure loss of the discharge equipment"><span class="input-group-text" data-unit="pa"></span></div></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="parts">
+        <h2 class="border-top pt-4 mt-5">Contributions</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="partTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The total dynamic head is the energy the pump adds to each unit weight of liquid. It is the difference in level, the difference in vessel pressure, the losses in both pipes and the velocity head lost at the outlet.</li>
+            <li>A fitting is calculated from its equivalent length in bores and the friction factor of commercial steel pipe in fully rough flow, so its loss does not depend on the roughness entered for the pipe. The values are for fittings of the same bore as the pipe and for valves fully open.</li>
+            <li>The pressure loss of filters and equipment is entered at the design flow. The system curve takes it as proportional to the square of the flow.</li>
+            <li>The pressures at the pump are gauge values at the level of its centre line. The pump raises the pressure by less than the total head when its outlet is smaller than its inlet, because part of the head is velocity.</li>
+            <li>Losses increase as pipes age and filters load. Calculate with the worst condition, and select a pump with its best efficiency close to the design flow.</li>
+            <li>At a Reynolds number of 2,000 to 4,000 the flow changes between laminar and turbulent, and the friction factor is uncertain. A cubic curve joins the two formulas there.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Total head of a pump system: F. M. White, Fluid Mechanics. ISO 17769-1 for the terms.</li>
+            <li>Friction factor of Colebrook and White. Transition from laminar flow: E. J. Dunlop, as used in EPANET 2.2.</li>
+            <li>Equivalent lengths of fittings, inlet and outlet loss coefficients: Crane Technical Paper 410.</li>
+            <li>The roughness of the pipes is a typical value.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first. All levels are measured from the centre line of the pump.</p>
+<h3 class="h6 mt-4">Head</h3>
+<dl class="eq-list">
+<dt>Total dynamic head</dt><dd><span class="eq"><var>H</var> = <var>z</var><sub>2</sub> − <var>z</var><sub>1</sub> + <span class="eq-fr"><span><var>p</var><sub>2</sub> − <var>p</var><sub>1</sub></span><span><var>ρ</var> <var>g</var></span></span> + <var>H</var><sub>s</sub> + <var>H</var><sub>d</sub> + <span class="eq-fr"><span><var>v</var><sub>d</sub><sup>2</sup></span><span>2 <var>g</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Total dynamic head</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub>, <var>z</var><sub>2</sub></span></th><td>Level of the suction liquid, and of the discharge liquid or outlet</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub>, <var>p</var><sub>2</sub></span></th><td>Gauge pressure on the suction liquid, and at the discharge</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>s</sub>, <var>H</var><sub>d</sub></span></th><td>Losses of the suction and discharge pipes</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>d</sub></span></th><td>Velocity in the discharge pipe</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Differential pressure, and hydraulic power</dt><dd><span class="eq"><span class="eq-one">Δ<var>p</var> = <var>ρ</var> <var>g</var> <var>H</var></span><span class="eq-one"><var>P</var><sub>h</sub> = Δ<var>p</var> <var>Q</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Total head as a pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Power given to the liquid</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Total dynamic head</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Pressure at the pump inlet and outlet</dt><dd><span class="eq"><span class="eq-one"><var>p</var><sub>s</sub> = <var>p</var><sub>1</sub> + <var>ρ</var> <var>g</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>z</var><sub>1</sub> − <var>H</var><sub>s</sub> − <span class="eq-fr"><span><var>v</var><sub>s</sub><sup>2</sup></span><span>2 <var>g</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-one"><var>p</var><sub>o</sub> = <var>p</var><sub>s</sub> + <var>ρ</var> <var>g</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>H</var> + <span class="eq-fr"><span><var>v</var><sub>s</sub><sup>2</sup> − <var>v</var><sub>d</sub><sup>2</sup></span><span>2 <var>g</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>s</sub>, <var>p</var><sub>o</sub></span></th><td>Gauge pressure at the pump inlet and outlet</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>s</sub>, <var>v</var><sub>d</sub></span></th><td>Velocity in the suction and discharge pipes</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>1</sub></span></th><td>Gauge pressure on the suction liquid</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>z</var><sub>1</sub></span></th><td>Level of the suction liquid</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>s</sub></span></th><td>Losses of the suction pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Total dynamic head</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Losses in Each Pipe</h3>
+<dl class="eq-list">
+<dt>Velocity, and Reynolds number</dt><dd><span class="eq"><span class="eq-one"><var>v</var> = <span class="eq-fr"><span>4 <var>Q</var></span><span>π <var>d</var><sup>2</sup></span></span></span><span class="eq-one"><var>Re</var> = <span class="eq-fr"><span><var>v</var> <var>d</var></span><span><var>ν</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Flow</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Kinematic viscosity</td><td>m²/s</td></tr></tbody></table></dd>
+<dt>Friction factor (Colebrook and White)</dt><dd><span class="eq"><span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> = −2 <span class="eq-fn">log</span><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>2.51</span><span><var>Re</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>λ</var></span></span></span></span> + <span class="eq-fr"><span><var>k</var></span><span>3.7 <var>d</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">Above a Reynolds number of 2300. Below it 64 over the Reynolds number</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Re</var></span></th><td>Reynolds number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Mean roughness</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Loss coefficient of a fitting</dt><dd><span class="eq"><span class="eq-one"><var>K</var> = <var>n</var> <var>e</var> <var>f</var><sub>T</sub></span><span class="eq-one"><var>f</var><sub>T</sub> = <span class="eq-fr"><span>0.25</span><span><span class="eq-fn">log</span><sup>2</sup><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3.7 <var>d</var></span><span><var>ε</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span></span><span class="eq-note">In bores: 30 for a 90° elbow, 14 for a long radius bend, 16 for a 45° elbow, 20 and 60 for a tee, 8 for a gate valve, 3 for a ball valve, 45 for a butterfly valve up to DN 200, 35 up to DN 350 and 25 above, 340 for a globe valve, 100 for a swing check valve and 75 for a foot valve</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Loss coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of these fittings</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Equivalent length in bores</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>T</sub></span></th><td>Friction factor of commercial steel pipe in fully rough flow</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var></span></th><td>Roughness of commercial steel pipe, 0.0000457</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr></tbody></table></dd>
+<dt>Loss of a pipe</dt><dd><span class="eq"><var>H</var><sub>s</sub>, <var>H</var><sub>d</sub> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>λ</var> <span class="eq-fr"><span><var>L</var></span><span><var>d</var></span></span> + Σ<var>K</var><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> <span class="eq-fr"><span><var>v</var><sup>2</sup></span><span>2 <var>g</var></span></span> + <span class="eq-fr"><span>Δ<var>p</var><sub>e</sub></span><span><var>ρ</var> <var>g</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var><sub>s</sub>, <var>H</var><sub>d</sub></span></th><td>Loss of the suction or discharge pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Friction factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Bore of the pipe</td><td>m</td></tr><tr><th scope="row"><span class="eq">Σ<var>K</var></span></th><td>Sum of the loss coefficients, with the inlet</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity</td><td>m/s</td></tr><tr><th scope="row"><span class="eq">Δ<var>p</var><sub>e</sub></span></th><td>Pressure loss of filters and equipment</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the liquid</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Acceleration of gravity, 9.80665</td><td>m/s²</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pump-npsh-and-suction-lift.html">Pump NPSH and Suction Lift</a><span class="text-body-secondary">Suction head available, suction lift and liquid level.</span></li>
+            <li><a href="pump-operating-point.html">Pump Operating Point</a><span class="text-body-secondary">Where a pump curve meets the system curve.</span></li>
+            <li><a href="pump-affinity-laws.html">Pump Affinity Laws</a><span class="text-body-secondary">Change of speed and impeller diameter.</span></li>
+            <li><a href="pumps-in-parallel-and-series.html">Pumps in Parallel and Series</a><span class="text-body-secondary">Combined curves and the share of each pump.</span></li>
+            <li><a href="pump-power.html">Pump Power</a><span class="text-body-secondary">Motor power from the flow, head and efficiency.</span></li>
+            <li><a href="pipe-pressure-drop.html">Pipe Pressure Drop</a><span class="text-body-secondary">The head lost along a line of pipes.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#pump-total-dynamic-head" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="fluid-engine.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="pump.js?v=323e5bc8a6"></script>
+<script src="pump-draw.js?v=323e5bc8a6"></script>
+<script src="pump-ui.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Pump Total Dynamic Head. The calculation is in pump.js, the friction factor in fluid-engine.js, the drawings in pump-draw.js, the page handling in fluid-power-ui.js and pump-ui.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, P = window.PUMP, D = window.PUMPDRAW, UI = window.PUMPUI, F = window.FLUID, C = window.CORE;
+    if (!U || !P || !D || !UI || !F) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, G = P.G;
+    var one = function (n, i) { return n + ' × ' + P.FIT[i][0].toLowerCase(); };
+    U.page({
+        key: 'ct.pumptdh.v1', anchor: 'pump-total-dynamic-head', name: 'Pump total dynamic head',
+        def: { u: 'si', fl: 0, T: 20, rho: 998, nu: 1e-6, Q: 120, z1: 2, z2: 18, p1: 0, p2: 150e3, d1: 0.1541, d2: 0.1282, L1: 8, L2: 85, mat: 2, kk: 0.0001, Kin: 0.5, K1: 0, K2: 0, f1: 5e3, f2: 0, e1: 0, e2: 30e3,
+            fit: [[1, 5], [0, 0], [0, 0], [0, 1], [0, 0], [1, 1], [0, 0], [0, 0], [0, 0], [0, 1], [0, 0]] },
+        init: UI.init, rows: UI.rows,
+        lists: [{ key: 'fit', box: 'fitRows', max: 11, cls: 'cm-grid', label: function (i) { return P.FIT[i][0]; }, cols: [{ name: 'Suction', min: 0, max: 1000, d: 0 }, { name: 'Discharge', min: 0, max: 1000, d: 0 }] }],
+        calc: function (S) {
+            var L = UI.liquid(S), k = UI.rough(S), n = function (j) { return P.FIT.map(function (q, i) { return S.fit[i] ? S.fit[i][j] : 0; }); }, r;
+            if (F.rough(k, S.d1, 'D') === 'bad' || F.rough(k, S.d2, 'D') === 'bad') { return { err: F.ROUGHERR, badge: 'Roughness too high' }; }
+            /* the liquid has to stay liquid in both vessels: their absolute pressure above the vapour pressure, or above zero where that is not known */
+            var pv = isFinite(L.pv) ? L.pv : 0, low = [['suction', S.p1], ['discharge', S.p2]].filter(function (q) { return q[1] + 101325 <= pv; });
+            if (low.length) { return { err: 'The pressure in the ' + low.map(function (q) { return q[0]; }).join(' and in the ') + ' vessel, ' + low.map(function (q) { return show('pa', q[1] + 101325, 4); }).join(' and ') + ' absolute, does not exceed ' + (pv ? 'the vapour pressure of ' + show('pa', pv, 4) + '. The liquid boils there' : 'zero') + '. At sea level the gauge pressure must be above ' + show('pa', pv - 101325, 4) + '.', badge: pv ? 'Liquid boils in a vessel' : 'Pressure not possible' }; }
+            var o = { Q: S.Q / 3600, z1: S.z1, z2: S.z2, p1: S.p1, p2: S.p2, s: { d: S.d1, L: S.L1, k: k, n: n(0), K: S.Kin + S.K1, dp: S.f1 + S.e1 }, d: { d: S.d2, L: S.L2, k: k, n: n(1), K: S.K2, dp: S.f2 + S.e2 } };
+            r = P.tdh(o, L); r.L = L; r.k = k; r.w = L.rho * G; r.o = o; r.abs = r.ps + 101325;
+            r.dry = r.abs <= (isFinite(L.pv) ? L.pv : 0);
+            return r;
+        },
+        out: function (S, r, H) {
+            var need = r.H > 0, st = r.hz + r.hp, wide = r.s.rough === 'wide' || r.d.rough === 'wide', mid = r.s.mid || r.d.mid;
+            H.place('H ' + show('m', r.H, 4), UI.flow(S.Q / 3600) + ' of ' + window.FUI.liquidName(S));
+            H.status(r.dry ? 'Vapour at the pump inlet' : !need ? 'No pump needed' : wide ? 'Outside the friction range' : mid ? 'Friction factor uncertain' : 'Pump duty', r.dry ? 'danger' : !need || wide || mid ? 'warning' : 'primary');
+            H.facts([['Total dynamic head, H', show('m', r.H, 4), 'At ' + UI.flow(S.Q / 3600)], ['Differential pressure, Δp', show('pa', r.dp, 4), 'Total head as a pressure'], ['Static head', show('m', st, 4), 'Level ' + show('m', r.hz, 3) + ', pressure ' + show('m', r.hp, 3)], ['Losses', show('m', r.hl + r.hv, 4), sig((r.hl + r.hv) / Math.max(1e-9, Math.abs(r.H)) * 100, 3) + ' % of the total head'],
+                ['Velocity, suction', show('vel', r.s.v, 3), 'Discharge ' + show('vel', r.d.v, 3)], ['Hydraulic power', show('watt', Math.max(0, r.P), 3), 'Before the pump efficiency']]);
+            H.note((r.dry ? 'The pressure at the pump inlet falls to the vapour pressure of the liquid, so the pump cannot deliver this flow. Raise the suction level, shorten or enlarge the suction pipe, or reduce its losses. ' : !need ? 'The liquid flows without a pump. The level and pressure of the suction vessel exceed the losses at this flow. ' : 'The pump adds ' + show('m', r.H, 4) + ' of head at ' + UI.flow(S.Q / 3600) + ', a differential pressure of ' + show('pa', r.dp, 4) + '. ')
+                + (r.L.own || S.fl > 1 ? 'The inlet pressure is not compared with a vapour pressure for this liquid. ' : '') + (mid ? 'The flow lies between laminar and turbulent in one pipe, so its friction factor is uncertain. ' : '') + (wide ? 'The relative roughness is above 0.05, outside the validated range of the friction formula. ' : '') + 'Compare the suction with the NPSH the pump requires on the Pump NPSH and Suction Lift page.');
+            H.table([['Pressure at the pump inlet', show('pa', r.ps, 4), 'Gauge, ' + show('pa', r.abs, 4) + ' absolute at sea level'], ['Pressure at the pump outlet', show('pa', r.pd, 4), 'Gauge'],
+                ['Reynolds number, suction and discharge', sig(r.s.Re, 3) + ', ' + sig(r.d.Re, 3), ''], ['Friction factor λ, suction and discharge', sig(r.s.lam, 3) + ', ' + sig(r.d.lam, 3), 'Relative roughness ' + sig(r.k / S.d1, 2) + ' and ' + sig(r.k / S.d2, 2)],
+                ['Losses of the suction pipe', show('m', r.s.h, 4), show('pa', r.s.h * r.w, 4)], ['Losses of the discharge pipe', show('m', r.d.h, 4), show('pa', r.d.h * r.w, 4)], ['System loss coefficient', sig(r.hl + r.hv > 0 ? C.fromSI('m', r.hl + r.hv) / Math.pow(C.fromSI('m3h', S.Q), 2) : 0, 4), 'Losses over the flow squared, in ' + C.unit('m') + '/(' + C.unit('m3h') + ')²']]);
+            var rows = [['Difference in level', r.hz], ['Difference in vessel pressure', r.hp]];
+            function side(nm, p, K0, K1, f, e) { rows.push([nm + ', pipe friction', p.hf]); if (K0) { rows.push([nm + ', inlet', K0 * p.hv]); } p.fit.forEach(function (q) { rows.push([nm + ', ' + one(q[1], q[0]), q[2]]); }); if (K1) { rows.push([nm + ', other loss coefficients', K1 * p.hv]); } if (f) { rows.push([nm + ', filters', f / r.w]); } if (e) { rows.push([nm + ', equipment', e / r.w]); } }
+            side('Suction', r.s, S.Kin, S.K1, S.f1, S.e1); side('Discharge', r.d, 0, S.K2, S.f2, S.e2); rows.push(['Velocity head at the outlet', r.hv]); rows.push(['Total dynamic head', r.H]);
+            H.grid(['Contribution', 'Head', 'Pressure', 'Share of the total'], rows.map(function (q) { return [q[0], show('m', q[1], 3), show('pa', q[1] * r.w, 3), r.H > 0 ? sig(q[1] / r.H * 100, Math.abs(q[1] / r.H) < 0.1 ? 2 : 3) + ' %' : '–']; }), rows.length - 1);
+            H.bar('Total dynamic head', show('m', r.H, 4) + ' · Δp ' + show('pa', r.dp, 4)); window.FUI.icy(r.L);
+        },
+        figs: function (S, r, H, w) {
+            var full = H.two() ? 2 * w + 24 : w, sh = function (v) { return show('m', v, 3); };
+            $('figA').innerHTML = D.plant({ W: Math.min(full, 760), z1: S.z1, z2: S.z2, c1: S.p1 !== 0, c2: S.p2 !== 0, label: 'Pump between the suction and discharge vessels', t: { z1: 'z1 ' + sh(S.z1), z2: 'z2 ' + sh(S.z2), p1: S.p1 ? 'p1 ' + show('pa', S.p1, 3) : '', p2: S.p2 ? 'p2 ' + show('pa', S.p2, 3) : '', Q: 'Q ' + UI.flow(S.Q / 3600), H: (full < 420 ? 'H ' : 'Total head H ') + show('m', r.H, 4) } });
+            $('figB').innerHTML = D.bars({ W: Math.min(w, 520), name: 'Contributions to the total head (' + C.unit('m') + ')', rows: [['Level', r.hz], ['Vessel pressure', r.hp], ['Suction pipe', r.s.hf], ['Suction fittings', r.s.hK + r.s.hfit], ['Suction equipment', r.s.he], ['Discharge pipe', r.d.hf], ['Discharge fittings', r.d.hK + r.d.hfit], ['Discharge equipment', r.d.he], ['Outlet velocity', r.hv]].map(function (q) { return [q[0], q[1], sig(C.fromSI('m', q[1]), 3)]; }) });
+            var Q = S.Q / 3600, eq = r.o.s.dp + r.o.d.dp, H0 = function (q) { if (!(q > 0)) { return r.hz + r.hp; } var o = Object.assign({}, r.o, { Q: q, s: Object.assign({}, r.o.s, { dp: r.o.s.dp * q * q / (Q * Q) }), d: Object.assign({}, r.o.d, { dp: r.o.d.dp * q * q / (Q * Q) }) }); return P.tdh(o, r.L).H; };
+            $('figC').innerHTML = U.chart({ W: Math.min(w, 520), H: 262, series: [{ pts: UI.line(H0, 0, Q * 1.4, 'm', 50), cls: 'tp-s1' }], name: 'System curve, total head', unit: C.unit('m'), xName: 'Flow (' + C.unit('m3h') + ')', xmin: 0, xmax: UI.xq(Q * 1.4), dots: [[UI.xq(Q), C.fromSI('m', r.H), 'Design point ' + show('m', r.H, 4), 'pl-dot rb-dot-ok']] });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

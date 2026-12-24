@@ -44,14 +44,14 @@
         }
         /* the usual width, made wider in steps of 0.1 mm where the ring would fill over 85 % of it */
         if (o.b === null) { var b0 = r.bA; while (r.b < 1.6 * b0 && state(20, 0).f.hi > 85 && (o.ext || r.D - 2 * r.b > 0.4)) { r.b = Math.round(r.b * 10 + 1) / 10; } r.wider = r.b > b0; r.bA = r.b; r.d0 = o.ext ? r.D + 2 * r.b : r.D - 2 * r.b; }
-        r.fit = state(20, 0); r.cold = state(o.T0, Math.min(0, o.sw)); r.hot = state(o.T1, o.sw);
+        r.fit = state(20, 0); r.cold = state(o.T0, Math.min(0, o.sw)); r.hot = state(o.T1, o.sw); r.dry = state(o.T1, Math.min(0, o.sw));          /* hot before the fluid swells the ring */
         r.I = (r.od / r.D - 1) * 100;                                                /* outside of the ring over the groove, for pressure from inside */
         r.v = o.ext ? r.fit.S.n : r.I; r.gA = R.gapMax(o.sh, o.p, d2, o.mat);
         /* ── Checks ── [key, 1 pass, 0 note, −1 fail] */
         var c = r.fit.C, eps = 0.05, m = R.RUBBER[o.mat], g = r.range;
         r.ck = { lo: c.lo >= g[0] - eps ? 1 : c.lo >= g[0] - 3 ? 0 : -1, hi: c.hi <= g[1] + eps ? 1 : c.hi <= g[1] + 3 ? 0 : -1, hh: r.hot.C.hi <= g[1] + eps ? 1 : 0,
             v: r.v < -1 || r.v > 5 ? -1 : r.v < -0.1 || r.v > 3 + eps ? 0 : 1, f: r.fit.f.hi <= 85 + 1e-9 ? 1 : -1, fh: r.hot.f.hi <= 95 + 1e-9 ? 1 : -1,
-            cold: r.cold.q <= 0 ? -1 : r.cold.q < 0.18 ? 0 : 1, g: o.gap <= r.gA + 1e-6 ? 1 : -1, T: m && (o.T0 < m[2] || o.T1 > m[3]) ? 0 : 1 };
+            cold: r.cold.q <= 0 ? -1 : r.cold.q < 0.18 ? 0 : 1, dry: r.dry.q <= 0 ? -1 : r.dry.q < 0.18 ? 0 : 1, g: o.gap <= r.gA + 1e-6 ? 1 : -1, T: m && (o.T0 < m[2] || o.T1 > m[3]) ? 0 : 1 };
         r.level = Math.min.apply(null, Object.keys(r.ck).map(function (k) { return r.ck[k]; }));
         return r;
     }

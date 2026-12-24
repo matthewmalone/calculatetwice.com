@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pressure Vessel Head Thickness Calculator: ASME VIII</title>
+    <meta name="description" content="Calculate the thickness and MAWP of 2:1 ellipsoidal, torispherical, hemispherical, conical and flat heads to ASME VIII UG-32 and UG-34.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/pressure-vessel-head-thickness.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Pressure Vessel Head Thickness Calculator: ASME VIII">
+    <meta property="og:description" content="Calculate the thickness and MAWP of 2:1 ellipsoidal, torispherical, hemispherical, conical and flat heads to ASME VIII UG-32 and UG-34.">
+    <meta property="og:url" content="https://www.calculatetwice.com/pressure-vessel-head-thickness.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Pressure Vessel Head Thickness Calculator: ASME VIII">
+    <meta name="twitter:description" content="Calculate the thickness and MAWP of 2:1 ellipsoidal, torispherical, hemispherical, conical and flat heads to ASME VIII UG-32 and UG-34.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html#app", "name": "Pressure Vessel Head Thickness Calculator", "alternateName": "Pressure Vessel Head Thickness", "url": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html", "description": "Calculate the thickness and MAWP of 2:1 ellipsoidal, torispherical, hemispherical, conical and flat heads to ASME VIII UG-32 and UG-34.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Vessel Design", "keywords": ["dished end thickness", "ellipsoidal head", "torispherical head", "hemispherical head", "flat cover UG-34", "MAWP", "ASME UG-32"], "about": [{"@type": "Thing", "name": "Pressure Vessel Head Thickness"}, {"@type": "Thing", "name": "Vessel Design"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Formed and conical heads: ASME BPVC Section VIII Division 1, UG-32 and Appendix 1-4 and 1-5. Flat heads: UG-34. Minimum thickness: UG-16.", "Head shapes: DIN 28011 and DIN 28013. Allowable stress: ASME BPVC Section II Part D."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html#webpage", "url": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html", "name": "Pressure Vessel Head Thickness Calculator: ASME VIII", "description": "Calculate the thickness and MAWP of 2:1 ellipsoidal, torispherical, hemispherical, conical and flat heads to ASME VIII UG-32 and UG-34.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Pressure Vessels and Flanges", "item": "https://www.calculatetwice.com/#sec-pressure-vessels-and-flanges"}, {"@type": "ListItem", "position": 3, "name": "Vessel Design", "item": "https://www.calculatetwice.com/#grp-vessel-design"}, {"@type": "ListItem", "position": 4, "name": "Pressure Vessel Head Thickness", "item": "https://www.calculatetwice.com/pressure-vessel-head-thickness.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#pressure-vessel-head-thickness">Pressure Vessel Head Thickness</a>
+        <a href="#design">Design Data</a>
+        <a href="#head">Head</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#compared">Heads Compared</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="pressure-vessel-head-thickness">
+        <h1 class="mb-3">Pressure Vessel Head Thickness</h1>
+        <p>Calculate the minimum thickness and the maximum allowable working pressure of ellipsoidal, torispherical, hemispherical, conical and flat pressure vessel heads. The page includes the joint efficiency, corrosion allowance and thinning by forming, checks the limits of each shape and compares the heads for the same vessel.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Pressure Vessel Head Thickness</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#design" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="design">
+        <h2 class="border-top pt-4 mt-5">Design Data</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_P">
+            <label for="in_P">Design pressure, P<span class="calc-hint">Gauge pressure at the top of the vessel</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_P" data-k="P" data-kind="press" data-min="0.001" data-max="1000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_ps">
+            <label for="in_ps">Pressure of the liquid<span class="calc-hint">Added at the part that is calculated. Zero for a gas</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ps" data-k="ps" data-kind="press" data-min="0" data-max="100" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press"></span></div>
+        </div>
+        <div class="calc-row" id="r_T">
+            <label for="in_T">Design temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-29" data-max="800" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Material<span class="calc-hint">Sets the allowable stress</span></label>
+            <select class="form-select" id="in_mat" data-k="mat"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_S">
+            <label for="in_S">Allowable stress at the design temperature, S</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_S" data-k="S" data-kind="stress" data-min="1" data-max="2000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_S0">
+            <label for="in_S0">Allowable stress at the test temperature<span class="calc-hint">For the test pressure</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_S0" data-k="S0" data-kind="stress" data-min="1" data-max="2000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_Sy">
+            <label for="in_Sy">Yield strength at the design temperature<span class="calc-hint">For the check of a thin knuckle</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sy" data-k="Sy" data-kind="stress" data-min="10" data-max="3000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_Em">
+            <label for="in_Em">Elastic modulus at the design temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Em" data-k="Em" data-kind="gpa" data-min="1e9" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa"></span></div>
+        </div>
+    </section>
+
+    <section id="head">
+        <h2 class="border-top pt-4 mt-5">Head</h2>
+        <div class="calc-row" id="r_ty">
+            <label for="in_ty">Type of head</label>
+            <select class="form-select" id="in_ty" data-k="ty"><option value="ell">Ellipsoidal</option><option value="tor">Torispherical</option><option value="hemi">Hemispherical</option><option value="cone">Conical</option><option value="flat">Flat</option></select>
+        </div>
+        <div class="calc-row" id="r_dia">
+            <label for="in_dia">Diameter given</label>
+            <select class="form-select" id="in_dia" data-k="dia"><option value="in">Inside diameter</option><option value="out">Outside diameter</option></select>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D"><span id="DName">Inside diameter, D</span><span class="calc-hint">Of the shell or the skirt of the head, new</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="len" data-min="5" data-max="20000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_a">
+            <label for="in_a">Ratio of the axes, D ÷ 2h<span class="calc-hint">2 for the common 2:1 head</span></label>
+            <input type="number" class="form-control" id="in_a" data-k="a" data-min="1" data-max="3" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_kn">
+            <label for="in_kn">Crown and knuckle radius</label>
+            <select class="form-select" id="in_kn" data-k="kn"><option value="10">L = D outside, r = 10 %, DIN 28011</option><option value="80">L = 0.8 D outside, r = 15.4 %, DIN 28013</option><option value="6">L = D outside, r = 6 %, minimum of UG-32</option><option value="own">Entered values</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_L">
+            <label for="in_L">Inside crown radius, L<span class="calc-hint">At most the outside diameter</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="1" data-max="40000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_r">
+            <label for="in_r">Inside knuckle radius, r<span class="calc-hint">At least 6 % of the outside diameter and 3 times the thickness</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_r" data-k="r" data-kind="len" data-min="0" data-max="10000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_al">
+            <label for="in_al">Half apex angle, α<span class="calc-hint">Between the axis and the wall. Over 30° a knuckle is needed</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_al" data-k="al" data-min="1" data-max="70" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_rk">
+            <label for="in_rk">Inside radius of the knuckle<span class="calc-hint">Zero for a cone joined without a knuckle</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_rk" data-k="rk" data-kind="len" data-min="0" data-max="10000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_fl">
+            <label for="in_fl">Attachment of the flat head<span class="calc-hint">Factor C of UG-34</span></label>
+            <select class="form-select" id="in_fl" data-k="fl"><option value="weld">Welded to the shell, C = 0.33 m</option><option value="forg">Forged in one piece with its flange, C = 0.17</option><option value="full">Bolted, full face gasket, C = 0.25</option><option value="bolt">Bolted, gasket inside the bolts, C = 0.30</option><option value="ring">Held by a ring or clips, C = 0.30</option><option value="own">Entered factor C</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_m">
+            <label for="in_m">Ratio m, required ÷ actual thickness of the shell<span class="calc-hint">C is at least 0.20</span></label>
+            <input type="number" class="form-control" id="in_m" data-k="m" data-min="0.1" data-max="1" data-d="2" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row wd-sub" id="r_Cf">
+            <label for="in_Cf">Factor C</label>
+            <input type="number" class="form-control" id="in_Cf" data-k="Cf" data-min="0.1" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row wd-sub" id="r_W">
+            <label for="in_W">Total bolt load in operation, W<span class="calc-hint">Leave blank for the pressure thrust plus the gasket force</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_W" data-k="W" data-null placeholder="Automatic" data-kind="kn" data-min="0" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_Hg">
+            <label for="in_Hg">Gasket force in operation<span class="calc-hint">2 π b G m P for the effective width b and the factor m of the gasket</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Hg" data-k="Hg" data-kind="kn" data-min="0" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_Ws">
+            <label for="in_Ws">Bolt load for seating the gasket, W<sub>s</sub><span class="calc-hint">(A<sub>m</sub> + A<sub>b</sub>) S<sub>a</sub> ÷ 2 with the required and the actual bolt area and the allowable bolt stress</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Ws" data-k="Ws" data-kind="kn" data-min="0" data-max="1e9" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_hG">
+            <label for="in_hG">Gasket moment arm, h<sub>G</sub><span class="calc-hint">From the bolt circle to the gasket reaction</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_hG" data-k="hG" data-kind="len" data-min="0" data-max="2000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_E">
+            <label for="in_E">Joint efficiency<span class="calc-hint">Of the seams in the head. A head without seams counts as 1.00, or 0.85 when the seam to the shell has no radiography</span></label>
+            <select class="form-select" id="in_E" data-k="E" data-num><option value="1">1.00, both sides welded, full radiography</option><option value="0.85">0.85, both sides welded, spot radiography</option><option value="0.7">0.70, both sides welded, no radiography</option><option value="0.9">0.90, backing strip, full radiography</option><option value="0.8">0.80, backing strip, spot radiography</option><option value="0.65">0.65, backing strip, no radiography</option><option value="0.6">0.60, one side welded, no strip</option></select>
+        </div>
+        <div class="calc-row" id="r_ca">
+            <label for="in_ca">Corrosion allowance<span class="calc-hint">Removed from every wetted face</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ca" data-k="ca" data-kind="len" data-min="0" data-max="50" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_tol">
+            <label for="in_tol">Thickness tolerance and forming</label>
+            <select class="form-select" id="in_tol" data-k="tol"><option value="0">Plate within the tolerance of UG-16</option><option value="mm">Plate with an entered tolerance</option><option value="pipe">Pipe, minus 12.5 %</option><option value="form">Formed head, enter the thinning</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_mm">
+            <label for="in_mm">Minus tolerance</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_mm" data-k="mm" data-kind="len" data-min="0" data-max="20" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_pc">
+            <label for="in_pc">Thinning by forming<span class="calc-hint">10 % to 15 % is typical for formed heads</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pc" data-k="pc" data-min="0" data-max="40" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_least">
+            <label for="in_least">Service<span class="calc-hint">Sets the minimum thickness of UG-16</span></label>
+            <select class="form-select" id="in_least" data-k="least"><option value="gen">General</option><option value="air">Compressed air, steam or water, carbon steel</option></select>
+        </div>
+        <div class="calc-row" id="r_tn">
+            <label for="in_tn">Nominal thickness<span class="calc-hint">Leave blank to use the next standard plate</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tn" data-k="tn" data-null placeholder="Automatic" data-kind="len" data-min="0.5" data-max="1000" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="compared">
+        <h2 class="border-top pt-4 mt-5">Heads Compared</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A hemispherical head needs about half the thickness of the shell. A 2:1 ellipsoidal head needs about the same thickness as the shell. A torispherical head is shallower and thicker, because the knuckle is bent. A flat head carries the pressure in bending and is many times thicker.</li>
+            <li>The formulas use the corroded head. Its diameter, depth and radii grow by the corrosion allowance.</li>
+            <li>A head with a thickness below 0.002 times its crown radius can buckle or yield at the knuckle under internal pressure. The page then adds the check of Appendix 1-4(f), which uses the yield strength and the elastic modulus.</li>
+            <li>A cone without a knuckle is limited to a half apex angle of 30°. The joint at its large end needs a reinforcing ring when the angle exceeds the value Δ of Appendix 1-5. A steeper cone needs a knuckle at the large end, or a special analysis.</li>
+            <li>Forming thins a head, mostly at the knuckle. Order the plate thicker by the thinning, or state the minimum thickness after forming.</li>
+            <li>A flat head needs a sound attachment. The factor C holds only for the weld and bolt details shown in UG-34. The deflection of a bolted cover can open the gasket before the stress limit is reached.</li>
+            <li>A cover with its gasket inside the bolts has two load cases. In operation the bolts carry the pressure thrust and the gasket force. For seating they press the gasket into place without pressure, with the allowable stress at the test temperature. The larger thickness governs, and the working pressure ends where the thrust and the gasket force use up the bolt load.</li>
+            <li>The rules do not cover openings in the knuckle, outside loads or fatigue.</li>
+            <li>The allowable stresses are those of Section II Part D for the materials shown. For austenitic steels the page uses the lower of the two lines, which limits the deformation. Compare them with the edition of the code that applies.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Formed and conical heads: ASME BPVC Section VIII Division 1, UG-32 and Appendix 1-4 and 1-5. Flat heads: UG-34. Minimum thickness: UG-16.</li>
+            <li>Head shapes: DIN 28011 and DIN 28013. Allowable stress: ASME BPVC Section II Part D.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Required Thickness</h3>
+<dl class="eq-list">
+<dt>Hemispherical head</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span><var>P</var> <var>R</var></span><span>2 <var>S</var> <var>E</var> − 0.2 <var>P</var></span></span></span><span class="eq-note">For t up to 0.356 R. Beyond it Appendix 1-3 gives t = R (e<sup>P ÷ (2 S E)</sup> − 1)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Design pressure with the pressure of the liquid</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Allowable stress at the design temperature</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Inside radius of the corroded head</td><td>mm</td></tr></tbody></table></dd>
+<dt>Ellipsoidal head</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span><var>P</var> <var>D</var> <var>K</var></span><span>2 <var>S</var> <var>E</var> − 0.2 <var>P</var></span></span>, <var>K</var> = <span class="eq-fr"><span>1</span><span>6</span></span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>2 + <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>D</var></span><span>2 <var>h</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Design pressure with the pressure of the liquid</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Allowable stress at the design temperature</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Inside diameter of the corroded head</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Factor of the shape, 1 for a 2:1 head</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Inside depth of the corroded head</td><td>mm</td></tr></tbody></table></dd>
+<dt>Torispherical head</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span><var>P</var> <var>L</var> <var>M</var></span><span>2 <var>S</var> <var>E</var> − 0.2 <var>P</var></span></span>, <var>M</var> = <span class="eq-fr"><span>1</span><span>4</span></span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span>3 + <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>L</var></span><span><var>r</var></span></span></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Design pressure with the pressure of the liquid</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Allowable stress at the design temperature</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var>, <var>r</var></span></th><td>Inside crown and knuckle radius, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Factor of the shape</td><td>–</td></tr></tbody></table></dd>
+<dt>Conical head</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span><var>P</var> <var>D</var></span><span>2 cos <var>α</var> (<var>S</var> <var>E</var> − 0.6 <var>P</var>)</span></span></span><span class="eq-note">With a knuckle, D is measured where the knuckle ends</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Design pressure with the pressure of the liquid</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Allowable stress at the design temperature</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Inside diameter of the corroded head</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Half apex angle</td><td>°</td></tr></tbody></table></dd>
+<dt>Knuckle of a cone</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span><var>P</var> <var>L</var> <var>M</var></span><span>2 <var>S</var> <var>E</var> − 0.2 <var>P</var></span></span>, <var>L</var> = <span class="eq-fr"><span><var>D</var></span><span>2 cos <var>α</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Design pressure with the pressure of the liquid</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Allowable stress at the design temperature</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Inside diameter where the knuckle ends</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Factor of the shape, with the radius of the knuckle</td><td>–</td></tr></tbody></table></dd>
+<dt>Flat head</dt><dd><span class="eq"><var>t</var> = <var>d</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>C</var> <var>P</var></span><span><var>S</var> <var>E</var></span></span> + <span class="eq-fr"><span>1.9 <var>W</var> <var>h</var><sub>G</sub></span><span><var>S</var> <var>E</var> <var>d</var><sup>3</sup></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Design pressure with the pressure of the liquid</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Allowable stress at the design temperature</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Inside diameter, diameter of the gasket reaction, or bolt circle with a full face gasket</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Factor of the attachment</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Bolt load in operation, 0 unless the gasket lies inside the bolts</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>G</sub></span></th><td>Gasket moment arm</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bolted cover, seating of the gasket</dt><dd><span class="eq"><var>t</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>1.9 <var>W</var><sub>s</sub> <var>h</var><sub>G</sub></span><span><var>S</var><sub>0</sub> <var>E</var> <var>d</var></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness, corroded</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>s</sub></span></th><td>Bolt load for seating the gasket</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>G</sub></span></th><td>Gasket moment arm</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>0</sub></span></th><td>Allowable stress at the test temperature</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Diameter of the gasket reaction</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bolt load in operation</dt><dd><span class="eq"><var>W</var> ≥ <span class="eq-fr"><span>π</span><span>4</span></span> <var>d</var><sup>2</sup> <var>P</var> + <var>H</var><sub>g</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Bolt load in operation</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Diameter of the gasket reaction</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Design pressure with the pressure of the liquid</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>g</sub></span></th><td>Gasket force in operation</td><td>N</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Allowable Pressure</h3>
+<dl class="eq-list">
+<dt>Formed heads</dt><dd><span class="eq"><var>P</var><sub>max</sub> = <span class="eq-fr"><span>2 <var>S</var> <var>E</var> <var>t</var></span><span><var>X</var> + 0.2 <var>t</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>max</sub></span></th><td>Pressure limit</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Allowable stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Joint efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Corroded thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>X</var></span></th><td>R for a hemisphere, D K for an ellipse, L M for a torisphere</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Thin Knuckle, Appendix 1-4(f)</h3>
+<dl class="eq-list">
+<dt>Elastic buckling and yield pressure</dt><dd><span class="eq"><var>P</var><sub>e</sub> = <span class="eq-fr"><span><var>C</var><sub>1</sub> <var>E</var><sub>m</sub> <var>t</var><sup>2</sup></span><span><var>C</var><sub>2</sub> <var>R</var><sub>e</sub> <var>r</var> (0.5 <var>R</var><sub>e</sub> ÷ <var>r</var> − 1)</span></span>, <var>P</var><sub>y</sub> = <span class="eq-fr"><span><var>S</var><sub>y</sub> <var>t</var></span><span><var>C</var><sub>2</sub> <var>R</var><sub>e</sub> (0.5 <var>R</var><sub>e</sub> ÷ <var>r</var> − 1)</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>e</sub>, <var>P</var><sub>y</sub></span></th><td>Pressure at elastic buckling and at yield of the knuckle</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>1</sub>, <var>C</var><sub>2</sub></span></th><td>Factors of r ÷ D</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>E</var><sub>m</sub>, <var>S</var><sub>y</sub></span></th><td>Elastic modulus and yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Corroded thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>e</sub></span></th><td>Effective radius at the knuckle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Knuckle radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Allowable pressure of the knuckle</dt><dd><span class="eq"><var>P</var><sub>a</sub> = <span class="eq-fr"><span><var>P</var><sub>ck</sub></span><span>1.5</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>a</sub></span></th><td>Allowable pressure</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>ck</sub></span></th><td>0.6 P<sub>e</sub> up to P<sub>e</sub> = P<sub>y</sub>, then 0.408 P<sub>y</sub> + 0.192 P<sub>e</sub>, at most 2 P<sub>y</sub></td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Nominal Thickness</h3>
+<dl class="eq-list">
+<dt>Nominal thickness</dt><dd><span class="eq"><var>t</var><sub>n</sub> = <span class="eq-fr"><span><var>t</var> + <var>c</var> + <var>δ</var></span><span>1 − <var>u</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>n</sub></span></th><td>Minimum nominal thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Required thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Corrosion allowance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Entered minus tolerance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Thinning by forming or tolerance of pipe, 0 to 1</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="pressure-vessel-shell-thickness.html">Pressure Vessel Shell Thickness</a><span class="text-body-secondary">The cylindrical shell of the same vessel.</span></li>
+            <li><a href="pressure-vessel-external-pressure.html">Pressure Vessel External Pressure</a><span class="text-body-secondary">The shell under vacuum, with stiffening rings.</span></li>
+            <li><a href="bolted-flange-design.html">Bolted Flange Design</a><span class="text-body-secondary">Bolt loads, moments and stresses of a flange with a gasket.</span></li>
+            <li><a href="circular-and-annular-plate.html">Circular and Annular Plate</a><span class="text-body-secondary">Stress and deflection of a round plate under pressure.</span></li>
+            <li><a href="shell-head.html">Shell and Head Junction</a><span class="text-body-secondary">Bending where a head joins the shell.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#pressure-vessel-head-thickness" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="pressure-vessel.js?v=323e5bc8a6"></script>
+<script src="vessel-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Pressure Vessel Head Thickness. The formulas and materials are in pressure-vessel.js, the drawings in vessel-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.VESSELDRAW, M = window.VESSEL, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(id) { $(id || 'in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Entered allowable stress</option>'; }
+    function P_(v, n) { return show('press', v, n || 4); }
+    function st(v, n) { return show('stress', v, n || 4); }
+    function dn(v) { var a = Math.abs(v); return C.num(C.fromSI('len', v), C.units === 'imp' ? a < 254 ? 4 : 3 : a < 1 ? 3 : a < 100 ? 2 : 1); }
+    function dl(v) { return isFinite(v) ? dn(v) + NB + C.unit('len') : '–'; }
+    function ar(v) { return C.num(C.fromSI('area', v), C.units === 'imp' ? 4 : 1) + NB + C.unit('area'); }
+    /* a share in per cent, with more figures when it would read 100 % although the limit is not met or not reached */
+    function pct(v) { var n = 3, t = sig(100 * v, n); while (t === '100' && Math.abs(v - 1) > 1e-7 && n < 8) { n++; t = sig(100 * v, n); } return t + ' %'; }
+    /* a value beside its limit: more figures when both would read the same although the check fails */
+    function vs(f, v, lim, ok) { return C.tell(f, v, lim, 4, ok); }
+    /* a thickness rounded up, so that the figure shown passes when it is entered. ok(t): the check that it has to pass */
+    function need(v, ok) { return U.least('len', v, 4, ok); }
+    /* a pressure rounded down, so that the figure shown is always on the safe side */
+    function low(v) { return v > 0 ? C.safe('press', v, 4, -1).t : '0' + NB + C.unit('press'); }
+    /* the thickness of plate reads as a fraction in inches */
+    function plt(v) { var x = v / 25.4, n = Math.round(x * 32); if (C.units !== 'imp' || Math.abs(n / 32 - x) > 1e-6) { return dl(v); } var w = Math.floor(n / 32), r = n - 32 * w, d = 32; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w || !r ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + NB + 'in'; }
+    /* the material at the design temperature, or the entered stresses */
+    function mval(S, id, T) {
+        var k = id || S.mat; if (k === 'own') { return { S: S.S, S0: S.S0, name: 'Entered material', fam: 'own' }; }
+        var q = M.at(k, T === undefined ? S.T : T); if (!q.ok) { return { err: 'The allowable stresses of ' + q.name + ' on this page end at ' + show('temp', q.top, 3) + '. Choose the entered allowable stress for a higher temperature.', badge: 'Too hot' }; } return q;
+    }
+    function tolOf(S) { return { pc: S.tol === 'pipe' ? 12.5 : S.tol === 'form' ? S.pc : 0, mm: S.tol === 'mm' ? S.mm : 0 }; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 440; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    function Y(v) { return C.fromSI('press', v); }
+    function X(v) { return C.fromSI('len', v); }
+    var NAME = { ell: 'Ellipsoidal head', tor: 'Torispherical head', hemi: 'Hemispherical head', cone: 'Conical head', flat: 'Flat head' }, KN = { 10: [1, 0.1], 80: [0.8, 0.154], 6: [1, 0.06] };
+    /* the head of the kind ty for these inputs. The radii of a dished head follow its outside diameter, which follows the thickness */
+    function run(S, m, ty, x) {
+        var o = Object.assign({ ty: ty, P: S.P, ps: S.ps, D: S.D, dia: S.dia, S: m.S, S0: m.S0, E: S.E, ca: S.ca, tn: ty === S.ty && !x ? S.tn : null, least: S.least, u: S.u, Sy: m.Sy, Em: m.E }, tolOf(S)), k, i, r, Do = S.D * 1.02;
+        if (ty === 'ell') { o.a = x ? x.a : S.a; } if (ty === 'cone') { o.al = x ? x.al : S.al; o.r = x ? 0 : S.rk; }
+        if (ty === 'flat') { o.C = x ? 0.33 : S.fl === 'own' ? S.Cf : S.fl === 'weld' ? Math.max(0.2, 0.33 * S.m) : { forg: 0.17, full: 0.25, bolt: 0.3, ring: 0.3 }[S.fl]; if (!x && (S.fl === 'bolt' || S.fl === 'full')) { o.fix = true; } if (!x && S.fl === 'bolt') { o.bolt = true; o.W = S.W; o.Ws = S.Ws; o.Hg = S.Hg; o.hG = S.hG; } }
+        if (ty !== 'tor') { return Object.assign(M.head(o), { inp: o }); }
+        k = x ? KN[x.kn] : KN[S.kn]; if (!k) { o.L = S.L; o.r = S.r; return Object.assign(M.head(o), { inp: o }); }
+        for (i = 0; i < 25; i++) { o.L = k[0] * Do; o.r = k[1] * Do; r = M.head(o); if (r.err) { break; } var next = S.dia === 'out' ? S.D : S.D + 2 * r.tn; if (Math.abs(next - Do) < 1e-9) { break; } Do = next; }
+        return Object.assign(r, { inp: o });
+    }
+    U.page({
+        key: 'ct.pvhead.v1', anchor: 'pressure-vessel-head-thickness', name: 'Head thickness',
+        def: { u: 'si', P: 1.5, ps: 0, T: 100, mat: '516-70', S: 138, S0: 138, Sy: 240, Em: 2e11, ty: 'ell', dia: 'in', D: 1200, a: 2, kn: '10', L: 1200, r: 120, al: 30, rk: 0, fl: 'weld', m: 1, Cf: 0.33, W: null, Hg: 2e5, Ws: 2.2e6, hG: 40, E: 1, ca: 3, tol: 'form', mm: 0.3, pc: 10, least: 'gen', tn: null },
+        init: function () { mats(); },
+        after: function (S, k) { if (k === 'ty') { if (S.ty === 'flat' && S.tol === 'form') { S.tol = '0'; return true; } if (S.ty !== 'flat' && S.tol === '0') { S.tol = 'form'; return true; } } return false; },
+        rows: function (S) {
+            var y = S.ty, own = S.mat === 'own', f = y === 'flat'; row('S', own); row('S0', own); row('Sy', own && (y === 'ell' || y === 'tor')); row('Em', own && (y === 'ell' || y === 'tor')); row('a', y === 'ell'); row('kn', y === 'tor'); row('L', y === 'tor' && S.kn === 'own'); row('r', y === 'tor' && S.kn === 'own'); row('al', y === 'cone'); row('rk', y === 'cone');
+            row('fl', f); row('m', f && S.fl === 'weld'); row('Cf', f && S.fl === 'own'); ['W', 'Hg', 'Ws', 'hG'].forEach(function (k) { row(k, f && S.fl === 'bolt'); }); row('dia', !f || (S.fl !== 'bolt' && S.fl !== 'full')); row('S0', own); row('mm', S.tol === 'mm'); row('pc', S.tol === 'form'); $('DName').textContent = f && S.fl === 'bolt' ? 'Diameter of the gasket reaction, d' : f && S.fl === 'full' ? 'Bolt circle diameter, d' : (S.dia === 'in' ? 'Inside' : 'Outside') + ' diameter, D';
+        },
+        calc: function (S) {
+            var m = mval(S), r; if (m.err) { return m; } if (S.mat === 'own') { m.Sy = S.Sy; m.E = S.Em / 1e6; }
+            if (S.ty === 'tor' && S.kn === 'own' && !(S.r > 0 && S.r < S.L && S.r < S.D / 2)) { return { err: 'The knuckle radius must be smaller than the crown radius and than half of the diameter.', badge: 'Check the radii' }; }
+            if (S.ty === 'tor' && S.kn === 'own' && S.L < S.D / 2) { return { err: 'The crown radius must be at least half of the diameter.', badge: 'Check the radii' }; } if (S.ty === 'cone' && S.rk >= S.D / 2 * 0.9) { return { err: 'The knuckle is too large for the cone.', badge: 'Check the knuckle' }; }
+            if (S.P + S.ps >= 2.5 * m.S * S.E) { return { err: 'The pressure is too high for the allowable stress.', badge: 'Pressure too high' }; }
+            r = run(S, m, S.ty); if (r.err || !isFinite(r.tc)) { return { err: (r.err || 'No thickness carries this pressure.') + (isFinite(r.need) ? r.bore ? ' The pressure needs ' + need(r.need) + '.' : ' Use at least ' + need(r.need) + '.' : ''), badge: r.bore ? 'No bore left' : 'Wall too thin' }; }
+            r.m = m; r.f = []; var y = S.ty, o = r.inp;
+            if (y === 'tor') { r.f.push(['Crown radius, L', vs(dl, o.L, r.Do, o.L <= r.Do * (1 + 1e-9)), 'Up to ' + dl(r.Do) + ', the outside diameter', o.L <= r.Do * (1 + 1e-6) ? 1 : -1], ['Knuckle radius, r', dl(o.r), 'At least ' + dl(Math.max(0.06 * r.Do, 3 * r.tn)) + ', 6 % of the outside diameter and 3 times the thickness', o.r >= Math.max(0.06 * r.Do, 3 * r.tn) * (1 - 1e-6) ? 1 : -1]); }
+            if (y === 'cone') { if (o.r > 0) { r.f.push(['Knuckle radius', dl(o.r), 'At least ' + dl(Math.max(0.06 * r.Do, 3 * r.tn)) + ', 6 % of the outside diameter and 3 times the thickness', o.r >= Math.max(0.06 * r.Do, 3 * r.tn) * (1 - 1e-6) ? 1 : -1]); } else { r.f.push(['Half apex angle without a knuckle', sig(S.al, 3) + '°', 'Up to 30°', S.al <= 30 ? 1 : -1], ['Angle that needs no ring at the large end', sig(S.al, 3) + '°', 'Up to Δ = ' + sig(r.del, 3) + '°, Appendix 1-5', S.al <= r.del ? 1 : 0]); } }
+            r.shape = r.f.every(function (q) { return q[3] >= 0; }); r.pass = r.ok && r.shape && r.held;
+            r.all = [['ell', 'Ellipsoidal 2:1', { a: 2 }], ['tor', 'Torispherical, r = 10 %', { kn: '10' }], ['tor', 'Torispherical, r = 15.4 %', { kn: '80' }], ['hemi', 'Hemispherical', {}], ['cone', 'Conical, 30°', { al: 30 }], ['flat', 'Flat, welded, C = 0.33', {}]].map(function (a) { var z = run(S, m, a[0], a[2]); if (!z.err && !(z.tn < S.D / 2)) { z.err = 'No practical wall'; } return [a[1], z, a[0] === S.ty && (a[0] !== 'tor' || a[2].kn === S.kn)]; }); return r;
+        },
+        out: function (S, r, H) {
+            var y = S.ty, o = r.inp, g = r.g, auto = S.tn === null, thin = isFinite(r.kn), least = M.LEAST[S.least], d = [], one = 1 - 1e-9, bolt = !!o.bolt, KN_ = function (v) { return show('kn', v, 4); }, tmin = need(r.need, function (x) { var z = run(Object.assign({}, S, { tn: x }), r.m, S.ty); return !z.err && z.t >= z.q * one && z.top >= z.Pd * one; });
+            if (bolt) { C.auto('in_W', r.H + o.Hg); }
+            H.place(plt(r.tn) + (auto ? ' plate' : ' nominal'), NAME[y] + ', Ø' + dl(S.D) + (o.fix ? bolt ? ' gasket, ' : ' bolt circle, ' : S.dia === 'in' ? ' inside, ' : ' outside, ') + r.m.name);
+            H.status(r.pass ? 'Passes' : !r.held ? 'Bolt load too small' : !r.ok ? r.gap ? 'Between two valid ranges' : 'Wall too thin' : 'Outside the limits of the shape', r.pass ? 'success' : 'danger', r.mawp > 0 ? pct(S.P / r.mawp) + ' of the allowable pressure used' : '');
+            H.facts([['Required nominal thickness', tmin, 'With corrosion' + (S.tol === '0' ? '' : S.tol === 'form' ? ' and forming' : ' and tolerance')], ['Maximum allowable working pressure', low(r.mawp), bolt && r.Pb < r.top ? 'Limited by the bolt load' : 'At the top, corroded and hot', r.mawp >= S.P * (1 - 1e-9)], ['Required thickness', need(r.q), r.least ? 'Governed by the minimum of UG-16' : r.seat ? 'Governed by the seating of the gasket' : bolt ? 'Governed by the operating load' : S.tol === 'form' ? 'After forming, without corrosion' : 'Without corrosion'], y === 'flat' ? ['Factor C', sig(o.C, 3), 'Of the attachment'] : ['Inside depth', dl(r.s.h), 'Without the straight flange'], ['Allowable stress, S', st(r.m.S), 'At ' + show('temp', S.T, 3)]]);
+            H.note((r.held ? '' : 'The pressure pushes the cover off with ' + KN_(r.H) + ' and the gasket needs ' + KN_(o.Hg) + '. The bolts must carry at least ' + U.least('kn', r.H + o.Hg, 4) + ' in operation. ') + (r.gap ? 'This thickness is above 0.356 R, where Appendix 1-3 applies and gives a lower pressure. Use a corroded thickness from ' + need(r.tc) + ' to ' + U.most('len', 0.356 * r.g.D / 2, 4) + ', or at least ' + need(r.t2) + '. ' : r.t >= r.q * one ? '' : 'Use a nominal thickness of at least ' + tmin + '. ') + (y === 'cone' && S.al > 30 && !o.r ? 'Add a knuckle at the large end, or reduce the angle to 30°. ' : y === 'cone' && !o.r && S.al > r.del ? 'The joint at the large end needs the reinforcing ring of Appendix 1-5. ' : '') + (thin && r.kn <= r.top * (1 + 1e-9) ? 'The head is thin, so its knuckle limits the pressure. ' : ''));
+            H.checks((bolt ? [['Bolt load in operation', vs(KN_, r.W, r.H + o.Hg, r.held), 'At least ' + (r.held ? KN_(r.H + o.Hg) : U.least('kn', r.H + o.Hg, 4)) + ', pressure thrust and gasket force', r.held ? 1 : -1], ['Bolt load for seating', KN_(o.Ws), 'At least the load in operation', o.Ws >= r.W * one ? 1 : 0], ['Thickness for operation', vs(dl, r.t, r.tc, r.t >= r.tc * one), 'At least ' + need(r.tc), r.t >= r.tc * one ? 1 : -1], ['Thickness for seating the gasket', vs(dl, r.t, r.ts, r.t >= r.ts * one), 'At least ' + need(r.ts), r.t >= r.ts * one ? 1 : -1]] : [['Corroded thickness', vs(dl, r.t, r.q, r.t >= r.q * one), 'At least ' + need(r.q), r.t >= r.q * one ? 1 : -1]]).concat([ ['Minimum thickness, UG-16', dl(r.t), 'At least ' + dl(least), r.t >= least * (1 - 1e-9) ? 1 : -1], ['Working pressure', vs(P_, S.P, r.mawp, r.mawp >= S.P * one), 'Up to ' + low(r.mawp), r.mawp >= S.P * one ? 1 : -1]]).concat(thin ? [['Knuckle of a thin head, Appendix 1-4(f)', P_(r.Pd), 'Up to ' + low(r.kn), r.kn >= r.Pd * (1 - 1e-9) ? 1 : -1]] : [], r.f));
+            if (y === 'ell') { d.push(['Factor of the shape, K', sig(g.K, 4), 'D ÷ 2h = ' + sig(g.D / (2 * g.h), 4) + ' when corroded']); } if (y === 'tor') { d.push(['Crown and knuckle radius', dl(o.L) + ', ' + dl(o.r), 'Inside, new'], ['Factor of the shape, M', sig(g.M, 4), 'L ÷ r = ' + sig(g.L / g.r, 4) + ' when corroded']); } if (y === 'cone' && g.r) { d.push(['Diameter where the knuckle ends', dl(g.Di), 'Inside, corroded']); }
+            if (bolt) { d.push(['Pressure thrust on the cover', KN_(r.H), 'On the area inside the gasket reaction'], ['Bolt load in operation', KN_(r.W), o.W === null ? 'Pressure thrust and gasket force' : 'Entered'], ['Pressure limit of the bolt load', isFinite(r.Pb) ? low(r.Pb) : '–', o.W === null ? 'The bolt load follows the pressure' : 'Thrust and gasket force use up the bolt load']); }
+            H.table([['Nominal thickness', plt(r.tn), (auto ? 'Selected' : 'Entered') + (S.tol === 'form' ? ', before forming' : '')], ['Corroded thickness', dl(r.t), S.tol === 'form' ? 'Less ' + sig(S.pc, 3) + ' % for forming and ' + dl(S.ca) + ' of corrosion' : 'Less ' + dl(S.ca) + ' of corrosion' + (S.tol === '0' ? '' : ' and the tolerance')], ['Pressure at the head', P_(r.Pd), 'With the pressure of the liquid'], ['Pressure limit of the head', P_(r.top), 'S E = ' + st(r.m.S * S.E)], ['Hydrostatic test pressure', P_(r.test), '1.3 × the maximum pressure, UG-99']].concat(d, y === 'flat' ? [] : [['Inside volume', show('m3', r.s.V / 1e9, 4), 'Without the straight flange']], [['Mass', show('mass', r.mass, 4), 'Steel, approximate, without the ' + (y === 'flat' ? 'edge' : 'straight flange')]]));
+            H.grid(['Head for the same pressure and diameter', 'Required thickness (' + C.unit('len') + ')', 'Nominal thickness (' + C.unit('len') + ')', 'Depth (' + C.unit('len') + ')', 'Mass (' + C.unit('mass') + ')'], r.all.map(function (a) { var q = a[1]; return q.err ? [a[0], '–', '–', '–', '–'] : [a[0], U.leastN('len', q.q), dn(q.tn), dn(q.s.h), sig(C.fromSI('mass', q.mass), 3)]; }), -1, 'clsTable');
+            H.bar(plt(r.tn), low(r.mawp) + ' allowable');
+        },
+        figs: function (S, r, H, w) {
+            var W2 = room(H, w, ['figB', 'figC']), full = H.two() ? Math.min(2 * w + 24, 520) : w, o = r.inp, pts = [], i, b = Math.max(r.tn, r.need) * 1.8, bolt = S.fl === 'bolt' || S.fl === 'full';
+            $('figA').innerHTML = D.head({ W: full, ty: S.ty, a: o.a, L: o.L, r: o.r, al: o.al, flat: bolt ? 'bolt' : 'weld', D: r.g.D0, t0: r.tn, t: { D: 'Ø' + dl(S.dia === 'in' ? S.D : r.g.D0), t: plt(r.tn), h: S.ty === 'flat' ? '' : dl(r.s.h), L: 'L ' + dl(o.L || 0), r: 'r ' + dl(o.r || 0), al: sig(S.al, 3) + '°', P: 'P ' + P_(r.Pd, 3) } }) + U.legend([['ax-driven', 'Head', 1], ['wd-sw-part', 'Shell', 1], ['wd-ln-load', 'Pressure']]);
+            for (i = 0; i <= 60; i++) { pts.push([X(b * i / 60), Y(Math.max(0, r.PT(b * i / 60)))]); }
+            $('figB').innerHTML = U.chart({ W: W2, H: 240, series: [{ pts: [[0, Y(S.P)], [X(b), Y(S.P)]], cls: 'pl-req' }, { pts: pts, cls: 'tp-s1' }], name: 'Maximum allowable working pressure', unit: C.unit('press'), xName: 'Nominal thickness (' + C.unit('len') + ')', xmin: 0, xmax: X(b), dots: [[X(r.tn), Y(Math.max(0, r.mawp)), plt(r.tn) + ': ' + low(r.mawp), r.pass ? 'pl-dot rb-dot-ok' : 'pl-dot', 5]] }) + U.legend([['tp-k1', 'Allowable pressure'], ['fr-ln-req', 'Design pressure']]);
+            $('figC').innerHTML = D.bars({ W: W2, name: 'Required nominal thickness (' + C.unit('len') + ')', rows: r.all.filter(function (a) { return !a[1].err; }).map(function (a) { return [a[0].replace(', r = ', ' '), a[1].need, U.leastN('len', a[1].need), a[2]]; }) });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

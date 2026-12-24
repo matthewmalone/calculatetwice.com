@@ -105,7 +105,7 @@
         P.label(xs - ln / 2, -H / 2 + sh / 2 + 4, V.lab.p, 'wd-ltxt', 'middle');
         P.dimH(0, w, [null, null], -H - hh - 18, V.lab.b); P.dimH(xs, w, [null, -H - hh], -H - hh - 44, V.lab.t);
         P.line(xs, -H - hh - 2, xs, -H - hh - 48, 'wd-ext'); P.line(0, -H - hh - 2, 0, -H - hh - 22, 'wd-ext');
-        P.label(xe + cs * 2 + 8, cs + 12, V.lab.d3, 'wd-dtxt'); P.line(xe + cs * 2, cs, xe + cs * 2 + 6, cs + 8, 'wd-dim');
+        P.label(xe + cs * 2 + 8, cs + 12, window.CORE.mm(V.lab.d3), 'wd-dtxt'); P.line(xe + cs * 2, cs, xe + cs * 2 + 6, cs + 8, 'wd-dim');
         P.label(w * 0.47, sd / 2 + 6, V.lab.v, 'wd-dtxt', 'middle');
         return P.svg('The seal enlarged in its housing bore, with the oil on the left', V.W);
     }

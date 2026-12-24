@@ -13,7 +13,7 @@
     Pen.prototype.path = function (d, cls, extra) { this.s += '<path d="' + d + '" class="' + cls + '"' + (extra || '') + '/>'; };
     Pen.prototype.poly = function (pts, cls) { this.s += '<polygon points="' + pts.map(function (p) { return f(p[0]) + ',' + f(p[1]); }).join(' ') + '" class="' + cls + '"/>'; };
     Pen.prototype.text = function (x, y, t, cls, anchor) { this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>'; };
-    Pen.prototype.head = function (x, y, ang, cls, s) { s = s || 7; this.poly([[x, y], [x - s * Math.cos(ang - 0.42), y - s * Math.sin(ang - 0.42)], [x - s * Math.cos(ang + 0.42), y - s * Math.sin(ang + 0.42)]], cls); };
+    Pen.prototype.head = function (x, y, ang, cls, s) { if (cls === 'bs-dimhead') { window.CORE.slash(this, x, y, ang); return; } s = s || 7; this.poly([[x, y], [x - s * Math.cos(ang - 0.42), y - s * Math.sin(ang - 0.42)], [x - s * Math.cos(ang + 0.42), y - s * Math.sin(ang + 0.42)]], cls); };
     function svg(W, H, P, label) { return '<svg viewBox="0 0 ' + f(W) + ' ' + f(H) + '" width="' + f(W) + '" height="' + f(H) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + P.s + '</svg>'; }
     /* an annulus or a band of it, between radii r0 < r1, angles a0 to a1 (math, anticlockwise, radians) */
     function band(cx, cy, r0, r1, a0, a1) {
@@ -64,7 +64,7 @@
         for (k = 72; k >= 0; k--) { var a2 = aD - PI + PI * k / 72; d0 += 'L' + f(cx + R0 * Math.cos(a2)) + ' ' + f(cy - R0 * Math.sin(a2)); }
         P.path(d + d0 + 'Z', 'pb-press');
         var aP = aD - PI + pk[0], rP = R0 + amp + 6;
-        P.text(cx + rP * Math.cos(aP) + (Math.cos(aP) >= 0 ? 4 : -4), cy - rP * Math.sin(aP) + 4, 'oil pressure', 'wd-small', Math.cos(aP) >= 0 ? 'start' : 'end');
+        P.text(cx + rP * Math.cos(aP) + (Math.cos(aP) >= 0 ? 4 : -4), cy - rP * Math.sin(aP) + 4, 'Oil pressure', 'wd-small', Math.cos(aP) >= 0 ? 'start' : 'end');
         /* axes, line of centres, the minimum film with its label outside the housing */
         P.line(cx - RH - 10, cy, cx + RH + 10, cy, 'wd-axis'); P.line(cx, cy - RH - 10, cx, cy + RH + 10, 'wd-axis');
         P.line(cx, cy, cx + (RB + 2) * Math.cos(aD), cy - (RB + 2) * Math.sin(aD), 'pb-centres');
@@ -124,8 +124,7 @@
                     var r = q[0];
                     [cy - r, cy + r].forEach(function (y) { P.line(sx + Bw + 2, y, xd + 4, y, 'wd-ext'); });
                     P.line(xd, cy - r, xd, cy + r, 'wd-dim'); P.line(xd - 3.5, cy - r + 3.5, xd + 3.5, cy - r - 3.5, 'wd-dim'); P.line(xd - 3.5, cy + r + 3.5, xd + 3.5, cy + r - 3.5, 'wd-dim');
-                    var tq = String(q[1]).replace(/ (mm|in)\b/, '');    /* the unit is in the other figures; the turned figure has to fit between its own lines */
-                    P.s += '<text transform="translate(' + f(xd - 6) + ' ' + f(cy) + ') rotate(-90)" text-anchor="middle" class="wd-dtxt">' + esc(tq) + '</text>';
+                    P.s += '<text transform="translate(' + f(xd - 6) + ' ' + f(cy) + ') rotate(-90)" text-anchor="middle" class="wd-dtxt">' + esc(q[1]) + '</text>';
                     xd += 20;
                 });
             }

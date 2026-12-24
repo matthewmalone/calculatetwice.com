@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press Brake Tonnage Calculator: Bending Force</title>
+    <meta name="description" content="Calculate press brake tonnage from material, thickness, bend length and V die opening, for air bending, bottoming, coining and wiping dies.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/press-brake-tonnage.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Press Brake Tonnage Calculator: Bending Force">
+    <meta property="og:description" content="Calculate press brake tonnage from material, thickness, bend length and V die opening, for air bending, bottoming, coining and wiping dies.">
+    <meta property="og:url" content="https://www.calculatetwice.com/press-brake-tonnage.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Press Brake Tonnage Calculator: Bending Force">
+    <meta name="twitter:description" content="Calculate press brake tonnage from material, thickness, bend length and V die opening, for air bending, bottoming, coining and wiping dies.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/press-brake-tonnage.html#app", "name": "Press Brake Tonnage Calculator", "alternateName": "Press Brake Tonnage", "url": "https://www.calculatetwice.com/press-brake-tonnage.html", "description": "Calculate press brake tonnage from material, thickness, bend length and V die opening, for air bending, bottoming, coining and wiping dies.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Sheet Metal", "keywords": ["bending force calculator", "press brake force", "air bending tonnage", "V die opening", "sheet metal bending force", "bottoming", "coining"], "about": [{"@type": "Thing", "name": "Press Brake Tonnage"}, {"@type": "Thing", "name": "Sheet Metal"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/press-brake-tonnage.html#webpage", "url": "https://www.calculatetwice.com/press-brake-tonnage.html", "name": "Press Brake Tonnage Calculator: Bending Force", "description": "Calculate press brake tonnage from material, thickness, bend length and V die opening, for air bending, bottoming, coining and wiping dies.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/press-brake-tonnage.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/press-brake-tonnage.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/press-brake-tonnage.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://www.calculatetwice.com/#sec-manufacturing"}, {"@type": "ListItem", "position": 3, "name": "Sheet Metal", "item": "https://www.calculatetwice.com/#grp-sheet-metal"}, {"@type": "ListItem", "position": 4, "name": "Press Brake Tonnage", "item": "https://www.calculatetwice.com/press-brake-tonnage.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#press-brake-tonnage">Press Brake Tonnage</a>
+        <a href="#part">Part</a>
+        <a href="#tooling">Tooling</a>
+        <a href="#machine">Machine</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#dies">Die Openings</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="press-brake-tonnage">
+        <h1 class="mb-3">Press Brake Tonnage</h1>
+        <p>Calculate the force to bend sheet or plate on a press brake from tensile strength, thickness, bend length and die opening. Covers air bending, bottoming, coining and wiping, and compares the force with the machine and the tooling.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Press Brake Tonnage</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#part" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="part">
+        <h2 class="border-top pt-4 mt-5">Part</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Material<span class="calc-hint">Sets the tensile strength</span></label>
+            <select class="form-select" id="in_mat" data-k="mat"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_Rm">
+            <label for="in_Rm">Tensile strength, R<sub>m</sub><span class="calc-hint">Use the highest value the material can have, not the minimum of its standard</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Rm" data-k="Rm" data-kind="stress" data-min="20" data-max="3000" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Thickness, t</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-kind="len" data-min="0.1" data-max="150" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Bend length, L</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="1" data-max="50000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="tooling">
+        <h2 class="border-top pt-4 mt-5">Tooling</h2>
+        <div class="calc-row" id="r_me">
+            <label for="in_me">Bending method</label>
+            <select class="form-select" id="in_me" data-k="me"><option value="air">Air bending in a V die</option><option value="bot">Bottoming in a V die</option><option value="coin">Coining in a V die</option><option value="wipe">Wiping over a die edge</option></select>
+        </div>
+        <div class="calc-row" id="r_V">
+            <label for="in_V">Die opening, V<span class="calc-hint"><span id="VHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_V" data-k="V" data-kind="len" data-min="0.5" data-max="2000" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_cf">
+            <label for="in_cf">Force coefficient, C<span class="calc-hint">1 + 4 t ÷ V is used in tooling charts and gives the highest force of the three up to V ÷ t of about 9</span></label>
+            <select class="form-select" id="in_cf" data-k="cf"><option value="din">1 + 4 t ÷ V</option><option value="k142">1.42</option><option value="k133">1.33</option></select>
+        </div>
+        <div class="calc-row" id="r_fb">
+            <label for="in_fb">Force ÷ air bending force<span class="calc-hint"><span id="fbHint"></span></span></label>
+            <input type="number" class="form-control" id="in_fb" data-k="fb" data-min="1" data-max="30" data-d="2" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_rp">
+            <label for="in_rp">Punch radius and die radius<span class="calc-hint">Edges over which the sheet is wiped</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_rp" data-k="rp" data-kind="len" data-min="0" data-max="500" step="any" inputmode="decimal" aria-label="Punch radius"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_rd" data-k="rd" data-kind="len" data-min="0" data-max="500" step="any" inputmode="decimal" aria-label="Die radius"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+    </section>
+
+    <section id="machine">
+        <h2 class="border-top pt-4 mt-5">Machine</h2>
+        <div class="calc-row" id="r_Fm">
+            <label for="in_Fm">Rated force of the press brake</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Fm" data-k="Fm" data-kind="press2" data-min="100" data-max="2e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press2"></span></div>
+        </div>
+        <div class="calc-row" id="r_al">
+            <label for="in_al">Allowance on the force<span class="calc-hint">For the scatter of the tensile strength and thickness, and wear of the tooling</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_al" data-k="al" data-min="0" data-max="100" data-d="0" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_Lm">
+            <label for="in_Lm">Working length of the press brake</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Lm" data-k="Lm" data-kind="len" data-min="1" data-max="50000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_qt">
+            <label for="in_qt">Rated load of the tooling<span class="calc-hint">The lower value of punch and die, for each unit length</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_qt" data-k="qt" data-kind="press1" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="press1"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="dies">
+        <h2 class="border-top pt-4 mt-5">Force at Other Dies</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>In air bending the punch presses the sheet into the die without closing the gap. The sheet touches only the tip of the punch and the two shoulders of the die, so the force is that of a beam in plastic bending.</li>
+            <li>The force rises with the square of the thickness and falls with the die opening. A thickness 10 % above nominal needs 21 % more force.</li>
+            <li>The coefficient takes account of the strain hardening and of the span, which is shorter than the opening at a narrow die. The three choices are the common published forms.</li>
+            <li>In bottoming the sheet is pressed against the flanks of the die to reduce springback. In coining the tip of the punch also penetrates the sheet. The force has no reliable formula. It is taken as a multiple of the force in air bending: 3 to 5 for bottoming and 5 to 10 for coining.</li>
+            <li>In wiping, a pad holds the sheet on the die and the punch turns the edge down over the die radius. The force shown is that of the punch. The pad needs a further force of about one third of it.</li>
+            <li>The force at the end of a bend with an included angle well below 90° can exceed the result. Follow the load limits marked on the tooling.</li>
+            <li>Many press brakes carry the rated force only when it is spread over a set share of the bed. Check the load diagram of the machine for a short bend.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Coefficient 1 + 4 t ÷ V: tooling charts for air bending. Coefficient 1.42: common shop formula. Coefficients 1.33 for V dies and 0.33 for wiping: M. P. Groover, Fundamentals of Modern Manufacturing.</li>
+            <li>Tensile strengths: typical values for each material. The certificate of the sheet takes precedence.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<dl class="eq-list">
+<dt>Force coefficient</dt><dd><span class="eq"><var>C</var> = 1 + <span class="eq-fr"><span>4 <var>t</var></span><span><var>V</var></span></span>, or 1.42, or 1.33</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Force coefficient of air bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Die opening</td><td>mm</td></tr></tbody></table></dd>
+<dt>Air bending, force for each unit length</dt><dd><span class="eq"><var>q</var> = <span class="eq-fr"><span><var>C</var> <var>R</var><sub>m</sub> <var>t</var><sup>2</sup></span><span><var>V</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Force for each unit length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Force coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Die opening</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bottoming and coining</dt><dd><span class="eq"><var>q</var> = <var>f</var> <span class="eq-fr"><span><var>C</var> <var>R</var><sub>m</sub> <var>t</var><sup>2</sup></span><span><var>V</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Force for each unit length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Force ÷ air bending force</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Force coefficient</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Die opening</td><td>mm</td></tr></tbody></table></dd>
+<dt>Wiping</dt><dd><span class="eq"><var>q</var> = <span class="eq-fr"><span>0.33 <var>R</var><sub>m</sub> <var>t</var><sup>2</sup></span><span><var>r</var><sub>p</sub> + <var>r</var><sub>d</sub> + <var>t</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Force of the punch for each unit length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var><sub>m</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>p</sub>, <var>r</var><sub>d</sub></span></th><td>Radius of the punch and of the die</td><td>mm</td></tr></tbody></table></dd>
+<dt>Forming force</dt><dd><span class="eq"><var>F</var> = <var>q</var> <var>L</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Forming force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Force for each unit length</td><td>N/mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Bend length</td><td>mm</td></tr></tbody></table></dd>
+<dt>Utilisation of the machine</dt><dd><span class="eq"><var>u</var> = <span class="eq-fr"><span><var>F</var> (1 + <var>a</var>)</span><span><var>F</var><sub>m</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Share of the rated force in use</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Forming force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Allowance, 0 to 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>m</sub></span></th><td>Rated force of the press brake</td><td>N</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="press-brake-tooling-selection.html">Press Brake Tooling Selection</a><span class="text-body-secondary">Die opening, inside radius, flange length and punch.</span></li>
+            <li><a href="sheet-metal-bend-allowance.html">Sheet Metal Bend Allowance</a><span class="text-body-secondary">Flat length and bend lines of a bent part.</span></li>
+            <li><a href="hydraulic-cylinder-force.html">Hydraulic Cylinder Force</a><span class="text-body-secondary">Force and pressure of the pressing cylinder.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#press-brake-tonnage" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="sheet-metal.js?v=323e5bc8a6"></script>
+<script src="fab-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Press Brake Tonnage. The materials and the force are in sheet-metal.js, the drawing in fab-draw.js, the charts in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.FABDRAW, M = window.SHEET, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    var ME = { air: 'Air bending', bot: 'Bottoming', coin: 'Coining', wipe: 'Wiping' }, USUAL = { bot: [3, 5, 4], coin: [5, 10, 8] };
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function dn(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 3 : 2); }
+    /* the force in tonnes as well, in metric units */
+    function tonne(N) { return sig(N / 9806.65, 4) + NB + 't'; }
+    U.page({
+        key: 'ct.tonnage.v1', anchor: 'press-brake-tonnage', name: 'Bend',
+        def: { u: 'si', mat: 'mild', Rm: 450, t: 3, L: 2000, me: 'air', V: 24, cf: 'din', fb: 4, rp: 3, rd: 3, Fm: 1e6, al: 20, Lm: 3000, qt: 1000 },
+        init: function () { $('in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Other material</option>'; },
+        after: function (S, k) { if (k === 'mat' && S.mat !== 'own') { S.Rm = M.mat(S.mat)[2]; return true; } if (k === 'Rm' && S.mat !== 'own') { S.mat = 'own'; $('in_mat').value = 'own'; } if (k === 'me' && USUAL[S.me]) { S.fb = USUAL[S.me][2]; return true; } return false; },
+        rows: function (S) { var w = S.me === 'wipe'; row('V', !w); row('cf', !w); row('fb', !!USUAL[S.me]); row('rp', w); if (USUAL[S.me]) { $('fbHint').textContent = USUAL[S.me][0] + ' to ' + USUAL[S.me][1] + ' is typical for ' + ME[S.me].toLowerCase(); } $('VHint').textContent = S.me === 'coin' ? 'Between the shoulders of the die. About 5 times the thickness is typical for coining' : S.me === 'bot' ? 'Between the shoulders of the die. 6 to 10 times the thickness is typical' : 'Between the shoulders of the die. 6 to 12 times the thickness is typical'; },
+        calc: function (S) {
+            var r = { w: S.me === 'wipe' };
+            if (!r.w && S.V < 2.5 * S.t) { return { err: 'The die opening is less than 2.5 times the thickness, so the sheet does not enter the die. Choose a wider die.', badge: 'Check the die opening' }; }
+            r.C = M.coef(S.cf, S.t, S.V); r.air = M.air(S.Rm, S.t, S.V, S.cf); r.f = USUAL[S.me] ? S.fb : 1; r.at = function (V, t) { return r.w ? M.wipe(S.Rm, t, S.rp, S.rd) : r.f * M.air(S.Rm, t, V, S.cf); };
+            r.q = r.at(S.V, S.t); r.F = r.q * S.L; r.a = 1 + S.al / 100; r.Fa = r.F * r.a; r.u = r.Fa / S.Fm; r.pad = r.w ? r.F / 3 : 0; r.vt = S.V / S.t; r.uf = (r.Fa + r.pad * r.a) / S.Fm;
+            r.okF = r.uf <= 1 + 1e-9; r.okL = S.L <= S.Lm + 1e-9; r.okT = r.q * r.a <= S.qt * (1 + 1e-9); r.lo = S.me === 'coin' ? 4 : 6; r.hi = S.me === 'coin' ? 6 : 12; r.okV = r.w || (r.vt >= r.lo - 1e-6 && r.vt <= r.hi + 1e-6); r.ok = r.okF && r.okL && r.okT;
+            r.Lmax = S.Fm / (r.q * r.a * (r.w ? 4 / 3 : 1));
+            return r;
+        },
+        out: function (S, r, H) {
+            var m = M.mat(S.mat), bad = !r.okF ? 'Press brake overloaded' : !r.okT ? 'Tooling overloaded' : !r.okL ? 'Bend longer than the machine' : '';
+            H.place(ME[S.me], (m ? m[1] : 'Material of ' + show('stress', S.Rm, 4)) + ', ' + show('len', S.t, 4) + ' × ' + show('len', S.L, 5) + (r.w ? '' : ', V ' + show('len', S.V, 4)));
+            H.status(bad || 'Passes', bad ? 'danger' : r.okV ? 'success' : 'warning', r.okV ? sig(100 * r.uf, 3) + ' % of the rated force' : 'Die opening is ' + sig(r.vt, 3) + ' times the thickness');
+            H.facts([['Forming force', show('press2', r.F, 4), C.units === 'imp' ? sig(r.F / 9806.65, 4) + NB + 'metric tonnes' : tonne(r.F)], ['Force for each unit length', show('press1', r.q, 4), 'Tooling is rated at ' + show('press1', S.qt, 4), r.okT], ['Force with the allowance', show('press2', r.Fa, 4), sig(S.al, 3) + ' % allowance'], ['Utilisation of the machine', sig(100 * r.uf, 3) + ' %', (r.w ? 'With the pad force, of ' : 'Of ') + show('press2', S.Fm, 4), r.okF], ['Maximum bend length', C.safe('len', Math.min(r.Lmax, S.Lm), 4, -1).t, r.Lmax < S.Lm ? 'At the rated force' : 'Working length of the machine', r.okL && r.okF], r.w ? ['Pad force', show('press2', r.pad, 4), 'One third of the punch force'] : ['Die opening ÷ thickness', sig(r.vt, 3), r.lo + ' to ' + r.hi + ' is typical', r.okV ? undefined : false]]);
+            H.note((!r.okV ? (r.vt < r.lo ? 'The die is narrow for this thickness. The force and the marks on the sheet increase, and the sheet can crack. ' : 'The die is wide for this thickness. The inside radius increases and the angle is less accurate. ') : '') + (!r.okF && !r.w && S.me === 'air' ? needV(S, r) : '') + (S.me === 'coin' || S.me === 'bot' ? 'The multiple of the air bending force varies with the tooling and the punch radius. Confirm it with a trial bend. ' : ''));
+            H.checks([['Force on the press brake', show('press2', r.uf * S.Fm, 4), 'Maximum ' + show('press2', S.Fm, 4), r.okF ? 1 : -1], ['Load on the tooling', show('press1', r.q * r.a, 4), 'Maximum ' + show('press1', S.qt, 4), r.okT ? 1 : -1], ['Bend length', show('len', S.L, 5), 'Maximum ' + show('len', S.Lm, 5), r.okL ? 1 : -1]].concat(r.w ? [] : [['Die opening ÷ thickness', sig(r.vt, 3), r.lo + ' to ' + r.hi, r.okV ? 1 : 0]]));
+            H.table([['Force for each unit length', show('press1', r.q, 5), r.w ? '0.33 Rm t² ÷ (rp + rd + t)' : r.f > 1 ? sig(r.f, 3) + ' times air bending' : 'C Rm t² ÷ V']].concat(r.w ? [] : [['Force coefficient', sig(r.C, 4), S.cf === 'din' ? '1 + 4 t ÷ V' : 'Constant'], ['Inside radius in air bending', show('len', (m ? m[3] : 0.16) * S.V, 3), sig(100 * (m ? m[3] : 0.16), 3) + ' % of the die opening'], ['Minimum flange at 90°', show('len', M.flange(S.V, Math.PI / 2), 3), 'Measured to the outside apex']]).concat([['Forming force', show('press2', r.F, 5), 'Over ' + show('len', S.L, 5)], ['In metric tonnes', sig(r.F / 9806.65, 4) + NB + 't', '1 t = 9.807 kN'], ['In US tons', sig(r.F / 8896.4432, 4) + NB + 'tonf', '1 tonf = 8.896 kN'], ['Force with the allowance', show('press2', r.Fa, 5), 'For the choice of the machine']]));
+            var q = [];
+            if (!r.w) { M.DIES.filter(function (V) { return V >= 5 * S.t && V <= 16 * S.t; }).concat(M.DIES.filter(function (V) { return V >= 5 * S.t && V <= 16 * S.t; }).length ? [] : [S.V]).forEach(function (V) { var a = r.at(V, S.t); q.push([show('len', V, 4), sig(V / S.t, 3), sig(C.fromSI('press1', a), 4), sig(C.fromSI('press2', a * S.L), 4), sig(100 * a * S.L * r.a / S.Fm, 3) + ' %', V]); }); }
+            else { [0, 1, 2, 3, 4, 6].forEach(function (k) { var a = M.wipe(S.Rm, S.t, S.rp, k * S.t); q.push(['Die radius ' + show('len', k * S.t, 3), k + '', sig(C.fromSI('press1', a), 4), sig(C.fromSI('press2', a * S.L), 4), sig(100 * a * S.L * r.a * 4 / 3 / S.Fm, 3) + ' %', -1]); }); }
+            H.grid([r.w ? 'Die' : 'Die opening', '÷ thickness', 'Force for each unit length (' + C.unit('press1') + ')', 'Forming force (' + C.unit('press2') + ')', 'Utilisation'], q.map(function (a) { return a.slice(0, 5); }), q.findIndex(function (a) { return Math.abs(a[5] - S.V) < 1e-6; }), 'clsTable');
+            H.bar('Press brake', show('press2', r.F, 4) + ' · ' + sig(100 * r.uf, 3) + ' % of the rating');
+        },
+        figs: function (S, r, H, w) {
+            var full = H.two() ? 2 * w + 24 : w, W2 = Math.min(w, 520), m = M.mat(S.mat), un = C.unit('press2'), k = S.L * r.a * (r.w ? 4 / 3 : 1), ri = Math.max((m ? m[3] : 0.16) * S.V, 0.05 * S.t), da = 88 / DEG, b = S.me === 'air' ? Math.PI / 2 : da, leg = U.legend([['tp-k1', 'Force with the allowance'], ['fr-ln-max', 'Rated force']]);
+            $('figA').innerHTML = (r.w ? D.wiping({ W: Math.min(full, 560), t: S.t, rp: S.rp, rd: S.rd, t2: { t: C.mm('t ' + dn(S.t)), F: 'F ' + show('press2', r.F, 4), c: C.mm('Punch radius ' + dn(S.rp)) + ', ' + C.mm('die radius ' + dn(S.rd)) } }) : D.brake({ W: Math.min(full, 560), V: S.V, t: S.t, b: b, da: da, pa: 86 / DEG, rd: Math.min(0.08 * S.V, S.t), r: S.me === 'coin' ? 0.45 * S.t : ri, rp: S.me === 'coin' ? 0.45 * S.t : 0.7 * ri, t2: { V: C.mm('V ' + dn(S.V)), t: C.mm('t ' + dn(S.t)), F: 'F ' + show('press2', r.F, 4) } })) + U.legend([['ax-driven', 'Sheet', 1], ['wd-sw-part', 'Punch and die', 1], ['sg-ln-load', 'Force']]);
+            function ch(id, x0, x1, f, xn, now) { var a = [], i; for (i = 0; i <= 80; i++) { var x = x0 + (x1 - x0) * i / 80; a.push([C.fromSI('len', x), C.fromSI('press2', f(x) * k)]); } var top = C.fromSI('press2', S.Fm), hi = Math.max.apply(null, a.map(function (p) { return p[1]; })), show_ = top < 6 * hi; $(id).innerHTML = U.chart({ W: W2, H: 230, series: (show_ ? [{ pts: [[a[0][0], top], [a[80][0], top]], cls: 'pl-lim' }] : []).concat([{ pts: a, cls: 'tp-s1' }]), name: 'Force on the press brake', unit: un, xName: xn, xmin: a[0][0], xmax: a[80][0], dots: [[C.fromSI('len', now), C.fromSI('press2', r.q * k), show('press2', r.q * k, 4), 'pl-dot']] }) + leg; }
+            if (r.w) { ch('figB', 0, Math.max(6 * S.t, 1.3 * S.rd), function (x) { return M.wipe(S.Rm, S.t, S.rp, x); }, 'Die radius (' + C.unit('len') + ')', S.rd); }
+            else { ch('figB', Math.min(5 * S.t, S.V * 0.9), Math.max(16 * S.t, S.V * 1.1), function (x) { return r.at(x, S.t); }, 'Die opening (' + C.unit('len') + ')', S.V); }
+            ch('figC', 0.4 * S.t, 1.6 * S.t, function (x) { return r.at(S.V, x); }, 'Thickness (' + C.unit('len') + ')', S.t);
+        }
+    });
+    /* the smallest die opening that brings the force within the rating, rounded up, when one lies in the typical range */
+    function needV(S, r) {
+        var ok = function (V) { return r.at(V, S.t) * S.L * r.a <= S.Fm; }, a = S.V, b = r.hi * S.t, c, i;
+        if (!(b > a) || !ok(b)) { return 'No die opening up to ' + r.hi + ' times the thickness brings the force within the rating. Shorten the bend or use a press brake with a higher rating. '; }
+        for (i = 0; i < 60; i++) { c = (a + b) / 2; if (ok(c)) { b = c; } else { a = c; } }
+        return 'A die opening of at least ' + C.safe('len', b, 4, 1, ok).t + ' brings the force within the rating. ';
+    }
+})();
+});
+</script>
+</body>
+</html>

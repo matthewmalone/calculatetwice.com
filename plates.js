@@ -17,10 +17,10 @@
         { name: 'Cast steel', rho: 7800, E: 200000, su: 450, sy: 250, nu: 0.3, g: 11.7 },
         { name: 'Cast iron, ordinary', rho: 7200, E: 60000, su: 165, sy: 100, nu: 0.25, g: 8.5 },
         { name: 'Cast iron, good grade', rho: 7200, E: 120000, su: 210, sy: 125, nu: 0.25, g: 8.5 },
-        { name: 'Aluminium alloy 1100-H14 (99% Al)', rho: 2710, E: 69600, su: 125, sy: 115, nu: 0.33, g: 22.9 },
-        { name: 'Aluminium alloy 2014-T6 (4.4% Cu)', rho: 2800, E: 73100, su: 483, sy: 414, nu: 0.33, g: 22.9 },
+        { name: 'Aluminium alloy 1100-H14 (99 % Al)', rho: 2710, E: 69600, su: 125, sy: 115, nu: 0.33, g: 22.9 },
+        { name: 'Aluminium alloy 2014-T6 (4.4 % Cu)', rho: 2800, E: 73100, su: 483, sy: 414, nu: 0.33, g: 22.9 },
         { name: 'Aluminium alloy 2024-T3', rho: 2800, E: 73100, su: 483, sy: 345, nu: 0.33, g: 22.9 },
-        { name: 'Aluminium alloy 6061-T6 (1% Mg)', rho: 2710, E: 68900, su: 310, sy: 276, nu: 0.33, g: 22.9 },
+        { name: 'Aluminium alloy 6061-T6 (1 % Mg)', rho: 2710, E: 68900, su: 310, sy: 276, nu: 0.33, g: 22.9 },
         { name: 'Bronze', rho: 8800, E: 100000, su: 200, sy: 110, nu: 0.34, g: 17.5 },
         { name: 'Phosphor bronze', rho: 8700, E: 120000, su: 250, sy: 138, nu: 0.34, g: 17.5 }
     ];
@@ -591,7 +591,7 @@
         this.poly([[x2, y2], [x2 - h * Math.cos(a - w), y2 - h * Math.sin(a - w)], [x2 - h * Math.cos(a + w), y2 - h * Math.sin(a + w)]], 'wd-loadhead', true);
         if (label) { this.text(lp[0], lp[1], label, 'wd-ltxt', lp[2]); }
     };
-    Pen.prototype.dimH = function (xa, xb, yFrom, yAt, t) {
+    Pen.prototype.dimH = function (xa, xb, yFrom, yAt, t) { t = window.CORE.mm(t);
         var me = this, y = yAt;
         [xa, xb].forEach(function (x) { me.line(x, yFrom + (y > yFrom ? 2 : -2), x, y + (y > yFrom ? 4 : -4), 'wd-ext'); });
         this.line(xa, y, xb, y, 'wd-dim');
@@ -599,7 +599,7 @@
         if (Math.abs(xb - xa) < t.length * 6.6 + 8) { this.text(Math.max(xa, xb) + 6, y + 4, t, 'wd-dtxt'); }
         else { this.text((xa + xb) / 2, y - 6, t, 'wd-dtxt', 'middle'); }
     };
-    Pen.prototype.dimV = function (ya, yb, xFrom, xAt, t, right) {
+    Pen.prototype.dimV = function (ya, yb, xFrom, xAt, t, right) { t = window.CORE.mm(t);
         var me = this, x = xAt;
         [ya, yb].forEach(function (y) { me.line(xFrom + (x > xFrom ? 2 : -2), y, x + (x > xFrom ? 4 : -4), y, 'wd-ext'); });
         this.line(x, ya, x, yb, 'wd-dim');
@@ -718,7 +718,7 @@
         /* point marker */
         if (V.along) { P.line(X(V.r), yT - 6, X(V.r), yB + 6, 'pl-mark'); }
         /* the thickness and the deflection on the section; the diameters go on the top view */
-        P.text(X(a) + 22, (yT + yB) / 2 + 4, 't ' + nl(V.t), 'wd-dtxt');
+        P.text(X(a) + 22, (yT + yB) / 2 + 4, C.mm('t ' + nl(V.t)), 'wd-dtxt');
         var label = 'Deflection ' + nl(Math.abs(V.ymax)) + ' ' + C.unit('len');
         P.text(cx + (b > 0 ? b * sc + 8 : 8), mid - (V.ymax < 0 ? -amp - 12 : amp + 4), label, 'pl-dtxt', 'start');
         var yc1 = Math.max(yB + 48, mid + (V.ymax < 0 ? amp + 30 : 0));
@@ -749,8 +749,8 @@
             if (r0 * sp > 3) { P.circle(cx, pcy, r0 * sp, 'pl-lring'); callout(-1, r0 * sp, 'W on Ø' + nl(2 * r0), 'pl-ctxt'); }
             else { P.circle(cx, pcy, 3.5, 'pl-lpt'); callout(-1, 3.5, 'W at the centre', 'pl-ctxt'); }
         } else if (V.kind === 2) {
-            callout(-1, (from + a) / 2 * sp, from > 0 ? 'q from Ø' + nl(2 * from) : 'q all over', 'pl-ctxt');
-        } else { callout(-1, (from + a) / 2 * sp, from > b ? 'ΔT from Ø' + nl(2 * from) : 'ΔT all over', 'pl-ctxt pl-ctxt-hot'); }
+            callout(-1, (from + a) / 2 * sp, from > 0 ? 'q from Ø' + nl(2 * from) : 'q over the whole plate', 'pl-ctxt');
+        } else { callout(-1, (from + a) / 2 * sp, from > b ? 'ΔT from Ø' + nl(2 * from) : 'ΔT over the whole plate', 'pl-ctxt pl-ctxt-hot'); }
         /* the outside diameter, its extension lines touching the rim */
         P.dimH(cx - R, cx + R, pcy, yD, 'Ø' + nl(2 * a));
         P.text(cx, pcy + R + 28, 'Top view', 'pl-vtxt', 'middle');
@@ -823,7 +823,7 @@
             P.text(x0 + b * sc + 6, yT - 26, 'q', 'wd-ltxt');
         }
         P.dimH(x0, x0 + b * sc, yB + 30, yB + 62, 'b ' + nl(b));
-        P.text(x0 + b * sc + 22, (yT + yB) / 2 + 4, 't ' + nl(V.t), 'wd-dtxt');   /* the thickness, beside the right support as on a round plate */
+        P.text(x0 + b * sc + 22, (yT + yB) / 2 + 4, C.mm('t ' + nl(V.t)), 'wd-dtxt');   /* the thickness, beside the right support as on a round plate */
         P.text(x0 + b * sc / 2, mid + amp + 15, 'Deflection ' + nl(Math.abs(V.ymax)) + ' ' + C.unit('len'), 'pl-dtxt', 'middle');
         P.text(x0 + b * sc / 2, yT - 46, 'Section across the short side', 'wd-small', 'middle');
         return P.svg('Section across the short side of the plate', W);

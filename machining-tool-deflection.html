@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Deflection Calculator: End Mill and Boring Bar</title>
+    <meta name="description" content="Calculate end mill, boring bar and drill deflection from cutting force, diameter and overhang, with bending stress and maximum overhang.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/machining-tool-deflection.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Tool Deflection Calculator: End Mill and Boring Bar">
+    <meta property="og:description" content="Calculate end mill, boring bar and drill deflection from cutting force, diameter and overhang, with bending stress and maximum overhang.">
+    <meta property="og:url" content="https://www.calculatetwice.com/machining-tool-deflection.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tool Deflection Calculator: End Mill and Boring Bar">
+    <meta name="twitter:description" content="Calculate end mill, boring bar and drill deflection from cutting force, diameter and overhang, with bending stress and maximum overhang.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/machining-tool-deflection.html#app", "name": "Tool Deflection Calculator", "alternateName": "Machining Tool Deflection", "url": "https://www.calculatetwice.com/machining-tool-deflection.html", "description": "Calculate end mill, boring bar and drill deflection from cutting force, diameter and overhang, with bending stress and maximum overhang.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Machining", "keywords": ["end mill deflection calculator", "boring bar deflection", "tool overhang", "tool stickout", "carbide tool stiffness", "cutter deflection"], "about": [{"@type": "Thing", "name": "Machining Tool Deflection"}, {"@type": "Thing", "name": "Machining"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/machining-tool-deflection.html#webpage", "url": "https://www.calculatetwice.com/machining-tool-deflection.html", "name": "Tool Deflection Calculator: End Mill and Boring Bar", "description": "Calculate end mill, boring bar and drill deflection from cutting force, diameter and overhang, with bending stress and maximum overhang.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/machining-tool-deflection.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/machining-tool-deflection.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/machining-tool-deflection.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://www.calculatetwice.com/#sec-manufacturing"}, {"@type": "ListItem", "position": 3, "name": "Machining", "item": "https://www.calculatetwice.com/#grp-machining"}, {"@type": "ListItem", "position": 4, "name": "Machining Tool Deflection", "item": "https://www.calculatetwice.com/machining-tool-deflection.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#machining-tool-deflection">Machining Tool Deflection</a>
+        <a href="#tool">Tool</a>
+        <a href="#load">Load</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#materials">Tool Materials Compared</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="machining-tool-deflection">
+        <h1 class="mb-3">Machining Tool Deflection</h1>
+        <p>Calculate the deflection and bending stress of end mills, boring bars, turning tools, drills and tools in extensions. The page adds the give of the holder and finds the required diameter and the maximum overhang for the accuracy needed.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Machining Tool Deflection</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#tool" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="tool">
+        <h2 class="border-top pt-4 mt-5">Tool</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_ty">
+            <label for="in_ty">Tool</label>
+            <select class="form-select" id="in_ty" data-k="ty"><option value="mill">End mill</option><option value="bore">Boring bar, round</option><option value="sq">Turning tool, rectangular shank</option><option value="drill">Twist drill</option><option value="ext">Tool in an extension</option></select>
+        </div>
+        <div class="calc-row" id="r_mt">
+            <label for="in_mt">Tool material</label>
+            <select class="form-select" id="in_mt" data-k="mt"><option value="steel">Steel</option><option value="hss">High speed steel</option><option value="hm">Tungsten heavy metal</option><option value="c">Solid carbide</option><option value="own">Entered elastic modulus</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_E">
+            <label for="in_E">Elastic modulus, E</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_E" data-k="E" data-kind="gpa" data-min="1e9" data-max="1e12" step="any" inputmode="decimal"><span class="input-group-text" data-unit="gpa"></span></div>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D"><span id="DName">Diameter, D</span><span class="calc-hint"><span id="DHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="len" data-min="0.05" data-max="1000" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_dh">
+            <label for="in_dh">Diameter of the coolant hole<span class="calc-hint">Zero for a solid bar</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dh" data-k="dh" data-kind="len" data-min="0" data-max="900" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_b">
+            <label for="in_b">Width of the shank, b<span class="calc-hint">Square to the cutting force</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_b" data-k="b" data-kind="len" data-min="0.5" data-max="500" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_hh">
+            <label for="in_hh">Height of the shank, h<span class="calc-hint">In the direction of the cutting force</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_hh" data-k="hh" data-kind="len" data-min="0.5" data-max="500" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_Lf">
+            <label for="in_Lf">Length of the flutes<span class="calc-hint">From the tip</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Lf" data-k="Lf" data-kind="len" data-min="0.1" data-max="2000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_q">
+            <label for="in_q">Effective diameter of the flutes ÷ diameter<span class="calc-hint">About 0.8 for an end mill</span></label>
+            <input type="number" class="form-control" id="in_q" data-k="q" data-min="0.3" data-max="1" data-d="2" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_De">
+            <label for="in_De">Diameter of the extension</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_De" data-k="De" data-kind="len" data-min="0.05" data-max="1000" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Lt">
+            <label for="in_Lt">Length of the tool out of the extension</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Lt" data-k="Lt" data-kind="len" data-min="0.1" data-max="5000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Overhang, L<span class="calc-hint">Total length out of the holder</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="0.1" data-max="10000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Cutting force across the tool, F<span class="calc-hint">The part of the cutting force square to the axis of the tool</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="force" data-min="0.01" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force"></span></div>
+        </div>
+        <div class="calc-row" id="r_a">
+            <label for="in_a">Distance of the force from the tip<span class="calc-hint">Half of the axial engagement for an end mill</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_a" data-k="a" data-kind="len" data-min="0" data-max="5000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_hs">
+            <label for="in_hs">Holder</label>
+            <select class="form-select" id="in_hs" data-k="hs"><option value="rig">Rigid</option><option value="k">Enter its stiffness</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_kh">
+            <label for="in_kh">Stiffness of the holder and spindle at the tool<span class="calc-hint">20 N/µm to 100 N/µm has been measured for end mills in their holders</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_kh" data-k="kh" data-kind="rig" data-min="0.01" data-max="100000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="rig"></span></div>
+        </div>
+        <div class="calc-row" id="r_da">
+            <label for="in_da">Allowable deflection at the tip<span class="calc-hint">From the accuracy needed. A wall or a hole moves by the full deflection</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_da" data-k="da" data-kind="um" data-min="0.01" data-max="100000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="um"></span></div>
+        </div>
+        <div class="calc-row" id="r_sa">
+            <label for="in_sa">Allowable bending stress<span class="calc-hint">Leave blank to see the stress only</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sa" data-k="sa" data-null placeholder="Not checked" data-kind="stress" data-min="1" data-max="10000" data-d="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="materials">
+        <h2 class="border-top pt-4 mt-5">Tool Materials Compared</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The tool is a cantilever fixed in its holder. Its deflection grows with the third power of the overhang and falls with the fourth power of the diameter. Halving the overhang makes a tool eight times stiffer, and 20 % more diameter makes it twice as stiff.</li>
+            <li>The flutes of an end mill weaken it. In deflection it acts like a plain rod of about 0.8 times its diameter, within about 7 % for common shapes. Set the ratio to the core of the tool for a drill or an open flute.</li>
+            <li>The holder and the spindle give way as well. Their deflection is added to that of the tool. For a short, thick tool this is often the larger part.</li>
+            <li>The deflection of a boring bar in the radial direction changes the bore by twice its value. A cut with the same force leaves the same error, so a spring pass or an equal depth of cut for the last two passes helps to hit the size.</li>
+            <li>The result is static. Long tools chatter before they reach a harmful static deflection. Boring bars cut without chatter up to an overhang of about 4 diameters in steel, 6 diameters in tungsten heavy metal and 6 to 8 diameters in solid carbide. Damped bars reach 10 diameters and more.</li>
+            <li>The required diameter keeps the overhang, the length of the flutes, the coolant hole and the extension as entered. The required height keeps the width of the shank.</li>
+            <li>The maximum overhang keeps the diameters and changes the length of the shank or the extension. It does not fall below the length of the flutes or the length of the tool out of its extension.</li>
+            <li>Both values hold for the deflection and, when an allowable stress is entered, for the bending stress in every section.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Deflection and stress: beam theory of a cantilever with one or two sections.</li>
+            <li>Effective diameter of fluted tools: published tests and models of end mills. Elastic modulus: typical values of tool materials.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Deflection</h3>
+<dl class="eq-list">
+<dt>Tool of one section</dt><dd><span class="eq"><var>δ</var> = <span class="eq-fr"><span><var>F</var> (<var>L</var> − <var>a</var>)<sup>2</sup> (2 <var>L</var> + <var>a</var>)</span><span>6 <var>E</var> <var>I</var></span></span></span><span class="eq-note">For a = 0 this is F L³ ÷ (3 E I)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Deflection at the tip</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Cutting force across the tool</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Overhang</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Distance of the force from the tip</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Elastic modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>mm⁴</td></tr></tbody></table></dd>
+<dt>Tool of two sections, force at the tip</dt><dd><span class="eq"><var>δ</var> = <span class="eq-fr"><span><var>F</var></span><span>3 <var>E</var></span></span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>L</var><sub>2</sub><sup>3</sup></span><span><var>I</var><sub>2</sub></span></span> + <span class="eq-fr"><span><var>L</var><sup>3</sup> − <var>L</var><sub>2</sub><sup>3</sup></span><span><var>I</var><sub>1</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><span class="eq-note">With the force away from the tip, the page adds up the bending along the tool</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Deflection at the tip</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Cutting force across the tool</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Elastic modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Overhang</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var><sub>2</sub>, <var>I</var><sub>2</sub></span></th><td>Length and second moment of the flutes, or of the tool in an extension</td><td>mm, mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>1</sub></span></th><td>Second moment of the shank or the extension</td><td>mm⁴</td></tr></tbody></table></dd>
+<dt>Total deflection</dt><dd><span class="eq"><var>δ</var><sub>t</sub> = <var>δ</var> + <span class="eq-fr"><span><var>F</var></span><span><var>k</var><sub>h</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>t</sub></span></th><td>Deflection at the tip with the holder</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Deflection of the tool</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Cutting force across the tool</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>h</sub></span></th><td>Stiffness of the holder and spindle</td><td>N/mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Section</h3>
+<dl class="eq-list">
+<dt>Round section</dt><dd><span class="eq"><var>I</var> = <span class="eq-fr"><span>π</span><span>64</span></span> (<var>D</var><sup>4</sup> − <var>d</var><sub>h</sub><sup>4</sup>), <var>W</var> = <span class="eq-fr"><span>2 <var>I</var></span><span><var>D</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Section modulus</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter, or 0.8 D for flutes</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>h</sub></span></th><td>Diameter of the coolant hole</td><td>mm</td></tr></tbody></table></dd>
+<dt>Rectangular shank</dt><dd><span class="eq"><var>I</var> = <span class="eq-fr"><span><var>b</var> <var>h</var><sup>3</sup></span><span>12</span></span>, <var>W</var> = <span class="eq-fr"><span><var>b</var> <var>h</var><sup>2</sup></span><span>6</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Section modulus</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>b</var>, <var>h</var></span></th><td>Width and height, h in the direction of the force</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bending stress</dt><dd><span class="eq"><var>σ</var> = <span class="eq-fr"><span><var>F</var> <var>l</var></span><span><var>W</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Bending stress at a section</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Cutting force across the tool</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Distance from the force to the section</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Section modulus</td><td>mm³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Design</h3>
+<dl class="eq-list">
+<dt>Required diameter for the deflection</dt><dd><span class="eq"><var>D</var><sub>r</sub> = <var>D</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>δ</var></span><span><var>δ</var><sub>a</sub> − <var>F</var> ÷ <var>k</var><sub>h</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1 ÷ 4</sup></span><span class="eq-note">For a solid bar, an end mill or a drill. With a coolant hole or an extension the page finds the diameter by iteration</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>r</sub></span></th><td>Diameter that keeps the deflection, at the same overhang</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>D</var></span></th><td>Diameter now</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Deflection of the tool</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>a</sub></span></th><td>Allowable deflection</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var> ÷ <var>k</var><sub>h</sub></span></th><td>Deflection of the holder</td><td>mm</td></tr></tbody></table></dd>
+<dt>Required height for the deflection</dt><dd><span class="eq"><var>h</var><sub>r</sub> = <var>h</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>δ</var></span><span><var>δ</var><sub>a</sub> − <var>F</var> ÷ <var>k</var><sub>h</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1 ÷ 3</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>r</sub></span></th><td>Height that keeps the deflection, at the same width and overhang</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Height now</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Deflection of the tool</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>a</sub></span></th><td>Allowable deflection</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var> ÷ <var>k</var><sub>h</sub></span></th><td>Deflection of the holder</td><td>mm</td></tr></tbody></table></dd>
+<dt>Required size for the stress</dt><dd><span class="eq"><var>D</var><sub>r</sub> = <var>D</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>σ</var></span><span><var>σ</var><sub>a</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1 ÷ 3</sup>, <var>h</var><sub>r</sub> = <var>h</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>σ</var></span><span><var>σ</var><sub>a</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1 ÷ 2</sup></span><span class="eq-note">The larger of the sizes for deflection and stress governs</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>D</var><sub>r</sub>, <var>D</var></span></th><td>Required diameter and diameter now</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>r</sub>, <var>h</var></span></th><td>Required height and height now, at the same width</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Maximum bending stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Allowable bending stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Maximum overhang for the stress</dt><dd><span class="eq"><var>L</var><sub>σ</sub> = <var>a</var> + <span class="eq-fr"><span><var>σ</var><sub>a</sub> <var>W</var></span><span><var>F</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>σ</sub></span></th><td>Overhang at the allowable stress where the tool leaves the holder</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Distance of the force from the tip</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Allowable bending stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Section modulus of the shank or the extension</td><td>mm³</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Cutting force across the tool</td><td>N</td></tr></tbody></table></dd>
+<dt>Maximum overhang, one section with the force at the tip</dt><dd><span class="eq"><var>L</var><sub>max</sub> = <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>3 <var>E</var> <var>I</var> (<var>δ</var><sub>a</sub> − <var>F</var> ÷ <var>k</var><sub>h</sub>)</span><span><var>F</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1 ÷ 3</sup></span><span class="eq-note">In all other cases the page finds the overhang by iteration</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>max</sub></span></th><td>Overhang at the allowable deflection</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Elastic modulus</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>mm⁴</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>a</sub></span></th><td>Allowable deflection</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var> ÷ <var>k</var><sub>h</sub></span></th><td>Deflection of the holder</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Cutting force across the tool</td><td>N</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="machining-cutting-power.html">Machining Cutting Power</a><span class="text-body-secondary">Cutting force, torque and motor power of a cut.</span></li>
+            <li><a href="milling-speeds-and-feeds.html">Milling Speeds and Feeds</a><span class="text-body-secondary">Speed, feed, chip thinning and time of a milling cut.</span></li>
+            <li><a href="beam-deflection.html">Beam Deflection</a><span class="text-body-secondary">Deflection and stress of beams with any supports and loads.</span></li>
+            <li><a href="turning-speeds-and-feeds.html">Turning Speeds and Feeds</a><span class="text-body-secondary">Speed, feed and time of turning, boring and facing.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#machining-tool-deflection" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="machining.js?v=323e5bc8a6"></script>
+<script src="tool-draw.js?v=323e5bc8a6"></script>
+<script src="machining-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Machining Tool Deflection. The beam is in machining.js, the drawing in machining-draw.js, the charts in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MACHDRAW, M = window.MACHINING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, PI = Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(own) { $('in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + (own ? '<option value="own">Entered values</option>' : ''); }
+    function mname(S) { var m = M.mat(S.mat); return m ? m[1].split(',')[0] : 'Entered material'; }
+    /* the constants of the material: from the list or as entered */
+    function cons(S) { var m = M.mat(S.mat); return m ? [m[3], m[4]] : [S.k1, S.mc]; }
+    function typ(a) { return a ? (a.own ? 'Tool data ' : 'Typical ') + sig(C.fromSI('vc', a[0]), 3) + ' to ' + show('vc', a[1], 3) : 'No typical value for this tool and material'; }
+    /* the range of cutting speeds: from the list, or that of the tool maker where the list has none. Without either the speed cannot be judged */
+    function vrange(S, op) { var a = M.speeds(S.mat, op, S.tl), q; if (a) { return a; } if (S.vt0 === null || S.vt1 === null || S.vt1 < S.vt0) { return null; } q = [S.vt0, S.vt1]; q.own = true; return q; }
+    function vfits(v, a) { return a ? v >= a[0] * 0.98 && v <= a[1] * 1.02 : null; }
+    var NOV = 'The list has no cutting speed for this tool and material, so the speed is not verified. Enter the range from the data of the tool manufacturer. ';
+    function dn(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 4 : 3); }
+    function dl(v) { return dn(v) + NB + C.unit('len'); }
+    function feed(v) { return C.num(C.fromSI('frev', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('frev'); }
+    function tooth(v) { return C.num(C.fromSI('ftooth', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('ftooth'); }
+    function rp(n) { return C.num(n, n < 100 ? 1 : 0) + NB + 'rpm'; }
+    function tm(s) { return s < 100 ? sig(s, 3) + NB + 's' : s < 7200 ? sig(s / 60, 4) + NB + 'min' : sig(s / 3600, 4) + NB + 'h'; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 600; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    /* a new material or tool brings its typical cutting speed */
+    function speed(S, k, op) { if (k !== 'mat' && k !== 'tl') { return false; } if (S.mat === 'own') { return true; } var a = M.speeds(S.mat, op, S.tl); if (a) { S.vc = M.start(a); } var m = M.mat(S.mat); S.k1 = m[3]; S.mc = m[4]; return true; }
+    var EM = { steel: 210e9, hss: 220e9, hm: 330e9, c: 600e9 }, NAME = { mill: 'End mill', bore: 'Boring bar', sq: 'Turning tool', drill: 'Twist drill', ext: 'Tool in an extension' };
+    function um(v) { return C.units === 'imp' ? C.num(v / 25.4, 6) + NB + 'in' : sig(v * 1000, 4) + NB + 'µm'; }
+    /* the sections from the holder to the tip for an overhang L */
+    function secs(S, L) {
+        var a, b, l, f = function (x, name, len, h, fl) { return { I: x.I, W: x.W, len: len, h: h, name: name, fl: fl }; };
+        if (S.ty === 'bore') { return [f(M.round(S.D, S.dh), 'Bar', L, S.D)]; }
+        if (S.ty === 'sq') { return [f(M.rect(S.b, S.hh), 'Shank', L, S.hh)]; }
+        if (S.ty === 'ext') { l = Math.min(S.Lt, L); a = M.round(S.De, 0); b = M.round(S.D, 0); return (L > l + 1e-9 ? [f(a, 'Extension', L - l, S.De)] : []).concat([f(b, 'Tool', l, S.D)]); }
+        l = Math.min(S.Lf, L); a = M.round(S.D, 0); b = M.round(S.D * S.q, 0); return (L > l + 1e-9 ? [f(a, 'Shank', L - l, S.D)] : []).concat([f(b, 'Flutes', l, S.D, 1)]);
+    }
+    function run(S, L) { return M.bend({ F: S.F, L: L, E: S.E / 1e6, a: Math.min(S.a, L * 0.999), kh: S.hs === 'k' ? S.kh * 1000 : 0, sec: secs(S, L) }); }
+    function top(b) { return Math.max.apply(null, b.s); }
+    /* the tool with some of its values replaced */
+    function alt(S, o) { var q = {}; Object.keys(S).forEach(function (k) { q[k] = S[k]; }); Object.keys(o).forEach(function (k) { q[k] = o[k]; }); return q; }
+    /* the tool with another diameter, or another height of the shank. Everything else stays */
+    function sized(S, v) { return alt(S, S.ty === 'sq' ? { hh: v } : { D: v }); }
+    var DEF = function (S, b) { return b.tot <= S.da / 1000 * (1 + 1e-9); }, STR = function (S, b) { return S.sa === null || top(b) <= S.sa * (1 + 1e-9); }, BOTH = function (S, b) { return DEF(S, b) && STR(S, b); };
+    /* the smallest value of a range that passes, or the largest one with up = false. Null when none does */
+    function edge(lo, hi, up, ok) { var i, m; if (!ok(up ? hi : lo)) { return null; } if (ok(up ? lo : hi)) { return up ? lo : hi; } for (i = 0; i < 90; i++) { m = (lo + hi) / 2; if (ok(m) === up) { hi = m; } else { lo = m; } } return up ? hi : lo; }
+    function need(S, test) { return edge(S.ty === 'bore' ? S.dh * 1.0001 + 1e-6 : 1e-4, S.ty === 'sq' ? 500 : 1000, true, function (v) { return test(S, run(sized(S, v), S.L)); }); }
+    /* the shortest overhang that can be set: the flutes or the tool stay out of the holder */
+    function least(S) { return S.ty === 'ext' ? S.Lt : (S.ty === 'mill' || S.ty === 'drill') && S.L >= S.Lf ? Math.max(S.Lf, S.a * 1.0001) : S.a * 1.0001 + 1e-6; }
+    function reach(S, test) { return edge(least(S), 1e4, false, function (L) { return test(S, run(S, L)); }); }
+    U.page({
+        key: 'ct.tooldefl.v1', anchor: 'machining-tool-deflection', name: 'Tool deflection',
+        def: { u: 'si', ty: 'mill', mt: 'c', E: 600e9, D: 16, dh: 0, b: 25, hh: 25, Lf: 32, q: 0.8, De: 32, Lt: 40, L: 50, F: 300, a: 6, hs: 'k', kh: 33, da: 20, sa: null },
+        after: function (S, k) {
+            if (k === 'mt' && S.mt !== 'own') { S.E = EM[S.mt]; return true; }
+            if (k === 'ty') { if (S.ty === 'bore') { S.D = 25; S.L = 90; S.a = 0; S.mt = 'steel'; } else if (S.ty === 'sq') { S.L = 35; S.a = 0; S.mt = 'steel'; } else if (S.ty === 'ext') { S.D = 16; S.L = 120; S.a = 5; S.mt = 'steel'; } else { S.D = 16; S.q = S.ty === 'mill' ? 0.8 : 0.7; S.Lf = S.ty === 'mill' ? 32 : 90; S.L = S.ty === 'mill' ? 50 : 100; S.a = S.ty === 'mill' ? 6 : 0; S.F = S.ty === 'drill' ? 50 : S.F; S.mt = S.ty === 'mill' ? 'c' : 'hss'; } S.E = EM[S.mt]; return true; }
+            return false;
+        },
+        rows: function (S) { var t = S.ty, f = t === 'mill' || t === 'drill'; row('E', S.mt === 'own'); row('D', t !== 'sq'); row('dh', t === 'bore'); row('b', t === 'sq'); row('hh', t === 'sq'); row('Lf', f); row('q', f); row('De', t === 'ext'); row('Lt', t === 'ext'); row('kh', S.hs === 'k'); $('DName').textContent = t === 'ext' ? 'Diameter of the tool, D' : 'Diameter, D'; $('DHint').textContent = f ? 'Of the shank and over the cutting edges' : ''; },
+        calc: function (S) {
+            if (S.ty === 'bore' && S.dh >= S.D) { return { err: 'The coolant hole must be smaller than the bar.', badge: 'Check the hole' }; }
+            if (S.a >= S.L) { return { err: 'The force must act within the overhang of ' + dl(S.L) + '.', badge: 'Check the force' }; }
+            if (S.ty === 'ext' && S.Lt > S.L) { return { err: 'The tool out of the extension is longer than the overhang.', badge: 'Check the lengths' }; }
+            var r = { b: run(S, S.L), sec: secs(S, S.L), da: S.da / 1000 }; r.k = S.F / r.b.tot; r.left = r.da - r.b.hold; r.ok = DEF(S, r.b); r.smax = top(r.b); r.js = r.b.s.indexOf(r.smax); r.main = S.ty === 'sq' ? S.hh : S.D;
+            r.fit = function (v) { return BOTH(S, run(sized(S, v), S.L)); }; r.go = function (L) { return BOTH(S, run(S, L)); };
+            r.need = need(S, BOTH); r.nd = need(S, DEF); r.ns = S.sa === null ? null : need(S, STR); r.Lx = reach(S, BOTH); r.Ld = reach(S, DEF); r.Ls = S.sa === null || r.sec.length < 2 ? null : reach(S, function (Q, b) { return b.s.length < 2 || b.s[0] <= Q.sa * (1 + 1e-9); }); if (S.sa !== null && r.sec.length < 2) { r.Ls = reach(S, STR); }
+            /* an extension and its tool enlarged together */
+            r.both = null; if (S.ty === 'ext') { r.grow = function (s) { return BOTH(S, run(alt(S, { D: S.D * s, De: S.De * s }), S.L)); }; r.both = edge(0.01, 100, true, r.grow); }
+            r.sok = S.sa === null ? null : STR(S, r.b); r.ld = S.L / (S.ty === 'ext' ? S.De : r.main); r.pass = r.ok && r.sok !== false; return r;
+        },
+        out: function (S, r, H) {
+            var dn_ = S.ty === 'sq' ? 'Height' : 'Diameter', mat = { steel: 'steel', hss: 'high speed steel', hm: 'heavy metal', c: 'solid carbide', own: 'E ' + show('gpa', S.E, 4) }[S.mt], lim = S.ty === 'bore' ? { steel: 4, hss: 4, hm: 6, c: 8 }[S.mt] : 0, size = S.ty === 'sq' ? dn(S.b) + ' × ' + dl(S.hh) : S.ty === 'ext' ? 'Ø' + dn(S.D) + ' in Ø' + dl(S.De) : 'Ø' + dl(S.D);
+            var nm = dn_.toLowerCase(), fl = S.ty === 'mill' || S.ty === 'drill', needT = r.need === null ? 'None' : U.least('len', r.need, 5, r.fit), overT = r.Lx === null ? 'None' : r.Lx > 9999 ? 'No limit' : U.most('len', r.Lx, 5, r.go), part = S.ty === 'ext' ? 'tool' : fl ? 'flutes' : 'tool';
+            H.place(um(r.b.tot) + ' at the tip', NAME[S.ty] + ' ' + size + ', ' + mat + ', overhang ' + dl(S.L));
+            H.status(r.pass ? 'Passes' : !r.ok ? 'Deflection too large' : 'Stress too high', r.pass ? 'success' : 'danger', 'Allowable ' + um(r.da));
+            H.facts([['Deflection at the tip', um(r.b.tot), 'Tool ' + um(r.b.bend) + (r.b.hold > 0 ? ', holder ' + um(r.b.hold) : ''), r.ok], ['Maximum bending stress', show('stress', r.smax, 4), 'In the ' + r.sec[r.js].name.toLowerCase(), r.sok === null ? undefined : r.sok], ['Required ' + nm, needT, r.need === null ? r.left <= 0 ? 'The holder alone gives way too much' : S.ty === 'ext' ? 'The extension alone gives way too much' : 'Above the range of the page' : 'At this overhang' + (S.ty === 'sq' ? ' and width' : S.ty === 'ext' ? ' and extension' : '')], ['Maximum overhang', overT, r.Lx === null ? r.left <= 0 ? 'The holder alone gives way too much' : S.ty === 'ext' ? 'The tool alone is too slender' : fl ? 'The flutes alone are too slender' : 'Too slender at any length' : 'With this ' + nm], ['Stiffness at the tip', show('rig', r.k / 1000, 4), 'Force ÷ deflection']]);
+            H.note((r.left <= 0 ? 'The holder alone deflects by ' + um(r.b.hold) + '. Use a stiffer holder or a lower force. ' : !r.pass ? (r.Lx !== null && r.need !== null ? 'Shorten the overhang to ' + overT + ', or use a ' + nm + ' of at least ' + needT + '. ' : r.Lx !== null ? 'Shorten the overhang to ' + overT + '. ' : r.need !== null ? 'A shorter overhang does not help, because the ' + part + ' alone exceed' + (part === 'tool' ? 's' : '') + ' the limit. Use a ' + nm + ' of at least ' + needT + '. ' : 'No overhang or ' + nm + ' solves this alone. ') + (S.ty === 'ext' && r.need !== null && r.need > S.De ? 'This is larger than the extension. ' : '') + (S.ty === 'ext' && r.both !== null ? 'A tool of ' + U.least('len', S.D * r.both, 5, function (v) { return r.grow(v / S.D); }) + ' in an extension of ' + U.least('len', S.De * r.both, 5, function (v) { return r.grow(v / S.De); }) + ' also passes. ' : '') : '') + (lim && r.ld > lim ? 'The overhang is ' + sig(r.ld, 3) + ' diameters. Beyond about ' + lim + ' diameters this bar tends to chatter. ' : '') + (r.b.hold > r.b.bend ? 'The holder gives way more than the tool. ' : ''));
+            H.checks([['Deflection at the tip', um(r.b.tot), 'Up to ' + um(r.da), r.ok ? 1 : -1], ['Maximum bending stress', show('stress', r.smax, 4), S.sa === null ? 'Not entered' : 'Up to ' + show('stress', S.sa, 4), r.sok === null ? null : r.sok ? 1 : -1], ['Overhang ÷ ' + (S.ty === 'sq' ? 'height' : 'diameter'), sig(r.ld, 3), lim ? 'Up to ' + lim + ' without damping' : 'No general limit', lim ? r.ld <= lim * (1 + 1e-9) ? 1 : 0 : null]]);
+            H.table([['Deflection of the tool', um(r.b.bend), sig(100 * r.b.bend / r.b.tot, 3) + ' % of the total'], ['Deflection of the holder and spindle', um(r.b.hold), S.hs === 'k' ? '' : 'Taken as rigid'], ['Error on the diameter of a bore', um(2 * r.b.tot), 'When the force is radial'], ['Elastic modulus', show('gpa', S.E, 4), '']].concat(r.sec.map(function (q, i) { return ['Second moment of area, ' + q.name.toLowerCase(), C.units === 'imp' ? sig(q.I / 416231.43, 4) + NB + 'in⁴' : sig(q.I, 4) + NB + 'mm⁴', 'Bending stress ' + show('stress', r.b.s[i], 4)]; }), [['Required ' + nm + ' for the deflection', r.nd === null ? 'None' : U.least('len', r.nd, 5), 'At this overhang'], ['Required ' + nm + ' for the stress', S.sa === null ? '–' : r.ns === null ? 'None' : U.least('len', r.ns, 5), S.sa === null ? 'No allowable stress entered' : 'In all sections'], ['Maximum overhang for the deflection', r.Ld === null ? 'None' : r.Ld > 9999 ? 'No limit' : U.most('len', r.Ld, 5), 'With this ' + nm], ['Maximum overhang for the stress' + (r.sec.length > 1 ? ' in the ' + r.sec[0].name.toLowerCase() : ''), S.sa === null ? '–' : r.Ls === null ? 'None' : r.Ls > 9999 ? 'No limit' : U.most('len', r.Ls, 5), S.sa === null ? 'No allowable stress entered' : 'With this ' + nm]].concat(S.ty === 'ext' ? [['Tool and extension enlarged together', r.both === null ? 'None' : 'Ø' + U.least('len', S.D * r.both, 5, function (v) { return r.grow(v / S.D); }) + ' in Ø' + U.least('len', S.De * r.both, 5, function (v) { return r.grow(v / S.De); }), 'At this overhang']] : [], [['Maximum force', U.most('force', S.F * Math.min(r.da / r.b.tot, S.sa === null ? Infinity : S.sa / r.smax), 4), 'Same place and direction']])));
+            H.grid(['Material', 'Elastic modulus (' + C.unit('gpa') + ')', 'Deflection (' + (C.units === 'imp' ? 'in' : 'µm') + ')', 'Required ' + nm + ' (' + C.unit('len') + ')'], [['steel', 'Steel'], ['hss', 'High speed steel'], ['hm', 'Tungsten heavy metal'], ['c', 'Solid carbide']].map(function (m) { var b = r.b.bend * S.E / EM[m[0]], t = b + r.b.hold, q = need(alt(S, { E: EM[m[0]] }), BOTH); return [m[1], sig(C.fromSI('gpa', EM[m[0]]), 3), C.units === 'imp' ? C.num(t / 25.4, 6) : sig(t * 1000, 4), q === null ? '–' : U.leastN('len', q, 5)]; }), ['steel', 'hss', 'hm', 'c'].indexOf(S.mt), 'clsTable');
+            H.bar(um(r.b.tot) + ' at the tip', 'Allowable ' + um(r.da));
+        },
+        figs: function (S, r, H, w) {
+            var W2 = Math.min(w, 520), X = function (v) { return C.fromSI('len', v); }, Y = function (v) { return C.fromSI('um', v * 1000); }, a = [], b = [], i, L0 = Math.max(S.ty === 'ext' ? S.Lt : S.a * 1.05, S.L * 0.3), L1 = Math.max(S.L * 1.5, Math.min(r.Lx || 0, S.L * 3) * 1.1), d0 = S.ty === 'bore' ? Math.max(0.6, 1.05 * S.dh / S.D) : 0.6, d1 = Math.max(1.6, Math.min(3, r.need !== null ? r.need / r.main * 1.15 : 1.6)), high = 3 * Math.max(r.da, r.b.tot), cut = function (L) { return L.filter(function (p) { return p[1] <= Y(high); }); }, leg = U.legend([['tp-k1', 'Deflection'], ['fr-ln-max', 'Allowable']]);
+            var S1 = r.sec[0], S2 = r.sec[1]; $('figA').innerHTML = D.bent({ W: Math.min(H.two() ? 2 * w + 24 : w, 700), L: S.L, a: S.a, sec: r.sec, t: { L: 'L ' + dl(S.L), F: 'F ' + show('force', S.F, 4), d: um(r.b.tot), h1: (S.ty === 'sq' ? '' : 'Ø') + dl(S1.h), h2: S2 && S.ty === 'ext' ? 'Ø' + dl(S2.h) : '', hold: '' } }) + U.legend([['ax-driven', 'Tool, bend enlarged', 1], ['cd-sw-steel', 'Holder', 1], ['mk-lway', 'Without load'], ['wd-ln-load', 'Cutting force']]);
+            for (i = 0; i <= 80; i++) { var l = L0 + (L1 - L0) * i / 80, s = d0 + (d1 - d0) * i / 80; a.push([X(l), Y(run(S, l).tot)]); b.push([X(r.main * s), Y(run(sized(S, r.main * s), S.L).tot)]); }
+            var ch = function (id, x0, x1, p, xn, now) { $(id).innerHTML = U.chart({ W: W2, H: 230, series: [{ pts: [[x0, Y(r.da)], [x1, Y(r.da)]], cls: 'pl-lim' }, { pts: cut(p), cls: 'tp-s1' }], name: 'Deflection at the tip', unit: C.unit('um'), xName: xn + ' (' + C.unit('len') + ')', xmin: x0, xmax: x1, dots: [[now, Y(r.b.tot), um(r.b.tot), r.ok ? 'pl-dot rb-dot-ok' : 'pl-dot', 5]] }) + leg; };
+            ch('figB', X(L0), X(L1), a, 'Overhang', X(S.L)); ch('figC', X(r.main * d0), X(r.main * d1), b, S.ty === 'sq' ? 'Height of the shank, same width' : S.ty === 'ext' ? 'Diameter of the tool, same extension' : 'Diameter', X(r.main));
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>
