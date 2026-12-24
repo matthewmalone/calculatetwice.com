@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welding Preheat Calculator: EN 1011-2 and AWS D1.1</title>
+    <meta name="description" content="Calculate the welding preheat temperature of carbon and low alloy steel from composition, thickness, heat input and hydrogen, by EN 1011-2 and AWS D1.1.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/welding-preheat-temperature.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Welding Preheat Calculator: EN 1011-2 and AWS D1.1">
+    <meta property="og:description" content="Calculate the welding preheat temperature of carbon and low alloy steel from composition, thickness, heat input and hydrogen, by EN 1011-2 and AWS D1.1.">
+    <meta property="og:url" content="https://www.calculatetwice.com/welding-preheat-temperature.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Welding Preheat Calculator: EN 1011-2 and AWS D1.1">
+    <meta name="twitter:description" content="Calculate the welding preheat temperature of carbon and low alloy steel from composition, thickness, heat input and hydrogen, by EN 1011-2 and AWS D1.1.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/welding-preheat-temperature.html#app", "name": "Welding Preheat Calculator", "alternateName": "Welding Preheat Temperature", "url": "https://www.calculatetwice.com/welding-preheat-temperature.html", "description": "Calculate the welding preheat temperature of carbon and low alloy steel from composition, thickness, heat input and hydrogen, by EN 1011-2 and AWS D1.1.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Welding Procedure", "keywords": ["preheat temperature calculator", "EN 1011-2 method B", "AWS D1.1 preheat", "hydrogen cracking", "combined thickness"], "about": [{"@type": "Thing", "name": "Welding Preheat Temperature"}, {"@type": "Thing", "name": "Welding Procedure"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Method B, its range and the combined thickness: EN 1011-2.", "Place of measurement: EN ISO 13916. Compositions: the standards named in the list of steels."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/welding-preheat-temperature.html#webpage", "url": "https://www.calculatetwice.com/welding-preheat-temperature.html", "name": "Welding Preheat Calculator: EN 1011-2 and AWS D1.1", "description": "Calculate the welding preheat temperature of carbon and low alloy steel from composition, thickness, heat input and hydrogen, by EN 1011-2 and AWS D1.1.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/welding-preheat-temperature.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/welding-preheat-temperature.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/welding-preheat-temperature.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Springs, Fasteners and Joints", "item": "https://www.calculatetwice.com/#sec-springs-fasteners-and-joints"}, {"@type": "ListItem", "position": 3, "name": "Welding Procedure", "item": "https://www.calculatetwice.com/#grp-welding-procedure"}, {"@type": "ListItem", "position": 4, "name": "Welding Preheat Temperature", "item": "https://www.calculatetwice.com/welding-preheat-temperature.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#welding-preheat-temperature">Welding Preheat Temperature</a>
+        <a href="#steel">Steel</a>
+        <a href="#joint">Joint</a>
+        <a href="#welding">Welding</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#methods">Methods</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="welding-preheat-temperature">
+        <h1 class="mb-3">Welding Preheat Temperature</h1>
+        <p>Estimate the preheat of carbon and low alloy steels from the composition, plate thickness, joint, heat input, hydrogen and restraint by three methods, with the range of each. Compare the result with the planned preheat.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Welding Preheat Temperature</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#steel" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="steel">
+        <h2 class="border-top pt-4 mt-5">Steel</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_st">
+            <label for="in_st">Steel<span class="calc-hint">Fills in the limits of the standard. Choose Entered composition for a material certificate</span></label>
+            <select class="form-select" id="in_st" data-k="st"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_lv">
+            <label for="in_lv">Values from the standard</label>
+            <select class="form-select" id="in_lv" data-k="lv"><option value="hi">Maximum of each element</option><option value="mid">Middle of the range, where the standard gives one</option></select>
+        </div>
+        <div class="calc-row">
+            <span class="calc-label">Composition<span class="calc-hint">Per cent by mass. Use the ladle or product analysis of the material certificate where there is one</span></span>
+            <div class="wc-comp"><div><label class="small text-body-secondary" for="in_C">Carbon, C</label><div class="input-group"><input type="number" class="form-control" id="in_C" data-k="C" data-min="0" data-max="5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Si">Silicon, Si</label><div class="input-group"><input type="number" class="form-control" id="in_Si" data-k="Si" data-min="0" data-max="5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Mn">Manganese, Mn</label><div class="input-group"><input type="number" class="form-control" id="in_Mn" data-k="Mn" data-min="0" data-max="5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Cu">Copper, Cu</label><div class="input-group"><input type="number" class="form-control" id="in_Cu" data-k="Cu" data-min="0" data-max="5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Ni">Nickel, Ni</label><div class="input-group"><input type="number" class="form-control" id="in_Ni" data-k="Ni" data-min="0" data-max="12" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Cr">Chromium, Cr</label><div class="input-group"><input type="number" class="form-control" id="in_Cr" data-k="Cr" data-min="0" data-max="12" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Mo">Molybdenum, Mo</label><div class="input-group"><input type="number" class="form-control" id="in_Mo" data-k="Mo" data-min="0" data-max="5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_V">Vanadium, V</label><div class="input-group"><input type="number" class="form-control" id="in_V" data-k="V" data-min="0" data-max="2" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Nb">Niobium, Nb</label><div class="input-group"><input type="number" class="form-control" id="in_Nb" data-k="Nb" data-min="0" data-max="2" data-d="4" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_Ti">Titanium, Ti</label><div class="input-group"><input type="number" class="form-control" id="in_Ti" data-k="Ti" data-min="0" data-max="2" data-d="4" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div><div><label class="small text-body-secondary" for="in_B">Boron, B</label><div class="input-group"><input type="number" class="form-control" id="in_B" data-k="B" data-min="0" data-max="0.1" data-d="5" step="any" inputmode="decimal"><span class="input-group-text">%</span></div></div></div>
+        </div>
+        <div class="calc-row" id="r_wm">
+            <label for="in_wm">Weld metal<span class="calc-hint">The higher CET of steel and weld metal sets the preheat of method B</span></label>
+            <select class="form-select" id="in_wm" data-k="wm"><option value="low">CET at least 0.03 % below the steel</option><option value="own">Enter its CET</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_wc">
+            <label for="in_wc">CET of the weld metal<span class="calc-hint">Undiluted weld metal, from the data sheet of the filler</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_wc" data-k="wc" data-min="0.05" data-max="1" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+
+    <section id="joint">
+        <h2 class="border-top pt-4 mt-5">Joint</h2>
+        <div class="calc-row" id="r_jt">
+            <label for="in_jt">Joint</label>
+            <select class="form-select" id="in_jt" data-k="jt"><option value="butt">Butt joint</option><option value="tee">T joint with fillet welds</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_run">
+            <label for="in_run">Fillet weld</label>
+            <select class="form-select" id="in_run" data-k="run"><option value="multi">Several runs</option><option value="one">Single run</option></select>
+        </div>
+        <div class="calc-row" id="r_t1">
+            <label for="in_t1">Thickness of the first plate, t<sub>1</sub><span class="calc-hint"><span id="t1Hint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t1" data-k="t1" data-kind="len" data-min="1" data-max="500" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_t2">
+            <label for="in_t2">Thickness of the second plate, t<sub>2</sub><span class="calc-hint"><span id="t2Hint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t2" data-k="t2" data-kind="len" data-min="1" data-max="500" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_rs">
+            <label for="in_rs">Restraint<span class="calc-hint">High for repair welds in thick material. Used by the hydrogen control method of AWS D1.1</span></label>
+            <select class="form-select" id="in_rs" data-k="rs"><option value="low">Low, parts can move</option><option value="med">Medium, joined to other members</option><option value="high">High, almost no movement</option></select>
+        </div>
+    </section>
+
+    <section id="welding">
+        <h2 class="border-top pt-4 mt-5">Welding</h2>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Heat input, Q<span class="calc-hint">With the thermal efficiency included</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="hin" data-min="0.1" data-max="20" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="hin"></span></div>
+        </div>
+        <div class="calc-row" id="r_hs">
+            <label for="in_hs">Hydrogen scale of the consumable<span class="calc-hint">Of EN 1011-2, for deposited weld metal</span></label>
+            <select class="form-select" id="in_hs" data-k="hs"><option value="3">E, up to 3 ml/100 g</option><option value="5">D, over 3 to 5 ml/100 g</option><option value="10">C, over 5 to 10 ml/100 g</option><option value="15">B, over 10 to 15 ml/100 g</option><option value="20">A, over 15 ml/100 g</option><option value="own">Enter the hydrogen content</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_H">
+            <label for="in_H">Diffusible hydrogen, HD</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_H" data-k="H" data-min="0.5" data-max="40" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">ml/100 g</span></div>
+        </div>
+        <div class="calc-row" id="r_mt">
+            <label for="in_mt">Method for the result</label>
+            <select class="form-select" id="in_mt" data-k="mt"><option value="b">EN 1011-2, method B</option><option value="h">AWS D1.1, hydrogen control</option><option value="p">Cracking parameter Pc</option></select>
+        </div>
+        <div class="calc-row" id="r_Tp">
+            <label for="in_Tp">Planned preheat<span class="calc-hint">Temperature of the steel before the first run</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Tp" data-k="Tp" data-kind="temp" data-min="-20" data-max="400" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="methods">
+        <h2 class="border-top pt-4 mt-5">Methods Compared</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Preheat slows the cooling of the weld, so that more hydrogen escapes and the heat affected zone hardens less. The results are the minimum temperature before the first run and between runs to avoid hydrogen cracking.</li>
+            <li>Method B of EN 1011-2 adds the effects of the carbon equivalent CET, the plate thickness, the hydrogen content and the heat input. It takes the thickness of the thicker plate, not the combined thickness. For a single run fillet weld the preheat is 60 °C lower.</li>
+            <li>Hydrogen control in Annex B of AWS D1.1:2020 takes the minimum preheat from a table of the restraint, the thickness and a group set by Pcm and the hydrogen level. It does not use the heat input. Measured hydrogen below 5 ml/100 g is level H1 and below 10 ml/100 g level H2. The rest is level H3. A band of the hydrogen scale counts with its upper limit, so scale D is level H2. Some fields of the table ask for 20 °C, others allow less once a test qualifies it.</li>
+            <li>The cracking parameter Pc of Ito and Bessyo adds the plate thickness and the hydrogen content to Pcm. It comes from cracking tests with high restraint on high strength steels, so it gives higher temperatures than the other methods for most joints.</li>
+            <li>The combined thickness is the sum of the plates that carry heat away from the weld: two at a butt joint and three at a T joint. Use it with CE (IIW) to read the charts of method A in EN 1011-2. Take the mean thickness over 75 mm from the weld.</li>
+            <li>Measure the temperature on the side away from the flame, at a distance of four times the thickness from the groove, but not more than 50 mm. For plate above 50 mm measure at least 75 mm away, as in EN ISO 13916.</li>
+            <li>None of the methods covers creep resisting, stainless or high carbon steels, solidification cracking or lamellar tearing. The result is preliminary. Confirm it with the welding code of the contract and a procedure test.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Method B, its range and the combined thickness: EN 1011-2.</li>
+            <li>Hydrogen control: AWS D1.1:2020, Annex B, Guideline on Alternative Methods for Determining Preheat.</li>
+            <li>Cracking parameter: Y. Ito and K. Bessyo, Weldability Formula of High Strength Steels, International Institute of Welding, Document IX-576-68, 1968.</li>
+            <li>Place of measurement: EN ISO 13916. Compositions: the standards named in the list of steels.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Preheat</h3>
+<dl class="eq-list">
+<dt>EN 1011-2, method B</dt><dd><span class="eq"><var>T</var><sub>p</sub> = 697 <var>CET</var> + 160 tanh<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>d</var></span><span>35</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span> + 62 <var>HD</var><sup>0.35</sup> + (53 <var>CET</var> − 32) <var>Q</var> − 328</span><span class="eq-note">60 °C lower for a single run fillet weld</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>p</sub></span></th><td>Minimum preheat</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>CET</var></span></th><td>Carbon equivalent, the higher of the steel and the weld metal + 0.03</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Thickness of the thicker plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>HD</var></span></th><td>Diffusible hydrogen</td><td>ml/100 g</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Heat input</td><td>kJ/mm</td></tr></tbody></table></dd>
+<dt>Cracking parameter</dt><dd><span class="eq"><var>P</var><sub>c</sub> = <var>P</var><sub>cm</sub> + <span class="eq-fr"><span><var>d</var></span><span>600</span></span> + <span class="eq-fr"><span><var>HD</var></span><span>60</span></span>, <var>T</var><sub>p</sub> = 1440 <var>P</var><sub>c</sub> − 392</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>c</sub></span></th><td>Cracking parameter</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>cm</sub></span></th><td>Critical metal parameter</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Thickness of the thicker plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>HD</var></span></th><td>Diffusible hydrogen</td><td>ml/100 g</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>p</sub></span></th><td>Minimum preheat</td><td>°C</td></tr></tbody></table></dd>
+<dt>Hydrogen control index</dt><dd><span class="eq"><var>I</var> = 12 <var>P</var><sub>cm</sub> + log<sub>10</sub> <var>H</var></span><span class="eq-note">The group and the restraint give the preheat from the table</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Susceptibility index</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>cm</sub></span></th><td>Critical metal parameter</td><td>%</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Top value of the hydrogen level, 5, 10 or 30</td><td>ml/100 g</td></tr></tbody></table></dd>
+<dt>Combined thickness</dt><dd><span class="eq"><var>d</var><sub>c</sub> = <var>t</var><sub>1</sub> + <var>t</var><sub>2</sub> (butt joint), <var>d</var><sub>c</sub> = 2 <var>t</var><sub>1</sub> + <var>t</var><sub>2</sub> (T joint)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>c</sub></span></th><td>Combined thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>1</sub>, <var>t</var><sub>2</sub></span></th><td>Thickness of the plates</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Carbon Equivalents</h3>
+<dl class="eq-list">
+<dt>CE (IIW)</dt><dd><span class="eq"><var>CE</var> = C + <span class="eq-fr"><span>Mn</span><span>6</span></span> + <span class="eq-fr"><span>Cr + Mo + V</span><span>5</span></span> + <span class="eq-fr"><span>Ni + Cu</span><span>15</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>CE</var></span></th><td>Carbon equivalent of the International Institute of Welding</td><td>%</td></tr><tr><th scope="row"><span class="eq">C, Mn, Cr, Mo, V, Ni, Cu</span></th><td>Content of each element</td><td>%</td></tr></tbody></table></dd>
+<dt>CET</dt><dd><span class="eq"><var>CET</var> = C + <span class="eq-fr"><span>Mn + Mo</span><span>10</span></span> + <span class="eq-fr"><span>Cr + Cu</span><span>20</span></span> + <span class="eq-fr"><span>Ni</span><span>40</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>CET</var></span></th><td>Carbon equivalent of EN 1011-2, method B</td><td>%</td></tr><tr><th scope="row"><span class="eq">C, Mn, Mo, Cr, Cu, Ni</span></th><td>Content of each element</td><td>%</td></tr></tbody></table></dd>
+<dt>Pcm</dt><dd><span class="eq"><var>P</var><sub>cm</sub> = C + <span class="eq-fr"><span>Si</span><span>30</span></span> + <span class="eq-fr"><span>Mn + Cu + Cr</span><span>20</span></span> + <span class="eq-fr"><span>Ni</span><span>60</span></span> + <span class="eq-fr"><span>Mo</span><span>15</span></span> + <span class="eq-fr"><span>V</span><span>10</span></span> + 5 B</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>cm</sub></span></th><td>Critical metal parameter of Ito and Bessyo</td><td>%</td></tr><tr><th scope="row"><span class="eq">C, Si, Mn, Cu, Cr, Ni, Mo, V, B</span></th><td>Content of each element</td><td>%</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="steel-carbon-equivalent.html">Steel Carbon Equivalent</a><span class="text-body-secondary">CE (IIW), CET, Pcm and CEN from the composition.</span></li>
+            <li><a href="welding-heat-input.html">Welding Heat Input</a><span class="text-body-secondary">Arc energy and heat input against the limits of the procedure.</span></li>
+            <li><a href="butt-weld.html">Butt Weld</a><span class="text-body-secondary">Strength of butt welds under combined loads.</span></li>
+            <li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups in lap joints and beams welded to a base.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#welding-preheat-temperature" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="welding.js?v=323e5bc8a6"></script>
+<script src="fab-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Welding Preheat Temperature. The steels, the equivalents and the three methods are in welding.js, the drawing in fab-draw.js, the charts in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.FABDRAW, M = window.WELDING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB;
+    function comp(S) { var x = {}; M.EL.forEach(function (e) { x[e] = S[e]; }); return x; }
+    function take(S) { var f = M.fill(S.st, S.lv === 'mid'); M.EL.forEach(function (e) { S[e] = f[e]; }); }
+    function steels() { var g = {}; M.STEELS.forEach(function (s) { (g[s[2]] = g[s[2]] || []).push(s); }); return '<option value="own">Entered composition</option>' + Object.keys(g).map(function (k) { return '<optgroup label="' + k + '">' + g[k].map(function (s) { return '<option value="' + s[0] + '">' + s[1] + '</option>'; }).join('') + '</optgroup>'; }).join(''); }
+    function limitOf(S, e) { var s = M.steel(S.st), q = s && s[3][e]; return !s ? '' : q === undefined ? 'Not specified' : Array.isArray(q) ? sig(q[0], 3) + ' % to ' + sig(q[1], 3) + ' %' : 'Maximum ' + sig(q, 3) + ' %'; }
+    /* a change of the steel fills in its values, and a change of a value leaves the listed steel */
+    function follow(S, k) { if (k === 'st' || k === 'lv') { if (S.st !== 'own') { take(S); return true; } } else if (M.EL.indexOf(k) >= 0 && S.st !== 'own') { S.st = 'own'; $('in_st').value = 'own'; $('r_lv').hidden = true; } return false; }
+    function steelName(S) { var s = M.steel(S.st); return s ? s[1] + (s[2] === 'ASTM' || s[2] === 'SAE' || s[2] === 'API 5L' ? '' : ' to ' + s[2]) : 'Entered composition'; }
+    function p3(x) { return C.num(x, 3); }
+    var NM = { b: 'EN 1011-2, method B', h: 'AWS D1.1, hydrogen control', p: 'Cracking parameter Pc' }, LV = { low: 'low', med: 'medium', high: 'high' };
+    /* the minimum to plan with: rounded up to a multiple of 5 °C in both unit systems, and 20 °C where the method asks for no more. The same number is shown and checked */
+    function target(T) { return Math.max(20, Math.ceil(T / 5 - 1e-9) * 5); }
+    /* its text. full: the method states 20 °C itself, so it is a minimum and not the absence of a preheat */
+    function deg(T, full) { return isNaN(T) ? '–' : T <= 20 && !full ? 'None above ' + show('temp', 20, 3) : show('temp', target(T), 4); }
+    U.page({
+        key: 'ct.preheat.v1', anchor: 'welding-preheat-temperature', name: 'Preheat',
+        def: { u: 'si', st: 'own', lv: 'hi', C: 0.17, Si: 0.35, Mn: 1.4, Cu: 0.15, Ni: 0.1, Cr: 0.1, Mo: 0.02, V: 0.01, Nb: 0.02, Ti: 0.01, B: 0, wm: 'low', wc: 0.25, jt: 'butt', run: 'multi', t1: 30, t2: 30, rs: 'med', Q: 1.5, hs: '5', H: 5, mt: 'b', Tp: 100 },
+        init: function () { $('in_st').innerHTML = steels(); },
+        after: function (S, k) { if (k === 'hs' && S.hs !== 'own') { S.H = +S.hs; } return follow(S, k); },
+        rows: function (S) { var T = S.jt === 'tee'; $('r_lv').hidden = S.st === 'own'; $('r_wc').hidden = S.wm !== 'own'; $('r_run').hidden = !T; $('r_H').hidden = S.hs !== 'own'; $('t1Hint').textContent = T ? 'The plate that passes through, which carries heat away on both sides' : ''; $('t2Hint').textContent = T ? 'The plate that ends at the weld' : ''; },
+        calc: function (S) {
+            var x = comp(S), r = { x: x }, R = M.RB, H = S.hs === 'own' ? S.H : +S.hs;
+            if (!(x.C > 0)) { return { err: 'Enter a carbon content greater than zero.', badge: 'Check the composition' }; }
+            r.open = S.hs === '20' && S.mt !== 'h'; r.H = H; r.ce = M.eq('ce', x); r.cet = M.eq('cet', x); r.pcm = M.eq('pcm', x); r.t = Math.max(S.t1, S.t2); r.dc = S.jt === 'tee' ? 2 * S.t1 + S.t2 : S.t1 + S.t2; r.gov = S.wm === 'own' && S.wc > r.cet - 0.03; r.cg = r.gov ? S.wc + 0.03 : r.cet; r.one = S.jt === 'tee' && S.run === 'one';
+            r.fb = function (t, h, q) { return M.methodB(r.cg, t, h, q) - (r.one ? 60 : 0); };
+            r.b = r.fb(r.t, H, S.Q); r.h = M.hydrogen(r.pcm, r.t, H, S.rs); r.p = M.cracking(r.pcm, r.t, H);
+            r.T = { b: r.b, h: r.h.T, p: r.p.T };
+            r.lim = [['CET', p3(r.cg) + ' %', p3(R.cet[0]) + ' % to ' + p3(R.cet[1]) + ' %', r.cg >= R.cet[0] - 5e-4 && r.cg <= R.cet[1] + 5e-4], ['Thickness', show('len', r.t, 4), show('len', R.t[0], 3) + ' to ' + show('len', R.t[1], 3), r.t >= R.t[0] && r.t <= R.t[1]], ['Hydrogen', (r.open ? 'Over 15' : sig(H, 3)) + ' ml/100 g', '1 ml/100 g to 20 ml/100 g', H >= 1 && H <= 20 && !r.open], ['Heat input', show('hin', S.Q, 4), show('hin', R.Q[0], 3) + ' to ' + show('hin', R.Q[1], 3), S.Q >= R.Q[0] && S.Q <= R.Q[1]]];
+            r.out = M.outside('cet', x); r.inB = r.lim.every(function (q) { return q[3]; }) && !r.out.length;
+            if (S.mt === 'h' && isNaN(r.h.T)) { return { err: H > 30 ? 'Hydrogen control covers up to 30 ml/100 g of diffusible hydrogen.' : 'Pcm is ' + p3(r.pcm) + ' %. Hydrogen control in AWS D1.1 covers values below 0.38 %. Choose method B.', badge: 'Outside the method' }; }
+            r.sel = r.T[S.mt]; r.need = target(r.sel); r.full = S.mt === 'h' && r.sel === 20 && !r.h.low; r.ok = S.Tp >= r.need - 1e-9; r.okm = S.mt === 'b' ? r.inB : S.mt === 'p' ? r.pcm <= 0.35 + 1e-9 : true;
+            /* below 20 °C where the method asks for no preheat above it: possible, but not shown by the method */
+            r.cold = !r.ok && r.sel <= 20 && !r.full && (S.mt === 'h' || S.Tp >= r.sel);
+            return r;
+        },
+        out: function (S, r, H) {
+            var none = r.sel <= 20 && !r.full, need = deg(r.sel, r.full), hyd = r.open ? 'over 15' : sig(r.H, 3);
+            H.place(steelName(S), (S.jt === 'tee' ? 'T joint' : 'Butt joint') + ', ' + show('len', r.t, 4) + ', ' + show('hin', S.Q, 3) + ', ' + hyd + ' ml/100 g');
+            H.status(r.open ? 'Hydrogen content needed' : !r.okm ? 'Outside the range of the method' : r.ok ? 'Passes' : r.cold ? 'Qualification needed' : 'Preheat too low', r.open || !r.okm || r.cold ? 'warning' : r.ok ? 'success' : 'danger', r.open ? 'Scale A has no upper limit. The estimate of ' + need + ' is for 20 ml/100 g' : none ? 'No preheat above ' + show('temp', 20, 3) + ', planned ' + show('temp', S.Tp, 4) : 'Minimum preheat ' + need + ', planned ' + show('temp', S.Tp, 4));
+            H.facts([['Minimum preheat', need, r.open ? 'Estimate for 20 ml/100 g' : !r.okm ? 'Estimate outside the range of the method' : NM[S.mt], r.ok && r.okm && !r.open], [S.mt === 'b' ? NM.h : NM.b, S.mt === 'b' ? deg(r.T.h, !r.h.low) : deg(r.T.b), 'For comparison'], [S.mt === 'p' ? NM.h : NM.p, S.mt === 'p' ? deg(r.T.h, !r.h.low) : deg(r.T.p), 'For comparison'], ['CET', p3(r.cg) + ' %', r.gov ? 'Weld metal + 0.03 %' : 'Of the steel'], ['CE (IIW)', p3(r.ce) + ' %', 'Pcm ' + p3(r.pcm) + ' %'], ['Combined thickness', show('len', r.dc, 4), 'For the charts of method A']]);
+            var bad = r.lim.filter(function (q) { return !q[3] && !(r.open && q[0] === 'Hydrogen'); }).map(function (q) { return q[0].toLowerCase(); }).concat(r.out.map(function (q) { return M.NAMES[q[0]].toLowerCase(); }));
+            H.note((S.mt === 'b' && bad.length ? 'Method B does not cover the ' + (bad.length > 1 ? bad.slice(0, -1).join(', ') + ' and ' + bad[bad.length - 1] : bad[0]).replace('cet', 'CET') + ' entered. ' : '') + (S.st !== 'own' && S.lv === 'hi' ? 'The composition is the maximum of the standard, which gives a high preheat. Use the material certificate. ' : '') + (S.C > 0.25 && S.mt !== 'b' ? 'The carbon content is above that of the steels on which this method is based. ' : '') + (r.open ? 'Enter the measured hydrogen content for a check. ' : '') + (S.mt === 'p' && !r.okm ? 'The cracking parameter covers a Pcm of up to 0.35 %. ' : '') + (r.cold ? 'The method asks for no preheat above ' + show('temp', 20, 3) + ', but a lower temperature of the steel must be qualified by a test. ' : '') + (none ? 'Remove moisture before welding. ' : ''));
+            H.checks([['Planned preheat', show('temp', S.Tp, 4), 'At least ' + show('temp', r.need, 4) + (S.mt !== 'h' && r.sel > 20 ? ', from ' + show('temp', r.sel, 4) + ' calculated' : none ? ', lower with a qualification test' : ''), r.ok ? r.open || !r.okm ? 0 : 1 : r.cold ? 0 : -1]].concat(S.mt === 'b' ? r.lim.map(function (q) { return [q[0] + ' in the range of method B', q[1], q[2], q[3] ? 1 : 0]; }).concat([['Composition in the range of method B', r.out.length ? r.out.map(function (q) { return q[0] + ' ' + sig(r.x[q[0]], 3) + ' %'; }).join(', ') : 'All elements', r.out.length ? r.out.map(function (q) { return q[0] + ' ' + sig(q[1], 3) + ' % to ' + sig(q[2], 3) + ' %'; }).join(', ') : 'As given in EN 1011-2', r.out.length ? 0 : 1]]) : S.mt === 'h' ? [['Pcm in the range of the method', p3(r.pcm) + ' %', 'Below 0.38 %', 1]] : [['Pcm in the range of the method', C.tell(function (x, n) { return C.num(x, n); }, r.pcm, 0.35, 3, r.okm) + ' %', 'Up to 0.35 %', r.okm ? 1 : 0]].concat(r.open ? [['Hydrogen content known', 'Over 15 ml/100 g', 'A measured value', 0]] : [])));
+            H.table([['CE (IIW)', p3(r.ce) + ' %', 'For method A of EN 1011-2'], ['CET of the steel', p3(r.cet) + ' %', 'For method B'], ['CET used', p3(r.cg) + ' %', r.gov ? 'Weld metal governs' : 'Steel governs'], ['Pcm', p3(r.pcm) + ' %', 'For hydrogen control and Pc'], ['Thickness used', show('len', r.t, 4), 'Thicker plate'], ['Combined thickness', show('len', r.dc, 4), S.jt === 'tee' ? '2 t1 + t2' : 't1 + t2'], ['Cracking parameter Pc', p3(r.p.Pc) + ' %', 'With thickness and hydrogen'], ['Hydrogen control', isNaN(r.h.T) ? '–' : 'Group ' + r.h.group + ', level ' + r.h.level, isNaN(r.h.T) ? 'Outside the table' : 'Susceptibility index ' + C.num(r.h.index, 1) + ', ' + LV[S.rs] + ' restraint']]);
+            H.grid(['Method', 'Minimum preheat', 'Calculated (' + C.unit('temp') + ')', 'Takes into account'], [[NM.b, deg(r.T.b), sig(C.fromSI('temp', r.T.b), 3), 'CET, thickness, hydrogen, heat input'], [NM.h, deg(r.T.h, !r.h.low), isNaN(r.T.h) ? '–' : sig(C.fromSI('temp', r.T.h), 3), 'Pcm, thickness, hydrogen, restraint'], [NM.p, deg(r.T.p), sig(C.fromSI('temp', r.T.p), 3), 'Pcm, thickness, hydrogen']], ['b', 'h', 'p'].indexOf(S.mt), 'clsTable');
+            H.bar('Preheat', need + ' · ' + NM[S.mt]);
+        },
+        figs: function (S, r, H, w) {
+            var full = H.two() ? 2 * w + 24 : w, W2 = Math.min(w, 520), T = function (t) { return C.fromSI('temp', Math.max(20, t)); }, un = C.unit('temp'), leg = U.legend([['tp-k1', 'Method B'], ['tp-k2', 'Pc'], ['sg-ln-dim', 'Hydrogen control']]);
+            $('figA').innerHTML = D.joint({ W: Math.min(full, 620), kind: S.jt, t1: S.t1, t2: S.t2, t: { t1: C.mm('t1 ' + C.num(C.fromSI('len', S.t1), C.units === 'imp' ? 3 : 1)), t2: C.mm('t2 ' + C.num(C.fromSI('len', S.t2), C.units === 'imp' ? 3 : 1)) } }) + U.legend([['ax-driven', 'Weld', 1], ['wd-sw-part', 'Plate', 1]]);
+            function ch(id, k, x0, x1, xn, fb, fh, fp, now) { var a = [], b = [], c = [], i; for (i = 0; i <= 160; i++) { var q = x0 + (x1 - x0) * i / 160, X = k ? C.fromSI(k, q) : q; a.push([X, T(fb(q))]); if (fh) { c.push([X, T(fh(q))]); } if (fp) { b.push([X, T(fp(q))]); } } $(id).innerHTML = U.chart({ W: W2, H: 240, series: (c.length ? [{ pts: c, cls: 'wc-line' }] : []).concat(b.length ? [{ pts: b, cls: 'tp-s2' }] : [], [{ pts: a, cls: 'tp-s1' }]), name: 'Minimum preheat', unit: un, xName: xn, xmin: k ? C.fromSI(k, x0) : x0, xmax: k ? C.fromSI(k, x1) : x1, vmin0: C.units !== 'imp', dots: isNaN(r.sel) ? [] : [[k ? C.fromSI(k, now) : now, T(r.sel), deg(r.sel, r.full), 'pl-dot']] }) + leg; }
+            ch('figB', 'len', 5, Math.max(90, r.t * 1.2), 'Plate thickness (' + C.unit('len') + ')', function (t) { return r.fb(t, r.H, S.Q); }, function (t) { return M.hydrogen(r.pcm, t, r.H, S.rs).T; }, function (t) { return M.cracking(r.pcm, t, r.H).T; }, r.t);
+            ch('figC', '', 1, Math.max(20, r.H), 'Diffusible hydrogen (ml/100 g)', function (h) { return r.fb(r.t, h, S.Q); }, function (h) { return M.hydrogen(r.pcm, r.t, h, S.rs).T; }, function (h) { return M.cracking(r.pcm, r.t, h).T; }, r.H);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

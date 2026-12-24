@@ -66,7 +66,7 @@
     /* ── Drawings ── */
     /* the cylinder in section with its side load. V: o {D, d, a, c}, W, lab {D, d, a, c, F, Rr, Rp} */
     function cylinder(V) {
-        var P = new D.Pen(), o = V.o, T = V.W < 400 ? 200 : 300, kx = T / (o.a + o.c), c = Math.max(76, Math.min(T - 76, o.c * kx)), a = T - c, yb = 50, yr = Math.max(7, Math.min(36, yb * o.d / o.D)), tw = 11, xp = 34, xg = xp + c, xe = xg + a, gw = 20;
+        var P = new D.Pen(), o = V.o, T = V.W < 400 ? 200 : 300, kx = T / (o.a + o.c), c = Math.max(76, Math.min(T - 76, o.c * kx)), a = T - c, yb = 66, yr = Math.max(7, Math.min(48, yb * o.d / o.D)), tw = 11, xp = 34, xg = xp + c, xe = xg + a, gw = 20;
         P.poly([[-12, -yb - tw], [xg + gw, -yb - tw], [xg + gw, -yb], [0, -yb], [0, yb], [xg + gw, yb], [xg + gw, yb + tw], [-12, yb + tw]], 'sd-hub');
         [-1, 1].forEach(function (u) { P.box(xg - gw, u * yr, xg + gw, u * yb, 'sd-hub'); });
         P.box(xp - 18, -yb + 1.5, xp + 18, yb - 1.5, 'wd-part'); P.box(xp + 18, -yr + 1, xe, yr - 1, 'wd-part');
@@ -75,7 +75,7 @@
         P.arrow(xe - 5, -yr - 44, xe - 5, -yr - 2); P.label(xe - 5, -yr - 50, V.lab.F, 'wd-ltxt', 'middle');
         P.arrow(xp, -yb - tw - 36, xp, -yb - tw - 2); P.label(xp + 8, -yb - tw - 24, V.lab.Rp, 'wd-ltxt'); P.arrow(xg, yb + tw + 36, xg, yb + tw + 2); P.label(xg + 8, yb + tw + 32, V.lab.Rr, 'wd-ltxt');
         var y = yb + tw + 62; P.dimH(xp, xg, [yb + tw, yb + tw + 38], y, V.lab.c); P.dimH(xg, xe, [null, yr], y, V.lab.a);
-        P.dimV(-32, -yb, yb, -12, V.lab.D); P.dimV(xe + 24, -yr, yr, xe, V.lab.d);
+        P.dimV(-32, -yb, yb, -12, V.lab.D, 1); P.dimV(xe + 22, -yr, yr, xe, V.lab.d, 1);
         return P.svg('The cylinder in section with the side load on the rod and the loads on its two guides', V.W);
     }
     /* one groove enlarged. V: q (guide), W, lab {L, W, g, dg, d} */
@@ -87,9 +87,9 @@
         P.poly(top.concat([[xb, bt], [xa, bt]]), q.rod ? 'sd-hub wd-cutface' : 'wd-part wd-cutface'); P.poly(top, 'kj-edge', true); P.line(xa, bt, xb, bt, 'sd-break');
         [xa, xb].forEach(function (x) { P.brk(x, 0, x, -u * hh); P.brk(x, u * g, x, bt); });
         P.box(2, 0, w - 2, u * t, 'kj-key', 'The wear ring');
-        P.label(w / 2, -u * hh / 2 + 4, V.lab.d, 'wd-dtxt', 'middle'); P.label(w / 2, u * (t + 2 + hh / 2) + 4, V.lab.dg, 'wd-dtxt', 'middle');
-        P.dimH(0, w, [null, null], bt + u * (u > 0 ? 26 : 16), V.lab.L); [0, w].forEach(function (x) { P.line(x, bt + u * 2, x, bt + u * (u > 0 ? 30 : 20), 'wd-ext'); });
-        P.dimV(xb + 16, 0, u * t, [xb, w], V.lab.W); P.dimV(xa - 16, 0, u * g, xa, V.lab.g);
+        P.label(w / 2, -u * hh / 2 + 4, window.CORE.mm(V.lab.d), 'wd-dtxt', 'middle'); P.label(w / 2, u * (t + 2 + hh / 2) + 4, window.CORE.mm(V.lab.dg), 'wd-dtxt', 'middle');
+        P.dimH(0, w, [null, null], bt + u * (u > 0 ? 26 : 16), V.lab.L, 'l'); [0, w].forEach(function (x) { P.line(x, bt + u * 2, x, bt + u * (u > 0 ? 30 : 20), 'wd-ext'); });
+        P.dimV(xb + 16, 0, u * t, [xb, w], V.lab.W, 1); P.dimV(xa - 16, 0, u * g, xa, V.lab.g);
         return P.svg(q.rod ? 'The groove for the wear ring around the rod' : 'The groove for the wear ring on the piston', V.W);
     }
     window.WEARRING = { RINGS: RINGS, tolG: tolG, MATS: MATS, allowed: allowed, gapFor: gapFor, guide: guide, calc: calc, cylinder: cylinder, detail: detail };

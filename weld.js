@@ -128,8 +128,8 @@
         "spotS": {"label":"Sheet thickness, s","hint":"The thinner sheet","sym":"s","unit":"len","defSI":3,"defImp":0.125,"min":0.0001,"max":1000000},
         "spotD": {"label":"Spot weld diameter, d","hint":"Of the weld nugget, about 5√s","sym":"d","unit":"len","defSI":8,"defImp":0.375,"min":0.0001,"max":1000000},
         "heelL1": {"label":"Heel weld, L1","hint":"Along the edge of the angle nearer its centroid","sym":"L1","unit":"len","defSI":100,"defImp":5,"min":0.0001,"max":1000000},
-        "toeL2": {"label":"Toe weld, L2","hint":"Along the outer edge of the leg","sym":"L2","unit":"len","defSI":50,"defImp":2.5,"min":0.0001,"max":1000000},
-        "toesL2": {"label":"Each toe weld, L2","hint":"One at each end of the outer edge","sym":"L2","unit":"len","defSI":25,"defImp":1,"min":0.0001,"max":1000000},
+        "toeL2": {"label":"Toe weld, L2","hint":"Along the outside edge of the leg","sym":"L2","unit":"len","defSI":50,"defImp":2.5,"min":0.0001,"max":1000000},
+        "toesL2": {"label":"Each toe weld, L2","hint":"One at each end of the outside edge","sym":"L2","unit":"len","defSI":25,"defImp":1,"min":0.0001,"max":1000000},
         "legB": {"label":"Leg width, B","hint":"Of the leg lying on the gusset","sym":"B","unit":"len","defSI":50,"defImp":2,"min":0.0001,"max":1000000},
         "legE": {"label":"Centroid of the angle, e","hint":"From the heel edge","sym":"e","unit":"len","defSI":14,"defImp":0.6,"min":0.0001,"max":1000000},
         "beamA": {"label":"Weld throat, a","hint":"About 0.7 × the leg. Usually at least 3 mm and no more than 0.7 × the thinner plate","sym":"a","unit":"len","defSI":5,"defImp":0.25,"min":0.0001,"max":1000000},
@@ -1078,7 +1078,7 @@
         this.curl(arcPts(cx, cy, r, a0, a1, 16), 'wd-loadarc');
         if (label) { this.text(lp[0], lp[1], label, 'wd-ltxt', lp[2]); }
     };
-    Pen.prototype.dim = function (x1, y1, x2, y2, t, horizontal) {
+    Pen.prototype.dim = function (x1, y1, x2, y2, t, horizontal) { t = C.mm(t);
         this.line(x1, y1, x2, y2, 'wd-dim');
         var me = this;
         [[x1, y1], [x2, y2]].forEach(function (q) { me.line(q[0] - 3.5, q[1] + 3.5, q[0] + 3.5, q[1] - 3.5, 'wd-dim'); });
@@ -1237,7 +1237,6 @@
                     pen.turn(m1a, my + 10, 20, 0.7 * PI, 1.6 * PI, 'M1', roomL ? [m1a - 24, my - 8, 'end'] : [m1a, my + 44, 'middle']);
                     pen.turn(m1b, my + 10, 20, -0.3 * PI, 0.6 * PI, 'M1', roomR ? [m1b + 24, my + 32, 'start'] : [m1b, my - 16, 'middle']);
                 }
-                if ((L.M2 && L.M2.on) || (L.T && L.T.on)) { pen.text(0, -10, 'M2 and T act out of the plane of the plates: see section A–A', 'wd-small'); }
             }
             pen.cutMark(-16, yc, xr + 16, yc, 0, -1, 'A');
             pen.cap('Plan of the plates', true);
@@ -1255,7 +1254,7 @@
             if (L.Fz && L.Fz.on) { pen.arrow(x3 + 42, hy3 * 0.8, x3 + 88, hy3 * 0.8, 'Fz', [x3 + 65, hy3 * 0.8 - 8, 'middle']); }
             if (L.M && L.M.on) { pen.turn(x3 * 0.45, hy3 * 0.55, 22, 0.75 * PI, 1.7 * PI, 'M', [x3 * 0.45 - 26, hy3 * 0.55 - 16, 'end']); }
             pen.cutMark(-30, yc3, x3 + 16, yc3, 0, -1, 'A');
-            pen.text(-18, hy3 + 32, 'base', 'wd-small', 'end');
+            pen.text(-18, hy3 + 32, 'Base', 'wd-small', 'end');
             pen.cap('The plate welded end on to the base, seen from the side', true);
             return pen.svg(V.label, W);
         }
@@ -1280,7 +1279,7 @@
         if (L.Fy && L.Fy.on) { var fx5 = e5 * sc; pen.arrow(fx5, -50, fx5, 0, 'Fy', [fx5 + 5, -38, 'start']); pen.hdim(0, fx5, -28, -18, null, 'e ' + nl(e5)); }
         if (L.M && L.M.on) { pen.turn(Lpx * 0.2, Ht / 2, 20, 0.75 * PI, 1.7 * PI, 'M', [Lpx * 0.2 - 24, Ht / 2 - 14, 'end']); if (tube) { pen.turn(Lpx * 0.62, Ht / 2, 20, -0.3 * PI, 0.65 * PI, 'M', [Lpx * 0.62 + 24, Ht / 2 + 22, 'start']); } }
         if (L.T && L.T.on) { pen.ring(Lpx * (tube ? 0.87 : 0.6), Ht / 2, 7, Math.min(Ht * 0.3, 40), 'T'); }
-        if (!tube) { pen.text(-18, Ht + 32, 'base', 'wd-small', 'end'); }
+        if (!tube) { pen.text(-18, Ht + 32, 'Base', 'wd-small', 'end'); }
         pen.cap('Section along the ' + (tube ? 'tubes' : 'tube') + '', true);
         return pen.svg(V.label, W);
     }
@@ -1332,14 +1331,14 @@
     };
     Pen.prototype.tick = function (x, y) { this.line(x - 3.5, y + 3.5, x + 3.5, y - 3.5, 'wd-dim'); };
     /* a dimension along x at height y, the features measured at heights fa (at x1) and fb (at x2) */
-    Pen.prototype.hdim = function (x1, x2, y, fa, fb, t) {
+    Pen.prototype.hdim = function (x1, x2, y, fa, fb, t) { t = window.CORE.mm(t);
         var s1 = y < fa ? -1 : 1, s2 = y < fb ? -1 : 1;
         if (fa !== null && Math.abs(fa - y) > 4) { this.line(x1, fa + s1 * 2, x1, y + s1 * 4, 'wd-ext'); }
         if (fb !== null && Math.abs(fb - y) > 4) { this.line(x2, fb + s2 * 2, x2, y + s2 * 4, 'wd-ext'); }
         this.dim(x1, y, x2, y, t, true);
     };
     /* a dimension along y at x, the features measured at x = fa (at y1) and fb (at y2); the figure to the right or left */
-    Pen.prototype.vdim = function (x, y1, y2, fa, fb, t, right) {
+    Pen.prototype.vdim = function (x, y1, y2, fa, fb, t, right) { t = window.CORE.mm(t);
         var s1 = x < fa ? -1 : 1, s2 = x < fb ? -1 : 1;
         if (fa !== null && Math.abs(fa - x) > 4) { this.line(fa + s1 * 2, y1, x + s1 * 4, y1, 'wd-ext'); }
         if (fb !== null && Math.abs(fb - x) > 4) { this.line(fb + s2 * 2, y2, x + s2 * 4, y2, 'wd-ext'); }
@@ -1464,18 +1463,18 @@
 
     /* a fillet weld, enlarged: leg z and throat a, on a lap joint, a double lap or a T-joint */
     function filletDetail(V, W, mode) {
-        var pen = new Pen(), a = V.S.a || 0, z = a * Math.SQRT2, has = a > 0, an = has ? 'a ' + nl(a) : 'a', zn = has ? 'z ' + nl(z) : 'z', Z = mode === 'dbl' ? 46 : 60, tw = has ? 'Fillet weld, throat ' + nl(a) + ', leg ' + nl(z) : 'Fillet weld';
+        var pen = new Pen(), a = V.S.a || 0, z = a * Math.SQRT2, has = a > 0, an = has ? C.mm('a ' + nl(a)) : 'a', zn = has ? C.mm('z ' + nl(z)) : 'z', Z = mode === 'dbl' ? 46 : 60, tw = has ? 'Fillet weld, throat ' + nl(a) + ', leg ' + nl(z) : 'Fillet weld';
         if (mode === 'tee') {
-            var TB = 30, TW = 34, xe = Z + 96;
+            var TB = 30, TW = 34, xe = Z + 116;
             pen.cut(slabV(-TB, -Z - 64, 0, TW + 40, true, true), true, 'The base');
             pen.cut(slab(0, 0, xe, TW, false, true), false, 'The beam wall');
             fillet(pen, 0, 0, 1, -1, Z, tw);
             pen.line(0, 0, Z / 2, -Z / 2, 'wd-dimv');
-            pen.line(Z / 2, -Z / 2, Z / 2 + 40, -Z / 2 - 40, 'wd-ext'); pen.text(Z / 2 + 43, -Z / 2 - 38, an, 'wd-dtxt');
+            pen.line(Z / 2, -Z / 2, Z + 8, -Z / 2, 'wd-ext'); pen.text(Z + 11, -Z / 2 + 4, an, 'wd-dtxt');     /* between the two dimensions of the leg, clear of their lines */
             pen.hdim(0, Z, -Z - 22, null, 0, zn);
-            pen.vdim(Z + 26, -Z, 0, 0, Z, zn, true);
-            pen.text(-TB - 6, -Z - 44, 'base', 'wd-small', 'end');
-            pen.text(xe * 0.45, TW + 17, 'beam wall', 'wd-small', 'middle');
+            pen.vdim(Z + 20 + C.tl(an), -Z, 0, 0, Z, zn, true);
+            pen.text(-TB - 6, -Z - 44, 'Base', 'wd-small', 'end');
+            pen.text(xe * 0.45, TW + 17, 'Beam wall', 'wd-small', 'middle');
             pen.cap('Fillet weld, enlarged', true);
             pen.cap('Throat a\u00a0=\u00a00.707\u00a0×\u00a0leg\u00a0z, from the root to the face of the weld');
             if (!has) { pen.cap('The throat is not entered here: the group is given by its throat area'); }
@@ -1496,12 +1495,12 @@
         }
         pen.vdim(-Z - 24, -Z, 0, 0, -Z, zn, false);
         if (mode === 'dbl') {
-            pen.text(xr * 0.55, -TP - TB2 - 9, 'cover plate', 'wd-small', 'middle');
-            pen.text(xr + 8, -TP / 2 + 4, 'part', 'wd-small');
-            pen.text(xr * 0.55, TB2 + 17, 'cover plate', 'wd-small', 'middle');
+            pen.text(xr * 0.55, -TP - TB2 - 9, 'Cover plate', 'wd-small', 'middle');
+            pen.text(xr + 8, -TP / 2 + 4, 'Part', 'wd-small');
+            pen.text(xr * 0.55, TB2 + 17, 'Cover plate', 'wd-small', 'middle');
         } else {
-            pen.text(xr - 2, -TP - 9, 'welded part', 'wd-small', 'end');
-            pen.text(xr * 0.55 - 20, TB2 + 17, 'base plate', 'wd-small', 'middle');
+            pen.text(xr - 2, -TP - 9, 'Welded part', 'wd-small', 'end');
+            pen.text(xr * 0.55 - 20, TB2 + 17, 'Base plate', 'wd-small', 'middle');
         }
         pen.cap('Fillet weld, enlarged' + (V.inner ? ', around the inside of a hole' : ''), true);
         pen.cap('Throat a\u00a0=\u00a00.707\u00a0×\u00a0leg\u00a0z, from the root to the face');
@@ -1518,17 +1517,17 @@
             pen.cut(slabV(-TB, -50, 0, sp + 50, true, true), false, 'The base');
             kJoint(pen, 0, 0, sp, 150, true, id === 5, 'Full penetration weld');
             pen.vdim(150 + 22, 0, sp, 150, 150, 's ' + nl(s), true);
-            pen.lead(sp * 0.22, sp * 0.18, 60, -30, id === 5 ? 'single bevel' : 'double bevel');
-            pen.text(-TB - 6, -32, 'base', 'wd-small', 'end');
-            pen.text(95, sp + 17, id === 5 ? 'tube wall' : 'plate', 'wd-small', 'middle');
+            pen.lead(sp * 0.22, sp * 0.18, 60, -30, id === 5 ? 'Single bevel' : 'Double bevel');
+            pen.text(-TB - 6, -32, 'Base', 'wd-small', 'end');
+            pen.text(95, sp + 17, id === 5 ? 'Tube wall' : 'Plate', 'wd-small', 'middle');
             pen.cap('Butt weld, enlarged', true);
             pen.cap(id === 5 ? 'Bevelled from the outside and welded through the wall' : 'Bevelled both sides and welded from both sides');
         } else {
             vJoint(pen, -130, 130, 0, 0, sp, true, true, 'Full penetration butt weld');
             pen.vdim(130 + 22, 0, sp, 130, 130, 's ' + nl(s), true);
-            pen.lead(-5, -4, -40, -30, 'single V', 'end');
-            pen.lead(7, sp + 3, 52, sp + 26, 'root run');
-            pen.text(-70, sp + 17, id === 4 ? 'tube wall' : 'plate', 'wd-small', 'middle');
+            pen.lead(-5, -4, -40, -30, 'Single V', 'end');
+            pen.lead(7, sp + 3, 52, sp + 26, 'Root run');
+            pen.text(-70, sp + 17, id === 4 ? 'Tube wall' : 'Plate', 'wd-small', 'middle');
             pen.cap('Butt weld, enlarged', true);
             pen.cap('Single V, welded from the top, with a root run below');
         }
@@ -1569,8 +1568,8 @@
         pen.line(-dp / 2, 0, dp / 2, 0, 'wd-shear');
         pen.hdim(-dp / 2, dp / 2, -sp - 24, -sp - 3, -sp - 3, 'd ' + nl(S.d));
         pen.vdim(x1 + 20, -sp, 0, x1, x1, 's ' + nl(S.s), true);
-        pen.text(-x1 * 0.55, -sp - 9, 'top plate', 'wd-small', 'middle');
-        pen.text(0, sp + 17, 'lower plate', 'wd-small', 'middle');
+        pen.text(-dp / 2 - 10, -sp - 9, 'Top plate', 'wd-small', 'end');
+        pen.text(0, sp + 17, 'Lower plate', 'wd-small', 'middle');
         pen.cap((slot ? 'Slot weld across its width' : 'Plug weld') + ', enlarged', true);
         pen.cap('The weld fills a ' + (slot ? 'slot' : 'hole') + ' in the top plate and fuses into the plate below');
         pen.cap('Dashed: where it is sheared, ' + (slot ? 'area about d\u00a0×\u00a0L' : 'area π\u00a0d²\u00a0÷\u00a04'));
@@ -1589,7 +1588,7 @@
         if (id === 3) {
             pen.arrow(0, -sp - 34, 0, -sp - 70, 'F', [6, -sp - 58, 'start']); pen.arrow(0, H - sp + 6, 0, H - sp + 42, 'F', [6, H - sp + 34, 'start']);
         }
-        pen.text(-x1 * 0.6, -sp - 9, 'sheet', 'wd-small', 'middle');
+        pen.text(-x1 * 0.6, -sp - 9, 'Sheet', 'wd-small', 'middle');
         pen.cap('Spot weld, enlarged', true);
         pen.cap('A nugget of diameter d fused through the sheets');
         pen.cap(id === 3 ? 'F pulls the sheets apart across the nugget, area π\u00a0d²\u00a0÷\u00a04' : id === 2 ? 'Dashed: two planes of shear, each of area π\u00a0d²\u00a0÷\u00a04' : 'Dashed: where it is sheared, area π\u00a0d²\u00a0÷\u00a04');
@@ -1610,7 +1609,7 @@
             if (L.Fz && L.Fz.on) { var zb = sp >= 16; pen.arrow(xr + 6, sp / 2, xr + 50, sp / 2, 'Fz', zb ? [xr + 55, sp / 2 + 4, 'start'] : [xr + 28, -6, 'middle']); xr += zb ? 74 : 56; }
             pen.vdim(xr + 18, 0, sp, Lp, Lp, 's ' + nl(s), true);
             if (L.Fy && L.Fy.on) { var fx = X(e3); pen.perp(fx, -22, false, 'Fy', fx + 9, -29); pen.line(fx, -16, fx, -2, 'wd-ext'); pen.hdim(0, fx, -44, bt > -44 ? bt : null, -28, 'e ' + nl(e3)); }
-            pen.text(-TB - 6, 1.6 * sp + 14, 'base', 'wd-small', 'end');
+            pen.text(-TB - 6, 1.6 * sp + 14, 'Base', 'wd-small', 'end');
             pen.cap('Section A–A' + (big ? ' (the plate thickness is exaggerated)' : ''), true);
             pen.cap('Plan view of the plate welded to the base. Fy acts into the page');
             return pen.svg('Section A–A through the plate and the base', W);
@@ -1750,8 +1749,8 @@
             pen.hdim(X(u0), ex, tb + 24, tb + 2, fxOn ? -tp / 2 + 8 : 0, 'e ' + nl(S.e));
         }
         if (id === 33 && fxOn) { var mxp = (X(u0) + X(u1)) / 2; pen.perp(mxp, -tp / 2, false, 'Fx', mxp + 9, -tp - 6); }
-        pen.text(xR + 8, -tp / 2 + 4, inner ? 'plate with the hole' : id === 34 || id === 35 ? 'angle' : 'part', 'wd-small');
-        pen.text(xR + 8, tb / 2 + 4, V.dbl ? 'cover plates' : id === 34 || id === 35 ? 'gusset' : 'base plate', 'wd-small');
+        pen.text(xR + 8, -tp / 2 + 4, inner ? 'Plate with the hole' : id === 34 || id === 35 ? 'angle' : 'Part', 'wd-small');
+        pen.text(xR + 8, tb / 2 + 4, V.dbl ? 'Cover plates' : id === 34 || id === 35 ? 'gusset' : 'Base plate', 'wd-small');
         pen.cap('Section A–A', true);
         pen.cap((vert ? 'Across the length, ' : 'Along the width, ') + 'through the welds in the section plane. The plate thicknesses are nominal, as they are not used');
         return pen.svg('Section A–A through the welded part and the base', W);
@@ -1906,7 +1905,7 @@
             var yb = Math.max(H + 26, p[1]) + 22; pen.hdim(0, p[0], yb, H + 26, p[1] + 3, 'Z ' + nl(Z));
             var xr2 = Math.max(xr, p[0] + 60) + 10; pen.vdim(xr2, 0, p[1], Lp, p[0] + 4, 'Y ' + nl(L.Y.v), true);
         }
-        pen.text(-18, -32, 'base', 'wd-small', 'end');
+        pen.text(-18, -32, 'Base', 'wd-small', 'end');
         pen.cap('Side view: the beam welded end on to the base', true);
         pen.cap(a > 0 ? 'Fillet welds, leg z = ' + nl(z) + ' for the throat a = ' + nl(a) : 'Fillet welds drawn nominal: this weld group is given by its throat area and moment of inertia');
         return pen.svg('Side view of the beam and its loads', W);

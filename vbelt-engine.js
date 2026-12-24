@@ -43,7 +43,7 @@
         if (thick > W) { thick = W; }
         v = Dout * Dout / 4 * PI * W;
         if (d1 < d2) { v -= d2 * d2 / 4 * PI * (W - thick); v += d1 * d1 / 4 * PI * (W - thick); }
-        if (Dshaft < 0.5 * Dout) { v -= Dshaft * Dshaft / 4 * PI * W; }
+        v -= Math.pow(Math.min(Dshaft, Dout), 2) / 4 * PI * W;           /* the bore for the shaft. One that does not fit is a failed check */
         return v * DENSITY;
     }
     function lengthOf(C, d1, d2) { return 2 * C + PI * (d1 + d2) / 2 + Math.pow(d2 - d1, 2) / (4 * C); }
@@ -109,6 +109,7 @@
         chk('rating', 'Power rating of a belt', rated, P0, 0);
         chk('belts', 'Number of belts', rated && k <= 10 && (!(inp.k > 0) || k >= Math.max(k1, k2) - 1e-9), k, inp.k > 0 ? Math.max(k1, k2) : 10);
         chk('ratio', 'Speed ratio', R.i >= 0.1 && R.i <= 10, R.i, 10);
+        var core = [R.Da[0] - 2 * g.t, R.Da[1] - 2 * g.t], fi = R.shaft[1] / core[1] > R.shaft[0] / core[0] ? 1 : 0; chk('bore', 'Estimated shaft inside the pulley', R.shaft[fi] < core[fi], R.shaft[fi], core[fi]);
         R.fails = R.checks.filter(function (c) { return !c.ok; });
         R.ok = R.fails.length === 0 && isFinite(R.mass);
         R.Cvalid = isFinite(C) && isFinite(b1);

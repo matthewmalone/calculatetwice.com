@@ -104,7 +104,7 @@
         }
         if (V.damp) { var xd = x + gap * cols; damper(P, xd, 0, H); P.label(xd + 16, H / 2 + 4, V.lab.c); }
         if (V.m2) { P.box(-wT / 2, H, wT / 2, H + hM, 'hy-mass'); P.label(0, H + hM / 2 + 4, V.lab.m2, null, 'middle'); } else { ground(P, -wT / 2 - 8, wT / 2 + 8, H); }
-        if (more) { P.label(0, H + (V.m2 ? hM : 9) + 50, 'and ' + (V.rows.length - 4) + ' more', null, 'middle'); }
+        if (more) { P.label(0, H + (V.m2 ? hM : 9) + 50, 'And ' + (V.rows.length - 4) + ' more', null, 'middle'); }
         P.arrow(wT / 2 + 18, yM - 8, wT / 2 + 18, yM - hM + 4); P.label(wT / 2 + 26, yM - hM / 2, V.lab.x, 'wd-ltxt');
         return P.svg('The mass on its springs', V.W);
     }
