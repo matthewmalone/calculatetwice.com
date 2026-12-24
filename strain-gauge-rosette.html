@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strain Gauge Rosette Calculator: Principal Stress – Calculate Twice</title>
+    <meta name="description" content="Principal strains and stresses from the three gauges of a rectangular, delta or other rosette, with temperature correction and Mohr's circle.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/strain-gauge-rosette.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Strain Gauge Rosette Calculator: Principal Stress – Calculate Twice">
+    <meta property="og:description" content="Principal strains and stresses from the three gauges of a rectangular, delta or other rosette, with temperature correction and Mohr's circle.">
+    <meta property="og:url" content="https://www.calculatetwice.com/strain-gauge-rosette.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Strain Gauge Rosette Calculator: Principal Stress – Calculate Twice">
+    <meta name="twitter:description" content="Principal strains and stresses from the three gauges of a rectangular, delta or other rosette, with temperature correction and Mohr's circle.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/strain-gauge-rosette.html#app", "name": "Strain Gauge Rosette Calculator", "alternateName": "Strain Gauge Rosette", "url": "https://www.calculatetwice.com/strain-gauge-rosette.html", "description": "Principal strains and stresses from the three gauges of a rectangular, delta or other rosette, with temperature correction and Mohr's circle.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Strength, Fatigue and Fracture", "about": [{"@type": "Thing", "name": "Strain Gauge Rosette"}, {"@type": "Thing", "name": "Strength, Fatigue and Fracture"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["ASTM E1561: analysis of strain gage rosette data.", "ASTM E251: performance of bonded strain gages, transverse sensitivity and thermal output.", "S. P. Timoshenko and J. N. Goodier, Theory of Elasticity: strain at a point and strain rosettes.", "EN 1993-1-1, EN 1999-1-1, EN 1561, EN 1563 and EN 10088-1: elastic modulus and expansion of the materials. The values for Ti-6Al-4V are typical."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/strain-gauge-rosette.html#webpage", "url": "https://www.calculatetwice.com/strain-gauge-rosette.html", "name": "Strain Gauge Rosette Calculator: Principal Stress – Calculate Twice", "description": "Principal strains and stresses from the three gauges of a rectangular, delta or other rosette, with temperature correction and Mohr's circle.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "breadcrumb": {"@id": "https://www.calculatetwice.com/strain-gauge-rosette.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/strain-gauge-rosette.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/strain-gauge-rosette.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Vessels", "item": "https://www.calculatetwice.com/#sec-structures-and-vessels"}, {"@type": "ListItem", "position": 3, "name": "Strength, Fatigue and Fracture", "item": "https://www.calculatetwice.com/#grp-strength-fatigue-fracture"}, {"@type": "ListItem", "position": 4, "name": "Strain Gauge Rosette", "item": "https://www.calculatetwice.com/strain-gauge-rosette.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#strain-gauge-rosette">Strain Gauge Rosette</a>
+        <a href="#rosette">Rosette</a>
+        <a href="#readings">Readings</a>
+        <a href="#material">Material</a>
+        <a href="#direction">Direction</a>
+        <a href="#checks">Gauges</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="strain-gauge-rosette">
+        <h1 class="mb-3">Strain Gauge Rosette</h1>
+        <p>Convert the three readings of a strain gauge rosette to principal strains, their direction and the stresses at the surface. Enter a rectangular, delta or any other rosette, with corrections for temperature and transverse sensitivity.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Strain Gauge Rosette</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#rosette" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln mc-ln1"></span>Largest principal strain</li>
+                <li><span class="sm-ln mc-ln2"></span>Smallest principal strain</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="rosette">
+        <h2 class="border-top pt-4 mt-5">Rosette</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_ty">
+            <label for="in_ty">Rosette</label>
+            <select class="form-select" id="in_ty" data-k="ty"><option value="rect">Rectangular, 0°, 45° and 90°</option><option value="delta">Delta, 0°, 60° and 120°</option><option value="own">User-defined angles</option></select>
+        </div>
+        <div class="calc-row" id="r_a0">
+            <label for="in_a0">Angle of gauge A<span class="calc-hint">From the x axis of the part, anticlockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_a0" data-k="a0" data-min="-360" data-max="360" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_ab">
+            <label for="in_ab">Angle of gauge B</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ab" data-k="ab" data-min="-360" data-max="360" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_ac">
+            <label for="in_ac">Angle of gauge C</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ac" data-k="ac" data-min="-360" data-max="360" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+    </section>
+
+    <section id="readings">
+        <h2 class="border-top pt-4 mt-5">Readings</h2>
+        <div class="calc-row" id="r_ea">
+            <label for="in_ea">Strain of gauge A<span class="calc-hint">Tension above zero</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ea" data-k="ea" data-min="-200000.0" data-max="200000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">µε</span></div>
+        </div>
+        <div class="calc-row" id="r_eb">
+            <label for="in_eb">Strain of gauge B</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eb" data-k="eb" data-min="-200000.0" data-max="200000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">µε</span></div>
+        </div>
+        <div class="calc-row" id="r_ec">
+            <label for="in_ec">Strain of gauge C</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ec" data-k="ec" data-min="-200000.0" data-max="200000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">µε</span></div>
+        </div>
+        <div class="calc-row" id="r_tc">
+            <span class="calc-label" id="tcLabel">Temperature correction<span class="calc-hint">Subtract the strain that the gauges show without a load</span></span>
+            <div class="btn-group" role="group" aria-labelledby="tcLabel">
+                <input type="radio" class="btn-check" name="tc" id="tc_n" value="n" data-k="tc" autocomplete="off"><label class="btn btn-outline-secondary" for="tc_n">None</label>
+                <input type="radio" class="btn-check" name="tc" id="tc_c" value="c" data-k="tc" autocomplete="off"><label class="btn btn-outline-secondary" for="tc_c">From the expansion</label>
+                <input type="radio" class="btn-check" name="tc" id="tc_m" value="m" data-k="tc" autocomplete="off"><label class="btn btn-outline-secondary" for="tc_m">Measured</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_dT">
+            <label for="in_dT">Change of temperature since zeroing</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dT" data-k="dT" data-kind="dtemp" data-min="-300" data-max="500" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dtemp"></span></div>
+        </div>
+        <div class="calc-row" id="r_ag">
+            <label for="in_ag">Expansion the gauges are matched to<span class="calc-hint">Stated on the packaging of the gauges</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ag" data-k="ag" data-kind="expan" data-min="-5" data-max="40" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expan"></span></div>
+        </div>
+        <div class="calc-row" id="r_eT">
+            <label for="in_eT">Strain shown without a load<span class="calc-hint">The same for all three gauges</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eT" data-k="eT" data-min="-200000.0" data-max="200000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">µε</span></div>
+        </div>
+        <div class="calc-row" id="r_Kt">
+            <label for="in_Kt">Transverse sensitivity<span class="calc-hint">0 for no correction. Stated on the packaging of the gauges</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Kt" data-k="Kt" data-min="-20" data-max="20" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Material</h2>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Material</label>
+            <select class="form-select" id="in_m" data-k="m"><option value="steel">Steel</option><option value="ss">Austenitic stainless steel</option><option value="al">Aluminium alloy</option><option value="ti">Titanium alloy Ti-6Al-4V</option><option value="gjl">Grey cast iron EN-GJL-250</option><option value="gjs">Ductile cast iron EN-GJS-400</option><option value="own">User-defined values</option></select>
+        </div>
+        <div class="calc-row" id="r_E">
+            <label for="in_E">Modulus of elasticity</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_E" data-k="E" data-kind="stress" data-min="100" data-max="1000000.0" data-d="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_nu">
+            <label for="in_nu">Poisson's ratio</label>
+            <input type="number" class="form-control" id="in_nu" data-k="nu" data-min="0" data-max="0.499" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_al">
+            <label for="in_al">Thermal expansion</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_al" data-k="al" data-kind="expan" data-min="-5" data-max="60" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="expan"></span></div>
+        </div>
+        <div class="calc-row" id="r_Sy">
+            <label for="in_Sy">Yield strength<span class="calc-hint">Blank for no check</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sy" data-k="Sy" data-kind="stress" data-min="1" data-max="10000.0" data-null data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+
+    <section id="direction">
+        <h2 class="border-top pt-4 mt-5">Direction</h2>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Strain required in the direction<span class="calc-hint">From the x axis, anticlockwise. Click the circle to set it</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_th" data-k="th" data-min="-360" data-max="360" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+    </section>
+
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Gauges</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A single strain gauge measures only the strain along its grid. Three gauges at known angles give the full state of strain at the surface.</li>
+            <li>The principal strains and stresses do not depend on the orientation of the bonded rosette. Their calculated direction does, so record the angle of gauge A.</li>
+            <li>A free surface carries no stress across it. The stresses follow from the strains for plane stress. The largest stress is not the largest strain times the modulus of elasticity.</li>
+            <li>A gauge on an unloaded part shows a strain when the temperature changes. Correct it with the expansions, or preferably with a gauge on an unloaded piece of the same material.</li>
+            <li>A gauge also responds to the strain across its grid. The transverse sensitivity corrects this. The effect is largest where the strain across the grid is much larger than the strain along it.</li>
+            <li>Number the gauges anticlockwise. A clockwise rosette has negative angles for B and C.</li>
+            <li>The three grids are not at the same point. In a steep strain gradient use a small or stacked rosette.</li>
+            <li>The equations hold for small strains and stresses below yield.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>ASTM E1561: analysis of strain gage rosette data.</li>
+            <li>ASTM E251: performance of bonded strain gages, transverse sensitivity and thermal output.</li>
+            <li>S. P. Timoshenko and J. N. Goodier, Theory of Elasticity: strain at a point and strain rosettes.</li>
+            <li>EN 1993-1-1, EN 1999-1-1, EN 1561, EN 1563 and EN 10088-1: elastic modulus and expansion of the materials. The values for Ti-6Al-4V are typical.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Corrections</h3>
+<dl class="eq-list">
+<dt>Strain shown by temperature</dt><dd><span class="eq"><var>ε</var><sub>T</sub> = (<var>α</var><sub>m</sub> − <var>α</var><sub>g</sub>) Δ<var>T</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>T</sub></span></th><td>Strain shown without a load, by temperature</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>m</sub></span></th><td>Expansion of the material</td><td>10⁻⁶/K</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>g</sub></span></th><td>Expansion the gauges are matched to</td><td>10⁻⁶/K</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var></span></th><td>Change of temperature since the gauges were zeroed</td><td>K</td></tr></tbody></table></dd>
+<dt>Reading without it</dt><dd><span class="eq"><var>ε</var><span class="eq-ss"><sup>*</sup><sub>i</sub></span> = <var>ε</var><sub>i</sub> − <var>ε</var><sub>T</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><span class="eq-ss"><sup>*</sup><sub>i</sub></span></span></th><td>Strain of that gauge after the temperature correction</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>i</sub></span></th><td>Strain read by one gauge</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>T</sub></span></th><td>Strain shown without a load, by temperature</td><td>µε</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Strains</h3>
+<dl class="eq-list">
+<dt>One gauge at any angle</dt><dd><span class="eq">(1 − <var>ν</var><sub>0</sub> <var>K</var><sub>t</sub>) <var>ε</var><span class="eq-ss"><sup>*</sup><sub>i</sub></span> = <var>ε</var><sub>x</sub> (<span class="eq-fn">cos</span><sup>2</sup> <var>θ</var><sub>i</sub> + <var>K</var><sub>t</sub> <span class="eq-fn">sin</span><sup>2</sup> <var>θ</var><sub>i</sub>) + <var>ε</var><sub>y</sub> (<span class="eq-fn">sin</span><sup>2</sup> <var>θ</var><sub>i</sub> + <var>K</var><sub>t</sub> <span class="eq-fn">cos</span><sup>2</sup> <var>θ</var><sub>i</sub>) + <var>γ</var><sub>xy</sub> (1 − <var>K</var><sub>t</sub>) <span class="eq-fn">sin</span> <var>θ</var><sub>i</sub> <span class="eq-fn">cos</span> <var>θ</var><sub>i</sub></span><span class="eq-note">Three gauges give three equations for the three strains</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ν</var><sub>0</sub></span></th><td>Poisson's ratio of the calibration bar of the gauge manufacturer, 0.285</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>t</sub></span></th><td>Transverse sensitivity of the gauges, as a share</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><span class="eq-ss"><sup>*</sup><sub>i</sub></span></span></th><td>Strain of that gauge after the temperature correction</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>x</sub></span></th><td>Normal strain along x</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>y</sub></span></th><td>Normal strain along y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>xy</sub></span></th><td>Shear strain between x and y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>i</sub></span></th><td>Angle of that gauge from x</td><td>°</td></tr></tbody></table></dd>
+<dt>Rectangular rosette along x, no transverse sensitivity</dt><dd><span class="eq"><span class="eq-one"><var>ε</var><sub>x</sub> = <var>ε</var><sub>a</sub></span><span class="eq-one"><var>ε</var><sub>y</sub> = <var>ε</var><sub>c</sub></span><span class="eq-one"><var>γ</var><sub>xy</sub> = 2<var>ε</var><sub>b</sub> − <var>ε</var><sub>a</sub> − <var>ε</var><sub>c</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>x</sub></span></th><td>Normal strain along x</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>y</sub></span></th><td>Normal strain along y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>xy</sub></span></th><td>Shear strain between x and y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>a</sub></span></th><td>Strain read by gauge A</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>b</sub></span></th><td>Strain read by gauge B</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>c</sub></span></th><td>Strain read by gauge C</td><td>µε</td></tr></tbody></table></dd>
+<dt>Delta rosette along x, no transverse sensitivity</dt><dd><span class="eq"><span class="eq-one"><var>ε</var><sub>x</sub> = <var>ε</var><sub>a</sub></span><span class="eq-one"><var>ε</var><sub>y</sub> = <span class="eq-fr"><span>2<var>ε</var><sub>b</sub> + 2<var>ε</var><sub>c</sub> − <var>ε</var><sub>a</sub></span><span>3</span></span></span><span class="eq-one"><var>γ</var><sub>xy</sub> = <span class="eq-fr"><span>2 (<var>ε</var><sub>b</sub> − <var>ε</var><sub>c</sub>)</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">3</span></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>x</sub></span></th><td>Normal strain along x</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>y</sub></span></th><td>Normal strain along y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>xy</sub></span></th><td>Shear strain between x and y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>a</sub></span></th><td>Strain read by gauge A</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>b</sub></span></th><td>Strain read by gauge B</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>c</sub></span></th><td>Strain read by gauge C</td><td>µε</td></tr></tbody></table></dd>
+<dt>Circle</dt><dd><span class="eq"><span class="eq-one"><var>ε</var><sub>m</sub> = <span class="eq-fr"><span><var>ε</var><sub>x</sub> + <var>ε</var><sub>y</sub></span><span>2</span></span></span><span class="eq-one"><var>R</var> = <span class="eq-fr"><span>1</span><span>2</span></span> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>ε</var><sub>x</sub> − <var>ε</var><sub>y</sub>)<sup>2</sup> + <var>γ</var><span class="eq-ss"><sup>2</sup><sub>xy</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>m</sub></span></th><td>Middle of the circle</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>x</sub></span></th><td>Normal strain along x</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>y</sub></span></th><td>Normal strain along y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>xy</sub></span></th><td>Shear strain between x and y</td><td>µε</td></tr></tbody></table></dd>
+<dt>Principal strains</dt><dd><span class="eq"><span class="eq-one"><var>ε</var><sub>1</sub> = <var>ε</var><sub>m</sub> + <var>R</var></span><span class="eq-one"><var>ε</var><sub>2</sub> = <var>ε</var><sub>m</sub> − <var>R</var></span><span class="eq-one"><var>γ</var><sub>max</sub> = 2<var>R</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>1</sub></span></th><td>Largest principal strain in the plane</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>2</sub></span></th><td>Smallest principal strain in the plane</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>max</sub></span></th><td>Greatest shear strain in the plane</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>m</sub></span></th><td>Middle of the circle</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle</td><td>µε</td></tr></tbody></table></dd>
+<dt>Principal direction</dt><dd><span class="eq"><span class="eq-fn">tan</span> 2<var>θ</var><sub>p</sub> = <span class="eq-fr"><span><var>γ</var><sub>xy</sub></span><span><var>ε</var><sub>x</sub> − <var>ε</var><sub>y</sub></span></span></span><span class="eq-note">The quadrant follows from the signs of both parts of the fraction</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>p</sub></span></th><td>Angle from x to the largest principal strain, anticlockwise</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>xy</sub></span></th><td>Shear strain between x and y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>x</sub></span></th><td>Normal strain along x</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>y</sub></span></th><td>Normal strain along y</td><td>µε</td></tr></tbody></table></dd>
+<dt>Strain in any direction</dt><dd><span class="eq"><span class="eq-one"><var>ε</var><sub>θ</sub> = <var>ε</var><sub>m</sub> + <var>R</var> <span class="eq-fn">cos</span> 2(<var>θ</var> − <var>θ</var><sub>p</sub>)</span><span class="eq-one"><var>γ</var><sub>θ</sub> = −2<var>R</var> <span class="eq-fn">sin</span> 2(<var>θ</var> − <var>θ</var><sub>p</sub>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>θ</sub></span></th><td>Strain in that direction</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>θ</sub></span></th><td>Shear strain in that direction</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>m</sub></span></th><td>Middle of the circle</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Direction required, from x</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>p</sub></span></th><td>Angle from x to the largest principal strain, anticlockwise</td><td>°</td></tr></tbody></table></dd>
+<dt>Strain through the thickness</dt><dd><span class="eq"><var>ε</var><sub>z</sub> = −<span class="eq-fr"><span><var>ν</var></span><span>1 − <var>ν</var></span></span> (<var>ε</var><sub>1</sub> + <var>ε</var><sub>2</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ε</var><sub>z</sub></span></th><td>Strain through the thickness</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson's ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>1</sub></span></th><td>Largest principal strain in the plane</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>2</sub></span></th><td>Smallest principal strain in the plane</td><td>µε</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Stresses</h3>
+<dl class="eq-list">
+<dt>Principal stresses, plane stress</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>1</sub> = <span class="eq-fr"><span><var>E</var></span><span>1 − <var>ν</var><sup>2</sup></span></span> (<var>ε</var><sub>1</sub> + <var>ν</var> <var>ε</var><sub>2</sub>) 10<sup>−6</sup></span><span class="eq-one"><var>σ</var><sub>2</sub> = <span class="eq-fr"><span><var>E</var></span><span>1 − <var>ν</var><sup>2</sup></span></span> (<var>ε</var><sub>2</sub> + <var>ν</var> <var>ε</var><sub>1</sub>) 10<sup>−6</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Principal stress along the largest strain</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Principal stress along the smallest strain</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson's ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>1</sub></span></th><td>Largest principal strain in the plane</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>2</sub></span></th><td>Smallest principal strain in the plane</td><td>µε</td></tr></tbody></table></dd>
+<dt>Stresses along x and y</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>x</sub> = <span class="eq-fr"><span><var>E</var></span><span>1 − <var>ν</var><sup>2</sup></span></span> (<var>ε</var><sub>x</sub> + <var>ν</var> <var>ε</var><sub>y</sub>) 10<sup>−6</sup></span><span class="eq-one"><var>σ</var><sub>y</sub> = <span class="eq-fr"><span><var>E</var></span><span>1 − <var>ν</var><sup>2</sup></span></span> (<var>ε</var><sub>y</sub> + <var>ν</var> <var>ε</var><sub>x</sub>) 10<sup>−6</sup></span><span class="eq-one"><var>τ</var><sub>xy</sub> = <span class="eq-fr"><span><var>E</var></span><span>2 (1 + <var>ν</var>)</span></span> <var>γ</var><sub>xy</sub> 10<sup>−6</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>x</sub></span></th><td>Normal stress along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Normal stress along y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>xy</sub></span></th><td>Shear stress between x and y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson's ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>x</sub></span></th><td>Normal strain along x</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>ε</var><sub>y</sub></span></th><td>Normal strain along y</td><td>µε</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>xy</sub></span></th><td>Shear strain between x and y</td><td>µε</td></tr></tbody></table></dd>
+<dt>Von Mises stress</dt><dd><span class="eq"><var>σ</var><sub>v</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>σ</var><span class="eq-ss"><sup>2</sup><sub>1</sub></span> − <var>σ</var><sub>1</sub> <var>σ</var><sub>2</sub> + <var>σ</var><span class="eq-ss"><sup>2</sup><sub>2</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>v</sub></span></th><td>Von Mises stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Principal stress along the largest strain</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Principal stress along the smallest strain</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety factor</dt><dd><span class="eq"><var>n</var> = <span class="eq-fr"><span><var>S</var><sub>y</sub></span><span><var>σ</var><sub>v</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Safety factor against yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>v</sub></span></th><td>Von Mises stress</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="mohrs-circle.html">Mohr's Circle</a><span class="text-body-secondary">Principal stresses of any state of stress.</span></li>
+            <li><a href="fatigue-safety-factor.html">Fatigue Safety Factor</a><span class="text-body-secondary">Steady and alternating stress against the endurance limit.</span></li>
+            <li><a href="thin-cylinder.html">Thin Cylinder</a><span class="text-body-secondary">Stresses in a cylinder under pressure.</span></li>
+            <li><a href="beam-deflection.html">Beam Deflection</a><span class="text-body-secondary">Bending moment, deflection and stress of a beam.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#strain-gauge-rosette" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="mohr.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, M = window.MOHR;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    var MAT = { steel: [210000, 0.3, 12], ss: [200000, 0.3, 16], al: [70000, 0.3, 23], ti: [114000, 0.34, 8.6], gjl: [110000, 0.26, 11], gjs: [169000, 0.275, 12.5] }, V0 = 0.285;
+    function neg(t) { return String(t).replace('-', '−'); }
+    function mp(v, n) { return neg(show('stress', Math.abs(v) < 1e-9 ? 0 : v, n || 4)); }
+    function ue(v, n) { return neg(sig(Math.abs(v) < 1e-7 ? 0 : v, n || 4)) + NB + 'µε'; }
+    function deg(v, d) { v = Math.abs(v) < 0.005 ? 0 : v; return neg(C.num(v, d === undefined ? 2 : d)) + '°'; }
+    function norm(t) { while (t > 90 + 1e-9) { t -= 180; } while (t <= -90 + 1e-9) { t += 180; } return t; }
+    var SET = null, LAST = null;
+    U.page({
+        key: 'ct.rosette.v1', anchor: 'strain-gauge-rosette', name: 'Strain gauge rosette',
+        def: { u: 'si', ty: 'rect', a0: 0, ab: 45, ac: 90, ea: 520, eb: 360, ec: -80, tc: 'n', dT: 20, ag: 11, eT: 15, Kt: 0, m: 'steel', E: 210000, nu: 0.3, al: 12, Sy: 235, th: 30 },
+        init: function () { $('figB').addEventListener('click', function (ev) { var v = SET && M.at($('figB'), ev); if (v) { SET(v); } }); },
+        rows: function (S) {
+            var own = S.m === 'own'; $('r_ab').hidden = $('r_ac').hidden = S.ty !== 'own'; ['E', 'nu'].forEach(function (k) { $('r_' + k).hidden = !own; }); $('r_al').hidden = !own || S.tc !== 'c'; $('r_dT').hidden = $('r_ag').hidden = S.tc !== 'c'; $('r_eT').hidden = S.tc !== 'm';
+            SET = function (v) { var p = LAST && LAST.p, e; if (!p || !(p.R > 0)) { return; } e = $('in_th'); e.value = +norm(p.tp - Math.atan2(v.t, v.s - p.c) / 2 * M.DEG).toFixed(1); e.dispatchEvent(new Event('input', { bubbles: true })); };
+        },
+        after: function (S, k) { if (k === 'm' && S.m === 'own' && LAST && LAST.M) { S.E = LAST.M[0]; S.nu = LAST.M[1]; S.al = LAST.M[2]; return true; } if (k === 'ty' && S.ty === 'own' && LAST && LAST.th) { S.ab = LAST.th[1]; S.ac = LAST.th[2]; return true; } },
+        calc: function (S) {
+            var m = S.m === 'own' ? [S.E, S.nu, S.al] : MAT[S.m], th = [S.a0].concat(S.ty === 'rect' ? [S.a0 + 45, S.a0 + 90] : S.ty === 'delta' ? [S.a0 + 60, S.a0 + 120] : [S.ab, S.ac]), r = { M: m, th: th }, e, k;
+            r.eT = S.tc === 'c' ? (m[2] - S.ag) * S.dT : S.tc === 'm' ? S.eT : 0; r.rd = [S.ea, S.eb, S.ec].map(function (x) { return x - r.eT; }); e = M.rosette(th, r.rd, S.Kt / 100, V0);
+            if (!e) { return LAST = { err: 'Two gauges have almost the same direction. Three clearly different directions are needed.', badge: 'Check the angles' }; }
+            r.e = e; r.p = M.plane(e.x, e.y, e.g / 2); r.t = M.turn(e.x, e.y, e.g / 2, S.th); k = m[0] / (1 - m[1] * m[1]) * 1e-6;
+            r.s1 = k * (r.p.a + m[1] * r.p.b); r.s2 = k * (r.p.b + m[1] * r.p.a); r.sx = k * (e.x + m[1] * e.y); r.sy = k * (e.y + m[1] * e.x); r.txy = m[0] / (2 * (1 + m[1])) * e.g * 1e-6; r.v = M.values([r.s1, r.s2, 0, 0, 0, 0]); r.ez = -m[1] / (1 - m[1]) * (r.p.a + r.p.b); r.n = S.Sy === null ? null : S.Sy / r.v.mises; r.iso = r.p.R <= 1e-6 * Math.max(1, Math.abs(r.p.c)); return LAST = r;
+        },
+        out: function (S, r, H) {
+            var p = r.p, e = r.e, lv = M.level(r.n), ok = lv === null ? null : lv > 0, iso = r.iso, any = 'Any direction', sf = r.n === null ? '' : isFinite(r.n) ? sig(r.n, 4) : 'No limit', t = [];
+            H.place('σ1 ' + mp(r.s1) + ', σ2 ' + mp(r.s2), iso ? any : 'At ' + deg(p.tp, 1) + ' from x'); H.status(lv === null ? 'Calculated' : lv > 0 ? 'Below yield' : lv === 0 ? 'At yield' : 'Above yield', lv < 0 ? 'danger' : lv === 0 ? 'warning' : 'success');
+            H.facts([['Principal strains', ue(p.a), ue(p.b)], ['Principal direction', iso ? any : deg(p.tp, 2), iso ? 'The strain is the same in all directions' : 'From x to the largest strain'], ['Greatest shear strain', ue(2 * p.R), 'In the plane'], ['Principal stresses', mp(r.s1), mp(r.s2)], ['Von Mises stress', mp(r.v.mises), sf ? 'Safety factor ' + sf : '', ok === null ? undefined : ok], ['Strain at ' + deg(S.th, 1), ue(r.t.x), 'Shear strain ' + ue(2 * r.t.xy)]]);
+            t.push('From gauge A to the largest principal strain: ' + deg(norm(p.tp - S.a0), 1) + '.'); if (iso) { t = ['The strain is the same in all directions, so every direction is principal.']; } if (lv < 1 && lv !== null) { t.push('The stresses are indicative only, as the conversion from strain is elastic. Above yield the actual stresses are lower.'); } H.note(t.join(' '));
+            H.grid(['Gauge', 'Angle', 'Reading', 'After the temperature correction', 'True strain along the grid'], ['A', 'B', 'C'].map(function (n, i) { return [n, deg(r.th[i], 1), ue([S.ea, S.eb, S.ec][i], 5), ue(r.rd[i], 5), ue(M.turn(e.x, e.y, e.g / 2, r.th[i]).x, 5)]; }), -1);
+            H.table((S.tc === 'n' ? [] : [['Strain shown by temperature, εT', ue(r.eT), S.tc === 'c' ? 'From the expansions' : 'Measured']]).concat([['Normal strain along x, εx', ue(e.x, 5), ''], ['Normal strain along y, εy', ue(e.y, 5), ''], ['Shear strain, γxy', ue(e.g, 5), ''], ['Largest principal strain, ε1', ue(p.a, 5), iso ? any : 'At ' + deg(p.tp)], ['Smallest principal strain, ε2', ue(p.b, 5), iso ? any : 'At ' + deg(norm(p.tp + 90))], ['Strain through the thickness, εz', ue(r.ez, 5), ''], ['Greatest shear strain in the plane, γmax', ue(2 * p.R, 5), iso ? '' : 'At ' + deg(p.ts)], ['Strain in the direction required', ue(r.t.x, 5), 'At ' + deg(S.th)], ['Shear strain in that direction', ue(2 * r.t.xy, 5), ''],
+                ['Normal stress along x, σx', mp(r.sx, 5), ''], ['Normal stress along y, σy', mp(r.sy, 5), ''], ['Shear stress, τxy', mp(r.txy, 5), ''], ['Principal stress, σ1', mp(r.s1, 5), ''], ['Principal stress, σ2', mp(r.s2, 5), ''], ['Greatest shear stress', mp(r.v.tmax, 5), 'Of all planes'], ['Von Mises stress, σv', mp(r.v.mises, 5), ''], ['Tresca stress', mp(r.v.tresca, 5), '']], r.n === null ? [] : [['Safety factor against yield', sf, 'Yield strength ' + mp(S.Sy)]], [['Modulus of elasticity', show('stress', r.M[0], 4), "Poisson's ratio " + sig(r.M[1], 3)]]));
+            H.bar('σ1 ' + mp(r.s1) + ' · σ2 ' + mp(r.s2), 'ε1 ' + ue(p.a) + ' · ε2 ' + ue(p.b) + ' · ' + (iso ? 'any direction' : deg(p.tp, 1)));
+        },
+        figs: function (S, r, H, w) {
+            var p = r.p, b = function (v) { return neg(sig(Math.abs(v) < 1e-7 ? 0 : v, 3)); }, W = Math.min(w, 440);
+            $('figA').innerHTML = M.gauges({ th: r.th, names: ['A', 'B', 'C'], tp: r.iso ? null : p.tp, n1: 'ε1', n2: 'ε2', W: Math.min(w, 380) });
+            $('figB').innerHTML = M.circles({ W: W, pick: 1, title: "Mohr's circle of strain", sn: 'ε', tn: 'γ/2', circles: [[p.b, p.a, '', 'Circle of strain']], rays: [[r.t.x, r.t.xy, r.t.y, -r.t.xy, 'mc-ray']], pts: r.th.map(function (a, i) { var q = M.turn(r.e.x, r.e.y, r.e.g / 2, a); return { s: q.x, t: q.xy, name: 'ABC'.charAt(i), cls: 'mc-ptg', m: p.c, tip: 'Gauge ' + 'ABC'.charAt(i) }; }).concat([{ s: r.t.x, t: r.t.xy, name: 'θ ' + deg(S.th, 1), cls: 'mc-pt', r: 5, m: p.c }, { s: p.a, t: 0, name: 'ε1 ' + b(p.a), a: -0.5 }, { s: p.b, t: 0, name: 'ε2 ' + b(p.b), a: -2.64 }]) });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

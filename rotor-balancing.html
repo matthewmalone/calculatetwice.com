@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotor Balancing Calculator: Trial Weights and ISO 21940 – Calculate Twice</title>
+    <meta name="description" content="Correction weights in one or two planes from trial runs, influence coefficients or known masses, and the residual unbalance allowed by ISO 21940-11.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/rotor-balancing.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Rotor Balancing Calculator: Trial Weights and ISO 21940 – Calculate Twice">
+    <meta property="og:description" content="Correction weights in one or two planes from trial runs, influence coefficients or known masses, and the residual unbalance allowed by ISO 21940-11.">
+    <meta property="og:url" content="https://www.calculatetwice.com/rotor-balancing.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Rotor Balancing Calculator: Trial Weights and ISO 21940 – Calculate Twice">
+    <meta name="twitter:description" content="Correction weights in one or two planes from trial runs, influence coefficients or known masses, and the residual unbalance allowed by ISO 21940-11.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/rotor-balancing.html#app", "name": "Rotor Balancing Calculator", "alternateName": "Rotor Balancing", "url": "https://www.calculatetwice.com/rotor-balancing.html", "description": "Correction weights in one or two planes from trial runs, influence coefficients or known masses, and the residual unbalance allowed by ISO 21940-11.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Vibration and Rotordynamics", "about": [{"@type": "Thing", "name": "Rotor Balancing"}, {"@type": "Thing", "name": "Vibration and Rotordynamics"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["ISO 21940-11: balance quality grades, residual unbalance and its share for two planes.", "ISO 21940-12: rotors with flexible behaviour, not covered here.", "W. T. Thomson, Theory of Vibration with Applications: balancing in one and two planes with trial weights."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/rotor-balancing.html#webpage", "url": "https://www.calculatetwice.com/rotor-balancing.html", "name": "Rotor Balancing Calculator: Trial Weights and ISO 21940 – Calculate Twice", "description": "Correction weights in one or two planes from trial runs, influence coefficients or known masses, and the residual unbalance allowed by ISO 21940-11.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "breadcrumb": {"@id": "https://www.calculatetwice.com/rotor-balancing.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/rotor-balancing.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/rotor-balancing.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Motion and Friction", "item": "https://www.calculatetwice.com/#sec-motion-and-friction"}, {"@type": "ListItem", "position": 3, "name": "Vibration and Rotordynamics", "item": "https://www.calculatetwice.com/#grp-vibration"}, {"@type": "ListItem", "position": 4, "name": "Rotor Balancing", "item": "https://www.calculatetwice.com/rotor-balancing.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#rotor-balancing">Rotor Balancing</a>
+        <a href="#rotor">Rotor</a>
+        <a href="#measured">Unbalance</a>
+        <a href="#weights">Correction Weights</a>
+        <a href="#results">Results</a>
+        <a href="#checks">Balance Quality Grades</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="rotor-balancing">
+        <h1 class="mb-3">Rotor Balancing</h1>
+        <p>Find the correction weights for a rotor and their positions, in one plane or two. Work from trial weight runs, from influence coefficients or from known eccentric masses, and compare the unbalance with the grade of ISO 21940-11.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Rotor Balancing</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#rotor" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw vi-sw-heavy"></span>Heavy spot</li>
+                <li><span class="sm-sw vi-sw-trial"></span>Trial weight</li>
+                <li><span class="sm-sw vi-sw-fix"></span>Correction weight</li>
+                <li><span class="sm-ln sl-ln2"></span>Grade chosen</li>
+                <li><span class="sm-ln vi-lnd"></span>Other grades</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="rotor">
+        <h2 class="border-top pt-4 mt-5">Rotor</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Mass of the rotor</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_m" data-k="m" data-kind="mass" data-min="1e-06" data-max="1000000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Service speed<span class="calc-hint">The highest speed in use</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_n" data-k="n" data-min="1" data-max="1000000.0" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="r_G">
+            <label for="in_G">Balance quality grade<span class="calc-hint">ISO 21940-11</span></label>
+            <select class="form-select" id="in_G" data-k="G"></select>
+        </div>
+        <div class="calc-row" id="r_pl">
+            <span class="calc-label" id="plLabel">Correction in<span class="calc-hint">One plane for narrow discs, two for longer rotors</span></span>
+            <div class="btn-group" role="group" aria-labelledby="plLabel">
+                <input type="radio" class="btn-check" name="pl" id="pl_1" value="1" data-k="pl" autocomplete="off"><label class="btn btn-outline-secondary" for="pl_1">One plane</label>
+                <input type="radio" class="btn-check" name="pl" id="pl_2" value="2" data-k="pl" autocomplete="off"><label class="btn btn-outline-secondary" for="pl_2">Two planes</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Distance between the planes</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="0.001" data-max="10000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_c">
+            <label for="in_c">Centre of mass from plane 1<span class="calc-hint">Below zero, or more than the distance, for a mass outside the planes</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c" data-k="c" data-kind="len" data-min="-10000000.0" data-max="10000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="measured">
+        <h2 class="border-top pt-4 mt-5">Unbalance</h2>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Find the correction from</label>
+            <select class="form-select" id="in_by" data-k="by"><option value="trial">Trial weight runs</option><option value="coef">Known influence coefficients</option><option value="known">Known eccentric masses</option></select>
+        </div>
+        <div class="hy-list" id="kWrap">
+            <div class="calc-row">
+                <label for="nK">Eccentric masses<span class="calc-hint">Position measured from plane 1</span></label>
+                <select class="form-select" id="nK"></select>
+            </div>
+            <div id="kRows"></div>
+        </div>
+        <div class="hy-list" id="v1Wrap">
+            <p class="calc-hint mb-1 mt-2" id="v1RowsHint">Amplitude in any unit, the same for each run, and its phase angle.</p>
+            <div id="v1Rows"></div>
+        </div>
+        <div class="hy-list" id="v2Wrap">
+            <p class="calc-hint mb-1 mt-2" id="v2RowsHint">Amplitude in any unit, the same for each run, and its phase angle, at the sensors by plane 1 and plane 2.</p>
+            <div id="v2Rows"></div>
+        </div>
+        <div class="hy-list" id="t1Wrap">
+            <p class="calc-hint mb-1 mt-2" id="t1RowsHint">The trial weight.</p>
+            <div id="t1Rows"></div>
+        </div>
+        <div class="hy-list" id="t2Wrap">
+            <p class="calc-hint mb-1 mt-2" id="t2RowsHint">The trial weights.</p>
+            <div id="t2Rows"></div>
+        </div>
+        <div class="hy-list" id="i1Wrap">
+            <p class="calc-hint mb-1 mt-2" id="i1RowsHint">The first run.</p>
+            <div id="i1Rows"></div>
+        </div>
+        <div class="hy-list" id="i2Wrap">
+            <p class="calc-hint mb-1 mt-2" id="i2RowsHint">The first run at the sensors by plane 1 and plane 2.</p>
+            <div id="i2Rows"></div>
+        </div>
+        <div class="hy-list" id="a1Wrap">
+            <p class="calc-hint mb-1 mt-2" id="a1RowsHint">Influence coefficient: the change of amplitude for each unit of unbalance, and its angle.</p>
+            <div id="a1Rows"></div>
+        </div>
+        <div class="hy-list" id="a2Wrap">
+            <p class="calc-hint mb-1 mt-2" id="a2RowsHint">Influence coefficients: the change of amplitude at each sensor for each unit of unbalance in each plane, and its angle.</p>
+            <div id="a2Rows"></div>
+        </div>
+        <div class="calc-row" id="r_keep">
+            <span class="calc-label" id="keepLabel">Trial weight of plane 1 for the run of plane 2</span>
+            <div class="btn-group" role="group" aria-labelledby="keepLabel">
+                <input type="radio" class="btn-check" name="keep" id="keep_off" value="off" data-k="keep" autocomplete="off"><label class="btn btn-outline-secondary" for="keep_off">Taken off</label>
+                <input type="radio" class="btn-check" name="keep" id="keep_on" value="on" data-k="keep" autocomplete="off"><label class="btn btn-outline-secondary" for="keep_on">Left on</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_q1">
+            <label for="in_q1">Uncertainty of a reading, sensor 1<span class="calc-hint">In the unit of the vibration. Blank for 2 % of the greatest reading of both sensors</span></label>
+            <input type="number" class="form-control" id="in_q1" data-k="q1" data-min="1e-12" data-max="1e9" data-null data-d="6" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_q2">
+            <label for="in_q2">Uncertainty of a reading, sensor 2<span class="calc-hint">Blank for the same as sensor 1</span></label>
+            <input type="number" class="form-control" id="in_q2" data-k="q2" data-min="1e-12" data-max="1e9" data-null data-d="6" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_chk">
+            <span class="calc-label" id="chkLabel">Check run after the correction</span>
+            <div class="btn-group" role="group" aria-labelledby="chkLabel">
+                <input type="radio" class="btn-check" name="chk" id="chk_n" value="n" data-k="chk" autocomplete="off"><label class="btn btn-outline-secondary" for="chk_n">No</label>
+                <input type="radio" class="btn-check" name="chk" id="chk_y" value="y" data-k="chk" autocomplete="off"><label class="btn btn-outline-secondary" for="chk_y">Yes</label>
+            </div>
+        </div>
+        <div class="hy-list" id="c1Wrap">
+            <div id="c1Rows"></div>
+        </div>
+        <div class="hy-list" id="c2Wrap">
+            <div id="c2Rows"></div>
+        </div>
+    </section>
+
+    <section id="weights">
+        <h2 class="border-top pt-4 mt-5">Correction Weights</h2>
+        <div class="calc-row" id="r_r1">
+            <label for="in_r1">Radius in plane 1</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_r1" data-k="r1" data-kind="len" data-min="0.001" data-max="1000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_r2">
+            <label for="in_r2">Radius in plane 2</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_r2" data-k="r2" data-kind="len" data-min="0.001" data-max="1000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_N">
+            <label for="in_N">Holes or blades to share the weight<span class="calc-hint">Equally spaced, the first at 0°. Blank for a weight at any angle</span></label>
+            <input type="number" class="form-control" id="in_N" data-k="N" data-min="3" data-max="360" data-null data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Balance Quality Grades</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Measure all angles from one mark on the rotor, against the direction of rotation, when the instrument shows the phase as a lag. Measure them with the rotation when it shows a lead.</li>
+            <li>Trial runs: measure the vibration as found, stop, fit a trial weight in plane 1 and run again. For two planes repeat with a trial weight in plane 2. Keep the speed, the load and the sensors the same.</li>
+            <li>A suitable trial weight changes the amplitude by 30 % or the phase by 30° or more. Start with one whose centrifugal force is about a tenth of the weight of the rotor on that bearing.</li>
+            <li>Note the influence coefficients. At the same speed they give the correction for subsequent balancing without trial runs.</li>
+            <li>The correction takes the trial weights as removed. Add the correction weights only.</li>
+            <li>The grade gives the residual unbalance that the finished rotor may keep. It does not depend on the support or the vibration.</li>
+            <li>For rigid rotors, which do not deform significantly up to the service speed. A rotor that runs near or above its first bending frequency needs correction in more planes.</li>
+            <li>With the centre of mass outside the planes, as in an overhung fan, one plane may be allowed more than the whole. The bearing next to the overhang must carry it.</li>
+            <li>Secure every weight against its centrifugal force at the highest speed.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>ISO 21940-11: balance quality grades, residual unbalance and its share for two planes.</li>
+            <li>ISO 21940-12: rotors with flexible behaviour, not covered here.</li>
+            <li>W. T. Thomson, Theory of Vibration with Applications: balancing in one and two planes with trial weights.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Allowed Residual Unbalance</h3>
+<dl class="eq-list">
+<dt>Specific unbalance</dt><dd><span class="eq"><var>e</var><sub>per</sub> = <span class="eq-fr"><span>1000 <var>G</var></span><span><var>Ω</var></span></span>, <var>Ω</var> = <span class="eq-fr"><span>2π <var>n</var></span><span>60</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>e</var><sub>per</sub></span></th><td>Specific unbalance allowed</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Grade</td><td>mm/s</td></tr><tr><th scope="row"><span class="eq"><var>Ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Residual unbalance</dt><dd><span class="eq"><var>U</var><sub>per</sub> = <var>e</var><sub>per</sub> <var>m</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>per</sub></span></th><td>Residual unbalance allowed</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>e</var><sub>per</sub></span></th><td>Specific unbalance allowed</td><td>µm</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the rotor</td><td>kg</td></tr></tbody></table></dd>
+<dt>Share of each plane</dt><dd><span class="eq"><span class="eq-one"><var>U</var><sub>1</sub> = <var>U</var><sub>per</sub> <span class="eq-fr"><span><var>L</var> − <var>c</var></span><span><var>L</var></span></span></span><span class="eq-one"><var>U</var><sub>2</sub> = <var>U</var><sub>per</sub> <span class="eq-fr"><span><var>c</var></span><span><var>L</var></span></span></span></span><span class="eq-note">Each from 0.3 to 0.7 of the whole, or from 0.3 to 1.3 with the centre of mass outside the planes</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>1</sub></span></th><td>Unbalance in plane 1</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>2</sub></span></th><td>Unbalance in plane 2</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>per</sub></span></th><td>Residual unbalance allowed</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Distance between the planes</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Centre of mass from plane 1</td><td>mm</td></tr></tbody></table></dd>
+<dt>Centrifugal force</dt><dd><span class="eq"><var>F</var> = <var>U</var> <var>Ω</var><sup>2</sup> · 10<sup>−6</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Centrifugal force</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Unbalance</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>Ω</var></span></th><td>Angular speed</td><td>rad/s</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Known Eccentric Masses</h3>
+<dl class="eq-list">
+<dt>One plane</dt><dd><span class="eq"><var>U</var> = Σ <var>m</var><sub>u</sub> <var>r</var><sub>u</sub></span><span class="eq-note">Added as vectors with their angles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Unbalance</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>u</sub></span></th><td>Eccentric mass</td><td>g</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>u</sub></span></th><td>Its distance from the axis</td><td>mm</td></tr></tbody></table></dd>
+<dt>Two planes</dt><dd><span class="eq"><span class="eq-one"><var>U</var><sub>1</sub> = Σ <var>m</var><sub>u</sub> <var>r</var><sub>u</sub> <span class="eq-fr"><span><var>L</var> − <var>z</var></span><span><var>L</var></span></span></span><span class="eq-one"><var>U</var><sub>2</sub> = Σ <var>m</var><sub>u</sub> <var>r</var><sub>u</sub> <span class="eq-fr"><span><var>z</var></span><span><var>L</var></span></span></span></span><span class="eq-note">Added as vectors with their angles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>1</sub></span></th><td>Unbalance in plane 1</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>2</sub></span></th><td>Unbalance in plane 2</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>u</sub></span></th><td>Eccentric mass</td><td>g</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>u</sub></span></th><td>Its distance from the axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Its distance from plane 1</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Distance between the planes</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Influence Coefficients</h3>
+<dl class="eq-list">
+<dt>One plane</dt><dd><span class="eq"><span class="eq-one"><var>a</var> = <span class="eq-fr"><span><var>V</var><sub>1</sub> − <var>V</var><sub>0</sub></span><span><var>U</var><sub>T</sub></span></span></span><span class="eq-one"><var>U</var> = <span class="eq-fr"><span><var>V</var><sub>0</sub></span><span><var>a</var></span></span></span></span><span class="eq-note">Vectors as complex numbers. For a check run its vibration replaces the first run</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Influence coefficient, as a vector</td><td>any per g·mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>1</sub></span></th><td>Vibration with the trial weight, as a vector</td><td>any</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>0</sub></span></th><td>Vibration of the first run, as a vector</td><td>any</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>T</sub></span></th><td>Unbalance of the trial weight, as a vector</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Unbalance</td><td>g·mm</td></tr></tbody></table></dd>
+<dt>Two planes, coefficients</dt><dd><span class="eq"><var>a</var><sub>sp</sub> = <span class="eq-fr"><span><var>V</var><sub>sp</sub> − <var>V</var><sub>s</sub></span><span><var>U</var><sub>T</sub></span></span></span><span class="eq-note">With the trial weight of plane 1 left on, the run of plane 1 replaces the first run for plane 2</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var><sub>sp</sub></span></th><td>Influence coefficient at sensor s for plane p</td><td>any per g·mm</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>sp</sub></span></th><td>Vibration at sensor s with the trial weight in plane p</td><td>any</td></tr><tr><th scope="row"><span class="eq"><var>V</var><sub>s</sub></span></th><td>Vibration at sensor s</td><td>any</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>T</sub></span></th><td>Unbalance of the trial weight, as a vector</td><td>g·mm</td></tr></tbody></table></dd>
+<dt>Two planes, unbalance</dt><dd><span class="eq"><span class="eq-one"><var>V</var><sub>1</sub> = <var>a</var><sub>11</sub> <var>U</var><sub>1</sub> + <var>a</var><sub>12</sub> <var>U</var><sub>2</sub></span><span class="eq-one"><var>V</var><sub>2</sub> = <var>a</var><sub>21</sub> <var>U</var><sub>1</sub> + <var>a</var><sub>22</sub> <var>U</var><sub>2</sub></span></span><span class="eq-note">Both equations solved together, with the vibrations of the first run at the two sensors</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>1</sub></span></th><td>Unbalance in plane 1</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var><sub>2</sub></span></th><td>Unbalance in plane 2</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>sp</sub></span></th><td>Influence coefficient at sensor s for plane p</td><td>any per g·mm</td></tr></tbody></table></dd>
+<dt>Condition number</dt><dd><span class="eq"><var>κ</var> = <span class="eq-fr"><span><var>σ</var><sub>max</sub></span><span><var>σ</var><sub>min</sub></span></span></span><span class="eq-note">Above 10 the corrections are reported as unreliable</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>κ</var></span></th><td>Condition number</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>max</sub>, <var>σ</var><sub>min</sub></span></th><td>Greatest and least singular value of the coefficients, each sensor divided by the uncertainty of its reading</td><td>–</td></tr></tbody></table></dd>
+<dt>Uncertainty of the unbalance</dt><dd><span class="eq">δ<var>U</var><sub>p</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">Σ |<var>b</var><sub>ps</sub>|<sup>2</sup> <var>δ</var><span class="eq-ss"><sup>2</sup><sub>s</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">δ<var>U</var><sub>p</sub></span></th><td>Uncertainty of the unbalance in plane p</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var><sub>ps</sub></span></th><td>Term of the inverse of the matrix of the coefficients</td><td>g·mm for a unit of vibration</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>s</sub></span></th><td>Uncertainty of a reading at sensor s</td><td>Unit of the vibration</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Correction</h3>
+<dl class="eq-list">
+<dt>Correction weight</dt><dd><span class="eq"><span class="eq-one"><var>U</var><sub>C</sub> = −<var>U</var></span><span class="eq-one"><var>m</var><sub>c</sub> = <span class="eq-fr"><span>|<var>U</var><sub>C</sub>|</span><span><var>r</var><sub>c</sub></span></span></span></span><span class="eq-note">Opposite the heavy spot</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>U</var><sub>C</sub></span></th><td>Correction, as a vector</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>U</var></span></th><td>Unbalance</td><td>g·mm</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Correction weight</td><td>g</td></tr><tr><th scope="row"><span class="eq"><var>r</var><sub>c</sub></span></th><td>Its radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Shared by two holes</dt><dd><span class="eq"><span class="eq-one"><var>m</var><sub>a</sub> = <var>m</var><sub>c</sub> <span class="eq-fr"><span><span class="eq-fn">sin</span>(<var>s</var> − <var>θ</var>)</span><span><span class="eq-fn">sin</span> <var>s</var></span></span></span><span class="eq-one"><var>m</var><sub>b</sub> = <var>m</var><sub>c</sub> <span class="eq-fr"><span><span class="eq-fn">sin</span> <var>θ</var></span><span><span class="eq-fn">sin</span> <var>s</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>a</sub></span></th><td>Weight in the hole before</td><td>g</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>b</sub></span></th><td>Weight in the hole after</td><td>g</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>c</sub></span></th><td>Correction weight</td><td>g</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Angle between two holes</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the correction from the hole before it</td><td>°</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="forced-vibration-response.html">Forced Vibration Response</a><span class="text-body-secondary">Amplitude and phase under a harmonic force, an unbalance or a moving base.</span></li>
+            <li><a href="vibration-isolation.html">Vibration Isolation</a><span class="text-body-secondary">Mounts for a machine: transmissibility and static deflection.</span></li>
+            <li><a href="bearing-defect-frequencies.html">Bearing Defect Frequencies</a><span class="text-body-secondary">Frequencies of the race, rolling element and cage.</span></li>
+            <li><a href="rolling-bearing.html">Rolling Bearing</a><span class="text-body-secondary">Life, load and speed of ball and roller bearings.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#rotor-balancing" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="chart-draw.js?v=23ad102a53"></script>
+<script src="balancing.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, B = window.BALANCE;
+    if (!U || !D || !B) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    var A2 = ['Sensor 1, plane 1', 'Sensor 1, plane 2', 'Sensor 2, plane 1', 'Sensor 2, plane 2'];
+    function amp(n) { return { name: n || 'Amplitude', min: 0, max: 1e9 }; }
+    function deg(n) { return { name: n || 'Phase', unit: '°', min: -360, max: 360 }; }
+    var FOUR = [amp('Sensor 1'), deg(), amp('Sensor 2'), deg()], W3 = [{ name: 'Weight', kind: 'ozm', min: 0, max: 1e9 }, { name: 'Radius', kind: 'len', min: 0.001, max: 1e6 }, { name: 'Angle', unit: '°', min: -360, max: 360 }];
+    function grade(S) { return parseFloat(S.G); }
+    U.page({
+        key: 'ct.balance.v1', anchor: 'rotor-balancing', name: 'Rotor',
+        def: { u: 'si', m: 120, n: 1480, G: '6.3', pl: '2', L: 500, c: 250, by: 'trial', q1: null, q2: null, kn: [[30, 150, 0, 0], [20, 150, 100, 300]], v1: [[8.6, 63], [6.2, 206]], v2: [[7.2, 238, 13.5, 296], [4.9, 114, 9.2, 347], [6, 283, 10.2, 304]], t1: [[40, 200, 0]], t2: [[40, 200, 0], [40, 200, 0]],
+            i1: [[8.6, 63]], i2: [[7.2, 238, 13.5, 296]], a1: [[1.8, 30]], a2: [[1.4, 20], [0.5, 120], [0.6, 200], [1.5, 40]], keep: 'off', chk: 'n', c1: [[1.1, 40]], c2: [[0.9, 60, 1.2, 20]], r1: 200, r2: 200, N: null },
+        init: function () { $('in_G').innerHTML = B.GRADES.map(function (g) { return '<option value="' + g[0] + '">G ' + g[0] + ', ' + g[1].charAt(0).toLowerCase() + g[1].slice(1) + '</option>'; }).join(''); },
+        lists: [{ key: 'kn', box: 'kRows', count: 'nK', max: 10, cls: 'hy-4', label: function (i) { return 'Mass ' + (i + 1); }, cols: W3.map(function (c, i) { return i ? c : { name: 'Mass', kind: 'ozm', min: 0, max: 1e9 }; }).concat([{ name: 'From plane 1', kind: 'len', min: -1e7, max: 1e7 }]) },
+            { key: 'v1', box: 'v1Rows', max: 2, cls: 'cm-grid', label: function (i) { return ['First run', 'With the trial weight'][i]; }, cols: [amp(), deg()] },
+            { key: 'v2', box: 'v2Rows', max: 3, cls: 'hy-4', label: function (i) { return ['First run', 'Trial weight in plane 1', 'Trial weight in plane 2'][i]; }, cols: FOUR },
+            { key: 't1', box: 't1Rows', max: 1, cls: 'hy-3', label: function () { return 'Trial weight'; }, cols: W3 }, { key: 't2', box: 't2Rows', max: 2, cls: 'hy-3', label: function (i) { return 'In plane ' + (i + 1); }, cols: W3 },
+            { key: 'i1', box: 'i1Rows', max: 1, cls: 'cm-grid', label: function () { return 'First run'; }, cols: [amp(), deg()] }, { key: 'i2', box: 'i2Rows', max: 1, cls: 'hy-4', label: function () { return 'First run'; }, cols: FOUR },
+            { key: 'a1', box: 'a1Rows', max: 1, cls: 'cm-grid', label: function () { return 'Coefficient'; }, cols: [{ name: 'Amplitude', kind: 'infl', min: 1e-9, max: 1e9 }, deg('Angle')] }, { key: 'a2', box: 'a2Rows', max: 4, cls: 'cm-grid', label: function (i) { return A2[i]; }, cols: [{ name: 'Amplitude', kind: 'infl', min: 0, max: 1e9 }, deg('Angle')] },
+            { key: 'c1', box: 'c1Rows', max: 1, cls: 'cm-grid', label: function () { return 'Check run'; }, cols: [amp(), deg()] }, { key: 'c2', box: 'c2Rows', max: 1, cls: 'hy-4', label: function () { return 'Check run'; }, cols: FOUR }],
+        rows: function (S) {
+            var two = S.pl === '2', t = S.by === 'trial', k = S.by === 'known', c = S.by === 'coef';
+            $('r_L').hidden = $('r_c').hidden = $('r_r2').hidden = !two; $('kWrap').hidden = !k; $('v1Wrap').hidden = $('t1Wrap').hidden = !(t && !two); $('v2Wrap').hidden = $('t2Wrap').hidden = !(t && two); $('i1Wrap').hidden = $('a1Wrap').hidden = !(c && !two); $('i2Wrap').hidden = $('a2Wrap').hidden = !(c && two);
+            $('r_keep').hidden = !(t && two); $('r_chk').hidden = $('r_q1').hidden = k; $('r_q2').hidden = k || !two; document.querySelector('label[for="in_q1"]').childNodes[0].textContent = two ? 'Uncertainty of a reading, sensor 1' : 'Uncertainty of a reading'; $('c1Wrap').hidden = k || two || S.chk !== 'y'; $('c2Wrap').hidden = k || !two || S.chk !== 'y'; document.querySelector('label[for="in_r1"]').childNodes[0].textContent = two ? 'Radius in plane 1' : 'Radius of the weight';
+        },
+        calc: function (S) {
+            var two = S.pl === '2', w = 2 * PI * S.n / 60, r = B.allowed(grade(S), S.m, w, two ? S.L : 0, S.c), P = function (a, j) { return B.pol(a[j || 0], a[(j || 0) + 1]); }, V0, V, T, sens = two ? [0, 2] : [0];
+            r.w = w; r.two = two; r.lim = two ? [r.U1, r.U2] : [r.U];
+            if (S.by === 'known') { r.src = B.known(S.kn, two ? S.L : 0); }
+            else {
+                if (S.by === 'trial') {
+                    var R = two ? S.v2 : S.v1; T = (two ? S.t2 : S.t1).map(function (q) { return B.pol(q[0] * q[1], q[2]); });
+                    if (T.some(function (q) { return !(B.abs(q) > 0); })) { return { err: 'A trial weight needs a mass above zero.', badge: 'Check the trial weight' }; }
+                    V0 = sens.map(function (j) { return P(R[0], j); }); V = R.slice(1).map(function (q) { return sens.map(function (j) { return P(q, j); }); }); r.A = B.coefs(V0, V, T, S.keep === 'on'); r.T = T; r.V = V;
+                } else { V0 = sens.map(function (j) { return P(two ? S.i2[0] : S.i1[0], j); }); r.A = two ? [0, 1].map(function (s) { return [0, 1].map(function (p) { var q = S.a2[2 * s + p]; return B.pol(q[0] / 1000, q[1]); }); }) : [[B.pol(S.a1[0][0] / 1000, S.a1[0][1])]]; }
+                r.V0 = V0; r.src = B.source(r.A, V0);
+                if (!r.src || r.src.some(function (u) { return !isFinite(u[0] + u[1]); })) { return { err: S.by === 'trial' ? 'The trial weights do not distinguish the two planes. Use a heavier trial weight or another angle.' : 'These coefficients do not distinguish the two planes.', badge: 'No solution' }; }
+                var unc = function (v) { var m = 0.02 * Math.max.apply(null, v.map(B.abs)) || 1e-12, a = S.q1 === null ? m : S.q1; return [a, S.q2 === null ? a : S.q2]; }; r.tr = B.trust(r.A, unc(V0)); r.q0 = unc(V0)[0];
+                r.weak = r.tr.cond > 10 || r.src.some(function (u, p) { return r.tr.dU[p] > 0.25 * B.abs(u) && r.tr.dU[p] > r.lim[p]; });
+                if (S.chk === 'y') { r.V2 = sens.map(function (j) { return P(two ? S.c2[0] : S.c1[0], j); }); r.res = B.source(r.A, r.V2); r.tr2 = B.trust(r.A, unc(r.V2)); }
+            }
+            r.fix = r.src.map(function (u, p) { var U0 = B.abs(u), a = B.ang(B.neg(u)), rad = p ? S.r2 : S.r1, h = S.N ? B.split(U0, a, S.N).map(function (q) { return [q[0], q[1], q[2] / rad]; }) : null; return { U: U0, heavy: B.ang(u), ang: a, m: U0 / rad, r: rad, F: B.force(U0, w), holes: h }; });
+            return r;
+        },
+        out: function (S, r, H) {
+            var g = grade(S), two = r.two, now = r.res || r.src, U0 = now.map(B.abs), ok = U0.map(function (u, i) { return u <= r.lim[i] * (1 + 1e-9); }), all = ok.every(Boolean), P = function (i) { return two ? 'plane ' + (i + 1) : 'the plane'; };
+            function wt(m) { return show('ozm', m, 4); }
+            H.place(r.fix.map(function (f, i) { return wt(f.m) + ' at ' + sig(f.ang, 3) + '°' + (two ? ' in plane ' + (i + 1) : ''); }).join(', '), 'G ' + g + ' at ' + sig(S.n, 5) + ' rpm');
+            var tr = r.tr2 || r.tr, vague = all && tr && U0.some(function (u, i) { return u + tr.dU[i] > r.lim[i]; }); C.auto('in_q1', r.q0); C.auto('in_q2', S.q1 === null ? r.q0 : S.q1);
+            H.status(r.weak ? 'Corrections unreliable' : vague ? 'Grade not verified' : all ? 'Within G ' + g : r.res ? 'Correct again' : 'Needs correction', all && !r.weak && !vague ? 'success' : 'warning');
+            H.facts([['Allowed residual unbalance', show('unb', r.U, 4), 'G ' + g + ', whole rotor'], ['Specific unbalance allowed', show('mil', r.e, 4), 'Offset of the centre of mass']].concat(r.fix.map(function (f, i) { return ['Correction' + (two ? ', plane ' + (i + 1) : ''), wt(f.m), 'At ' + sig(f.ang, 4) + '°, radius ' + show('len', f.r, 4)]; }))
+                .concat(now.map(function (u, i) { return [(r.res ? 'Residual' : 'Unbalance found') + (two ? ', plane ' + (i + 1) : ''), show('unb', U0[i], 4), 'Allowed ' + show('unb', r.lim[i], 3), ok[i]]; })));
+            var t = []; if (S.by === 'trial') { var V = r.V0.map(function (v0, s) { return r.V.map(function (q, p) { var b = p === 1 && S.keep === 'on' ? r.V[0][s] : v0, m = B.abs(b), d = Math.abs(B.ang(q[s]) - B.ang(b)); d = Math.min(d, 360 - d); return m > 0 && Math.abs(B.abs(q[s]) - m) / m < 0.3 && d < 30; }); }); if (r.V.some(function (q, p) { return V.every(function (s) { return s[p]; }); })) { t.push('A trial weight changed the amplitude by less than 30 % and the phase by less than 30°. A heavier one gives a more reliable result.'); } }
+            if (r.weak) { t.push((r.tr.cond > 10 ? 'The coefficients are ill-conditioned, with a condition number of ' + sig(r.tr.cond, 3) + '. ' : '') + 'The uncertainty of the readings changes the unbalance by up to ' + r.tr.dU.map(function (u, i) { return show('unb', u, 3) + (two ? ' in plane ' + (i + 1) : ''); }).join(' and ') + '. Use other sensor positions or planes, or a more accurate measurement, before you fit the weights.'); } else if (vague) { t.push('The uncertainty of the readings is large against the unbalance allowed, so the grade is not verified.'); } if (r.held) { t.push('The share of a plane is held at the limit of ISO 21940-11.'); }
+            if (r.fix.some(function (f) { return f.holes; })) { t.push(r.fix.map(function (f, i) { return (two ? 'Plane ' + (i + 1) + ': ' : '') + f.holes.map(function (q) { return wt(q[2]) + ' in hole ' + q[0]; }).join(' and '); }).join('. ') + '.'); } H.note(t.join(' '));
+            H.table([['Angular speed, Ω', sig(r.w, 5) + ' rad/s', ''], ['Specific unbalance allowed, e per', show('mil', r.e, 5), '1000 G ÷ Ω'], ['Residual unbalance allowed, U per', show('unb', r.U, 5), ''], ['Centrifugal force of it', show('force', B.force(r.U, r.w), 4), 'At the service speed']]
+                .concat(two ? r.lim.map(function (u, i) { return ['Allowed in plane ' + (i + 1), show('unb', u, 5), sig(100 * r.p[i], 4) + ' % of the whole']; }) : [])
+                .concat([].concat.apply([], r.fix.map(function (f, i) { var q = two ? ', plane ' + (i + 1) : ''; return [['Unbalance' + q, show('unb', f.U, 5), 'Heavy spot at ' + sig(f.heavy, 4) + '°'], ['Centrifugal force of it' + q, show('force', f.F, 4), 'At the service speed'], ['Correction weight' + q, wt(f.m), 'At ' + sig(f.ang, 4) + '°, opposite the heavy spot']].concat((f.holes || []).map(function (h) { return ['Hole ' + h[0] + ' at ' + sig(h[1], 4) + '°' + q, wt(h[2]), '']; })); })))
+                .concat(r.A ? [].concat.apply([], r.A.map(function (q, s) { return q.map(function (a, p) { return ['Influence coefficient' + (two ? ', sensor ' + (s + 1) + ', plane ' + (p + 1) : ''), show('infl', B.abs(a) * 1000, 4), 'At ' + sig(B.ang(a), 4) + '°']; }); })) : [])
+                .concat(r.tr ? (two ? [['Condition number of the coefficients', sig(r.tr.cond, 4), 'With each sensor divided by its uncertainty. Up to 10 is reliable']] : []).concat(r.tr.dU.map(function (u, i) { return ['Uncertainty of the unbalance' + (two ? ', plane ' + (i + 1) : ''), show('unb', u, 3), 'From the uncertainty of the readings']; })) : [])
+                .concat(r.res ? r.res.map(function (u, i) { var c = B.neg(u); return ['Residual after the check run' + (two ? ', plane ' + (i + 1) : ''), show('unb', B.abs(u), 4), 'Trim weight ' + wt(B.abs(u) / r.fix[i].r) + ' at ' + sig(B.ang(c), 4) + '°']; }) : []));
+            H.grid(['Grade', 'Used for', 'Allowed (' + C.unit('unb') + ')', 'Offset (' + C.unit('mil') + ')'], B.GRADES.map(function (q) { var a = B.allowed(q[0], S.m, r.w, 0, 0); return ['G ' + q[0], q[1], sig(C.fromSI('unb', a.U), 4), sig(C.fromSI('mil', a.e), 3)]; }), B.GRADES.map(function (q) { return q[0]; }).indexOf(g));
+            H.bar(r.fix.map(function (f) { return wt(f.m) + ' at ' + sig(f.ang, 3) + '°'; }).join(', '), 'G ' + g + ' allows ' + show('unb', r.U, 3));
+        },
+        figs: function (S, r, H, w) {
+            var full = $('figC').clientWidth || w, two = r.two, g = grade(S);
+            $('figA').innerHTML = B.faces({ W: two ? Math.min(w, 460) : Math.min(w, 260), planes: r.fix.map(function (f, i) {
+                var T = S.by === 'trial' ? [['trial', two ? S.t2[i][2] : S.t1[0][2], 'Trial weight']] : []; return { name: two ? 'Plane ' + (i + 1) : '', n: S.N, marks: [['heavy', f.heavy, 'Heavy spot, ' + sig(f.heavy, 4) + '°']].concat(T, f.holes ? f.holes.map(function (q) { return ['fix', q[1], show('ozm', q[2], 4), sig(q[1], 3) + '°']; }) : [['fix', f.ang, show('ozm', f.m, 4), sig(f.ang, 3) + '°']]) }; }) });
+            var lo = Math.max(1, S.n / 30), hi = S.n * 10, k = S.m, gs = [0.4, 1, 2.5, 6.3, 16, 40].filter(function (x) { return x !== g; }).concat([g]);
+            function e(G, n) { return C.fromSI('mil', 1000 * G / (2 * PI * n / 60)); }
+            $('figB').innerHTML = U.chart({ W: Math.min(w, 520), H: 270, xlog: true, ylog: true, series: gs.map(function (G) { return { pts: [[lo, e(G, lo)], [hi, e(G, hi)]], cls: G === g ? 'sl-c2' : 'vi-dash', tip: 'G ' + G }; }), name: 'Specific unbalance allowed by grade', unit: C.unit('mil'), xName: 'Service speed (rpm)', xmin: lo, xmax: hi, dots: [[S.n, C.fromSI('mil', r.e), 'G ' + g + ', ' + show('mil', r.e, 4)]] });
+            var G = [];
+            if (r.V) { G = r.V0.map(function (v0, s) { var q = [v0.concat(['vi-v1', 'First run']), r.V[0][s].concat(['vi-v2', two ? 'Trial weight in plane 1' : 'With the trial weight'])]; if (two) { q.push(r.V[1][s].concat(['vi-v3', 'Trial weight in plane 2'])); } if (r.V2) { q.push(r.V2[s].concat(['vi-v4', 'Check run'])); } return { name: two ? 'Vibration at sensor ' + (s + 1) : 'Vibration', vecs: q }; }); }
+            else if (r.V0) { G = r.V0.map(function (v0, s) { return { name: two ? 'Vibration at sensor ' + (s + 1) : 'Vibration', vecs: [v0.concat(['vi-v1', 'First run'])].concat(r.V2 ? [r.V2[s].concat(['vi-v4', 'Check run'])] : []) }; }); }
+            else { G = r.src.map(function (u, i) { return { name: two ? 'Unbalance in plane ' + (i + 1) : 'Unbalance', vecs: [u.concat(['vi-v5', 'Unbalance']), B.neg(u).concat(['vi-v4', 'Correction'])] }; }); }
+            $('figC').innerHTML = B.vectors({ W: two ? Math.min(full, 560) : Math.min(full, 280), groups: G, label: 'Vectors' }) + H.legend(r.V ? [['sl-ln1', 'First run'], ['sl-ln2', two ? 'Trial weight in plane 1' : 'With the trial weight']].concat(two ? [['sl-ln3', 'Trial weight in plane 2']] : [], r.V2 ? [['vi-ln4', 'Check run']] : []) : r.V0 ? [['sl-ln1', 'First run']].concat(r.V2 ? [['vi-ln4', 'Check run']] : []) : [['vi-ln5', 'Unbalance'], ['vi-ln4', 'Correction']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

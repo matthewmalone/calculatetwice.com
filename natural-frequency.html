@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Natural Frequency Calculator: Spring-Mass and Torsional – Calculate Twice</title>
+    <meta name="description" content="Natural frequency of masses on springs and of torsional systems: springs in series and parallel, static deflection, damped frequency and critical damping.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/natural-frequency.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Natural Frequency Calculator: Spring-Mass and Torsional – Calculate Twice">
+    <meta property="og:description" content="Natural frequency of masses on springs and of torsional systems: springs in series and parallel, static deflection, damped frequency and critical damping.">
+    <meta property="og:url" content="https://www.calculatetwice.com/natural-frequency.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Natural Frequency Calculator: Spring-Mass and Torsional – Calculate Twice">
+    <meta name="twitter:description" content="Natural frequency of masses on springs and of torsional systems: springs in series and parallel, static deflection, damped frequency and critical damping.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/natural-frequency.html#app", "name": "Natural Frequency Calculator", "alternateName": "Natural Frequency", "url": "https://www.calculatetwice.com/natural-frequency.html", "description": "Natural frequency of masses on springs and of torsional systems: springs in series and parallel, static deflection, damped frequency and critical damping.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Vibration and Rotordynamics", "about": [{"@type": "Thing", "name": "Natural Frequency"}, {"@type": "Thing", "name": "Vibration and Rotordynamics"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["W. T. Thomson, Theory of Vibration with Applications: free vibration, equivalent stiffness and mass, logarithmic decrement.", "Damping ratios beside the box: H. Bachmann and others, Vibration Problems in Structures. V. Adams and A. Askenazi, Building Better Products with Finite Element Analysis. U.S. NRC Regulatory Guide 1.61."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/natural-frequency.html#webpage", "url": "https://www.calculatetwice.com/natural-frequency.html", "name": "Natural Frequency Calculator: Spring-Mass and Torsional – Calculate Twice", "description": "Natural frequency of masses on springs and of torsional systems: springs in series and parallel, static deflection, damped frequency and critical damping.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/natural-frequency.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/natural-frequency.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/natural-frequency.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Motion and Friction", "item": "https://www.calculatetwice.com/#sec-motion-and-friction"}, {"@type": "ListItem", "position": 3, "name": "Vibration and Rotordynamics", "item": "https://www.calculatetwice.com/#grp-vibration"}, {"@type": "ListItem", "position": 4, "name": "Natural Frequency", "item": "https://www.calculatetwice.com/natural-frequency.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#natural-frequency">Natural Frequency</a>
+        <a href="#system">System</a>
+        <a href="#damping">Damping</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="natural-frequency">
+        <h1 class="mb-3">Natural Frequency</h1>
+        <p>Find the natural frequency of a mass on springs or of a disc on a shaft. Combine springs in parallel and in series, or start from the static deflection. See the damped frequency, critical damping, damping ratio and the decay of the motion.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Natural Frequency</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#system" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-sw vi-sw-mass"></span>Mass</li>
+                <li><span class="sm-sw vi-sw-spring"></span>Spring</li>
+                <li><span class="sm-ln sl-ln1"></span>Motion after a release</li>
+                <li id="lgEnv"><span class="sm-ln vi-lnd"></span>Envelope</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="system">
+        <h2 class="border-top pt-4 mt-5">System</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_kind">
+            <span class="calc-label" id="kindLabel">Motion</span>
+            <div class="btn-group" role="group" aria-labelledby="kindLabel">
+                <input type="radio" class="btn-check" name="kind" id="kind_lin" value="lin" data-k="kind" autocomplete="off"><label class="btn btn-outline-secondary" for="kind_lin">Straight line</label>
+                <input type="radio" class="btn-check" name="kind" id="kind_tor" value="tor" data-k="kind" autocomplete="off"><label class="btn btn-outline-secondary" for="kind_tor">Torsional</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_src">
+            <label for="in_src">Stiffness from</label>
+            <select class="form-select" id="in_src" data-k="src"><option value="k">Spring stiffness</option><option value="defl">Static deflection under the mass</option></select>
+        </div>
+        <div class="hy-list" id="spWrap">
+            <div class="calc-row">
+                <label for="nSp">Rows of springs<span class="calc-hint">Springs in one row act in parallel</span></label>
+                <select class="form-select" id="nSp"></select>
+            </div>
+            <div id="spRows"></div>
+        </div>
+        <div class="hy-list" id="tsWrap">
+            <div class="calc-row">
+                <label for="nTs">Rows of shafts or springs<span class="calc-hint">Shafts in one row act in parallel</span></label>
+                <select class="form-select" id="nTs"></select>
+            </div>
+            <div id="tsRows"></div>
+        </div>
+        <div class="calc-row" id="r_arr">
+            <span class="calc-label" id="arrLabel">The rows act<span class="calc-hint">In parallel, or in series</span></span>
+            <div class="btn-group" role="group" aria-labelledby="arrLabel">
+                <input type="radio" class="btn-check" name="arr" id="arr_par" value="par" data-k="arr" autocomplete="off"><label class="btn btn-outline-secondary" for="arr_par">Side by side</label>
+                <input type="radio" class="btn-check" name="arr" id="arr_ser" value="ser" data-k="arr" autocomplete="off"><label class="btn btn-outline-secondary" for="arr_ser">In series</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_defl">
+            <label for="in_defl">Static deflection<span class="calc-hint">Measured under the weight of the mass</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_defl" data-k="defl" data-kind="len" data-min="0.0001" data-max="100000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Mass</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_m" data-k="m" data-kind="mass" data-min="1e-06" data-max="1000000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_ms">
+            <label for="in_ms">Mass of the springs<span class="calc-hint">A third of it moves with the mass</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ms" data-k="ms" data-kind="mass" data-min="0" data-max="1000000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_m2">
+            <label for="in_m2">Mass at the other end<span class="calc-hint">Blank for a fixed end</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_m2" data-k="m2" data-kind="mass" data-min="1e-06" data-max="1000000000.0" data-null data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_J">
+            <label for="in_J">Moment of inertia</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_J" data-k="J" data-kind="inert" data-min="1e-12" data-max="1000000000000.0" data-d="8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="inert"></span></div>
+        </div>
+        <div class="calc-row" id="r_Js">
+            <label for="in_Js">Moment of inertia of the shaft<span class="calc-hint">A third of it rotates with the disc</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Js" data-k="Js" data-kind="inert" data-min="0" data-max="1000000000000.0" data-d="8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="inert"></span></div>
+        </div>
+        <div class="calc-row" id="r_J2">
+            <label for="in_J2">Moment of inertia at the other end<span class="calc-hint">Blank for a fixed end</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_J2" data-k="J2" data-kind="inert" data-min="1e-12" data-max="1000000000000.0" data-null data-d="8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="inert"></span></div>
+        </div>
+    </section>
+
+    <section id="damping">
+        <h2 class="border-top pt-4 mt-5">Damping</h2>
+        <div class="calc-row" id="r_dm">
+            <label for="in_dm">Given as</label>
+            <select class="form-select" id="in_dm" data-k="dm"><option value="z">Damping ratio</option><option value="c">Damping coefficient</option><option value="dec">Logarithmic decrement</option></select>
+        </div>
+        <div class="calc-row" id="r_z">
+            <label for="in_z">Damping ratio, ζ<span class="calc-hint">Welded steel 0.5 to 3, bolted steel 3 to 7, concrete 1 to 5, rubber 3 to 6</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_z" data-k="z" data-min="0" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_c">
+            <label for="in_c">Damping coefficient, c</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_c" data-k="c" data-kind="cdamp" data-min="0" data-max="1000000000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cdamp"></span></div>
+        </div>
+        <div class="calc-row" id="r_ct">
+            <label for="in_ct">Damping coefficient, c</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ct" data-k="ct" data-kind="tdamp" data-min="0" data-max="1000000000000.0" data-d="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="tdamp"></span></div>
+        </div>
+        <div class="calc-row" id="r_dec">
+            <label for="in_dec">Logarithmic decrement, δ<span class="calc-hint">Natural logarithm of one peak over the next</span></label>
+            <input type="number" class="form-control" id="in_dec" data-k="dec" data-min="0" data-max="1000" data-d="4" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A mass on a spring vibrates at its natural frequency when disturbed. The frequency rises with the stiffness and falls with the mass, both by the square root.</li>
+            <li>Springs in parallel share the load and their stiffnesses are added. Springs in series carry the same load and their flexibilities are added, so the most flexible one governs.</li>
+            <li>The natural frequency of a machine on springs follows from its static deflection δ alone, regardless of its mass. This is valid for linear springs.</li>
+            <li>With a mass at both ends and nothing fixed, as with two discs on a shaft, the two vibrate in antiphase about a stationary node.</li>
+            <li>Damping lowers the frequency only slightly: by 0.5 % at a damping ratio of 10 %. It determines the rate of decay and the peak at resonance.</li>
+            <li>At critical damping the mass returns to rest as fast as it can without overshoot.</li>
+            <li>Keep a driving frequency at least 20 % away from a natural frequency, or see Forced Vibration Response for the amplitude.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>W. T. Thomson, Theory of Vibration with Applications: free vibration, equivalent stiffness and mass, logarithmic decrement.</li>
+            <li>S. S. Rao, Mechanical Vibrations: springs in series and parallel, torsional systems, critical damping.</li>
+            <li>Damping ratios beside the box: H. Bachmann and others, Vibration Problems in Structures. V. Adams and A. Askenazi, Building Better Products with Finite Element Analysis. U.S. NRC Regulatory Guide 1.61.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Stiffness and Mass</h3>
+<dl class="eq-list">
+<dt>Rows side by side</dt><dd><span class="eq"><var>k</var> = Σ <var>n</var><sub>i</sub> <var>k</var><sub>i</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Equivalent stiffness</td><td>N/m or N·m/rad</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Springs in row i</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>Stiffness of one spring in row i</td><td>N/m or N·m/rad</td></tr></tbody></table></dd>
+<dt>Rows in series</dt><dd><span class="eq"><span class="eq-fr"><span>1</span><span><var>k</var></span></span> = Σ <span class="eq-fr"><span>1</span><span><var>n</var><sub>i</sub> <var>k</var><sub>i</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Equivalent stiffness</td><td>N/m or N·m/rad</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>i</sub></span></th><td>Springs in row i</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>i</sub></span></th><td>Stiffness of one spring in row i</td><td>N/m or N·m/rad</td></tr></tbody></table></dd>
+<dt>From the static deflection</dt><dd><span class="eq"><var>k</var> = <span class="eq-fr"><span><var>m</var> <var>g</var></span><span><var>δ</var><sub>st</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Equivalent stiffness</td><td>N/m or N·m/rad</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass, or moment of inertia</td><td>kg or kg·m²</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>δ</var><sub>st</sub></span></th><td>Static deflection</td><td>m</td></tr></tbody></table></dd>
+<dt>Moving mass, other end fixed</dt><dd><span class="eq"><var>m</var><sub>e</sub> = <var>m</var> + <span class="eq-fr"><span><var>m</var><sub>s</sub></span><span>3</span></span></span><span class="eq-note">Of a spring or shaft of uniform section</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>e</sub></span></th><td>Moving mass, or moment of inertia</td><td>kg or kg·m²</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass, or moment of inertia</td><td>kg or kg·m²</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>s</sub></span></th><td>Mass of the springs, or inertia of the shaft</td><td>kg or kg·m²</td></tr></tbody></table></dd>
+<dt>Moving mass, other end free</dt><dd><span class="eq"><var>m</var><sub>e</sub> = <span class="eq-fr"><span><var>m</var> <var>m</var><sub>2</sub></span><span><var>m</var> + <var>m</var><sub>2</sub></span></span></span><span class="eq-note">The two masses move against each other</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var><sub>e</sub></span></th><td>Moving mass, or moment of inertia</td><td>kg or kg·m²</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass, or moment of inertia</td><td>kg or kg·m²</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>2</sub></span></th><td>Mass, or moment of inertia, at the other end</td><td>kg or kg·m²</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Frequencies</h3>
+<dl class="eq-list">
+<dt>Undamped natural frequency</dt><dd><span class="eq"><span class="eq-one"><var>ω</var><sub>n</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>k</var></span><span><var>m</var><sub>e</sub></span></span></span></span></span><span class="eq-one"><var>f</var><sub>n</sub> = <span class="eq-fr"><span><var>ω</var><sub>n</sub></span><span>2π</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var><sub>n</sub></span></th><td>Undamped natural frequency</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>n</sub></span></th><td>Undamped natural frequency</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Equivalent stiffness</td><td>N/m or N·m/rad</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>e</sub></span></th><td>Moving mass, or moment of inertia</td><td>kg or kg·m²</td></tr></tbody></table></dd>
+<dt>Period</dt><dd><span class="eq"><var>T</var> = <span class="eq-fr"><span>1</span><span><var>f</var><sub>n</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Period</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>n</sub></span></th><td>Undamped natural frequency</td><td>Hz</td></tr></tbody></table></dd>
+<dt>Static deflection</dt><dd><span class="eq"><var>δ</var><sub>st</sub> = <span class="eq-fr"><span><var>m</var> <var>g</var></span><span><var>k</var></span></span></span><span class="eq-note">Under the weight of the mass alone. The third of the mass of the springs applies to the frequency only</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>st</sub></span></th><td>Static deflection</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass on the springs</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Equivalent stiffness</td><td>N/m</td></tr></tbody></table></dd>
+<dt>Damped natural frequency</dt><dd><span class="eq"><span class="eq-one"><var>ω</var><sub>d</sub> = <var>ω</var><sub>n</sub> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 − <var>ζ</var><sup>2</sup></span></span></span><span class="eq-one"><var>f</var><sub>d</sub> = <span class="eq-fr"><span><var>ω</var><sub>d</sub></span><span>2π</span></span></span></span><span class="eq-note">For ζ below 1. At 1 and above the mass returns without oscillation</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var><sub>d</sub></span></th><td>Damped natural frequency</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>d</sub></span></th><td>Damped natural frequency</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>n</sub></span></th><td>Undamped natural frequency</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Damping ratio</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Damping</h3>
+<dl class="eq-list">
+<dt>Critical damping</dt><dd><span class="eq"><var>c</var><sub>c</sub> = 2<span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>k</var> <var>m</var><sub>e</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>c</sub></span></th><td>Critical damping</td><td>N·s/m or N·m·s/rad</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Equivalent stiffness</td><td>N/m or N·m/rad</td></tr><tr><th scope="row"><span class="eq"><var>m</var><sub>e</sub></span></th><td>Moving mass, or moment of inertia</td><td>kg or kg·m²</td></tr></tbody></table></dd>
+<dt>Damping ratio</dt><dd><span class="eq"><span class="eq-one"><var>ζ</var> = <span class="eq-fr"><span><var>c</var></span><span><var>c</var><sub>c</sub></span></span></span><span class="eq-one"><var>ζ</var> = <span class="eq-fr"><span><var>δ</var></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">4π<sup>2</sup> + <var>δ</var><sup>2</sup></span></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Damping ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Damping coefficient</td><td>N·s/m or N·m·s/rad</td></tr><tr><th scope="row"><span class="eq"><var>c</var><sub>c</sub></span></th><td>Critical damping</td><td>N·s/m or N·m·s/rad</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Logarithmic decrement</td><td>–</td></tr></tbody></table></dd>
+<dt>Logarithmic decrement</dt><dd><span class="eq"><var>δ</var> = <span class="eq-fr"><span>2π <var>ζ</var></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 − <var>ζ</var><sup>2</sup></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Logarithmic decrement</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Damping ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Cycles for the peaks to fall to a tenth</dt><dd><span class="eq"><var>N</var><sub>10</sub> = <span class="eq-fr"><span><span class="eq-fn">ln</span> 10</span><span><var>δ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>10</sub></span></th><td>Cycles until the peaks fall to a tenth</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Logarithmic decrement</td><td>–</td></tr></tbody></table></dd>
+<dt>Motion after a release</dt><dd><span class="eq">|<var>x</var>(<var>t</var><sub>10</sub>)| = 0.1 <var>x</var><sub>0</sub></span><span class="eq-note">The last crossing of a tenth on the release curve, found by bisection. Close to critical damping it differs from the decay of the peaks</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>10</sub></span></th><td>Time from which the motion stays within a tenth of the start</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>0</sub></span></th><td>Displacement at the release</td><td>m</td></tr></tbody></table></dd>
+<dt>Motion after a release</dt><dd><span class="eq"><var>x</var> = e<sup>−<var>ζω</var><sub>n</sub><var>t</var></sup> (<span class="eq-fn">cos</span> <var>ω</var><sub>d</sub><var>t</var> + <span class="eq-fr"><span><var>ζ</var></span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 − <var>ζ</var><sup>2</sup></span></span></span></span> <span class="eq-fn">sin</span> <var>ω</var><sub>d</sub><var>t</var>)</span><span class="eq-note">As a share of the starting displacement, for ζ below 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Motion after a release at rest</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Damping ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>n</sub></span></th><td>Undamped natural frequency</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>d</sub></span></th><td>Damped natural frequency</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time</td><td>s</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="forced-vibration-response.html">Forced Vibration Response</a><span class="text-body-secondary">Amplitude and phase under a harmonic force, an unbalance or a moving base.</span></li>
+            <li><a href="vibration-isolation.html">Vibration Isolation</a><span class="text-body-secondary">Mounts for a machine: transmissibility and static deflection.</span></li>
+            <li><a href="beam-natural-frequencies.html">Beam Natural Frequencies</a><span class="text-body-secondary">Bending modes of beams with attached masses.</span></li>
+            <li><a href="compression-spring.html">Compression Spring</a><span class="text-body-secondary">Stiffness and strength of a coil spring.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#natural-frequency" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="chart-draw.js?v=23ad102a53"></script>
+<script src="vibration.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, V = window.VIBRATION;
+    if (!U || !D || !V) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    function lin(S) { return S.kind === 'lin'; }
+    U.page({
+        key: 'ct.natfreq.v1', anchor: 'natural-frequency', name: 'Mass on springs',
+        def: { u: 'si', kind: 'lin', src: 'k', sp: [[20, 4]], ts: [[5000, 1]], arr: 'par', defl: 5, m: 100, ms: 0, m2: null, J: 0.05, Js: 0, J2: null, dm: 'z', z: 5, c: 1000, ct: 1, dec: 0.3 },
+        lists: [{ key: 'sp', box: 'spRows', count: 'nSp', max: 8, cls: 'cm-grid', label: function (i) { return 'Row ' + (i + 1); }, cols: [{ name: 'Stiffness of one', kind: 'stiff', min: 1e-6, max: 1e9 }, { name: 'Springs side by side', min: 1, max: 1000, d: 0 }] },
+            { key: 'ts', box: 'tsRows', count: 'nTs', max: 8, cls: 'cm-grid', label: function (i) { return 'Row ' + (i + 1); }, cols: [{ name: 'Stiffness of one', kind: 'tstiff', min: 1e-6, max: 1e12 }, { name: 'Side by side', min: 1, max: 100, d: 0 }] }],
+        rows: function (S) {
+            var l = lin(S), d = l && S.src === 'defl';
+            $('r_src').hidden = !l; $('spWrap').hidden = !l || d; $('tsWrap').hidden = l; $('r_arr').hidden = d; $('r_defl').hidden = !d; $('r_m').hidden = !l; $('r_ms').hidden = !l || d || S.m2 !== null; $('r_m2').hidden = !l || d;
+            $('r_J').hidden = l; $('r_Js').hidden = l || S.J2 !== null; $('r_J2').hidden = l; $('r_z').hidden = S.dm !== 'z'; $('r_dec').hidden = S.dm !== 'dec'; $('r_c').hidden = S.dm !== 'c' || !l; $('r_ct').hidden = S.dm !== 'c' || l;
+        },
+        calc: function (S) {
+            var l = lin(S), r = V.natural({ tor: !l, src: l ? S.src : 'k', rows: l ? S.sp.map(function (q) { return [q[0] * 1000, q[1]]; }) : S.ts, series: S.arr === 'ser', defl: S.defl / 1000, m: l ? S.m : S.J, ms: l ? S.ms : S.Js, m2: (l ? S.src === 'defl' ? null : S.m2 : S.J2) || 0, dm: S.dm, z: S.z / 100, c: l ? S.c : S.ct, dec: S.dec });
+            r.t10 = V.tenth(r); return isFinite(r.f) && r.f > 0 ? r : { err: 'These values give no natural frequency.' };
+        },
+        out: function (S, r, H) {
+            var l = lin(S), K = l ? show('stiff', r.k / 1000, 4) : show('tstiff', r.k, 4), ck = l ? 'cdamp' : 'tdamp', mk = l ? 'mass' : 'inert', st = r.z === 0 ? 'Undamped' : r.z < 1 - 1e-9 ? 'Underdamped' : r.z < 1 + 1e-9 ? 'Critically damped' : 'Overdamped', two = l ? S.src !== 'defl' && S.m2 !== null : S.J2 !== null;
+            H.place(sig(r.f, 4) + NB + 'Hz', (l ? 'Mass ' + show('mass', S.m, 4) : 'Inertia ' + show('inert', S.J, 4)) + ' on ' + K); H.status(st, r.osc ? 'success' : 'warning');
+            H.facts([['Natural frequency, fn', sig(r.f, 4) + NB + 'Hz', sig(r.f * 60, 4) + ' cycles per minute'], ['Damped frequency, fd', r.osc ? sig(r.fd, 4) + NB + 'Hz' : 'None', r.osc ? 'With damping' : 'No oscillation'], ['Equivalent stiffness', K, l && S.src === 'defl' ? 'From the static deflection' : 'All springs together'],
+                ['Damping ratio, ζ', sig(100 * r.z, 3) + NB + '%', 'Of critical'], ['Critical damping, cc', show(ck, r.cc, 4), 'No overshoot from here on'], l && !two ? ['Static deflection', show('len', r.st * 1000, 4), S.ms > 0 && S.src !== 'defl' ? 'Under the mass, without the weight of the springs' : 'Under the weight of the mass'] : ['Period', sig(r.T, 4) + NB + 's', 'One full period']]);
+            H.note(!r.osc ? 'The mass returns to rest without oscillation. After a release it is within a tenth of the start from ' + sig(r.t10.stay, 3) + ' s.' : r.z === 0 ? 'Without damping the motion does not decay.' : 'After a release the motion stays within a tenth of the start from ' + sig(r.t10.stay, 3) + ' s.' + (r.n10 >= 0.5 ? ' Its peaks fall to a tenth in ' + sig(r.n10, 2) + (r.n10 > 0.95 && r.n10 < 1.05 ? ' cycle, ' : ' cycles, ') + sig(r.n10 / r.fd, 3) + ' s.' : ''));
+            H.table([['Equivalent stiffness, k', K, ''], [l ? 'Moving mass' : 'Moving inertia', show(mk, r.m, 5), two ? 'The two masses in antiphase' : (l ? S.ms : S.Js) > 0 && !(l && S.src === 'defl') ? 'With a third of the ' + (l ? 'springs' : 'shaft') : ''], ['Undamped natural frequency', sig(r.f, 5) + ' Hz', sig(r.w, 5) + ' rad/s, ' + sig(r.f * 60, 5) + ' rpm'],
+                ['Damped natural frequency', r.osc ? sig(r.fd, 5) + ' Hz' : '–', r.osc ? sig(r.wd, 5) + ' rad/s, ' + sig(r.fd * 60, 5) + ' rpm' : 'No oscillation at or above critical damping'], ['Period', sig(r.T, 4) + ' s', 'Undamped'], ['Critical damping, cc', show(ck, r.cc, 5), ''], ['Damping coefficient, c', show(ck, r.c, 4), ''], ['Damping ratio, ζ', sig(100 * r.z, 4) + ' %', ''],
+                ['Logarithmic decrement, δ', r.osc ? sig(r.dec, 4) : '–', r.osc && r.z > 0 ? 'Each peak is ' + sig(100 * Math.exp(-r.dec), 3) + ' % of the one before' : ''], ['Peaks fall to a tenth in', r.n10 && r.n10 >= 0.5 ? sig(r.n10, 3) + ' cycles' : '–', r.n10 && r.n10 >= 0.5 ? sig(r.n10 / r.fd, 4) + ' s, by the logarithmic decrement' : r.z > 0 ? 'The first peak after the release is below a tenth' : 'No decay'], ['Within a tenth of the start after a release', r.t10 ? 'From ' + sig(r.t10.stay, 4) + ' s' : '–', r.t10 ? (r.t10.stay - r.t10.first > 1e-9 * r.t10.stay ? 'First passes a tenth at ' + sig(r.t10.first, 4) + ' s' : 'Reached once, from the release curve') : 'No decay']].concat(l && !two ? [['Static deflection', show('len', r.st * 1000, 4), 'Under the weight of the mass' + (S.ms > 0 && S.src !== 'defl' ? '. The weight of the springs is not included' : '')]] : []));
+            H.bar(sig(r.f, 4) + ' Hz', 'k ' + K + ' · ζ ' + sig(100 * r.z, 3) + ' %');
+        },
+        figs: function (S, r, H, w) {
+            var l = lin(S), d = l && S.src === 'defl', R = d ? [[r.k, 1]] : l ? S.sp : S.ts, two = l ? !d && S.m2 !== null : S.J2 !== null;
+            $('figA').innerHTML = V.system({ tor: !l, rows: R, series: !d && S.arr === 'ser', damp: r.z > 0, m2: two, W: Math.min(w, 460), lab: { m: l ? show('mass', S.m, 4) : show('inert', S.J, 4), m2: two ? (l ? show('mass', S.m2, 4) : show('inert', S.J2, 4)) : '', c: 'c', x: l ? 'x' : 'θ',
+                k: R.map(function (q) { return (q[1] > 1 ? q[1] + ' × ' : '') + (d ? show('stiff', r.k / 1000, 3) : show(l ? 'stiff' : 'tstiff', q[0], 3)); }).map(function (t, i, a) { return !l || a.length < 2 || S.arr === 'ser' ? t : t.replace(/ [^ ]*$/, ''); }) } });
+            var n = r.osc ? Math.min(12, Math.max(4, r.n10 ? Math.ceil(r.n10 * 1.3) : 6)) : 1.5, heavy = r.z > 0.5, T = heavy ? 2.5 * r.t10.stay : n / r.fd, ms = T < 1, k = ms ? 1000 : 1, N = heavy ? 160 : Math.round(n * 40), env = r.osc && r.z > 0 && r.z < 0.85, a = [], e = [], g = [], i, t;
+            for (i = 0; i <= N; i++) { t = T * i / N; a.push([t * k, V.free(r, t)]); if (env) { var q = Math.exp(-r.z * r.w * t) / Math.sqrt(1 - r.z * r.z); e.push([t * k, q]); g.push([t * k, -q]); } }
+            $('lgEnv').hidden = !env;
+            $('figB').innerHTML = U.chart({ W: Math.min(w, 520), H: 250, series: [{ pts: e, cls: 'vi-dash' }, { pts: g, cls: 'vi-dash' }, { pts: a, cls: 'sl-c1' }].filter(function (q) { return q.pts.length; }), name: 'Motion after a release, share of the start', xName: 'Time (' + (ms ? 'ms' : 's') + ')', xmin: 0, xmax: T * k });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

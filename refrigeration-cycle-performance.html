@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refrigeration Cycle Performance Calculator: COP and Power – Calculate Twice</title>
+    <meta name="description" content="Power, capacity, mass flow and COP of a refrigeration or heat pump cycle for common refrigerants, with pressure and enthalpy diagram.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/refrigeration-cycle-performance.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Refrigeration Cycle Performance Calculator: COP and Power – Calculate Twice">
+    <meta property="og:description" content="Power, capacity, mass flow and COP of a refrigeration or heat pump cycle for common refrigerants, with pressure and enthalpy diagram.">
+    <meta property="og:url" content="https://www.calculatetwice.com/refrigeration-cycle-performance.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Refrigeration Cycle Performance Calculator: COP and Power – Calculate Twice">
+    <meta name="twitter:description" content="Power, capacity, mass flow and COP of a refrigeration or heat pump cycle for common refrigerants, with pressure and enthalpy diagram.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/refrigeration-cycle-performance.html#app", "name": "Refrigeration Cycle Performance Calculator", "alternateName": "Refrigeration Cycle Performance", "url": "https://www.calculatetwice.com/refrigeration-cycle-performance.html", "description": "Power, capacity, mass flow and COP of a refrigeration or heat pump cycle for common refrigerants, with pressure and enthalpy diagram.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Thermodynamics, Refrigeration and Air Systems", "about": [{"@type": "Thing", "name": "Refrigeration Cycle Performance"}, {"@type": "Thing", "name": "Thermodynamics, Refrigeration and Air Systems"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["ISO 817: compositions of the blends and safety classes.", "ASHRAE Handbook, Fundamentals, chapter Thermodynamics and Refrigeration Cycles."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/refrigeration-cycle-performance.html#webpage", "url": "https://www.calculatetwice.com/refrigeration-cycle-performance.html", "name": "Refrigeration Cycle Performance Calculator: COP and Power – Calculate Twice", "description": "Power, capacity, mass flow and COP of a refrigeration or heat pump cycle for common refrigerants, with pressure and enthalpy diagram.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/refrigeration-cycle-performance.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/refrigeration-cycle-performance.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/refrigeration-cycle-performance.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Fluids and Heat", "item": "https://www.calculatetwice.com/#sec-fluids-and-heat"}, {"@type": "ListItem", "position": 3, "name": "Thermodynamics, Refrigeration and Air Systems", "item": "https://www.calculatetwice.com/#grp-thermodynamics"}, {"@type": "ListItem", "position": 4, "name": "Refrigeration Cycle Performance", "item": "https://www.calculatetwice.com/refrigeration-cycle-performance.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#refrigeration-cycle-performance">Refrigeration Cycle Performance</a>
+        <a href="#cycle">Cycle</a>
+        <a href="#machine">Capacity and Compressor</a>
+        <a href="#results">Results</a>
+        <a href="#checks">State Points</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="refrigeration-cycle-performance">
+        <h1 class="mb-3">Refrigeration Cycle Performance</h1>
+        <p>Find the power, the mass flow and the coefficient of performance of a refrigeration plant or a heat pump. Choose the refrigerant, the temperatures and the capacity. The cycle is shown on its diagrams.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Refrigeration Cycle Performance</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#cycle" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+                <figure class="mb-0 bm-span" id="figD" hidden></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln st-lnd"></span>Saturation line</li>
+                <li><span class="sm-ln st-lnc"></span>Cycle</li>
+                <li><span class="sm-ln st-lnt"></span>Equal temperature</li>
+                <li><span class="sm-ln st-lns"></span>Equal entropy</li>
+                <li><span class="sm-ln vi-lnd"></span>Equal quality</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="cycle">
+        <h2 class="border-top pt-4 mt-5">Cycle</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_id">
+            <label for="in_id">Refrigerant</label>
+            <select class="form-select" id="in_id" data-k="id"></select>
+        </div>
+        <div class="calc-row" id="r_cy">
+            <span class="calc-label" id="cyLabel">Heat rejected in<span class="calc-hint">Carbon dioxide condenses only below 31 °C</span></span>
+            <div class="btn-group" role="group" aria-labelledby="cyLabel">
+                <input type="radio" class="btn-check" name="cy" id="cy_gas" value="gas" data-k="cy" autocomplete="off"><label class="btn btn-outline-secondary" for="cy_gas">Gas cooler</label>
+                <input type="radio" class="btn-check" name="cy" id="cy_con" value="con" data-k="cy" autocomplete="off"><label class="btn btn-outline-secondary" for="cy_con">Condenser</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_ref">
+            <span class="calc-label" id="refLabel">Temperatures are<span class="calc-hint">For blends with a temperature glide</span></span>
+            <div class="btn-group" role="group" aria-labelledby="refLabel">
+                <input type="radio" class="btn-check" name="ref" id="ref_dew" value="dew" data-k="ref" autocomplete="off"><label class="btn btn-outline-secondary" for="ref_dew">Dew point</label>
+                <input type="radio" class="btn-check" name="ref" id="ref_mid" value="mid" data-k="ref" autocomplete="off"><label class="btn btn-outline-secondary" for="ref_mid">Middle</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_Te">
+            <label for="in_Te">Evaporating temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Te" data-k="Te" data-kind="temp" data-min="-100" data-max="120" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_Tc">
+            <label for="in_Tc">Condensing temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Tc" data-k="Tc" data-kind="temp" data-min="-60" data-max="160" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_Tg">
+            <label for="in_Tg">Gas cooler outlet temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Tg" data-k="Tg" data-kind="temp" data-min="-20" data-max="150" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_pm">
+            <span class="calc-label" id="pmLabel">Gas cooler pressure</span>
+            <div class="btn-group" role="group" aria-labelledby="pmLabel">
+                <input type="radio" class="btn-check" name="pm" id="pm_opt" value="opt" data-k="pm" autocomplete="off"><label class="btn btn-outline-secondary" for="pm_opt">Best COP</label>
+                <input type="radio" class="btn-check" name="pm" id="pm_own" value="own" data-k="pm" autocomplete="off"><label class="btn btn-outline-secondary" for="pm_own">User-defined value</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_pg">
+            <label for="in_pg">Gas cooler pressure<span class="calc-hint">Absolute</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pg" data-k="pg" data-kind="pbar" data-min="7000000.0" data-max="25000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="pbar"></span></div>
+        </div>
+        <div class="calc-row" id="r_sh">
+            <label for="in_sh">Superheat at the compressor inlet<span class="calc-hint">Absorbed in the evaporator</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sh" data-k="sh" data-kind="dtemp" data-min="0" data-max="80" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dtemp"></span></div>
+        </div>
+        <div class="calc-row" id="r_sc">
+            <label for="in_sc">Subcooling of the liquid</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sc" data-k="sc" data-kind="dtemp" data-min="0" data-max="60" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dtemp"></span></div>
+        </div>
+    </section>
+
+    <section id="machine">
+        <h2 class="border-top pt-4 mt-5">Capacity and Compressor</h2>
+        <div class="calc-row" id="r_by">
+            <span class="calc-label" id="byLabel">Capacity required</span>
+            <div class="btn-group" role="group" aria-labelledby="byLabel">
+                <input type="radio" class="btn-check" name="by" id="by_cool" value="cool" data-k="by" autocomplete="off"><label class="btn btn-outline-secondary" for="by_cool">Cooling</label>
+                <input type="radio" class="btn-check" name="by" id="by_heat" value="heat" data-k="by" autocomplete="off"><label class="btn btn-outline-secondary" for="by_heat">Heating</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_Q">
+            <label for="in_Q">Capacity</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Q" data-k="Q" data-kind="cool" data-min="0.1" data-max="10000000000.0" data-d="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cool"></span></div>
+        </div>
+        <div class="calc-row" id="r_eta">
+            <label for="in_eta">Isentropic efficiency of the compressor<span class="calc-hint">Small compressors 50 to 65, large ones 70 to 80</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eta" data-k="eta" data-min="5" data-max="100" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_em">
+            <label for="in_em">Efficiency of the motor and drive<span class="calc-hint">100 for the shaft power alone</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_em" data-k="em" data-min="5" data-max="100" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">State Points</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The compressor draws in vapour at point 1 and raises it to the condensing pressure at point 2. The condenser liquefies it, point 3. The expansion valve reduces the pressure, point 4, and the evaporator vaporises the liquid.</li>
+            <li>The coefficient of performance falls as the condensing temperature rises and as the evaporating temperature falls, by about 2 to 4 % for each degree.</li>
+            <li>Subcooling adds cooling without extra work. Superheat prevents liquid from entering the compressor. All of it is counted as useful cooling here.</li>
+            <li>A blend with a glide changes its temperature as it boils and condenses. The dew point is the temperature at which the last liquid evaporates. Compressor data usually refer to it.</li>
+            <li>Pressure losses in pipes and heat exchangers, heat losses and the power of fans and pumps are neglected, so the performance of an actual plant is lower.</li>
+            <li>Enthalpy and entropy count from 200 kJ/kg and 1 kJ/(kg·K) for the liquid at 0 °C. Other tables may use a different reference state. Only differences are significant.</li>
+            <li>Carbon dioxide does not condense above 31 °C. The compressed gas then cools in a gas cooler at a pressure above 73.8 bar, and its temperature falls continuously to the outlet.</li>
+            <li>In such a cycle the pressure can be selected. A higher pressure lowers the enthalpy at the same outlet temperature and needs more work. The COP is therefore highest at an intermediate pressure, about 90 bar for an outlet at 35 °C and 105 bar for 40 °C.</li>
+            <li>A lower outlet temperature of the gas cooler has the largest effect. An internal heat exchanger, a second stage or an ejector raise the COP further and are not included.</li>
+            <li>Blends with R1234yf follow recent mixture equations. Older tables give up to 3 % more dew point pressure for them.</li>
+            <li>For blends the vapour share after the valve is a close estimate.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Fundamental equations of state: R134a R. Tillner-Roth and H. D. Baehr, 1994. R32 R. Tillner-Roth and A. Yokozeki, 1997. R1234yf E. W. Lemmon and R. Akasaka, 2022. R1234ze(E) M. Thol and E. W. Lemmon, 2016. R1233zd(E) and R245fa R. Akasaka and others, 2022 and 2015. R22 A. Kamei and others, 1995. R123 B. A. Younglove and M. O. McLinden, 1994. R152a S. L. Outcalt and M. O. McLinden, 1996. R227ea E. W. Lemmon and R. Span. R236fa J. Pan and others, 2012.</li>
+            <li>Natural refrigerants: propane E. W. Lemmon and others, 2009. Isobutane and butane D. Bücker and W. Wagner, 2006. Propylene E. W. Lemmon and others. Ammonia K. Gao and others, 2023. Carbon dioxide R. Span and W. Wagner, 1996.</li>
+            <li>R410A, R404A, R407C and R507A: E. W. Lemmon, 2003, as one fluid. Other blends: mixture equations of E. W. Lemmon and R. T Jacobsen, 2004, and I. H. Bell, 2022 and 2023.</li>
+            <li>R455A: also I. H. Bell, 2016 and 2025, for the pairs with carbon dioxide.</li>
+            <li>ISO 817: compositions of the blends and safety classes.</li>
+            <li>S. M. Liao, T. S. Zhao and A. Jakobsen, 2000: the pressure of the highest COP in cycles with a gas cooler.</li>
+            <li>ASHRAE Handbook, Fundamentals, chapter Thermodynamics and Refrigeration Cycles.</li>
+            <li>Compressor efficiencies beside the box are typical values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">State Points</h3>
+<dl class="eq-list">
+<dt>Compressor inlet</dt><dd><span class="eq"><var>T</var><sub>1</sub> = <var>T</var><sub>e</sub> + Δ<var>T</var><sub>sh</sub>, at <var>p</var><sub>e</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>1</sub></span></th><td>Temperature at the compressor inlet</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e</sub></span></th><td>Evaporating temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>sh</sub></span></th><td>Superheat</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>e</sub></span></th><td>Evaporating pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Compressor outlet</dt><dd><span class="eq"><var>h</var><sub>2</sub> = <var>h</var><sub>1</sub> + <span class="eq-fr"><span><var>h</var><sub>2s</sub> − <var>h</var><sub>1</sub></span><span><var>η</var><sub>is</sub></span></span>, at <var>p</var><sub>c</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>2</sub></span></th><td>Enthalpy at the compressor outlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Enthalpy at the compressor inlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>2s</sub></span></th><td>Enthalpy at the outlet of an ideal compressor, at the condensing pressure and the entropy of the inlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>is</sub></span></th><td>Isentropic efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>c</sub></span></th><td>Condensing pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Subcooled liquid</dt><dd><span class="eq"><var>T</var><sub>3</sub> = <var>T</var><sub>b</sub> − Δ<var>T</var><sub>sc</sub>, at <var>p</var><sub>c</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>3</sub></span></th><td>Temperature of the subcooled liquid</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>b</sub></span></th><td>Temperature at which the liquid starts to boil at the condensing pressure</td><td>K</td></tr><tr><th scope="row"><span class="eq">Δ<var>T</var><sub>sc</sub></span></th><td>Subcooling</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>c</sub></span></th><td>Condensing pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>After the valve</dt><dd><span class="eq"><span class="eq-one"><var>h</var><sub>4</sub> = <var>h</var><sub>3</sub></span><span class="eq-one"><var>x</var><sub>4</sub> = <span class="eq-fr"><span><var>h</var><sub>4</sub> − <var>h</var><sub>f</sub></span><span><var>h</var><sub>g</sub> − <var>h</var><sub>f</sub></span></span></span></span><span class="eq-note">At the evaporating pressure</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>4</sub></span></th><td>Enthalpy after the valve</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>3</sub></span></th><td>Enthalpy of the liquid after the condenser</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>4</sub></span></th><td>Share of vapour after the valve</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>f</sub></span></th><td>Enthalpy of the boiling liquid at the evaporating pressure</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>g</sub></span></th><td>Enthalpy of the dry vapour at the evaporating pressure</td><td>J/kg</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Cycle with a Gas Cooler</h3>
+<dl class="eq-list">
+<dt>Compressor outlet</dt><dd><span class="eq"><var>h</var><sub>2</sub> = <var>h</var><sub>1</sub> + <span class="eq-fr"><span><var>h</var><sub>2s</sub> − <var>h</var><sub>1</sub></span><span><var>η</var><sub>is</sub></span></span>, at <var>p</var><sub>g</sub></span><span class="eq-note">The gas cooler pressure replaces the condensing pressure in all the other equations too</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>2</sub></span></th><td>Enthalpy at the compressor outlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Enthalpy at the compressor inlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>2s</sub></span></th><td>Enthalpy at the outlet of an ideal compressor, at the condensing pressure and the entropy of the inlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>is</sub></span></th><td>Isentropic efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>g</sub></span></th><td>Gas cooler pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>After the gas cooler</dt><dd><span class="eq"><var>h</var><sub>3</sub> = <var>h</var>(<var>p</var><sub>g</sub>, <var>T</var><sub>g</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var><sub>3</sub></span></th><td>Enthalpy of the liquid after the condenser</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>g</sub></span></th><td>Gas cooler pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>g</sub></span></th><td>Temperature at the outlet of the gas cooler</td><td>K</td></tr></tbody></table></dd>
+<dt>Pressure for the highest COP</dt><dd><span class="eq"><span class="eq-fr"><span>∂<var>COP</var><sub>c</sub></span><span>∂<var>p</var><sub>g</sub></span></span> = 0, <var>COP</var><sub>c</sub> = <var>η</var><sub>is</sub> <span class="eq-fr"><span><var>h</var><sub>1</sub> − <var>h</var><sub>3</sub></span><span><var>h</var><sub>2s</sub> − <var>h</var><sub>1</sub></span></span></span><span class="eq-note">At a fixed outlet temperature of the gas cooler. Solved by a search between the critical pressure and 250 bar</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>COP</var><sub>c</sub></span></th><td>Coefficient of performance, cooling</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>g</sub></span></th><td>Gas cooler pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>is</sub></span></th><td>Isentropic efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Enthalpy at the compressor inlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>3</sub></span></th><td>Enthalpy of the liquid after the condenser</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>2s</sub></span></th><td>Enthalpy at the outlet of an ideal compressor, at the condensing pressure and the entropy of the inlet</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Mean temperature of the gas cooler</dt><dd><span class="eq"><var>T</var><sub>m</sub> = <span class="eq-fr"><span><var>h</var><sub>2</sub> − <var>h</var><sub>3</sub></span><span><var>s</var><sub>2</sub> − <var>s</var><sub>3</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>m</sub></span></th><td>Mean temperature at which the gas cooler rejects heat</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>2</sub></span></th><td>Enthalpy at the compressor outlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>3</sub></span></th><td>Enthalpy of the liquid after the condenser</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>2</sub></span></th><td>Entropy at the compressor outlet</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>s</var><sub>3</sub></span></th><td>Entropy after the gas cooler</td><td>J/(kg·K)</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Performance</h3>
+<dl class="eq-list">
+<dt>Refrigerating effect</dt><dd><span class="eq"><var>q</var><sub>e</sub> = <var>h</var><sub>1</sub> − <var>h</var><sub>4</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>e</sub></span></th><td>Refrigerating effect</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Enthalpy at the compressor inlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>4</sub></span></th><td>Enthalpy after the valve</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Work of the compressor</dt><dd><span class="eq"><var>w</var> = <var>h</var><sub>2</sub> − <var>h</var><sub>1</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Work of the compressor</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>2</sub></span></th><td>Enthalpy at the compressor outlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>1</sub></span></th><td>Enthalpy at the compressor inlet</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Heat rejected</dt><dd><span class="eq"><var>q</var><sub>c</sub> = <var>h</var><sub>2</sub> − <var>h</var><sub>3</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>c</sub></span></th><td>Heat rejected in the condenser</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>2</sub></span></th><td>Enthalpy at the compressor outlet</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>h</var><sub>3</sub></span></th><td>Enthalpy of the liquid after the condenser</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Mass flow</dt><dd><span class="eq"><var>m</var> = <span class="eq-fr"><span><var>Q</var><sub>e</sub></span><span><var>q</var><sub>e</sub></span></span> or <var>m</var> = <span class="eq-fr"><span><var>Q</var><sub>c</sub></span><span><var>q</var><sub>c</sub></span></span></span><span class="eq-note">For the cooling or the heating capacity required</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass flow of the refrigerant</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>e</sub></span></th><td>Cooling capacity</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>e</sub></span></th><td>Refrigerating effect</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>c</sub></span></th><td>Heating capacity</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>c</sub></span></th><td>Heat rejected in the condenser</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Capacities</dt><dd><span class="eq"><span class="eq-one"><var>Q</var><sub>e</sub> = <var>m</var> <var>q</var><sub>e</sub></span><span class="eq-one"><var>Q</var><sub>c</sub> = <var>m</var> <var>q</var><sub>c</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var><sub>e</sub></span></th><td>Cooling capacity</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>Q</var><sub>c</sub></span></th><td>Heating capacity</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass flow of the refrigerant</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>e</sub></span></th><td>Refrigerating effect</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>c</sub></span></th><td>Heat rejected in the condenser</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Power</dt><dd><span class="eq"><span class="eq-one"><var>P</var> = <var>m</var> <var>w</var></span><span class="eq-one"><var>P</var><sub>el</sub> = <span class="eq-fr"><span><var>P</var></span><span><var>η</var><sub>m</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Compressor power at the shaft</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>el</sub></span></th><td>Electric power</td><td>W</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass flow of the refrigerant</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Work of the compressor</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>m</sub></span></th><td>Efficiency of the motor and drive</td><td>–</td></tr></tbody></table></dd>
+<dt>Coefficient of performance</dt><dd><span class="eq"><span class="eq-one"><var>COP</var><sub>c</sub> = <span class="eq-fr"><span><var>q</var><sub>e</sub></span><span><var>w</var></span></span></span><span class="eq-one"><var>COP</var><sub>h</sub> = <span class="eq-fr"><span><var>q</var><sub>c</sub></span><span><var>w</var></span></span></span></span><span class="eq-note">With the electric power both are multiplied by the efficiency of the motor and drive</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>COP</var><sub>c</sub></span></th><td>Coefficient of performance, cooling</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>COP</var><sub>h</sub></span></th><td>Coefficient of performance, heating</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>e</sub></span></th><td>Refrigerating effect</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>c</sub></span></th><td>Heat rejected in the condenser</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Work of the compressor</td><td>J/kg</td></tr></tbody></table></dd>
+<dt>Share of the Carnot performance</dt><dd><span class="eq"><var>η</var><sub>C</sub> = <var>COP</var><sub>c</sub> <span class="eq-fr"><span><var>T</var><sub>c</sub> − <var>T</var><sub>e</sub></span><span><var>T</var><sub>e</sub></span></span></span><span class="eq-note">With a gas cooler the outlet temperature replaces the condensing temperature</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>η</var><sub>C</sub></span></th><td>Share of the Carnot performance</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>COP</var><sub>c</sub></span></th><td>Coefficient of performance, cooling</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>c</sub></span></th><td>Condensing temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>e</sub></span></th><td>Evaporating temperature</td><td>K</td></tr></tbody></table></dd>
+<dt>Volume flow at the inlet</dt><dd><span class="eq"><var>V</var> = <var>m</var> <var>v</var><sub>1</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>V</var></span></th><td>Volume flow at the compressor inlet</td><td>m³/s</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass flow of the refrigerant</td><td>kg/s</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>1</sub></span></th><td>Specific volume at the compressor inlet</td><td>m³/kg</td></tr></tbody></table></dd>
+<dt>Energy efficiency ratio</dt><dd><span class="eq">EER = 3.412 <var>COP</var><sub>c</sub> <var>η</var><sub>m</sub></span><span class="eq-note">In Btu/h of cooling for each watt of electric power</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>COP</var><sub>c</sub></span></th><td>Coefficient of performance, cooling</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>η</var><sub>m</sub></span></th><td>Efficiency of the motor and drive</td><td>–</td></tr></tbody></table></dd>
+<dt>Glide</dt><dd><span class="eq">Δ<var>T</var><sub>g</sub> = <var>T</var><sub>dew</sub> − <var>T</var><sub>bubble</sub></span><span class="eq-note">At the evaporating and at the condensing pressure, for blends</span></dd>
+<dt>Volumetric capacity</dt><dd><span class="eq"><var>q</var><sub>v</sub> = <span class="eq-fr"><span><var>q</var><sub>e</sub></span><span><var>v</var><sub>1</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>q</var><sub>v</sub></span></th><td>Volumetric capacity</td><td>J/m³</td></tr><tr><th scope="row"><span class="eq"><var>q</var><sub>e</sub></span></th><td>Refrigerating effect</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>1</sub></span></th><td>Specific volume at the compressor inlet</td><td>m³/kg</td></tr></tbody></table></dd>
+<dt>Pressure ratio</dt><dd><span class="eq"><var>π</var> = <span class="eq-fr"><span><var>p</var><sub>c</sub></span><span><var>p</var><sub>e</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>π</var></span></th><td>Pressure ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>c</sub></span></th><td>Condensing pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>e</sub></span></th><td>Evaporating pressure</td><td>Pa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Properties of the Refrigerant</h3>
+<dl class="eq-list">
+<dt>Equation of state</dt><dd><span class="eq"><var>α</var> = <var>α</var>°(<var>δ</var>, <var>τ</var>) + <var>α</var><sup>r</sup>(<var>δ</var>, <var>τ</var>)</span><span class="eq-note">An ideal gas part and a residual part, with the published coefficients of each fluid. For a blend both parts are summed over its components at its composition, with the published terms for each pair</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Helmholtz energy over R T</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Density over the reducing density of the fluid</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Reducing temperature of the fluid over T</td><td>–</td></tr></tbody></table></dd>
+<dt>Pressure</dt><dd><span class="eq"><var>p</var> = <var>ρ</var> <var>R</var> <var>T</var> (1 + <var>δ</var> <var>α</var><sup>r</sup><sub>δ</sub>)</span><span class="eq-note">An index on α means its derivative by that value</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Molar density</td><td>mol/m³</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Molar gas constant</td><td>J/(mol·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Density over the reducing density of the fluid</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Helmholtz energy over R T</td><td>–</td></tr></tbody></table></dd>
+<dt>Enthalpy</dt><dd><span class="eq"><var>h</var> = <span class="eq-fr"><span><var>R</var> <var>T</var></span><span><var>M</var></span></span> [1 + <var>τ</var> (<var>α</var>°<sub>τ</sub> + <var>α</var><sup>r</sup><sub>τ</sub>) + <var>δ</var> <var>α</var><sup>r</sup><sub>δ</sub>]</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Specific enthalpy</td><td>J/kg</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Molar gas constant</td><td>J/(mol·K)</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Temperature</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/mol</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Reducing temperature of the fluid over T</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>δ</var></span></th><td>Density over the reducing density of the fluid</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Helmholtz energy over R T</td><td>–</td></tr></tbody></table></dd>
+<dt>Entropy</dt><dd><span class="eq"><var>s</var> = <span class="eq-fr"><span><var>R</var></span><span><var>M</var></span></span> [<var>τ</var> (<var>α</var>°<sub>τ</sub> + <var>α</var><sup>r</sup><sub>τ</sub>) − <var>α</var>° − <var>α</var><sup>r</sup>]</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Specific entropy</td><td>J/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Molar gas constant</td><td>J/(mol·K)</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Molar mass</td><td>kg/mol</td></tr><tr><th scope="row"><span class="eq"><var>τ</var></span></th><td>Reducing temperature of the fluid over T</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Helmholtz energy over R T</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="steam-and-water-properties.html">Steam and Water Properties</a><span class="text-body-secondary">Water and steam by IAPWS-IF97, with tables and diagrams.</span></li>
+            <li><a href="psychrometric-calculator.html">Psychrometric Calculator</a><span class="text-body-secondary">Moist air from two known values, on its chart.</span></li>
+            <li><a href="air-duct-sizing.html">Air Duct Sizing</a><span class="text-body-secondary">Size and pressure loss of round, rectangular and oval ducts.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#refrigeration-cycle-performance" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="state-chart.js?v=23ad102a53"></script>
+<script src="refrigerant.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, R = window.REFRIG, Q = window.STATECHART;
+    if (!U || !D || !R || !Q) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    var K0 = 273.15, cache = {};
+    function keep(k, f) { return cache[k] || (cache[k] = f()); }
+    /* carbon dioxide with a gas cooler. last: the pressure of the best COP found before */
+    var last = null; function gasc(S) { return S.id === 'R744' && S.cy === 'gas'; }
+    function pk(p) { return show('pbar', p, 4); }
+    /* a point of the throttling line above the critical pressure: the temperature at p with the enthalpy h */
+    function iso3(F, p, h, T) { var a = T - 60, b = T + 1, i, m, q; if (p < F.pc) { return null; } for (i = 0; i < 40; i++) { m = (a + b) / 2; q = R.pT(F, p, m, true); if (q.h > h) { b = m; } else { a = m; } } return q; }
+    function part(x) { return sig(100 * x, 3) + ' % vapour'; }
+    /* the state of each point of the cycle, by the phase it was found in. The table and the diagram both take it from here */
+    function phase(S, r, n) {
+        return n === 1 ? (S.sh > 0 ? 'Superheated vapour' : 'Dry vapour')
+            : n === 2 ? (r.wet2 !== undefined ? part(r.wet2) : r.gas ? 'Supercritical gas' : 'Superheated vapour')
+            : n === 3 ? (r.gas ? (r.s3.T > r.F.Tc ? 'Dense gas' : 'Liquid') : S.sc > 0 ? 'Subcooled liquid' : 'Boiling liquid')
+            : r.dry4 ? 'Superheated vapour' : r.x4 > 0 ? part(r.x4) : r.x4 < 0 ? 'Subcooled liquid' : 'Boiling liquid';
+    }
+    U.page({
+        key: 'ct.refrig.v1', anchor: 'refrigeration-cycle-performance', name: 'Refrigeration cycle',
+        def: { u: 'si', id: 'R290', cy: 'gas', Tg: 35, pm: 'opt', pg: 90e5, ref: 'dew', Te: -5, Tc: 40, sh: 6, sc: 4, by: 'cool', Q: 10000, eta: 70, em: 90 },
+        init: function () { $('in_id').innerHTML = R.LIST.map(function (f) { return '<option value="' + f.id + '">' + C.esc(f.nm) + '</option>'; }).join(''); },
+        after: function (S, k) { if (k === 'pm' && S.pm === 'own' && last) { S.pg = +(C.toSI('pbar', +C.fromSI('pbar', last).toPrecision(4))).toPrecision(9); return true; } return false; },
+        rows: function (S) { var g = gasc(S); $('r_ref').hidden = !R.fluid(S.id).bl; $('r_cy').hidden = S.id !== 'R744'; $('r_Tc').hidden = $('r_sc').hidden = g; $('r_Tg').hidden = $('r_pm').hidden = !g; $('r_pg').hidden = !g || S.pm !== 'own'; },
+        calc: function (S) {
+            var r = gasc(S) ? R.gas({ id: S.id, Te: S.Te, Tg: S.Tg, pg: S.pm === 'own' ? S.pg : null, sh: S.sh, eta: S.eta / 100, em: S.em / 100, by: S.by, Q: S.Q }) : R.cycle({ id: S.id, Te: S.Te, Tc: S.Tc, ref: S.ref, sh: S.sh, sc: S.sc, eta: S.eta / 100, em: S.em / 100, by: S.by, Q: S.Q });
+            if (!r.err) { last = r.popt || last; return r; }
+            if (r.err === 'over') { return { err: 'The compression ends above ' + show('temp', r.T, 3) + ', the upper limit of the property equation of ' + S.id + ', so no cycle is given. Use a higher compressor efficiency, less superheat or a lower pressure ratio.', badge: 'Outside the property equation' }; }
+            if (r.err === 'low') { return { err: 'The gas cooler works above the critical pressure of ' + show('pbar', r.p, 4) + '.', badge: 'Check the pressure' }; }
+            if (gasc(S) && r.err === 'order') { return { err: 'The gas cooler outlet must be warmer than the evaporator.', badge: 'Check the temperatures' }; }
+            if (gasc(S) && r.err === 'none') { return { err: 'At this pressure no liquid remains after the valve. Choose a higher pressure.', badge: 'No cooling' }; }
+            if (S.id === 'R744' && r.err === 'hot') { return { err: 'Carbon dioxide does not condense above ' + show('temp', r.crit, 4) + '. ' + (gasc(S) ? 'The evaporating temperature must stay below it.' : 'Choose the gas cooler, or a condensing temperature up to ' + show('temp', Math.floor(r.T * 10) / 10, 4) + '.'), badge: 'Too hot' }; }
+            if (r.err === 'order') { return { err: 'The condensing temperature must lie above the evaporating temperature.', badge: 'Check the temperatures' }; }
+            if (r.err === 'cold') { return { err: 'The equation of ' + S.id + ' is used from ' + show('temp', r.T, 3) + '. Part of the cycle lies below it.', badge: 'Out of range' }; }
+            if (r.err === 'none') { return { err: 'At these temperatures no liquid remains after the valve.', badge: 'No cooling' }; }
+            return { err: r.crit !== null ? S.id + ' has no liquid above its critical temperature of ' + show('temp', r.crit, 4) + '. Choose a condensing temperature up to ' + show('temp', Math.floor(r.T * 10) / 10, 4) + '.' : 'For ' + S.id + ' choose a condensing temperature up to ' + show('temp', Math.floor(r.T * 10) / 10 - (S.ref === 'mid' ? 6 : 0), 4) + ', close to its critical point.', badge: 'Too hot' };
+        },
+        out: function (S, r, H) {
+            var T = function (x) { return show('temp', x - K0, 4); }, cool = S.by === 'cool', F = r.F, t = [], g = !!r.gas, hot = r.s2.T - K0 > (g ? 150 : 120), em = S.em / 100;
+            H.place('COP ' + sig(cool ? r.cop : r.coph, 3), F.nm + ', ' + show('temp', S.Te, 3) + ' to ' + show('temp', r.gas ? S.Tg : S.Tc, 3)); H.status(hot || r.wet || r.wet2 !== undefined || r.dry4 ? 'Check the notes' : cool ? 'Cooling' : 'Heating', hot || r.wet || r.wet2 !== undefined || r.dry4 ? 'warning' : 'success');
+            H.facts([['Compressor power', show('watt', r.W, 4), 'Electric ' + show('watt', r.Pel, 4)], ['Cooling capacity', show('cool', r.Qe, 4), 'COP ' + sig(r.cop, 4)], ['Heat rejected', show('cool', r.Qc, 4), 'COP ' + sig(r.coph, 4)], ['Mass flow', show('kgs', r.m, 4), 'Volume ' + show('cfm', r.V, 4)], ['Discharge temperature', T(r.s2.T), 'At the compressor outlet', hot ? false : undefined], ['Pressures', pk(r.pe) + ', ' + pk(r.pc), 'Ratio ' + sig(r.ratio, 3) + ', absolute']]);
+            if (hot) { t.push('A discharge temperature above ' + show('temp', g ? 150 : 120, 3) + ' can degrade the oil. Use less superheat, a second stage or another refrigerant.'); } if (r.ratio > 10) { t.push('A pressure ratio above 10 requires two stages.'); }
+            if (r.wet || r.wet2 !== undefined) { t.push('The compression passes through the wet region. This fluid needs more superheat.'); } if (r.pe < 101325) { t.push('The evaporator runs below atmospheric pressure, so air can leak in.'); }
+            if (r.dry4) { t.push('No liquid remains after the valve, so the evaporator only superheats vapour. Choose a lower condensing temperature or more subcooling.'); }
+            if (g) { t.push(r.edge ? 'At this low outlet temperature the COP is highest near the critical pressure. A condenser may be more efficient.' : S.pm === 'own' ? 'The highest COP is ' + sig(cool ? r.copt : r.copt + 1, 3) + ' at ' + pk(r.popt) + '.' : 'The pressure gives the highest COP.'); }
+            if (F.bl && Math.max(r.ge, r.gc) > 1) { t.push('The blend glides by ' + show('dtemp', r.ge, 2) + ' in the evaporator and ' + show('dtemp', r.gc, 2) + ' in the condenser.'); }
+            t.push('Safety class ' + F.cl + ({ A1: '.', A2L: ', mildly flammable.', A2: ', flammable.', A3: ', highly flammable.', B1: ', toxic.', B2L: ', toxic and mildly flammable.' }[F.cl])); H.note(t.join(' '));
+            H.table([['Evaporating pressure', pk(r.pe), 'Absolute. Gauge ' + show('pbar', r.pe - 101325, 4)], [g ? 'Gas cooler pressure' : 'Condensing pressure', pk(r.pc), 'Absolute. Gauge ' + show('pbar', r.pc - 101325, 4)], ['Pressure ratio', sig(r.ratio, 4), ''], ['Refrigerating effect', show('lh', r.qe, 4), 'h1 − h4'], ['Work of the compressor', show('lh', r.w, 4), 'h2 − h1'], ['Heat rejected', show('lh', r.qc, 4), 'h2 − h3'], ['Mass flow', show('kgs', r.m, 5), show('kgs', r.m * 3600, 4).replace(/\/s$/, '/h')], ['Volume flow at the compressor inlet', show('cfm', r.V, 4), 'Displacement × volumetric efficiency'],
+                ['Volumetric capacity', show('volq', r.qv, 4), 'Cooling for each unit of suction volume'], ['Cooling capacity', show('cool', r.Qe, 5), ''], [g ? 'Heat of the gas cooler' : 'Condenser heat', show('cool', r.Qc, 5), 'Cooling and shaft power'], ['Compressor power at the shaft', show('watt', r.W, 5), ''], ['Electric power', show('watt', r.Pel, 5), 'Shaft power ÷ ' + sig(S.em, 3) + ' %'], ['COP for cooling', sig(r.cop, 4), 'With the electric power ' + sig(r.cop * em, 4) + ', EER ' + sig(r.cop * em * 3.412142, 4)], ['COP for heating', sig(r.coph, 4), 'With the electric power ' + sig(r.coph * em, 4)],
+                ['Carnot COP for cooling', sig(r.car, 4), 'Share reached ' + sig(100 * r.cop / r.car, 3) + ' %' + (g ? ', against the outlet temperature' : '')], ['Vapour after the valve', sig(100 * Math.max(0, Math.min(1, r.x4)), 4) + ' %', r.dry4 ? 'Superheated, no liquid enters the evaporator' : 'By mass']].concat(g ? [['Pressure for the highest COP', r.edge ? 'Near ' + pk(F.pc) : pk(r.popt), 'COP for cooling ' + sig(r.copt, 4)], ['Mean temperature of the gas cooler', T((r.s2.h - r.s3.h) / (r.s2.s - r.s3.s)), 'Mean temperature of heat rejection']] : []).concat(F.bl ? [['Glide in the evaporator', show('dtemp', r.ge, 3), 'Boiling starts at ' + T(r.E.f.T) + ' and ends at ' + T(r.E.g.T)], ['Glide in the condenser', show('dtemp', r.gc, 3), 'Condensing starts at ' + T(r.C.g.T) + ' and ends at ' + T(r.C.f.T)]] : []));
+            var row = function (n, s, x) { return [n, sig(C.fromSI('temp', s.T - K0), 4), sig(C.fromSI('pbar', s.p), 4), sig(C.fromSI('lh', s.h), 5), sig(C.fromSI('ent', s.s), 5), sig(C.fromSI('spv', s.v), 4), x]; };
+            H.grid(['Point', 'T (' + C.unit('temp') + ')', 'p (' + C.unit('pbar') + ')', 'h (' + C.unit('lh') + ')', 's (' + C.unit('ent') + ')', 'v (' + C.unit('spv') + ')', 'State'], [row('1, compressor inlet', r.s1, phase(S, r, 1)), row('2s, ideal compression', r.s2s, r.wet ? 'Wet vapour' : g ? 'Supercritical gas' : 'Superheated vapour'), row('2, compressor outlet', r.s2, phase(S, r, 2)), ].concat(g ? [row('3, after the gas cooler', r.s3, phase(S, r, 3))] : [row('Dew point, condenser', r.C.g, 'Dry vapour'), row('Bubble point, condenser', r.C.f, 'Boiling liquid'), row('3, after the condenser', r.s3, phase(S, r, 3))], [row('4, after the valve', r.s4, phase(S, r, 4)), row('Dew point, evaporator', r.E.g, 'Dry vapour')]), -1);
+            H.bar('COP ' + sig(cool ? r.cop : r.coph, 3), show('watt', r.W, 3) + ' shaft · ' + show('kgs', r.m, 3) + ' · discharge ' + T(r.s2.T));
+        },
+        figs: function (S, r, H, w) {
+            var F = r.F, imp = H.imp(), T = function (s) { return show('temp', s.T - K0, 3); }, P = new D.Pen(), i;
+            /* a finned coil between x0 and x1, y the top: three passes of tube joined by return bends, from the inlet to the outlet side */
+            function coil(x0, x1, y, cls, fromRight) {
+                P.box(x0, y, x1, y + 78, 'rf-case', null, 5); for (i = x0 + 22; i < x1 - 18; i += 7) { P.line(i, y + 6, i, y + 72, 'rf-fin'); }
+                var q = [], xa = x0 + 16, xb = x1 - 16, r0 = 12, c, g = function (x) { return fromRight ? x0 + x1 - x : x; };
+                q.push([g(x0), y + 15], [g(xb), y + 15]); for (c = 0; c <= 12; c++) { q.push([g(xb + r0 * Math.sin(PI * c / 12)), y + 27 - r0 * Math.cos(PI * c / 12)]); }
+                q.push([g(xa), y + 39]); for (c = 0; c <= 12; c++) { q.push([g(xa - r0 * Math.sin(PI * c / 12)), y + 51 - r0 * Math.cos(PI * c / 12)]); } q.push([g(x1), y + 63]); P.poly(q, cls, true);
+            }
+            /* an arrowhead on a pipe, in the direction of the flow */
+            function flow(x, y, dx, dy, cls) { P.poly([[x + dx * 6, y + dy * 6], [x - dx * 5 - dy * 5.5, y - dy * 5 + dx * 5.5], [x - dx * 5 + dy * 5.5, y - dy * 5 - dx * 5.5]], cls); }
+            /* a state point on the pipe with its figures beside it */
+            function state(n, x, y, L, side) { P.circle(x, y, 9, 'rf-pt'); P.label(x, y + 4, String(n), 'rf-num', 'middle'); L.forEach(function (t, j) { P.label(x + (side === 'l' ? -15 : 15), y - 3 + 15 * j, t, j ? 'wd-small' : null, side === 'l' ? 'end' : 'start'); }); }
+            var nar = w < 420, xl = 0, xr = nar ? 222 : 262, ca = nar ? 40 : 52, cb = nar ? 182 : 210, yT = 0, yB = 196, ym = 137, PIPEH = 'rf-hot', PIPEC = 'rf-cold';
+            P.poly([[xr, ym - 40], [xr, yT + 15], [cb, yT + 15]], PIPEH, true); P.poly([[ca, yT + 63], [xl, yT + 63], [xl, ym - 9]], PIPEH, true); P.poly([[xl, ym + 9], [xl, yB + 15], [ca, yB + 15]], PIPEC, true); P.poly([[cb, yB + 63], [xr, yB + 63], [xr, ym + 38]], PIPEC, true);
+            coil(ca, cb, yT, PIPEH, true); coil(ca, cb, yB, PIPEC, false);
+            flow(xr - 24, yT + 15, -1, 0, 'rf-hotf'); flow(xl + 26, yT + 63, -1, 0, 'rf-hotf'); flow(xl + 26, yB + 15, 1, 0, 'rf-coldf'); flow(xr - 24, yB + 63, 1, 0, 'rf-coldf');
+            /* the two pressures */
+            P.line(xl + 26, ym, xr - 34, ym, 'wd-axis'); P.label((ca + cb) / 2, ym - 24, 'High pressure', 'wd-small', 'middle'); P.label((ca + cb) / 2, ym - 9, pk(r.pc), null, 'middle'); P.label((ca + cb) / 2, ym + 18, pk(r.pe), null, 'middle'); P.label((ca + cb) / 2, ym + 33, 'Low pressure', 'wd-small', 'middle');
+            /* the hermetic compressor: the shell, the motor above and the scroll below */
+            P.box(xr - 15, ym + 38, xr - 11, ym + 45, 'hy-mass'); P.box(xr + 11, ym + 38, xr + 15, ym + 45, 'hy-mass'); P.box(xr - 23, ym - 42, xr + 23, ym + 40, 'hy-mass', 'Compressor', 17); P.line(xr - 23, ym - 22, xr + 23, ym - 22, 'rf-seam'); P.line(xr - 23, ym + 20, xr + 23, ym + 20, 'rf-seam');
+            var sp = []; for (i = 0; i <= 60; i++) { var an = i / 60 * 5.2 * PI; sp.push([xr + (1.5 + 0.86 * an) * Math.cos(an), ym - 1 + (1.5 + 0.86 * an) * Math.sin(an)]); } P.poly(sp, 'rf-scroll', true);
+            /* the expansion valve with its diaphragm */
+            P.line(xl, ym, xl - 15, ym, 'rf-stem'); P.poly([[xl - 15, ym - 9], [xl - 15, ym + 9], [xl - 20, ym + 7], [xl - 23, ym], [xl - 20, ym - 7]], 'hy-mass'); P.poly([[xl - 9, ym - 11], [xl + 9, ym - 11], [xl, ym], [xl + 9, ym + 11], [xl - 9, ym + 11], [xl, ym]], 'hy-mass', false, 'Expansion valve');
+            /* the energy in and out */
+            var xm = (ca + cb) / 2; P.arrow(xm, yT - 5, xm, yT - 36); P.label(xm + 9, yT - 18, show('cool', r.Qc, 3), 'wd-ltxt'); P.arrow(xm, yB + 114, xm, yB + 83); P.label(xm + 9, yB + 106, show('cool', r.Qe, 3), 'wd-ltxt'); P.arrow(xr + 66, ym, xr + 28, ym); P.label(xr + 34, ym - 9, show('watt', r.W, 3), 'wd-ltxt');
+            P.label(ca, yT - 9, r.gas ? 'Gas cooler' : 'Condenser', null); P.label(ca, yB + 94, 'Evaporator', null); P.label(xr + 30, ym + 18, 'Compressor'); P.label(xl + 16, ym + 18, 'Valve');
+            /* the phase below the temperature, a long name on two lines */
+            function named(s, n) { var t = phase(S, r, n), k = t.indexOf(' '); return [T(s)].concat(t.length > 14 && !/%/.test(t) ? [t.slice(0, k), t.slice(k + 1)] : [t]); }
+            state(2, xr, yT + 48, named(r.s2, 2), 'r'); state(3, xl, yT + 92, named(r.s3, 3), 'l'); state(4, xl, yB - 18, named(r.s4, 4), 'l'); state(1, xr, yB + 24, named(r.s1, 1), 'r');
+            $('figA').innerHTML = P.svg('The refrigeration circuit with its state points', Math.min(w, 430));
+            var hx = function (h) { return C.fromSI('lh', h); }, px = function (p) { return C.fromSI('pbar', p); }, tx = function (t) { return C.fromSI('temp', t - K0); }, sx = function (s) { return C.fromSI('ent', s); }, dm = keep(F.id + 'd', function () { return R.dome(F); });
+            var ph = function (s) { return [hx(s.h), px(s.p)]; }, ts = function (s) { return [sx(s.s), tx(s.T)]; }, pmin = Math.pow(10, Math.floor(Math.log10(r.pe / 1.25) * 5) / 5), pmax = Math.pow(10, Math.ceil(Math.log10(Math.max(r.pc * 1.4, Math.min(F.pc || 5e6, 6e6))) * 5) / 5);
+            pmin = Math.min(pmin, r.pe / 1.2); var qs = keep(F.id + 'q', function () { var a = [[], [], [], []], p0 = dm.f[0].p, p1 = Math.min(dm.f[dm.f.length - 2].p, dm.g[dm.g.length - 2].p), s, k; for (i = 0; i <= 24; i++) { s = R.satP(F, Math.max(p0 * 1.001, dm.g[0].p) * Math.pow(p1 / Math.max(p0 * 1.001, dm.g[0].p), i / 24)); if (isFinite(s.f.h) && isFinite(s.g.h)) { for (k = 0; k < 4; k++) { var x = 0.2 * (k + 1); a[k].push({ p: s.p, h: s.f.h + x * (s.g.h - s.f.h), s: s.f.s + x * (s.g.s - s.f.s), T: s.f.T + R.glide(F, x) * (s.g.T - s.f.T) }); } } } return a; });
+            var h0 = Math.min(r.s3.h, r.E.f.h) - 0.18 * (r.s2.h - r.s3.h), h1 = r.s2.h + 0.14 * (r.s2.h - r.s3.h), st = imp ? 40 : 20, t0 = Math.floor(tx(r.pe < 1 ? 200 : r.E.f.T - 25) / st) * st, iso = [], ent = [], full = $('figC').clientWidth || w;
+            for (var t = t0; t <= tx(r.s2.T + 45); t += st) { iso.push([t, keep(F.id + 't' + t + (imp ? 'f' : '') + pmin.toPrecision(3) + pmax.toPrecision(3), function () { return R.isotherm(F, C.toSI('temp', t) + K0, pmax, pmin); })]); }
+            var s0 = r.E.g.s, s1 = r.s2.s, ds = Math.max(20, Math.ceil((s1 - s0 + 150) / 5 / 25) * 25); for (var s = Math.ceil((s0 - ds) / ds) * ds; s <= s1 + 2.2 * ds; s += ds) { ent.push([s, R.isentrope(F, s, pmin, pmax)]); }
+            var L = isFinite(r.s4.s) && r.s4.s !== null, cyc = (r.gas ? [r.s1, r.s2, r.s3, r.s4] : [r.s1, r.s2, r.C.g, r.C.f, r.s3, r.s4]).concat(r.dry4 ? [r.s1] : [r.E.g, r.s1]);
+            var dots = function (m) { return [[r.s1, '1', 'l'], [r.s2, '2', ''], [r.s3, '3', 'l'], [r.s4, '4', 'd']].map(function (q) { var a = m(q[0]); return { x: a[0], y: a[1], r: 4.5, label: q[1], side: q[2] || undefined, tip: 'Point ' + q[1] + ', ' + T(q[0]) + ', ' + pk(q[0].p) }; }); };
+            $('figC').innerHTML = Q.plot({ W: Math.min(full, 900), H: full < 500 ? 340 : 440, name: 'Pressure over enthalpy', x: { min: hx(h0), max: hx(h1), name: 'Specific enthalpy (' + C.unit('lh') + ')' }, y: { min: px(pmin), max: px(pmax), log: true, name: 'Pressure (' + C.unit('pbar') + ')' },
+                curves: iso.map(function (q) { return { pts: q[1].map(ph), cls: 'st-t', label: q[0] + ' ' + C.unit('temp'), at: 0.94 }; }).concat(ent.map(function (q) { return { pts: q[1].map(ph), cls: 'st-s', label: sig(sx(q[0]), 3), at: 0.9 }; }), qs.map(function (q, k) { return { pts: q.map(ph), cls: 'st-x', label: 'x ' + (0.2 * (k + 1)).toFixed(1), at: 0.75 }; }), [{ pts: dm.f.map(ph), cls: 'st-dome' }, { pts: dm.g.map(ph), cls: 'st-dome' }]), paths: [{ pts: cyc.map(ph), cls: 'st-cyc' }], dots: dots(ph) });
+            /* temperature over entropy, with the two pressures of the cycle */
+            var hp = [r.s2]; if (r.gas) { for (i = 1; i < 30; i++) { hp.push(R.pT(F, r.pc, r.s2.T + (r.s3.T - r.s2.T) * i / 30, false)); } } else { for (i = 1; i <= 10; i++) { t = r.s2.T + (r.C.g.T - r.s2.T) * i / 10; hp.push(i === 10 || t <= r.C.g.T + 1e-6 ? r.C.g : R.pT(F, r.pc, t, false)); } hp.push(r.C.f); for (i = 1; i < 5; i++) { if (S.sc > 0) { hp.push(R.pT(F, r.pc, r.C.f.T - S.sc * i / 5, true)); } } } hp.push(r.s3);
+            var lp = r.dry4 ? [r.s4] : [r.s4, r.E.g]; for (i = 1; i < 5; i++) { if (S.sh > 0 && !r.dry4) { lp.push(R.pT(F, r.pe, r.E.g.T + S.sh * i / 5, false)); } } lp.push(r.s1); var thr = [r.s3], a, b; for (i = 1; i < 10; i++) { var pp = r.pc * Math.pow(r.pe / r.pc, i / 10), sp = r.gas && pp >= F.pc * 0.98 ? null : R.satP(F, pp); if (!sp) { sp = iso3(F, pp, r.s3.h, r.s3.T); if (sp) { thr.push(sp); } } else if (r.s3.h > sp.f.h) { b = (r.s3.h - sp.f.h) / (sp.g.h - sp.f.h); thr.push({ s: sp.f.s + b * (sp.g.s - sp.f.s), T: sp.f.T + R.glide(F, b) * (sp.g.T - sp.f.T) }); } } if (L) { thr.push(r.s4); }
+            var smin = Math.min(r.E.f.s, r.s3.s), smax = r.s2.s, dS = smax - smin, dT = r.s2.T - r.E.f.T;
+            $('figB').innerHTML = Q.plot({ W: Math.min(w, 540), H: 330, name: 'Temperature over entropy', x: { min: sx(smin - 0.1 * dS), max: sx(smax + 0.12 * dS), name: 'Specific entropy (' + C.unit('ent') + ')' }, y: { min: tx(r.E.f.T - 0.12 * dT), max: tx(Math.max(r.s2.T + 0.15 * dT, Math.min(F.Tc || 0, r.s2.T + 0.5 * dT))), name: 'Temperature (' + C.unit('temp') + ')' }, curves: [{ pts: dm.f.map(ts), cls: 'st-dome' }, { pts: dm.g.map(ts), cls: 'st-dome' }], paths: [{ pts: [r.s1, r.s2].map(ts), cls: 'st-cyc' }, { pts: hp.map(ts), cls: 'rf-hot' }, { pts: thr.map(ts), cls: 'st-thr' }, { pts: lp.map(ts), cls: 'rf-cold' }], dots: dots(ts) });
+            $('figD').hidden = !r.gas; if (r.gas) {
+                var p0 = F.pc * 1.002, p1 = Math.max(r.popt * 1.35, r.pc * 1.1, 11e6), cp = [], best = 0, sh = S.by === 'heat' ? 1 : 0; for (i = 0; i <= 100; i++) { t = p0 + (p1 - p0) * i / 100; a = r.copOf(t); if (isFinite(a) && a > -0.5) { cp.push([px(t), a + sh]); best = Math.max(best, a + sh); } }
+                $('figD').innerHTML = Q.plot({ W: Math.min(full, 900), H: 260, name: 'COP over the gas cooler pressure', x: { min: px(p0), max: px(p1), name: 'Gas cooler pressure (' + C.unit('pbar') + ')' }, y: { min: 0, max: best * 1.2, name: sh ? 'COP for heating' : 'COP for cooling' }, curves: [{ pts: cp.filter(function (q) { return q[1] >= 0; }), cls: 'st-dome' }], paths: [], dots: [{ x: px(r.pc), y: (sh ? r.coph : r.cop), r: 4.5, label: 'COP ' + sig(sh ? r.coph : r.cop, 3), side: 'u', tip: pk(r.pc) }] });
+            }
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

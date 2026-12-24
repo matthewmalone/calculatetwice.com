@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychrometric Calculator: Moist Air Chart – Calculate Twice</title>
+    <meta name="description" content="Moist air from temperature, wet bulb, dew point, humidity ratio or enthalpy at any altitude, on an interactive psychrometric chart.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/psychrometric-calculator.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Psychrometric Calculator: Moist Air Chart – Calculate Twice">
+    <meta property="og:description" content="Moist air from temperature, wet bulb, dew point, humidity ratio or enthalpy at any altitude, on an interactive psychrometric chart.">
+    <meta property="og:url" content="https://www.calculatetwice.com/psychrometric-calculator.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Psychrometric Calculator: Moist Air Chart – Calculate Twice">
+    <meta name="twitter:description" content="Moist air from temperature, wet bulb, dew point, humidity ratio or enthalpy at any altitude, on an interactive psychrometric chart.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/psychrometric-calculator.html#app", "name": "Psychrometric Calculator", "alternateName": "Psychrometric Calculator", "url": "https://www.calculatetwice.com/psychrometric-calculator.html", "description": "Moist air from temperature, wet bulb, dew point, humidity ratio or enthalpy at any altitude, on an interactive psychrometric chart.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Thermodynamics, Refrigeration and Air Systems", "about": [{"@type": "Thing", "name": "Psychrometric Calculator"}, {"@type": "Thing", "name": "Thermodynamics, Refrigeration and Air Systems"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["ASHRAE Handbook, Fundamentals, chapter Psychrometrics: all equations of this page."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/psychrometric-calculator.html#webpage", "url": "https://www.calculatetwice.com/psychrometric-calculator.html", "name": "Psychrometric Calculator: Moist Air Chart – Calculate Twice", "description": "Moist air from temperature, wet bulb, dew point, humidity ratio or enthalpy at any altitude, on an interactive psychrometric chart.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "breadcrumb": {"@id": "https://www.calculatetwice.com/psychrometric-calculator.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/psychrometric-calculator.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/psychrometric-calculator.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Fluids and Heat", "item": "https://www.calculatetwice.com/#sec-fluids-and-heat"}, {"@type": "ListItem", "position": 3, "name": "Thermodynamics, Refrigeration and Air Systems", "item": "https://www.calculatetwice.com/#grp-thermodynamics"}, {"@type": "ListItem", "position": 4, "name": "Psychrometric Calculator", "item": "https://www.calculatetwice.com/psychrometric-calculator.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#psychrometric-calculator">Psychrometric Calculator</a>
+        <a href="#state">Air</a>
+        <a href="#pressure">Pressure</a>
+        <a href="#chart">Chart</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="psychrometric-calculator">
+        <h1 class="mb-3">Psychrometric Calculator</h1>
+        <p>Find every property of moist air from two known values, at sea level or at altitude. The psychrometric chart is drawn for the entered pressure. Click the chart to set the state.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Psychrometric Calculator</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#state" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0" id="figB" hidden></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln st-lnd"></span>Relative humidity</li>
+                <li><span class="sm-ln st-lns"></span>Wet bulb or enthalpy</li>
+                <li><span class="sm-ln st-lnv"></span>Specific volume</li>
+                <li><span class="sm-ln st-lnp"></span>This air</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="state">
+        <h2 class="border-top pt-4 mt-5">Air</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Known values</label>
+            <select class="form-select" id="in_by" data-k="by"><option value="trh">Dry bulb and relative humidity</option><option value="twb">Dry bulb and wet bulb</option><option value="tdp">Dry bulb and dew point</option><option value="tw">Dry bulb and humidity ratio</option><option value="th">Dry bulb and enthalpy</option><option value="wbrh">Wet bulb and relative humidity</option><option value="dprh">Dew point and relative humidity</option><option value="wbdp">Wet bulb and dew point</option></select>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Dry bulb temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-kind="temp" data-min="-100" data-max="200" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_rh">
+            <label for="in_rh">Relative humidity</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_rh" data-k="rh" data-min="0" data-max="100" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_wb">
+            <label for="in_wb">Wet bulb temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_wb" data-k="wb" data-kind="temp" data-min="-100" data-max="200" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_cv">
+            <span class="calc-label" id="cvLabel">Wet bulb below 0 °C is covered by<span class="calc-hint">Water can remain liquid on the wick a few degrees below freezing</span></span>
+            <div class="btn-group" role="group" aria-labelledby="cvLabel">
+                <input type="radio" class="btn-check" name="cv" id="cv_ice" value="ice" data-k="cv" autocomplete="off"><label class="btn btn-outline-secondary" for="cv_ice">Ice</label>
+                <input type="radio" class="btn-check" name="cv" id="cv_water" value="water" data-k="cv" autocomplete="off"><label class="btn btn-outline-secondary" for="cv_water">Water</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_dp">
+            <label for="in_dp">Dew point<span class="calc-hint">Frost point below freezing</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dp" data-k="dp" data-kind="temp" data-min="-100" data-max="200" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_W">
+            <label for="in_W">Humidity ratio<span class="calc-hint">Mass of water vapour for each mass of dry air</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_W" data-k="W" data-kind="hum" data-min="0" data-max="20" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="hum"></span></div>
+        </div>
+        <div class="calc-row" id="r_h">
+            <label for="in_h">Specific enthalpy<span class="calc-hint">For each mass of dry air, from 0 °C, or from 0 °F in imperial units</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_h" data-k="h" data-kind="lha" data-min="-110000.0" data-max="50000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="lha"></span></div>
+        </div>
+    </section>
+
+    <section id="pressure">
+        <h2 class="border-top pt-4 mt-5">Pressure</h2>
+        <div class="calc-row" id="r_pa">
+            <span class="calc-label" id="paLabel">Pressure from</span>
+            <div class="btn-group" role="group" aria-labelledby="paLabel">
+                <input type="radio" class="btn-check" name="pa" id="pa_z" value="z" data-k="pa" autocomplete="off"><label class="btn btn-outline-secondary" for="pa_z">Altitude</label>
+                <input type="radio" class="btn-check" name="pa" id="pa_p" value="p" data-k="pa" autocomplete="off"><label class="btn btn-outline-secondary" for="pa_p">Barometer</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_z">
+            <label for="in_z">Altitude</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_z" data-k="z" data-kind="alt" data-min="-500" data-max="11000" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="alt"></span></div>
+        </div>
+        <div class="calc-row" id="r_p">
+            <label for="in_p">Atmospheric pressure<span class="calc-hint">As measured on site, not corrected to sea level</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_p" data-k="p" data-kind="kpa" data-min="10" data-max="1000" data-d="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kpa"></span></div>
+        </div>
+    </section>
+
+    <section id="chart">
+        <h2 class="border-top pt-4 mt-5">Chart</h2>
+        <div class="calc-row" id="r_ln">
+            <label for="in_ln">Lines</label>
+            <select class="form-select" id="in_ln" data-k="ln"><option value="wv">Wet bulb and specific volume</option><option value="h">Enthalpy</option><option value="n">Relative humidity only</option></select>
+        </div>
+    </section>
+
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Moist air holds water vapour up to a limit that rises steeply with the temperature. The relative humidity is the ratio of the vapour pressure to that limit.</li>
+            <li>The dew point is the temperature at which cooling starts to condense water. The wet bulb is the temperature that a wetted thermometer reads in moving air.</li>
+            <li>Amounts are for each mass of dry air, because the mass of dry air stays the same when water is added or removed.</li>
+            <li>The altitude lowers the pressure. The same temperature and relative humidity then give a higher humidity ratio and a larger volume.</li>
+            <li>Click the chart to select a state. The horizontal line from the state leads to the dew point, the sloping one to the wet bulb.</li>
+            <li>The enthalpy counts from dry air and liquid water at 0 °C. In imperial units dry air counts from 0 °F, as in the tables of the ASHRAE Handbook.</li>
+            <li>Dry air and vapour are taken as ideal gases, which holds within about 0.7 % for the enthalpy and the humidity ratio near atmospheric pressure.</li>
+            <li>A wet bulb below 0 °C is covered by ice, or by water that has not frozen yet. The two give different readings in the same air. Close to 0 °C both can occur, one slightly below and one slightly above. Water rarely remains liquid on the wick below about −8 °C.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>ASHRAE Handbook, Fundamentals, chapter Psychrometrics: all equations of this page.</li>
+            <li>R. W. Hyland and A. Wexler: pressure of saturated vapour over ice and water.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Water Vapour</h3>
+<dl class="eq-list">
+<dt>Pressure from the altitude</dt><dd><span class="eq"><var>p</var> = 101325 (1 − 2.25577·10<sup>−5</sup> <var>Z</var>)<sup>5.2559</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Atmospheric pressure</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>Z</var></span></th><td>Altitude</td><td>m</td></tr></tbody></table></dd>
+<dt>Pressure of saturated vapour</dt><dd><span class="eq"><span class="eq-fn">ln</span> <var>p</var><sub>ws</sub> = <span class="eq-fr"><span><var>C</var><sub>1</sub></span><span><var>T</var></span></span> + <var>C</var><sub>2</sub> + <var>C</var><sub>3</sub> <var>T</var> + <var>C</var><sub>4</sub> <var>T</var><sup>2</sup> + <var>C</var><sub>5</sub> <var>T</var><sup>3</sup> + <var>C</var><sub>6</sub> <var>T</var><sup>4</sup> + <var>C</var><sub>7</sub> <span class="eq-fn">ln</span> <var>T</var></span><span class="eq-note">Over ice below 0 °C: −5674.5359, 6.3925247, −9.677843·10<sup>−3</sup>, 6.2215701·10<sup>−7</sup>, 2.0747825·10<sup>−9</sup>, −9.484024·10<sup>−13</sup> and 4.1635019. Over water: −5800.2206, 1.3914993, −4.8640239·10<sup>−2</sup>, 4.1764768·10<sup>−5</sup>, −1.4452093·10<sup>−8</sup>, 0 and 6.5459673</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>ws</sub></span></th><td>Pressure of saturated vapour</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Absolute temperature, t + 273.15</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>C</var><sub>i</sub></span></th><td>Constant i of the equation</td><td>–</td></tr></tbody></table></dd>
+<dt>Partial pressure of the vapour</dt><dd><span class="eq"><var>p</var><sub>w</sub> = <var>φ</var> <var>p</var><sub>ws</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>p</var><sub>w</sub></span></th><td>Partial pressure of the water vapour</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Relative humidity</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>ws</sub></span></th><td>Pressure of saturated vapour</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Humidity ratio</dt><dd><span class="eq"><span class="eq-one"><var>W</var> = 0.621945 <span class="eq-fr"><span><var>p</var><sub>w</sub></span><span><var>p</var> − <var>p</var><sub>w</sub></span></span></span><span class="eq-one"><var>W</var><sub>s</sub> = 0.621945 <span class="eq-fr"><span><var>p</var><sub>ws</sub></span><span><var>p</var> − <var>p</var><sub>ws</sub></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>s</sub></span></th><td>Humidity ratio at saturation</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>w</sub></span></th><td>Partial pressure of the water vapour</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>ws</sub></span></th><td>Pressure of saturated vapour</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Atmospheric pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Dew point</dt><dd><span class="eq"><var>p</var><sub>ws</sub>(<var>t</var><sub>d</sub>) = <var>p</var><sub>w</sub></span><span class="eq-note">Solved for the temperature</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>d</sub></span></th><td>Dew point</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>ws</sub></span></th><td>Pressure of saturated vapour</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>w</sub></span></th><td>Partial pressure of the water vapour</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Wet bulb covered by water</dt><dd><span class="eq"><var>W</var> = <span class="eq-fr"><span>(2501 − 2.326 <var>t</var><sub>w</sub>) <var>W</var><sub>sw</sub> − 1.006 (<var>t</var> − <var>t</var><sub>w</sub>)</span><span>2501 + 1.86 <var>t</var> − 4.186 <var>t</var><sub>w</sub></span></span></span><span class="eq-note">Solved for the unknown value. <span class="eq"><var>W</var><sub>sw</sub></span> is over water</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Dry bulb temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>w</sub></span></th><td>Wet bulb temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>sw</sub></span></th><td>Humidity ratio at saturation at the wet bulb</td><td>kg/kg</td></tr></tbody></table></dd>
+<dt>Wet bulb covered by ice, up to 0 °C</dt><dd><span class="eq"><var>W</var> = <span class="eq-fr"><span>(2830 − 0.24 <var>t</var><sub>w</sub>) <var>W</var><sub>sw</sub> − 1.006 (<var>t</var> − <var>t</var><sub>w</sub>)</span><span>2830 + 1.86 <var>t</var> − 2.1 <var>t</var><sub>w</sub></span></span></span><span class="eq-note"><span class="eq"><var>W</var><sub>sw</sub></span> is over ice</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Dry bulb temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>w</sub></span></th><td>Wet bulb temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>sw</sub></span></th><td>Humidity ratio at saturation at the wet bulb</td><td>kg/kg</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Moist Air</h3>
+<dl class="eq-list">
+<dt>Specific enthalpy</dt><dd><span class="eq"><var>h</var> = 1.006 <var>t</var> + <var>W</var> (2501 + 1.86 <var>t</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Specific enthalpy, for each kg of dry air</td><td>kJ/kg</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Dry bulb temperature</td><td>°C</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr></tbody></table></dd>
+<dt>Specific volume</dt><dd><span class="eq"><var>v</var> = <span class="eq-fr"><span>287.042 <var>T</var> (1 + 1.607858 <var>W</var>)</span><span><var>p</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Specific volume, for each kg of dry air</td><td>m³/kg</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Absolute temperature, t + 273.15</td><td>K</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Atmospheric pressure</td><td>Pa</td></tr></tbody></table></dd>
+<dt>Density</dt><dd><span class="eq"><var>ρ</var> = <span class="eq-fr"><span>1 + <var>W</var></span><span><var>v</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density of the moist air</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Specific volume, for each kg of dry air</td><td>m³/kg</td></tr></tbody></table></dd>
+<dt>Absolute humidity</dt><dd><span class="eq"><var>d</var><sub>v</sub> = <span class="eq-fr"><span><var>W</var></span><span><var>v</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>v</sub></span></th><td>Absolute humidity, mass of vapour in the volume</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Specific volume, for each kg of dry air</td><td>m³/kg</td></tr></tbody></table></dd>
+<dt>Degree of saturation</dt><dd><span class="eq"><var>μ</var> = <span class="eq-fr"><span><var>W</var></span><span><var>W</var><sub>s</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Degree of saturation</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>s</sub></span></th><td>Humidity ratio at saturation</td><td>kg/kg</td></tr></tbody></table></dd>
+<dt>Specific heat</dt><dd><span class="eq"><var>c</var><sub>p</sub> = 1.006 + 1.86 <var>W</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var><sub>p</sub></span></th><td>Specific heat, for each kg of dry air</td><td>kJ/(kg·K)</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Humidity ratio</td><td>kg/kg</td></tr></tbody></table></dd>
+<dt>Vapour pressure deficit</dt><dd><span class="eq">Δ<var>p</var> = <var>p</var><sub>ws</sub> − <var>p</var><sub>w</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>p</var></span></th><td>Vapour pressure deficit</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>ws</sub></span></th><td>Pressure of saturated vapour</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>p</var><sub>w</sub></span></th><td>Partial pressure of the water vapour</td><td>Pa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="steam-and-water-properties.html">Steam and Water Properties</a><span class="text-body-secondary">Water and steam by IAPWS-IF97, with tables and diagrams.</span></li>
+            <li><a href="air-duct-sizing.html">Air Duct Sizing</a><span class="text-body-secondary">Size and pressure loss of round, rectangular and oval ducts.</span></li>
+            <li><a href="refrigeration-cycle-performance.html">Refrigeration Cycle Performance</a><span class="text-body-secondary">Power, capacity and COP of a refrigerant cycle.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#psychrometric-calculator" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="state-chart.js?v=23ad102a53"></script>
+<script src="psychro.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, A = window.PSYCHRO, Q = window.STATECHART;
+    if (!U || !A || !Q) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    var SET = null, NAME = { t: 't', rh: 'rh', wb: 'wb', dp: 'dp', w: 'W', h: 'h' }, USE = { trh: ['t', 'rh'], twb: ['t', 'wb'], tdp: ['t', 'dp'], tw: ['t', 'W'], th: ['t', 'h'], wbrh: ['wb', 'rh'], dprh: ['dp', 'rh'], wbdp: ['wb', 'dp'] };
+    /* near: the wet bulb is near or below 0 °C, so its cover matters */
+    var near = false;
+    function press(S) { return S.pa === 'z' ? A.pAlt(S.z) : S.p * 1000; }
+    U.page({
+        key: 'ct.psychro.v1', anchor: 'psychrometric-calculator', name: 'Moist air',
+        def: { u: 'si', by: 'trh', t: 25, rh: 50, wb: 18, dp: 14, W: 0.01, h: 50500, cv: 'ice', pa: 'z', z: 0, p: 101.325, ln: 'wv' },
+        init: function () { $('figA').addEventListener('click', function (ev) { var v = SET && Q.pick($('figA'), ev); if (v) { SET(C.toSI('temp', v[0]), C.toSI('hum', v[1])); } }); },
+        rows: function (S) { ['t', 'rh', 'wb', 'dp', 'W', 'h'].forEach(function (k) { $('r_' + k).hidden = USE[S.by].indexOf(k) < 0; }); $('r_cv').hidden = !(near || (USE[S.by].indexOf('wb') >= 0 && S.wb < 0.5)); $('r_z').hidden = S.pa !== 'z'; $('r_p').hidden = S.pa !== 'p'; },
+        after: function (S, k) { if (k === 'pa' && S.pa === 'p') { S.p = +(A.pAlt(S.z) / 1000).toPrecision(6); return true; } },
+        calc: function (S) {
+            var p = press(S), r = A.solve(S.by, { t: S.t, rh: S.rh / 100, wb: S.wb, dp: S.dp, W: S.W, h: S.h }, p, S.cv), was = near; near = !r.err && (r.wb < 0.5 || (r.wb2 !== null && r.wb2 < 0.5)); if (near !== was) { $('r_cv').hidden = !(near || (USE[S.by].indexOf('wb') >= 0 && S.wb < 0.5)); }
+            /* a point taken from the chart: the pair of values in use gets the values of that point */
+            SET = function (t, W) { var q = A.full(Math.round(t * 10) / 10, W, press(S), S.cv), V; if (q.err) { return; } V = { t: q.t, rh: +(100 * q.rh).toPrecision(3), wb: +q.wb.toFixed(2), dp: +q.dp.toFixed(2), W: +W.toPrecision(3), h: +q.h.toPrecision(4) }; USE[S.by].forEach(function (k) { S[k] = V[k]; }); window.FUI.fill(S); $('in_by').dispatchEvent(new Event('change')); };
+            return r.err ? { err: r.err, badge: 'Not possible' } : r;
+        },
+        out: function (S, r, H) {
+            var T = function (t) { return show('temp', t, 4); }, sat = r.rh > 1 - 1e-6;
+            H.place(T(r.t) + ', ' + sig(100 * r.rh, 3) + ' %', show('kpa', r.p / 1000, 5) + (S.pa === 'z' ? ' at ' + show('alt', S.z, 4) : '')); H.status(sat ? 'Saturated' : 'Unsaturated', sat ? 'warning' : 'success');
+            H.facts([['Humidity ratio, W', show('hum', r.W, 4), 'Water for each mass of dry air'], ['Dew point', isFinite(r.dp) ? T(r.dp) : '–', r.dp < 0 ? 'Frost forms below this' : 'Water condenses below this'], ['Wet bulb', T(r.wb), r.wb2 === null ? '' : 'Covered by ' + r.cov + '. By ' + r.cov2 + ' ' + T(r.wb2)], ['Relative humidity', sig(100 * r.rh, 4) + NB + '%', ''], ['Specific enthalpy, h', show('lha', r.h, 4), 'From 0 ' + C.unit('temp') + ', for each mass of dry air'], ['Specific volume, v', show('spv', r.v, 4), 'For each mass of dry air']]);
+            H.note(r.t < -100 || r.t > 100 ? '' : r.wb2 !== null && Math.abs(r.wb2 - r.wb) > 0.005 ? 'The wet bulb depends on what covers it: ' + T(r.wb) + ' with ' + r.cov + ', ' + T(r.wb2) + ' with ' + r.cov2 + '.' : '');
+            H.table([['Dry bulb temperature', T(r.t), sig(r.t + 273.15, 5) + ' K'], ['Wet bulb temperature', T(r.wb), r.wb2 === null ? r.wb < 0 ? 'Covered by ' + r.cov : '' : 'Covered by ' + r.cov + '. By ' + r.cov2 + ' ' + T(r.wb2)], ['Dew point', isFinite(r.dp) ? T(r.dp) : '–', r.dp < 0 ? 'Frost point' : ''], ['Relative humidity, φ', sig(100 * r.rh, 5) + ' %', ''], ['Degree of saturation, μ', r.mu === null ? '–' : sig(100 * r.mu, 5) + ' %', 'W ÷ W at saturation'], ['Humidity ratio, W', show('hum', r.W, 5), sig(r.W, 4) + ' mass by mass'],
+                ['Humidity ratio at saturation', isFinite(r.Ws) ? show('hum', r.Ws, 5) : '–', 'At this dry bulb'], ['Absolute humidity', show('absh', r.ah, 5), 'Water in the volume'], ['Partial pressure of the vapour', show('kpa', r.pw / 1000, 5), ''], ['Pressure of saturated vapour', show('kpa', r.pws / 1000, 5), 'At this dry bulb'], ['Vapour pressure deficit', show('kpa', r.vpd / 1000, 4), ''], ['Specific enthalpy, h', show('lha', r.h, 5), 'For each mass of dry air, from 0 ' + C.unit('temp')],
+                ['Specific volume, v', show('spv', r.v, 5), 'For each mass of dry air'], ['Density of the moist air, ρ', show('dens', r.rho, 5), ''], ['Specific heat, cp', show('ent', r.cp, 4), 'For each mass of dry air'], ['Atmospheric pressure', show('kpa', r.p / 1000, 6), S.pa === 'z' ? 'Standard atmosphere' : 'As entered']]);
+            H.bar(T(r.t) + ', ' + sig(100 * r.rh, 3) + ' %', 'W ' + show('hum', r.W, 3) + ' · dew point ' + (isFinite(r.dp) ? T(r.dp) : '–') + ' · h ' + show('lha', r.h, 3));
+        },
+        figs: function (S, r, H, w) {
+            var full = $('figA').clientWidth || w, p = r.p, imp = H.imp(), t0 = r.t < -8 ? -20 * Math.ceil((-r.t + 4) / 20) : -10, t1 = r.t > 47 ? 10 * Math.ceil((r.t * 1.12) / 10) : 50, W1 = [0.005, 0.01, 0.015, 0.02, 0.03, 0.04, 0.06, 0.08, 0.1, 0.15, 0.2, 0.3, 0.5, 1, 2, 5, 20].filter(function (x) { return x >= Math.max(r.W * 1.18, t1 > 50 ? r.W : 0.03, t0 < -20 && t1 <= 50 ? 0.03 : 0); })[0] || 20, N = 90, i;
+            if (r.t < -8 && r.t < 5) { t1 = Math.min(t1, 30); W1 = Math.max(0.01, W1 > 0.03 ? W1 : 0.015); }
+            var X = function (t) { return C.fromSI('temp', t); }, Y = function (W) { return C.fromSI('hum', W); };
+            function rh(k) { var a = []; for (i = 0; i <= N; i++) { var t = t0 + (t1 - t0) * i / N, s = k * A.pws(t); a.push([X(t), s < p * 0.98 ? Y(A.Wp(s, p)) : 1e6]); } return a; }
+            var c = [], st, v, a, e, tw, Wsat;
+            /* the wet bulb, enthalpy and volume lines run from the saturation line to dry air */
+            if (S.ln === 'wv') {
+                st = imp ? 10 / 1.8 : 5; for (v = imp ? (Math.ceil((t0 * 1.8 + 32) / 10) * 10 - 32) / 1.8 : Math.ceil(t0 / 5) * 5; v < t1; v += st) { if (A.pws(v) > p * 0.9) { break; } Wsat = A.Ws(v, p); a = [[X(v), Y(Wsat)]]; e = A.bis(function (t) { return A.Wwb(t, v, p); }, v, v + 2600 * Wsat + 5); a.push([X(e), 0]); c.push({ pts: a, cls: 'st-s', label: sig(X(v), 3) + '°', at: 0.06 }); }
+                var va = A.vol(t0, 0, p), vb = A.vol(t1, 0, p), k = imp ? 16.018463 : 1, sv = imp ? 0.5 : 0.02; if ((vb - va) * k / sv > 14) { sv *= 5; } for (v = Math.ceil(va * k / sv) * sv; v < vb * k * 1.12; v += sv) { a = []; for (i = 0; i <= 12; i++) { var W = W1 * i / 12, t = v / k * p / A.RA / (1 + W / A.EPS) - 273.15; if (t < 200 && A.Ws(t, p) >= W) { a.push([X(t), Y(W)]); } } if (a.length > 1) { c.push({ pts: a, cls: 'st-v', label: C.num(v, 2), at: 0.35 }); } }
+            } else if (S.ln === 'h') { st = imp ? 5 * 2326 : 1e4; for (v = C.toSI('lha', Math.ceil(C.fromSI('lha', A.enth(t0, 0)) / (imp ? 5 : 10)) * (imp ? 5 : 10)); v < A.enth(t1, W1); v += (A.enth(t1, W1) / st > 40 ? 5 : 1) * st) { a = []; var tb = A.bis(function (x) { return A.enth(x, Math.min(50, A.Ws(x, p))) - v; }, -99, A.pws(99) < p ? 99 : A.bis(function (x) { return A.pws(x) - p * 0.98; }, 0, 150)), tt = Math.min(v / 1006, t1 + 20); if (isFinite(tb)) { for (i = 0; i <= 12; i++) { t = tb + (tt - tb) * i / 12; a.push([X(t), Y(Math.max(0, (v / 1000 - 1.006 * t) / (2501 + 1.86 * t)))]); } } if (a.length > 1) { c.push({ pts: a, cls: 'st-s', label: sig(C.fromSI('lha', v), 3), at: 0.08 }); } } }
+            for (v = 1; v <= 9; v++) { c.push({ pts: rh(v / 10), cls: 'vi-c1t', label: v * 10 + ' %', at: 0.9 }); } c.push({ pts: rh(1), cls: 'st-dome', label: '100 %', at: 0.72 });
+            var P = [{ pts: [[X(r.t), 0], [X(r.t), Y(r.W)]], cls: 'st-now' }, { pts: [[X(isFinite(r.dp) ? r.dp : t0), Y(r.W)], [X(t1), Y(r.W)]], cls: 'st-now' }, { pts: [[X(r.wb), Y(A.Ws(r.wb, p, r.cov === 'water'))], [X(r.t), Y(r.W)]], cls: 'st-now' }], dots = [{ x: X(r.t), y: Y(r.W), r: 5.5, side: 'u', label: sig(X(r.t), 4) + '°, ' + sig(100 * r.rh, 3) + ' %', tip: 'The state' }];
+            if (r.rh < 0.995) { dots.push({ x: X(r.wb), y: Y(A.Ws(r.wb, p, r.cov === 'water')), r: 4, cls: 'vi-point', side: 'l', label: 'Wet bulb ' + sig(X(r.wb), 3) + '°' }); if (isFinite(r.dp)) { dots.push({ x: X(r.dp), y: Y(r.W), r: 4, cls: 'vi-point', side: 'l', label: 'Dew point ' + sig(X(r.dp), 3) + '°' }); } }
+            $('figA').innerHTML = Q.plot({ W: Math.min(full, 940), H: full < 500 ? 360 : 520, pick: 1, name: 'Psychrometric chart', x: { min: X(t0), max: X(t1), name: 'Dry bulb temperature (' + C.unit('temp') + ')' }, y: { min: 0, max: Y(W1), right: true, name: 'Humidity ratio (' + C.unit('hum') + ')' }, curves: c, paths: P, dots: dots });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohr's Circle Calculator: 2D and 3D Principal Stress – Calculate Twice</title>
+    <meta name="description" content="Principal stresses, greatest shear, von Mises, Tresca and hydrostatic stress of a plane or three-dimensional state, on Mohr's circles.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/mohrs-circle.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Mohr's Circle Calculator: 2D and 3D Principal Stress – Calculate Twice">
+    <meta property="og:description" content="Principal stresses, greatest shear, von Mises, Tresca and hydrostatic stress of a plane or three-dimensional state, on Mohr's circles.">
+    <meta property="og:url" content="https://www.calculatetwice.com/mohrs-circle.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mohr's Circle Calculator: 2D and 3D Principal Stress – Calculate Twice">
+    <meta name="twitter:description" content="Principal stresses, greatest shear, von Mises, Tresca and hydrostatic stress of a plane or three-dimensional state, on Mohr's circles.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/mohrs-circle.html#app", "name": "Mohr's Circle Calculator", "alternateName": "Mohr's Circle", "url": "https://www.calculatetwice.com/mohrs-circle.html", "description": "Principal stresses, greatest shear, von Mises, Tresca and hydrostatic stress of a plane or three-dimensional state, on Mohr's circles.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Strength, Fatigue and Fracture", "about": [{"@type": "Thing", "name": "Mohr's Circle"}, {"@type": "Thing", "name": "Strength, Fatigue and Fracture"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["S. P. Timoshenko and J. N. Goodier, Theory of Elasticity: stress at a point and principal stresses.", "R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design: Mohr's circle for plane stress and for three-dimensional stress, failure theories.", "R. C. Hibbeler, Mechanics of Materials: stress transformation with the shear axis pointing down."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/mohrs-circle.html#webpage", "url": "https://www.calculatetwice.com/mohrs-circle.html", "name": "Mohr's Circle Calculator: 2D and 3D Principal Stress – Calculate Twice", "description": "Principal stresses, greatest shear, von Mises, Tresca and hydrostatic stress of a plane or three-dimensional state, on Mohr's circles.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "breadcrumb": {"@id": "https://www.calculatetwice.com/mohrs-circle.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/mohrs-circle.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/mohrs-circle.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Vessels", "item": "https://www.calculatetwice.com/#sec-structures-and-vessels"}, {"@type": "ListItem", "position": 3, "name": "Strength, Fatigue and Fracture", "item": "https://www.calculatetwice.com/#grp-strength-fatigue-fracture"}, {"@type": "ListItem", "position": 4, "name": "Mohr's Circle", "item": "https://www.calculatetwice.com/mohrs-circle.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#mohrs-circle">Mohr's Circle</a>
+        <a href="#stress">State of Stress</a>
+        <a href="#plane">Plane</a>
+        <a href="#strength">Strength</a>
+        <a href="#checks">Principal Directions</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="mohrs-circle">
+        <h1 class="mb-3">Mohr's Circle</h1>
+        <p>Find the principal stresses, their directions and the greatest shear stress of any state of stress in a plane or in space. See the stresses on a plane at any angle, the von Mises, Tresca and hydrostatic stress, and Mohr's circles.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Mohr's Circle</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#stress" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln wd-ln-load"></span>Normal stress</li>
+                <li><span class="sm-ln mc-ln2"></span>Shear stress</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="stress">
+        <h2 class="border-top pt-4 mt-5">State of Stress</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_kind">
+            <label for="in_kind">State<span class="calc-hint">Plane stress for a free surface or a thin sheet. Plane strain where the part cannot expand along z</span></label>
+            <select class="form-select" id="in_kind" data-k="kind"><option value="ps">Plane stress</option><option value="pe">Plane strain</option><option value="3d">Three-dimensional</option></select>
+        </div>
+        <div class="calc-row" id="r_sx">
+            <label for="in_sx">Normal stress, σx<span class="calc-hint">Tension positive, compression negative</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sx" data-k="sx" data-kind="stress" data-min="-100000.0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sy">
+            <label for="in_sy">Normal stress, σy</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sy" data-k="sy" data-kind="stress" data-min="-100000.0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sz">
+            <label for="in_sz">Normal stress, σz</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sz" data-k="sz" data-kind="stress" data-min="-100000.0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_txy">
+            <label for="in_txy">Shear stress, τxy<span class="calc-hint">Positive when it acts along y on the face normal to x</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_txy" data-k="txy" data-kind="stress" data-min="-100000.0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_tyz">
+            <label for="in_tyz">Shear stress, τyz</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tyz" data-k="tyz" data-kind="stress" data-min="-100000.0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_tzx">
+            <label for="in_tzx">Shear stress, τzx</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tzx" data-k="tzx" data-kind="stress" data-min="-100000.0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_nu">
+            <label for="in_nu">Poisson's ratio</label>
+            <input type="number" class="form-control" id="in_nu" data-k="nu" data-min="0" data-max="0.5" data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="plane">
+        <h2 class="border-top pt-4 mt-5">Plane</h2>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Angle of the plane, θ<span class="calc-hint">Anticlockwise from x to the normal of the plane. Click the circle to set it</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_th" data-k="th" data-min="-360" data-max="360" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_nx">
+            <label for="in_nx">Normal of the plane, x part<span class="calc-hint">Only the direction counts. Click between the circles to set it</span></label>
+            <input type="number" class="form-control" id="in_nx" data-k="nx" data-min="-1000" data-max="1000" data-d="4" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_ny">
+            <label for="in_ny">y part</label>
+            <input type="number" class="form-control" id="in_ny" data-k="ny" data-min="-1000" data-max="1000" data-d="4" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_nz">
+            <label for="in_nz">z part</label>
+            <input type="number" class="form-control" id="in_nz" data-k="nz" data-min="-1000" data-max="1000" data-d="4" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="strength">
+        <h2 class="border-top pt-4 mt-5">Strength</h2>
+        <div class="calc-row" id="r_Sy">
+            <label for="in_Sy">Yield strength<span class="calc-hint">Blank for no check. For ductile metals</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sy" data-k="Sy" data-kind="stress" data-min="1" data-max="10000.0" data-null data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Principal Directions</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Each plane through a point carries a normal stress and a shear stress. All pairs for one point lie on a circle, or between three circles in space.</li>
+            <li>The ends of the circle on the axis are the principal stresses. The planes they act on carry no shear.</li>
+            <li>An angle on the part appears as twice the angle on the circle. The shear axis points down here, so both angles have the same sense.</li>
+            <li>In plane stress the third principal stress is 0. When both others have the same sign, the greatest shear acts on a plane inclined to the plane of stress.</li>
+            <li>Von Mises and Tresca stresses compare any state of stress with the yield strength of a tension test. Tresca is up to 15 % more conservative than von Mises.</li>
+            <li>The hydrostatic stress changes the volume only and does not make a ductile metal yield.</li>
+            <li>Brittle materials fail by the largest tensile stress, so compare σ1 with their tensile strength.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>S. P. Timoshenko and J. N. Goodier, Theory of Elasticity: stress at a point and principal stresses.</li>
+            <li>R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design: Mohr's circle for plane stress and for three-dimensional stress, failure theories.</li>
+            <li>R. C. Hibbeler, Mechanics of Materials: stress transformation with the shear axis pointing down.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Principal Stresses in the Plane</h3>
+<dl class="eq-list">
+<dt>Stress along z, plane strain</dt><dd><span class="eq"><var>σ</var><sub>z</sub> = <var>ν</var> (<var>σ</var><sub>x</sub> + <var>σ</var><sub>y</sub>)</span><span class="eq-note">0 for plane stress</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>z</sub></span></th><td>Normal stress along z</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>ν</var></span></th><td>Poisson's ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>x</sub></span></th><td>Normal stress along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Normal stress along y</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Circle</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>m</sub> = <span class="eq-fr"><span><var>σ</var><sub>x</sub> + <var>σ</var><sub>y</sub></span><span>2</span></span></span><span class="eq-one"><var>R</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>σ</var><sub>x</sub> − <var>σ</var><sub>y</sub></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup> + <var>τ</var><span class="eq-ss"><sup>2</sup><sub>xy</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Middle of the circle</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>x</sub></span></th><td>Normal stress along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Normal stress along y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>xy</sub></span></th><td>Shear stress between x and y</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Principal stresses in the plane</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>a</sub> = <var>σ</var><sub>m</sub> + <var>R</var></span><span class="eq-one"><var>σ</var><sub>b</sub> = <var>σ</var><sub>m</sub> − <var>R</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Larger principal stress in the plane</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>b</sub></span></th><td>Smaller principal stress in the plane</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Middle of the circle</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Principal direction</dt><dd><span class="eq"><span class="eq-fn">tan</span> 2<var>θ</var><sub>p</sub> = <span class="eq-fr"><span>2 <var>τ</var><sub>xy</sub></span><span><var>σ</var><sub>x</sub> − <var>σ</var><sub>y</sub></span></span></span><span class="eq-note">The quadrant follows from the signs of both parts of the fraction</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>p</sub></span></th><td>Angle from x to the larger principal stress, anticlockwise</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>xy</sub></span></th><td>Shear stress between x and y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>x</sub></span></th><td>Normal stress along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Normal stress along y</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Greatest shear in the plane</dt><dd><span class="eq"><span class="eq-one"><var>τ</var><sub>max</sub> = <var>R</var></span><span class="eq-one"><var>θ</var><sub>s</sub> = <var>θ</var><sub>p</sub> − 45°</span></span><span class="eq-note">The normal stress on this plane is σ<sub>m</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>max</sub></span></th><td>Greatest shear stress of all planes</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Radius of the circle</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>s</sub></span></th><td>Angle from x to the normal of the plane with the greatest shear</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>p</sub></span></th><td>Angle from x to the larger principal stress, anticlockwise</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Stresses on a Plane</h3>
+<dl class="eq-list">
+<dt>At the angle θ</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>n</sub> = <var>σ</var><sub>m</sub> + <span class="eq-fr"><span><var>σ</var><sub>x</sub> − <var>σ</var><sub>y</sub></span><span>2</span></span> <span class="eq-fn">cos</span> 2<var>θ</var> + <var>τ</var><sub>xy</sub> <span class="eq-fn">sin</span> 2<var>θ</var></span><span class="eq-one"><var>σ</var><sub>t</sub> = <var>σ</var><sub>m</sub> − <span class="eq-fr"><span><var>σ</var><sub>x</sub> − <var>σ</var><sub>y</sub></span><span>2</span></span> <span class="eq-fn">cos</span> 2<var>θ</var> − <var>τ</var><sub>xy</sub> <span class="eq-fn">sin</span> 2<var>θ</var></span><span class="eq-one"><var>τ</var><sub>n</sub> = −<span class="eq-fr"><span><var>σ</var><sub>x</sub> − <var>σ</var><sub>y</sub></span><span>2</span></span> <span class="eq-fn">sin</span> 2<var>θ</var> + <var>τ</var><sub>xy</sub> <span class="eq-fn">cos</span> 2<var>θ</var></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>n</sub></span></th><td>Normal stress on the plane</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>t</sub></span></th><td>Normal stress along the plane</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>n</sub></span></th><td>Shear stress on the plane</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Middle of the circle</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>x</sub></span></th><td>Normal stress along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Normal stress along y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>xy</sub></span></th><td>Shear stress between x and y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle from x to the normal of the plane, anticlockwise</td><td>°</td></tr></tbody></table></dd>
+<dt>Stress on any plane in space</dt><dd><span class="eq"><span class="eq-one"><var>t</var><sub>x</sub> = <var>σ</var><sub>x</sub> <var>n</var><sub>x</sub> + <var>τ</var><sub>xy</sub> <var>n</var><sub>y</sub> + <var>τ</var><sub>zx</sub> <var>n</var><sub>z</sub></span><span class="eq-one"><var>t</var><sub>y</sub> = <var>τ</var><sub>xy</sub> <var>n</var><sub>x</sub> + <var>σ</var><sub>y</sub> <var>n</var><sub>y</sub> + <var>τ</var><sub>yz</sub> <var>n</var><sub>z</sub></span><span class="eq-one"><var>t</var><sub>z</sub> = <var>τ</var><sub>zx</sub> <var>n</var><sub>x</sub> + <var>τ</var><sub>yz</sub> <var>n</var><sub>y</sub> + <var>σ</var><sub>z</sub> <var>n</var><sub>z</sub></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>x</sub></span></th><td>Stress on the plane along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>y</sub></span></th><td>Stress on the plane along y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>z</sub></span></th><td>Stress on the plane along z</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>x</sub></span></th><td>Normal stress along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Normal stress along y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>z</sub></span></th><td>Normal stress along z</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>xy</sub></span></th><td>Shear stress between x and y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>yz</sub></span></th><td>Shear stress between y and z</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>zx</sub></span></th><td>Shear stress between z and x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>x</sub></span></th><td>Direction cosine of the normal with x</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>y</sub></span></th><td>Direction cosine of the normal with y</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>z</sub></span></th><td>Direction cosine of the normal with z</td><td>–</td></tr></tbody></table></dd>
+<dt>Its normal and shear part</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>n</sub> = <var>t</var><sub>x</sub> <var>n</var><sub>x</sub> + <var>t</var><sub>y</sub> <var>n</var><sub>y</sub> + <var>t</var><sub>z</sub> <var>n</var><sub>z</sub></span><span class="eq-one"><var>τ</var><sub>n</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>t</var><span class="eq-ss"><sup>2</sup><sub>x</sub></span> + <var>t</var><span class="eq-ss"><sup>2</sup><sub>y</sub></span> + <var>t</var><span class="eq-ss"><sup>2</sup><sub>z</sub></span> − <var>σ</var><span class="eq-ss"><sup>2</sup><sub>n</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>n</sub></span></th><td>Normal stress on the plane</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>n</sub></span></th><td>Shear stress on the plane</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>x</sub></span></th><td>Stress on the plane along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>y</sub></span></th><td>Stress on the plane along y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>z</sub></span></th><td>Stress on the plane along z</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>x</sub></span></th><td>Direction cosine of the normal with x</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>y</sub></span></th><td>Direction cosine of the normal with y</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>z</sub></span></th><td>Direction cosine of the normal with z</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Principal Stresses in Space</h3>
+<dl class="eq-list">
+<dt>Invariants</dt><dd><span class="eq"><span class="eq-one"><var>I</var><sub>1</sub> = <var>σ</var><sub>x</sub> + <var>σ</var><sub>y</sub> + <var>σ</var><sub>z</sub></span><span class="eq-one"><var>I</var><sub>2</sub> = <var>σ</var><sub>x</sub> <var>σ</var><sub>y</sub> + <var>σ</var><sub>y</sub> <var>σ</var><sub>z</sub> + <var>σ</var><sub>z</sub> <var>σ</var><sub>x</sub> − <var>τ</var><span class="eq-ss"><sup>2</sup><sub>xy</sub></span> − <var>τ</var><span class="eq-ss"><sup>2</sup><sub>yz</sub></span> − <var>τ</var><span class="eq-ss"><sup>2</sup><sub>zx</sub></span></span><span class="eq-one"><var>I</var><sub>3</sub> = <var>σ</var><sub>x</sub> <var>σ</var><sub>y</sub> <var>σ</var><sub>z</sub> + 2 <var>τ</var><sub>xy</sub> <var>τ</var><sub>yz</sub> <var>τ</var><sub>zx</sub> − <var>σ</var><sub>x</sub> <var>τ</var><span class="eq-ss"><sup>2</sup><sub>yz</sub></span> − <var>σ</var><sub>y</sub> <var>τ</var><span class="eq-ss"><sup>2</sup><sub>zx</sub></span> − <var>σ</var><sub>z</sub> <var>τ</var><span class="eq-ss"><sup>2</sup><sub>xy</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>I</var><sub>1</sub></span></th><td>First invariant</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>2</sub></span></th><td>Second invariant</td><td>MPa²</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>3</sub></span></th><td>Third invariant</td><td>MPa³</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>x</sub></span></th><td>Normal stress along x</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>y</sub></span></th><td>Normal stress along y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>z</sub></span></th><td>Normal stress along z</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>xy</sub></span></th><td>Shear stress between x and y</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>yz</sub></span></th><td>Shear stress between y and z</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>τ</var><sub>zx</sub></span></th><td>Shear stress between z and x</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Principal stresses</dt><dd><span class="eq"><var>σ</var><sup>3</sup> − <var>I</var><sub>1</sub> <var>σ</var><sup>2</sup> + <var>I</var><sub>2</sub> <var>σ</var> − <var>I</var><sub>3</sub> = 0</span><span class="eq-note">The three roots in falling order are σ<sub>1</sub>, σ<sub>2</sub> and σ<sub>3</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var></span></th><td>Principal stress, any of the three roots</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>1</sub></span></th><td>First invariant</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>2</sub></span></th><td>Second invariant</td><td>MPa²</td></tr><tr><th scope="row"><span class="eq"><var>I</var><sub>3</sub></span></th><td>Third invariant</td><td>MPa³</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Equivalent Stresses</h3>
+<dl class="eq-list">
+<dt>Greatest shear stress</dt><dd><span class="eq"><var>τ</var><sub>max</sub> = <span class="eq-fr"><span><var>σ</var><sub>1</sub> − <var>σ</var><sub>3</sub></span><span>2</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>τ</var><sub>max</sub></span></th><td>Greatest shear stress of all planes</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Largest principal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>3</sub></span></th><td>Smallest principal stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Von Mises</dt><dd><span class="eq"><var>σ</var><sub>v</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>(<var>σ</var><sub>1</sub> − <var>σ</var><sub>2</sub>)<sup>2</sup> + (<var>σ</var><sub>2</sub> − <var>σ</var><sub>3</sub>)<sup>2</sup> + (<var>σ</var><sub>3</sub> − <var>σ</var><sub>1</sub>)<sup>2</sup></span><span>2</span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>v</sub></span></th><td>Von Mises equivalent stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Largest principal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Middle principal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>3</sub></span></th><td>Smallest principal stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Tresca</dt><dd><span class="eq"><var>σ</var><sub>T</sub> = <var>σ</var><sub>1</sub> − <var>σ</var><sub>3</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>T</sub></span></th><td>Tresca equivalent stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Largest principal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>3</sub></span></th><td>Smallest principal stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Hydrostatic stress</dt><dd><span class="eq"><var>σ</var><sub>h</sub> = <span class="eq-fr"><span><var>σ</var><sub>1</sub> + <var>σ</var><sub>2</sub> + <var>σ</var><sub>3</sub></span><span>3</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>h</sub></span></th><td>Hydrostatic stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>1</sub></span></th><td>Largest principal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>2</sub></span></th><td>Middle principal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>3</sub></span></th><td>Smallest principal stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Safety factor against yield</dt><dd><span class="eq"><span class="eq-one"><var>n</var> = <span class="eq-fr"><span><var>S</var><sub>y</sub></span><span><var>σ</var><sub>v</sub></span></span></span><span class="eq-one"><var>n</var> = <span class="eq-fr"><span><var>S</var><sub>y</sub></span><span><var>σ</var><sub>T</sub></span></span></span></span><span class="eq-note">According to von Mises and Tresca</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Safety factor against yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>v</sub></span></th><td>Von Mises equivalent stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>T</sub></span></th><td>Tresca equivalent stress</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="strain-gauge-rosette.html">Strain Gauge Rosette</a><span class="text-body-secondary">Stresses from three measured strains.</span></li>
+            <li><a href="hertzian-contact-stress.html">Hertzian Contact Stress</a><span class="text-body-secondary">Pressure and stress between curved bodies.</span></li>
+            <li><a href="fatigue-safety-factor.html">Fatigue Safety Factor</a><span class="text-body-secondary">Steady and alternating stress against the endurance limit.</span></li>
+            <li><a href="thick-walled-cylinder.html">Thick-Walled Cylinder</a><span class="text-body-secondary">Stresses through the wall under pressure.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#mohrs-circle" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="mohr.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, M = window.MOHR;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    function mp(v, n) { return show('stress', Math.abs(v) < 1e-9 ? 0 : v, n || 4).replace('-', '−'); }
+    function bare(v) { return sig(C.fromSI('stress', Math.abs(v) < 1e-9 ? 0 : v), 3).replace('-', '−'); }
+    function deg(v, d) { v = Math.abs(v) < 0.005 ? 0 : v; return C.num(v, d === undefined ? 2 : d).replace('-', '−') + '°'; }
+    function norm(t) { while (t > 90 + 1e-9) { t -= 180; } while (t <= -90 + 1e-9) { t += 180; } return t; }
+    var SET = null, LAST = null;
+    U.page({
+        key: 'ct.mohr.v1', anchor: 'mohrs-circle', name: "Mohr's circle",
+        def: { u: 'si', kind: 'ps', sx: 80, sy: -40, sz: 30, txy: 25, tyz: -20, tzx: 15, nu: 0.3, th: 30, nx: 1, ny: 1, nz: 1, Sy: 250 },
+        init: function () { $('figA').addEventListener('click', function (ev) { var v = SET && M.at($('figA'), ev); if (v) { SET(v); } }); },
+        rows: function (S) {
+            var d3 = S.kind === '3d'; ['sz', 'tyz', 'tzx', 'nx', 'ny', 'nz'].forEach(function (k) { $('r_' + k).hidden = !d3; }); $('r_th').hidden = d3; $('r_nu').hidden = S.kind !== 'pe';
+            function put(o) { Object.keys(o).forEach(function (k) { var e = $('in_' + k); e.value = o[k]; e.dispatchEvent(new Event('input', { bubbles: true })); }); }
+            SET = function (v) {
+                if (!LAST || LAST.err) { return; }
+                if (!d3) { var p = LAST.p; if (p.R > 0) { put({ th: +norm((Math.atan2(S.txy, (S.sx - S.sy) / 2) - Math.atan2(v.t, v.s - p.c)) / 2 * M.DEG).toFixed(1) }); } }
+                else { var n = M.normal(LAST.v.e, v.s, v.t); if (n) { put({ nx: +n[0].toFixed(3), ny: +n[1].toFixed(3), nz: +n[2].toFixed(3) }); } }
+            };
+        },
+        calc: function (S) {
+            var d3 = S.kind === '3d', s = [S.sx, S.sy, d3 ? S.sz : S.kind === 'pe' ? S.nu * (S.sx + S.sy) : 0, S.txy, d3 ? S.tyz : 0, d3 ? S.tzx : 0], r = { s: s, d3: d3 };
+            if (!s.some(function (x) { return Math.abs(x) > 1e-9; })) { return LAST = { err: 'Enter at least one stress other than 0.', badge: 'No stress' }; }
+            if (d3 && !(Math.hypot(S.nx, S.ny, S.nz) > 1e-9)) { return LAST = { err: 'The normal of the plane needs a direction.', badge: 'Check the plane' }; }
+            r.v = M.values(s); if (d3) { r.on = M.on(s, [S.nx, S.ny, S.nz]); } else { r.p = M.plane(S.sx, S.sy, S.txy); r.t = M.turn(S.sx, S.sy, S.txy, S.th); }
+            r.nM = S.Sy === null ? null : S.Sy / r.v.mises; r.nT = S.Sy === null ? null : S.Sy / r.v.tresca; return LAST = r;
+        },
+        out: function (S, r, H) {
+            var v = r.v, p = r.p, t = [], lM = M.level(r.nM), lT = M.level(r.nT), ok = lM === null ? null : lM > 0, oT = lT === null ? null : lT > 0, sf = function (n) { return isFinite(n) ? sig(n, 4) : 'No limit'; };
+            H.place('σ1 ' + mp(v.s1) + ', σ3 ' + mp(v.s3), { ps: 'Plane stress', pe: 'Plane strain', '3d': 'Three-dimensional state' }[S.kind]); H.status(lM === null ? 'Calculated' : lM < 0 ? 'Yields' : lM === 0 ? 'At yield' : lT < 0 ? 'Yields according to Tresca' : lT === 0 ? 'At yield according to Tresca' : 'Below yield', lM < 0 ? 'danger' : lM === 0 || (lT !== null && lT < 1) ? 'warning' : 'success');
+            H.facts([['Principal stresses', mp(v.s1), mp(v.s2) + ' and ' + mp(v.s3)], ['Greatest shear stress', mp(v.tmax), r.d3 ? 'On planes halfway between σ1 and σ3' : Math.abs(v.tmax - p.R) < 1e-6 * Math.max(1, v.tmax) ? 'In the plane, at ' + deg(p.ts, 1) : 'Out of the plane, ' + mp(p.R) + ' in it'], ['Von Mises stress', mp(v.mises), r.nM === null ? '' : 'Safety factor ' + sf(r.nM), ok === null ? undefined : ok], ['Tresca stress', mp(v.tresca), r.nT === null ? '' : 'Safety factor ' + sf(r.nT), oT === null ? undefined : oT], ['Hydrostatic stress', mp(v.hyd), 'Mean of the three'], r.d3 ? ['On the plane', mp(r.on.s), 'Shear ' + mp(r.on.tau)] : ['On the plane at ' + deg(S.th, 1), mp(r.t.x), 'Shear ' + mp(r.t.xy)]]);
+            if (!r.d3) { t.push(p.R <= 1e-9 * Math.max(Math.abs(p.a), Math.abs(p.b)) ? 'The normal stress in the plane is the same in every direction.' : 'The larger principal stress in the plane acts at ' + deg(p.tp, 1) + ' from x.'); if (v.tmax > p.R * (1 + 1e-6)) { t.push('The greatest shear acts on a plane inclined to the plane of stress.'); } } if (lM > 0 && lT < 0) { t.push('Tresca predicts yield, von Mises does not.'); }
+            var zz = 1e-9 * Math.max(Math.abs(v.s1), Math.abs(v.s3)), e12 = v.s1 - v.s2 <= zz, e23 = v.s2 - v.s3 <= zz, any = [e12, e12 || e23, e23]; if (e12 && e23) { t.push('The three principal stresses are equal, so every direction is principal and no plane carries shear.'); } else if (e12 || e23) { t.push((e12 ? 'σ1 and σ2' : 'σ2 and σ3') + ' are equal, so any two perpendicular directions normal to the axis of ' + (e12 ? 'σ3' : 'σ1') + ' are principal.'); } H.note(t.join(' '));
+            var A = v.e.map(function (e, i) { return ['σ' + (i + 1) + (any[i] ? ', axis not unique' : ''), mp(e.s, 5)].concat(e.v.map(function (x) { return sig(x, 4).replace('-', '−'); }), e.v.map(function (x) { return deg(Math.acos(Math.max(-1, Math.min(1, x))) * M.DEG); })); }); H.grid(['Principal stress', 'Value', 'Cosine with x', 'Cosine with y', 'Cosine with z', 'Angle with x', 'Angle with y', 'Angle with z'], A, -1);
+            H.table((r.d3 ? [['Normal of the plane', r.on.n.map(function (x) { return sig(x, 4).replace('-', '−'); }).join(', '), 'Direction cosines with x, y and z'], ['Resultant stress on the plane', mp(r.on.T, 5), 'Along x ' + bare(r.on.t[0]) + ', y ' + bare(r.on.t[1]) + ', z ' + mp(r.on.t[2], 3)], ['Normal stress on the plane, σn', mp(r.on.s, 5), ''], ['Shear stress on the plane, τn', mp(r.on.tau, 5), '']]
+                : [['Middle of the circle, σm', mp(p.c, 5), ''], ['Radius of the circle, R', mp(p.R, 5), 'Greatest shear in the plane'], ['Larger principal stress in the plane, σa', mp(p.a, 5), 'At ' + deg(p.tp)], ['Smaller principal stress in the plane, σb', mp(p.b, 5), 'At ' + deg(norm(p.tp + 90))], ['Plane of the greatest shear in the plane, θs', deg(p.ts), 'And ' + deg(norm(p.ts + 90))], ['Normal stress on the plane, σn', mp(r.t.x, 5), 'At ' + deg(S.th)], ['Normal stress along the plane, σt', mp(r.t.y, 5), 'At ' + deg(norm(S.th + 90))], ['Shear stress on the plane, τn', mp(r.t.xy, 5), 'At ' + deg(S.th)]].concat(S.kind === 'pe' ? [['Normal stress along z, σz', mp(r.s[2], 5), 'From the strain held at 0']] : []))
+                .concat([['Largest principal stress, σ1', mp(v.s1, 5), ''], ['Middle principal stress, σ2', mp(v.s2, 5), ''], ['Smallest principal stress, σ3', mp(v.s3, 5), ''], ['Greatest shear stress, τmax', mp(v.tmax, 5), ''], ['Von Mises stress, σv', mp(v.mises, 5), ''], ['Tresca stress, σT', mp(v.tresca, 5), ''], ['Hydrostatic stress, σh', mp(v.hyd, 5), ''], ['Octahedral shear stress', mp(v.mises * Math.SQRT2 / 3, 5), 'On the planes with equal angles to the principal directions']], r.nM === null ? [] : [['Safety factor, von Mises', sf(r.nM), 'Yield strength ' + mp(S.Sy)], ['Safety factor, Tresca', sf(r.nT), '']]));
+            H.bar('Von Mises ' + mp(v.mises), 'σ1 ' + mp(v.s1) + ' · σ3 ' + mp(v.s3) + ' · τmax ' + mp(v.tmax));
+        },
+        figs: function (S, r, H, w) {
+            var v = r.v, p = r.p, big = Math.max.apply(null, r.s.map(Math.abs)), W = Math.min(w, 460), full = $('figC').clientWidth || w, E = function (t, name) { var q = M.turn(S.sx, S.sy, S.txy, t); return M.element({ t: t, x: q.x, y: q.y, xy: q.xy, big: Math.max(big, Math.abs(p.a), Math.abs(p.b)), name: name, lab: bare, W: Math.min(full, 250) }); };
+            if (r.d3) {
+                $('figA').innerHTML = M.circles({ W: W, pick: 1, fill: true, sn: 'σ', tn: 'τ', circles: [[v.s3, v.s1, '', 'σ1 and σ3'], [v.s2, v.s1, '', 'σ1 and σ2'], [v.s3, v.s2, '', 'σ2 and σ3']], pts: [{ s: v.s1, t: 0, name: 'σ1 ' + bare(v.s1), a: -0.6 }, { s: v.s2, t: 0, name: 'σ2 ' + bare(v.s2), a: -1.2 }, { s: v.s3, t: 0, name: 'σ3 ' + bare(v.s3), a: -2.5 }, { s: (v.s1 + v.s3) / 2, t: -v.tmax, name: 'τmax ' + bare(v.tmax), a: -1.57 }, { s: r.on.s, t: r.on.tau, name: 'Plane', cls: 'mc-pt', a: 1.2, r: 5 }] });
+                $('figB').innerHTML = M.cube({ s: r.s, big: big, lab: bare, W: Math.min(w, 330) }); $('figC').innerHTML = M.triad({ e: v.e, lab: bare, W: Math.min(full, 330) });
+            } else {
+                var c = [[p.b, p.a, '', 'Circle of the plane']], out = v.s1 > p.a + 1e-9 * big || v.s3 < p.b - 1e-9 * big, z = r.s[2]; if (out) { c.unshift([v.s3, v.s1, 'mc-hole', 'Circle out of the plane']); }
+                $('figA').innerHTML = M.circles({ W: W, pick: 1, sn: 'σ', tn: 'τ', circles: c, rays: [[S.sx, S.txy, S.sy, -S.txy, 'mc-ray0'], [r.t.x, r.t.xy, r.t.y, -r.t.xy, 'mc-ray']], pts: [{ s: S.sx, t: S.txy, name: 'x', cls: 'mc-ptg', m: p.c, tip: 'Face x' }, { s: S.sy, t: -S.txy, name: 'y', cls: 'mc-ptg', m: p.c, tip: 'Face y' }, { s: r.t.x, t: r.t.xy, name: 'θ ' + deg(S.th, 1), cls: 'mc-pt', m: p.c, r: 5 }, { s: p.a, t: 0, name: (out && z >= p.a ? 'σa ' : 'σ1 ') + bare(p.a), a: -0.5 }, { s: p.b, t: 0, name: (Math.abs(p.b - v.s2) < 1e-9 * big ? 'σ2 ' : 'σ3 ') + bare(p.b), a: -2.64 }].concat(out ? [{ s: z, t: 0, name: 'σz ' + bare(z), a: z >= p.a ? -0.5 : -2.64 }] : [], p.R > 0 ? [{ s: p.c, t: -p.R, name: 'τ ' + bare(p.R), a: -1.57 }] : []) });
+                $('figB').innerHTML = E(0, 'x, y'); $('figC').innerHTML = '<div class="sd-pair">' + E(S.th, 'θ ' + deg(S.th, 1)) + E(p.tp, 'θp ' + deg(p.tp, 1)) + E(p.ts, 'θs ' + deg(p.ts, 1)) + '</div>';
+            }
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>
