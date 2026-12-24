@@ -11,27 +11,38 @@
        q        notch sensitivity by tensile strength Rm, for the five material groups
        sizeB    size factor in bending by diameter (mm), for the five groups; sizeT the same in torsion
        surf     surface factor by Rm, for the eight finishes
-       psi      mean stress sensitivity by Rm, in bending (and tension) and in torsion (and shear)
        notchC, notchB, notchT   fatigue notch factor by Rm in tension, bending and torsion, for the stress raiser kinds
                 1 to 9 (1 being your own, always 1), then the most that a groove may have
        hole     the share of area, second moment, section modulus and polar moment left by a cross hole, by d/D (first row)
        alfa0    the ratio α0 by the way torsion varies (row) and the way bending varies (column)
        prelim   the allowed shear stress (MPa) for a first estimate of the diameter, by material class and load */
-    var T = {"q":[[100.0,0.4,0.4,0.4,0.2,0.3],[200.0,0.4,0.4,0.4,0.23,0.35],[300.0,0.4,0.4,0.4,0.26,0.4],[400.0,0.4,0.4,0.4,0.3,0.45],[500.0,0.45,0.45,0.45,0.3,0.5],[600.0,0.45,0.45,0.45,0.3,0.5],[700.0,0.45,0.45,0.45,0.3,0.5],[800.0,0.5,0.5,0.5,0.3,0.5],[900.0,0.6,0.6,0.6,0.3,0.5],[1000.0,0.7,0.7,0.7,0.3,0.5],[1100.0,0.8,0.8,0.8,0.3,0.5],[1200.0,0.9,0.9,0.9,0.3,0.5],[1300.0,0.95,0.95,0.95,0.3,0.5],[1400.0,0.95,0.95,0.95,0.3,0.5],[1500.0,0.95,0.95,0.95,0.3,0.5]],"sizeB":[[0.0,1.0,1.0,1.0,1.0,1.0],[10.0,1.0,1.0,1.0,1.0,1.0],[20.0,0.95,0.86,0.86,0.86,1.0],[30.0,0.91,0.8,0.8,0.8,1.0],[40.0,0.88,0.75,0.75,0.75,1.0],[50.0,0.84,0.71,0.71,0.71,1.0],[60.0,0.8,0.69,0.69,0.69,1.0],[70.0,0.78,0.68,0.68,0.68,1.0],[80.0,0.76,0.67,0.67,0.67,1.0],[100.0,0.73,0.64,0.64,0.64,1.0],[120.0,0.7,0.62,0.62,0.62,1.0],[150.0,0.68,0.61,0.61,0.61,1.0],[1000.0,0.6,0.54,0.54,0.54,1.0]],"sizeT":[[0.0,1.0,1.0,1.0,1.0,1.0],[10.0,1.0,1.0,1.0,1.0,1.0],[20.0,0.91,0.91,0.91,0.91,1.0],[30.0,0.86,0.86,0.86,0.86,1.0],[40.0,0.81,0.81,0.81,0.81,1.0],[50.0,0.78,0.78,0.78,0.78,1.0],[60.0,0.76,0.76,0.76,0.76,1.0],[70.0,0.74,0.74,0.74,0.74,1.0],[80.0,0.73,0.73,0.73,0.73,1.0],[100.0,0.72,0.72,0.72,0.72,1.0],[120.0,0.7,0.7,0.7,0.7,1.0],[150.0,0.68,0.68,0.68,0.68,1.0],[1000.0,0.6,0.6,0.6,0.6,1.0]],"surf":[[0.0,1.0,1.0,0.98,0.96,0.95,0.92,0.9,0.85],[100.0,1.0,0.99,0.97,0.97,0.94,0.9,0.87,0.8],[200.0,1.0,0.98,0.96,0.93,0.9,0.8,0.78,0.7],[400.0,1.0,0.96,0.92,0.88,0.83,0.75,0.68,0.58],[600.0,1.0,0.94,0.89,0.85,0.78,0.69,0.6,0.47],[800.0,1.0,0.92,0.87,0.82,0.76,0.66,0.55,0.37],[1000.0,1.0,0.92,0.86,0.79,0.73,0.63,0.48,0.28],[1200.0,1.0,0.91,0.85,0.78,0.72,0.59,0.4,0.22],[1400.0,1.0,0.91,0.85,0.78,0.71,0.57,0.35,0.2]],"psi":[[0.0,0.01,0.01],[400.0,0.01,0.01],[500.0,0.02,0.01],[600.0,0.04,0.02],[700.0,0.06,0.03],[800.0,0.09,0.04],[900.0,0.12,0.06],[1000.0,0.15,0.08],[1100.0,0.18,0.09],[1200.0,0.22,0.12],[1300.0,0.26,0.15],[1400.0,0.31,0.18]],"notchC":[[0.0,1.0,1.0,1.0,1.6,1.6,1.4,1.3,1.05,1.1,2.0],[200.0,1.0,1.2,1.1,1.8,1.8,1.6,1.45,1.1,1.2,2.1],[300.0,1.0,1.35,1.2,1.95,1.95,1.8,1.6,1.15,1.3,2.2],[400.0,1.0,1.51,1.3,2.1,1.41,2.1,1.75,1.2,1.45,2.3],[500.0,1.0,1.64,1.38,2.25,1.43,2.4,2.0,1.3,1.78,2.4],[600.0,1.0,1.76,1.46,2.36,1.46,2.6,2.2,1.4,1.96,2.5],[700.0,1.0,1.89,1.54,2.45,1.49,2.9,2.4,1.5,2.2,2.6],[800.0,1.0,2.01,1.62,2.55,1.52,3.1,2.6,1.6,2.32,2.75],[900.0,1.0,2.14,1.64,2.67,1.55,3.5,2.8,1.8,2.47,2.83],[1000.0,1.0,2.26,1.77,2.7,1.58,3.8,3.1,1.9,2.61,3.0],[1100.0,1.0,2.38,1.86,2.75,1.59,4.1,3.4,2.1,2.75,3.1],[1200.0,1.0,2.5,1.92,2.8,1.6,4.4,3.7,2.3,2.9,3.2]],"notchB":[[0.0,1.0,1.0,1.0,1.6,1.6,1.4,1.3,1.05,1.1,2.0],[200.0,1.0,1.2,1.1,1.8,1.8,1.6,1.45,1.1,1.2,2.1],[300.0,1.0,1.35,1.2,1.95,1.95,1.8,1.6,1.15,1.3,2.2],[400.0,1.0,1.51,1.3,2.1,1.41,2.1,1.75,1.2,1.45,2.3],[500.0,1.0,1.64,1.38,2.25,1.43,2.4,2.0,1.3,1.78,2.4],[600.0,1.0,1.76,1.46,2.36,1.46,2.6,2.2,1.4,1.96,2.5],[700.0,1.0,1.89,1.54,2.45,1.49,2.9,2.4,1.5,2.2,2.6],[800.0,1.0,2.01,1.62,2.55,1.52,3.1,2.6,1.6,2.32,2.75],[900.0,1.0,2.14,1.64,2.67,1.55,3.5,2.8,1.8,2.47,2.83],[1000.0,1.0,2.26,1.77,2.7,1.58,3.8,3.1,1.9,2.61,3.0],[1100.0,1.0,2.38,1.86,2.75,1.59,4.1,3.4,2.1,2.75,3.1],[1200.0,1.0,2.5,1.92,2.8,1.6,4.4,3.7,2.3,2.9,3.2]],"notchT":[[0.0,1.0,1.0,1.0,1.1,1.1,1.0,1.0,1.0,1.0,1.5],[200.0,1.0,1.05,1.05,1.15,1.15,1.04,1.0,1.0,1.0,1.6],[300.0,1.0,1.1,1.1,1.25,1.25,1.17,1.04,1.0,1.0,1.7],[400.0,1.0,1.2,1.2,1.35,1.35,1.365,1.1375,1.0,1.0,1.8],[500.0,1.0,1.37,1.37,1.45,1.45,1.56,1.3,1.0,1.0,1.86],[600.0,1.0,1.54,1.54,1.55,1.55,1.69,1.43,1.0,1.0,1.94],[700.0,1.0,1.71,1.71,1.6,1.6,1.885,1.56,1.0,1.0,2.02],[800.0,1.0,1.88,1.88,1.65,1.65,2.015,1.69,1.04,1.0,2.1],[900.0,1.0,2.05,2.05,1.7,1.7,2.275,1.82,1.17,1.0,2.15],[1000.0,1.0,2.22,2.22,1.72,1.72,2.47,2.015,1.235,1.0,2.23],[1100.0,1.0,2.32,2.32,1.73,1.73,2.665,2.21,1.365,1.0,2.3],[1200.0,1.0,2.39,2.39,1.75,1.75,2.86,2.405,1.495,1.0,2.4]],"hole":[[0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0],[1.0,0.87,0.74,0.62,0.5,0.39,0.28,0.19,0.1,0.04,0.0],[1.0,0.83,0.66,0.51,0.37,0.25,0.15,0.08,0.03,0.006,0.0],[1.0,0.83,0.68,0.53,0.41,0.29,0.19,0.11,0.05,0.01,0.0],[1.0,0.91,0.82,0.73,0.63,0.52,0.42,0.29,0.17,0.07,0.0]],"alfa0":[[1.0,0.8,0.7],[1.15,1.0,0.85],[1.3,1.15,1.0]],"prelim":[[40.0,20.0,10.0],[56.0,28.0,14.0],[80.0,40.0,20.0]]};
+    var T = {"q":[[100.0,0.4,0.4,0.4,0.2,0.3],[200.0,0.4,0.4,0.4,0.23,0.35],[300.0,0.4,0.4,0.4,0.26,0.4],[400.0,0.4,0.4,0.4,0.3,0.45],[500.0,0.45,0.45,0.45,0.3,0.5],[600.0,0.45,0.45,0.45,0.3,0.5],[700.0,0.45,0.45,0.45,0.3,0.5],[800.0,0.5,0.5,0.5,0.3,0.5],[900.0,0.6,0.6,0.6,0.3,0.5],[1000.0,0.7,0.7,0.7,0.3,0.5],[1100.0,0.8,0.8,0.8,0.3,0.5],[1200.0,0.9,0.9,0.9,0.3,0.5],[1300.0,0.95,0.95,0.95,0.3,0.5],[1400.0,0.95,0.95,0.95,0.3,0.5],[1500.0,0.95,0.95,0.95,0.3,0.5]],"sizeB":[[0.0,1.0,1.0,1.0,1.0,1.0],[10.0,1.0,1.0,1.0,1.0,1.0],[20.0,0.95,0.86,0.86,0.86,1.0],[30.0,0.91,0.8,0.8,0.8,1.0],[40.0,0.88,0.75,0.75,0.75,1.0],[50.0,0.84,0.71,0.71,0.71,1.0],[60.0,0.8,0.69,0.69,0.69,1.0],[70.0,0.78,0.68,0.68,0.68,1.0],[80.0,0.76,0.67,0.67,0.67,1.0],[100.0,0.73,0.64,0.64,0.64,1.0],[120.0,0.7,0.62,0.62,0.62,1.0],[150.0,0.68,0.61,0.61,0.61,1.0],[1000.0,0.6,0.54,0.54,0.54,1.0]],"sizeT":[[0.0,1.0,1.0,1.0,1.0,1.0],[10.0,1.0,1.0,1.0,1.0,1.0],[20.0,0.91,0.91,0.91,0.91,1.0],[30.0,0.86,0.86,0.86,0.86,1.0],[40.0,0.81,0.81,0.81,0.81,1.0],[50.0,0.78,0.78,0.78,0.78,1.0],[60.0,0.76,0.76,0.76,0.76,1.0],[70.0,0.74,0.74,0.74,0.74,1.0],[80.0,0.73,0.73,0.73,0.73,1.0],[100.0,0.72,0.72,0.72,0.72,1.0],[120.0,0.7,0.7,0.7,0.7,1.0],[150.0,0.68,0.68,0.68,0.68,1.0],[1000.0,0.6,0.6,0.6,0.6,1.0]],"surf":[[0.0,1.0,1.0,0.98,0.96,0.95,0.92,0.9,0.85],[100.0,1.0,0.99,0.97,0.97,0.94,0.9,0.87,0.8],[200.0,1.0,0.98,0.96,0.93,0.9,0.8,0.78,0.7],[400.0,1.0,0.96,0.92,0.88,0.83,0.75,0.68,0.58],[600.0,1.0,0.94,0.89,0.85,0.78,0.69,0.6,0.47],[800.0,1.0,0.92,0.87,0.82,0.76,0.66,0.55,0.37],[1000.0,1.0,0.92,0.86,0.79,0.73,0.63,0.48,0.28],[1200.0,1.0,0.91,0.85,0.78,0.72,0.59,0.4,0.22],[1400.0,1.0,0.91,0.85,0.78,0.71,0.57,0.35,0.2]],"notchC":[[0.0,1.0,1.0,1.0,1.6,1.6,1.4,1.3,1.05,1.1,2.0],[200.0,1.0,1.2,1.1,1.8,1.8,1.6,1.45,1.1,1.2,2.1],[300.0,1.0,1.35,1.2,1.95,1.95,1.8,1.6,1.15,1.3,2.2],[400.0,1.0,1.51,1.3,2.1,1.41,2.1,1.75,1.2,1.45,2.3],[500.0,1.0,1.64,1.38,2.25,1.43,2.4,2.0,1.3,1.78,2.4],[600.0,1.0,1.76,1.46,2.36,1.46,2.6,2.2,1.4,1.96,2.5],[700.0,1.0,1.89,1.54,2.45,1.49,2.9,2.4,1.5,2.2,2.6],[800.0,1.0,2.01,1.62,2.55,1.52,3.1,2.6,1.6,2.32,2.75],[900.0,1.0,2.14,1.64,2.67,1.55,3.5,2.8,1.8,2.47,2.83],[1000.0,1.0,2.26,1.77,2.7,1.58,3.8,3.1,1.9,2.61,3.0],[1100.0,1.0,2.38,1.86,2.75,1.59,4.1,3.4,2.1,2.75,3.1],[1200.0,1.0,2.5,1.92,2.8,1.6,4.4,3.7,2.3,2.9,3.2]],"notchB":[[0.0,1.0,1.0,1.0,1.6,1.6,1.4,1.3,1.05,1.1,2.0],[200.0,1.0,1.2,1.1,1.8,1.8,1.6,1.45,1.1,1.2,2.1],[300.0,1.0,1.35,1.2,1.95,1.95,1.8,1.6,1.15,1.3,2.2],[400.0,1.0,1.51,1.3,2.1,1.41,2.1,1.75,1.2,1.45,2.3],[500.0,1.0,1.64,1.38,2.25,1.43,2.4,2.0,1.3,1.78,2.4],[600.0,1.0,1.76,1.46,2.36,1.46,2.6,2.2,1.4,1.96,2.5],[700.0,1.0,1.89,1.54,2.45,1.49,2.9,2.4,1.5,2.2,2.6],[800.0,1.0,2.01,1.62,2.55,1.52,3.1,2.6,1.6,2.32,2.75],[900.0,1.0,2.14,1.64,2.67,1.55,3.5,2.8,1.8,2.47,2.83],[1000.0,1.0,2.26,1.77,2.7,1.58,3.8,3.1,1.9,2.61,3.0],[1100.0,1.0,2.38,1.86,2.75,1.59,4.1,3.4,2.1,2.75,3.1],[1200.0,1.0,2.5,1.92,2.8,1.6,4.4,3.7,2.3,2.9,3.2]],"notchT":[[0.0,1.0,1.0,1.0,1.1,1.1,1.0,1.0,1.0,1.0,1.5],[200.0,1.0,1.05,1.05,1.15,1.15,1.04,1.0,1.0,1.0,1.6],[300.0,1.0,1.1,1.1,1.25,1.25,1.17,1.04,1.0,1.0,1.7],[400.0,1.0,1.2,1.2,1.35,1.35,1.365,1.1375,1.0,1.0,1.8],[500.0,1.0,1.37,1.37,1.45,1.45,1.56,1.3,1.0,1.0,1.86],[600.0,1.0,1.54,1.54,1.55,1.55,1.69,1.43,1.0,1.0,1.94],[700.0,1.0,1.71,1.71,1.6,1.6,1.885,1.56,1.0,1.0,2.02],[800.0,1.0,1.88,1.88,1.65,1.65,2.015,1.69,1.04,1.0,2.1],[900.0,1.0,2.05,2.05,1.7,1.7,2.275,1.82,1.17,1.0,2.15],[1000.0,1.0,2.22,2.22,1.72,1.72,2.47,2.015,1.235,1.0,2.23],[1100.0,1.0,2.32,2.32,1.73,1.73,2.665,2.21,1.365,1.0,2.3],[1200.0,1.0,2.39,2.39,1.75,1.75,2.86,2.405,1.495,1.0,2.4]],"hole":[[0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0],[1.0,0.87,0.74,0.62,0.5,0.39,0.28,0.19,0.1,0.04,0.0],[1.0,0.83,0.66,0.51,0.37,0.25,0.15,0.08,0.03,0.006,0.0],[1.0,0.83,0.66,0.49,0.37,0.26,0.17,0.1,0.045,0.01,0.0],[1.0,0.91,0.82,0.73,0.63,0.52,0.42,0.29,0.17,0.07,0.0]],"alfa0":[[1.0,0.8,0.7],[1.15,1.0,0.85],[1.3,1.15,1.0]],"prelim":[[40.0,20.0,10.0],[56.0,28.0,14.0],[80.0,40.0,20.0]]};
     var PI = Math.PI, GRAVITY = 9.81, SLICES = 5000, OUT_STEP = 5;
-    /* the stress raiser kinds by number; keyways and splines also take away some of the section */
-    var KINDS = [null, 'own', 'key', 'key', 'spline', 'spline', 'press', 'press', 'press', 'thread'];
+    /* the stress raiser kinds by number; keyways and splines also take away some of the stiffness */
+    var KINDS = [null, 'own', 'key', 'key', 'spline', 'spline', 'press', 'press', 'press', 'thread', 'spline', 'key'];
     var CUT = { key: { A: 0.97, I: 0.92, Z: 0.92, J: 0.95 }, spline: { A: 0.95, I: 0.9, Z: 0.9, J: 0.9 } };
-    /* material groups: density, E and G (MPa), the range and a typical Rm, yield ÷ Rm (re), the fatigue limits ÷ Rm in
-       tension (c reversed, hc repeated), bending (cb, hcb) and torsion (ct, hct), and the yield in bending (reb) and in
-       shear (res) ÷ the yield */
+    /* material groups: density, E and G (MPa), the range and a typical Rm, yield ÷ Rm (re, at most remax), the fully reversed
+       fatigue limits ÷ Rm in tension (c), bending (cb) and torsion (ct), and the yield in bending (reb) and in shear (res) ÷
+       the yield. steel: worked out to DIN 743, with its limits of 0.4, 0.5 and 0.3 and its static support factor of 1.2 in
+       bending and in torsion, 1 with a hard surface (hard, with the breaking strength of that surface) */
+    var S3 = Math.sqrt(3), RZ = [1, 1.6, 6.3, 12.5, 25, 100, 200, 200];      /* the average peak-to-valley height, in µm, of the eight finishes */
     var MATS = [
-        { name: 'Structural steel', rho: 7850, E: 210000, G: 80000, rmin: 350, rmax: 700, rm: 400, re: 0.58, c: 0.38, hc: 0.38 * 1.5, cb: 0.49, hcb: 1.5 * 0.49, reb: 1.3, ct: 0.35, hct: 1.15 * 0.35, res: 0.7 },
-        { name: 'Refined and alloyed steel', rho: 7850, E: 210000, G: 80000, rmin: 500, rmax: 1400, rm: 600, re: 0.65, c: 0.36, hc: 0.36 * 1.5, cb: 0.48, hcb: 1.5 * 0.48, reb: 1.2, ct: 0.3, hct: 1.4 * 0.3, res: 0.7 },
-        { name: 'Case-hardened steel', rho: 7850, E: 210000, G: 80000, rmin: 700, rmax: 1200, rm: 900, re: 0.6, c: 0.42, hc: 0.42 * 1.5, cb: 0.46, hcb: 1.5 * 0.46, reb: 1.3, ct: 0.3, hct: 1.3 * 0.3, res: 0.6 },
-        { name: 'Grey cast iron', rho: 7200, E: null, G: null, rmin: 100, rmax: 350, rm: 200, re: 0.6, c: 0.25, hc: 0.25 * 1.5, cb: 0.42, hcb: 1.6 * 0.42, reb: 1.3, ct: 0.4, hct: 1.4 * 0.4, res: 0.6 },
-        { name: 'Light alloys', rho: 2800, E: 73000, G: 27400, rmin: 100, rmax: 450, rm: 300, re: 0.7, c: 0.3, hc: 0.6, cb: 0.4, hcb: 0.74, reb: 1.3, ct: 0.25, hct: 0.5, res: 0.6 }
+        { name: 'Structural steel', steel: 1, rho: 7850, E: 210000, G: 80000, rmin: 350, rmax: 700, rm: 400, re: 0.58, remax: 360, c: 0.4, cb: 0.5, ct: 0.3, reb: 1.2, res: 1.2 / S3 },
+        { name: 'Quenched and tempered steel', steel: 2, rho: 7850, E: 210000, G: 80000, rmin: 500, rmax: 1300, rm: 700, re: 0.65, c: 0.4, cb: 0.5, ct: 0.3, reb: 1.2, res: 1.2 / S3 },
+        { name: 'Case-hardened steel', steel: 3, hard: 2300, rho: 7850, E: 210000, G: 80000, rmin: 500, rmax: 1200, rm: 1000, re: 0.6, c: 0.4, cb: 0.5, ct: 0.3, reb: 1, res: 1 / S3 },
+        { name: 'Grey cast iron', rho: 7200, E: null, G: null, rmin: 100, rmax: 350, rm: 200, re: 0.6, c: 0.25, cb: 0.42, reb: 1.3, ct: 0.4, res: 0.6 },
+        { name: 'Light alloys', rho: 2800, E: 73000, G: 27400, rmin: 100, rmax: 450, rm: 300, re: 0.7, c: 0.3, cb: 0.4, reb: 1.3, ct: 0.25, res: 0.6 },
+        { name: 'Nitrided steel', steel: 6, hard: 1700, rho: 7850, E: 210000, G: 80000, rmin: 800, rmax: 1000, rm: 1000, re: 0.75, c: 0.4, cb: 0.5, ct: 0.3, reb: 1, res: 1 / S3 }
     ];
+    /* the steels of DIN 743-3:2012 with its corrigendum of 2014: name, tensile and yield strength of the test bar (MPa), material
+       group, and 1 for a case hardening steel with chromium, nickel and molybdenum, whose core loses less strength with size */
+    var STEELS = [['S235JR', 360, 235, 1], ['S275JR', 410, 275, 1], ['E295', 470, 295, 1], ['S355J0', 470, 355, 1], ['E335', 570, 335, 1], ['E360', 670, 360, 1],
+        ['S275N', 370, 275, 1], ['S355N', 470, 355, 1], ['S420N', 520, 420, 1], ['S460N', 550, 460, 1],
+        ['C22', 500, 340, 2], ['C25', 550, 370, 2], ['C30', 600, 400, 2], ['C35', 630, 430, 2], ['C40', 650, 460, 2], ['C45', 700, 490, 2], ['C50', 750, 520, 2], ['C60', 850, 580, 2],
+        ['46Cr2', 900, 650, 2], ['41Cr4', 1000, 800, 2], ['34CrMo4', 1000, 800, 2], ['42CrMo4', 1100, 900, 2], ['50CrMo4', 1100, 900, 2], ['36CrNiMo4', 1100, 900, 2],
+        ['30CrNiMo8', 1250, 1050, 2], ['34CrNiMo6', 1200, 1000, 2],
+        ['C10E', 500, 310, 3], ['17Cr3', 800, 545, 3], ['16MnCr5', 1000, 695, 3], ['20MnCr5', 1200, 850, 3], ['18MoCrS4', 1100, 775, 3], ['18CrNiMo7-6', 1200, 850, 3, 1],
+        ['31CrMo12', 1000, 800, 6], ['31CrMoV9', 1000, 800, 6], ['15CrMoV5-9', 900, 750, 6], ['34CrAlMo5', 800, 600, 6], ['34CrAlNi7', 850, 650, 6]];
     /* the last row of a table whose first value is at most x, and its value in column col (1 being the first) */
     function lookup(table, x, col) {
         var k = -1;
@@ -47,12 +58,93 @@
     }
     function holeShare(dD, row) { return interpolate(T.hole[0], T.hole[row], dD); }
 
-    /* Typical values of a material group for a tensile strength Rm (MPa); grey cast iron's E rises with Rm */
-    function material(group, Rm) {
-        var m = MATS[group - 1], E = m.E === null ? 89000 + (Rm - 100) * 200 : m.E, G = m.G === null ? E / 2.4 : m.G, Re = m.re * Rm;
-        return { Rm: Rm, Re: Re, Reb: m.reb * Re, Res: m.res * Re, ReC: m.c * Rm, RebC: m.cb * Rm, ResC: m.ct * Rm, RehC: m.hc * Rm, RebhC: m.hcb * Rm, ReshC: m.hct * Rm,
-            E: E, G: G, rho: m.rho };
+    /* The values of a material group for a tensile strength Rm (MPa), with the yield strength Re when it is known; grey cast iron's E rises with Rm */
+    function material(group, Rm, Rk) {
+        var m = MATS[group - 1], E = m.E === null ? 89000 + (Rm - 100) * 200 : m.E, G = m.G === null ? E / 2.4 : m.G, Re = Rk > 0 ? Rk : Math.min(m.re * Rm, m.remax || Infinity);
+        return { Rm: Rm, Re: Re, Reb: m.reb * Re, Res: m.res * Re, ReC: m.c * Rm, RebC: m.cb * Rm, ResC: m.ct * Rm, E: E, G: G, rho: m.rho };
     }
+
+    /* ── DIN 743:2012 ── the factors of Part 2, the safety factors of Part 1 and the limited life of Part 4 */
+    var lg = Math.log10, LG20 = lg(20);
+    function drop(d, k, d0, dEnd, end) { return d <= d0 ? 1 : d < dEnd ? 1 - k * lg(d / d0) : end; }
+    /* K1, the loss of strength with the diameter d at heat treatment, for the tensile (B) and the yield strength (S). The equation for
+       quenched and tempered steel is taken with d ÷ 16 mm, as in the worked examples of Supplement 1 and as its end value of 0.67 asks */
+    function sizeK1(group, nimo, d) {
+        if (group === 1) { return { B: drop(d, 0.23, 100, 300, 0.89), S: drop(d, 0.26, 32, 300, 0.75) }; }
+        if (group === 6) { return { B: drop(d, 0.23, 100, 300, 0.89), S: drop(d, 0.23, 100, 300, 0.89) }; }
+        if (group === 3 && !nimo) { return { B: drop(d, 0.41, 16, 150, 0.6), S: drop(d, 0.41, 16, 150, 0.6) }; }
+        return { B: drop(d, 0.26, 16, 300, 0.67), S: nimo ? drop(d, 0.26, 16, 300, 0.67) : drop(d, 0.34, 16, 300, 0.57) };
+    }
+    function sizeLg(d) { return Math.min(1, Math.max(0, lg(d / 7.5) / LG20)); }
+    function sizeK2(d) { return 1 - 0.2 * sizeLg(d); }                    /* bending and torsion; 1 in tension */
+    function sizeK3(d, a) { return 1 - 0.2 * lg(Math.max(1, a)) * sizeLg(d); }
+    function rough(Rz, sB) { return Rz <= 1 ? 1 : Math.min(1, 1 - 0.22 * lg(Rz) * (lg(Math.min(2000, sB) / 20) - 1)); }      /* KF in tension and bending */
+    function roughT(k) { return 0.575 * k + 0.425; }                       /* KF in torsion */
+    /* KV of a hard surface, the lower values of Table 4 and 1 over 40 mm. beta: the notch factor when it comes from tests on soft bars, else 0 */
+    function hardKV(group, d, beta) {
+        if (group !== 3 && group !== 6) { return 1; }
+        var a = d <= 25 ? (group === 3 ? 1.2 : 1.15) : d <= 40 ? 1.1 : 1, b = d <= 25 ? 1.5 : d <= 40 ? 1.2 : 1;
+        return beta > b ? b : a;
+    }
+    /* The factors of a notch: a the stress concentration factor and b the fatigue notch factor in tension c, bending b and torsion t; kf
+       the roughness factor when it is not that of the plain shaft; test, from tests on soft bars; ring, when it runs right round.
+       o: d the shaft at the notch, D beside it, t the depth, r the radius, m the width of the groove, h a cross hole.
+       v: sB and sS the strengths of the shaft, group, Rz, q the reader's own notch sensitivity, size false to leave the size out */
+    function notch(kind, o, v) {
+        var d = o.d, r = o.r, t = o.t, a, G, s = v.sB / 1000, b, dK;
+        function soft(al, g) {                                         /* β = α ÷ n */
+            if (v.q > 0) { return Math.max(1, 1 + (al - 1) * v.q); }
+            return Math.max(1, al / (1 + Math.sqrt(g) * Math.pow(10, v.group === 3 || v.group === 6 ? -0.7 : -(0.33 + v.sS / 712))));
+        }
+        function known(al, g, ring) { return { a: al, b: { c: soft(al.c, g.c), b: soft(al.b, g.b), t: soft(al.t, g.t) }, ring: ring }; }
+        if (kind === 'step' || kind === 'neck') {
+            var al = function (A, B, C, z) { return t > 0 ? Math.min(6, 1 + 1 / Math.sqrt(A * r / t + 2 * B * r / d * Math.pow(1 + 2 * r / d, 2) + (C ? C * Math.pow(r / t, z) * d / o.D : 0))) : 1; };
+            var phi = d / o.D > 0.67 ? 1 / (4 * Math.sqrt(t / r) + 2) : 0, st = kind === 'step', g = (st ? 2.3 : 2) * (1 + phi) / r;
+            a = st ? { c: al(0.62, 3.5), b: al(0.62, 5.8, 0.2, 3), t: al(3.4, 19, 1, 2) } : { c: al(0.22, 1.37), b: al(0.2, 2.75), t: al(0.7, 10.3) };
+            return known(a, { c: g, b: g, t: (st ? 1.15 : 1) / r }, true);
+        }
+        if (kind === 'hole') {
+            var x = o.h / d, rh = o.h / 2;
+            a = { c: 3 - x, b: 3 + 1.4 * x - 2.8 * Math.sqrt(x), t: 2.023 - 1.125 * Math.sqrt(x) };
+            return known(a, { c: 2.3 / rh, b: 2.3 / rh + 2 / d, t: 1.15 / rh + 2 / d }, false);
+        }
+        function tested(bK, dBK, kf, ring, cap) {                      /* from tests on bars of dBK, turned to the diameter d with K3 */
+            var out = {};
+            ['c', 'b', 't'].forEach(function (k) { var y = Math.max(1, bK[k]); out[k] = v.size === false ? y : y * sizeK3(dBK, y) / sizeK3(d, y); if (cap) { out[k] = Math.min(cap[k], out[k]); } });
+            return { a: out, b: out, kf: kf, test: true, ring: ring };
+        }
+        var cut20 = Math.min(1, rough(v.Rz, v.sB) / rough(20, v.sB)), cut20T = Math.min(1, roughT(rough(v.Rz, v.sB)) / roughT(rough(20, v.sB)));
+        if (kind === 'ring') {                                         /* a groove with square corners for a retaining ring */
+            var rho = Math.pow(10, -(0.514 + 0.00152 * v.sS)), rs = r + 2.9 * rho, rt = r + rho, wide = o.m / t >= 1.4 ? 1 : 1.08 * Math.pow(o.m / t, -0.2);
+            return tested({ c: 0.9 * (1.27 + 1.17 * Math.sqrt(t / rs)) * wide, b: 0.9 * (1.14 + 1.08 * Math.sqrt(t / rs)) * wide, t: (1.48 + 0.45 * Math.sqrt(t / rt)) * wide }, 30, { s: cut20, t: cut20T }, true, { c: 4, b: 4, t: 2.5 });
+        }
+        if (kind === 'thread') {                                       /* as one V-notch of 60° */
+            b = 0.923 * s + 0.985; return tested({ c: 1.09 * s + 1.074, b: b, t: 0.8 * b }, 15, { s: cut20, t: cut20T }, true);
+        }
+        if (kind === 'key' || kind === 'keys') { b = 3 * Math.pow(s, 0.38); dK = kind === 'keys' ? 1.15 : 1; return tested({ c: b * dK, b: b * dK, t: Math.max(0.56 * b + 0.1, interpolate(KEYT[0], KEYT[1], Math.min(1.2, Math.max(0.4, s)))) * dK }, 40, { s: 1, t: 1 }, false); }
+        if (kind === 'press') { b = 2.7 * Math.pow(s, 0.43); return tested({ c: b, b: b, t: 0.65 * b }, 40, { s: 1, t: 1 }, false); }
+        if (kind === 'spline' || kind === 'serration' || kind === 'involute') {
+            var e = v.group === 3 ? 0 : Math.exp(0.42 * s * s) - 1, kb = kind === 'spline' ? 0.45 : kind === 'serration' ? 0.65 : 0.49;
+            var out = tested({ c: 1 + kb * e, b: 1 + kb * e, t: 1 + (kind === 'involute' ? 0.75 : 1) * e }, 29, { s: 1, t: 1 }, false);
+            if (v.group === 3) { out.kv = 1; }
+            return out;
+        }
+        return { a: { c: o.c, b: o.b, t: o.t3 }, b: { c: o.c, b: o.b, t: o.t3 }, ring: false };     /* the reader's own factors */
+    }
+    var KEYT = [[0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2], [1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.8, 1.9, 2]];      /* a keyway in torsion, Table 1: up to 5% above the equation given with it, so the larger counts */
+    /* The share used of the endurable amplitude, σa ÷ σADK. a the amplitude, m the equivalent mean stress, W the fully reversed limit and
+       F the yield point of the part, sB its tensile strength, rise false when the mean stays as the load rises (load case 1), life the
+       factor of a limited life */
+    function used(a, m, W, F, sB, rise, life) {
+        if (!(a > 1e-9)) { return 0; }
+        var psi = W / (2 * sB - W), A = rise ? W / (1 + psi * m / a) : W - psi * m, Y = rise ? F / (1 + m / a) : F - m;
+        A = Math.min(A * life, Y);
+        return A > 0 ? a / A : 1e6;
+    }
+    function yieldGain(a) { return a <= 1.5 ? 1 : a <= 2 ? 1.05 : a <= 3 ? 1.1 : 1.15; }      /* γF */
+    /* the breaking of a hard surface, Part 1, 5.1.2 */
+    function crack(sn, sb, tt, a, R) { var x = (a.c * sn + a.b * sb) / R, y = 2 * a.t * tt / R; return 1 / Math.max(1e-6, 0.5 * (x + Math.sqrt(x * x + y * y))); }
+
     /* A first estimate of the diameter (mm): P kW, n rpm, load 1-3 (steady torque; with bending; changing), class 1-3 */
     function prelim(P, n, load, cls) { var tau = T.prelim[cls - 1][load - 1]; return 365 * Math.cbrt(P / n / tau); }
 
@@ -76,13 +168,14 @@
     function boreAt(secs, x) { var s = sectionAt(secs, x); return s.da + (s.db - s.da) * (x - s.S) / s.L; }
 
     /* ── Stress raisers: where each runs (s to e), its fatigue notch factors in tension c, bending b and torsion t, and
-       what it takes from the section ── */
-    function raisers(st, secs, Rm, q) {
-        var out = [], rmin = 0.05;
+       what it takes from the section. With v, the strengths for DIN 743, each also has its notch, n, to that standard ── */
+    function raisers(st, secs, Rm, q, v) {
+        var out = [], rmin = 0.05, SPL = { 4: ['spline', 0.85], 10: ['serration', 0.9], 5: ['involute', 0.9], 9: ['thread', 0.85] };      /* the root of a spline or thread as a share of its outside, when it is not given */
         function beta(alpha) { return isFinite(alpha) ? Math.max(1, 1 + (alpha - 1) * q) : 1; }
         (st.holes || []).forEach(function (h) {                         /* a cross hole of diameter d at X */
             if (!(h.X > 0 && h.d > 0)) { return; }
             var r = h.d / outsideAt(secs, h.X);
+            if (v) { out.push({ s: h.X - h.d / 2, e: h.X + h.d / 2, kind: 'hole', d: h.d, n: notch('hole', { d: outsideAt(secs, h.X), h: h.d }, v) }); return; }
             out.push({ s: h.X - h.d / 2, e: h.X + h.d / 2, kind: 'hole', d: h.d,
                 c: beta(3 - r), b: beta(1.4 * r + 3 - 2.8 * Math.sqrt(r)), t: beta(2.023 - 1.125 * Math.sqrt(r)) });
         });
@@ -92,20 +185,30 @@
             var D = outsideAt(secs, n.X), d = n.d, t = (D - d) / 2, r = Math.max(rmin, n.r || 0);
             function alpha(A, B) { return t > 0 ? 1 + 1 / Math.sqrt(A * r / t + 2 * B * r / d * Math.pow(1 + 2 * r / d, 2)) : NaN; }
             var w = t * (2 * r - t) < 0 ? 2 * r : Math.sqrt(t * (2 * r - t));      /* the width of the groove at the surface */
+            if (n.m > 0) { w = n.m; }                                  /* a groove with square corners, m wide */
+            if (v) { if (t > 0) { out.push({ s: n.X, e: n.X + w, kind: 'neck', d: d, n: notch(n.m > 0 ? 'ring' : 'neck', { D: D, d: d, t: t, r: r, m: n.m }, v) }); } return; }
             out.push({ s: n.X, e: n.X + w, kind: 'neck', d: d,
                 c: Math.min(cap[0], beta(alpha(0.22, 1.37))), b: Math.min(cap[1], beta(alpha(0.2, 2.75))), t: Math.min(cap[2], beta(alpha(0.7, 10.3))) });
         });
         (st.notches || []).forEach(function (n) {                       /* keyways, splines, press fits, threads: from X over b */
             var k = n.type || 1;
             if (!(n.X > 0 && n.b > 0)) { return; }
-            var own = k === 1;
+            var own = k === 1, two = k === 11 ? 1.15 : 1;
+            if (v) {
+                var Do = outsideAt(secs, n.X + n.b / 2), root = SPL[k] ? (n.d > 0 && n.d <= Do ? n.d : Do * SPL[k][1]) : 0;
+                out.push({ s: n.X, e: n.X + n.b, kind: KINDS[k], root: root, two: k === 11,
+                    n: notch(own ? 'own' : SPL[k] ? SPL[k][0] : k === 11 ? 'keys' : KINDS[k] === 'key' ? 'key' : 'press', own ? { c: n.bc || 1, b: n.bb || 1, t3: n.bt || 1 } : { d: root || Do }, v) });
+                return;
+            }
+            k = k === 10 ? 4 : k === 11 ? 2 : k;
             out.push({ s: n.X, e: n.X + n.b, kind: KINDS[k],
-                c: own ? n.bc || 1 : lookup(T.notchC, Rm, k + 1), b: own ? n.bb || 1 : lookup(T.notchB, Rm, k + 1), t: own ? n.bt || 1 : lookup(T.notchT, Rm, k + 1) });
+                c: own ? n.bc || 1 : two * lookup(T.notchC, Rm, k + 1), b: own ? n.bb || 1 : two * lookup(T.notchB, Rm, k + 1), t: own ? n.bt || 1 : two * lookup(T.notchT, Rm, k + 1) });
         });
         for (var i = 0; i + 1 < secs.length; i++) {                     /* the fillet at each step */
             var a = secs[i], nx = secs[i + 1], up = a.Db < nx.Da, D = up ? nx.Da : a.Db, d = up ? a.Db : nx.Da, r = Math.max(rmin, a.R), t = Math.abs(D - d) / 2;
             var alpha = function (A, B, C, z) { return t > 0 ? 1 + 1 / Math.sqrt(A * r / t + 2 * B * r / d * Math.pow(1 + 2 * r / d, 2) + C * Math.pow(r / t, z) * d / D) : NaN; };
             var xs = up ? nx.S - a.R : nx.S;
+            if (v) { if (t > 0) { out.push({ s: xs, e: xs + a.R, kind: 'step', n: notch('step', { D: D, d: d, t: t, r: r }, v) }); } continue; }
             out.push({ s: xs, e: xs + a.R, kind: 'step', c: beta(alpha(0.62, 3.5, 0, 1)), b: beta(alpha(0.62, 5.8, 0.2, 3)), t: beta(alpha(3.4, 19, 1, 2)) });
         }
         return out;
@@ -132,8 +235,19 @@
         var dx = L / N, outStep = Math.max(OUT_STEP, Math.round(N / 1000));
         var mat = st.mat, E = mat.E, Gm = mat.G, rho = mat.rho, Rm = mat.Rm, group = st.group;
         var q = st.q > 0 ? st.q : lookup(T.q, Rm, group + 1);
-        var surf = lookup(T.surf, Rm, st.surface + 1), psiB = lookup(T.psi, Rm, 2), psiT = lookup(T.psi, Rm, 3);
-        var fl = st.flags || {}, surface = fl.surf ? surf : 1;
+        var surf = lookup(T.surf, Rm, st.surface + 1), fl = st.flags || {}, surface = fl.surf ? surf : 1;
+        /* a steel shaft goes by DIN 743: its strengths at its size, K1 from the largest diameter or that at heat treatment. A corroded
+           surface is outside the standard and takes the lower of mill scale and the table */
+        var din = !!MATS[group - 1].steel, hard = MATS[group - 1].hard || 0, big = 0, K1 = { B: 1, S: 1 }, rise = st.lcase !== 1, V = null, kf = 1, kfT = 1;
+        secs.forEach(function (o) { big = Math.max(big, o.Da, o.Db); });
+        var deff = Math.max(big, st.deff || 0), NL = st.cycles > 0 ? Math.min(1e6, Math.max(1e3, st.cycles)) : 1e6;
+        if (din) {
+            if (fl.size && st.basis !== 2) { K1 = sizeK1(group, st.nimo, deff); }
+            var Rz = st.Rz > 0 ? st.Rz : RZ[st.surface - 1];
+            if (fl.surf) { kf = rough(Rz, K1.B * Rm); if (st.surface === 8 && !(st.Rz > 0)) { kf = Math.min(kf, surf); } kfT = roughT(kf); }
+            V = { sB: K1.B * Rm, sS: K1.S * mat.Re, group: group, Rz: Rz, q: st.q > 0 ? st.q : 0, size: !!fl.size };
+        }
+        var sB = K1.B * Rm, lifeS = din ? Math.pow(1e6 / NL, 1 / 5) : 1, lifeT = din ? Math.pow(1e6 / NL, 1 / 8) : 1;
 
         /* slices: section properties and the fatigue factors (notch factor ÷ surface and size factors) */
         var x = new Float64Array(N + 1), A = new Float64Array(N + 1), I = new Float64Array(N + 1), Z = new Float64Array(N + 1), Ip = new Float64Array(N + 1), Zp = new Float64Array(N + 1);
@@ -145,7 +259,14 @@
             var sizeB = fl.size ? lookup(T.sizeB, size * 0.999999, group + 1) : 1, sizeT = fl.size ? lookup(T.sizeT, size * 0.999999, group + 1) : 1;
             kc[i] = 1 / surface; kb[i] = 1 / surface / sizeB; kt[i] = 1 / surface / sizeT; ks[i] = 1 / surface;
         }
-        var R = fl.conc ? raisers(st, secs, Rm, q) : [];
+        var R = fl.conc ? raisers(st, secs, Rm, q, V) : [];
+        /* to DIN 743 at each slice: the notch factors β and α, the roughness factors, KV of a hard surface, the gain in yield γF, and the
+           diameter dn for the nominal stress and the size factors */
+        var nb = null, dn = null;
+        if (din) {
+            nb = {}; ['c', 'b', 't', 'ac', 'ab', 'at', 'fs', 'ft', 'vc', 'vb', 'vt', 'gc', 'gb'].forEach(function (k) { nb[k] = new Float64Array(N + 1).fill(1); });
+            dn = new Float64Array(N + 1);
+        }
         function span(r) {                                             /* the slices a raiser covers */
             var a = Math.max(0, Math.floor(r.s / dx)), b = Math.ceil(r.e / dx - 1e-9);
             return r.e > 0 && r.e <= L ? [a, Math.min(N, b)] : null;
@@ -158,8 +279,35 @@
             var D4 = Math.pow(Do[i], 4) - Math.pow(Di[i], 4);
             A[i] = PI / 4 * (Do[i] * Do[i] - Di[i] * Di[i]); I[i] = PI / 64 * D4; Z[i] = PI / 32 * D4 / Do[i]; Ip[i] = PI / 32 * D4; Zp[i] = PI / 16 * D4 / Do[i];
         }
+        if (din) {
+            for (i = 0; i <= N; i++) { dn[i] = Do[i]; nb.fs[i] = kf; nb.ft[i] = kfT; nb.vb[i] = nb.vt[i] = hardKV(group, Do[i], 0); }
+        }
+        var met = din ? new Uint8Array(N + 1) : null;
         R.forEach(function (r) {
-            var sp = span(r); if (!sp) { return; }
+            var sp = span(r); if (!sp || !din) { return; }
+            var n = r.n, fs = n.kf ? (fl.surf ? n.kf.s : 1) : kf, ft = n.kf ? (fl.surf ? n.kf.t : 1) : kfT, cut = CUT[r.kind], j, x1;
+            for (j = sp[0]; j <= sp[1]; j++) {
+                var d = r.root > 0 ? Math.min(Do[j], r.root) : Do[j], kv = {};
+                ['c', 'b', 't'].forEach(function (k) {
+                    nb[k][j] *= Math.max(1, n.b[k]); nb['a' + k][j] *= Math.max(1, n.a[k]);
+                    kv[k] = n.kv || hardKV(group, d, n.test ? n.b[k] : 0); nb['v' + k][j] = met[j] ? Math.min(nb['v' + k][j], kv[k]) : kv[k];
+                });
+                nb.fs[j] = met[j] ? Math.min(nb.fs[j], fs) : fs; nb.ft[j] = met[j] ? Math.min(nb.ft[j], ft) : ft; met[j] = 1;
+                if (n.ring && !hard) { nb.gc[j] = Math.max(nb.gc[j], yieldGain(n.a.c)); nb.gb[j] = Math.max(nb.gb[j], yieldGain(n.a.b)); }
+                if (r.root > 0) {                                      /* splines and threads: the stress on the root circle */
+                    dn[j] = Math.min(dn[j], d); x1 = Math.pow(d, 4) - Math.pow(Di[j], 4);
+                    if (x1 > 0) { A[j] = Math.min(A[j], PI / 4 * (d * d - Di[j] * Di[j])); Z[j] = Math.min(Z[j], PI / 32 * x1 / d); Zp[j] = Math.min(Zp[j], PI / 16 * x1 / d); }
+                }
+                if (r.kind === 'hole') {                               /* what a cross hole leaves: the equations of Figure 12 up to 0.3 of the diameter, the table beyond */
+                    x1 = Math.min(1, r.d / Do[j]); var small = x1 <= 0.3;
+                    A[j] *= small ? 1 - 4 / PI * x1 : holeShare(x1, 1); I[j] *= holeShare(x1, 2); Z[j] *= small ? 1 - 16 / (3 * PI) * x1 : holeShare(x1, 3);
+                    Ip[j] *= holeShare(x1, 4); Zp[j] *= small ? 1 - 8 / (3 * PI) * x1 : holeShare(x1, 4);
+                }
+                else if (cut) { var twice = r.two ? 2 : 1; I[j] *= Math.pow(cut.I, twice); Ip[j] *= Math.pow(cut.J, twice); }      /* keyways and splines are softer. The stress at a keyway is that of the full section */
+            }
+        });
+        R.forEach(function (r) {
+            var sp = span(r); if (!sp || din) { return; }
             var cut = CUT[r.kind];
             for (var j = sp[0]; j <= sp[1]; j++) {
                 kc[j] *= Math.min(Math.max(r.c, 1), 5); kb[j] *= Math.min(Math.max(r.b, 1), 5);
@@ -271,10 +419,19 @@
         /* stresses and safety factor */
         function kind(k) { return [0, 1, 0, -1][k] || 0; }               /* 1 steady, 0 repeated, −1 reversed */
         var lt = st.ltype, kB = kind(lt.B), kS = kind(lt.S), kT = kind(lt.T), kC = kind(lt.C), peak = st.maxLoad, a0 = st.alfa0, cap = st.safetyMax || 20;
-        /* fatigue: each stress split into its mean and amplitude; the amplitude raised by the notch, surface and size
-           factors and the mean taken in by its sensitivity ψ give a fully reversed stress, which is set against the fully
-           reversed fatigue limit */
-        var limB = mat.RebC, limC = mat.ReC, limS = mat.ResC, limT = mat.ResC;
+        /* fatigue: each stress split into its mean and amplitude. The fully reversed limit of the part, W, is that of the material over
+           the total factor K of the notch, size and surface. The equivalent mean stress lowers the amplitude it can stand, and the shares
+           used of those amplitudes combine. F is the yield point of the part */
+        function limits(i) {
+            var o = { Kc: kc[i], Kb: kb[i], Kt: kt[i], Fc: mat.Re, Fb: mat.Reb, Ft: mat.Res }, bored = Di[i] > 0 && !st.own && !hard;
+            if (din) {
+                var k2 = fl.size ? sizeK2(dn[i]) : 1, fs = 1 / nb.fs[i] - 1, ft = 1 / nb.ft[i] - 1;
+                o.k2 = k2; o.Kc = (nb.c[i] + fs) / nb.vc[i]; o.Kb = (nb.b[i] / k2 + fs) / nb.vb[i]; o.Kt = (nb.t[i] / k2 + ft) / nb.vt[i];
+                o.Fc *= K1.S * nb.gc[i]; o.Fb *= K1.S * nb.gb[i] * (bored ? 1.1 / 1.2 : 1); o.Ft *= K1.S * (bored ? 1 / 1.2 : 1);
+            }
+            o.Wc = K1.B * mat.ReC / o.Kc; o.Wb = K1.B * mat.RebC / o.Kb; o.Wt = K1.B * mat.ResC / o.Kt;
+            return o;
+        }
         function cyc(s, kx) { return { m: s * (1 + kx) / 2, a: s * (1 - kx) / 2 }; }
         var rows = [], most = { y: 0, twist: 0, sb: 0, ss: 0, sn: 0, st: 0, sEq: 0, sfS: Infinity, sfF: Infinity, iy: 0, iS: 0, iF: 0 };
         function deg(r) { return r * 180 / PI; }
@@ -289,11 +446,13 @@
             var sbz = zM / Z[i], sby = yM / Z[i], ssz = zV / A[i], ssy = yV / A[i];
             var sb = Math.sqrt(sbz * sbz + sby * sby), ss = Math.sqrt(ssz * ssz + ssy * ssy), sn = Ni / A[i], stq = Ti / Zp[i];
             var sEq = Math.sqrt(Math.pow(Math.abs(sn) + sb, 2) + 3 * Math.pow(a0 * (Math.abs(stq) + ss), 2));
-            var nB = sb * peak.B / mat.Reb, nC = Math.abs(sn) * peak.C / mat.Re, nS = ss * peak.S / mat.Res, nT = Math.abs(stq) * peak.T / mat.Res;
+            var o = limits(i), nB = sb * peak.B / o.Fb, nC = Math.abs(sn) * peak.C / o.Fc, nS = ss * peak.S / o.Ft, nT = Math.abs(stq) * peak.T / o.Ft;
             var sfS = 1 / Math.max(Math.sqrt(Math.pow(nB + nC, 2) + Math.pow(nT + nS, 2)), 1e-6);
+            if (hard) { sfS = Math.min(sfS, crack(Math.abs(sn) * peak.C, sb * peak.B, Math.abs(stq) * peak.T + ss * peak.S, { c: nb.ac[i], b: nb.ab[i], t: nb.at[i] }, hard)); }
             var cB = cyc(sb, kB), cC = cyc(Math.abs(sn), kC), cS = cyc(ss, kS), cT = cyc(Math.abs(stq), kT);
-            nB = (kb[i] * cB.a + psiB * cB.m) / limB; nC = (kc[i] * cC.a + psiB * cC.m) / limC; nS = (ks[i] * cS.a + psiT * cS.m) / limS; nT = (kt[i] * cT.a + psiT * cT.m) / limT;
-            var sfF = 1 / Math.max(Math.sqrt(Math.pow(nB + nC, 2) + Math.pow(nT + nS, 2)), 1e-6);
+            var mv = Math.sqrt(Math.pow(cB.m + cC.m, 2) + 3 * Math.pow(cT.m + cS.m, 2));
+            nB = used(cB.a, mv, o.Wb, o.Fb, sB, rise, lifeS); nC = used(cC.a, mv, o.Wc, o.Fc, sB, rise, lifeS); nT = used(cT.a + cS.a, mv / S3, o.Wt, o.Ft, sB, rise, lifeT);
+            var sfF = 1 / Math.max(Math.sqrt(Math.pow(nB + nC, 2) + nT * nT), 1e-6);
             var yy = Math.sqrt(Pz.y[i] * Pz.y[i] + Py.y[i] * Py.y[i]);
             if (yy > most.y) { most.y = yy; most.iy = i; }
             most.twist = Math.max(most.twist, Math.abs(deg(twist[i])));
@@ -309,7 +468,7 @@
                     all: { V: Math.sqrt(zV * zV + yV * yV), M: Math.sqrt(zM * zM + yM * yM) / 1000,
                         slope: deg(Math.sqrt(Pz.th[i] * Pz.th[i] + Py.th[i] * Py.th[i])), y: yy, sb: sb, ss: ss },
                     T: Ti / 1000, sT: stq, twist: deg(twist[i]), N: Ni, sN: sn, sEq: sEq,
-                    beta: { b: kb[i], c: kc[i], s: ks[i], t: kt[i] }, A: A[i], I: I[i], Z: Z[i], Ip: Ip[i], Zp: Zp[i],
+                    beta: { b: o.Kb, c: o.Kc, t: o.Kt }, A: A[i], I: I[i], Z: Z[i], Ip: Ip[i], Zp: Zp[i],
                     sfUltimate: Math.min(Rm / Math.max(sEq, 1e-7), cap), sfStatic: Math.min(sfS, cap), sfFatigue: Math.min(sfF, cap) });
             }
         }
@@ -394,9 +553,17 @@
         for (i = 0; i <= N; i++) { ymax = Math.max(ymax, Math.abs(W.y[i])); }
         var K = st.K || 1, Km = st.Kmodes === false ? 1 : K, modal = modes(3), sumMt = 0, absMt = 0;   /* Km: the factor on the bending modes, K or 1 by choice */
         loads.forEach(function (l) { if (l.Mt) { sumMt += l.Mt; absMt += Math.abs(l.Mt); } });
+        /* the factors where the fatigue safety factor is lowest */
+        function weak() {
+            var i = most.iF, o = limits(i);
+            o.din = din; o.hard = hard; o.K1 = K1; o.deff = deff; o.sB = sB; o.d = din ? dn[i] : Do[i]; o.life = [lifeS, lifeT];
+            if (din) { o.b = nb.b[i]; o.t = nb.t[i]; o.fs = nb.fs[i]; o.ft = nb.ft[i]; o.vb = nb.vb[i]; o.vt = nb.vt[i]; }
+            o.psiB = o.Wb / (2 * sB - o.Wb); o.psiT = o.Wt / (2 * sB - o.Wt);
+            return o;
+        }
         function slopeAt(a) { var r = null; rows.forEach(function (o) { if (o.x <= a) { r = o; } }); return r ? r.all.slope : NaN; }
         return {
-            prep: { q: q, surf: surf, psiB: psiB, psiT: psiT, masses: discs, raisers: R },
+            prep: { q: q, surf: surf, masses: discs, raisers: R }, weak: weak(),
             rows: rows, n: secs.length, length: L,
             Rz1: Pz.R1, Rz2: Pz.R2, Ry1: Py.R1, Ry2: Py.R2, Rx1: st.fixed === 1 ? -sumFx : 0, Rx2: st.fixed === 1 ? 0 : -sumFx,
             mass: mass, ymax: most.y, xYmax: x[most.iy], twist: most.twist,
@@ -407,7 +574,8 @@
             torqueLeft: Math.abs(sumMt) > 1e-9 * Math.max(absMt, 1e-9) ? sumMt : 0      /* N·m the torques leave unbalanced, taken at the right end */
         };
     }
-    window.SHAFT = { calc: calc, material: material, prelim: prelim, MATS: MATS, TABLES: T };
+    window.SHAFT = { calc: calc, material: material, prelim: prelim, MATS: MATS, STEELS: STEELS, RZ: RZ, TABLES: T,
+        DIN: { sizeK1: sizeK1, sizeK2: sizeK2, sizeK3: sizeK3, rough: rough, roughT: roughT, hardKV: hardKV, notch: notch, used: used, yieldGain: yieldGain, crack: crack } };
 })();
 
 /* ── Drawings ── drawings for the Stepped Shaft page: the shaft to scale with its bearings, loads, discs and stress raisers and the

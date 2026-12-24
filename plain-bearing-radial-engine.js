@@ -159,23 +159,23 @@
         if (!(I.F > 0) || !(I.D > 0) || !(I.B > 0)) { R.err = 'The load, diameter and width must be above zero.'; return R; }
         var wH = (I.nJ + I.nB - 2 * I.nF) * PI / 30;
         if (Math.abs(wH) < 1e-9) { R.err = 'The speeds give no hydrodynamic speed: nJ + nB − 2 nF is zero, so no oil film forms.'; return R; }
-        if (!(I.psi + (I.dPsiP || 0) > 0)) { R.err = 'There is no clearance: the bush pressed into its housing closes up on the journal.'; return R; }
+        if (!(I.psi + (I.dPsiP || 0) > 0)) { R.err = 'There is no clearance: the press fit in the housing closes the bore onto the journal.'; return R; }
         R.v = PI * I.D / 1000 * Math.abs(I.nJ - I.nB) / 60;          /* the sliding speed of the journal against the bush */
         R.p = I.F / (I.B * I.D);
         if (I.cool === 'oil') {
             var g = function (Te) { var st = atTemp(I, Te), q = flows(I, st); return Te - I.Ten - st.Pf / (2 * st.oil.rho * st.oil.cp * q.m3s); };
             var Tf = bisect(g, I.Ten + 1e-6, 600);
-            if (Tf === null) { R.err = 'The heat balance has no solution below 600 °C: the bearing cannot be cooled this way.'; return R; }
+            if (Tf === null) { R.err = 'The heat balance has no solution below 600 °C: the cooling is insufficient.'; return R; }
             s = atTemp(I, Tf); R.q = flows(I, s); R.Tex = 2 * Tf - I.Ten; R.Teff = Tf; R.Tbear = Tf;
             R.Pth = s.oil.rho * s.oil.cp * R.q.m3s * (R.Tex - I.Ten);
         } else {
             var h = function (Tb) { var st = atTemp(I, Tb); return Tb - I.Tamb - st.Pf / (I.kA * I.A); };
             var Tc = bisect(h, I.Tamb + 1e-6, 600);
-            if (Tc === null) { R.err = 'The heat balance has no solution below 600 °C: the housing cannot carry the heat away.'; return R; }
+            if (Tc === null) { R.err = 'The heat balance has no solution below 600 °C: the housing cannot dissipate the heat.'; return R; }
             s = atTemp(I, Tc); R.Teff = Tc; R.Tbear = Tc;
         }
         R.s = s;
-        if (!(s.psiRaw > 0)) { R.err = 'There is no clearance at the bearing temperature: the journal grows into the bush.'; return R; }
+        if (!(s.psiRaw > 0)) { R.err = 'There is no clearance at the bearing temperature: the expansion of the journal exceeds the clearance.'; return R; }
         /* speeds where things change: mixed friction below, turbulence above */
         R.nMixed = 0.208e-8 * I.F / ((I.B / 1000) * (I.D / 1000) * (I.D / 1000) * s.oil.eta) * 60;
         R.nTurb = 26.292 * s.oil.eta / (s.oil.rho * (I.D / 1000) * (I.D / 1000) * Math.pow(s.psi, 1.5)) * 60;   /* rpm: the speed where Re reaches 41.3 ÷ √ψ */

@@ -100,8 +100,8 @@
         var R = { I: I, err: null }, g = geom(I), s;
         if (!(I.F > 0) || !(I.n > 0)) { R.err = 'The load and the speed must be above zero.'; return R; }
         if (!(I.Do > I.Di) || !(I.Di >= 0) || !(I.L > 0) || !(I.Z >= 1)) { R.err = 'The outside diameter must be larger than the inside, with pads of some length.'; return R; }
-        if (I.L * I.Z > Math.PI * g.Dm * 1.0001) { R.err = 'The pads do not fit round the ring: ' + I.Z + ' pads ' + I.L + ' long need more than the mean circumference.'; return R; }
-        if (I.type === 'tilt') { var r = aFrange(g.BL); if (!(I.aF > r[0] && I.aF < r[1])) { R.err = 'The pivot must sit between ' + r[0].toFixed(2) + ' and ' + r[1].toFixed(3) + ' of the pad length from its leading edge for this pad shape.'; return R; } }
+        if (I.L * I.Z > Math.PI * g.Dm * 1.0001) { R.err = 'The pads do not fit on the circumference: ' + I.Z + ' pads ' + I.L + ' long need more than the mean circumference.'; return R; }
+        if (I.type === 'tilt') { var r = aFrange(g.BL); if (!(I.aF > r[0] && I.aF < r[1])) { R.err = 'The pivot must lie between ' + r[0].toFixed(2) + ' and ' + r[1].toFixed(3) + ' of the pad length from its leading edge for this pad shape.'; return R; } }
         if (I.type === 'fixed' && !(I.Lw > 0 && I.Lw <= I.L && I.Cw > 0)) { R.err = 'The taper must have some depth and lie within the pad.'; return R; }
         R.g = g; R.p = I.F / (g.B * I.L * I.Z);
         var T0 = I.cool === 'oil' ? I.Ten : I.Tamb, fn;
@@ -117,7 +117,7 @@
             Thi = lo;
         }
         var Tx = bisect(fn, T0 + 1e-6, Thi);
-        if (Tx === null) { R.err = Thi < 600 ? 'The oil grows too hot for the taper to carry the load (above about ' + Math.round(Thi) + ' °C): make the taper shallower, the pads larger or cool the bearing more.' : 'The heat balance has no solution below 600 °C: the bearing cannot run this way.'; return R; }
+        if (Tx === null) { R.err = Thi < 600 ? 'The oil temperature is too high for the taper to carry the load (above about ' + Math.round(Thi) + ' °C): make the taper shallower, the pads larger or cool the bearing more.' : 'The heat balance has no solution below 600 °C: the bearing cannot operate under these conditions.'; return R; }
         s = atTemp(I, Tx); R.s = s; R.Teff = Tx;
         if (I.cool === 'oil') { R.oil = oilTemps(I, s); R.Tbear = R.oil.T2; } else { R.Tbear = Tx; }
         R.checks = { p: R.p <= I.plim, h: s.hmin * 1e6 >= I.hlim, T: R.Tbear <= I.Tlim, Re: s.Re <= 600, hC: I.type === 'fixed' ? s.h >= 0.2 && s.h <= 2 : true };

@@ -404,7 +404,7 @@
             if (w + 8 <= 2 * xr) { P.label(0, y - (devs(L) ? 8 : 6), L, 'wd-dtxt', 'middle'); }
             else { P.line(xr, y, xmax + 10, y, 'wd-dim'); P.label(xmax + 13, y + 4, L, 'wd-dtxt'); }
         });
-        return P.svg((hub ? 'The hub' : 'The shaft') + ' end on, as a half view' + (span ? ', with the span over ' + o.zwS + ' teeth' : ''), 330);
+        return P.svg((hub ? 'The hub' : 'The shaft') + ' in end view, as a half view' + (span ? ', with the span over ' + o.zwS + ' teeth' : ''), 330);
     }
 
     /* ── A few teeth of one part to scale, at the top, with its diameters named at the right: the shaft with its major, pitch,

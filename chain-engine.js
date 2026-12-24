@@ -229,7 +229,7 @@
 
         /* ── Checks ── */
         R.checks = [
-            { id: 'ratio', label: 'Speed ratio wanted', ok: R.iReq >= 0.1 && R.iReq <= 8, value: R.iReq, limit: [0.1, 8], kind: 'ratio' },
+            { id: 'ratio', label: 'Speed ratio required', ok: R.iReq >= 0.1 && R.iReq <= 8, value: R.iReq, limit: [0.1, 8], kind: 'ratio' },
             { id: 'teeth', label: 'Teeth on the driven sprocket', ok: z2 >= 7 && z2 <= 120, value: z2, limit: [7, 120], kind: 'count' },
             { id: 'centres', label: 'Centre distance', ok: R.Cvalid && R.Cact >= R.Cmin, value: R.Cvalid ? R.Cact : I.C, limit: R.Cmin, kind: 'min' },   /* the centres the chain length gives */
             { id: 'speed', label: 'Chain speed', ok: R.v <= R.vMax, value: R.v, limit: R.vMax, kind: 'max' },

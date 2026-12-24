@@ -12,7 +12,7 @@
        the change of the radius ΔR, the change of height Δy, and the rotation of the meridian ψ (rad). */
     var THIN = {
         cyl: [
-            { id: 'axial', name: 'Axial load, spread round the end' },
+            { id: 'axial', name: 'Axial load, spread around the end' },
             { id: 'radial', name: 'Radial pressure, ends open' },
             { id: 'capped', name: 'Internal or external pressure, ends closed' },
             { id: 'linear', name: 'Radial pressure rising from a free end' },
@@ -23,14 +23,14 @@
             { id: 'liquid', name: 'Filled with liquid' },
             { id: 'weight', name: 'Its own weight, held at the top edge' },
             { id: 'edge', name: 'Load along the shell only, a truncated cone' },
-            { id: 'snow', name: 'Load on the projected area, as snow' },
+            { id: 'snow', name: 'Load on the projected area, such as snow' },
             { id: 'spin', name: 'Spinning about its axis' }],
         sphere: [
             { id: 'pressure', name: 'Internal or external pressure' },
             { id: 'liquid', name: 'Filled with liquid' },
             { id: 'weight', name: 'Its own weight, held at the edge' },
             { id: 'edge', name: 'Load along the shell only, a band of the sphere' },
-            { id: 'snow', name: 'Load on the projected area, as snow' },
+            { id: 'snow', name: 'Load on the projected area, such as snow' },
             { id: 'spin', name: 'Spinning about its axis' }]
     };
     /* cylinder of mean radius R and thickness t; y the length (the height from the free end for the rising pressure, l the

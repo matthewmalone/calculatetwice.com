@@ -133,7 +133,7 @@
         } else { dia(B, yI, o.lab.d); dia(A, yI - 26, o.lab.D); }
         /* the radius looked at, named under the centre in the wider of the two bands it splits the wall into */
         if (o.r > o.b && o.r < o.a) { var rs = o.r * sc; P.text(cx, cy + (A - rs >= rs - B ? (rs + A) / 2 : (B + rs) / 2) + 4, o.lab.r, 'wd-dtxt cd-bg', 'middle'); }
-        return svg(W, H, P, o.sphere ? 'The sphere cut through its centre' : 'The cylinder seen end on');
+        return svg(W, H, P, o.sphere ? 'The sphere cut through its centre' : 'End view of the cylinder');
     }
 
     /* ── Two shells joined, cut along the axis, right half. o: W, H, parts [{mer: [[r, z]], def: [[r, z]], t (px)}],
