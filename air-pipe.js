@@ -13,10 +13,12 @@
     /* ── Calculation ── */
     function mu(T) { return 1.716e-5 * Math.pow(T / 273.15, 1.5) * (273.15 + 110.4) / (T + 110.4); }   /* Sutherland */
     /* o: d, Q (free air), L, n (numbers of the fittings), dpx (loss of filters and dryers), p1 (gauge), pa, T (°C), k (roughness).
-       r.dead says that the flow cannot be passed: 'low' when the pressure is used up, 'limit' at the limit of isothermal flow, where the speed is √(R T) */
+       r.dead says that the flow cannot be passed: 'rough' when the roughness fills half the bore, 'low' when the pressure is used up, 'limit' at the limit of isothermal flow, where the speed is √(R T) */
     function loss(o) {
+        var rg = F.rough(o.k, o.d, 'D'); if (rg === 'bad') { return { dead: 'rough' }; }
         var T = o.T + 273.15, S = PI * o.d * o.d / 4, m = o.Q * PN / (R * TN), G = m / S, Re = G * o.d / mu(T), lam = F.lambda(Re, o.k, o.d, 2300, 'D');
-        var ld = o.n.reduce(function (s, x, i) { return s + x * FIT[i][1]; }, 0), Le = o.L + ld * o.d, P1 = o.p1 + o.pa - o.dpx, r = { m: m, G: G, Re: Re, lam: lam, Le: Le, ld: ld, S: S };
+        var ld = o.n.reduce(function (s, x, i) { return s + x * FIT[i][1]; }, 0), Le = o.L + ld * o.d, P1 = o.p1 + o.pa - o.dpx, r = { m: m, G: G, Re: Re, lam: lam, Le: Le, ld: ld, S: S, wide: rg === 'wide' };
+        if (!isFinite(lam)) { r.dead = 'rough'; return r; }
         var RT = R * T, pc = G * Math.sqrt(RT), lo = pc, hi = P1, i, x;               /* pc: the pressure at which the flow would choke */
         function f(P) { return P1 * P1 - P * P - G * G * RT * (lam * Le / o.d + 2 * Math.log(P1 / P)); }
         r.mid = Re > 2300 && Re < 4000;                                                /* between laminar and turbulent */
@@ -31,20 +33,20 @@
     }
     /* every size of a list, and the first that keeps within the limits: loss dpl, speed vl and at least the pressure pe at the end */
     function sizes(o, list, dpl, vl, pe) {
-        var rows = PIPES[list][1].map(function (q) { var d = (q[1] - 2 * q[2]) / 1000, r = loss(Object.assign({}, o, { d: d })); return { name: q[0], d: d, od: q[1] / 1000, w: q[2] / 1000, r: r, ok: !r.dead && r.dp <= dpl && r.v2 <= vl && r.p2 >= pe }; }), pick = -1;
+        var rows = PIPES[list][1].map(function (q) { var d = (q[1] - 2 * q[2]) / 1000, r = loss(Object.assign({}, o, { d: d })); return { name: q[0], d: d, od: q[1] / 1000, w: q[2] / 1000, r: r, ok: !r.dead && !r.wide && r.dp <= dpl && r.v2 <= vl && r.p2 >= pe }; }), pick = -1;
         rows.forEach(function (q, i) { if (pick < 0 && q.ok) { pick = i; } });
         return { rows: rows, pick: pick };
     }
     /* ── Drawings ── the pipe, its flow and its length. o: W, d (bore over the largest drawn), t (labels: p1, p2, v1, v2, L, d) */
     function draw(o) {
         var W = Math.max(300, o.W || 460), H = 190, P = new U.Pen(), t = o.t, x1 = 52, x2 = W - 14, yc = 88, hb = 22 + 34 * Math.max(0, Math.min(1, o.d));
-        P.add('<defs><linearGradient id="airFade"><stop offset="0" class="hy-fade1"/><stop offset="1" class="hy-fade2"/></linearGradient></defs>'); P.rect(x1, yc - hb / 2, x2 - x1, hb, 'hy-air');
+        P.rect(x1, yc - hb / 2, x2 - x1, hb, 'hy-air');
         P.rect(x1, yc - hb / 2 - 5, x2 - x1, 5, 'hy-steel'); P.rect(x1, yc + hb / 2, x2 - x1, 5, 'hy-steel');
         P.arrow(x1 + 14, yc, x1 + 52, yc, 'hy-flowp', 'hy-flowph', 9); P.arrow(x2 - 60, yc, x2 - 10, yc, 'hy-flowp', 'hy-flowph', 9);
         P.text(x1, 20, t.p1, 'wd-gtxt'); P.text(x1, 36, t.v1, 'wd-dtxt'); P.text(x2, 20, t.p2, 'wd-gtxt', 'end'); P.text(x2, 36, t.v2, 'wd-dtxt', 'end');
         P.ext(x1 - 2, yc - hb / 2, x1 - 22, yc - hb / 2); P.ext(x1 - 2, yc + hb / 2, x1 - 22, yc + hb / 2); P.dimV(x1 - 18, yc - hb / 2, yc + hb / 2, ''); P.text(x1 - 24, yc + 4, t.d, 'wd-dtxt', 'end');
         P.ext(x1, yc + hb / 2 + 7, x1, yc + 58); P.ext(x2, yc + hb / 2 + 7, x2, yc + 58); P.dimH(x1, x2, yc + 54, t.L, true);
-        return U.svg(W, H, P, 'The pipe, with the air thinning and speeding up along it');
+        return U.svg(W, H, P, 'The pipe, with the air expanding and accelerating along it');
     }
     window.AIRPIPE = { PIPES: PIPES, FIT: FIT, loss: loss, sizes: sizes, draw: draw, PN: PN, TN: TN };
 })();

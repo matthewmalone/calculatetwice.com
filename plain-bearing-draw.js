@@ -178,80 +178,102 @@
         return svg(W, H, P, 'The thrust bearing seen from above: ' + z + ' ' + (o.type === 'fixed' ? 'fixed pads with a taper at their leading edge' : 'tilting pads on pivots') + ', oil between them');
     }
 
-    /* ── One pad cut along the mean circle and laid flat. The collar slides to the right over the pad and drags oil into the
-       narrowing gap. o: W, H, type, aF (tilting), w (taper ÷ L, fixed), h (hmin ÷ Cwed), t {L, part (Lw or aF), hmin, h1, U}.
-       The film is drawn enlarged; the pressure in it, from Reynolds' equation for the long pad, is drawn above the collar ── */
+    /* a line broken off, drawn thin */
+    Pen.prototype.brk = function (x, y1, y2) { var m = (y1 + y2) / 2, s = Math.min(1, Math.abs(y2 - y1) / 30); this.path('M' + f(x) + ' ' + f(y1) + 'L' + f(x) + ' ' + f(m - 5 * s) + 'L' + f(x - 5 * s) + ' ' + f(m - 2 * s) + 'L' + f(x + 5 * s) + ' ' + f(m + 2 * s) + 'L' + f(x) + ' ' + f(m + 5 * s) + 'L' + f(x) + ' ' + f(y2), 'sd-break'); };
+    Pen.prototype.box = function (x1, y1, x2, y2, cls, r) { this.s += '<rect x="' + f(Math.min(x1, x2)) + '" y="' + f(Math.min(y1, y2)) + '" width="' + f(Math.abs(x2 - x1)) + '" height="' + f(Math.abs(y2 - y1)) + '"' + (r ? ' rx="' + f(r) + '"' : '') + ' class="' + cls + '"/>'; };
+
+    /* ── The bearing cut through the axis of the shaft: the collar on the shaft, the pads with their lining, their pivots on the carrier ring and the housing,
+       flooded with oil. The load pushes the collar to the right. o: W, Di, Do, L, type, t {F, n} ── */
+    function side(o) {
+        var W = Math.max(260, Math.round(o.W || 420)), P = new Pen(), B = (o.Do - o.Di) / 2, k = Math.min(112 / (o.Do * 0.62), 2.2 * 112 / o.Do), ri = o.Di / 2 * k, ro = o.Do / 2 * k, b = B * k, tilt = o.type !== 'fixed';
+        var ds = ri * 0.86, rc = ro + Math.max(3, 0.07 * b), tc = Math.max(15, Math.min(34, 0.75 * b)), g = 3, tp = Math.max(12, Math.min(26, 0.4 * Math.min(b, (o.L || B) * k) + 6)), tl = Math.max(3, 0.18 * tp), tv = tilt ? 7 : 0, tr = Math.max(13, 0.42 * b), wall = Math.max(10, 0.26 * b), clr = Math.max(8, 0.2 * b);
+        var x1 = 0, x2 = tc, x3 = x2 + g, x4 = x3 + tp, x5 = x4 + tv, x6 = x5 + tr, x7 = x6 + wall, xl = -clr - wall - 26, xr = x7 + 34, rh = rc + clr, rO = rh + wall, xh = -clr - wall, rm = (ri + ro) / 2, rb = ds + 3;
+        var tot = xr - xl + 74 + 20, x0 = (W - tot) / 2 + 74 - xl, cy = rO + 16; function X(x) { return x0 + x; }
+        [-1, 1].forEach(function (u) {
+            function Y(r) { return cy + u * r; }
+            P.box(X(xh + wall), Y(ds), X(x6), Y(rh), 'pb-flood');
+            /* the housing: a cover on the left, the shell and the wall that carries the ring */
+            P.poly([[X(xh), Y(rb)], [X(xh + wall), Y(rb)], [X(xh + wall), Y(rh)], [X(x6), Y(rh)], [X(x6), Y(rb)], [X(x7), Y(rb)], [X(x7), Y(rO)], [X(xh), Y(rO)]], 'pb-shaft');
+            P.line(X(xh + wall), Y(rh), X(xh + wall), Y(rO), 'pb-joint');
+            /* the carrier ring, and the pads with the lining towards the collar */
+            if (tilt) {
+                P.box(X(x5), Y(ri - 0.06 * b), X(x6), Y(rh), 'pb-house');
+                P.box(X(x5 - 0.5), Y(rm - 0.17 * b), X(x5 + Math.min(5, 0.3 * tr)), Y(rm + 0.17 * b), 'pb-seat');
+                P.box(X(x3 + tl), Y(ri), X(x4), Y(ro), 'pb-house');
+                P.path('M' + f(X(x4 - 0.35 * tp)) + ' ' + f(Y(rm - 0.17 * b)) + 'L' + f(X(x4 + 1)) + ' ' + f(Y(rm - 0.17 * b)) + 'Q' + f(X(x5 + tv - 2)) + ' ' + f(Y(rm)) + ' ' + f(X(x4 + 1)) + ' ' + f(Y(rm + 0.17 * b)) + 'L' + f(X(x4 - 0.35 * tp)) + ' ' + f(Y(rm + 0.17 * b)) + 'Z', 'pb-seat');
+            } else { P.poly([[X(x3 + tl), Y(ri)], [X(x6), Y(ri)], [X(x6), Y(rh)], [X(x4), Y(rh)], [X(x4), Y(ro)], [X(x3 + tl), Y(ro)]], 'pb-house'); }
+            P.box(X(x3), Y(ri), X(x3 + tl), Y(ro), 'pb-pad');
+        });
+        /* the shaft with its collar in one piece */
+        P.poly([[X(xl), cy - ds], [X(x1), cy - ds], [X(x1), cy - rc + 2], [X(x1 + 2), cy - rc], [X(x2 - 2), cy - rc], [X(x2), cy - rc + 2], [X(x2), cy - ds], [X(xr), cy - ds], [X(xr), cy + ds], [X(x2), cy + ds], [X(x2), cy + rc - 2], [X(x2 - 2), cy + rc], [X(x1 + 2), cy + rc], [X(x1), cy + rc - 2], [X(x1), cy + ds], [X(xl), cy + ds]], 'pb-collar');
+        [xl, xr].forEach(function (x) { P.brk(X(x), cy - ds, cy + ds); });
+        P.line(X(xl) - 8, cy, X(xr) + 8, cy, 'wd-axis');
+        P.line(X(xl) - 54, cy, X(xl) - 14, cy, 'wd-load'); P.head(X(xl) - 9, cy, 0, 'wd-loadhead', 8);
+        if (o.t && o.t.F) { P.text(X(xl) - 9, cy - 9, o.t.F, 'wd-ltxt', 'end'); }
+        return svg(W, cy + rO + 14, P, 'The bearing cut through the axis: the collar of the shaft, ' + (tilt ? 'the tilting pads on the pivots of the carrier ring' : 'the ring with its fixed pads') + ' and the housing');
+    }
+
+    /* ── One pad cut along the mean circle and laid flat, between the collar above and the ring below. The collar slides to the right and drags oil into the narrowing gap.
+       o: W, type, aF (tilting), w (taper ÷ L, fixed), h (hmin ÷ Cwed), gr (groove ÷ L), t {L, part (Lw or aF), hmin, h1, U}. The film is drawn enlarged. The pressure in it,
+       from Reynolds' equation for the long pad, stands on the face of the collar ── */
     function cut(o) {
-        var W = Math.max(280, Math.round(o.W || 420)), H = o.H || 260, P = new Pen();
-        var xl = 112, xr = W - 112, Lp = xr - xl, yc = 74, tc = 20, gmax = 34, h = Math.max(0.02, o.h || 0.5), w = o.type === 'fixed' ? Math.max(0, Math.min(1, o.w || 0.75)) : 0;
-        /* film along the pad, in units of Cwed: tilting, a straight slope from 1 + h to h; fixed, the taper then the land */
-        function gap(u) { return o.type === 'fixed' ? h + (w > 0 ? Math.max(0, 1 - u / w) : 0) : h + (1 - u); }
-        var k = gmax / gap(0), hmPx = Math.max(3, h * k), g0 = Math.max(hmPx + 6, gap(0) * k);
-        function gy(u) { var g = gap(u) * k; return hmPx + (g - h * k) / (gap(0) * k - h * k) * (g0 - hmPx); }
-        var y0 = yc + tc, tp = Math.min(46, Math.max(28, Lp * 0.16));
+        var W = Math.max(300, Math.round(o.W || 420)), P = new Pen(), tilt = o.type !== 'fixed', small = W < 480, tx = o.t ? Math.max(String(o.t.hmin || '').length, String(o.t.h1 || '').length) : 0;
+        var side0 = Math.max(small ? 84 : 112, 18 + 9 + 4 + (small ? Math.max(5, tx) : tx + 5) * 6.6);        /* room for the longest film label outside the broken edge */
+        var gr = Math.max(0.12, Math.min(0.5, o.gr || 0.3)), Lp = (W - 2 * side0) / (1 + 2 * Math.min(gr, 0.24)), gw = Lp * Math.min(gr, 0.24), xl = side0 + gw, xr = xl + Lp, xA = xl - gw, xB = xr + gw;
+        var gmax = 32, h = Math.max(0.02, o.h || 0.5), w = tilt ? 0 : Math.max(0, Math.min(1, o.w || 0.75)), yc = 12, y0 = yc + 104;
+        /* film along the pad, in units of Cwed: tilting, a straight slope from 1 + h to h. Fixed, the taper then the land */
+        function gap(u) { return tilt ? h + (1 - u) : h + (w > 0 ? Math.max(0, 1 - u / w) : 0); }
+        var k = gmax / gap(0), hmPx = Math.max(4, h * k), g0 = Math.max(hmPx + 7, gap(0) * k), N = 120, i, a2 = 0, a3 = 0, gs = [];
+        function gy(u) { return hmPx + (gap(u) * k - h * k) / (gap(0) * k - h * k) * (g0 - hmPx); }
         /* the pressure: p' = (hm - g) / g³ integrated, hm such that p = 0 at both ends */
-        var N = 120, i, a2 = 0, a3 = 0, gs = [];
         for (i = 0; i <= N; i++) { var gg = gap(i / N); gs.push(gg); var wt = i === 0 || i === N ? 0.5 : 1; a2 += wt / (gg * gg); a3 += wt / (gg * gg * gg); }
         var hm = a2 / a3, p = [0], pmax = 0;
         for (i = 1; i <= N; i++) { var q0 = (gs[i - 1] - hm) / Math.pow(gs[i - 1], 3), q1 = (gs[i] - hm) / Math.pow(gs[i], 3); p.push(p[i - 1] + (q0 + q1) / 2 / N); pmax = Math.max(pmax, p[i]); }
-        if (pmax > 0) {
-            var d = 'M' + f(xl) + ' ' + f(yc);
-            for (i = 0; i <= N; i++) { d += 'L' + f(xl + Lp * i / N) + ' ' + f(yc - Math.max(0, p[i]) / pmax * (yc - 22)); }
-            P.path(d + 'L' + f(xr) + ' ' + f(yc) + 'Z', 'pb-press');
-        }
-        /* the collar */
-        P.path('M' + f(xl - 12) + ' ' + f(yc) + 'L' + f(xr + 12) + ' ' + f(yc) + 'L' + f(xr + 12) + ' ' + f(y0) + 'L' + f(xl - 12) + ' ' + f(y0) + 'Z', 'pb-shaft');
-        /* the sliding speed: an arrow and its figure, centred in the collar and kept inside it */
-        var tU = o.t && o.t.U ? o.t.U : '', twU = tU.length * 6.4, al = 44, tot = al + (tU ? 8 + twU : 0);
-        if (tot > Lp + 14) { al = 24; tot = al + (tU ? 8 + twU : 0); }
-        var ax = (xl + xr) / 2 - tot / 2; P.line(ax, yc + tc / 2, ax + al - 6, yc + tc / 2, 'pb-turn'); P.head(ax + al, yc + tc / 2, 0, 'pb-turnhead', 7);
-        if (tU) { P.text(ax + al + 8, yc + tc / 2 + 4, tU, 'wd-dtxt', 'start'); }
-        /* the oil film and the pad */
-        var top = [];
-        for (i = 0; i <= 40; i++) { top.push([xl + Lp * i / 40, y0 + gy(i / 40)]); }
-        if (w > 0) { top = [[xl, y0 + gy(0)], [xl + Lp * w, y0 + hmPx], [xr, y0 + hmPx]]; }
-        P.poly([[xl, y0]].concat(top).concat([[xr, y0]]), 'pb-oil');
-        var ys;
-        if (o.type === 'tilt') {
-            /* a rigid pad of even thickness, tilted with its film: it rests only on the pivot, a pin standing in the carrier ring
-               with a ball end, so the pad clears the ring everywhere else */
-            var under = top.map(function (q) { return [q[0], q[1] + tp]; }).reverse(), af = o.aF || 0.6, xp = xl + Lp * af;
-            P.poly(top.concat(under), 'pb-pad');
-            var m = (gy(1) - gy(0)) / Lp, yu = y0 + gy(af) + tp, pr = 7, cyp = yu + pr * Math.sqrt(1 + m * m);   /* the ball touches the sloping underside */
-            ys = Math.max(y0 + gy(0) + tp, y0 + gy(1) + tp) + 16;
-            P.path('M' + f(xp - pr) + ' ' + f(ys) + 'L' + f(xp - pr) + ' ' + f(cyp) + 'A' + pr + ' ' + pr + ' 0 0 1 ' + f(xp + pr) + ' ' + f(cyp) + 'L' + f(xp + pr) + ' ' + f(ys) + 'Z', 'pb-house');
+        /* the collar, broken off above and at both sides */
+        P.box(xA, yc, xB, y0, 'pb-collar pb-cut'); P.line(xA, y0, xB, y0, 'pb-face'); P.brk(xA, yc, y0); P.brk(xB, yc, y0); P.line(xA, yc, xB, yc, 'sd-break');
+        var tp = Math.max(34, Math.min(62, Lp * 0.27)), tl = 7, m = (gy(1) - gy(0)) / Lp, th = tilt ? Math.atan(m) : 0, Ls = Lp / Math.cos(th), af = o.aF || 0.6, dome = tilt ? Math.max(11, Math.abs(m) * Math.max(af, 1 - af) * Lp + 7) : 0, ys, yR;
+        if (tilt) {
+            ys = y0 + gy(0) + Math.sin(th) * af * Ls + Math.cos(th) * (tp + dome); yR = ys + 34;
+            P.box(xA, y0, xB, ys, 'pb-flood');
+            /* the carrier ring with its hardened seat */
+            P.box(xA, ys, xB, yR, 'pb-house pb-cut'); P.line(xA, ys, xB, ys, 'pb-face');
+            var xs = xl + af * Lp - Math.sin(th) * (tp + dome), bw = Math.max(13, Lp * 0.075); P.box(xs - bw * 1.35, ys, xs + bw * 1.35, ys + 9, 'pb-seat');
+            /* the pad, tilted with its film: a steel body, the lining, and the button it rolls on */
+            P.add('<g transform="translate(' + f(xl) + ' ' + f(y0 + gy(0)) + ') rotate(' + (th * 180 / PI).toFixed(2) + ')">');
+            P.path('M' + f(af * Ls - bw) + ' ' + f(tp - 13) + 'L' + f(af * Ls + bw) + ' ' + f(tp - 13) + 'L' + f(af * Ls + bw) + ' ' + f(tp + 1) + 'Q' + f(af * Ls) + ' ' + f(tp + 2 * dome - 1) + ' ' + f(af * Ls - bw) + ' ' + f(tp + 1) + 'Z', 'pb-seat');
+            P.path('M0 ' + tl + 'L' + f(Ls) + ' ' + tl + 'L' + f(Ls) + ' ' + f(tp - 4) + 'L' + f(Ls - 4) + ' ' + f(tp) + 'L' + f(af * Ls + bw) + ' ' + f(tp) + 'L' + f(af * Ls + bw) + ' ' + f(tp - 13) + 'L' + f(af * Ls - bw) + ' ' + f(tp - 13) + 'L' + f(af * Ls - bw) + ' ' + f(tp) + 'L4 ' + f(tp) + 'L0 ' + f(tp - 4) + 'Z', 'pb-house');
+            P.path('M3 0L' + f(Ls - 1) + ' 0L' + f(Ls) + ' 1L' + f(Ls) + ' ' + tl + 'L0 ' + tl + 'L0 3Z', 'pb-pad');
+            P.add('</g>');
         } else {
-            ys = y0 + g0 + tp;
-            P.poly(top.concat([[xr, ys], [xl, ys]]), 'pb-pad');
+            /* the ring with its fixed pads: a taper, then a land, and an oil groove on either side */
+            var yg = y0 + g0 + Math.max(26, tp * 0.6), T = y0 + gy(0), Lnd = y0 + hmPx, xw = xl + Lp * w; ys = yg; yR = yg + 40;
+            P.box(xA, y0, xB, yg, 'pb-flood');
+            P.path('M' + f(xA) + ' ' + f(yR) + 'L' + f(xA) + ' ' + f(yg) + 'L' + f(xl - 8) + ' ' + f(yg) + 'Q' + f(xl) + ' ' + f(yg) + ' ' + f(xl) + ' ' + f(yg - 8) + 'L' + f(xl) + ' ' + f(T + tl) + 'L' + f(xw) + ' ' + f(Lnd + tl) + 'L' + f(xr) + ' ' + f(Lnd + tl) + 'L' + f(xr) + ' ' + f(yg - 8) + 'Q' + f(xr) + ' ' + f(yg) + ' ' + f(xr + 8) + ' ' + f(yg) + 'L' + f(xB) + ' ' + f(yg) + 'L' + f(xB) + ' ' + f(yR) + 'Z', 'pb-house pb-cut');
+            P.path('M' + f(xA) + ' ' + f(yg) + 'L' + f(xl - 8) + ' ' + f(yg) + 'Q' + f(xl) + ' ' + f(yg) + ' ' + f(xl) + ' ' + f(yg - 8) + 'L' + f(xl) + ' ' + f(T + tl) + 'M' + f(xr) + ' ' + f(Lnd + tl) + 'L' + f(xr) + ' ' + f(yg - 8) + 'Q' + f(xr) + ' ' + f(yg) + ' ' + f(xr + 8) + ' ' + f(yg) + 'L' + f(xB) + ' ' + f(yg), 'pb-face');
+            P.poly([[xl, T], [xw, Lnd], [xr, Lnd], [xr, Lnd + tl], [xw, Lnd + tl], [xl, T + tl]], 'pb-pad');
         }
-        P.line(xl - 6, ys, xr + 6, ys, 'pb-groundl');
-        for (var gx = xl - 4; gx < xr + 2; gx += 6) { P.line(gx, ys + 5, gx + 5, ys, 'pl-hatch'); }
-        /* the film at each end, its size written under the dimension */
-        var xa = xr + 22, xb = xl - 24, gl = gy(0);
-        P.line(xr + 4, y0, xa + 8, y0, 'wd-ext'); P.line(xr + 4, y0 + hmPx, xa + 8, y0 + hmPx, 'wd-ext');
-        P.line(xa, y0 - 12, xa, y0, 'wd-dim'); P.head(xa, y0, PI / 2, 'bs-dimhead', 5);
-        P.line(xa, y0 + hmPx + 12, xa, y0 + hmPx, 'wd-dim'); P.head(xa, y0 + hmPx, -PI / 2, 'bs-dimhead', 5);
-        P.line(xb - 8, y0 + gl, xl - 4, y0 + gl, 'wd-ext');
-        P.line(xb, y0 - 12, xb, y0, 'wd-dim'); P.head(xb, y0, PI / 2, 'bs-dimhead', 5);
-        P.line(xb, y0 + gl + 12, xb, y0 + gl, 'wd-dim'); P.head(xb, y0 + gl, -PI / 2, 'bs-dimhead', 5);
-        if (o.t) {
-            /* each size beside its dimension, outside the pad */
-            P.text(xa + 11, y0 + hmPx / 2 + 4, 'hmin ' + o.t.hmin, 'wd-dtxt', 'start');
-            P.text(xb - 11, y0 + gl / 2 + 4, 'h1 ' + o.t.h1, 'wd-dtxt', 'end');
-            P.text(xb - 8, yc + tc / 2 + 4, 'collar', 'wd-small', 'end');
-            P.text(xl - 18, ys - 6, o.type === 'tilt' ? 'pad on pivot' : 'pad', 'wd-small', 'end');
+        P.brk(xA, ys, yR); P.brk(xB, ys, yR); P.line(xA, yR, xB, yR, 'sd-break');
+        /* the pressure on the face of the collar */
+        if (pmax > 0) {
+            var d = 'M' + f(xl) + ' ' + f(y0); for (i = 0; i <= N; i++) { d += 'L' + f(xl + Lp * i / N) + ' ' + f(y0 - Math.max(0, p[i]) / pmax * 62); } P.path(d + 'L' + f(xr) + ' ' + f(y0) + 'Z', 'pb-press');
+            for (i = 1; i < 9; i++) { var xu = xl + Lp * i / 9, pu = p[Math.round(N * i / 9)] / pmax * 62; if (pu > 15) { P.line(xu, y0 - pu + 1, xu, y0 - 7, 'pb-pline'); P.head(xu, y0 - pu, -PI / 2, 'pb-phead', 6); } }
         }
-        /* lengths below the carrier, clear of its hatching */
-        var yd1 = ys + 28, yd2 = yd1 + 22;
-        var yl0 = o.type === 'tilt' ? y0 + gy(0) + tp + 2 : ys - 4, yr0 = o.type === 'tilt' ? y0 + gy(1) + tp + 2 : ys - 4;   /* from the pad's corners */
-        P.line(xl, yl0, xl, yd2 + 4, 'wd-ext'); P.line(xr, yr0, xr, yd1 + 4, 'wd-ext');
-        P.line(xl, yd1, xr, yd1, 'wd-dim'); P.head(xl, yd1, PI, 'bs-dimhead', 6); P.head(xr, yd1, 0, 'bs-dimhead', 6);
-        if (o.t) { P.text((xl + xr) / 2, yd1 - 5, o.t.L, 'wd-dtxt cd-bg', 'middle'); }
-        var xm = xl + Lp * (o.type === 'fixed' ? w : (o.aF || 0.6));
-        P.line(xm, ys - 4, xm, yd2 + 4, 'wd-ext');
-        P.line(xl, yd2, xm, yd2, 'wd-dim'); P.head(xl, yd2, PI, 'bs-dimhead', 6); P.head(xm, yd2, 0, 'bs-dimhead', 6);
-        if (o.t) { P.text((xl + xm) / 2, yd2 - 5, o.t.part, 'wd-dtxt cd-bg', 'middle'); }
-        return svg(W, yd2 + 12, P, 'One ' + (o.type === 'fixed' ? 'fixed pad with its taper' : 'tilting pad on its pivot') + ' cut along the mean circle, the collar sliding over it on a film of oil');
+        /* the sliding speed */
+        var tU = o.t && o.t.U ? o.t.U : '', al = 44, tot = al + 8 + tU.length * 6.4, ax = (xl + xr) / 2 - tot / 2, yU = yc + 20;
+        P.line(ax, yU, ax + al - 6, yU, 'pb-turn'); P.head(ax + al, yU, 0, 'pb-turnhead', 7); if (tU) { P.text(ax + al + 8, yU + 4, tU, 'wd-dtxt', 'start'); }
+        /* the film at each end, measured outside the broken edges */
+        var xa = xB + 18, xb = xA - 18, gl = gy(0);
+        function film(x, x1, y, txt, name, anchor) {
+            P.line(x1, y0, x + (x > x1 ? 5 : -5), y0, 'wd-ext'); P.line(x > x1 ? xr + 3 : xl - 3, y, x + (x > x1 ? 5 : -5), y, 'wd-ext');
+            P.line(x, y0 - 16, x, y0, 'wd-dim'); P.head(x, y0, PI / 2, 'bs-dimhead', 5); P.line(x, y + 16, x, y, 'wd-dim'); P.head(x, y, -PI / 2, 'bs-dimhead', 5);
+            P.text(x + (x > x1 ? 9 : -9), (y0 + y) / 2 + (small ? -6 : 4), small ? name : name + ' ' + txt, 'wd-dtxt', anchor); if (small) { P.text(x + (x > x1 ? 9 : -9), (y0 + y) / 2 + 9, txt, 'wd-dtxt', anchor); }
+        }
+        if (o.t) { film(xa, xB + 3, y0 + hmPx, o.t.hmin, 'hmin', 'start'); film(xb, xA - 3, y0 + gl, o.t.h1, 'h1', 'end'); }
+        /* lengths below the ring, the shorter one nearer */
+        var yd1 = yR + 24, yd2 = yd1 + 25, xm = xl + Lp * (tilt ? af : w);
+        P.line(xl, yR + 3, xl, yd2 + 4, 'wd-ext'); P.line(xm, yR + 3, xm, yd1 + 4, 'wd-ext'); P.line(xr, yR + 3, xr, yd2 + 4, 'wd-ext');
+        [[xm, yd1, o.t && o.t.part], [xr, yd2, o.t && o.t.L]].forEach(function (q) { P.line(xl, q[1], q[0], q[1], 'wd-dim'); P.head(xl, q[1], PI, 'bs-dimhead', 6); P.head(q[0], q[1], 0, 'bs-dimhead', 6); if (q[2]) { P.text((xl + q[0]) / 2, q[1] - 5, q[2], 'wd-dtxt cd-bg', 'middle'); } });
+        return svg(W, yd2 + 12, P, 'One ' + (tilt ? 'tilting pad on its pivot' : 'fixed pad with its taper and land') + ' cut along the mean circle, the collar sliding over it on a film of oil');
     }
-    window.PBDRAW = { radial: radial, thrust: thrust, cut: cut };
+    window.PBDRAW = { radial: radial, thrust: thrust, side: side, cut: cut };
 })();

@@ -171,16 +171,17 @@
             return svg(W, H, s, 'A shaft collar pressing on its seat, cut through the axis');
         }
         if (k === 'belt') {
-            var th = Math.max(0.05, Math.min(o.x[3], 359)) * Math.PI / 180, Rb = 70, cyb = 125, st = Math.PI / 2 + th / 2;
+            var deg = Math.max(0.05, o.x[3]), full = Math.floor(deg / 360 + 1e-9), rest = Math.max(0, deg - 360 * full), th = rest * Math.PI / 180, Rb = 70, cyb = 125, st = Math.PI / 2 + th / 2;
             /* the rope wraps from angle st down round to st − th, measured from the positive x axis, y up */
             var pA = [cx + Rb * Math.cos(st), cyb - Rb * Math.sin(st)], pB = [cx + Rb * Math.cos(st - th), cyb - Rb * Math.sin(st - th)];
             s += '<circle cx="' + cx + '" cy="' + cyb + '" r="' + (Rb - 3) + '" class="wd-part2"></circle><circle cx="' + cx + '" cy="' + cyb + '" r="6" class="pn-hole"></circle>';
-            s += '<path d="M' + f(pA[0]) + ',' + f(pA[1]) + ' A' + Rb + ',' + Rb + ' 0 ' + (th > Math.PI ? 1 : 0) + ' 1 ' + f(pB[0]) + ',' + f(pB[1]) + '" class="wd-loadarc" stroke-width="3"></path>';
+            if (full) { s += '<circle cx="' + cx + '" cy="' + cyb + '" r="' + Rb + '" class="wd-loadarc" stroke-width="3"></circle>'; }
+            if (rest > 0.01) { s += '<path d="M' + f(pA[0]) + ',' + f(pA[1]) + ' A' + Rb + ',' + Rb + ' 0 ' + (th > Math.PI ? 1 : 0) + ' 1 ' + f(pB[0]) + ',' + f(pB[1]) + '" class="wd-loadarc" stroke-width="3"></path>'; }
             var tA = [-Math.sin(st), -Math.cos(st)], tB = [Math.sin(st - th), Math.cos(st - th)];
-            s += arrow(pA, [pA[0] + tA[0] * 80, pA[1] + tA[1] * 80]) + txt(pA[0] + tA[0] * 92, pA[1] + tA[1] * 92 + 4, lab('F1'), 'wd-ltxt');
-            s += arrow(pB, [pB[0] + tB[0] * 80, pB[1] + tB[1] * 80]) + txt(pB[0] + tB[0] * 92, pB[1] + tB[1] * 92 + 4, lab('F2'), 'wd-ltxt');
-            s += txt(cx, cyb + 28, lab('θ'), 'wd-dtxt') + txt(cx, 238, lab('μ'), 'wd-dtxt');
-            return svg(W, H, s, 'Rope wrapped round a drum');
+            s += arrow(pA, [pA[0] + tA[0] * 80, pA[1] + tA[1] * 80]) + txt(pA[0] + tA[0] * (tA[0] < -0.5 ? 86 : 92), pA[1] + tA[1] * 92 + 4, lab('F1'), 'wd-ltxt', tA[0] < -0.5 ? 'end' : tA[0] > 0.5 ? 'start' : undefined);
+            s += arrow(pB, [pB[0] + tB[0] * 80, pB[1] + tB[1] * 80]) + txt(pB[0] + tB[0] * (tB[0] > 0.5 ? 86 : 92), pB[1] + tB[1] * 92 + 4, lab('F2'), 'wd-ltxt', tB[0] > 0.5 ? 'start' : tB[0] < -0.5 ? 'end' : undefined);
+            s += txt(cx, cyb + 28, lab('θ'), 'wd-dtxt') + (full ? txt(cx, cyb - 18, full + (full > 1 ? ' turns' : ' turn') + (rest > 0.01 ? ' + ' + String(+rest.toFixed(1)) + '°' : ''), 'wd-dtxt') : '') + txt(cx, 238, lab('μ'), 'wd-dtxt');
+            return svg(W, H, s, 'Rope wrapped around a drum');
         }
         if (k === 'roll') {
             var Rw = 70, yg = 200, cw = cx - 20;

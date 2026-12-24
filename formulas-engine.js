@@ -9,6 +9,8 @@
     var POS = 1e-12, BIG = 1e12, TINY = 1e-80;        /* TINY: a volume or inertia of the smallest sizes a page takes */
     /* the sum of two terms that may cancel: nothing left but rounding is nothing */
     function sum(a, b) { var r = a + b; return Math.abs(r) <= 1e-15 * (Math.abs(a) + Math.abs(b)) ? 0 : r; }
+    /* 1 + coefficient × change of temperature has to stay above zero: a part or a liquid cannot shrink to nothing */
+    function grows(k, what) { return k > 0 ? '' : 'The coefficient times the change of temperature gives ' + what + ' a size of zero or less, 1 + coefficient × (T2 − T1) = ' + String(+k.toPrecision(3)).replace('-', '−') + '. Lower the coefficient or the change of temperature.'; }
     /* the times at which a body at speed V under the acceleration a has moved by s: the roots of ½ a t² + V t − s = 0 above zero, the
        discriminant held at nothing when it is only rounding away from it */
     function times(V, a, s) {
@@ -18,7 +20,7 @@
         r = r.filter(function (x) { return isFinite(x) && x > 0; }).sort(function (x, y) { return x - y; });
         return r.length > 1 && r[1] - r[0] <= 1e-12 * r[1] ? [r[0]] : r;
     }
-    var STILL = 'With no speed at either end the body does not cover the distance.', AWAY = 'The acceleration must act towards the end velocity, so that the time between the two is not negative.';
+    var STILL = 'With zero speed at both ends the body does not cover the distance.', AWAY = 'The acceleration must act towards the end velocity, so that the time between the two is not negative.';
     function moves(i, j) { return function (x) { return x[i] === 0 && x[j] === 0 ? STILL : ''; }; }
     function towards(x) { return (x[2] - x[1]) * x[3] < 0 || (x[2] !== x[1] && x[3] === 0) ? AWAY : ''; }
     function L(s, n, d) { return v(s, n, 'm', POS, 1e6, d); }
@@ -116,7 +118,7 @@
             { id: 'ek1', n: 'Kinetic energy of rotation, from the moment of inertia', eq: 'Ek = ½ I (π n ÷ 30)²', vars: [v('Ek', 'Kinetic energy', 'energy', 0, 1e15, 0), N('n', 'Speed', 1500), v('I', 'Moment of inertia', 'inert', POS, 1e12, 0.5)], f: function (x) { return 0.5 * x[2] * Math.pow(RPM * x[1], 2); } },
             { id: 'ek2', n: 'Kinetic energy of rotation, from mass and radius of gyration', eq: 'Ek = ½ m k² (π n ÷ 30)²', vars: [v('Ek', 'Kinetic energy', 'energy', 0, 1e15, 0), L('k', 'Radius of gyration', 0.15), N('n', 'Speed', 1500), v('m', 'Mass', 'mass', POS, 1e9, 20)],
                 f: function (x) { return 0.5 * x[3] * x[1] * x[1] * Math.pow(RPM * x[2], 2); } },
-            { id: 'wk', n: 'Work of a torque turning for a time', eq: 'W = M π n t ÷ 30', vars: [v('W', 'Work', 'energy', -1e15, 1e15, 0), v('M', 'Torque', 'moment', -1e12, 1e12, 100), N('n', 'Speed', 1500), T('t', 'Time', 60)], f: function (x) { return x[1] * RPM * x[2] * x[3]; } }],
+            { id: 'wk', n: 'Work of a torque over a time', eq: 'W = M π n t ÷ 30', vars: [v('W', 'Work', 'energy', -1e15, 1e15, 0), v('M', 'Torque', 'moment', -1e12, 1e12, 100), N('n', 'Speed', 1500), T('t', 'Time', 60)], f: function (x) { return x[1] * RPM * x[2] * x[3]; } }],
         friction: [
             { id: 'sl', n: 'Sliding friction', eq: 'F = μ Q', draw: 'slide', vars: [v('F', 'Friction force', 'force', 0, 1e15, 0), v('Q', 'Force square to the surfaces', 'force', POS, 1e15, 1000), v('μ', 'Friction coefficient', null, 1e-6, 10, 0.15, 'fric')], f: function (x) { return x[2] * x[1]; } },
             { id: 'vg', n: 'Friction in an asymmetric V-groove', cond: 'Asymmetric', condHint: 'Flanks at different angles, or of different materials', eq: 'F = Q (μ1 cos β2 + μ2 cos β1) ÷ sin(β1 + β2)', draw: 'vgroove',
@@ -136,17 +138,17 @@
                 f: function (x) { return x[1] * Math.exp(x[2] * x[3] * RAD); } },
             { id: 'rl', n: 'Rolling resistance of a wheel or roller', eq: 'F = Q ξ ÷ r', draw: 'roll', vars: [v('F', 'Rolling resistance', 'force', 0, 1e15, 0), v('Q', 'Load on the wheel', 'force', POS, 1e15, 5000), v('ξ', 'Lever arm of rolling resistance', 'len', 1e-9, 1000, 0.5, 'rollA'), v('r', 'Radius of the wheel', 'len', POS, 1e6, 250)],
                 f: function (x) { return x[1] * x[2] / x[3]; } },
-            { id: 'tr', n: 'Resistance of a vehicle from its traction coefficient', eq: 'F = fr Q', draw: 'roll', vars: [v('F', 'Force to keep it moving', 'force', 0, 1e15, 0), v('Q', 'Weight on the wheels', 'force', POS, 1e15, 15000), v('fr', 'Traction coefficient', null, 1e-6, 10, 0.02, 'rollB')],
+            { id: 'tr', n: 'Resistance of a vehicle from its traction coefficient', eq: 'F = fr Q', draw: 'roll', vars: [v('F', 'Force to maintain motion', 'force', 0, 1e15, 0), v('Q', 'Weight on the wheels', 'force', POS, 1e15, 15000), v('fr', 'Traction coefficient', null, 1e-6, 10, 0.02, 'rollB')],
                 f: function (x) { return x[2] * x[1]; } }],
         heat: [
             { id: 'lx', n: 'Linear expansion', eq: 'L = L1 (1 + α (T2 − T1))', vars: [v('L', 'Length at T2', 'len', POS, 1e9, 0), v('T1', 'Temperature at the start', 'temp', -273, 3000, 20), v('T2', 'Temperature at the end', 'temp', -273, 3000, 120), v('L1', 'Length at T1', 'len', POS, 1e9, 1000), v('α', 'Coefficient of linear expansion', 'expan', -1e3, 1e4, 12, 'alpha')],
-                f: function (x) { return x[3] * (1 + x[4] * 1e-6 * (x[2] - x[1])); } },
+                f: function (x) { return x[3] * (1 + x[4] * 1e-6 * (x[2] - x[1])); }, chk: function (x) { return grows(1 + x[4] * 1e-6 * (x[2] - x[1]), 'the part'); } },
             { id: 'lx2', n: 'Linear expansion of two parts end to end', eq: 'L = L1 (1 + α1 ΔT) + L2 (1 + α2 ΔT),  ΔT = T2 − T1',
                 vars: [v('L', 'Length of both at T2', 'len', POS, 1e9, 0), v('T1', 'Temperature at the start', 'temp', -273, 3000, 20), v('T2', 'Temperature at the end', 'temp', -273, 3000, 120), v('L1', 'Length of part 1 at T1', 'len', POS, 1e9, 600), v('α1', 'Coefficient of expansion of part 1', 'expan', -1e3, 1e4, 12, 'alpha'),
                     v('L2', 'Length of part 2 at T1', 'len', POS, 1e9, 400), v('α2', 'Coefficient of expansion of part 2', 'expan', -1e3, 1e4, 24, 'alpha')],
-                f: function (x) { var d = x[2] - x[1]; return x[3] * (1 + x[4] * 1e-6 * d) + x[5] * (1 + x[6] * 1e-6 * d); } },
+                f: function (x) { var d = x[2] - x[1]; return x[3] * (1 + x[4] * 1e-6 * d) + x[5] * (1 + x[6] * 1e-6 * d); }, chk: function (x) { var d = x[2] - x[1]; return grows(1 + x[4] * 1e-6 * d, 'part 1') || grows(1 + x[6] * 1e-6 * d, 'part 2'); } },
             { id: 'vx', n: 'Volume expansion of a liquid', eq: 'V = V1 (1 + β (T2 − T1))', vars: [v('V', 'Volume at T2', 'vol', POS, 1e9, 0), v('T1', 'Temperature at the start', 'temp', -273, 3000, 20), v('T2', 'Temperature at the end', 'temp', -273, 3000, 60), v('V1', 'Volume at T1', 'vol', POS, 1e9, 0.1), v('β', 'Coefficient of volume expansion', 'expv', -1e3, 1e4, 2.07, 'beta')],
-                f: function (x) { return x[3] * (1 + x[4] * 1e-4 * (x[2] - x[1])); } },
+                f: function (x) { return x[3] * (1 + x[4] * 1e-4 * (x[2] - x[1])); }, chk: function (x) { return grows(1 + x[4] * 1e-4 * (x[2] - x[1]), 'the liquid'); } },
             { id: 'qm', n: 'Heat to melt a solid', eq: 'Q = Lf m', vars: [v('Q', 'Heat', 'heat', 0, 1e18, 0), v('Lf', 'Latent heat of melting', 'lh', 0, 1e9, 335000, 'fus'), v('m', 'Mass', 'mass', POS, 1e9, 10)], f: function (x) { return x[1] * x[2]; } },
             { id: 'qh', n: 'Heat to warm a body', eq: 'Q = cp m (T2 − T1)', vars: [v('Q', 'Heat', 'heat', -1e18, 1e18, 0), v('cp', 'Specific heat capacity', 'cp', POS, 1e6, 4180, 'cp'), v('m', 'Mass', 'mass', POS, 1e9, 10), v('T1', 'Temperature at the start', 'temp', -273, 3000, 20), v('T2', 'Temperature at the end', 'temp', -273, 3000, 80)],
                 f: function (x) { return x[1] * x[2] * (x[4] - x[3]); } },
@@ -155,8 +157,13 @@
             { id: 'pump', n: 'Pump', eq: 'P = ρ g Q h ÷ η', draw: 'pump', vars: [v('P', 'Power of the motor', 'pow', POS, 1e9, 0), v('ρ', 'Density of the liquid', 'dens', 1, 1e5, 1000, 'fluid'), v('Q', 'Flow', 'm3h', POS, 1e9, 36), v('h', 'Head, the height lifted with the losses', 'm', POS, 1e6, 20), v('η', 'Efficiency of pump and motor', null, 0.01, 1, 0.6)],
                 f: function (x) { return x[1] * G * x[2] / 3600 * x[3] / x[4] / 1000; } },
             { id: 'fan', n: 'Fan or blower', eq: 'P = Q Δp ÷ η', draw: 'fan', vars: [v('P', 'Power of the motor', 'pow', POS, 1e9, 0), v('Q', 'Flow', 'm3h', POS, 1e9, 3600), v('Δp', 'Pressure rise', 'bar', POS, 1e4, 0.05), v('η', 'Efficiency of fan and motor', null, 0.01, 1, 0.6)],
-                f: function (x) { return x[1] / 3600 * x[2] * 1e5 / x[3] / 1000; } },
-            { id: 'hoist', n: 'Hoist, lift or inclined conveyor', eq: 'P = m g v sin α ÷ η', draw: 'hoist', vars: [v('P', 'Power of the motor', 'pow', POS, 1e9, 0), v('m', 'Mass lifted', 'mass', POS, 1e9, 1000), SP('v', 'Speed along the path', 0.5, POS), v('α', 'Slope of the path, 90° for straight up', 'deg', 0.01, 90, 90), v('η', 'Efficiency of the drive', null, 0.01, 1, 0.6)],
+                f: function (x) { return x[1] / 3600 * x[2] * 1e5 / x[3] / 1000; },
+                /* the classes of ISO 13349 by the pressure rise in standard air, in bar, and the power that an isentropic compression from the
+                   atmosphere needs as a share of Q Δp: κ/(κ−1) p1 ((1 + Δp/p1)^((κ−1)/κ) − 1) ÷ Δp, with κ 1.4 and p1 1.01325 bar */
+                range: [[0.02, 'Low-pressure fan', 'Neglected'], [0.1, 'Medium-pressure fan', 'Optional'], [0.3, 'High-pressure fan', 'Required'], [Infinity, 'Compressor', 'Required']],
+                kp: function (dp) { var q = dp / 1.01325; return q > 1e-6 ? 3.5 * (Math.pow(1 + q, 1 / 3.5) - 1) / q : 1; },
+                warn: function (x) { return x[2] > 0.3 * (1 + 1e-9) ? ['Outside the range for a fan', '', 'text-bg-danger'] : x[2] > 0.1 * (1 + 1e-9) ? ['Compressibility not included', ''] : null; } },
+            { id: 'hoist', n: 'Hoist, lift or inclined conveyor', eq: 'P = m g v sin α ÷ η', draw: 'hoist', vars: [v('P', 'Power of the motor', 'pow', POS, 1e9, 0), v('m', 'Mass lifted', 'mass', POS, 1e9, 1000), SP('v', 'Speed along the path', 0.5, POS), v('α', 'Slope of the path, 90° for vertical', 'deg', 0.01, 90, 90), v('η', 'Efficiency of the drive', null, 0.01, 1, 0.6)],
                 f: function (x) { return x[1] * G * x[2] * Math.sin(x[3] * RAD) / x[4] / 1000; } }]
     };
     /* the value of variable i that makes the formula give x[0]: scan its range for a change of sign, then halve; of several, the one

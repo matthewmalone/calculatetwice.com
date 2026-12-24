@@ -121,7 +121,7 @@
         /* the pitch diameter the pressure asks for, with the nut twice as high as d2 and the thread half the pitch deep */
         o.d2prop = Math.sqrt(I.SFp * Q / (PI * 2 * 0.5 * o.pD));
         o.checks = {
-            raise: isFinite(o.Tup), lock: o.selfLock, strength: o.SFs >= I.SFs, buckling: !I.comp || o.SFb >= o.SFbReq, pressure: o.SFp >= I.SFp, speed: o.n <= 0.8 * o.ncr
+            raise: isFinite(o.Tup), lock: o.selfLock, strength: o.SFs >= I.SFs, buckling: !I.comp || o.SFb >= o.SFbReq, pressure: o.SFp >= I.SFp, speed: o.n <= 0.8 * o.ncr, travel: !(I.dx > (I.L - o.h) * (1 + 1e-9))
         };
         return o;
     }

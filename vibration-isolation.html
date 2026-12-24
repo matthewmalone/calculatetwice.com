@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibration Isolation Calculator: Transmissibility and Mounts – Calculate Twice</title>
+    <meta name="description" content="Machine mounts and springs: transmissibility, isolation efficiency, natural frequency and static deflection, and the stiffness needed for a target.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/vibration-isolation.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Vibration Isolation Calculator: Transmissibility and Mounts – Calculate Twice">
+    <meta property="og:description" content="Machine mounts and springs: transmissibility, isolation efficiency, natural frequency and static deflection, and the stiffness needed for a target.">
+    <meta property="og:url" content="https://www.calculatetwice.com/vibration-isolation.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Vibration Isolation Calculator: Transmissibility and Mounts – Calculate Twice">
+    <meta name="twitter:description" content="Machine mounts and springs: transmissibility, isolation efficiency, natural frequency and static deflection, and the stiffness needed for a target.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/vibration-isolation.html#app", "name": "Vibration Isolation Calculator", "alternateName": "Vibration Isolation", "url": "https://www.calculatetwice.com/vibration-isolation.html", "description": "Machine mounts and springs: transmissibility, isolation efficiency, natural frequency and static deflection, and the stiffness needed for a target.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Vibration and Rotordynamics", "about": [{"@type": "Thing", "name": "Vibration Isolation"}, {"@type": "Thing", "name": "Vibration and Rotordynamics"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["W. T. Thomson, Theory of Vibration with Applications: transmissibility and vibration isolation.", "C. M. Harris and A. G. Piersol, Harris' Shock and Vibration Handbook: isolators, dynamic stiffness of rubber."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/vibration-isolation.html#webpage", "url": "https://www.calculatetwice.com/vibration-isolation.html", "name": "Vibration Isolation Calculator: Transmissibility and Mounts – Calculate Twice", "description": "Machine mounts and springs: transmissibility, isolation efficiency, natural frequency and static deflection, and the stiffness needed for a target.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "breadcrumb": {"@id": "https://www.calculatetwice.com/vibration-isolation.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/vibration-isolation.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/vibration-isolation.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Motion and Friction", "item": "https://www.calculatetwice.com/#sec-motion-and-friction"}, {"@type": "ListItem", "position": 3, "name": "Vibration and Rotordynamics", "item": "https://www.calculatetwice.com/#grp-vibration"}, {"@type": "ListItem", "position": 4, "name": "Vibration Isolation", "item": "https://www.calculatetwice.com/vibration-isolation.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#vibration-isolation">Vibration Isolation</a>
+        <a href="#machine">Machine</a>
+        <a href="#mounts">Mounts</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="vibration-isolation">
+        <h1 class="mb-3">Vibration Isolation</h1>
+        <p>Select mounts that isolate the vibration of a machine from the floor. Enter the required isolation to find the stiffness and static deflection of the mounts, or check existing mounts.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Vibration Isolation</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#machine" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln sl-ln1"></span>Transmissibility</li>
+                <li><span class="sm-ln pl-ln-req"></span>Nothing isolated</li>
+                <li><span class="sm-ln sl-ln2"></span>90 %</li>
+                <li><span class="sm-ln vi-lnd"></span>70, 80 and 95 %</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="machine">
+        <h2 class="border-top pt-4 mt-5">Machine</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Mass of the machine and its frame</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_m" data-k="m" data-kind="mass" data-min="1e-06" data-max="1000000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_fu">
+            <span class="calc-label" id="fuLabel">Excitation in</span>
+            <div class="btn-group" role="group" aria-labelledby="fuLabel">
+                <input type="radio" class="btn-check" name="fu" id="fu_rpm" value="rpm" data-k="fu" autocomplete="off"><label class="btn btn-outline-secondary" for="fu_rpm">rpm</label>
+                <input type="radio" class="btn-check" name="fu" id="fu_hz" value="hz" data-k="fu" autocomplete="off"><label class="btn btn-outline-secondary" for="fu_hz">Hz</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Speed<span class="calc-hint">The lowest speed of the drive is the most difficult to isolate</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_n" data-k="n" data-min="0.0001" data-max="60000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="r_f">
+            <label for="in_f">Excitation frequency</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_f" data-k="f" data-min="1e-06" data-max="1000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text">Hz</span></div>
+        </div>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Exciting force amplitude<span class="calc-hint">Optional, for the force on the floor and the motion</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="force" data-min="0" data-max="1000000000000.0" data-null data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force"></span></div>
+        </div>
+    </section>
+
+    <section id="mounts">
+        <h2 class="border-top pt-4 mt-5">Mounts</h2>
+        <div class="calc-row" id="r_N">
+            <label for="in_N">Number of mounts</label>
+            <input type="number" class="form-control" id="in_N" data-k="N" data-min="1" data-max="1000" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Work from</label>
+            <select class="form-select" id="in_by" data-k="by"><option value="eff">Isolation required</option><option value="k">Stiffness of one mount</option><option value="defl">Static deflection</option></select>
+        </div>
+        <div class="calc-row" id="r_eff">
+            <label for="in_eff">Isolation required<span class="calc-hint">Fraction of the force not transmitted to the floor</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eff" data-k="eff" data-min="0.1" data-max="99.9" data-d="2" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_k">
+            <label for="in_k">Dynamic stiffness of one mount</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_k" data-k="k" data-kind="stiff" data-min="1e-06" data-max="1000000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stiff"></span></div>
+        </div>
+        <div class="calc-row" id="r_defl">
+            <label for="in_defl">Static deflection<span class="calc-hint">Under the weight of the machine</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_defl" data-k="defl" data-kind="len" data-min="1e-06" data-max="100000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_z">
+            <label for="in_z">Damping ratio, ζ<span class="calc-hint">Steel springs 0.2 to 1, natural rubber 3 to 6, other rubber 5 to 20</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_z" data-k="z" data-min="0" data-max="70" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_q">
+            <label for="in_q">Dynamic ÷ static stiffness<span class="calc-hint">Steel springs 1, rubber 1.2 to 2, often about 1.5</span></label>
+            <input type="number" class="form-control" id="in_q" data-k="q" data-min="0.5" data-max="5" data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A machine on flexible mounts transmits less of its exciting force once the excitation is more than 1.41 times the natural frequency on the mounts. Below that the mounts amplify the force.</li>
+            <li>Aim for a ratio of 3 or more. It isolates about 87 % without damping. A ratio of 2 gives 67 %, and 4 gives 93 %.</li>
+            <li>The static deflection indicates the required flexibility of the mounts. A low-speed machine needs a deflection too large for rubber, and steel springs are used from about 12 mm.</li>
+            <li>Damping reduces the isolation above resonance but limits the motion as the machine passes through resonance at start and stop.</li>
+            <li>Rubber is stiffer under vibration than under a steady load. The natural frequency follows the dynamic stiffness, the deflection the static one.</li>
+            <li>The floor is taken as rigid. On a flexible floor the static deflection of the mounts should be several times that of the floor.</li>
+            <li>Only vertical motion is considered. Place the mounts so that each carries the same load, or choose them for equal deflection.</li>
+            <li>Pipes, cables and shafts joined to the machine need flexible connections, otherwise they transmit the vibration past the mounts.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>W. T. Thomson, Theory of Vibration with Applications: transmissibility and vibration isolation.</li>
+            <li>C. M. Harris and A. G. Piersol, Harris' Shock and Vibration Handbook: isolators, dynamic stiffness of rubber.</li>
+            <li>A. J. Alder and K. N. G. Fuller, elastomeric isolation mounts for buildings, and J. Picken, H. Ahmadi and A. Muhr, laminated rubber isolators, Institute of Acoustics: dynamic stiffness and damping of rubber mounts.</li>
+            <li>The data sheet of the mount gives the values for final work.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Isolation</h3>
+<dl class="eq-list">
+<dt>Frequency ratio</dt><dd><span class="eq"><var>r</var> = <span class="eq-fr"><span><var>f</var></span><span><var>f</var><sub>n</sub></span></span>, <var>f</var> = <span class="eq-fr"><span><var>n</var></span><span>60</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Frequency ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Excitation frequency</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>n</sub></span></th><td>Natural frequency on the mounts</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Transmissibility</dt><dd><span class="eq"><var>T</var><sub>R</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>1 + (2<var>ζ</var><var>r</var>)<sup>2</sup></span><span>(1 − <var>r</var><sup>2</sup>)<sup>2</sup> + (2<var>ζ</var><var>r</var>)<sup>2</sup></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>R</sub></span></th><td>Transmissibility</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Frequency ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Damping ratio</td><td>–</td></tr></tbody></table></dd>
+<dt>Isolation efficiency</dt><dd><span class="eq"><var>η</var> = 1 − <var>T</var><sub>R</sub></span><span class="eq-note">A negative value means that the mounts amplify the force</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Isolation efficiency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>R</sub></span></th><td>Transmissibility</td><td>–</td></tr></tbody></table></dd>
+<dt>Level on the floor</dt><dd><span class="eq"><var>L</var> = 20 <span class="eq-fn">log</span> <span class="eq-fr"><span>1</span><span><var>T</var><sub>R</sub></span></span></span><span class="eq-note">Reduction in dB</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var><sub>R</sub></span></th><td>Transmissibility</td><td>–</td></tr></tbody></table></dd>
+<dt>Frequency ratio for a target</dt><dd><span class="eq"><var>r</var><sup>4</sup> + <var>r</var><sup>2</sup> (4<var>ζ</var><sup>2</sup> − 2 − <span class="eq-fr"><span>4<var>ζ</var><sup>2</sup></span><span><var>T</var><span class="eq-ss"><sup>2</sup><sub>R</sub></span></span></span>) + 1 − <span class="eq-fr"><span>1</span><span><var>T</var><span class="eq-ss"><sup>2</sup><sub>R</sub></span></span></span> = 0</span><span class="eq-note">Solved for the positive root</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Frequency ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Damping ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>R</sub></span></th><td>Transmissibility</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Mounts</h3>
+<dl class="eq-list">
+<dt>Natural frequency on the mounts</dt><dd><span class="eq"><var>f</var><sub>n</sub> = <span class="eq-fr"><span>1</span><span>2π</span></span> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>K</var></span><span><var>m</var></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>n</sub></span></th><td>Natural frequency on the mounts</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Dynamic stiffness of all mounts</td><td>N/m</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the machine</td><td>kg</td></tr></tbody></table></dd>
+<dt>Stiffness</dt><dd><span class="eq"><span class="eq-one"><var>K</var> = <var>m</var> (2π<var>f</var><sub>n</sub>)<sup>2</sup></span><span class="eq-one"><var>k</var> = <span class="eq-fr"><span><var>K</var></span><span><var>N</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Dynamic stiffness of all mounts</td><td>N/m</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the machine</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>n</sub></span></th><td>Natural frequency on the mounts</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Dynamic stiffness of one mount</td><td>N/m</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of mounts</td><td>–</td></tr></tbody></table></dd>
+<dt>Static deflection</dt><dd><span class="eq"><var>δ</var><sub>st</sub> = <span class="eq-fr"><span><var>q</var> <var>m</var> <var>g</var></span><span><var>K</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>δ</var><sub>st</sub></span></th><td>Static deflection</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Dynamic over static stiffness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the machine</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Dynamic stiffness of all mounts</td><td>N/m</td></tr></tbody></table></dd>
+<dt>Load on one mount</dt><dd><span class="eq"><var>W</var> = <span class="eq-fr"><span><var>m</var> <var>g</var></span><span><var>N</var></span></span></span><span class="eq-note">With the centre of mass over the middle of the mounts</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Load on one mount</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass of the machine</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Gravity, 9.80665</td><td>m/s²</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Number of mounts</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Forces and Motion</h3>
+<dl class="eq-list">
+<dt>Force on the floor</dt><dd><span class="eq"><var>F</var><sub>T</sub> = <var>F</var> <var>T</var><sub>R</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var><sub>T</sub></span></th><td>Force amplitude on the floor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Exciting force amplitude</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>R</sub></span></th><td>Transmissibility</td><td>–</td></tr></tbody></table></dd>
+<dt>Amplitude of the machine</dt><dd><span class="eq"><var>X</var> = <span class="eq-fr"><span><var>F</var></span><span><var>K</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(1 − <var>r</var><sup>2</sup>)<sup>2</sup> + (2<var>ζ</var><var>r</var>)<sup>2</sup></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>X</var></span></th><td>Amplitude of the machine</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Exciting force amplitude</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Dynamic stiffness of all mounts</td><td>N/m</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Frequency ratio</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>ζ</var></span></th><td>Damping ratio</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="forced-vibration-response.html">Forced Vibration Response</a><span class="text-body-secondary">Amplitude and phase under a harmonic force, an unbalance or a moving base.</span></li>
+            <li><a href="natural-frequency.html">Natural Frequency</a><span class="text-body-secondary">A mass on springs, linear or torsional.</span></li>
+            <li><a href="rotor-balancing.html">Rotor Balancing</a><span class="text-body-secondary">Correction weights and the residual unbalance allowed.</span></li>
+            <li><a href="compression-spring.html">Compression Spring</a><span class="text-body-secondary">Stiffness and strength of a coil spring.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#vibration-isolation" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="chart-draw.js?v=23ad102a53"></script>
+<script src="vibration.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, V = window.VIBRATION;
+    if (!U || !D || !V) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    function freq(S) { return S.fu === 'rpm' ? S.n / 60 : S.f; }
+    U.page({
+        key: 'ct.isolation.v1', anchor: 'vibration-isolation', name: 'Machine on mounts',
+        def: { u: 'si', m: 500, fu: 'rpm', n: 1450, f: 24.17, F: null, N: 4, by: 'eff', eff: 90, k: 150, defl: 5, z: 5, q: 1.2 },
+        rows: function (S) { $('r_n').hidden = S.fu !== 'rpm'; $('r_f').hidden = S.fu !== 'hz'; $('r_eff').hidden = S.by !== 'eff'; $('r_k').hidden = S.by !== 'k'; $('r_defl').hidden = S.by !== 'defl'; },
+        after: function (S, k) { if (k === 'fu') { if (S.fu === 'rpm') { S.n = +(S.f * 60).toPrecision(8); } else { S.f = +(S.n / 60).toPrecision(8); } return true; } },
+        calc: function (S) { var r = V.isolate({ m: S.m, n: S.N, f: freq(S), z: S.z / 100, ratio: S.q, by: S.by, k: S.k * 1000, defl: S.defl / 1000, eff: S.eff / 100, F: S.F || 0 }); return isFinite(r.T) && isFinite(r.x) ? r : { err: 'Without damping the motion has no limit at resonance.', badge: 'Resonance' }; },
+        out: function (S, r, H) {
+            var e = 100 * r.eff, T = S.by === 'eff';
+            H.place(e > 0 ? sig(e, 3) + ' % isolated' : 'Amplified ' + sig(r.T, 3) + ' times', S.N + (S.N > 1 ? ' mounts' : ' mount') + ', ' + show('mass', S.m, 4) + ' at ' + (S.fu === 'rpm' ? sig(S.n, 4) + ' rpm' : sig(S.f, 4) + ' Hz'));
+            H.status(r.zone < 0 ? 'No isolation' : r.zone === 0 ? 'Little isolation' : 'Isolates', r.zone < 0 ? 'danger' : r.zone === 0 ? 'warning' : 'success');
+            H.facts([['Isolation efficiency', sig(e, 4) + NB + '%', 'Transmissibility ' + sig(r.T, 3), r.zone > 0 ? true : r.zone < 0 ? false : undefined], ['Natural frequency', sig(r.fn, 4) + NB + 'Hz', sig(r.fn * 60, 4) + ' rpm on the mounts'], ['Frequency ratio', sig(r.x, 4), 'At least 1.41 to isolate, 3 or more is typical'], ['Static deflection', show('len', r.d * 1000, 4), T ? 'Needed' : 'Under the weight'],
+                ['Stiffness of one mount', show('stiff', r.k / 1000, 4), (T ? 'At most, ' : '') + (S.q !== 1 ? 'dynamic. Static ' + show('stiff', r.ks / 1000, 4) : 'static and dynamic')], ['Load on one mount', show('force', r.load, 4), show('mass', S.m / S.N, 4) + ' each']]);
+            var t = []; if (r.zone < 0) { t.push('The excitation is below 1.41 times the natural frequency, so the mounts transmit more force than a rigid fixing. Use softer mounts.'); } else if (r.zone === 0) { t.push('The ratio is under 2. Softer mounts isolate much better.'); }
+            if (r.d > 0.012 && r.zone > 0) { t.push('A deflection over ' + show('len', 12, 2) + ' requires steel or air springs.'); }
+            t.push(isFinite(r.Tp) ? 'Passing through resonance the force on the floor rises to ' + sig(r.Tp, 3) + ' times the exciting force at that speed in continuous operation.' : 'Without damping nothing limits the motion at resonance.'); H.note(t.join(' '));
+            H.table([['Excitation frequency', sig(freq(S), 5) + ' Hz', sig(freq(S) * 60, 5) + ' rpm'], ['Natural frequency on the mounts', sig(r.fn, 5) + ' Hz', sig(r.fn * 60, 5) + ' rpm'], ['Frequency ratio, r', sig(r.x, 5), ''], ['Transmissibility, TR', sig(r.T, 5), sig(20 * Math.log10(1 / r.T), 3) + ' dB less on the floor'], ['Isolation efficiency, η', sig(e, 4) + ' %', ''], ['Dynamic stiffness of all mounts, K', show('stiff', r.K / 1000, 5), ''], ['Dynamic stiffness of one mount, k', show('stiff', r.k / 1000, 5), ''],
+                ['Static stiffness of one mount', show('stiff', r.ks / 1000, 5), 'Dynamic ÷ ' + sig(S.q, 3)], ['Static deflection', show('len', r.d * 1000, 5), ''], ['Load on one mount', show('force', r.load, 5), 'Weight ÷ ' + S.N]].concat(r.X !== null ? [['Force on the floor, amplitude', show('force', r.Ft, 4), 'All mounts together'], ['Amplitude of the machine', show('len', r.X * 1000, 3), 'Peak, from the middle']] : []));
+            H.bar(e > 0 ? sig(e, 3) + ' % isolated' : 'Amplified', 'fn ' + sig(r.fn, 3) + ' Hz · deflection ' + show('len', r.d * 1000, 3) + ' · mount ' + show('stiff', r.k / 1000, 3));
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = V.machine({ n: S.N, W: Math.min(w, 420), lab: { m: show('mass', S.m, 4), k: S.N + ' × ' + show('stiff', r.k / 1000, 3), F: 'F', Ft: 'F × ' + sig(r.T, 3), d: 'δ ' + show('len', r.d * 1000, 3) } });
+            var xm = Math.max(4, r.x * 1.25), a = [], i, x, y; for (i = 0; i <= 500; i++) { x = xm * i / 500; y = V.trans(x, S.z / 100); a.push([x, y <= 6 ? y : NaN]); }
+            $('figB').innerHTML = U.chart({ W: Math.min(w, 540), H: 250, series: [{ pts: a, cls: 'sl-c1' }], name: 'Transmissibility', xName: 'Frequency ratio, r', xmin: 0, xmax: xm, hline: { v: 1, label: 'Rigid fixing' }, dots: r.T <= 6 ? [[r.x, r.T, 'Transmissibility ' + sig(r.T, 3)]] : [] });
+            var full = $('figC').clientWidth || w, f0 = freq(S), ku = S.fu === 'rpm' ? 60 : 1, lo = f0 * 0.4, hi = f0 * 2.5, E = [70, 80, 90, 95];
+            function d(f, e) { var q = V.isolate({ m: S.m, n: S.N, f: f, z: S.z / 100, ratio: S.q, by: 'eff', eff: e / 100, F: 0 }); return C.fromSI('len', q.d * 1000); }
+            $('figC').innerHTML = U.chart({ W: Math.min(full, 760), H: 250, xlog: true, ylog: true, series: E.map(function (e) { var p = [], j; for (j = 0; j <= 40; j++) { var f = lo * Math.pow(hi / lo, j / 40); p.push([f * ku, d(f, e)]); } return { pts: p, cls: e === 90 ? 'sl-c2' : 'vi-dash' }; }), name: 'Static deflection needed', unit: C.unit('len'), xName: S.fu === 'rpm' ? 'Speed (rpm)' : 'Excitation frequency (Hz)', xmin: lo * ku, xmax: hi * ku, dots: [[f0 * ku, C.fromSI('len', r.d * 1000), 'Deflection ' + show('len', r.d * 1000, 3)]] });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

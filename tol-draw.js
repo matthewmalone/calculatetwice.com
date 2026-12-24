@@ -24,7 +24,6 @@
         s += '<rect x="' + f(xs) + '" y="' + f(Y(x.es)) + '" width="' + f(zw) + '" height="' + f(Math.max(1.5, Y(x.ei) - Y(x.es))) + '" class="tz-shaft"><title>' + esc(o.shaft + ': ' + fmt(x.ei) + ' to ' + fmt(x.es)) + '</title></rect>';
         /* the limits, written inside each zone when it is tall enough, else just outside its top and bottom */
         function lab(xx, v, name, up) { return '<text x="' + f(xx) + '" y="' + f(Y(v) + (up ? -4 : 13)) + '" class="tz-lab tz-halo" text-anchor="middle">' + esc(name + ' ' + fmt(v)) + '</text>'; }
-        s += lab(xh + zw / 2, x.ES, 'ES', true) + lab(xh + zw / 2, x.EI, 'EI', false) + lab(xs + zw / 2, x.es, 'es', true) + lab(xs + zw / 2, x.ei, 'ei', false);
         s += '<text x="' + f(xh + zw / 2) + '" y="' + (H - 10) + '" class="pl-ctitle" text-anchor="middle">' + esc(o.hole) + '</text><text x="' + f(xs + zw / 2) + '" y="' + (H - 10) + '" class="pl-ctitle" text-anchor="middle">' + esc(o.shaft) + '</text>';
         /* a dimension between two levels, with extension lines from the zone edges that set it */
         function dim(xd, v1, x1from, v2, x2from, name, left) {
@@ -37,6 +36,7 @@
         var nMax = x.Cmax >= 0 ? 'Cmax' : 'Imin', nMin = x.Cmin >= 0 ? 'Cmin' : 'Imax';
         s += dim(xs + zw + 12, x.ES, xh + zw, x.ei, xs + zw, nMax, false);
         s += dim(xh - 12, x.EI, xh, x.es, xs, nMin, true);
+        s += lab(xh + zw / 2, x.ES, 'ES', true) + lab(xh + zw / 2, x.EI, 'EI', false) + lab(xs + zw / 2, x.es, 'es', true) + lab(xs + zw / 2, x.ei, 'ei', false);
         /* the fit to scale: one bar from the minimum to the maximum, clearance up, interference down */
         var top2 = Math.max(x.Cmax, x.Cmin), bot2 = Math.min(x.Cmax, x.Cmin);
         if (top2 > 0) { var a0 = Math.max(0, bot2); s += '<rect x="' + f(xf) + '" y="' + f(Y(top2)) + '" width="' + f(fw) + '" height="' + f(Math.max(1.5, Y(a0) - Y(top2))) + '" class="tz-clear"><title>Clearance up to ' + esc(mag(top2)) + '</title></rect>'; }

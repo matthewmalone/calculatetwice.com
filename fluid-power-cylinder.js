@@ -17,43 +17,105 @@
     function next(list, x, min) { for (var i = 0; i < list.length; i++) { if (list[i] >= x * (1 - 1e-9) && (!min || list[i] > min)) { return list[i]; } } return null; }
     function nearest(list, x) { return list.reduce(function (a, b) { return Math.abs(b - x) < Math.abs(a - x) ? b : a; }); }
 
-    /* ── Drawings ── the cylinder lying down, cap end on the left, cut along its axis.
-       o: W, H, D, d, x (how far out the rod is, 0 to 1), press ('cap' or 'rod': the end under pressure), t (labels: D, d, s, F, p1,
-       p2, q1, q2, v, m), out (which way the force or speed arrow points: 1 out, -1 in), cushion (share of the stroke, at the end the piston moves to), spring, mass */
+    /* ── Tube ── bore, then the usual outside diameters: honed steel tube (mm and in), and round tube of pneumatic cylinders (mm), stainless steel up to 25 mm, aluminium above */
+    var TUBES = { '25': [35, 40], '30': [40, 45], '32': [42, 45], '35': [45, 50], '40': [50, 55, 60], '45': [55, 60], '50': [60, 65, 70], '55': [65, 70, 75], '60': [70, 75, 80], '63': [73, 75, 78, 80], '65': [75, 80, 85], '70': [80, 85, 90], '75': [85, 90, 95],
+        '80': [90, 92, 95, 100, 105], '85': [95, 100, 105], '90': [100, 105, 110], '95': [105, 115, 120], '100': [110, 115, 120, 125], '105': [115, 125], '110': [125, 130, 140], '115': [130, 135, 140], '120': [130, 140, 145], '125': [140, 145, 150, 155],
+        '130': [145, 155, 160], '140': [160, 170], '150': [170, 180], '160': [180, 190, 200], '170': [200, 210], '180': [210, 220], '200': [220, 230, 245, 250], '220': [260, 270], '250': [280, 300] };
+    var TUBES_IN = { '1.5': [1.875, 2], '1.75': [2.25], '2': [2.375, 2.5], '2.25': [2.75], '2.5': [2.875, 3], '2.75': [3.25], '3': [3.5, 3.75], '3.25': [3.75, 4], '3.5': [4, 4.25], '3.75': [4.25], '4': [4.5, 4.75, 5], '4.25': [4.75, 5], '4.5': [5, 5.25, 5.5], '4.75': [5.25],
+        '5': [5.5, 5.75, 6], '5.5': [6.25, 6.5], '6': [6.75, 7], '6.5': [7.5], '7': [8], '8': [9], '9': [10], '10': [12] };
+    var TUBES_AIR = [[8, 9.3], [10, 11.3], [12, 13.3], [16, 17.3], [20, 21.3], [25, 26.5], [32, 37], [40, 45], [50, 55], [63, 68], [80, 86], [100, 106], [125, 132], [160, 167], [200, 210], [250, 262], [320, 336]];
+    var STEEL = 450e6 / 3, ALU = 110e6 / 3, INOX = 190e6 / 3;       /* permissible stress (Pa): a third of the yield strength of E355+SR, EN AW-6063 T5 and 1.4301 */
+    /* the von Mises stress at the bore of a closed tube, Lamé. k: outside diameter over the bore */
+    function tubeStress(p, k) { return Math.sqrt(3) * p * k * k / (k * k - 1); }
+    /* the outside diameter for a bore D (m) and a pressure p (Pa): the smallest usual size that keeps the stress permissible, or the calculated size rounded up. null when the tube cannot carry the pressure */
+    function tube(D, p, air) {
+        var mm = D * 1000, inch = D / IN, isIn = Math.abs(inch * 8 - Math.round(inch * 8)) < 0.005, S = !air ? STEEL : mm > 25.5 ? ALU : INOX, unit = isIn ? IN : MM, b = isIn ? Math.round(inch * 8) / 8 : mm, L = [], Do, i;
+        if (!(p < 0.6 * S / Math.sqrt(3))) { return null; }
+        var need = D / Math.sqrt(1 - Math.sqrt(3) * p / S);
+        if (!air) { L = (isIn ? TUBES_IN : TUBES)[String(+b.toFixed(3))] || []; }
+        else if (isIn) { L = [b + (b <= 6 ? 0.25 : b <= 8 ? 0.375 : 0.5)]; }
+        else { TUBES_AIR.forEach(function (q) { if (Math.abs(q[0] - mm) < 0.02) { L = [q[1]]; } }); }
+        for (i = 0; i < L.length; i++) { if (L[i] * unit >= need * (1 - 1e-9)) { Do = L[i] * unit; break; } }
+        if (!Do) {      /* a bore or a pressure without a usual size */
+            var w = !air ? (mm < 25 ? 4 : 5) : 0, st = isIn ? 0.25 : air ? 1 : 5;
+            if (air) { for (i = 0; i < TUBES_AIR.length - 1 && TUBES_AIR[i][0] < mm; i++) { } w = Math.max(0.6, (TUBES_AIR[i][1] - TUBES_AIR[i][0]) / 2); if (mm < 25) { st = 0.1; } }
+            Do = Math.ceil(Math.max(need, D + 2 * w * MM) / unit / st - 1e-6) * st * unit;
+        }
+        return { Do: Do, t: (Do - D) / 2, k: Do / D, S: S, sig: tubeStress(p, Do / D), p: p };
+    }
+    /* the row of the results table for it */
+    function tubeRow(tb) {
+        return ['Tube outside diameter, typical', tb ? U.show('mmd', tb.Do, 4) : 'None', tb ? 'Wall ' + U.show('mmd', tb.t, 3) + ', ' + (tb.S === STEEL ? 'steel E355' : tb.S === ALU ? 'aluminium' : 'stainless steel') + '. Stress ' + U.show('stress', tb.sig / 1e6, 3) + ' at ' + U.show('pbar', tb.p, 3) : 'The pressure exceeds the strength of the tube'];
+    }
+    /* ── Drawings ── the size of the drawing (px) for the space `room`. With a stroke, the bore, outside diameter, rod and stroke are to one scale; a long thin
+       cylinder keeps a bore of at least lo. Without a stroke, the bore grows and shrinks with its size around ref (m), and the length fills the space */
+    function clip(v, a, b) { return Math.max(a, Math.min(b, v)); }
+    function parts(hb) { return { cap: clip(hb * 0.18, 7, 20), pw: clip(hb * 0.2, 8, 22) }; }
+    function size(D, s, x, room, lo, hi, ref) {
+        var hb, p, run, out, fix;
+        if (s) {
+            var k = Math.min(room / (s * (1 + x) + D * 0.86), hi / D); hb = clip(D * k, lo, hi); p = parts(hb); fix = 2 * p.cap + p.pw + 0.3 * hb;
+            run = Math.min(Math.max(hb > D * k * 1.0001 ? Infinity : s * k, 48), (room - fix) / (1 + x)); out = run * x + 0.3 * hb;
+        } else { hb = clip((lo + hi) * 0.55 * Math.pow(D / ref, 0.35), lo, hi); p = parts(hb); out = room < 280 ? 36 : 64; run = room - out - 2 * p.cap - p.pw; }
+        return { hb: hb, len: 2 * p.cap + p.pw + run, out: out, all: 2 * p.cap + p.pw + run + out };
+    }
+    /* the cylinder lying down, cap end on the left, cut along its axis, with the bore and rod in proportion.
+       body(P, g) draws the cylinder alone: tube, end caps, piston, rod and ports. g: x0 (left face of the cap), xh (right face of the head), yc (axis),
+       hb (height of the bore), q (d over D), k (outside diameter of the tube over D), x (how far out the rod is, 0 to 1), re (end of the rod), fc and fr (the fluid at the cap and rod ends: 'p' supply,
+       'r' return), spring, cushion (its length over the bore, or 0), back (the cushion is at the cap end), down (ports below), small (no ports).
+       It returns the places that the sizes and lines join */
+    function body(P, g) {
+        var yc = g.yc, hb = g.hb, R = hb / 2, r = Math.max(2, Math.min(R * 0.97, R * g.q)), m = parts(hb), wall = Math.max(1.6, hb * ((g.k || 1.2) - 1) / 2), cap = m.cap, pw = m.pw, up = g.down ? 1 : -1;
+        var xi = g.x0 + cap, xe = g.xh - cap, run = xe - xi - pw, xp = xi + run * g.x, Rb = R + wall + (g.small ? 0 : 12), pc = xi + 11, ph = xe - 11, i;
+        var FC = g.fc === 'p' ? 'hy-portp' : 'hy-portr', FR = g.fr === 'p' ? 'hy-portp' : 'hy-portr', cw = g.cushion ? clip(g.cushion * hb, 6, run * 0.4) : 0;
+        P.rect(xi, yc - R, xp - xi, hb, FC); P.rect(xp + pw, yc - R, xe - xp - pw, hb, FR);
+        if (cw) { P.rect(g.back ? xi : xe - cw, yc - R, cw, hb, 'hy-cush'); }
+        /* the tube with its ports, and the end caps */
+        P.rect(xi, yc - R - wall, xe - xi, wall, 'hy-steel'); P.rect(xi, yc + R, xe - xi, wall, 'hy-steel');
+        if (!g.small) { [[pc, FC], [ph, FR]].forEach(function (q) { var y0 = up < 0 ? yc - Rb : yc + R + wall; P.rect(q[0] - 8, y0, 16, 12, 'hy-steel'); P.rect(q[0] - 4, up < 0 ? yc - Rb : yc + R - 0.5, 8, wall + 12.5, q[1]); }); }
+        P.rect(g.x0, yc - R - wall, cap, hb + 2 * wall, 'hy-steel'); P.rect(xe, yc - R - wall, cap, hb + 2 * wall, 'hy-steel');
+        /* the return spring, the rod and the piston */
+        if (g.spring) { var n = 6, sp = [], xs = xp + pw, dx = (xe - xs) / n; for (i = 0; i <= n; i++) { sp.push([xs + i * dx, yc + (i % 2 ? -1 : 1) * (R - 4)]); } P.pline(sp, 'pn-spring'); }
+        P.rect(xp + pw, yc - r, g.re - xp - pw, 2 * r, 'hy-rod'); P.rect(xp, yc - R + 0.5, pw, hb - 1, 'hy-piston');
+        P.line(g.x0 - 8, yc, g.re + 8, yc, 'wd-axis');
+        return { xi: xi, xe: xe, pw: pw, R: R, r: r, Rb: Rb, out: R + wall, pc: pc, ph: ph, cw: cw };
+    }
+    /* an upright size with its text turned along it on the right. A short one has its arrows outside */
+    function sizeV(P, x, y1, y2, t) {
+        if (y2 - y1 >= 14) { P.dimV(x, y1, y2, t, 1); return; }
+        P.line(x, y1 - 13, x, y1 - 4, 'wd-dim'); P.head(x, y1, PI / 2, 'bs-dimhead', 5); P.line(x, y2 + 4, x, y2 + 13, 'wd-dim'); P.head(x, y2, -PI / 2, 'bs-dimhead', 5); P.line(x, y1, x, y2, 'wd-dim');
+        var c = (y1 + y2) / 2; P.s += '<text x="' + (x + 14).toFixed(1) + '" y="' + c.toFixed(1) + '" class="wd-dtxt cd-bg" text-anchor="middle" transform="rotate(-90 ' + (x + 14).toFixed(1) + ' ' + c.toFixed(1) + ')">' + window.CORE.esc(t) + '</text>';
+    }
+    /* the cylinder with its labels. o: W, D, d, s (m, or none), x, press ('cap' or 'rod': the end under pressure), tube (from tube()), t (labels: D, Do, d, s, F, p1, p2, q1, q2, sc, m),
+       out (which way the force or speed arrow points: 1 out, -1 in), cushion (m, at the end the piston moves to), ref (the bore drawn at middle size, m), spring, mass */
     function draw(o) {
-        var W = Math.max(300, o.W || 460), t = o.t || {}, P = new U.Pen(), H = o.H || 220;
-        var x0 = t.D ? 42 : 20, cap = 14, hb = 78, yc = 104, wall = 6, tail = W < 360 ? 74 : 96;
-        var L = W - x0 - tail, body = L * (W < 360 ? 0.7 : 0.62), xi = x0 + cap, xe = x0 + body - cap;        /* the inside of the barrel */
-        var piston = 13, run = xe - xi - piston, x = Math.max(0, Math.min(1, o.x === undefined ? 0.6 : o.x)), xp = xi + run * x;
-        var hr = Math.max(9, Math.min(hb * 0.86, hb * o.d / o.D)), y1 = yc - hb / 2, y2 = yc + hb / 2, re = x0 + body + (W - tail - x0 - body) * (0.25 + 0.75 * x);
-        var capP = o.press !== 'rod';
-        P.rect(xi, y1, xp - xi, hb, capP ? 'hy-press' : 'hy-ret'); P.rect(xp + piston, y1, xe - xp - piston, hb, capP ? 'hy-ret' : 'hy-press');
-        /* barrel walls, cap and gland */
-        P.rect(x0, y1 - wall, body, wall, 'hy-steel'); P.rect(x0, y2, body, wall, 'hy-steel');
-        P.rect(x0, y1 - wall, cap, hb + 2 * wall, 'hy-steel'); P.rect(xe, y1 - wall, cap, hb + 2 * wall, 'hy-steel');
-        if (o.spring) { var n = 6, sp = [], xs = xp + piston, dx = (xe - xs) / n; for (var i = 0; i <= n; i++) { sp.push([xs + i * dx, i % 2 ? y1 + 6 : y2 - 6]); } P.pline(sp, 'pn-spring'); }
-        P.rect(xp + piston, yc - hr / 2, re - xp - piston, hr, 'hy-rod'); P.rect(xp, y1 + 1, piston, hb - 2, 'hy-piston');
-        if (o.cushion && !capP) {                                                   /* retracting: the cushion is at the cap end */
-            var cl = Math.max(10, Math.min(run * 0.3, run * o.cushion)); P.rect(xp - cl, yc - hr / 2 - 5, cl, hr + 10, 'hy-piston'); P.rect(xi, y1, cl, hb, 'hy-cush');
-            if (t.sc) { P.ext(xi, y2 + wall, xi, y2 + 27); P.ext(xi + cl, y2 + wall, xi + cl, y2 + 27); P.dimH(xi, xi + cl, y2 + 22, ''); P.text(xi + cl + 5, y2 + 26, t.sc, 'wd-dtxt'); }
-        } else if (o.cushion) { var cw = Math.max(10, Math.min(run * 0.3, run * o.cushion)); P.rect(xp + piston, yc - hr / 2 - 5, cw, hr + 10, 'hy-piston'); P.rect(xe - cw, y1, cw, hb, 'hy-cush'); if (t.sc) { P.ext(xe - cw, y2 + wall, xe - cw, y2 + 27); P.ext(xe, y2 + wall, xe, y2 + 27); P.dimH(xe - cw, xe, y2 + 22, ''); P.text(xe + 5, y2 + 26, t.sc, 'wd-dtxt'); } }
-        /* ports, with the flow in and out */
-        var pa = xi + 11, pb = xe - 11;
-        [[pa, t.q1, t.p1, capP], [pb, t.q2, t.p2, !capP]].forEach(function (q, i) {
-            P.rect(q[0] - 6, y1 - wall - 12, 12, 13, 'hy-port'); P.rect(q[0] - 3, y1 - wall - 12, 6, 18, q[3] ? 'hy-portp' : 'hy-portr');
-            if (q[3]) { P.arrow(q[0], y1 - wall - 34, q[0], y1 - wall - 14, 'hy-flowp', 'hy-flowph', 7); } else if (!o.spring || i === 0) { P.arrow(q[0], y1 - wall - 14, q[0], y1 - wall - 34, 'hy-flowr', 'hy-flowrh', 7); }
-            /* beside the arrow, to its right */
-            P.text(q[0] + 10, 27, q[1], 'wd-dtxt'); P.text(q[0] + 10, q[1] ? 42 : 36, q[2], 'wd-dtxt');
+        var W = Math.max(300, o.W || 460), t = o.t || {}, P = new U.Pen(), nar = W < 400, two = t.q1 || t.q2, x = Math.max(0, Math.min(1, o.x === undefined ? 0.6 : o.x)), capP = o.press !== 'rod';
+        var xl = t.Do ? 66 : t.D ? 46 : 14, tk = o.tube ? o.tube.k : 1.2, mw = o.mass ? 34 : 0, right = (t.d && !o.mass ? 26 : 8) + (t.F ? (nar ? 34 : 46) : 0) + 6, room = W - xl - right - mw;
+        var z = size(o.D, o.s, x, room, nar ? 50 : 56, nar ? 84 : 116, o.ref || 0.08), hb = z.hb, x0 = xl + (room - z.all) / 2, xh = x0 + z.len, re = xh + z.out;
+        /* the force stands clear of the size of the rod and below the labels of the ports */
+        var r = Math.max(2, hb / 2 * Math.min(0.97, o.d / o.D)), yF = Math.max(o.mass ? 38 : 8 + (t.d || '').length * 3.4, r + 10), Rt = hb / 2 * tk + 12, up = Math.max(0, (t.F ? yF + 16 : 0) - Rt - 11), top = (two ? 44 : 32) + up, yc = top + Rt;
+        var b = body(P, { x0: x0, xh: xh, yc: yc, hb: hb, q: o.d / o.D, k: tk, x: x, re: re, spring: o.spring, cushion: o.cushion ? o.cushion / o.D : 0, back: o.cushion && !capP, fc: capP ? 'p' : 'r', fr: capP ? 'r' : 'p' }), y0 = yc - b.Rb, y9 = yc + b.out, H = y9 + 10;
+        /* the flow in and out. The first label goes to the left of its arrow when the ports are close together */
+        var wide = Math.max((t.q1 || '').length, (t.p1 || '').length) * 6.6 + 20 > b.ph - b.pc;
+        [[b.pc, t.q1, t.p1, capP], [b.ph, t.q2, t.p2, !capP]].forEach(function (q, i) {
+            var lf = i === 0 && wide, tx = q[0] + (lf ? -10 : 10), an = lf ? 'end' : 'start', ya = y0 - up;
+            if (q[3]) { P.arrow(q[0], ya - 28, q[0], y0 - 4, 'hy-flowp', 'hy-flowph', 7); } else if (!o.spring || i === 0) { P.arrow(q[0], y0 - 4, q[0], ya - 28, 'hy-flowr', 'hy-flowrh', 7); }
+            P.text(tx, ya - (q[1] ? 26 : 13), q[1], 'wd-dtxt', an); P.text(tx, ya - (q[1] ? 11 : 13), q[2], 'wd-dtxt', an);
         });
-        if (o.mass) { var mh = Math.max(hr + 18, 40); P.rect(re, yc - mh / 2, 26, mh, 'hy-mass'); re += 26; P.text(re - 13, yc + mh / 2 + 15, t.m, 'wd-dtxt', 'middle'); }
+        if (o.mass) { var mh = Math.max(2 * b.r + 16, 48); P.rect(re, yc - mh / 2, mw, mh, 'hy-mass', 2); P.text(re + mw / 2, yc + mh / 2 + 16, t.m, 'wd-dtxt', 'middle'); re += mw; H = Math.max(H, yc + mh / 2 + 22); }
         /* the force or speed at the rod end */
-        var a0 = re + (t.d && !o.mass ? 24 : 8), a1 = Math.min(W - 6, a0 + 38);
-        if (t.F) { if (o.out === -1) { P.arrow(a1, yc, a0, yc); } else { P.arrow(a0, yc, a1, yc); } P.text(Math.min(W - 4, a1 + 2), yc - (o.mass ? 30 : hr / 2 + 24), t.F, 'fl-ltxt', 'end'); }
-        /* sizes: the bore on the left, the rod at its end, the stroke under the barrel */
-        if (t.D) { P.ext(x0 - 2, y1, x0 - 22, y1); P.ext(x0 - 2, y2, x0 - 22, y2); P.dimV(x0 - 18, y1, y2, t.D); }
-        if (t.d) { var xd = re + 12; if (!o.mass) { P.ext(re + 1, yc - hr / 2, xd + 4, yc - hr / 2); P.ext(re + 1, yc + hr / 2, xd + 4, yc + hr / 2); P.line(xd, yc - hr / 2, xd, yc + hr / 2, 'wd-dim'); P.head(xd, yc - hr / 2, -PI / 2, 'bs-dimhead', 5); P.head(xd, yc + hr / 2, PI / 2, 'bs-dimhead', 5); P.text(Math.min(W - 4, xd + 40), yc + hr / 2 + 16, t.d, 'wd-dtxt', 'end'); } }
-        if (t.s) { var ys = y2 + (t.sc ? 46 : 26); P.ext(xi, y2 + wall, xi, ys + 4); P.ext(xe - piston, y2 + wall, xe - piston, ys + 4); P.dimH(xi, xe - piston, ys, t.s, true); }
+        var a0 = re + (t.d && !o.mass ? 32 : 8), a1 = a0 + (nar ? 32 : 44);
+        if (t.F) { if (o.out === -1) { P.arrow(a1, yc, a0, yc); } else { P.arrow(a0, yc, a1, yc); } P.text(Math.min(W - 4, Math.max(a1 + 4, a0 + 34 + t.F.length * 3)), yc - yF, t.F, 'fl-ltxt', 'end'); }
+        /* sizes: the bore on the left, the rod at its end, the cushion and the stroke below, the longer one further out */
+        if (t.D) { P.ext(x0 - 3, yc - b.R, x0 - 26, yc - b.R); P.ext(x0 - 3, yc + b.R, x0 - 26, yc + b.R); P.dimV(x0 - 22, yc - b.R, yc + b.R, t.D); }
+        if (t.Do) {
+            /* the lines leave a gap where the figure of the bore reaches across them */
+            var gap = t.D && t.D.length * 3.3 + 3 > b.out; [-1, 1].forEach(function (s) { var y = yc + s * b.out; if (gap) { P.ext(x0 - 3, y, x0 - 25, y); P.ext(x0 - 41, y, x0 - 48, y); } else { P.ext(x0 - 3, y, x0 - 48, y); } });
+            P.dimV(x0 - 44, yc - b.out, yc + b.out, t.Do); H = Math.max(H, yc + t.Do.length * 3.4 + 6); }
+        if (t.d && !o.mass) { var xd = re + 13; P.ext(re + 2, yc - b.r, xd + 4, yc - b.r); P.ext(re + 2, yc + b.r, xd + 4, yc + b.r); sizeV(P, xd, yc - b.r, yc + b.r, t.d); H = Math.max(H, yc + t.d.length * 3.4 + 6); }
+        if (t.sc) { var c0 = capP ? b.xe - b.cw : b.xi, c1 = c0 + b.cw, yk = y9 + 14; P.ext(c0, y9 + 3, c0, yk + 4); P.ext(c1, y9 + 3, c1, yk + 4); P.dimH(c0, c1, yk, ''); P.text(capP ? c0 - 6 : c1 + 6, yk + 4, t.sc, 'wd-dtxt', capP ? 'end' : 'start'); H = Math.max(H, yk + 10); }
+        if (t.s) { var ys = y9 + 14 + (t.sc ? 24 : 0), s1 = b.xe - b.pw; P.ext(b.xi, y9 + 3, b.xi, ys + 4); P.ext(s1, y9 + 3, s1, ys + 4); P.dimH(b.xi, s1, ys, t.s, true); H = Math.max(H, ys + 22); }
         return U.svg(W, H, P, o.label || 'The cylinder cut along its axis');
     }
-    window.CYL = { BORES: BORES, RODS: RODS, PNEU: PNEU, circle: circle, areas: areas, next: next, nearest: nearest, draw: draw };
+    window.CYL = { BORES: BORES, RODS: RODS, PNEU: PNEU, circle: circle, areas: areas, next: next, nearest: nearest, tube: tube, tubeRow: tubeRow, size: size, body: body, draw: draw };
 })();

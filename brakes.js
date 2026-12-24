@@ -6,7 +6,7 @@
    Units: mm, N, N·m, MPa, J, kg, kg·m², rpm, s, °C, m/s. Angles in degrees at the interface. */
 (function () {
     'use strict';
-    var T = {"MATS":[["Sintered bronze / steel",true,"VDI 2241","0.05–0.10",0.07,"0.12–0.14",0.13,40.0,"4.0",4.0,"1.0–2.0",1.5,"–",null,null,"brakes, clutches"],["Sintered iron / steel",true,"VDI 2241","0.07–0.10",0.08,"0.10–0.14",0.12,20.0,"4.0",4.0,"0.5–1.0",0.7,"–",null,null,"brakes, clutches"],["Paper / steel",true,"VDI 2241","0.10–0.12",0.11,"0.08–0.10",0.09,30.0,"2.0",2.0,"0.8–1.5",1.2,"–",null,null,"brakes, clutches"],["Hardened steel / hardened steel",true,"VDI 2241","0.05–0.08",0.07,"0.08–0.12",0.1,20.0,"0.5",0.5,"0.3–0.5",0.4,"–",null,null,"brakes, clutches"],["Sintered bronze / steel",false,"VDI 2241","0.15–0.30",0.22,"0.20–0.40",0.3,25.0,"2.0",2.0,"1.0–1.5",1.2,"–",null,null,"brakes, clutches"],["Organic linings / iron",false,"VDI 2241","0.30–0.40",0.35,"0.30–0.50",0.4,40.0,"1.0",1.0,"2.0–4.0",3.0,"–",null,null,"brakes, clutches"],["Nitrided steel / nitrided steel",false,"VDI 2241","0.30–0.40",0.35,"0.40–0.60",0.5,25.0,"0.5",0.5,"0.5–1.0",0.7,"–",null,null,"brakes, clutches"],["Cast iron / cast iron",true,"Shigley","0.05",0.05,"0.09",0.09,25.0,"1.00–1.75",1.75,"–",null,"320",320.0,null,"clutches"],["Cast iron / cast iron",false,"Shigley","0.15–0.20",0.17,"0.27–0.36",0.31,25.0,"1.00–1.75",1.3,"–",null,"320",320.0,null,"clutches"],["Powdered metal / cast iron",true,"Shigley","0.05–0.10",0.07,"0.10–0.20",0.14,25.0,"1.0",1.0,"–",null,"540",540.0,null,"clutches"],["Powdered metal / cast iron",false,"Shigley","0.10–0.40",0.2,"0.20–0.60",0.4,20.0,"1.0",1.0,"–",null,"540",540.0,null,"clutches"],["Powdered metal / hard steel",true,"Shigley","0.05–0.10",0.07,"0.07–0.14",0.1,40.0,"2.1",2.1,"–",null,"540",540.0,null,"clutches"],["Powdered metal / hard steel",false,"Shigley","0.10–0.30",0.15,"0.14–0.40",0.25,25.0,"2.1",2.1,"–",null,"540",540.0,null,"clutches"],["Cork / steel, cast iron",true,"Shigley","0.15–0.25",0.2,"0.15–0.25",0.2,10.0,"0.05–0.10",0.07,"–",null,"100",100.0,null,"clutches"],["Cork / steel, cast iron",false,"Shigley","0.30–0.50",0.4,"0.30–0.50",0.4,10.0,"0.05–0.10",0.07,"–",null,"100",100.0,null,"clutches"],["Leather / steel, cast iron",true,"Shigley","0.12",0.12,"0.12",0.12,10.0,"0.07–0.28",0.15,"–",null,"100",100.0,null,"clutches"],["Leather / steel, cast iron",false,"Shigley","0.30–0.50",0.4,"0.30–0.50",0.4,10.0,"0.07–0.28",0.15,"–",null,"100",100.0,null,"clutches"],["Woven lining",false,"Shigley","0.45",0.45,"0.6",0.6,38.0,"0.34–0.70",0.5,"–",null,"200–260",230.0,null,"brakes"],["Molded lining",false,"Shigley","0.47",0.47,"0.5",0.5,25.0,"0.70",0.7,"–",null,"260",260.0,null,"brakes"],["Sintered lining",false,"Shigley","0.40–0.45",0.4,"0.6",0.6,38.0,"1.0",1.0,"–",null,"400",400.0,null,"brakes"],["Cermet",false,"Shigley","0.32",0.32,"–",null,18.0,"1.0",1.0,"–",null,"400",400.0,800.0,"brakes, clutches"],["Sintered metal",false,"Shigley","0.29–0.33",0.31,"–",null,18.0,"2.5",2.5,"–",null,"300–350",325.0,550.0,"clutches, disc brakes"],["Sintered metal",true,"Shigley","0.06–0.08",0.07,"–",null,18.0,"3.5",3.5,"–",null,"300",300.0,500.0,"clutches"],["Woven cotton",false,"Shigley","0.47",0.47,"–",null,18.0,"0.7",0.7,"–",null,"75",75.0,110.0,"industrial brakes and clutches"],["Cork",true,"Shigley","0.4",0.4,"–",null,10.0,"0.8",0.8,"–",null,"80",80.0,150.0,"clutches"],["Disc pad, road",false,"Typical","0.38",0.38,"–",null,30.0,"1.8",1.8,"–",null,"150–200",175.0,600.0,"drum, disc brakes"],["Disc pad, sintered",false,"Typical","0.46",0.46,"–",null,35.0,"2.2",2.2,"–",null,"350–650",500.0,900.0,"disc brakes"],["Disc pad, racing",false,"Typical","0.47–0.53",0.5,"–",null,40.0,"2.5",2.5,"–",null,"300–700",500.0,900.0,"disc brakes"],["Disc pad, sport",false,"Typical","0.48",0.48,"–",null,45.0,"2.5",2.5,"–",null,"480",480.0,700.0,"disc brakes"],["Disc pad, endurance racing",false,"Typical","0.6",0.6,"–",null,45.0,"2.5",2.5,"–",null,"700",700.0,900.0,"disc brakes"],["Disc pad, moulded",false,"Typical","0.24–0.38",0.32,"–",null,30.0,"8",8.0,"–",null,"350",350.0,800.0,"disc brakes"],["Drum lining, moulded",false,"Typical","0.38–0.50",0.45,"–",null,15.0,"2",2.0,"–",null,"300",300.0,500.0,"drum brakes"]],"DISC":[["Steel",7850,450,50],["Cast iron",7200,450,58],["Aluminium alloy (dural)",2700,896,230],["Titanium",4530,523,22],["Carbon–carbon",2000,1450,1.8]],"KA":[["Electric motor",1.0,1.2,1.6,2.5],["Steam turbine",1.05,1.25,1.8,2.9],["Water turbine",1.15,1.35,1.9,3.1],["Steam engine",1.25,1.6,2.0,3.3],["Combustion engine, 4 cylinders",1.3,1.7,2.0,3.4],["Combustion engine, 2 cylinders",1.7,1.9,2.4,3.6],["Combustion engine, 1 cylinder",1.85,2.1,2.8,3.8]],"APPS":["Occasional full load","Full load, shock-free","Full load, moderate shocks","Full load, strong shocks"],"DAILY":[["1 h",1.0],["4 h",1.05],["8 h",1.1],["24 h",1.15]],"CIRC":[[0.0,1.0,1.0],[0.1,0.983,1.093],[0.2,0.969,1.212],[0.3,0.957,1.367],[0.4,0.947,1.578],[0.5,0.938,1.875]],"ALPHA":[[20.0,4.5,6.0],[100.0,6.0,8.65],[150.0,6.8,10.86],[200.0,7.2,13.74],[250.0,7.3,17.18],[300.0,7.4,21.54],[350.0,7.4,26.0],[400.0,7.4,31.5]],"VENT":[[0.0,1.0],[2.5,2.08],[5.0,3.55],[7.5,4.68],[10.0,5.43],[12.5,5.88],[15.0,6.3],[20.0,6.8],[25.0,7.0]],"SHAFT":[["Structural steel",500],["Structural steel",700],["Higher-strength structural steel",850],["Higher-strength structural steel",1000],["High-strength structural steel",1200]]};
+    var T = {"MATS":[["Sintered bronze / steel",true,"VDI 2241","0.05–0.10",0.07,"0.12–0.14",0.13,40.0,"4.0",4.0,"1.0–2.0",1.5,"–",null,null,"brakes, clutches"],["Sintered iron / steel",true,"VDI 2241","0.07–0.10",0.08,"0.10–0.14",0.12,20.0,"4.0",4.0,"0.5–1.0",0.7,"–",null,null,"brakes, clutches"],["Paper / steel",true,"VDI 2241","0.10–0.12",0.11,"0.08–0.10",0.09,30.0,"2.0",2.0,"0.8–1.5",1.2,"–",null,null,"brakes, clutches"],["Hardened steel / hardened steel",true,"VDI 2241","0.05–0.08",0.07,"0.08–0.12",0.1,20.0,"0.5",0.5,"0.3–0.5",0.4,"–",null,null,"brakes, clutches"],["Sintered bronze / steel",false,"VDI 2241","0.15–0.30",0.22,"0.20–0.40",0.3,25.0,"2.0",2.0,"1.0–1.5",1.2,"–",null,null,"brakes, clutches"],["Organic linings / iron",false,"VDI 2241","0.30–0.40",0.35,"0.30–0.50",0.4,40.0,"1.0",1.0,"2.0–4.0",3.0,"–",null,null,"brakes, clutches"],["Nitrided steel / nitrided steel",false,"VDI 2241","0.30–0.40",0.35,"0.40–0.60",0.5,25.0,"0.5",0.5,"0.5–1.0",0.7,"–",null,null,"brakes, clutches"],["Cast iron / cast iron",true,"Shigley","0.05",0.05,"0.09",0.09,25.0,"1.00–1.75",1.75,"–",null,"320",320.0,null,"clutches"],["Cast iron / cast iron",false,"Shigley","0.15–0.20",0.17,"0.27–0.36",0.31,25.0,"1.00–1.75",1.3,"–",null,"320",320.0,null,"clutches"],["Powdered metal / cast iron",true,"Shigley","0.05–0.10",0.07,"0.10–0.20",0.14,25.0,"1.0",1.0,"–",null,"540",540.0,null,"clutches"],["Powdered metal / cast iron",false,"Shigley","0.10–0.40",0.2,"0.20–0.60",0.4,20.0,"1.0",1.0,"–",null,"540",540.0,null,"clutches"],["Powdered metal / hard steel",true,"Shigley","0.05–0.10",0.07,"0.07–0.14",0.1,40.0,"2.1",2.1,"–",null,"540",540.0,null,"clutches"],["Powdered metal / hard steel",false,"Shigley","0.10–0.30",0.15,"0.14–0.40",0.25,25.0,"2.1",2.1,"–",null,"540",540.0,null,"clutches"],["Cork / steel, cast iron",true,"Shigley","0.15–0.25",0.2,"0.15–0.25",0.2,10.0,"0.05–0.10",0.07,"–",null,"100",100.0,null,"clutches"],["Cork / steel, cast iron",false,"Shigley","0.30–0.50",0.4,"0.30–0.50",0.4,10.0,"0.05–0.10",0.07,"–",null,"100",100.0,null,"clutches"],["Leather / steel, cast iron",true,"Shigley","0.12",0.12,"0.12",0.12,10.0,"0.07–0.28",0.15,"–",null,"100",100.0,null,"clutches"],["Leather / steel, cast iron",false,"Shigley","0.30–0.50",0.4,"0.30–0.50",0.4,10.0,"0.07–0.28",0.15,"–",null,"100",100.0,null,"clutches"],["Woven lining",false,"Shigley","0.45",0.45,"0.6",0.6,38.0,"0.34–0.70",0.5,"–",null,"200–260",230.0,null,"brakes"],["Moulded lining",false,"Shigley","0.47",0.47,"0.5",0.5,25.0,"0.70",0.7,"–",null,"260",260.0,null,"brakes"],["Sintered lining",false,"Shigley","0.40–0.45",0.4,"0.6",0.6,38.0,"1.0",1.0,"–",null,"400",400.0,null,"brakes"],["Cermet",false,"Shigley","0.32",0.32,"–",null,18.0,"1.0",1.0,"–",null,"400",400.0,800.0,"brakes, clutches"],["Sintered metal",false,"Shigley","0.29–0.33",0.31,"–",null,18.0,"2.5",2.5,"–",null,"300–350",325.0,550.0,"clutches, disc brakes"],["Sintered metal",true,"Shigley","0.06–0.08",0.07,"–",null,18.0,"3.5",3.5,"–",null,"300",300.0,500.0,"clutches"],["Woven cotton",false,"Shigley","0.47",0.47,"–",null,18.0,"0.7",0.7,"–",null,"75",75.0,110.0,"industrial brakes and clutches"],["Cork",true,"Shigley","0.4",0.4,"–",null,10.0,"0.8",0.8,"–",null,"80",80.0,150.0,"clutches"],["Disc pad, road",false,"Typical","0.38",0.38,"–",null,30.0,"1.8",1.8,"–",null,"150–200",175.0,600.0,"drum, disc brakes"],["Disc pad, sintered",false,"Typical","0.46",0.46,"–",null,35.0,"2.2",2.2,"–",null,"350–650",500.0,900.0,"disc brakes"],["Disc pad, racing",false,"Typical","0.47–0.53",0.5,"–",null,40.0,"2.5",2.5,"–",null,"300–700",500.0,900.0,"disc brakes"],["Disc pad, sport",false,"Typical","0.48",0.48,"–",null,45.0,"2.5",2.5,"–",null,"480",480.0,700.0,"disc brakes"],["Disc pad, endurance racing",false,"Typical","0.6",0.6,"–",null,45.0,"2.5",2.5,"–",null,"700",700.0,900.0,"disc brakes"],["Disc pad, moulded",false,"Typical","0.24–0.38",0.32,"–",null,30.0,"8",8.0,"–",null,"350",350.0,800.0,"disc brakes"],["Drum lining, moulded",false,"Typical","0.38–0.50",0.45,"–",null,15.0,"2",2.0,"–",null,"300",300.0,500.0,"drum brakes"]],"DISC":[["Steel",7850,450,50],["Cast iron",7200,450,58],["Aluminium alloy (dural)",2700,896,230],["Titanium",4530,523,22],["Carbon–carbon",2000,1450,1.8]],"KA":[["Electric motor",1.0,1.2,1.6,2.5],["Steam turbine",1.05,1.25,1.8,2.9],["Water turbine",1.15,1.35,1.9,3.1],["Steam engine",1.25,1.6,2.0,3.3],["Combustion engine, 4 cylinders",1.3,1.7,2.0,3.4],["Combustion engine, 2 cylinders",1.7,1.9,2.4,3.6],["Combustion engine, 1 cylinder",1.85,2.1,2.8,3.8]],"APPS":["Occasional full load","Full load, shock-free","Full load, moderate shocks","Full load, strong shocks"],"DAILY":[["1 h",1.0],["4 h",1.05],["8 h",1.1],["24 h",1.15]],"CIRC":[[0.0,1.0,1.0],[0.1,0.983,1.093],[0.2,0.969,1.212],[0.3,0.957,1.367],[0.4,0.947,1.578],[0.5,0.938,1.875]],"ALPHA":[[20.0,4.5,6.0],[100.0,6.0,8.65],[150.0,6.8,10.86],[200.0,7.2,13.74],[250.0,7.3,17.18],[300.0,7.4,21.54],[350.0,7.4,26.0],[400.0,7.4,31.5]],"VENT":[[0.0,1.0],[2.5,2.08],[5.0,3.55],[7.5,4.68],[10.0,5.43],[12.5,5.88],[15.0,6.3],[20.0,6.8],[25.0,7.0]],"SHAFT":[["Structural steel",500],["Structural steel",700],["Higher-strength structural steel",850],["Higher-strength structural steel",1000],["High-strength structural steel",1200]]};
     var PI = Math.PI, RPM = PI / 30, G = 9.80665, D2R = PI / 180;
 
     /* ── Interpolation: straight lines between the points, carried on past both ends; and Lagrange through them all ── */
@@ -51,19 +51,19 @@
         r.I = wmax > 0 ? 2 * o.Ek / (wmax * wmax) : 0;
         r.Ekin = r.I * (w1 * w1 - w2 * w2) / 2;
         if (o.kind === 'brake') {
-            if (!(o.n1 > o.n2)) { r.err = 'The speed at the start has to be above the speed at the end.'; return r; }
+            if (!(o.n1 > o.n2)) { r.err = 'The speed at the start must be above the speed at the end.'; return r; }
             r.t = o.t;
             r.Mb = r.I * (w1 - w2) / o.t - o.ML;
             r.Mk = r.Mb * o.KA; r.M = r.Mb;
             r.EL = -o.ML * (w1 + w2) / 2 * o.t;
             r.Eh = r.Mb * (w1 + w2) / 2 * o.t;
             r.slip0 = w1; r.slip1 = w2; r.Ekend = r.I * w2 * w2 / 2;
-            if (!(r.Mb > 0)) { r.err = 'The load stops the parts within the time by itself, so no brake torque is needed.'; }
+            if (!(r.Mb > 0)) { r.err = 'The load alone stops the parts within the time, so no brake torque is needed.'; }
         } else {
-            if (!(o.n1 > o.n2)) { r.err = 'The speed of the drive has to be above the speed the driven parts start from.'; return r; }
+            if (!(o.n1 > o.n2)) { r.err = 'The speed of the drive must be above the speed the driven parts start from.'; return r; }
             r.Me = o.Pw * 1000 / w1; r.Mk = r.Me * o.KA; r.Mc = r.Me * o.eta; r.M = r.Mc;
             r.Mu = r.Mc - o.ML;
-            if (!(r.Mu > 0)) { r.err = 'The drive torque through the clutch does not overcome the load torque, so the parts never come up to speed.'; r.t = Infinity; r.Eh = 0; return r; }
+            if (!(r.Mu > 0)) { r.err = 'The drive torque through the clutch does not overcome the load torque, so the parts do not reach the speed.'; r.t = Infinity; r.Eh = 0; return r; }
             r.t = r.I * (w1 - w2) / r.Mu;
             r.Eh = r.Mc * (w1 - w2) * r.t / 2;
             r.EL = o.ML * (w1 + w2) / 2 * r.t;
@@ -86,11 +86,11 @@
             r.Re = r.delta * e; r.S = PI * R * R * o.cF; r.S2 = 4 * PI * e * R;
             r.Ft = Mp / r.Re; r.Fn = r.Ft / o.f;
             r.pav = r.Fn / r.S; r.pmax = r.pav * r.kp;
-            if (x > 0.5) { r.err = 'The pad has to sit at least its own diameter from the axis (R ÷ e up to 0.5).'; }
+            if (x > 0.5) { r.err = 'The pad must be at least its own diameter from the axis (R ÷ e up to 0.5).'; }
         } else {
             var Ro = o.Ro, Ri = o.Ro - o.H, al = o.shape === 2 ? 2 * PI : o.al * D2R;
             r.Ri = Ri; r.Rout = Ro; r.al = al;
-            if (!(Ri > 0)) { r.err = 'The pad has to be lower than the outer radius.'; return r; }
+            if (!(Ri > 0)) { r.err = 'The pad must be lower than the outer radius.'; return r; }
             r.Re = o.wear ? (Ro + Ri) / 2 : 2 / 3 * (Ro * Ro * Ro - Ri * Ri * Ri) / (Ro * Ro - Ri * Ri);
             r.S = 0.5 * al * (Ro * Ro - Ri * Ri) * o.cF; r.S2 = PI * (Ro * Ro - Ri * Ri);
             r.Ft = Mp / r.Re; r.Fn = r.Ft / o.f;
@@ -116,9 +116,9 @@
         b.V = b.Nd * PI / 4 * (b.Do * b.Do - b.Di * b.Di) * b.Th;
         b.m = o.rho * b.V * 1e-9; b.wall = b.Th;
         b.deep = o.N > 1 ? b.Th / 2 : b.Th;                             /* the metal behind each face: half the disc with a pad on both sides */
-        if (!(b.Di < b.Do)) { b.err = 'The bore of the disc has to be smaller than its outside diameter.'; }
+        if (!(b.Di < b.Do)) { b.err = 'The bore of the disc must be smaller than its outside diameter.'; }
         else if (!(b.Th > 0) || !(b.m > 0)) { b.err = 'The disc needs a thickness.'; }
-        else if (pOut > b.Do / 2 + 1e-6 || pIn < b.Di / 2 - 1e-6) { b.err = 'The disc does not reach over the whole pad. Its outside diameter has to be at least twice the outer radius of the pad, and its bore at most twice the inner radius.'; }
+        else if (pOut > b.Do / 2 + 1e-6 || pIn < b.Di / 2 - 1e-6) { b.err = 'The disc does not reach over the whole pad. Its outside diameter must be at least twice the outer radius of the pad, and its bore at most twice the inner radius.'; }
         return b;
     }
 
@@ -126,7 +126,7 @@
        angle al or the full cone; N cones share the torque ── */
     function cone(o) {
         var r = { N: o.N }, Mp = o.Mk * 1000 / o.N, fr = o.full ? 1 : o.al / 360, b = o.be * D2R, Do = o.Do, Di = o.Di;
-        if (!(Di > 0 && Di < Do)) { r.err = 'The small diameter of the cone has to be above zero and below the large one.'; return r; }
+        if (!(Di > 0 && Di < Do)) { r.err = 'The small diameter of the cone must be above zero and below the large one.'; return r; }
         fr *= fin(o.cF) ? o.cF : 1;                                     /* the share of the face with lining on it: segments, grooves and gaps */
         r.fr = fr; r.w = (Do - Di) / 2 / Math.tan(b); r.L = (Do - Di) / 2 / Math.sin(b);
         r.De = o.wear ? (Do + Di) / 2 : 2 / 3 * (Do * Do * Do - Di * Di * Di) / (Do * Do - Di * Di);
@@ -178,9 +178,9 @@
     function drum(o) {
         var r = { kind: o.kind, nL: o.nL, nT: o.nT }, R = o.D / 2, Mk = o.Mk * 1000, n = o.nL + o.nT;
         r.S2 = PI * o.D * o.b; r.v = o.w * R / 1000; r.Rout = R;
-        if (!(n > 0)) { r.err = 'Give at least one shoe.'; return r; }
-        if (o.nL > 0 && o.nT > 0 && o.nL !== o.nT) { r.err = 'With leading and trailing shoes together, give as many of each.'; return r; }
-        if (!(o.th2 > o.th1)) { r.err = 'The lining has to end at a larger angle than it starts.'; return r; }
+        if (!(n > 0)) { r.err = 'Enter at least one shoe.'; return r; }
+        if (o.nL > 0 && o.nT > 0 && o.nL !== o.nT) { r.err = 'With leading and trailing shoes together, use equal numbers of each.'; return r; }
+        if (!(o.th2 > o.th1)) { r.err = 'The lining must end at a larger angle than it starts.'; return r; }
         r.S = PI * o.D * o.b / 360 * (o.th2 - o.th1) * o.cF;
         if (o.kind === 'sym') {
             var th = (o.th2 - o.th1) / 2 * D2R;
@@ -193,18 +193,18 @@
             return r;
         }
         if (o.kind === 'int' ? !(o.a < R && o.Rf < R) : !(o.a > R && o.Rf > R)) {
-            r.err = o.kind === 'int' ? 'For shoes inside the drum, the pin and the force have to lie inside the drum.' : 'For shoes outside the drum, the pin and the force have to lie outside the drum.';
+            r.err = o.kind === 'int' ? 'For shoes inside the drum, the pin and the force must lie inside the drum.' : 'For shoes outside the drum, the pin and the force must lie outside the drum.';
             return r;
         }
         /* the shoes only press: the lining has to lie within half a turn of the pin, and the force beyond the pin so that it closes the shoe */
         if (o.th1 < o.al1 - 1e-9 || o.th2 > o.al1 + 180 + 1e-9) {
-            r.err = 'The lining has to start past the pin. Where it starts at a smaller angle than the pin, the shoe would have to pull on the drum there.'; return r;
+            r.err = 'The lining must start beyond the pin. Where it starts at a smaller angle than the pin, the shoe would need a tensile contact force on the drum there.'; return r;
         }
         if (!(o.a * Math.cos(o.al1 * D2R) - o.Rf * Math.cos(o.al2 * D2R) > R * 1e-3)) { r.err = 'The force has no arm about the pin. Move it to a larger angle than the pin.'; return r; }
         var A = shoe(o, 1), B = shoe(o, -1), lead = A.F <= B.F ? A : B, trail = lead === A ? B : A;
         r.sLead = lead === A ? 1 : -1; r.c = lead.c;
         r.lockLead = !(lead.F > 0); r.lockTrail = !(trail.F > 0);
-        if (r.lockLead && o.nL > 0) { r.err = 'The leading shoe locks itself: the friction alone presses it on. Move the pin, or use a lining of lower friction.'; }
+        if (r.lockLead && o.nL > 0) { r.err = 'The leading shoe is self-locking: friction alone applies it. Move the pin, or use a lining of lower friction.'; }
         var k = lead.F / trail.F, T1 = lead.T;
         if (o.nL > 0) { r.paL = Mk / (T1 * (o.nL + o.nT * k)); r.paT = r.paL * k; }
         else { r.paT = Mk / (T1 * o.nT); r.paL = 0; }                  /* no leading shoe fitted */
@@ -231,7 +231,7 @@
             b.V = PI * R * R * b.Th2 + PI * (R * R - Math.pow(R - b.Th1, 2)) * o.b;
         }
         b.m = o.rho * b.V * 1e-9; b.wall = b.deep = b.Th1;
-        if (o.kind !== 'int' && !(b.Th1 < R)) { b.err = 'The wall of the drum has to be thinner than the radius of the drum.'; }
+        if (o.kind !== 'int' && !(b.Th1 < R)) { b.err = 'The wall of the drum must be thinner than the radius of the drum.'; }
         return b;
     }
 
@@ -250,7 +250,7 @@
         r.xL = x[0]; r.xR = x[1]; r.F = (TR * x[1] + TL * x[0]) / o.L;
         r.S = al * o.D / 2 * o.b; r.S2 = PI * o.D * o.b; r.v = o.w * o.D / 2000; r.Rout = o.D / 2;
         r.Mp = o.Mk / o.N; r.locks = !(r.F > 0);
-        if (!(Math.abs(x[0]) + Math.abs(x[1]) > 0)) { r.err = 'A band end has to meet the lever away from its pivot.'; }
+        if (!(Math.abs(x[0]) + Math.abs(x[1]) > 0)) { r.err = 'A band end must meet the lever away from its pivot.'; }
         r.pAt = function (deg) { return r.pmin * Math.exp(o.f * deg * D2R); };
         return r;
     }
@@ -261,7 +261,7 @@
         b.S1 = 2 * PI * R * R + (PI * o.D + PI * (o.D - 2 * b.Th1)) * (o.b + b.Th2);
         b.V = PI * R * R * b.Th2 + PI * (R * R - Math.pow(R - b.Th1, 2)) * o.b;
         b.S1 *= o.N; b.V *= o.N; b.m = o.rho * b.V * 1e-9; b.wall = b.deep = b.Th1;
-        if (!(b.Th1 < R)) { b.err = 'The rim of the drum has to be thinner than the radius of the drum.'; }
+        if (!(b.Th1 < R)) { b.err = 'The rim of the drum must be thinner than the radius of the drum.'; }
         return b;
     }
 
@@ -501,7 +501,7 @@
         var lastX = last[1] > 0 ? last[0] + tl : last[0];
         P.arrow(first - 30, yF, first - 2, yF); P.arrow(lastX + 30, yF, lastX + 2, yF);
         P.text((first + lastX) / 2, Y(o.Do / 2) - 8, o.t.Fn, 'wd-dtxt cd-bg', 'middle');
-        P.vdim(x1 - 6, Y(o.Do / 2), Yb(o.Do / 2), o.t.Do, 'l', cy + X(o.Do / 4) + 4);
+        P.vdimUp(x1 - 6, Y(o.Do / 2), Yb(o.Do / 2), o.t.Do, undefined, cy + X(o.Do / 4) + 4);
         if (o.t.Th) { P.text(xm, Yb(o.Do / 2) + 16, o.t.Th, 'wd-dtxt cd-bg', 'middle'); }   /* too thin to dimension: named under the section */
         /* the pad's radii from the axis, left of the stack, the smaller nearer (a round pad: its size, then its centre) */
         var xl = Math.min(first, xsh0) - 14, padL = first;
@@ -560,6 +560,9 @@
         var W = Math.max(300, Math.round(o.W || 520)), H = o.H || 300, P = new Pen(), R = o.D / 2, ext = o.kind !== 'int';
         var reach = Math.max(R + o.Th1, ext ? Math.max(o.a, o.Rf, R * 1.18) : R + o.Th1, o.kind === 'sym' ? R * 1.25 : 0) * 1.08;
         var sc = Math.min((W - 60) / 2, (H - 36) / 2) / reach, cx = W / 2, cy = H / 2, X = function (r) { return r * sc; };
+        /* room on the right for the name of the shoe, then the diameter with its figure */
+        function offD() { return ext ? Math.max(X(reach) + 4, o.kind === 'sym' ? 0 : X(R) + Math.max(3, X(R) * 0.05) + Math.max(4, X(R) * 0.08) + 20 + o.t.lead.length * 6.6) : 0; }
+        while (ext && offD() + 6 > W / 2 && sc > 1e-6 && X(R) > 40) { sc *= 0.97; }
         /* the drum */
         if (ext) { P.path(band(cx, cy, X(R - o.Th1), X(R), 0, 2 * PI), 'bc-rotor'); P.circle(cx, cy, X(R - o.Th1), 'bc-hub'); }
         else { P.path(band(cx, cy, X(R), X(R + o.Th1), 0, 2 * PI), 'bc-rotor'); }
@@ -597,10 +600,10 @@
         /* the drum turns clockwise: the shoe on the right leads */
         turn(P, cx, cy, X(ext ? R - o.Th1 : R) * 0.45, -PI * 0.95, PI * 0.42);
         if (ext) {                                             /* off the drum to the right, clear of the shoes */
-            var xD = cx + X(reach) + 4;
+            var xD = cx + offD();
             [cy - X(R), cy + X(R)].forEach(function (y) { P.line(cx + 4, y, xD + 4, y, 'wd-ext'); });
-            P.vdim(xD, cy - X(R), cy + X(R), o.t.D, 'r', cy + X(R) * 0.5);
-        } else { P.vdimUp(cx + X(R) * 0.32, cy - X(R), cy + X(R), o.t.D, undefined, cy + X(R) * 0.5); }   /* inside the drum, its figure turned along it, clear of the shoes and the centre line */
+            P.vdimUp(xD, cy - X(R), cy + X(R), o.t.D, undefined, cy + X(R) * 0.55);
+        } else { P.vdimUp(cx + X(R) * 0.32, cy - X(R), cy + X(R), o.t.D, undefined, cy + X(R) * 0.42); }   /* inside the drum, its figure turned along it, clear of the shoes and the centre line */
         if (o.t.a) { P.text(W / 2, H + 12, o.t.a, 'wd-dtxt', 'middle'); return svg(W, H + 22, P, 'The drum and its shoes, in front view'); }   /* the pins and forces, named under the drum */
         return svg(W, H, P, 'The drum and its shoes, in front view');
     }
@@ -613,7 +616,7 @@
         var xL = o.design === 'diff' ? -o.la : o.design === 'add' ? o.la : 0, xR = o.design === 'simple' ? o.la : o.lb;
         var gapA = Math.max(10, Math.min(170, 360 - o.al)) / 2 * D2R, dist = R / Math.cos(gapA);
         var xc = (xL + xR) / 2, half = Math.abs(xR - xL) / 2, h = Math.sqrt(Math.max(dist * dist - half * half, (R * 1.08) * (R * 1.08)));
-        var xMin = Math.min(-R, Math.min(0, xL, xR) - xc), xMax = Math.max(R, o.L - xc), sc = Math.min((W - 100 - 24) / (xMax - xMin), (H - 22 - 78) / (R + h));
+        var xMin = Math.min(-R, Math.min(0, xL, xR) - xc), xMax = Math.max(R, o.L - xc), sc = Math.min((W - 100 - 24) / (xMax - xMin), (H - 22 - 88) / (R + h));
         var cx = 100 - xMin * sc, cy = 22 + R * sc, X = function (x) { return cx + (x - xc) * sc; }, yl = cy + h * sc;
         /* the drum */
         P.path(band(cx, cy, R * sc * 0.82, R * sc, 0, 2 * PI), 'bc-rotor'); P.circle(cx, cy, R * sc * 0.82, 'bc-hub');
@@ -640,7 +643,7 @@
         P.text(mA[0] - 6, mA[1], o.cw ? o.t.P1 : o.t.P2, 'wd-dtxt cd-bg', 'end'); P.text(mB[0] + 6, mB[1], o.cw ? o.t.P2 : o.t.P1, 'wd-dtxt cd-bg', 'start');
         turn(P, cx, cy, R * sc * 0.45, o.cw ? -PI * 0.95 : -PI * 0.53, o.cw ? PI * 0.42 : -PI * 0.42);
         /* sizes along the lever, a row each below it; a short one has its text beside it */
-        var rowsY = [yl + 26, yl + 46, yl + 66], dims = [], k = 0;
+        var rowsY = [yl + 26, yl + 51, yl + 76], dims = [], k = 0;
         if (o.design === 'simple') { dims.push([X(0), X(xR), o.t.a]); }
         else if (o.design === 'diff') { dims.push([X(xL), X(0), o.t.a], [X(0), X(xR), o.t.b]); }
         else { dims.push([X(0), X(xL), o.t.a], [X(0), X(xR), o.t.b]); }
@@ -655,7 +658,7 @@
             var rightOk = !later.some(function (x) { return x > b + 1 && x < b + 8 + tw; });
             if (rightOk) { P.text(b + 5, y + 4, t, 'wd-dtxt cd-bg', 'start'); } else { P.text(a - 5, y + 4, t, 'wd-dtxt cd-bg', 'end'); }
         });
-        var xD = cx + R * sc + 26, tB2 = String(o.cw ? o.t.P2 : o.t.P1), bx1 = mB[0] + 6 + tB2.length * 6.6;
+        var tB2 = String(o.cw ? o.t.P2 : o.t.P1), bx1 = mB[0] + 6 + tB2.length * 6.8, xD = Math.max(cx + R * sc + 26, mB[1] - 14 < cy + R * sc ? bx1 + 12 : 0);
         [cy - R * sc, cy + R * sc].forEach(function (y) {
             var x0 = cx + R * sc * 0.45;
             if (y > mB[1] - 14 && y < mB[1] + 5) { x0 = Math.max(x0, bx1 + 4); }     /* clear of the tight or slack end's figure */

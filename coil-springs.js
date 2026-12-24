@@ -195,13 +195,13 @@
         o.checks = [];
         check(o, o.nG < 2, 'ends', 'Ground coils fewer than two');
         check(o, d >= o.dmin - 1e-9 && d <= o.dmax + 1e-9, 'd', 'Wire within the range for the spring index and the material');
-        check(o, o.De <= L.Demax, 'De', 'Outer diameter within the largest made');
+        check(o, o.De <= L.Demax, 'De', 'Outer diameter within the largest standard size');
         check(o, o.c >= L.cmin && o.c <= L.cmax, 'c', 'Spring index between ' + L.cmin + ' and ' + L.cmax);
         check(o, n >= L.nmin, 'n', 'At least ' + L.nmin + ' active coils');
         check(o, L0 >= o.L0min - 1e-9 && L0 <= o.L0max + 1e-9, 'L0', 'Free length within the range for the pitch');
         check(o, o.a >= 0 && o.t >= o.tmin - 1e-9 && o.t <= o.tmax + 1e-9, 't', 'Pitch within the range for the diameters');
         check(o, o.L1 >= 0 && o.L8 <= o.L1, 'L1', 'Minimum load below the maximum');
-        check(o, o.L8 >= o.Lmin, 'Lmin', 'Room left between the coils at the maximum load');
+        check(o, o.L8 >= o.Lmin, 'Lmin', 'Clearance between the coils at the maximum load');
         check(o, o.safeS >= o.ss, 'static', 'Safety factor in strength');
         check(o, o.buckAct <= o.buckAllow, 'buck', 'Free of buckling');
         if (o.fatigue) { check(o, o.safeF >= o.sf, 'fatigue', 'Safety factor in fatigue'); }
@@ -272,8 +272,12 @@
         o.rb = st.rb > 0 ? st.rb : hr.rb; o.rs = st.rs > 0 ? st.rs : hr.rs;
         if (o.hookCheck) {
             var Db = 2 * o.rb + d, sb = (hook === 4 || hook === 5 ? 8 : 16) * F8 * Db / (PI * S * d * d * d), K = o.rb > 0 ? (o.rb + d / 2) / o.rb : 0;
-            o.sHook = sb * K; o.sHookOK = hook === 4 || hook === 5 || o.sHook <= o.s.sA;
-            o.Kt = o.rs > 0 ? (o.rs + d / 2) / o.rs : 0; o.tBend = o.t8 * o.Kt; o.tBendOK = o.tBend <= o.s.tA;
+            o.sHook = sb * K; o.safeH = o.s.sA / o.sHook; o.sHookOK = o.safeH >= o.ss * (1 - 1e-9);
+            o.Kt = o.rs > 0 ? (o.rs + d / 2) / o.rs : 0; o.tBend = o.t8 * o.Kt; o.safeB = o.s.tA / o.tBend; o.tBendOK = o.safeB >= o.ss * (1 - 1e-9);
+            /* a hook of this inner radius needs at least this height, and its bend cannot be wider than the hook or the coil */
+            o.LHrb = hookMin(hook, hook === 9 || hook === 10 ? o.Di : 2 * o.rb, d, o.nC); if (hook === 9 || hook === 10) { o.LHrb = 2 * o.rb; }
+            o.radOK = o.rb > 0 && o.rs > 0 && LH >= o.LHrb * (1 - 1e-6) && o.rs <= Math.max(o.rb, o.Di / 2) * (1 + 1e-9);
+            o.F9 = Math.min(o.F9, F8 * o.safeH, F8 * o.safeB); o.s9 = (o.F9 - o.F0) / o.k; o.L9 = o.L0 + o.s9;
         }
         /* fatigue */
         o.Kf = corrShearF(st.corrF || 1, o.c); o.t1c = o.t1 * o.Kf; o.t8c = o.t8 * o.Kf;
@@ -283,7 +287,7 @@
         o.cycle = [{ i: 0, F: o.F0, s: 0, L: o.L0, t: o.t0 }, { i: 1, F: F1, s: o.s1, L: o.L1, t: o.t1 }, { i: 8, F: F8, s: o.s8, L: o.L8, t: o.t8 }, { i: 9, F: o.F9, s: o.s9, L: o.L9, t: tau(o.F9) }];
         o.checks = [];
         check(o, d >= o.dmin - 1e-9 && d <= o.dmax + 1e-9, 'd', 'Wire within the range for the spring index and the material');
-        check(o, o.De <= L.Demax && o.Di > 0, 'De', 'Outer diameter within the largest made');
+        check(o, o.De <= L.Demax && o.Di > 0, 'De', 'Outer diameter within the largest standard size');
         check(o, o.c >= L.cmin && o.c <= L.cmax, 'c', 'Spring index between ' + L.cmin + ' and ' + L.cmax);
         check(o, n >= L.nmin, 'n', 'At least ' + L.nmin + ' active coils');
         check(o, LH >= o.LHmin - 1e-9 && LH <= o.LHmax + 1e-9 || hook === 16, 'LH', 'Hook height within the range for the hook');
@@ -292,11 +296,12 @@
         check(o, o.t >= d && (type !== 3 || (o.t >= L.tDmin * D - 1e-9 && o.t <= L.tDmax * D + 1e-9)), 't', 'Pitch within the range');
         check(o, o.L0 <= o.L1 && o.L8 > o.L1, 'L1', 'Minimum load above the initial tension and below the maximum');
         check(o, o.t1 >= o.t0, 't1', 'Stress at the minimum load above the initial stress');
-        check(o, o.H > 0, 'H', 'Working stroke above nought');
+        check(o, o.H > 0, 'H', 'Working stroke above zero');
         check(o, o.safeS >= o.ss, 'static', 'Safety factor in strength');
         if (o.hookCheck) {
-            if (hook !== 4 && hook !== 5) { check(o, o.sHookOK, 'hook', 'Bending stress in the hook'); }
-            check(o, o.tBendOK, 'bend', 'Shear stress at the bend into the hook');
+            check(o, o.radOK, 'rad', 'Hook radii that fit the height of the hook');
+            check(o, o.sHookOK, 'hook', 'Safety factor of the hook in bending');
+            check(o, o.tBendOK, 'bend', 'Safety factor at the bend into the hook');
         }
         if (o.fatigue) { check(o, o.safeF >= o.sf, 'fatigue', 'Safety factor in fatigue'); }
         o.ok = o.checks.every(function (c) { return c.ok; });
@@ -372,7 +377,7 @@
         o.checks = [];
         check(o, o.DiArm + 2 * d <= o.DeArm, 'arm', 'Arms of the forces fit the legs');
         check(o, d >= o.dmin - 1e-9 && d <= o.dmax + 1e-9, 'd', 'Wire within the range for the spring index and the material');
-        check(o, o.De <= L.Demax && o.De <= o.DeArm + 1e-9 && o.Di > 0 && o.Di >= o.DiArm - 1e-9, 'De', 'Diameters within the largest made and the arms');
+        check(o, o.De <= L.Demax && o.De <= o.DeArm + 1e-9 && o.Di > 0 && o.Di >= o.DiArm - 1e-9, 'De', 'Diameters within the largest standard size and the arms');
         check(o, o.c >= L.cmin && o.c <= L.cmax, 'c', 'Spring index between ' + L.cmin + ' and ' + L.cmax);
         check(o, n >= L.nmin, 'n', 'At least ' + L.nmin + ' active coils');
         check(o, o.LK <= L.Lmax && o.LK <= L.LDmax * D, 'LK', 'Length of the coils within the range');
@@ -562,8 +567,8 @@
                                 }
                                 if (ok && ds.hookCheck && id < 11) {
                                     var hr = hookRadii(id, d, Dm, LH);
-                                    if (id !== 4 && id !== 5) { var sb = 16 * F8 * (2 * hr.rb + d) / (PI * S * d * d * d) * (hr.rb + d / 2) / hr.rb; ok = sb <= tB; }
-                                    if (ok) { ok = t8 * (hr.rs + d / 2) / hr.rs <= tA; }
+                                    var sb = (id === 4 || id === 5 ? 8 : 16) * F8 * (2 * hr.rb + d) / (PI * S * d * d * d) * (hr.rb + d / 2) / hr.rb; ok = sb <= tB / ss;
+                                    if (ok) { ok = t8 * (hr.rs + d / 2) / hr.rs <= tA / ss; }
                                 }
                                 if (!ok) { continue; }
                                 var safs = tA / t8c, ncU = id >= 12 && id <= 15 ? (id === hookSel ? nC : HOOKNC[id - 1]) : 0;
@@ -707,21 +712,23 @@
         this.ext(anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, y - 11); this.ext(anchor === 'end' ? x : anchor === 'middle' ? x + w / 2 : x + w, y + 3);
         this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>';
     };
+    /* the figures of sizes go over every line, on a ground of their own, so that no extension line runs through them */
+    Pen.prototype.figure = function () { var k = this.s; this.s = ''; this.text.apply(this, arguments); this.top = (this.top || '') + this.s.replace(/class="(wd-dtxt|wd-dev)"/g, 'class="$1 cd-bg"'); this.s = k; };
     Pen.prototype.dimH = function (xa, xb, yFrom, y, t) {
         var me = this, dn = y > yFrom;
         [xa, xb].forEach(function (x) { me.line(x, yFrom + (dn ? 2 : -2), x, y + (dn ? 4 : -4), 'wd-ext'); });
         this.line(xa, y, xb, y, 'wd-dim'); [xa, xb].forEach(function (x) { me.line(x - 3, y + 3, x + 3, y - 3, 'wd-dim'); });
-        if (t) { this.text((xa + xb) / 2, dn ? y + 16 : y - 6, t, 'wd-dtxt', 'middle'); }
+        if (t) { this.figure((xa + xb) / 2, dn ? y + 16 : y - 6, t, 'wd-dtxt', 'middle'); }
     };
     Pen.prototype.dimV = function (x, ya, yb, xFrom, t, left) {
         var me = this, rt = x > xFrom;
         [ya, yb].forEach(function (y) { me.line(xFrom + (rt ? 2 : -2), y, x + (rt ? 4 : -4), y, 'wd-ext'); });
         this.line(x, ya, x, yb, 'wd-dim'); [ya, yb].forEach(function (y) { me.line(x - 3, y + 3, x + 3, y - 3, 'wd-dim'); });
-        if (t) { this.text(left ? x - 6 : x + 6, (ya + yb) / 2 + 4, t, 'wd-dtxt', left ? 'end' : 'start'); }
+        if (t) { this.figure(left ? x - 6 : x + 6, (ya + yb) / 2 + 4, t, 'wd-dtxt', left ? 'end' : 'start'); }
     };
     Pen.prototype.svg = function (label, maxW) {
         var pad = 6, x = this.x0 - pad, y = this.y0 - pad, w = this.x1 - this.x0 + 2 * pad, h = this.y1 - this.y0 + 2 * pad, W = Math.min(w, maxW || w);
-        return '<svg viewBox="' + f(x) + ' ' + f(y) + ' ' + f(w) + ' ' + f(h) + '" width="' + f(W) + '" height="' + f(W / w * h) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + this.s + '</svg>';
+        return '<svg viewBox="' + f(x) + ' ' + f(y) + ' ' + f(w) + ' ' + f(h) + '" width="' + f(W) + '" height="' + f(W / w * h) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + this.s + (this.top || '') + '</svg>';
     };
 
     /* ── A coil seen from the side: the wire centres at each half turn; the half turns in front drawn solid ── */
@@ -852,6 +859,7 @@
             if (Math.hypot(cx, cy) < Ro + 3) { return true; }
             return boxes.some(function (q) { return b[0] < q[1] + 4 && b[1] > q[0] - 4 && b[2] < q[3] + 2 && b[3] > q[2] - 2; });
         }
+        var names = [];
         function tag(p, t, cls) {
             var ux2 = p.length > 2 ? p[2] : p[0] / (Math.hypot(p[0], p[1]) || 1), uy2 = p.length > 2 ? p[3] : p[1] / (Math.hypot(p[0], p[1]) || 1);
             var tw = t.length * 6.9, right = ux2 >= -0.2, k, x, y, b;
@@ -862,11 +870,12 @@
                 if (!hits(b)) { break; }
             }
             if (k > 1) { P.line(p[0] + ux2 * 3, p[1] + uy2 * 3, p[0] + ux2 * (gx - 4), p[1] + uy2 * (gx - 4), 'wd-ext'); }
-            boxes.push(b); P.text(x, y, t, cls, right ? 'start' : 'end');
+            boxes.push(b); names.push([x, y, t, cls + ' cd-bg', right ? 'start' : 'end']);
         }
         var ftx = p8[0] - ux * (L8 + 4), fty = p8[1] - uy * (L8 + 4) + (uy < 0 ? 12 : -2), ft = 'F8 ' + F.force(o.F8) + ' at Rf ' + F.len(o.Rf), fw = ft.length * 7.2;
         P.text(ftx, fty, ft, 'wd-ltxt', ux > 0 ? 'end' : 'start'); boxes.push(ux > 0 ? [ftx - fw, ftx, fty - 12, fty + 3] : [ftx, ftx + fw, fty - 12, fty + 3]);
         tag(pf, 'Fixed leg, Rs ' + F.len(o.Rs), 'wd-dtxt'); tag(p0, 'Free', 'wd-dtxt'); tag(p1, 'At M1', 'wd-dtxt'); tag(p8, 'At M8', 'wd-dtxt');
+        names.forEach(function (q) { P.text(q[0], q[1], q[2], q[3], q[4]); });      /* over the leaders */
 
         /* the inside diameter across the bore, its figure above the line; the outside diameter below the body */
         P.line(-Ri, 0, Ri, 0, 'wd-dim'); [-Ri, Ri].forEach(function (x) { P.line(x - 3, 3, x + 3, -3, 'wd-dim'); });
@@ -898,8 +907,8 @@
             tags.push([lx, ly]);
             P.text(lx, ly, q[1] + ' ' + F.deg(q[0]), 'wd-dtxt', c >= 0 ? 'start' : 'end');
         });
-        P.text(0, R + 34, 'Angles between the legs, from the fixed leg', 'wd-small', 'middle');
-        P.text(0, R + 50, 'The torque winds the working leg ' + (sgn === 1 ? 'up: the coils close in' : 'back: the coils open out'), 'wd-small', 'middle');
+        P.text(0, R + 34, 'The torque winds the working leg ' + (sgn === 1 ? 'in the winding direction' : 'in the unwinding direction'), 'wd-small', 'middle');
+        P.text(0, R + 50, 'The coil diameter ' + (sgn === 1 ? 'decreases' : 'increases'), 'wd-small', 'middle');
         return P.svg('The angles between the legs, free and at the two torques', 320);
     }
     function torsionSide(o, S, F) {
@@ -918,13 +927,10 @@
         P.line(b[0], b[1], e1[0], e1[1], 'sg-wire', lw); P.line(a[0], a[1], e2[0], e2[1], 'sg-wire', lw);
         P.line(-12, 0, LK * sc + 12, 0, 'wd-axis');
         var yB = D / 2 * sc + d * sc;
-        P.dimH(0, LK * sc, yB, yB + 22, 'LK ' + F.len(LK));
+        P.dimH(0, LK * sc, yB, yB + 22, 'LK ' + F.len(LK)); P.text(LK * sc / 2, yB + 58, 'Wire d ' + F.len(d) + ', ' + (Math.round(n * 100) / 100) + ' coils', 'wd-dtxt', 'middle');
         /* the legs' lengths, beside each leg standing up from the body */
         if ((S.arm1 || 1) !== 2 && e1[1] < b[1]) { var xr = LK * sc + 16; P.line(b[0] + ww / 2 + 2, e1[1], xr + 4, e1[1], 'wd-ext'); P.line(b[0] + ww / 2 + 2, b[1], xr + 4, b[1], 'wd-ext'); P.line(xr, e1[1], xr, b[1], 'wd-dim'); P.line(xr - 3, e1[1] + 3, xr + 3, e1[1] - 3, 'wd-dim'); P.line(xr - 3, b[1] + 3, xr + 3, b[1] - 3, 'wd-dim'); P.text(xr + 6, (e1[1] + b[1]) / 2 + 4, 'LR1 ' + F.len(o.LR1), 'wd-dtxt', 'start'); }
         if ((S.arm2 || 1) !== 2 && e2[1] < a[1]) { var xl = -16; P.line(a[0] - ww / 2 - 2, e2[1], xl - 4, e2[1], 'wd-ext'); P.line(xl, e2[1], xl, a[1], 'wd-dim'); P.line(xl - 3, e2[1] + 3, xl + 3, e2[1] - 3, 'wd-dim'); P.text(xl - 6, (e2[1] + a[1]) / 2 + 4, 'LR2 ' + F.len(o.LR2), 'wd-dtxt', 'end'); }
-        /* the wire, named by a leader from a coil on the bottom */
-        var cw = pts[Math.min(pts.length - 1, 3)];
-        P.line(cw[0], cw[1] + ww / 2, cw[0] + 18, yB + 46, 'wd-ext'); P.text(cw[0] + 20, yB + 50, 'wire d ' + F.len(d) + ', ' + (Math.round(n * 100) / 100) + ' coils', 'wd-dtxt', 'start');
         return P.svg('The torsion spring from the side, with its legs and sizes', 360);
     }
 

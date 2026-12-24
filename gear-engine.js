@@ -20,15 +20,15 @@
     var GRADE = { 3: [0.05, 0.1, 80, 100, 2.1, 1.9, 0.03], 4: [0.1, 0.2, 60, 80, 3.9, 3.5, 0.035], 5: [0.2, 0.4, 35, 50, 7.5, 6.7, 0.04], 6: [0.4, 0.8, 15, 30, 14.9, 13.3, 0.05],
         7: [0.8, 1.6, 8, 12, 26.8, 23.9, 0.06], 8: [1.6, 1.6, 5, 8, 39.1, 34.8, 0.07], 9: [1.6, 3.2, 3, 5, 52.8, 47, 0.08], 10: [3.2, 6.3, 3, 3, 76.6, 68.2, 0.09],
         11: [6.3, 12.5, 3, 3, 102.6, 91.4, 0.1], 12: [12.5, 25, 3, 3, 146.3, 130.3, 0.11] };
-    /* ── Materials by ISO 6336-5: [name, class, hardness scale, A(σHlim), B(σHlim), A(σFlim), B(σFlim) for ML, MQ, ME as [[A,B,C,D],…],
-       hardness range [min, max], density, E (GPa), ν, NHlim, qH, ZNmax, NFlim, qF, YNmax, usual hardness, Rp0.2 / Rm] ──
+    /* ── Materials by Table 1 of ISO 6336-5:2016: [name, class, hardness scale, A(σHlim), B(σHlim), A(σFlim), B(σFlim) for ML, MQ, ME as [[A,B,C,D],…],
+       hardness range [min, max] of ML in contact, density, E (GPa), ν, NHlim, qH, ZNmax, NFlim, qF, YNmax, usual hardness, Rp0.2 / Rm] ──
        class: St (normalized), V (through-hardened), GG (grey cast iron), Eh (case-hardened), IF (flame or induction hardened),
        NT (nitrided), NV (nitrocarburized); it sets the running-in, the relative notch sensitivity and the roughness factor. */
     var MAT = [
-        ['Normalized low-carbon wrought steel', 'St', 'HB', [[1, 190, 0.455, 69], [1, 190, 0.455, 69], [1.52, 250, 0.386, 147]], [110, 210], 7870, 206, 0.3, 5e7, 13, 1.6, 3e6, 6, 2.5, 160, 0.55],
-        ['Normalized cast steel', 'St', 'HB', [[0.986, 131, 0.313, 62], [0.986, 131, 0.313, 62], [1.143, 237, 0.254, 137]], [140, 210], 7870, 202, 0.3, 5e7, 13, 1.6, 3e6, 6, 2.5, 175, 0.55],
+        ['Normalised low-carbon wrought steel', 'St', 'HB', [[1, 190, 0.455, 69], [1, 190, 0.455, 69], [1.52, 250, 0.386, 147]], [110, 210], 7870, 206, 0.3, 5e7, 13, 1.6, 3e6, 6, 2.5, 160, 0.55],
+        ['Normalised cast steel', 'St', 'HB', [[0.986, 131, 0.313, 62], [0.986, 131, 0.313, 62], [1.143, 237, 0.254, 137]], [140, 210], 7870, 202, 0.3, 5e7, 13, 1.6, 3e6, 6, 2.5, 175, 0.55],
         ['Black malleable cast iron, pearlitic', 'V', 'HB', [[1.371, 143, 0.345, 77], [1.371, 143, 0.345, 77], [1.333, 267, 0.403, 128]], [135, 250], 7250, 173, 0.3, 5e7, 13, 1.6, 3e6, 6, 2.5, 193, 0.6],
-        ['Nodular cast iron', 'V', 'HB', [[1.434, 211, 0.35, 119], [1.434, 211, 0.35, 119], [1.5, 250, 0.38, 134]], [175, 300], 7250, 173, 0.2, 5e7, 13, 1.6, 3e6, 6, 2.5, 238, 0.6],
+        ['Nodular cast iron, pearlitic or bainitic', 'V', 'HB', [[1.434, 211, 0.35, 119], [1.434, 211, 0.35, 119], [1.5, 250, 0.38, 134]], [175, 300], 7250, 173, 0.2, 5e7, 13, 1.6, 3e6, 6, 2.5, 238, 0.6],
         ['Grey cast iron', 'GG', 'HB', [[1.033, 132, 0.256, 8], [1.033, 132, 0.256, 8], [1.465, 122, 0.2, 53]], [150, 240], 7250, 120, 0.25, 2e6, 11, 1.3, 3e6, 16.6, 1.6, 195, 0.6],
         ['Through-hardened carbon steel', 'V', 'HV', [[0.963, 283, 0.25, 108], [0.925, 360, 0.24, 163], [0.838, 432, 0.283, 202]], [135, 210], 7870, 206, 0.3, 5e7, 13, 1.6, 3e6, 6, 2.5, 173, 0.75],
         ['Through-hardened alloy steel', 'V', 'HV', [[1.313, 188, 0.423, 104], [1.313, 373, 0.425, 187], [2.213, 260, 0.358, 231]], [200, 360], 7870, 206, 0.3, 5e7, 13, 1.6, 3e6, 6, 2.5, 280, 0.8],
@@ -38,15 +38,21 @@
         ['Flame or induction hardened steel', 'IF', 'HV', [[0.74, 602, 0.305, 76], [0.541, 882, 0.138, 290], [0.505, 1013, 0.271, 237]], [485, 615], 7870, 206, 0.3, 5e7, 13, 1.6, 3e6, 8.7, 2.5, 550, 0.75],
         ['Nitrided nitriding steel', 'NT', 'HV', [[0, 1125, 0, 270], [0, 1250, 0, 420], [0, 1450, 0, 468]], [650, 900], 7870, 206, 0.3, 2e6, 11, 1.3, 3e6, 16.6, 1.6, 775, 0.8],
         ['Nitrided through-hardening steel', 'NT', 'HV', [[0, 788, 0, 258], [0, 998, 0, 363], [0, 1217, 0, 432]], [450, 650], 7870, 206, 0.3, 2e6, 11, 1.3, 3e6, 16.6, 1.6, 550, 0.8],
-        ['Nitrocarburized through-hardening steel', 'NV', 'HV', [[0, 650, 0, 224], [0, 950, 0, 388], [0, 950, 0, 388]], [300, 650], 7870, 206, 0.3, 2e6, 31, 1.1, 3e6, 85, 1.1, 475, 0.8]];
+        ['Nitrocarburised through-hardening steel', 'NV', 'HV', [[0, 650, 0, 224], [1.167, 425, 0.653, 94], [1.167, 425, 0.653, 94]], [300, 650], 7870, 206, 0.3, 2e6, 31, 1.1, 3e6, 85, 1.1, 475, 0.8]];
+    /* hardness ranges of the other lines where they differ, by material and quality, F for bending */
+    var RANGE = { '2.2': [175, 250], '3.2': [200, 300], '4.2': [175, 275], '6.2': [200, 390], '9.1': [660, 800], '9.2': [660, 800], '10.1': [500, 615], '10.2': [500, 615], '5.0F': [115, 215], '5.1F': [115, 215], '5.2F': [115, 215] };
+    /* lines that go level from a hardness on: [hardness, σHlim or null, σFlim] */
+    var LEVEL = { '10.1': [570, null, 369], '13.1': [450, 950, 388], '13.2': [450, 950, 388] };
+    function range(i, q) { return RANGE[i + '.' + (q === undefined ? 1 : q)] || MAT[i][4]; }
     /* the properties of a listed material at a hardness and quality grade (0 ML, 1 MQ, 2 ME); hardness outside the range of the
        standard's line is held at its end */
     function material(i, H, q) {
-        var m = MAT[i], h = Math.max(m[4][0], Math.min(m[4][1], H)), L = m[3][q === undefined ? 1 : q], HV = m[2] === 'HB' ? H / 0.95 : H;
+        var g = q === undefined ? 1 : q, m = MAT[i], w = range(i, g), wF = RANGE[i + '.' + g + 'F'] || w, v = LEVEL[i + '.' + g], h = Math.max(w[0], Math.min(w[1], H)), hF = Math.max(wF[0], Math.min(wF[1], H)), L = m[3][g], HV = m[2] === 'HB' ? H / 0.95 : H;
         var Rm = HV <= 175 ? 3.55 * HV * 0.95 : 3.38 * HV;                        /* tensile strength estimated from the hardness */
         if (m[1] === 'Eh' || m[1] === 'IF' || m[1] === 'NT' || m[1] === 'NV') { Rm = 3.38 * Math.min(HV, 350); }
-        return { name: m[0], cls: m[1], scale: m[2], HV: HV, H: H, held: h !== H, sHlim: L[0] * h + L[1], sFlim: L[2] * h + L[3], rho: m[5], E: m[6], nu: m[7],
-            NHlim: m[8], qH: m[9], ZNmax: m[10], NFlim: m[11], qF: m[12], YNmax: m[13], Rm: Rm, Rp: Rm * m[15], YST: 2 };
+        var top = v && H >= v[0], sH = top && v[1] !== null ? v[1] : L[0] * h + L[1], sF = top ? v[2] : L[2] * hF + L[3];
+        return { name: m[0], cls: m[1], scale: m[2], HV: HV, H: H, held: h !== H, sHlim: sH, sFlim: sF, rho: m[5], E: m[6], nu: m[7],
+            NHlim: m[8], qH: m[9], ZNmax: m[10], NFlim: m[11], qF: m[12], YNmax: m[13], Rm: Rm, Rp: Rm * m[15], YST: 2, gts: i === 2 };
     }
     function surfHard(c) { return c === 'Eh' || c === 'IF' || c === 'NT' || c === 'NV'; }
 
@@ -144,6 +150,13 @@
         return { m: m, J: J, sR: sR, bs: bs };
     }
 
+    /* why a body cannot be rated, or '': the bore reaches the root, or the rim is thinner than half the tooth height, the limit of ISO 6336-3 */
+    function thin(name, df, h, Ds, di, L) {
+        var ds = fin(Ds) ? Math.max(0, Ds) : 0, s = Math.min((df - df * (di || 0)) / 2, (df - ds) / 2);
+        if (!fin(s) || !fin(h)) { return ''; }
+        if (ds >= df) { return 'The ' + L(ds) + ' shaft reaches the root circle of the ' + name + ', ' + L(df) + ' in diameter, so no rim is left under the teeth. Use a smaller shaft.'; }
+        return s < 0.5 * h ? 'The rim under the teeth of the ' + name + ' is ' + L(s) + ' thick, less than half the tooth height of ' + L(h) + '. ISO 6336-3 does not cover a rim this thin. Use a smaller shaft or a thicker rim.' : '';
+    }
     /* a ring gear: the rim from the middle of the teeth out to the outside diameter Do (all sizes as positive numbers) */
     function ring(da, df, b, rho, Do) {
         var Dm = (da + df) / 2, m = rho * PI / 4 * (b / 1000) * (Math.pow(Do / 1000, 2) - Math.pow(Dm / 1000, 2)), J = rho * PI / 32 * (b / 1000) * (Math.pow(Do / 1000, 4) - Math.pow(Dm / 1000, 4));
@@ -277,16 +290,20 @@
         var M2 = Math.tan(g.awt) / Math.sqrt((Math.sqrt(Math.pow(g.da2 / g.db2, 2) - 1) - 2 * PI / z2) * (Math.sqrt(Math.pow(g.da1 / g.db1, 2) - 1) - (g.ea - 1) * 2 * PI / I.z1));
         o.ZB = Math.max(g.eb >= 1 ? 1 : M1 - g.eb * (M1 - 1), 1); o.ZD = ext ? Math.max(g.eb >= 1 ? 1 : M2 - g.eb * (M2 - 1), 1) : 1;
         o.NL1 = fin(L.NL1) ? L.NL1 : 60 * L.Lh * L.n1; o.NL2 = fin(L.NL2) ? L.NL2 : 60 * L.Lh * Math.abs(o.n2);   /* a ring turns the other way: n2 and T2 come out negative */
-        function life(N, Nlim, qx, mx, inf) { if (N < Nlim) { return Math.min(Math.pow(Nlim / N, 1 / qx), mx); } var e = Math.log(Nlim / 1e10) / Math.log(inf); return Math.max(Math.pow(Nlim / N, 1 / e), inf); }
-        o.ZNT1 = life(o.NL1, m1.NHlim, m1.qH, m1.ZNmax, L.ZNinf); o.ZNT2 = life(o.NL2, m2.NHlim, m2.qH, m2.ZNmax, L.ZNinf);
+        /* life factors: mx up to Ns cycles, 1 at Nlim and inf at 10^10, on straight lines of the log scales. below: how far a life lies on the way from Nlim (0) down to Ns (1) */
+        function below(N, Nlim, Ns) { return N < Nlim ? Math.min(1, Math.log(Nlim / N) / Math.log(Nlim / Ns)) : 0; }
+        function life(N, Nlim, Ns, mx, inf) { if (N < Nlim) { return Math.pow(mx, below(N, Nlim, Ns)); } var e = Math.log(Nlim / 1e10) / Math.log(inf); return Math.max(Math.pow(Nlim / N, 1 / e), inf); }
+        o.ZNT1 = life(o.NL1, m1.NHlim, 1e5, m1.ZNmax, L.ZNinf); o.ZNT2 = life(o.NL2, m2.NHlim, 1e5, m2.ZNmax, L.ZNinf);
         var sHmin = Math.min(m1.sHlim, m2.sHlim), CZL = sHmin < 850 ? 0.83 : sHmin > 1200 ? 0.91 : sHmin / 4375 + 0.6357;
         o.nu50rec = visc50(o.v, Math.max(m1.sHlim, m2.sHlim)); o.nu50 = fin(L.nu50) ? L.nu50 : o.nu50rec;
-        o.ZL = (CZL + 4 * (1 - CZL) / Math.pow(1.2 + 80 / o.nu50, 2));
+        o.ZL = (CZL + 4 * (1 - CZL) / Math.pow(1.2 + 80 / Math.min(300, o.nu50), 2));
         var CZV = CZL + 0.02; o.ZV = CZV + 2 * (1 - CZV) / Math.sqrt(0.8 + 32 / o.v);
         var Ra1 = fin(L.Ra1) ? L.Ra1 : GR[mn <= 5 ? 0 : 1], Ra2 = fin(L.Ra2) ? L.Ra2 : GR[mn <= 5 ? 0 : 1], rho1 = 0.5 * g.db1 * Math.tan(g.awt), rho2 = 0.5 * g.db2 * Math.tan(g.awt), rred = rho1 * rho2 / (rho1 + rho2);
         o.Ra1 = Ra1; o.Ra2 = Ra2; o.rred = rred;
         var Rz10 = (6 * Ra1 + 6 * Ra2) / 2 * Math.pow(10 / rred, 1 / 3), CZR = sHmin < 850 ? 0.15 : sHmin > 1200 ? 0.08 : 0.32 - 0.0002 * sHmin;
         o.ZR = Math.pow(3 / Rz10, CZR);
+        /* the film factors count in full from the knee of the life curve on and fade to 1 at the static end */
+        o.ZF1 = Math.pow(o.ZL * o.ZV * o.ZR, 1 - below(o.NL1, m1.NHlim, 1e5)); o.ZF2 = Math.pow(o.ZL * o.ZV * o.ZR, 1 - below(o.NL2, m2.NHlim, 1e5));
         /* work hardening of a through-hardened gear run against a much harder, surface-hardened one */
         o.ZW1 = 1; o.ZW2 = 1;
         if (L.ZW) {
@@ -303,7 +320,7 @@
         o.sH0 = o.ZK * o.ZH * o.ZE * o.Ze * o.Zb * Math.sqrt(o.Ft / (g.bw * g.d1) * (g.u + 1) / g.u);
         var kH = Math.sqrt(KA * Kg * o.KV * o.KHb * o.KHa);
         o.sH1 = o.ZB * o.sH0 * kH; o.sH2 = o.ZD * o.sH0 * kH;
-        o.sHG1 = m1.sHlim * o.ZNT1 * o.ZL * o.ZV * o.ZR * o.ZW1 * o.ZX; o.sHG2 = m2.sHlim * o.ZNT2 * o.ZL * o.ZV * o.ZR * o.ZW2 * o.ZX;
+        o.sHG1 = m1.sHlim * o.ZNT1 * o.ZF1 * o.ZW1 * o.ZX; o.sHG2 = m2.sHlim * o.ZNT2 * o.ZF2 * o.ZW2 * o.ZX;
         o.SH1 = o.sHG1 / o.sH1; o.SH2 = o.sHG2 / o.sH2; o.sHP1 = o.sHG1 / L.SHmin; o.sHP2 = o.sHG2 / L.SHmin;
         /* ── tooth root: form and stress correction factors by the 30° tangent ── */
         /* the share of the load at the outer point of single contact, by the overlap ratio and the virtual contact ratio (ISO 6336-3:2019) */
@@ -347,32 +364,52 @@
             return r;
         }
         o.r1 = root(I.z1, g.zn1, I.x1, g.da1, g.d1, I.xs1); o.r2 = ext ? root(I.z2, g.zn2, I.x2, g.da2, g.d2, I.xs2) : rootRing(g.zn2, I.x2, g.da2, g.d2);
+        o.r1.YS0 = o.r1.YS; o.r2.YS0 = o.r2.YS;
         if (fin(L.tg1) && fin(L.rg1) && L.tg1 > 0) { o.r1.YS = Math.max(1.3 * o.r1.YS / (1.3 - 0.6 * Math.sqrt(L.tg1 / L.rg1)), 1); }
         if (fin(L.tg2) && fin(L.rg2) && L.tg2 > 0) { o.r2.YS = Math.max(1.3 * o.r2.YS / (1.3 - 0.6 * Math.sqrt(L.tg2 / L.rg2)), 1); }
         var bc = Math.min(I.beta, 30) * R;
         o.Yb = (1 - Math.min(g.eb, 1) * Math.min(I.beta, 30) / 120) / Math.pow(Math.cos(bc), 3);
         o.YB1 = o.body1.sR / g.h1 >= 1.2 ? 1 : 1.6 * Math.log(2.242 * g.h1 / o.body1.sR); o.YB2 = ext ? (o.body2.sR / g.h2 >= 1.2 ? 1 : 1.6 * Math.log(2.242 * g.h2 / o.body2.sR)) : (o.body2.sR / mn >= 3.5 ? 1 : 1.15 * Math.log(8.324 * mn / Math.max(o.body2.sR, 1e-6)));
         o.YDT = Q <= 4 ? (g.ean <= 2.05 ? 1 : g.ean <= 2.5 ? -0.666 * g.ean + 2.366 : 0.7) : 1;
-        function slip(m) { var c = m.cls; return c === 'GG' ? 0.31 : (c === 'NT' || c === 'NV') ? 0.1005 : (c === 'Eh' || c === 'IF') ? 0.003 : Math.max(Math.min(13100 / Math.pow(m.Rp, 2.1) - Math.pow(Math.max(600, m.Rp) - 600, 0.35) / 1600, 0.32), 0.0014); }
+        /* slip layer thickness by Table 4 of ISO 6336-3:2019, on straight lines between the rows; under 300 MPa the trend of the rows goes on */
+        function slip(m) {
+            var c = m.cls, T = [[300, 0.0833], [400, 0.0445], [500, 0.0281], [600, 0.0194], [800, 0.0064], [1000, 0.0014]], i = 1;
+            if (c === 'NT' || c === 'NV') { return 0.1005; } if (c === 'Eh' || c === 'IF') { return 0.003; }
+            if (c === 'GG') { return 0.3124 - 0.0029 * Math.max(0, Math.min(1, (m.Rm - 150) / 150)); }
+            if (m.Rp < 300) { return Math.min(0.32, 0.0833 * Math.pow(300 / m.Rp, 2.1)); }
+            while (i < 5 && m.Rp > T[i][0]) { i++; }
+            return T[i - 1][1] + (T[i][1] - T[i - 1][1]) * Math.min(1, (m.Rp - T[i - 1][0]) / (T[i][0] - T[i - 1][0]));
+        }
         function ydelta(m, r) { var rp = slip(m); return (1 + Math.sqrt(rp * 0.2 * (1 + 2 * r.qs))) / (1 + Math.sqrt(rp * 1.2)); }
         o.Yd1 = ydelta(m1, o.r1); o.Yd2 = ydelta(m2, o.r2);
+        /* the same for the static stress, formulas 78 to 83, from the stress correction factor of the fillet without a grinding notch */
+        function ydstat(m, r) {
+            var c = m.cls, Y = r.YS0, k = c === 'St' ? 0.93 * Math.pow(200 / m.Rp, 0.25) : 0.82 * Math.pow(300 / m.Rp, 0.25);
+            return c === 'GG' ? 1 : (c === 'NT' || c === 'NV') ? 0.2 * Y + 0.6 : (c === 'Eh' || c === 'IF') ? 0.44 * Y + 0.12 : m.gts ? 0.075 * Y + 0.85 : (1 + k * (Y - 1)) / (1 + k);
+        }
+        o.Yds1 = ydstat(m1, o.r1); o.Yds2 = ydstat(m2, o.r2);
         function yx(m) { var c = m.cls; if (mn <= 5) { return 1; } return surfHard(c) ? (mn < 25 ? 1.05 - 0.01 * mn : 0.8) : c === 'GG' ? (mn < 25 ? 1.075 - 0.015 * mn : 0.7) : (mn < 30 ? 1.03 - 0.006 * mn : 0.85); }
         o.YX1 = yx(m1); o.YX2 = yx(m2);
         var RaF1 = fin(L.RaF1) ? L.RaF1 : GRADE[Math.min(Q + 2, 12)][mn <= 5 ? 0 : 1], RaF2 = fin(L.RaF2) ? L.RaF2 : RaF1;
-        function yr(m, Rz) { var c = m.cls; if (Rz < 1) { return c === 'St' ? 1.07 : (c === 'GG' || c === 'NT' || c === 'NV') ? 1.025 : 1.12; } return c === 'St' ? 5.306 - 4.203 * Math.pow(Rz + 1, 0.01) : (c === 'GG' || c === 'NT' || c === 'NV') ? 4.299 - 3.259 * Math.pow(Rz + 1, 0.0058) : 1.674 - 0.529 * Math.pow(Rz + 1, 0.1); }
+        function yr(m, Rz) { var c = m.cls; if (Rz < 1) { return c === 'St' ? 1.07 : (c === 'GG' || c === 'NT' || c === 'NV') ? 1.025 : 1.12; } return c === 'St' ? 5.306 - 4.203 * Math.pow(Rz + 1, 0.01) : (c === 'GG' || c === 'NT' || c === 'NV') ? 4.299 - 3.259 * Math.pow(Rz + 1, 0.005) : 1.674 - 0.529 * Math.pow(Rz + 1, 0.1); }
         o.RaF1 = RaF1; o.RaF2 = RaF2; o.YR1 = yr(m1, 6 * RaF1); o.YR2 = yr(m2, 6 * RaF2);
-        o.YNT1 = life(o.NL1, m1.NFlim, m1.qF, m1.YNmax, L.YNinf); o.YNT2 = life(o.NL2, m2.NFlim, m2.qF, m2.YNmax, L.YNinf);
+        function stat(m) { return m.qF < 7 ? 1e4 : 1e3; }                                   /* cycles at the static end: 10^4 for St, V, GGG and GTS, 10^3 for the others */
+        o.YNT1 = life(o.NL1, m1.NFlim, stat(m1), m1.YNmax, L.YNinf); o.YNT2 = life(o.NL2, m2.NFlim, stat(m2), m2.YNmax, L.YNinf);
+        /* in a limited life the limit runs on a straight line of the log scales from the reference to the static stress, where the
+           roughness and size factors are 1 and the notch sensitivity is the static one */
+        o.wF1 = 1 - below(o.NL1, m1.NFlim, stat(m1)); o.wF2 = 1 - below(o.NL2, m2.NFlim, stat(m2));
+        o.YL1 = Math.pow(o.Yd1 * o.YR1 * o.YX1, o.wF1) * Math.pow(o.Yds1, 1 - o.wF1); o.YL2 = Math.pow(o.Yd2 * o.YR2 * o.YX2, o.wF2) * Math.pow(o.Yds2, 1 - o.wF2);
         o.YA = L.YA || 1; o.YT = 1; o.YA1 = L.YA1 || o.YA; o.YA2 = L.YA2 || o.YA;          /* per gear where one is an idler or planet */
         o.sF01 = o.Ft / (I.b1 * mn) * o.r1.YF * o.r1.YS * o.Yb * o.YB1 * o.YDT; o.sF02 = o.Ft / (I.b2 * mn) * o.r2.YF * o.r2.YS * o.Yb * o.YB2 * o.YDT;
         var kF = KA * Kg * o.KV * o.KFb * o.KFa;
         o.sF1 = o.sF01 * kF; o.sF2 = o.sF02 * kF;
-        o.sFG1 = m1.sFlim * m1.YST * o.YNT1 * o.Yd1 * o.YR1 * o.YX1 * o.YA1 * o.YT; o.sFG2 = m2.sFlim * m2.YST * o.YNT2 * o.Yd2 * o.YR2 * o.YX2 * o.YA2 * o.YT;
+        o.sFG1 = m1.sFlim * m1.YST * o.YNT1 * o.YL1 * o.YA1 * o.YT; o.sFG2 = m2.sFlim * m2.YST * o.YNT2 * o.YL2 * o.YA2 * o.YT;
         o.SF1 = o.sFG1 / o.sF1; o.SF2 = o.sFG2 / o.sF2; o.sFP1 = o.sFG1 / L.SFmin; o.sFP2 = o.sFG2 / L.SFmin;
         /* static strength under the one-off overload: the life factors at the static end of the curves */
         var KAS = L.KAS || KA, sHst = o.ZK * o.ZE * o.ZH * o.Ze * o.Zb * Math.sqrt(o.Ft * o.KV * o.KHb * o.KHa * KAS / (g.bw * g.d1) * (g.u + 1) / g.u);
         o.SHst1 = m1.sHlim * m1.ZNmax / (o.ZB * sHst); o.SHst2 = m2.sHlim * m2.ZNmax / (o.ZD * sHst);
-        /* root: the same nominal stress as for fatigue, under the peak load; notch sensitivity and roughness taken as 1 */
-        o.SFst1 = m1.sFlim * m1.YST * m1.YNmax * o.YX1 / (o.sF01 * o.KV * o.KFb * o.KFa * KAS); o.SFst2 = m2.sFlim * m2.YST * m2.YNmax * o.YX2 / (o.sF02 * o.KV * o.KFb * o.KFa * KAS);
+        /* root: the same nominal stress as for fatigue, under the peak load, with the static notch sensitivity; roughness and size count as 1 */
+        o.SFst1 = m1.sFlim * m1.YST * m1.YNmax * o.Yds1 / (o.sF01 * o.KV * o.KFb * o.KFa * KAS); o.SFst2 = m2.sFlim * m2.YST * m2.YNmax * o.Yds2 / (o.sF02 * o.KV * o.KFb * o.KFa * KAS);
         /* efficiency and losses */
         /* tooth loss factor from the sliding along the path of contact: HV = π (1/z1 + 1/z2) (1 − εα + ε1² + ε2²) ÷ cos βb */
         o.f = GR[6]; o.HV = Math.max(0, PI * (1 / I.z1 + 1 / z2) * (1 - g.ea + g.e1 * g.e1 + g.e2 * g.e2) / Math.cos(g.bb)); o.eta = 1 - o.f * o.HV;
@@ -413,6 +450,6 @@
     }
     /* the usual minimum shaft diameter (mm) for a power and speed, from the tensile strength of the pinion */
     function shaftMin(P, n, Rm, KA) { var t = Math.pow(Rm, 0.8) / (5 * Math.pow(Math.max(KA, 1.25), 1.7)); return 365 * Math.pow(P / n / t, 0.33); }
-    window.GEAR = { R: R, inv: inv, invInv: invInv, wna: wna, GRADE: GRADE, MAT: MAT, material: material, surfHard: surfHard, geom: geom, body: body, visc50: visc50, iso1328: iso1328, r1328: r1328,
+    window.GEAR = { R: R, inv: inv, invInv: invInv, wna: wna, GRADE: GRADE, MAT: MAT, material: material, range: range, surfHard: surfHard, geom: geom, body: body, thin: thin, visc50: visc50, iso1328: iso1328, r1328: r1328,
         rate: rate, shaftMin: shaftMin, ring: ring, bevel: bevel, KPRIME: KPRIME, HELIX: HELIX, iso1328old: iso1328old, iso1328radial: iso1328radial };
 })();

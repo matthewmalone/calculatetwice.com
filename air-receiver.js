@@ -13,11 +13,12 @@
     function calc(o) {
         var r = {}, k = o.pa * (o.T + 273.15) / (o.Tn + 273.15);                    /* pressure a volume of free air adds, for each volume of receiver */
         if (!(o.p1 > o.p2)) { return { err: 'The highest pressure must be above the lowest one.' }; }
+        r.band = Math.min(o.dps, o.p1 - o.p2); r.clash = o.dps > (o.p1 - o.p2) * (1 + 1e-9);      /* the compressor can switch only within the interval of the receiver */
         r.Qall = o.eq.reduce(function (s, q) { return s + q[0] * q[1]; }, 0); r.Qav = o.eq.reduce(function (s, q) { return s + q[0] * q[1] * q[2]; }, 0);
         r.Qpk = Math.max(r.Qall * o.sim, r.Qav); r.simu = r.Qall > 0 ? r.Qpk / r.Qall : 0; r.Qs = o.run ? o.Qc : 0; r.Qnet = Math.max(0, r.Qpk - r.Qs); if (r.Qnet < 1e-9 * o.Qc) { r.Qnet = 0; }      /* the compressor unloads at the highest pressure, so a surplus adds nothing */
         r.Vp = r.Qnet * o.t * k / (o.p1 - o.p2);
         r.x = Math.min(1, r.Qav / o.Qc); r.y = r.Qav < o.Qc ? r.x * (1 - r.x) : 0;
-        r.Vc = o.Qc * r.y * k / (o.f * o.dps); r.Vcm = 0.25 * o.Qc * k / (o.f * o.dps);      /* at this demand, and at the worst, half the delivery */
+        r.Vc = o.Qc * r.y * k / (o.f * r.band); r.Vcm = 0.25 * o.Qc * k / (o.f * r.band);      /* at this demand, and at the worst, half the delivery */
         r.Vreq = Math.max(r.Vp, r.Vcm); r.gov = r.Vp >= r.Vcm ? 'peak' : 'cycle';
         /* the next size of each list, whatever units the page shows */
         r.std = SIZES.filter(function (x) { return x / 1000 >= r.Vreq * (1 - 1e-9); })[0] || null; r.gal = GAL.filter(function (x) { return x * 3.785411784e-3 >= r.Vreq * (1 - 1e-9); })[0] || null;
@@ -28,7 +29,7 @@
         r.tend = r.tmax === null ? o.t : Math.min(o.t, r.tmax); r.dp = r.Qnet * r.tend * k / r.V; r.pend = o.p1 - r.dp; r.unmet = r.Qnet * (o.t - r.tend);
         r.Qr = o.Qc - r.Qav; r.short = r.Qav > o.Qc || (r.dp > 0 && !(r.Qr > 0));
         r.trec = r.dp > 0 ? (r.Qr > 0 ? r.dp * r.V / (k * r.Qr) : null) : 0;
-        r.fc = r.V > 0 ? o.Qc * r.y * k / (r.V * o.dps) : 0; r.k = k;
+        r.fc = r.V > 0 ? o.Qc * r.y * k / (r.V * r.band) : 0; r.k = k;
         /* the pressure against the time through the peak and after it, until it is back or for as long as tm */
         r.hist = function (tm) {
             var a = [[0, o.p1], [r.tend, r.pend]]; if (r.tend < o.t) { a.push([o.t, r.pend]); }

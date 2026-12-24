@@ -46,6 +46,8 @@
         } else { P = Dp * n / 72e6 * (K[0] - K[1] * (PI * Dp * n / 6000) - K[2] * Math.log10(Dp)) + K[3] * n / 1000; }
         return Math.max(0, P);
     }
+    /* the usual slack side tension, % of the pull: 15% and more with the service factor. A belt cannot push, so it does not go below 15% */
+    function slack(c2) { return Math.max(15, Math.min(100, 15 + (c2 - 1) * 40)); }
     function centres(L, z1, z2, p) { var a = L - p / 2 * (z1 + z2), b = p / PI * Math.abs(z2 - z1), q = a * a - 2 * b * b; return q < 0 || a <= 0 ? NaN : 0.25 * (a + Math.sqrt(q)); }
     function lengthFor(C, z1, z2, p) { return 2 * C + p / 2 * (z1 + z2) + Math.pow(p / PI * Math.abs(z2 - z1), 2) / (4 * C); }
 
@@ -65,7 +67,7 @@
         /* teeth in mesh from the wrap itself, not rounded: the usual short formula (0.5 − ΔD ÷ 6C) z reads a little high */
         var tim = zSmall * bs / 360, c1 = Math.max(0.01, lin(tim, TIM));
         var Pd = inp.P * (c2 + c3), Pcap = (P0 + c7) * c1 * c5 * c6, SF = Pd / Pcap;
-        var v = PI * d1 * inp.n1 / 60000, f2 = inp.f2 > 0 ? inp.f2 : 15 + (c2 - 1) * 40;
+        var v = PI * d1 * inp.n1 / 60000, f2 = inp.f2 > 0 ? inp.f2 : slack(c2);
         var Fu = inp.P * 1000 / v, F2 = f2 / 100 * Fu, F1 = Fu + F2, cb = Math.cos(b1 * PI / 180);
         R.z1 = z1; R.z2 = z2; R.z2calc = z1 * iReq; R.z2set = inp.z2set > 0; R.d1 = d1; R.d2 = d2; R.zb = zb; R.zbCalc = Lc / p; R.L = L; R.Lcalc = Lc; R.C = C; R.Cvalid = isFinite(C);
         R.b1 = b1; R.b2 = b2; R.bs = bs; R.n2 = n2; R.i = i; R.iReq = iReq; R.di = (i - iReq) / iReq * 100; R.dn = (iReq / i - 1) * 100; R.nFast = nFast; R.dSmall = dSmall;

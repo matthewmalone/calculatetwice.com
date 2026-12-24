@@ -33,11 +33,11 @@
        Every page that reads a formula reads it here */
     H.formula = function (s) {
         s = String(s || '').replace(/\s+/g, '');
-        if (!s) { return { err: 'Give a formula.' }; }
+        if (!s) { return { err: 'Enter a formula.' }; }
         var parts = s.split(/[·*.]/), o = { M: 0, n: 0, el: {} }, i;
         for (i = 0; i < parts.length; i++) {
             var m = parts[i].match(/^(\d*)(.*)$/), mult = count(m[1]), r;
-            if (!m[2]) { return { err: 'There is a dot with nothing beside it in “' + s + '”.' }; }
+            if (!m[2]) { return { err: 'There is a dot without an adjacent element in “' + s + '”.' }; }
             if (!mult) { return { err: BADN }; }
             r = group(m[2], s); if (r.err) { return r; }
             Object.keys(r).forEach(function (k) { o.el[k] = (o.el[k] || 0) + mult * r[k]; });
@@ -78,7 +78,9 @@
     H.gas = function (M, kappa) { var R = R0 / M; return { M: M, R: R, kappa: kappa, cp: kappa * R / (kappa - 1), cv: R / (kappa - 1) }; };
     /* a mixture of gases [{M, kappa, x}], x the mass fractions (frac 'mass') or mole fractions ('mole'); any total */
     H.mixture = function (parts, frac) {
-        var w = parts.map(function (p) { return frac === 'mole' ? p.x * p.M : p.x; }), sw = w.reduce(function (a, b) { return a + b; }, 0);
+        /* the shares against the largest of them, so that very large ones cannot overflow in the sum */
+        var big = parts.reduce(function (a, p) { return Math.max(a, p.x); }, 0); if (!(big > 0) || !isFinite(big)) { return null; }
+        var w = parts.map(function (p) { return frac === 'mole' ? p.x / big * p.M : p.x / big; }), sw = w.reduce(function (a, b) { return a + b; }, 0);
         if (!(sw > 0)) { return null; }
         var inv = 0, cp = 0, cv = 0;
         parts.forEach(function (p, i) { var g = H.gas(p.M, p.kappa), wi = w[i] / sw; inv += wi / p.M; cp += wi * g.cp; cv += wi * g.cv; });
@@ -95,10 +97,10 @@
     H.change = function (g, s1, type, nPoly, end) {
         var n = type === 'p' ? 0 : type === 'T' ? 1 : type === 'v' ? Infinity : type === 's' ? g.kappa : nPoly;
         var p1 = s1.p, V1 = s1.V, T1 = s1.T, p2, V2, T2, k = end.k, x = end.v;
-        if (!(x > 0)) { return { err: 'The end value has to be above zero.' }; }
-        if (n === 0) { if (k === 'p') { return { err: 'At constant pressure give the end volume or temperature.' }; } p2 = p1; if (k === 'V') { V2 = x; T2 = T1 * V2 / V1; } else { T2 = x; V2 = V1 * T2 / T1; } }
-        else if (n === Infinity) { if (k === 'V') { return { err: 'At constant volume give the end pressure or temperature.' }; } V2 = V1; if (k === 'p') { p2 = x; T2 = T1 * p2 / p1; } else { T2 = x; p2 = p1 * T2 / T1; } }
-        else if (Math.abs(n - 1) < 1e-9) { if (k === 'T') { return { err: 'At constant temperature give the end pressure or volume.' }; } T2 = T1; if (k === 'p') { p2 = x; V2 = V1 * p1 / p2; } else { V2 = x; p2 = p1 * V1 / V2; } }
+        if (!(x > 0)) { return { err: 'The end value must be above zero.' }; }
+        if (n === 0) { if (k === 'p') { return { err: 'At constant pressure enter the end volume or temperature.' }; } p2 = p1; if (k === 'V') { V2 = x; T2 = T1 * V2 / V1; } else { T2 = x; V2 = V1 * T2 / T1; } }
+        else if (n === Infinity) { if (k === 'V') { return { err: 'At constant volume enter the end pressure or temperature.' }; } V2 = V1; if (k === 'p') { p2 = x; T2 = T1 * p2 / p1; } else { T2 = x; p2 = p1 * T2 / T1; } }
+        else if (Math.abs(n - 1) < 1e-9) { if (k === 'T') { return { err: 'At constant temperature enter the end pressure or volume.' }; } T2 = T1; if (k === 'p') { p2 = x; V2 = V1 * p1 / p2; } else { V2 = x; p2 = p1 * V1 / V2; } }
         else {
             if (k === 'p') { p2 = x; V2 = V1 * Math.pow(p1 / p2, 1 / n); }
             else if (k === 'V') { V2 = x; p2 = p1 * Math.pow(V1 / V2, n); }
@@ -163,11 +165,11 @@
         var kind = (H.CONV.filter(function (x) { return x[0] === cf; })[0] || [])[1];
         if (!kind) { return { err: 'Unknown flow.' }; }
         /* a passage that is closed carries no flow, so it has no film: that is not a perfect contact */
-        if (cf === 'annulus' && !(c.inner ? c.d2 > c.d1 * (1 + 1e-9) : c.d1 > c.d2 * (1 + 1e-9))) { return { err: 'the annular gap is closed. On this side the other diameter has to be ' + (c.inner ? 'larger' : 'smaller') + ' than that of the wall.' }; }
-        if (cf === 'bank' && !(c.ST > c.D * (1 + 1e-9))) { return { err: 'the tubes across the flow touch or overlap. The pitch ST has to be more than the tube diameter.' }; }
-        if (cf === 'bank' && c.arr !== 'B' && !(c.SL > c.D * (1 + 1e-9))) { return { err: 'the tubes along the flow touch or overlap. The pitch SL has to be more than the tube diameter.' }; }
+        if (cf === 'annulus' && !(c.inner ? c.d2 > c.d1 * (1 + 1e-9) : c.d1 > c.d2 * (1 + 1e-9))) { return { err: 'the annular gap is closed. On this side the other diameter must be ' + (c.inner ? 'larger' : 'smaller') + ' than that of the wall.' }; }
+        if (cf === 'bank' && !(c.ST > c.D * (1 + 1e-9))) { return { err: 'the tubes across the flow touch or overlap. The pitch ST must be more than the tube diameter.' }; }
+        if (cf === 'bank' && c.arr !== 'B' && !(c.SL > c.D * (1 + 1e-9))) { return { err: 'the tubes along the flow touch or overlap. The pitch SL must be more than the tube diameter.' }; }
         if (cf === 'bank' && c.arr === 'B' && !(Math.sqrt(c.SL * c.SL + c.ST * c.ST / 4) > c.D * (1 + 1e-9) && 2 * c.SL > c.D * (1 + 1e-9))) { return { err: 'the staggered tubes touch or overlap. Raise the pitch SL or ST.' }; }
-        if (cf === 'duct' && !(c.P * c.P >= 4 * PI * c.Ac * (1 - 1e-9))) { return { err: 'the wetted perimeter is too short to go round the flow area. A circle has the shortest, 2 √(π A).' }; }
+        if (cf === 'duct' && !(c.P * c.P >= 4 * PI * c.Ac * (1 - 1e-9))) { return { err: 'the wetted perimeter is too short to enclose the flow area. A circle has the shortest perimeter, 2 √(π A).' }; }
         var bulk = kind === 'in' || cf === 'bank', pr = bulk ? H.fluid(c.f, c.T, c.p) : film(c.f, c.T, c.Ts, c.p), ps = H.fluid(c.f, c.Ts, c.p);
         if (!pr || !(pr.rho > 0) || !(pr.k > 0) || !(pr.nu > 0)) { return { err: 'no properties for this fluid at this temperature.' }; }
         o.props = pr; o.Pr = pr.Pr; o.Tdef = bulk ? c.T : (c.T + c.Ts) / 2;
@@ -237,7 +239,7 @@
        Works per square metre of a plane wall, per metre of a cylinder, or for the whole sphere; iterates the surface temperatures. */
     H.wall = function (W) {
         var L = W.layers.filter(function (l) { return l.b > 0; }), sh = W.shape, i, r = W.D1 / 2, rs = [r];
-        if (!L.length) { return { err: 'Give at least one layer with a thickness.' }; }
+        if (!L.length) { return { err: 'Enter at least one layer with a thickness.' }; }
         if (L.some(function (l) { return !(l.k > 0); })) { return { err: 'Every layer needs a conductivity above zero.' }; }
         L.forEach(function (l) { r += l.b; rs.push(r); });
         function area(rad) { return sh === 'cyl' ? 2 * PI * rad : sh === 'sph' ? 4 * PI * rad * rad : 1; }
@@ -357,10 +359,10 @@
     H.hxSize = function (type, T1, T2, C1, C2, Q, mixed, Fown) {
         var Cmin = Math.min(C1, C2), Cmax = Math.max(C1, C2), Cr = Cmin / Cmax, eps = Q / (Cmin * (T1 - T2));
         var mx = type === 'G' ? (mixed === 1 ? (C1 >= C2 ? 'max' : 'min') : (C2 >= C1 ? 'max' : 'min')) : null;
-        if (!(eps > 0 && eps < 1)) { return { err: 'These temperatures cannot be reached: the duty asks for an effectiveness of ' + (Math.round(eps * 1000) / 10) + ' %.' }; }
+        if (!(eps > 0 && eps < 1)) { return { err: 'These temperatures cannot be reached: the duty requires an effectiveness of ' + (Math.round(eps * 1000) / 10) + ' %.' }; }
         var N = type === 'X' ? H.hxNTU('B', eps, Cr) / Fown : H.hxNTU(type, eps, Cr, mx);
         var emax = H.hxEpsMax(type === 'X' ? 'B' : type, Cr, mx);
-        if (!isFinite(N)) { return { err: 'This type of exchanger cannot reach these temperatures: the duty asks for an effectiveness of ' + (Math.round(eps * 1e5) / 1e3) + ' %, and this type can only approach ' + (Math.round(emax * 1e5) / 1e3) + ' % however large it is. A counterflow one might.' }; }
+        if (!isFinite(N)) { return { err: 'This type of exchanger cannot reach these temperatures: the duty requires an effectiveness of ' + (Math.round(eps * 1e5) / 1e3) + ' %, and this type can only approach ' + (Math.round(emax * 1e5) / 1e3) + ' % at any size. A counterflow exchanger may be suitable.' }; }
         /* within a thousandth of the limit, a small change of the duty or the temperatures changes the size a great deal */
         var near = (emax - eps) / emax < 1e-3;
         return { eps: eps, NTU: N, NTUeff: type === 'X' ? N * Fown : N, Cr: Cr, UA: N * Cmin, T1o: T1 - Q / C1, T2o: T2 + Q / C2, epsMax: emax, sensitive: near };

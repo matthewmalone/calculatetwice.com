@@ -542,6 +542,14 @@
             var k = res.sfmin / st.sf;
             res.Wmax = st.W * k; res.qmax = st.q * k;                  /* small deflection: the stress is in proportion to the load */
             res.tmin = res.kind === 3 ? NaN : thickness(st, mat, st.t / sqrt(k));
+            /* small deflection theory holds up to a deflection of half the thickness: the load and the thickness that just reach it */
+            res.tS = res.tmin; res.WS = res.Wmax; res.qS = res.qmax;
+            var kd = res.ymax ? st.t / (2 * abs(res.ymax)) : Infinity;
+            res.WD = st.W * kd; res.qD = st.q * kd; res.Wmax = min(res.WS, res.WD); res.qmax = min(res.qS, res.qD);
+            if (res.kind !== 3) {
+                for (var t = st.t, i = 0, y = abs(res.ymax); i < 40 && y > 0; i++) { var tn = t * pow(2 * y / t, 0.25), q = {}, x; for (x in st) { q[x] = st[x]; } q.t = tn; y = abs((sec === 4 ? rect(q, mat) : round(q, mat)).ymax); if (abs(tn - t) < 1e-9 * t) { t = tn; break; } t = tn; }
+                res.tD = y > 0 ? t : 0; res.tmin = max(res.tS, res.tD);
+            }
         }
         res.mat = mat;
         return res;

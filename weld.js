@@ -46,7 +46,7 @@
         {"id":29,"name":"I-section, welded all round","sizes":["lapA","lapH","lapB","lapFlangeT","lapWebS"],"loads":["lapFx","lapFy","lapE","lapF","lapDelta","lapX","lapY","lapM"],"eff":false,"inner":false,"dbl":true},
         {"id":30,"name":"H-section, welded all round","sizes":["lapA","lapHWide","lapBWide","lapFlangeT","lapWebS"],"loads":["lapFx","lapFy","lapE","lapF","lapDelta","lapX","lapY","lapM"],"eff":false,"inner":false,"dbl":true},
         {"id":31,"name":"Cross section: arm edges","sizes":["lapA","lapH","lapB","lapArmT","lapArmS"],"loads":["lapFx","lapFy","lapE","lapF","lapDelta","lapX","lapY","lapM"],"eff":true,"inner":false,"dbl":true},
-        {"id":32,"name":"Cross section, welded all round","sizes":["lapA","lapH","lapB","lapArmT","lapArmS"],"loads":["lapFx","lapFy","lapE","lapF","lapDelta","lapX","lapY","lapM"],"eff":false,"inner":false,"dbl":true},
+        {"id":32,"name":"Cruciform section, welded all round","sizes":["lapA","lapH","lapB","lapArmT","lapArmS"],"loads":["lapFx","lapFy","lapE","lapF","lapDelta","lapX","lapY","lapM"],"eff":false,"inner":false,"dbl":true},
         {"id":33,"name":"Plate end with angled welds, axial force","sizes":["lapA","endL1","angledL2","sideL3","angledPhi"],"loads":["lapAxial"],"eff":true,"inner":false,"dbl":true},
         {"id":34,"name":"Angle bar on a gusset: heel and toe welds","sizes":["lapA","heelL1","toeL2","legB","legE"],"loads":["lapAxial"],"eff":true,"inner":false,"dbl":true},
         {"id":35,"name":"Angle bar on a gusset: a heel weld and two short toe welds","sizes":["lapA","heelL1","toesL2","legB","legE"],"loads":["lapAxial"],"eff":true,"inner":false,"dbl":true},
@@ -71,7 +71,7 @@
         {"id":16,"name":"H-section: outer flange faces and web","sizes":["beamA","beamHWide","beamBWide","beamFlangeT","beamWebS"],"loads":["beamFz","beamFy","beamE","beamF","beamDelta","beamZ","beamY","beamM","beamT"],"eff":true,"pos":false},
         {"id":17,"name":"H-section, welded all round","sizes":["beamA","beamHWide","beamBWide","beamFlangeT","beamWebS"],"loads":["beamFz","beamFy","beamE","beamF","beamDelta","beamZ","beamY","beamM","beamT"],"eff":false,"pos":false},
         {"id":18,"name":"Cross section: arm edges","sizes":["beamA","beamH","beamB","beamArmT","beamArmS"],"loads":["beamFz","beamFy","beamE","beamF","beamDelta","beamZ","beamY","beamM","beamT"],"eff":true,"pos":false},
-        {"id":19,"name":"Cross section, welded all round","sizes":["beamA","beamH","beamB","beamArmT","beamArmS"],"loads":["beamFz","beamFy","beamE","beamF","beamDelta","beamZ","beamY","beamM","beamT"],"eff":false,"pos":false},
+        {"id":19,"name":"Cruciform section, welded all round","sizes":["beamA","beamH","beamB","beamArmT","beamArmS"],"loads":["beamFz","beamFy","beamE","beamF","beamDelta","beamZ","beamY","beamM","beamT"],"eff":false,"pos":false},
         {"id":20,"name":"Two welds: left and top","sizes":["beamA","beamH","beamB"],"loads":["beamFz","beamM"],"eff":true,"pos":true,"twoPoints":true},
         {"id":21,"name":"Two welds: left and bottom","sizes":["beamA","beamH","beamB"],"loads":["beamFz","beamM"],"eff":true,"pos":true,"twoPoints":true},
         {"id":22,"name":"Three welds: open on the right","sizes":["beamA","beamH","beamB"],"loads":["beamFz","beamM"],"eff":true,"pos":false},
@@ -180,7 +180,7 @@
         "beamDelta": {"label":"Angle of F, δ","hint":"Below the line of the beam, 0 to 90°","sym":"delta","unit":"angle","defSI":30,"defImp":30,"min":0,"max":90,"design":false,"parent":"beamF"},
         "beamZ": {"label":"Point of F, Z","hint":"Out from the base","sym":"Z","unit":"len","defSI":50,"defImp":2.5,"min":0,"max":1000000,"design":false,"parent":"beamF"},
         "beamY": {"label":"Point of F, Y","hint":"Down from the top of the beam","sym":"Y","unit":"len","defSI":25,"defImp":1,"min":0,"max":1000000,"design":false,"parent":"beamF"},
-        "beamM": {"label":"Bending moment, M","hint":"Bends the beam down, clockwise in the side view","sym":"M","unit":"moment","defSI":50,"defImp":40,"min":0.0001,"max":1000000000,"design":true},
+        "beamM": {"label":"Bending moment, M","hint":"Bends the beam downwards, clockwise in the side view","sym":"M","unit":"moment","defSI":50,"defImp":40,"min":0.0001,"max":1000000000,"design":true},
         "beamT": {"label":"Torque, T","hint":"Twists the beam about its length","sym":"T","unit":"moment","defSI":30,"defImp":20,"min":0.0001,"max":1000000000,"design":true}
     },
     outputs: {
@@ -189,14 +189,23 @@
         "equivalent": {"name":"Equivalent stress","sym":"Sw"},
         "comparison": {"name":"Comparison stress","sym":"Sw"},
         "plugShear": {"name":"Shear, bottom area of the welds","sym":"Swb","phrase":"the shear on the bottom area of the welds"},
-        "plugEdgeShear": {"name":"Shear, round the edge of the welds","sym":"Swp","phrase":"the shear round the edge of the welds"},
+        "plugEdgeShear": {"name":"Shear, around the edge of the welds","sym":"Swp","phrase":"the shear around the edge of the welds"},
         "plugComparison": {"name":"Comparison stress, bottom area","sym":"Swb","phrase":"the comparison stress on the bottom area"},
-        "plugEdgeComparison": {"name":"Comparison stress, round the edge","sym":"Swp","phrase":"the comparison stress round the edge"},
-        "spotShear": {"name":"Shear, weld cross section","sym":"Swa","phrase":"the shear on the weld cross section"},
-        "spotEdgeShear": {"name":"Shear, round the edge of the welds","sym":"Swc","phrase":"the shear round the edge of the welds"},
-        "spotComparison": {"name":"Comparison stress, cross section","sym":"Swa","phrase":"the comparison stress on the cross section"},
-        "spotEdgeComparison": {"name":"Comparison stress, round the edge","sym":"Swc","phrase":"the comparison stress round the edge"},
-        "spotTension": {"name":"Tension, weld cross section","sym":"Swa","phrase":"the tension on the weld cross section"},
+        "plugEdgeComparison": {"name":"Comparison stress, around the edge","sym":"Swp","phrase":"the comparison stress around the edge"},
+        "spotShear": {"name":"Shear, weld cross-section","sym":"Swa","phrase":"the shear on the weld cross-section"},
+        "spotEdgeShear": {"name":"Shear, around the edge of the welds","sym":"Swc","phrase":"the shear around the edge of the welds"},
+        "spotComparison": {"name":"Comparison stress, cross-section","sym":"Swa","phrase":"the comparison stress on the cross-section"},
+        "spotEdgeComparison": {"name":"Comparison stress, around the edge","sym":"Swc","phrase":"the comparison stress around the edge"},
+        "spotTension": {"name":"Tension, weld cross-section","sym":"Swa","phrase":"the tension on the weld cross-section"},
+        "plugEquivalent": {"name":"Equivalent stress, bottom area","sym":"Swb","phrase":"the equivalent stress on the bottom area of the welds"},
+        "plugEdgeEquivalent": {"name":"Equivalent stress, around the edge","sym":"Swp","phrase":"the equivalent stress around the edge of the welds"},
+        "spotEquivalent": {"name":"Equivalent stress, cross-section","sym":"Swa","phrase":"the equivalent stress on the weld cross-section"},
+        "spotEdgeEquivalent": {"name":"Equivalent stress, around the edge","sym":"Swc","phrase":"the equivalent stress around the edge of the welds"},
+        "p1Equivalent": {"name":"Point 1: equivalent stress","sym":"Sw1"},
+        "p2Equivalent": {"name":"Point 2: equivalent stress","sym":"Sw2"},
+        "p3Equivalent": {"name":"Point 3: equivalent stress","sym":"Sw3"},
+        "p4Equivalent": {"name":"Point 4: equivalent stress","sym":"Sw4"},
+        "ptEquivalent": {"name":"Point checked: equivalent stress","sym":"Sw"},
         "p1Shear": {"name":"Point 1: shear stress","sym":"Sw1"},
         "p1Comparison": {"name":"Point 1: comparison stress","sym":"Sw1"},
         "p2Shear": {"name":"Point 2: shear stress","sym":"Sw2"},
@@ -376,8 +385,8 @@
     }
     /* the stress at a point of a weld on a beam: normal stress from the axial force and bending, shear from the shear
        force and the torque, each over its coefficient */
-    function beamPointStress(sz, ty, Mb, Mt, kf, aA, aL) {
-        return function (x, y) { return sqrt(pow((sz + Mb * y) / aA, 2) + kf / (aL * aL) * (pow(Mt * y, 2) + pow(ty + Mt * x, 2))); };
+    function beamPointStress(sz, ty, Mb, Mt, kf, aA, aL, kn) {
+        return function (x, y) { return sqrt(kn * pow((sz + Mb * y) / aA, 2) + kf / (aL * aL) * (pow(Mt * y, 2) + pow(ty + Mt * x, 2))); };
     }
 
     /* ── Helpers for the sizes a weld really works with ── */
@@ -434,16 +443,17 @@
         var z = byName(t, 'sizes', inp.sizes), L = loadsOn(t, inp), m = inp.method, n = z.i, c = m === 2 ? o.plug : 1, Awb, Awp;
         if (t.id === 1) { Awb = n * PI * z.d * z.d / 4; Awp = n * z.s * PI * z.d; }
         else { var st = max(0, z.L - z.d); Awb = n * (st * z.d + PI * z.d * z.d / 4); Awp = n * z.s * (2 * st + PI * z.d); }
-        var sb = L._F / (c * Awb), sp = L._F / (c * Awp);
-        return { stresses: [out(m === 2 ? 'plugComparison' : 'plugShear', sb), out(m === 2 ? 'plugEdgeComparison' : 'plugEdgeShear', sp)], worst: max(sb, sp), geom: { Awb: Awb, Awp: Awp }, comp: {} };
+        /* the basic method compares with the yield strength in tension, which shear reaches at 1 ÷ √3 of it */
+        var kv = m === 1 ? sqrt(3) : 1, sb = kv * L._F / (c * Awb), sp = kv * L._F / (c * Awp);
+        return { stresses: [out(m === 1 ? 'plugEquivalent' : m === 2 ? 'plugComparison' : 'plugShear', sb), out(m === 1 ? 'plugEdgeEquivalent' : m === 2 ? 'plugEdgeComparison' : 'plugEdgeShear', sp)], worst: max(sb, sp), geom: { Awb: Awb, Awp: Awp }, comp: {} };
     }
 
     /* ── Spot welds: shear (or tension) over the weld nuggets, and shear round them through the sheet ── */
     function spot(t, inp, o) {
         var z = byName(t, 'sizes', inp.sizes), L = loadsOn(t, inp), m = inp.method, n = z.i;
         var planes = t.id === 2 ? 2 : 1, c = m === 2 ? (t.id === 3 ? o.spotTen : o.spotShear) : 1, F = t.id === 3 ? L._Fn : L._Fs;
-        var Awa = planes * n * PI * z.d * z.d / 4, Awc = planes * n * z.s * PI * z.d, sa = F / (c * Awa), sc = F / (c * Awc);
-        var ka = m === 2 ? 'spotComparison' : t.id === 3 ? 'spotTension' : 'spotShear', kc = m === 2 ? 'spotEdgeComparison' : 'spotEdgeShear';
+        var Awa = planes * n * PI * z.d * z.d / 4, Awc = planes * n * z.s * PI * z.d, kv = m === 1 ? sqrt(3) : 1, sa = (t.id === 3 ? 1 : kv) * F / (c * Awa), sc = kv * F / (c * Awc);
+        var ka = m === 2 ? 'spotComparison' : t.id === 3 ? 'spotTension' : m === 1 ? 'spotEquivalent' : 'spotShear', kc = m === 1 ? 'spotEdgeEquivalent' : m === 2 ? 'spotEdgeComparison' : 'spotEdgeShear';
         return { stresses: [out(ka, sa), out(kc, sc)], worst: max(sa, sc), geom: { Awa: Awa, Awc: Awc }, comp: {} };
     }
 
@@ -619,7 +629,7 @@
         var M = T.axial ? 0 : L.M * NM / half + Fy * ((L._e || 0) - T.xG) + F * armF;
         if (T.absM) { M = abs(M); }
         var J = polar(T, !!inp.inner);
-        var across = m === 2 ? o.filAcross : 1, alongC = m === 2 ? o.filAlong : 1, kf = m === 3 ? o.filK : 1;
+        var across = m === 2 ? o.filAcross : 1, alongC = m === 2 ? o.filAlong : 1, kf = m === 1 ? 3 : m === 3 ? o.filK : 1, kb = m === 1 ? 3 : 1;   /* basic: the whole stress on the throat counts as shear, √3 times against the yield strength */
         var PAIR = [null, [across, alongC], [alongC, across], [across, across], [alongC, alongC]], SIGN = [null, [1, 1], [-1, 1], [-1, -1], [1, -1]];
         function at(r) {                                               /* the stress at point r, with that point's signs */
             var p = T.pts[r - 1], k = p[2]; if (!k) { return 0; }
@@ -638,13 +648,13 @@
         case 'angleBar': case 'angleBarShort':                         /* the force shared between heel and toe welds by the lever rule */
             var heel = FxT * (e[3] - e[4]) / e[3], toe = FxT * e[4] / e[3], short = T.special === 'angleBarShort';
             var Z = short ? e[0] * (2 * pow(e[1], 3) - pow(max(0, e[1] - 2 * e[2]), 3)) / 12 : e[0] * (pow(e[1], 3) + pow(e[2], 3)) / 12;
-            vals = [sqrt(kf * pow(heel / (e[0] * e[1] * alongC), 2) + pow(FxT * e[4] * e[1] / (2 * Z * across), 2)),
-                short ? sqrt(kf * pow(toe / (2 * e[0] * e[2] * alongC), 2) + pow(FxT * e[4] * e[1] / (2 * Z * across), 2))
-                    : sqrt(kf * pow(toe / (e[0] * e[2] * alongC), 2) + pow(FxT * e[4] * e[2] / (2 * Z * across), 2))];
+            vals = [sqrt(kf * pow(heel / (e[0] * e[1] * alongC), 2) + kb * pow(FxT * e[4] * e[1] / (2 * Z * across), 2)),
+                short ? sqrt(kf * pow(toe / (2 * e[0] * e[2] * alongC), 2) + kb * pow(FxT * e[4] * e[1] / (2 * Z * across), 2))
+                    : sqrt(kf * pow(toe / (e[0] * e[2] * alongC), 2) + kb * pow(FxT * e[4] * e[2] / (2 * Z * across), 2))];
             break;
         default: vals = T.map.map(at);
         }
-        var kind = m === 1 ? 'Shear' : 'Comparison', keys;                  /* shear stress, or comparison stress */
+        var kind = m === 1 ? 'Equivalent' : 'Comparison', keys;
         if (t.id === 18) { keys = ['pt' + kind]; }
         else if (t.id === 34 || t.id === 35) { keys = ['heel' + (m === 1 ? 'Equivalent' : 'Comparison'), 'toe' + (m === 1 ? 'Equivalent' : 'Comparison')]; }
         else if (T.map.length > 1) { keys = T.map.map(function (x, i) { return 'p' + (i + 1) + kind; }); }
@@ -740,15 +750,15 @@
         var Mb = (L.M || 0) * NM + Fy * (L._e || 0) + F * ((L._Z || 0) * sin(d) - ((L._Y || 0) - T.yG) * cos(d)), Mt = (L.T || 0) * NM;
         if (T.absM) { Mb = abs(Mb); }
         var IJ = bending(T), I = IJ.I, J = IJ.J;
-        var across = m === 2 ? o.filAcross : 1, alongC = m === 2 ? o.filAlong : 1, kf = m === 3 ? o.filK : 1;
+        var across = m === 2 ? o.filAcross : 1, alongC = m === 2 ? o.filAlong : 1, kf = m === 1 ? 3 : m === 3 ? o.filK : 1, kn = m === 1 ? 3 : 1;
         var PAIR = [[1, 1], [across, alongC], [alongC, across], [across, across], [alongC, alongC]];
         function at(r) {                                               /* point 1 above G, point 2 below it; negative in compression */
             var p = T.pts[r - 1]; if (!p || !p[2]) { return 0; }
             var c = PAIR[p[2]], n = sz + (r === 1 ? 1 : -1) * Mb * p[1] / I;
-            return (n < 0 ? -1 : 1) * sqrt(pow(n / across, 2) + kf * (pow(Mt * p[1] / J / c[0], 2) + pow((ty + Mt * p[0] / J) / c[1], 2)));
+            return (n < 0 ? -1 : 1) * sqrt(kn * pow(n / across, 2) + kf * (pow(Mt * p[1] / J / c[0], 2) + pow((ty + Mt * p[0] / J) / c[1], 2)));
         }
         var s1 = at(1), s2 = at(2), vals;
-        var curve = beamPointStress(sz, ty, Mb / I, Mt / J, kf, across, alongC);
+        var curve = beamPointStress(sz, ty, Mb / I, Mt / J, kf, across, alongC, kn);
         switch (T.special) {
         case 'tube': vals = [Mt === 0 || FyT === 0 ? s1 : Mb === 0 ? s2 : aroundQuarter(curve, function (q) { return [e[1] / 2 * cos(q), e[1] / 2 * sin(q)]; }, s1, s2)]; break;
         case 'slotUp':
@@ -758,10 +768,10 @@
             var xE = max(0, e[2] - e[1]) / 2, rL = e[1] / 2;
             vals = [Mt === 0 ? s1 : Mb === 0 ? s2 : aroundQuarter(curve, function (q) { return [xE + rL * cos(q), rL * sin(q)]; }, s1, s2)]; break;
         case 'crossEdges': case 'crossAll':
-            vals = [max(s1, sqrt(pow((sz + Mb * e[3] / (2 * I)) / across, 2) + kf * (pow(Mt * e[3] / (2 * J * alongC), 2) + pow((ty + Mt * e[2] / (2 * J)) / across, 2))))]; break;
+            vals = [max(s1, sqrt(kn * pow((sz + Mb * e[3] / (2 * I)) / across, 2) + kf * (pow(Mt * e[3] / (2 * J * alongC), 2) + pow((ty + Mt * e[2] / (2 * J)) / across, 2))))]; break;
         default: vals = T.n > 1 ? [s1, s2] : [s1];
         }
-        var kind = stressKind(m, FzT !== 0 || Mb !== 0, FyT !== 0 || Mt !== 0), keys = vals.length > 1 ? ['top' + cap(kind), 'bottom' + cap(kind)] : [kind];
+        var kind = m === 1 ? 'equivalent' : 'comparison', keys = vals.length > 1 ? ['top' + cap(kind), 'bottom' + cap(kind)] : [kind];
         var pos = !!inp.pos, worst = max(pos ? vals[0] : abs(vals[0]), vals.length > 1 ? (pos ? vals[1] : abs(vals[1])) : 0);
         return { stresses: vals.map(function (v, i) { return out(keys[i], v); }), worst: worst, eff: e, xG: 0, yG: T.yG,
             geom: { a: e[0], Aw: Aw, Iw: I, J: J, Gy: T.gy }, comp: { sz: sz, ty: ty, M: Mb, T: Mt } };
@@ -809,7 +819,16 @@
         return hi;
     }
 
-    return { DATA: DATA, OPT: OPT, calc: calc, centroid: centroid, smallest: smallest, moments: moments };
+    /* ── Fillet weld strength of EN 1993-1-8:2005, 4.5.3.3 ── the design shear strength fvw,d = fu / (√3 βw γM2) of a steel
+       from its name and tensile strength Su: βw from Table 4.1, 1 for a steel that is not in it, γM2 = 1.25. It is
+       for loads with their load factors in; f / LOADF, with the 1.5 of EN 1990 for variable loads, for loads without. */
+    var BW = { 235: 0.8, 275: 0.85, 355: 0.9, 420: 1, 460: 1 }, GM2 = 1.25, LOADF = 1.5;
+    function filletStrength(name, Su) {
+        var m = /^EN (?:10025|10210|10219|10113)\S* S(235|275|355|420|460)/.exec(name), bw = m ? BW[m[1]] : 1;
+        return { bw: bw, listed: !!m, f: Su / (sqrt(3) * bw * GM2), f0: Su / (sqrt(3) * bw * GM2 * LOADF) };
+    }
+
+    return { DATA: DATA, OPT: OPT, filletStrength: filletStrength, calc: calc, centroid: centroid, smallest: smallest, moments: moments };
 });
 
 /* ── Drawings ── drawings for the weld pages: the joint to scale with its welds, sizes, loads and the points
@@ -1290,7 +1309,7 @@
             pen.cutMark(xl - 16, first[1], xr + 16, first[1], 0, -1, 'A');
         }
         pen.cap('Plan of the lapped ' + (spot ? 'sheets' : 'plates') + '', true);
-        pen.cap(n + (spot ? ' spot welds' : slot ? ' slot welds, d ' + nl(d) + ' wide' : ' plug welds') + (spot && V.type.id === 2 ? ', each in double shear' : '') + (tens ? '. F pulls the sheets apart, square to them: see section A–A' : ''));
+        pen.cap(n + (spot ? ' spot welds' : slot ? ' slot welds, d ' + nl(d) + ' wide' : ' plug welds') + (spot && V.type.id === 2 ? ', each in double shear' : '') + (tens ? '. F pulls the sheets apart, perpendicular to them: see section A–A' : ''));
         return pen.svg(V.label, W);
     }
 
@@ -1435,8 +1454,8 @@
     }
     /* ── The third view, full width under the others: a section to scale (or the side view of a beam on a base) ── */
     function sectionView(V, box) {
-        /* laid out at least 560 wide, so the loads keep apart; on a phone the drawing is scaled down to fit */
-        var W = Math.round(Math.max(560, Math.min(900, box.clientWidth || 600)));
+        /* laid out at least 560 wide, or 430 on a phone, so the loads keep apart. There the drawing is scaled down to fit */
+        var bw = box.clientWidth || 600, W = Math.round(Math.max(bw < 420 ? 430 : 560, Math.min(900, bw)));
         if (V.ch === 'beam') { return beamSide(V, W); }
         if (V.ch === 'lap') { return filletCut(V, W); }
         if (V.ch === 'butt') { return V.type.id >= 4 ? buttDetail(V, W) : buttCut(V, W); }
@@ -1459,7 +1478,7 @@
             pen.text(xe * 0.45, TW + 17, 'beam wall', 'wd-small', 'middle');
             pen.cap('Fillet weld, enlarged', true);
             pen.cap('Throat a\u00a0=\u00a00.707\u00a0×\u00a0leg\u00a0z, from the root to the face of the weld');
-            if (!has) { pen.cap('The throat is not asked for here: the group is given by its throat area'); }
+            if (!has) { pen.cap('The throat is not entered here: the group is given by its throat area'); }
             return pen.svg('Fillet weld detail', Math.min(W, 330));
         }
         var TP = mode === 'dbl' ? 2 * Z + 34 : Z + 16, TB2 = 30, xl = -Z - 70, xr = 120;
@@ -1484,10 +1503,10 @@
             pen.text(xr - 2, -TP - 9, 'welded part', 'wd-small', 'end');
             pen.text(xr * 0.55 - 20, TB2 + 17, 'base plate', 'wd-small', 'middle');
         }
-        pen.cap('Fillet weld, enlarged' + (V.inner ? ', round the inside of a hole' : ''), true);
+        pen.cap('Fillet weld, enlarged' + (V.inner ? ', around the inside of a hole' : ''), true);
         pen.cap('Throat a\u00a0=\u00a00.707\u00a0×\u00a0leg\u00a0z, from the root to the face');
         pen.cap(mode === 'dbl' ? 'Double lap: a weld on each side shares the load. Both legs are z' : 'Lap joint: one set of welds carries the load');
-        if (!has) { pen.cap('The throat is not asked for here: the group is given by its throat area'); }
+        if (!has) { pen.cap('The throat is not entered here: the group is given by its throat area'); }
         return pen.svg('Fillet weld detail', Math.min(W, 360));
     }
 
@@ -1518,7 +1537,7 @@
             var Lw = id === 2 ? S.L / Math.cos((S.delta || 0) * PI / 180) : S.L, used = V.eff ? Lw - 2 * s : Lw;
             pen.cap((id === 2 ? 'Weld length L ÷ cos δ = ' + nl(Lw) + ', ' : 'Weld length ' + nl(Lw) + ', ') + (V.eff ? 'used ' + nl(Math.max(0, used)) + ' (less s at each end)' : 'all of it used'));
         } else {
-            pen.cap('Weld area: π\u00a0×\u00a0(D\u00a0−\u00a0s)\u00a0×\u00a0s, round the tube');
+            pen.cap('Weld area: π × (D − s) × s, around the tube');
         }
         return pen.svg('Butt weld detail, plate thickness ' + nl(s), Math.min(W, id === 4 || id === 5 ? 420 : 380));
     }
@@ -1592,8 +1611,8 @@
             pen.vdim(xr + 18, 0, sp, Lp, Lp, 's ' + nl(s), true);
             if (L.Fy && L.Fy.on) { var fx = X(e3); pen.perp(fx, -22, false, 'Fy', fx + 9, -29); pen.line(fx, -16, fx, -2, 'wd-ext'); pen.hdim(0, fx, -44, bt > -44 ? bt : null, -28, 'e ' + nl(e3)); }
             pen.text(-TB - 6, 1.6 * sp + 14, 'base', 'wd-small', 'end');
-            pen.cap('Section A–A' + (big ? ' (the plate drawn thicker to be seen)' : ''), true);
-            pen.cap('Looking down on the plate welded end on to the base. Fy acts into the page');
+            pen.cap('Section A–A' + (big ? ' (the plate thickness is exaggerated)' : ''), true);
+            pen.cap('Plan view of the plate welded to the base. Fy acts into the page');
             return pen.svg('Section A–A through the plate and the base', W);
         }
         var Pw = span / 2, dl = id === 2 ? S.delta * PI / 180 : 0, d = S.L / 2 * Math.tan(dl), xw = Pw + d - 2 * d * 0.22;
@@ -1620,7 +1639,7 @@
             if (L.T && L.T.on) { pen.ring(xt, sp / 2, 7, Math.max(18, sp * 0.9), 'T'); }
             void xl;
         }
-        pen.cap('Section A–A' + (big ? ' (the plates drawn thicker to be seen)' : ''), true);
+        pen.cap('Section A–A' + (big ? ' (the plate thickness is exaggerated)' : ''), true);
         pen.cap(id === 1 ? 'Across the weld. Ft acts along the weld, square to the page. M2 bends the plates about the weld. T twists them about their length' : 'Across the weld, which runs at δ to the line square to the load');
         return pen.svg('Section A–A across the butt weld', W);
     }
@@ -1734,7 +1753,7 @@
         pen.text(xR + 8, -tp / 2 + 4, inner ? 'plate with the hole' : id === 34 || id === 35 ? 'angle' : 'part', 'wd-small');
         pen.text(xR + 8, tb / 2 + 4, V.dbl ? 'cover plates' : id === 34 || id === 35 ? 'gusset' : 'base plate', 'wd-small');
         pen.cap('Section A–A', true);
-        pen.cap((vert ? 'Across the length, ' : 'Along the width, ') + 'through the welds the cut meets. Plate thicknesses drawn nominal, as they are not used');
+        pen.cap((vert ? 'Across the length, ' : 'Along the width, ') + 'through the welds in the section plane. The plate thicknesses are nominal, as they are not used');
         return pen.svg('Section A–A through the welded part and the base', W);
     }
 
@@ -1759,8 +1778,8 @@
                 [x0 + sp / 2, xw - sp / 2].forEach(function (x, k) { pen.arrow(x, -sp - hf - 4, x, -sp - hf - 40, k ? null : 'F', [x + 7, -sp - hf - 26, 'start']); pen.arrow(x, sp + hf + 4, x, sp + hf + 40, k ? null : 'F', [x + 7, sp + hf + 30, 'start']); });
             }
             pen.vdim(xw + 20, -sp, 0, xw, xw, 's ' + nl(s), true);
-            pen.cap('Section A–A' + (big ? ' (the sheets drawn thicker to be seen)' : ''), true);
-            pen.cap('The sheets pulled apart square to the welds: each nugget carries tension');
+            pen.cap('Section A–A' + (big ? ' (the sheet thickness is exaggerated)' : ''), true);
+            pen.cap('The sheets are pulled apart perpendicular to the welds: each nugget carries tension');
             return pen.svg('Section A–A through the spot welds in tension', W);
         }
         /* the top plate runs off to the right, the lower one to the left; a double shear joint has a sheet each side of the middle one */
@@ -1795,8 +1814,8 @@
         pen.vdim(tx, -sp, 0, xr, xr, 's ' + nl(s), true);
         var w0 = xs[0], hw0 = plug ? (gm.slot ? gm.Ls : gm.d) / 2 : S.d / 2, ytop = dbl ? -2 * sp : -sp;
         pen.hdim(X(w0 - hw0), X(w0 + hw0), ytop - 18, plug ? -sp - 2 : 0, plug ? -sp - 2 : 0, plug && gm.slot ? 'L ' + nl(S.L) : 'd ' + nl(S.d));
-        pen.cap('Section A–A' + (big ? ' (the plates drawn thicker to be seen)' : ''), true);
-        pen.cap(plug ? (gm.slot ? 'Along the slots. ' : 'Through the plugs. ') + 'Dashed: the area that is sheared where the plates meet' : dbl ? 'The middle sheet is pulled one way and the outer sheets the other, so each weld is sheared twice' : 'Each weld is sheared where the sheets meet. The pull is off line, so the joint also bends a little');
+        pen.cap('Section A–A' + (big ? ' (the plate thickness is exaggerated)' : ''), true);
+        pen.cap(plug ? (gm.slot ? 'Along the slots. ' : 'Through the plugs. ') + 'Dashed: the area that is sheared where the plates meet' : dbl ? 'The middle sheet and the outer sheets are pulled in opposite directions, so each weld is in double shear' : 'Each weld is sheared where the sheets meet. The load is eccentric, so the joint also bends slightly');
         return pen.svg('Section A–A through the lap joint', W);
     }
 

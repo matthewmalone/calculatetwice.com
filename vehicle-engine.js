@@ -35,10 +35,10 @@
         return { Fa: Fa, Fr: Fr, Fu: Fu, F: Fa + Fr + Fu };
     }
     function state(o, v) {
-        var f = forces(o, v), Pw = f.F * v, Pe = Pw / o.etaG, drive = Math.max(f.F, 0);
+        var f = forces(o, v), Pw = f.F * v, Pe = Pw > 0 ? Pw / o.etaG : 0, Pb = Math.max(0, -Pw), drive = Math.max(f.F, 0);
         var Ew = drive / 36, Ee = Ew / (o.etaE * o.etaG); /* kWh per 100 km: F (N) × 100 000 m ÷ 3.6 × 10⁶ J/kWh */
         var fuel = o.src === 'E' ? NaN : Ee / o.ekg / o.dens, range = Ee > 1e-9 ? (o.src === 'E' ? o.cap / Ee * 100 : o.cap / fuel * 100) : Infinity;
-        return { Fa: f.Fa, Fr: f.Fr, Fu: f.Fu, F: f.F, M: f.F * o.D / 2, n: v / (Math.PI * o.D), Pw: Pw, Pe: Pe, Ew: Ew, Ee: Ee, fuel: fuel, range: range, massSrc: o.src === 'E' ? o.cap / o.ekg : o.cap * o.dens };
+        return { Fa: f.Fa, Fr: f.Fr, Fu: f.Fu, F: f.F, M: f.F * o.D / 2, n: v / (Math.PI * o.D), Pw: Pw, Pe: Pe, Pb: Pb, Ew: Ew, Ee: Ee, fuel: fuel, range: range, massSrc: o.src === 'E' ? o.cap / o.ekg : o.cap * o.dens };
     }
     /* top speed: where the power needed reaches the power available */
     function vmax(o) {

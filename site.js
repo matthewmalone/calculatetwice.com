@@ -230,10 +230,12 @@
         }
         return clean(src.innerText);
     }
-    var last = 0, timer = 0;
+    var last = 0, timer = 0, badge = document.getElementById('status');
+    if (badge && !badge.classList.contains('badge')) { badge = null; }
     function update() {
         timer = 0; last = Date.now();
-        var t = summary();
+        var t = summary(), st = badge && !badge.hidden && /text-bg-(danger|warning)/.test(badge.className) ? clean(badge.textContent) : '';
+        if (st) { t = st + (t ? ' \u00b7 ' + t : ''); }                /* a failed or qualified result says so first */
         value.textContent = t.length > 140 ? t.slice(0, 137) + '\u2026' : t;
         place.textContent = from ? clean(from.textContent) : '';
     }
@@ -241,6 +243,7 @@
     if (window.MutationObserver) {
         (srcs.length ? srcs : [src]).forEach(function (x) { new MutationObserver(soon).observe(x, { childList: true, subtree: true, characterData: true }); });
         if (from) { new MutationObserver(soon).observe(from, { childList: true, subtree: true, characterData: true }); }
+        if (badge) { new MutationObserver(soon).observe(badge, { childList: true, subtree: true, characterData: true, attributes: true }); }
     }
     update();
     if ('IntersectionObserver' in window) {

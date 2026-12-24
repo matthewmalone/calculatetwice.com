@@ -76,8 +76,8 @@
     /* sizes that make a section: all positive, the inner parts inside the outer */
     function shapeError(id, v) {
         var a = v[0], b = v[1], c = v[2], d = v[3], i, n = (SHAPES.filter(function (s) { return s.id === id; })[0] || { dims: [] }).dims.length;
-        for (i = 0; i < n; i++) { if (!(v[i] > 0)) { return [i, 'Give every size of the section, above zero.']; } }
-        if (id === 'rhs' && !(c < a && d < b)) { return [2, 'The hole must be smaller than the outside, both ways.']; }
+        for (i = 0; i < n; i++) { if (!(v[i] > 0)) { return [i, 'Enter every size of the section, above zero.']; } }
+        if (id === 'rhs' && !(c < a && d < b)) { return [2, 'The hole must be smaller than the outside in both directions.']; }
         if (id === 'tube' && !(b < a)) { return [1, 'The bore must be smaller than the outside.']; }
         if ((id === 'ib' || id === 'ub') && !(2 * c < b && d < a)) { return [2, 'The flanges must be thinner than half the height, and the web thinner than the width.']; }
         if ((id === 'tb' || id === 'lun' || id === 'cross') && !(c < b && d < a)) { return [2, 'The thicknesses must be smaller than the width and the height.']; }

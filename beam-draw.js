@@ -300,7 +300,7 @@
         /* the sizes inside, then the outer width and height beyond them */
         /* a load arrow or an upright axis comes down the middle: text above or below the part moves aside */
         var mid = !V.noLoad || (V.axisAngle !== undefined && Math.abs(Math.cos(V.axisAngle)) < 0.3);
-        var used = { L: 0, R: 0, T: 0, B: 0 }, TURN = { L: 'B', T: 'L', R: 'T', B: 'R' };
+        var far = 0, used = { L: 0, R: 0, T: 0, B: 0 }, TURN = { L: 'B', T: 'L', R: 'T', B: 'R' };
         details(V.id, V.dims).forEach(function (q) {
             var p1 = rot(q[1]), p2 = rot(q[2]), s1 = [X(p1[0]), Y(p1[1])], s2 = [X(p2[0]), Y(p2[1])], side = q[3] === 'in' ? 'in' : V.weak ? TURN[q[3]] : q[3];
             var val = Math.abs(q[0] === 'Ø' ? V.dims[1] : (Math.abs(s1[0] - s2[0]) > Math.abs(s1[1] - s2[1]) ? p2[0] - p1[0] : p2[1] - p1[1]));
@@ -315,7 +315,10 @@
                 P.line(small ? xa - 9 : xa, at, small ? xb + 9 : xb, at, 'wd-dim');
                 [xa, xb].forEach(function (x) { P.line(x - 3.5, at + 3.5, x + 3.5, at - 3.5, 'wd-dim'); });
                 /* clear of the load arrow, which comes down the middle from above */
-                if (small) { P.text(xb + 12, at + 4, t, 'wd-dtxt'); }
+                /* to the right, or to the left when the height of the part stands there */
+                if (small && side === 'in' && xb + 14 + tw > w + 24 && xa - 14 - tw > 4) { P.text(xa - 12, at + 4, t, 'wd-dtxt', 'end'); }
+                else if (small && side === 'in' && xb + 14 + tw > w + 24) { P.text(xb + 12, at + 4, t, 'wd-dtxt cd-bg'); far = Math.max(far, xb + 18 + tw * 1.08 - w); }
+                else if (small) { P.text(xb + 12, at + 4, t, side === 'in' ? 'wd-dtxt cd-bg' : 'wd-dtxt'); }
                 else if ((side === 'T' || side === 'B') && mid) { P.text(w / 2 - 7, at - 4, t, 'wd-dtxt', 'end'); }
                 else { P.text((xa + xb) / 2, at - 4, t, 'wd-dtxt', 'middle'); }
             } else {
@@ -339,9 +342,9 @@
             /* below the part only an upright axis comes down the middle */
             var midB = V.axisAngle !== undefined && Math.abs(Math.cos(V.axisAngle)) < 0.3;
             P.dimH(0, w, h, yw, midB ? '' : wT);
-            if (midB) { P.text(w / 2 - 7, yw - 4, wT, 'wd-dtxt', 'end'); }
+            if (midB) { if (wT.length * 6.6 + 12 < w / 2) { P.text(w / 2 - 7, yw - 4, wT, 'wd-dtxt', 'end'); } else { P.text(w + 8, yw + 4, wT, 'wd-dtxt'); } }
         }
-        if (hT !== null) { P.dimV(0, h, w, w + 30 + 22 * used.R, hT); }
+        if (hT !== null) { P.dimV(0, h, w, w + Math.max(30 + 22 * used.R, far), hT); }
         return P.svg('The cross-section with its sizes, and the axis it bends about', 300);
     }
     /* the distances from the bending axis to the top and bottom edges, in the units of the sizes */

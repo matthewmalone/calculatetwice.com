@@ -135,9 +135,9 @@
         return out;
     }
     function zones(V, box) {
-        var P = new Pen(), H = 200, T = 20, B = T + H;
+        var P = new Pen(), H = 200, T = 20, B = T + H, nar = box && box.clientWidth > 0 && box.clientWidth < 420;      /* on a phone the interference stands below the limits */
         var k = C.fromSI('um', 1), lo = Math.min(0, V.EI, V.ei, V.ES, V.es) * k, hi = Math.max(0, V.ES, V.es, V.EI, V.ei) * k;
-        if (hi - lo < 1e-9) { hi = lo + 1; }
+        if (hi - lo < 1e-9) { hi = lo + k; }
         var t1 = nice(lo, hi, 4), y0 = t1[0], y1 = t1[t1.length - 1];
         function Y1(v) { return B - (v * k - y0) / (y1 - y0) * H; }
         var dec = function (st) { return Math.max(0, -Math.floor(Math.log10(st) + 1e-9)) + (Math.abs(st / Math.pow(10, Math.floor(Math.log10(st) + 1e-9)) - 2.5) < 1e-6 ? 1 : 0); };
@@ -150,15 +150,17 @@
         P.text(L + 75, B + 18, 'Limits (' + C.unit('um') + ')', 'pl-ctxt', 'middle');
         P.text(L + 152, Y1(0) - 3, 'Ød', 'pl-ctxt', 'end');
         /* interference */
-        var L2 = L + 220, top = Math.max(V.dMax, V.dAllow, V.dReq, 1e-9) * k * 1.08, bot = Math.min(0, V.dMin * k), t2 = nice(bot, Math.max(top, bot + 1), 4), z0 = t2[0], z1 = t2[t2.length - 1];
-        function Y2(v) { return B - (v * k - z0) / (z1 - z0) * H; }
-        t2.forEach(function (v) { var y = B - (v - z0) / (z1 - z0) * H; P.line(L2, y, L2 + 130, y, v === 0 ? 'pl-zero' : 'pl-grid'); P.text(L2 - 4, y + 4, C.num(v, dec(t2.step)), 'pl-ctxt', 'end'); });
+        var L2 = nar ? L : L + 220, B2 = nar ? B + H + 56 : B, top = Math.max(V.dMax, V.dAllow, V.dReq, 1e-9) * k * 1.08, bot = Math.min(0, V.dMin * k), t2 = nice(bot, Math.max(top, bot + k), 4), z0 = t2[0], z1 = t2[t2.length - 1];
+        function Y2(v) { return B2 - (v * k - z0) / (z1 - z0) * H; }
+        t2.forEach(function (v) { var y = B2 - (v - z0) / (z1 - z0) * H; P.line(L2, y, L2 + 130, y, v === 0 ? 'pl-zero' : 'pl-grid'); P.text(L2 - 4, y + 4, C.num(v, dec(t2.step)), 'pl-ctxt', 'end'); });
         P.rect(L2 + 40, Y2(V.dMax), 50, Math.max(1.5, Y2(V.dMin) - Y2(V.dMax)), 'fr-range', 'Interference ' + V.um(V.dMin) + ' to ' + V.um(V.dMax));
         P.line(L2, Y2(V.dReq), L2 + 130, Y2(V.dReq), 'fr-req'); P.line(L2, Y2(V.dAllow), L2 + 130, Y2(V.dAllow), 'fr-max');
-        P.text(L2 + 132, Y2(V.dReq) + 4, 'Minimum required', 'fr-reqtxt'); P.text(L2 + 132, Y2(V.dAllow) + 4, 'Maximum allowed', 'fr-maxtxt');
+        var ya = Y2(V.dAllow), yr = Y2(V.dReq), gp = 14 - Math.abs(yr - ya), ab = ya <= yr ? 1 : -1;            /* the two captions kept a line apart */
+        if (gp > 0) { ya -= ab * gp / 2; yr += ab * gp / 2; }
+        P.text(L2 + 132, yr + 4, 'Minimum required', 'fr-reqtxt'); P.text(L2 + 132, ya + 4, 'Maximum allowed', 'fr-maxtxt');
         var yt = Math.min(Y2(V.dMax), Y2(V.dMin)), yu = Math.max(Y2(V.dMax), Y2(V.dMin));
         P.text(L2 + 65, yu - yt > 20 ? (yt + yu) / 2 + 4 : yt - 5, V.hole + '/' + V.shaft, 'pl-ctitle', 'middle');
-        P.text(L2 + 65, B + 18, 'Interference (' + C.unit('um') + ')', 'pl-ctxt', 'middle');
+        P.text(L2 + 65, B2 + 18, 'Interference (' + C.unit('um') + ')', 'pl-ctxt', 'middle');
         return P.svg('The limits of hole and shaft, and the interference of the fit against the minimum required to hold the load and the maximum allowable for the strength of the parts', 520);
     }
 
@@ -272,14 +274,14 @@
         var P = new Pen(), W = 300, L = 10, Hh = 26, top = Math.max(V.max, V.F0, V.cap || 0) * 1.15, k = W / top;
         function X(v) { return L + v * k; }
         P.rect(X(0), 12, W, Hh, 'fr-track');
-        if (V.max > V.min) { P.rect(X(V.min), 12, (V.max - V.min) * k, Hh, 'fr-range', 'Holds and does not crush: ' + V.fmt(V.min) + ' to ' + V.fmt(V.max)); }
-        else { P.rect(X(V.max), 12, Math.max(2, (V.min - V.max) * k), Hh, 'fr-gap', 'No preload both holds and does not crush'); }
+        if (V.max > V.min) { P.rect(X(V.min), 12, (V.max - V.min) * k, Hh, 'fr-range', 'Prevents slip without crushing: ' + V.fmt(V.min) + ' to ' + V.fmt(V.max)); }
+        else { P.rect(X(V.max), 12, Math.max(2, (V.min - V.max) * k), Hh, 'fr-gap', 'No preload prevents slip without crushing'); }
         if (V.cap > 0) { P.line(X(V.cap), 6, X(V.cap), 44, 'fr-max'); P.text(X(V.cap), 58, 'bolt limit ' + V.fmt(V.cap), 'fr-maxtxt', V.cap > top * 0.7 ? 'end' : 'middle'); }
         P.line(X(V.F0), 8, X(V.F0), 42, 'fr-mark'); P.poly([[X(V.F0) - 5, 3], [X(V.F0) + 5, 3], [X(V.F0), 9]], 'fr-markhead', true);
         P.text(X(V.min), 58 + (V.cap > 0 ? 16 : 0), 'holds from ' + V.fmt(V.min), 'pl-ctxt', 'start');
         P.text(X(V.max), 74 + (V.cap > 0 ? 16 : 0), 'crushes above ' + V.fmt(V.max), 'pl-ctxt', 'end');
         P.text(X(V.F0), 0, V.fmt(V.F0), 'fr-marktxt', 'middle');
-        return P.svg('The preload per bolt against the range that holds without crushing', 340);
+        return P.svg('The preload per bolt against the range that prevents slip without crushing', 340);
     }
     window.FRICDRAW = { joint: joint, zones: zones, clamp: clamp, preload: preload, parts: parts };
 })();

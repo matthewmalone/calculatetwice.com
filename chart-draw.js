@@ -81,9 +81,9 @@
         function X(v) { return xlog ? L + (Math.log10(v) - lx0) / (lx1 - lx0 || 1) * (R - L) : L + (v - xmin) / (xmax - xmin || 1) * (R - L); }
         function Y(v) { var c = Math.max(y0, Math.min(y1, v)); return ylog ? B - (Math.log10(c) - ly0) / (ly1 - ly0 || 1) * (B - T) : B - (c - y0) / (y1 - y0) * (B - T); }
         ticks.forEach(function (v) { P.line(L, Y(v), R, Y(v), v === 0 && o.zeroLine !== false ? 'pl-zero' : 'pl-grid'); P.text(L - 5, Y(v) + 4, ylab(v), 'pl-ctxt', 'end'); });
-        xn.forEach(function (v) { P.line(X(v), B, X(v), B + 4, 'pl-grid'); P.text(X(v), B + 15, xlab(v), 'pl-ctxt', 'middle'); });
+        var xe = -1e9; xn.forEach(function (v) { var t = xlab(v), h = t.length * 3.1; P.line(X(v), B, X(v), B + 4, 'pl-grid'); if (xlog && X(v) - h < xe + 5) { return; } xe = X(v) + h; P.text(X(v), B + 15, t, 'pl-ctxt', 'middle'); });      /* on a logarithmic scale a figure that would touch the one before it is left out */
         P.line(L, T, L, B, 'pl-axis'); P.line(L, B, R, B, 'pl-axis');
-        if (o.hline && isFinite(o.hline.v) && o.hline.v >= y0 && o.hline.v <= y1) { P.line(L, Y(o.hline.v), R, Y(o.hline.v), 'pl-req'); P.text(R - 2, Y(o.hline.v) - 4, o.hline.label, 'pl-ctxt', 'end'); }
+        if (o.hline && isFinite(o.hline.v) && o.hline.v >= y0 && o.hline.v <= y1) { P.line(L, Y(o.hline.v), R, Y(o.hline.v), 'pl-req'); var hy = Y(o.hline.v), wide = String((o.name || '') + ' (' + (o.unit || '') + ')').length * 6.6 + String(o.hline.label || '').length * 6.2 + 12 > R - L; P.text(R - 2, hy < Y(y1) + 10 && wide ? hy + 13 : hy - 4, o.hline.label, 'pl-ctxt', 'end'); }      /* below its line where the title of the chart leaves no room above it */
         o.series.forEach(function (s) {
             var up = true, n = 0, path = '';
             s.pts.forEach(function (p) {

@@ -109,7 +109,13 @@
     function expansion(I) {
         var g = aGroup(I.gp), o = { g: g };
         o.a100 = a100From(g.id, I.aK, I.t1, I.t2);
-        o.a = at(g.id, o.a100, I.tI, I.tE);
+        /* the entered mean coefficient holds for the interval it was given for, so there it is used as it is. For another interval the model
+           has to give the entered value back, or it says nothing about this material */
+        function eq(a, b) { return Math.abs(a - b) < 1e-6; }
+        o.same = (eq(I.tI, I.t1) && eq(I.tE, I.t2)) || (eq(I.tI, I.t2) && eq(I.tE, I.t1));
+        o.unfit = !(Math.abs(at(g.id, o.a100, I.t1, I.t2) - I.aK) <= 1e-3 * I.aK);
+        if (o.unfit) { o.a100 = NaN; }
+        o.a = o.same ? I.aK : o.unfit ? NaN : at(g.id, o.a100, I.tI, I.tE);
         o.dL = I.L0 * o.a * 1e-6 * (I.tE - I.tI);                   /* mm */
         o.L = I.L0 + o.dL;
         var ts = [I.t1, I.t2, I.tI, I.tE];

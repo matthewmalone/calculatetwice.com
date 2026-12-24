@@ -32,13 +32,15 @@
         return { A: A, I: I, i: i, lam: lam, l1: l1, euler: sl, Fe: eul, F: sl ? eul : A * Re * (1 - Re * lam * lam / (4 * PI * PI * E)) };
     }
     /* o: d, D (bore, or null for a load given on its own), s, L0 (length beyond the strokes), L (unsupported length, or null to work it out), mount, E,
-       Re (Pa, or a function of the diameter), steps (diameters at which Re changes, or null), F, nu, lists (rod sizes, one list for each series) */
+       span (true when L is the span between intermediate guides, not the distance of the mountings), Re (Pa, or a function of the diameter), steps (diameters at which Re changes, or null), F, nu, lists (rod sizes, one list for each series) */
     function calc(o) {
         var m = MOUNTS.filter(function (q) { return q[0] === o.mount; })[0], Lauto = m[2] * o.s + o.L0, L = o.L === null ? Lauto : o.L, Lk = m[3] * L;
         function re(d) { return typeof o.Re === 'function' ? o.Re(d) : o.Re; }
         function fits(d, k) { var y = re(d); return y !== null && critical(d, k, o.E, y).F >= o.nu * o.F * (1 - 1e-9); }
         if (o.D !== null && !(o.d < o.D)) { return { err: 'The rod is as thick as the bore. Enter a rod smaller than the bore.' }; }
-        if (re(o.d) === null) { return { err: 'This rod material has no listed yield strength over ' + U.show('mmd', o.steps[o.steps.length - 1], 4) + '. Choose another material or give your own values.', badge: 'No strength listed' }; }
+        /* with the rod out the mountings are at least as far apart as the strokes between them */
+        if (o.L !== null && !o.span && o.L < m[2] * o.s * (1 - 1e-9)) { return { err: 'The length entered is too short for this mounting. With a stroke of ' + U.show('mmd', o.s, 4) + ' the distance between the mountings is over ' + U.show('mmd', m[2] * o.s, 4) + ' with the rod extended. Select a span between guides if intermediate guides support the rod.', badge: 'Length conflicts with the mounting' }; }
+        if (re(o.d) === null) { return { err: 'This rod material has no listed yield strength over ' + U.show('mmd', o.steps[o.steps.length - 1], 4) + '. Choose another material or enter user-defined values.', badge: 'No strength listed' }; }
         var r = critical(o.d, Lk, o.E, re(o.d)); r.Re = re(o.d);
         r.m = m; r.Lauto = Lauto; r.L = L; r.Lk = Lk; r.Fp = r.F / o.nu; r.sf = r.F / o.F; r.sig = o.F / r.A; r.sy = r.Re / r.sig;
         /* the smallest diameter that holds, looked for between the steps of the yield strength. None when no listed diameter does */
@@ -63,27 +65,32 @@
         }
         return r;
     }
-    /* ── Drawings ── the cylinder with its rod out, how it is held, and the shape it buckles to. o: W, m (a row of MOUNTS), t (labels: F, L, Lk, d) */
+    /* ── Drawings ── the cylinder with its rod out, how it is held, and the shape it buckles to. o: W, m (a row of MOUNTS), d and D (m, D or null), t (labels: F, L, Lk, d, D) */
     function draw(o) {
-        var W = Math.max(300, o.W || 460), H = 210, P = new U.Pen(), t = o.t, m = o.m, yc = 88, pinB = m[4] === 'pin', back = m[5], end = m[6];
-        var x0 = 30, xF = W - (end === 'free' ? 56 : 66), bl = (xF - x0) * 0.46, xb = x0 + bl, h = 34, hr = 11, xm = x0 + bl * back;
-        P.line(x0 - 14, yc, xF + 14, yc, 'wd-axis');
-        P.rect(x0, yc - h / 2, bl, h, 'hy-steel'); P.rect(x0 + 8, yc - h / 2 + 6, bl - 16, h - 12, 'hy-press'); P.rect(xb - 20, yc - h / 2 + 5, 10, h - 10, 'hy-piston');
-        P.rect(xb - 10, yc - hr / 2, xF - xb + 10, hr, 'hy-rod');
-        /* the back mounting */
+        var W = Math.max(300, o.W || 460), P = new U.Pen(), t = o.t, m = o.m, pinB = m[4] === 'pin', back = m[5], end = m[6], hb = window.CYL.size(o.D || o.d / 0.6, 0, 1, 400, 26, 62, 0.08).hb, yc = 70 + hb / 2;
+        var x0 = pinB && back === 0 ? 42 : 24, xF = W - (end === 'free' ? 94 : 74), bl = (xF - x0) * 0.48, xb = x0 + bl, q0 = o.D ? o.d / o.D : 0.6, xm = x0 + bl * back, re = end === 'free' ? xF : end === 'pin' ? xF - 6 : xF - 16;
+        var b = window.CYL.body(P, { x0: x0, xh: xb, yc: yc, hb: hb, q: q0, k: o.tube ? o.tube.k : 1.2, x: 1, re: re, fc: 'p', fr: 'r', small: true }), Rb = b.Rb, r = b.r;
+        /* the back mounting: an eye on its pin, a trunnion, or a flange on a wall */
         var xL = xm;
+        function stand(x, y) { P.poly([[x, y], [x - 10, y + 17], [x + 10, y + 17]], 'hy-mass'); P.line(x - 16, y + 17, x + 16, y + 17, 'hy-fixed'); for (var h = x - 16; h < x + 13; h += 7) { P.line(h + 5, y + 17, h, y + 23, 'hy-hatch'); } }
         if (pinB) {
-            if (back === 0) { P.poly([[x0, yc - 9], [x0 - 14, yc - 9], [x0 - 14, yc + 9], [x0, yc + 9]], 'hy-steel'); xL = x0 - 8; P.circle(xL, yc, 4.5, 'hy-pin'); }
-            else { P.circle(xm, yc, 7, 'hy-pin'); P.poly([[xm, yc + 7], [xm - 9, yc + 34], [xm + 9, yc + 34]], 'hy-steel'); P.line(xm - 15, yc + 34, xm + 15, yc + 34, 'hy-fixed'); }
-        } else { P.rect(back ? xb - 8 : x0, yc - 32, 8, 64, 'hy-steel'); xL = back ? xb : x0; P.wall(xL, yc - 34, yc + 34, back ? 1 : -1); if (back) { P.rect(xb - 1, yc - hr / 2, 9, hr, 'hy-rod'); } }
+            if (back === 0) { xL = x0 - 16; stand(xL, yc); P.rect(xL, yc - 6, x0 - xL, 12, 'hy-steel'); P.circle(xL, yc, 8, 'hy-steel'); }
+            else { if (back === 1) { xL = xm = xb - 5; } stand(xm, yc + Rb); }
+            P.circle(xL, yc, 4, 'hy-pin');
+        } else {
+            var fx = back ? xb : x0 - 6; xL = back ? xb + 6 : x0 - 6;
+            if (back) { P.rect(fx, yc - Rb - 13, 6, Rb + 13 - r, 'hy-steel'); P.rect(fx, yc + r, 6, Rb + 13 - r, 'hy-steel'); P.wall(xL, yc - Rb - 15, yc - r - 5, 1); P.wall(xL, yc + r + 5, yc + Rb + 15, 1); }
+            else { P.rect(fx, yc - Rb - 13, 6, 2 * Rb + 26, 'hy-steel'); P.wall(xL, yc - Rb - 15, yc + Rb + 15, -1); }
+        }
         /* the rod end and its guide */
         if (end !== 'free') {
-            [[-1], [1]].forEach(function (q) { var y = yc + q[0] * 17; P.line(xF - 20, y, xF + 20, y, 'hy-fixed'); for (var x = xF - 20; x < xF + 18; x += 7) { P.line(x, y + (q[0] < 0 ? -6 : 0), x + 6, y + (q[0] < 0 ? 0 : 6), 'hy-hatch'); } });
-            if (end === 'pin') { P.circle(xF, yc, 10, 'hy-steel'); P.circle(xF, yc, 4, 'hy-pin'); } else { P.rect(xF - 14, yc - 15, 28, 30, 'hy-steel'); }
+            var rg = end === 'pin' ? Math.max(9, r + 2) : r + 6;
+            [-1, 1].forEach(function (s) { var y = yc + s * (rg + 3); P.line(xF - 22, y, xF + 22, y, 'hy-fixed'); for (var x = xF - 22; x < xF + 19; x += 7) { P.line(x, y + (s < 0 ? -6 : 0), x + 6, y + (s < 0 ? 0 : 6), 'hy-hatch'); } });
+            if (end === 'pin') { P.circle(xF, yc, rg, 'hy-steel'); P.circle(xF, yc, 4, 'hy-pin'); } else { P.rect(xF - 16, yc - rg, 32, 2 * rg, 'hy-steel', 2); }
         }
-        P.arrow(W - 4, yc, xF + (end === 'free' ? 4 : 18), yc); P.text(W - 4, yc - 36, t.F, 'fl-ltxt', 'end');
+        P.arrow(W - 5, yc, xF + (end === 'free' ? 6 : 24), yc); P.text(W - 4, yc - 34, t.F, 'fl-ltxt', 'end');
         /* the buckled shape */
-        var pts = [], n = 40, amp = 24, k, u, y, xE = xF;
+        var pts = [], n = 40, amp = Rb + 10, k, u, y, xE = xF;
         for (k = 0; k <= n; k++) {
             u = k / n;
             if (end === 'free') { y = 1 - Math.cos(PI * u / 2); }
@@ -93,11 +100,12 @@
             pts.push([xL + (xE - xL) * u, yc - amp * y]);
         }
         P.pline(pts, 'pl-defl');
-        /* length between the mountings */
-        var yd = yc + 58; P.ext(xL, yc + 40, xL, yd + 4); P.ext(xF, yc + 26, xF, yd + 4); P.dimH(xL, xF, yd, t.L, true);
-        P.text((x0 + xb) / 2, 24, t.D, 'wd-dtxt', 'middle'); P.text((xb + xF) / 2, 24, t.d, 'wd-dtxt', 'middle');
-        P.text(W / 2, yd + 40, t.Lk, 'wd-dtxt', 'middle');
-        return U.svg(W, H, P, 'The cylinder with its rod out and the shape it buckles to');
+        /* the bore and the rod, each with a leader from below, then the length between the mountings */
+        function lead(x, y, s) { if (!s) { return; } P.line(x, yn - 13, x, y + 5, 'wd-dim'); P.head(x, y, -PI / 2, 'bs-dimhead', 6); P.text(x, yn, s, 'wd-dtxt', 'middle'); }
+        var yn = yc + Rb + 42, xD = b.xi + (b.xe - b.xi) * (pinB && back === 0.5 ? 0.12 : 0.42), xd = xb + (xF - xb) * 0.5; lead(Math.max(xD, 40), yc + b.R, t.D); lead(xd, yc + r, t.d);
+        var yd = yn + 26, H = yd + 44; P.ext(xL, yc + Rb + 27, xL, yd + 4); P.ext(xF, end === 'free' ? yc + r + 3 : yc + rg + 13, xF, yd + 4); P.dimH(xL, xF, yd, t.L, true);
+        P.text((xL + xF) / 2, yd + 35, t.Lk, 'wd-dtxt', 'middle');
+        return U.svg(W, H, P, 'The cylinder with its rod extended and the buckled shape');
     }
     window.HYDROD = { MOUNTS: MOUNTS, MATS: MATS, SMAX: SMAX, yieldAt: yieldAt, steps: steps, critical: critical, calc: calc, draw: draw };
 })();

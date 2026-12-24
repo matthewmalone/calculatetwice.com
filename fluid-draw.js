@@ -82,7 +82,7 @@
             else if (o.shape === 'trap') { P.dimH(cx - o.b * sc / 2, cx + o.b * sc / 2, y0 - 12, o.t.b); if (o.t.b2) { P.dimH(cx - o.b2 * sc / 2, cx + o.b2 * sc / 2, y0 + h + 24, o.t.b2); } }
             else if (o.shape !== 'circle') { P.dimH(cx - o.b * sc / 2, cx + o.b * sc / 2, y0 + h + 24, o.t.b); }
         }
-        return svg(W, H, P, 'The plate seen face on');
+        return svg(W, H, P, 'Front view of the plate');
     }
     /* ── a tank accelerating to the right. o: W, H, L, Ht (tank height), h0, r (from accel), t ── */
     function accel(o) {
@@ -125,7 +125,7 @@
             [[o.h0, o.t.h0], [o.Ht || Ht, o.t.Ht]].filter(function (q) { return q[1]; }).forEach(function (q, i) { var x = cx - R * sc - 18 - i * 30, yy = yb - q[0] * sc; P.line(cx - R * sc - 2, yy, x - 4, yy, 'wd-ext'); P.dimVt(x, yb, yy, q[1]); });
             if (o.t.D) { P.dimH(cx - R * sc, cx + R * sc, yb + 22, o.t.D); }
         }
-        return svg(W, H, P, 'The tank turning, the surface hollowed into a paraboloid');
+        return svg(W, H, P, 'The rotating tank, with the surface in the form of a paraboloid');
     }
     /* ── a tank draining through a small hole. o: W, H, h1, h2, d1, hT, t ── */
     function tank(o) {
@@ -199,7 +199,7 @@
                 P.dimV(xd, cyF - a * scF / 2, cyF + a * scF / 2, o.t.a, 5);
             }
         }
-        return svg(W, Math.max(Dd[1] + 10, yBot + 30), P, 'The large opening in the wall, cut through and face on');
+        return svg(W, Math.max(Dd[1] + 10, yBot + 30), P, 'The large opening in the wall, in section and front view');
     }
     /* ── a sharp-crested weir from the side and from upstream. o: W, H, kind ('rect' | 'v'), h, p, b, B, theta, h2, t ── */
     function weir(o) {
@@ -209,27 +209,28 @@
            it stands to its full height, drawn dashed as it lies beyond the cut. The sizes stand at the left, clear of the water */
         var yb = H - 30, mL = 100, xw = Math.max(mL + 50, half * 0.72), yc = yb - o.p * sc, yh = yc - o.h * sc, ytop = yh - 12;
         P.poly([[mL, yb], [mL, yh], [xw - 8, yh + 4], [xw, yc], [xw, yb]], 'fl-water'); ripples(P, mL + 6, mL + 32, yh);
-        P.path('M' + f(xw) + ' ' + f(yc) + 'Q' + f(xw + 30) + ' ' + f(yc - 2) + ' ' + f(xw + 45) + ' ' + f(yb) + 'L' + f(xw + 28) + ' ' + f(yb) + 'Q' + f(xw + 18) + ' ' + f(yc + 16) + ' ' + f(xw + 2) + ' ' + f(yc + 10) + 'Z', 'fl-jet');
+        var j = Math.max(0.5, Math.min(1, (half - 2 - xw) / 45));                     /* the falling water stays clear of the view beside it */
+        P.path('M' + f(xw) + ' ' + f(yc) + 'Q' + f(xw + 30 * j) + ' ' + f(yc - 2) + ' ' + f(xw + 45 * j) + ' ' + f(yb) + 'L' + f(xw + 28 * j) + ' ' + f(yb) + 'Q' + f(xw + 18 * j) + ' ' + f(yc + 16) + ' ' + f(xw + 2) + ' ' + f(yc + 10) + 'Z', 'fl-jet');
         if (o.h2 > 0) { P.rect(xw + 3, yc - o.h2 * sc, half - xw - 3, yb - yc + o.h2 * sc, 'fl-water'); }
         if (o.kind !== 'v' && (o.B || 0) > o.b + 1e-9 || o.kind === 'v') { P.rect(xw - 3, ytop, 6, yc - ytop, 'fl-beyond'); }
         P.rect(xw - 3, yc, 6, yb - yc, 'fl-wall'); P.line(mL - 4, yb, half, yb, 'fl-tank');
         if (o.t) {
             P.line(xw - 5, yc, mL - 22, yc, 'wd-ext'); P.line(mL, yh, mL - 22, yh, 'wd-ext');
             P.dimV(mL - 16, yb, yc, o.t.p, -5); P.dimV(mL - 16, yc, yh, o.t.h, -5);
-            P.text(mL, ytop - 8, 'Cut through the notch', 'wd-small', 'start');
+            P.text(mL, yh - 40, 'Section', 'wd-small', 'start');
         }
         /* front view, right half */
         var x0 = half + 20, wB = W - x0 - 10, scB = Math.min(sc, wB / Math.max(o.B || o.b || 1, 1e-9)), Bp = (o.B || o.b) * scB, cx = x0 + wB / 2, yC = yb - o.p * sc;
         P.rect(cx - Bp / 2, yh, Bp, yb - yh, 'fl-water');
         if (o.t) { P.text(cx, yh - 40, 'From upstream', 'wd-small', 'middle'); }
         if (o.kind === 'v') {
-            var hw = Math.tan(o.theta / 2 * PI / 180) * o.h * sc;
+            var hw = Math.min(Bp / 2 - 10, Math.tan(o.theta / 2 * PI / 180) * o.h * sc);
             P.poly([[cx - Bp / 2, yb], [cx - Bp / 2, yh - 10], [cx - hw - 6, yh - 10], [cx, yC], [cx + hw + 6, yh - 10], [cx + Bp / 2, yh - 10], [cx + Bp / 2, yb]], 'fl-wall');
-            if (o.t) { P.text(cx, yh - 16, o.t.th, 'wd-dtxt cd-bg', 'middle'); }
+            if (o.t) { P.text(cx, yh - 16, o.t.th, 'wd-dtxt cd-bg', 'middle'); if (o.t.B) { P.dimH(cx - Bp / 2, cx + Bp / 2, yb + 22, o.t.B); } }
         } else {
             var bp = o.b * scB;
             P.poly([[cx - Bp / 2, yb], [cx - Bp / 2, yh - 12], [cx - bp / 2, yh - 12], [cx - bp / 2, yC], [cx + bp / 2, yC], [cx + bp / 2, yh - 12], [cx + Bp / 2, yh - 12], [cx + Bp / 2, yb]], 'fl-wall');
-            if (o.t) { P.dimH(cx - bp / 2, cx + bp / 2, yh - 18, o.t.b); if (Math.abs(Bp - bp) > 2) { P.dimH(cx - Bp / 2, cx + Bp / 2, yb + 16, o.t.B); } }
+            if (o.t) { P.dimH(cx - bp / 2, cx + bp / 2, yh - 18, o.t.b); if (Math.abs(Bp - bp) > 2) { P.dimH(cx - Bp / 2, cx + Bp / 2, yb + 22, o.t.B); } }
         }
         return svg(W, H + 6, P, 'The weir from the side and from upstream');
     }
@@ -315,7 +316,7 @@
             P.dimH(xt, xv, yL, t.L);
             if (t.pipe) { P.text((xt + xv) / 2, yL + 32, t.pipe, 'wd-dtxt', 'middle'); }
         }
-        return svg(W, H, P, 'The pipe closed by a valve, the pressure wave running back to the tank');
+        return svg(W, H, P, 'The pipe closed by a valve, the pressure wave travelling back to the tank');
     }
     window.FLDRAW = { opening: opening, plane: plane, shape: shape, accel: accel, rotate: rotate, tank: tank, weir: weir, nozzle: nozzle, hammer: hammer };
 })();

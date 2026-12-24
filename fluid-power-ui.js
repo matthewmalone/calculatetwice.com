@@ -64,8 +64,9 @@
         C.save(o.key, S);
         function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
         function changed() { C.save(o.key, S); queue(); }
-        function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); (o.lists || []).forEach(fillList); } if (o.after && o.after(S, k)) { U.fill(S); } if (o.rows) { o.rows(S); } }
+        function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); (o.lists || []).forEach(fillList); } if (o.after && o.after(S, k)) { U.fill(S); (o.lists || []).forEach(fillList); } if (o.rows) { o.rows(S); } }
         U.bind(S, changed, after, null, queue);
+        C.onBad = queue;
         /* the rows of a list: a heading over the columns, then a line of boxes for each */
         function fillList(L) {
             var rows = S[L.key], n = $(L.count);
@@ -86,6 +87,7 @@
                     if (c.opts) { el.value = row[j]; el.addEventListener('change', function () { S[L.key][i][j] = this.value; changed(); }); return; }
                     el.value = U.trim(c.kind ? C.fromSI(c.kind, row[j]) : row[j], c.kind ? C.dec(c.kind) + 1 : c.d === undefined ? 3 : c.d);
                     el.addEventListener('input', function () {
+                        if (!S[L.key][i]) { return; }                                             /* a box of a row that has gone */
                         var x = parseFloat(this.value), si = c.kind ? C.toSI(c.kind, x) : x;
                         if (!fin(x) || si < c.min || si > c.max || (c.d === 0 && si !== Math.round(si))) { this.classList.add('is-invalid'); queue(); return; }
                         this.classList.remove('is-invalid'); S[L.key][i][j] = si; changed();
@@ -122,6 +124,13 @@
                 $('partTable').innerHTML = '<thead><tr>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
                     + rows.map(function (r, i) { return '<tr' + (i === mark ? ' class="table-primary"' : '') + '>' + r.map(function (c, j) { return j ? '<td class="calc-num">' + esc(c) + '</td>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
             },
+            /* the table of checks. rows: [name, value, allowed, 1 pass, 0 note, −1 fail or null for a value only] */
+            checks: function (rows, heads) {
+                var R = { '1': '<span class="sm-pass">Pass</span>', '0': '<span class="text-warning-emphasis fw-semibold">Note</span>', '-1': '<span class="sm-fail">Fail</span>' };
+                $('partTable').innerHTML = '<thead><tr>' + (heads || ['Check', 'Value', 'Allowed', 'Result']).map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (x) {
+                    return '<tr' + (x[3] === 0 ? ' class="table-warning"' : x[3] === -1 ? ' class="table-danger"' : '') + '><th scope="row" class="fw-medium">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td><td class="text-body-secondary">' + esc(x[2]) + '</td><td>' + (R[x[3]] || '–') + '</td></tr>';
+                }).join('') + '</tbody>';
+            },
             bar: function (a, b) { $('barPlace').textContent = a; $('barValue').textContent = b; $('calcBar').hidden = false; },
             legend: legend, two: function () { return window.matchMedia('(min-width: 768px)').matches; }
         };
@@ -129,7 +138,7 @@
         function clear(badge, why) {
             H.status(badge, 'danger'); $('facts').innerHTML = ''; H.note(why); H.place(o.name, ''); $('resTable').innerHTML = '';
             if ($('partTable')) { $('partTable').innerHTML = ''; }
-            $('figA').innerHTML = ''; $('figB').innerHTML = ''; H.bar(o.name, badge);
+            ['figA', 'figB', 'figC', 'figD', 'figE', 'figF', 'fitTable', 'clsTable'].forEach(function (id) { var e = $(id); if (e) { e.innerHTML = ''; } }); H.bar(o.name, badge);
         }
         function render() {
             var b = badBox(), r;

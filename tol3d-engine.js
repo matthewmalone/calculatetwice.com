@@ -106,7 +106,7 @@
         try { tk = lex(String(src || '')); } catch (e) { return { err: e.message }; }
         if (!tk.length) { return { err: 'the formula is empty' }; }
         function peek() { return tk[p] && tk[p].t; }
-        function want(t) { if (peek() !== t) { throw new Error(t === ')' ? 'a bracket is not closed' : 'something is missing'); } p++; }
+        function want(t) { if (peek() !== t) { throw new Error(t === ')' ? 'a bracket is not closed' : 'an operand is missing'); } p++; }
         /* each operation is made by bin(), so every closure keeps its own two operands */
         /* every node is a function of the values with its interval twin .I, a function of the ranges */
         function tw(f, I) { f.I = I; return f; }
@@ -125,7 +125,7 @@
         function power() { var a = prim(); if (peek() === '^') { p++; return bin('^', a, unary()); } return a; }
         function prim() {
             var k = tk[p];
-            if (!k) { throw new Error('the formula ends too soon'); }
+            if (!k) { throw new Error('the formula is incomplete'); }
             if (k.t === 'n') { p++; var c = k.v; return tw(function () { return c; }, function () { return [c, c]; }); }
             if (k.t === '(') { p++; var e = expr(); want(')'); return e; }
             if (k.t === 'i') {
@@ -147,9 +147,9 @@
                 if (CONST[lo] !== undefined) { var cv = CONST[lo]; return tw(function () { return cv; }, function () { return [cv, cv]; }); }
                 throw new Error('"' + nm + '" is not one of the dimensions');
             }
-            throw new Error('the formula has a sign out of place');
+            throw new Error('the formula has a misplaced operator');
         }
-        try { var fn = expr(); if (p < tk.length) { throw new Error('the formula has more after its end'); } return { fn: fn, used: used }; }
+        try { var fn = expr(); if (p < tk.length) { throw new Error('the formula has extra characters after its end'); } return { fn: fn, used: used }; }
         catch (e) { return { err: e.message }; }
     }
 
@@ -164,7 +164,8 @@
        nominal sizes, the middle of the tolerances and any seeds (points inside the tolerances, such as the highest and lowest
        products of a simulation) are each a start for a search. What they find is the widest range found, an estimate. Beside
        it, interval arithmetic over the tolerance zone, cut into smaller boxes where it is loose, gives bounds that are proven;
-       the worst case is proven when these meet the range found. */
+       the worst case is proven when these meet the range found. bad counts the points tried inside the tolerances where the formula has no
+       value. A box that may hold such a point has no bound, so an unbounded result says that the formula may have no value somewhere. */
     function worst(ins, fns, k, maxEval, seeds) {
         var n = ins.length, m = fns.length, L = ins.map(lim), kk = Math.max(2, k), lv;
         while (kk > 2 && Math.pow(kk, n) > maxEval) { kk--; }
@@ -188,7 +189,7 @@
         function refine(j, x0, sign) {
             if (!x0) { return null; }
             var x = x0.slice(), st = L.map(function (l) { return (l[1] - l[0]) / Math.max(1, kk - 1); });
-            function val(p) { for (var i = 0; i < n; i++) { v[i] = p[i]; } evalAll(fns, n, v); cnt++; var z = v[n + j]; return fin(z) ? sign * z : -Infinity; }
+            function val(p) { for (var i = 0; i < n; i++) { v[i] = p[i]; } evalAll(fns, n, v); cnt++; var z = v[n + j]; if (!fin(z)) { bad[j]++; return -Infinity; } return sign * z; }
             var best = val(x), loops = 0;
             while (loops++ < 400) {
                 var moved = false;
@@ -234,11 +235,13 @@
                 for (var i = 0; i < n; i++) { var span = L[i][1] - L[i][0]; if (span > 0) { var rel = (B[i][1] - B[i][0]) / span; if (rel > w) { w = rel; d = i; } } }
                 if (d < 0) { push(e); break; }
                 var mid = (B[d][0] + B[d][1]) / 2, p = B.map(function (q) { return (q[0] + q[1]) / 2; });
-                for (i = 0; i < n; i++) { v[i] = p[i]; } evalAll(fns, n, v); cnt++; var z = v[n + j]; if (fin(z) && sign * z > best) { best = sign * z; }
+                for (i = 0; i < n; i++) { v[i] = p[i]; } evalAll(fns, n, v); cnt++; var z = v[n + j];
+                if (!fin(z)) { bad[j]++; break; }                       /* a point inside the tolerances with no value: nothing can be proven */
+                if (sign * z > best) { best = sign * z; }
                 var b1 = B.slice(), b2 = B.slice(); b1[d] = [B[d][0], mid]; b2[d] = [mid, B[d][1]];
                 push(box(b1)); push(box(b2));
             }
-            var top = heap.length ? heap[0].u : best;
+            var top = heap.length ? heap[0].u : best; if (bad[j]) { top = Infinity; }
             return { b: sign * top, best: sign * best, ok: isFinite(top) && top - best <= Math.max(tol, 1e-7 * scale) };
         }
         for (jj = 0; jj < m; jj++) {

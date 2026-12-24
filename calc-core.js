@@ -14,6 +14,13 @@
         return s === '-0' ? '0' : s;
     }
     C.num = num;
+    /* a safety factor to d decimals. One just below a round value keeps a further digit, so 1.997 does not read as 2 */
+    C.fac = function (x, d) {
+        d = d === undefined ? 2 : d;
+        if (x === null || x === undefined || !isFinite(x)) { return '–'; }
+        var r = +x.toFixed(d);
+        return d === 2 && r - x > 1e-9 * r && Math.abs(r * 20 - Math.round(r * 20)) < 1e-9 ? num(Math.floor(x * 1000 + 1e-6) / 1000, 3) : num(x, d);
+    };
 
     /* ── Units. Everything is worked in SI. Each kind has its metric and imperial unit, the factor from SI, and decimals ── */
     var KINDS = {
@@ -29,6 +36,7 @@
         area:   { si: ['mm²', 1, 0],     imp: ['in²', 1 / 645.16, 3] },
         temp:   { si: ['°C', 1, 0],      imp: ['°F', 1, 0] },
         stress: { si: ['MPa', 1, 1],     imp: ['ksi', 0.1450377, 2] },
+        sif:    { si: ['MPa√m', 1, 1],   imp: ['ksi√in', 0.9100477, 1] },
         moment: { si: ['N·m', 1, 1],     imp: ['lbf·ft', 0.7375621, 1] },
         cm3:    { si: ['cm³', 1, 2],     imp: ['in³', 1 / 16.387064, 3] },
         cm4:    { si: ['cm⁴', 1, 1],     imp: ['in⁴', 1 / 41.623143, 3] },
@@ -110,17 +118,40 @@
         fadm:   { si: ['m³/min', 60, 3], imp: ['ft³/min', 2118.88, 2] },
         spw:    { si: ['kW per m³/min', 1 / 60000, 2], imp: ['kW per 100 ft³/min', 1 / 21188.8, 2] },
         kwt:    { si: ['kW', 0.001, 3],  imp: ['kW', 0.001, 3] },
-        kwc:    { si: ['W/°C', 1, 1],    imp: ['Btu/(h·°F)', 1.8956342, 1] }
+        kwc:    { si: ['W/°C', 1, 1],    imp: ['Btu/(h·°F)', 1.8956342, 1] },
+        /* vibration: damping, torsional stiffness and damping, amplitudes, unbalance */
+        cdamp:  { si: ['N·s/m', 1, 1],   imp: ['lbf·s/in', 0.0057101471, 3] },
+        tstiff: { si: ['N·m/rad', 1, 1], imp: ['lbf·in/rad', 8.8507458, 0] },
+        tdamp:  { si: ['N·m·s/rad', 1, 3], imp: ['lbf·in·s/rad', 8.8507458, 2] },
+        mil:    { si: ['µm', 1, 2],      imp: ['mil', 0.039370079, 3] },
+        unb:    { si: ['g·mm', 1, 1],    imp: ['oz·in', 0.0013887387, 4] },
+        ozm:    { si: ['g', 1, 2],       imp: ['oz', 0.035273962, 4] },
+        infl:   { si: ['per kg·mm', 1, 4], imp: ['per oz·in', 0.72007782, 4] },
+        stens:  { si: ['mN/m', 1000, 2], imp: ['lbf/ft', 0.068521766, 6] },
+        lha:    { si: ['kJ/kg', 0.001, 1], imp: ['Btu/lb', 1 / 2326, 1] },
+        volq:   { si: ['kJ/m³', 0.001, 1], imp: ['Btu/ft³', 2.6839192e-5, 2] },
+        /* moist air, steam and ducts: volumes in m³/kg, entropies in J/(kg·K), pressures in Pa, flows in m³/s */
+        spv:    { si: ['m³/kg', 1, 4],   imp: ['ft³/lb', 16.018463, 3] },
+        ent:    { si: ['kJ/(kg·K)', 0.001, 4], imp: ['Btu/(lb·°F)', 1 / 4186.8, 5] },
+        hum:    { si: ['g/kg', 1000, 2], imp: ['gr/lb', 7000, 1] },
+        absh:   { si: ['g/m³', 1000, 2], imp: ['gr/ft³', 436.99572, 2] },
+        cfm:    { si: ['L/s', 1000, 1],  imp: ['ft³/min', 2118.88, 0] },
+        pas:    { si: ['Pa', 1, 1],      imp: ['inH₂O', 0.0040146308, 4] },
+        pam:    { si: ['Pa/m', 1, 2],    imp: ['inH₂O/100 ft', 0.12236594, 3] },
+        cool:   { si: ['kW', 0.001, 3],  imp: ['ton', 1 / 3516.8528, 3] }
     };
     C.units = 'si';
     function sys() { return C.units === 'imp' ? 'imp' : 'si'; }
     C.unit = function (kind) { return KINDS[kind][sys()][0]; };
+    var HA = 1006 * 32 / 1.8 / 2326;                                /* the enthalpy of moist air counts from 0 °C, and from 0 °F in imperial units */
     C.fromSI = function (kind, v) {
         if (kind === 'temp') { return sys() === 'imp' ? v * 9 / 5 + 32 : v; }
+        if (kind === 'lha' && sys() === 'imp') { return v / 2326 + HA; }
         return v * KINDS[kind][sys()][1];
     };
     C.toSI = function (kind, v) {
         if (kind === 'temp') { return sys() === 'imp' ? (v - 32) * 5 / 9 : v; }
+        if (kind === 'lha' && sys() === 'imp') { return (v - HA) * 2326; }
         return v / KINDS[kind][sys()][1];
     };
     C.dec = function (kind) { return KINDS[kind][sys()][2]; };
@@ -387,7 +418,7 @@
         var st = $('stage'), n = $('staleNote');
         if (on && st && !n && !C.clears) {                                        /* a page that takes its results away itself needs no note */
             n = document.createElement('p'); n.id = 'staleNote'; n.className = 'calc-stale-note'; n.setAttribute('role', 'status');
-            n.textContent = 'The results below are for the last valid values. Correct the box marked in red to bring them up to date.';
+            n.textContent = 'The results below are for the last valid values. Correct the box marked in red to update them.';
             var pl = st.querySelector('.sm-place'); (pl || st.firstChild) ? (pl ? pl.insertAdjacentElement('afterend', n) : st.insertBefore(n, st.firstChild)) : st.appendChild(n);
         }
         if (n) { n.hidden = !on; }
@@ -416,18 +447,34 @@
         });
     }
     C.stale = function () { return stale; };
+    /* ── An unfinished number, such as 120e: the browser hands the page an empty text and says so only in validity.badInput. The box is
+       marked here, before the page's own code runs, so that it is never taken for a box left blank on purpose. A page that clears its
+       results sets C.onBad to be told ── */
+    function unread(e) {
+        var t = e.target;
+        if (!t || t.tagName !== 'INPUT' || t.type !== 'number' || !t.validity || !t.validity.badInput) { return; }
+        e.stopImmediatePropagation(); t.classList.add('is-invalid'); soonStale();
+        if (C.onBad) { C.onBad(t); }
+    }
+    document.addEventListener('input', unread, true); document.addEventListener('change', unread, true);
     /* whether a box holds a number, apart from whether that number is allowed. mark() flags a box for a value out of its range and
        keeps the flag of an empty or unreadable box, whatever else on the page changes */
     C.readable = function (el) { return el.value.trim() !== '' && isFinite(parseFloat(el.value)); };
     C.mark = function (el, bad) { el.classList.toggle('is-invalid', !!bad || !C.readable(el)); };
 
+    /* the unit beside a box belongs to its description, so that it is read out with the name of the box */
+    function sayUnits() {
+        Array.prototype.forEach.call(document.querySelectorAll('.input-group > input[id]:not([aria-describedby]) + .input-group-text'), function (u) {
+            var e = u.previousElementSibling; if (!u.id) { u.id = 'u-' + e.id; } e.setAttribute('aria-describedby', u.id);
+        });
+    }
     window.addEventListener('load', function () {
         setTimeout(function () {
             applyUnits();
-            findLong();
+            findLong(); sayUnits();
             if (window.MutationObserver) {                          /* lists filled later, or grown past the limit */
                 var main = document.querySelector('main'), queued = 0;
-                if (main) { new MutationObserver(function () { if (!queued) { queued = setTimeout(function () { queued = 0; findLong(); }, 200); } }).observe(main, { childList: true, subtree: true }); }
+                if (main) { new MutationObserver(function () { if (!queued) { queued = setTimeout(function () { queued = 0; findLong(); sayUnits(); }, 200); } }).observe(main, { childList: true, subtree: true }); }
             }
         }, 0);
     });
