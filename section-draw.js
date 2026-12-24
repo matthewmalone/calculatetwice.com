@@ -57,7 +57,7 @@
     function tick(P, x, y) { P.line(x - 3, y + 3, x + 3, y - 3, 'wd-dim'); }
     /* a level size. from: where the two extension lines start, one height or two. Its figure sits over the line, or beyond one end
        of it (side 'l' or 'r') when the line is too short for it */
-    Q.dimH = function (xa, xb, from, y, L, side) {
+    Q.dimH = function (xa, xb, from, y, L, side) { L = window.CORE.mm(L);
         var me = this, fr = Array.isArray(from) ? from : [from, from], w = lw(L), a = Math.min(xa, xb), b = Math.max(xa, xb);
         [[xa, fr[0]], [xb, fr[1]]].forEach(function (q) { if (q[1] === null) { return; } var dn = y > q[1]; me.line(q[0], q[1] + (dn ? 2 : -2), q[0], y + (dn ? 4 : -4), 'wd-ext'); });
         this.line(a, y, b, y, 'wd-dim'); tick(this, a, y); tick(this, b, y);
@@ -65,12 +65,12 @@
         else if (side === 'l') { this.line(a - 9, y, a, y, 'wd-dim'); onTop(this, function () { me.label(a - 12, y + 4, L, null, 'end'); }); }
         else { this.line(b, y, b + 9, y, 'wd-dim'); onTop(this, function () { me.label(b + 12, y + 4, L); }); }
     };
-    /* an upright size: its figure turned along the line on the outer side, or level beside it when the line is too short */
-    Q.dimV = function (x, ya, yb, from, L) {
+    /* an upright size: its figure turned along the line on the outer side, or level beside it when the line is too short. turn: always along the line */
+    Q.dimV = function (x, ya, yb, from, L, turn) { L = window.CORE.mm(L);
         var me = this, fr = Array.isArray(from) ? from : [from, from], w = lw(L), a = Math.min(ya, yb), b = Math.max(ya, yb), rt = x > fr[0];
         [[ya, fr[0]], [yb, fr[1]]].forEach(function (q) { if (q[1] === null) { return; } me.line(q[1] + (rt ? 2 : -2), q[0], x + (rt ? 4 : -4), q[0], 'wd-ext'); });
         this.line(x, a, x, b, 'wd-dim'); tick(this, x, a); tick(this, x, b);
-        if (b - a >= w + 6) {
+        if (turn || b - a >= w + 6) {
             var keep = this.s, bx = [this.x0, this.y0, this.x1, this.y1]; this.s = ''; this.label(0, 0, L, null, 'middle');
             var inner = this.s, lx = rt ? x + (two(L) ? 19 : 15) : x - (two(L) ? 10 : 6), ly = (a + b) / 2;
             this.s = keep; this.x0 = bx[0]; this.y0 = bx[1]; this.x1 = bx[2]; this.y1 = bx[3];
@@ -80,7 +80,7 @@
     };
     /* a size between two points along a slanted direction. The extension lines run along the unit vector n, from g0 and g1 px off the points to the
        size line at off px. The figure stands beyond the size line */
-    Q.dimA = function (p, q, n, g0, g1, off, L) {
+    Q.dimA = function (p, q, n, g0, g1, off, L) { L = window.CORE.mm(L);
         var a = [p[0] + n[0] * off, p[1] + n[1] * off], b = [q[0] + n[0] * off, q[1] + n[1] * off], t = Math.atan2(b[1] - a[1], b[0] - a[0]) - Math.PI / 4, me = this;
         [[p, g0], [q, g1]].forEach(function (v) { me.line(v[0][0] + n[0] * v[1], v[0][1] + n[1] * v[1], v[0][0] + n[0] * (off + 4), v[0][1] + n[1] * (off + 4), 'wd-ext'); });
         this.line(a[0], a[1], b[0], b[1], 'wd-dim'); [a, b].forEach(function (c) { me.line(c[0] - 4.2 * Math.cos(t), c[1] - 4.2 * Math.sin(t), c[0] + 4.2 * Math.cos(t), c[1] + 4.2 * Math.sin(t), 'wd-dim'); });
@@ -120,5 +120,5 @@
         }
         return out;
     }
-    window.SECDRAW = { round: round, Pen: Pen, len: len, dev: dev, size: size, width: lw };
+    window.SECDRAW = { round: round, Pen: Pen, len: len, dev: dev, size: size, width: function (L) { return lw(C.mm(L)); } };
 })();

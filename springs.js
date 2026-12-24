@@ -698,13 +698,13 @@ b: side(st.t), t: side(st.b) };
         this.ext(anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, y - 11); this.ext(anchor === 'end' ? x : anchor === 'middle' ? x + w / 2 : x + w, y + 3);
         this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>';
     };
-    Pen.prototype.dimH = function (xa, xb, yFrom, y, t) {
+    Pen.prototype.dimH = function (xa, xb, yFrom, y, t) { t = window.CORE.mm(t);
         var me = this, dn = y > yFrom;
         [xa, xb].forEach(function (x) { me.line(x, yFrom + (dn ? 2 : -2), x, y + (dn ? 4 : -4), 'wd-ext'); });
         this.line(xa, y, xb, y, 'wd-dim'); [xa, xb].forEach(function (x) { me.line(x - 3, y + 3, x + 3, y - 3, 'wd-dim'); });
         this.text((xa + xb) / 2, dn ? y + 16 : y - 6, t, 'wd-dtxt', 'middle');
     };
-    Pen.prototype.dimV = function (x, ya, yb, xFrom, t, left) {
+    Pen.prototype.dimV = function (x, ya, yb, xFrom, t, left) { t = window.CORE.mm(t);
         var me = this, rt = x > xFrom;
         [ya, yb].forEach(function (y) { me.line(xFrom + (rt ? 2 : -2), y, x + (rt ? 4 : -4), y, 'wd-ext'); });
         this.line(x, ya, x, yb, 'wd-dim'); [ya, yb].forEach(function (y) { me.line(x - 3, y + 3, x + 3, y - 3, 'wd-dim'); });
@@ -799,7 +799,6 @@ b: side(st.t), t: side(st.b) };
         P.dimV(De / 2 * sc + 20, 0, -Ltot, De / 2 * sc, 'L0 ' + nl(F, 'len', o.L0) + (ni > 1 ? ', ' + ni + ' sets' : ''));
         P.dimH(-De / 2 * sc, De / 2 * sc, 4, 24, 'De ' + nl(F, 'len', De));
         P.dimH(-Di / 2 * sc, Di / 2 * sc, -Ltot - 4, -Ltot - 22, 'Di ' + nl(F, 'len', Di));
-        P.text(0, 56, 'Each disc: t ' + nl(F, 'len', t) + ', free height l0 ' + nl(F, 'len', h0 + t), 'wd-dtxt', 'middle');   /* one disc, too thin to dimension */
         return P.svg('The stack of discs in section', 340);
     }
     /* ── Extension spring with its hooks ── */
@@ -830,7 +829,7 @@ b: side(st.t), t: side(st.b) };
         var arc = [], k, ra = R + 16;
         for (k = 0; k <= 30; k++) { var t = d8 + (d0 - d8) * k / 30; arc.push([ra * Math.cos(t), -ra * Math.sin(t)]); }
         P.poly(arc, 'wd-loadarc', false);
-        P.text(p0[0] + (p0[0] >= 0 ? 6 : -6), p0[1], 'free ' + F.deg(o.leg0), 'wd-dtxt', p0[0] >= 0 ? 'start' : 'end');
+        P.text(p0[0] + (p0[0] >= 0 ? 6 : -6), p0[1], 'Free ' + F.deg(o.leg0), 'wd-dtxt', p0[0] >= 0 ? 'start' : 'end');
         P.text(p8[0] + (p8[0] >= 0 ? 6 : -6), p8[1] + 12, 'at M8 ' + F.deg(o.cycle[1].leg), 'wd-ltxt', p8[0] >= 0 ? 'start' : 'end');
         P.line(-R - 18, 0, R + 18, 0, 'wd-axis'); P.line(0, -R - 18, 0, R + 18, 'wd-axis');
         P.text(0, R + w * sc + 22, 'D ' + nl(F, 'len', D) + ', ' + F.deg(o.cycle[1].a).replace('°', '°') + ' at M8', 'wd-dtxt', 'middle');
@@ -845,8 +844,6 @@ b: side(st.t), t: side(st.b) };
         var e = pts[pts.length - 1]; P.circle(e[0], e[1], 4, 'sg-pin');
         P.circle(0, 0, Re * sc, 'sg-outline');
         P.dimH(0, Re * sc, Re * sc + 6, Re * sc + 22, 'Re ' + nl(F, 'len', Re));
-        P.text(0, -Re * sc - 10, String(+n.toFixed(2)) + ' coils, gap ' + nl(F, 'len', o.a0), 'wd-dtxt', 'middle');
-        P.text(0, -Re * sc - 26, 'Arbor Ri ' + nl(F, 'len', Ri) + ', strip b × t ' + nl(F, 'len', S.b).replace(/ .*/, '') + ' × ' + nl(F, 'len', S.t), 'wd-dtxt', 'middle');
         return P.svg('The spiral spring on its arbor', 280);
     }
     /* ── Torsion bar ── */
@@ -862,6 +859,11 @@ b: side(st.t), t: side(st.b) };
         P.text(L * sc / 2, -bh / 2 - 8, rect ? nl(F, 'len', S.b) + ' × ' + nl(F, 'len', S.t) : 'Ø' + nl(F, 'len', S.d), 'wd-dtxt', 'middle');
         return P.svg('The torsion bar', 320);
     }
+    /* the deflected shape of a cantilever of the length 1 from its curvature: both integrals in 600 steps, as a share of the deflection at the end */
+    function bent(curv) {
+        var n = 600, y = [0], s = 0, i, c; for (i = 0; i < n; i++) { c = curv((i + 0.5) / n) / n; y.push(y[i] + (s + c / 2) / n); s += c; }
+        return function (u) { var x = Math.min(1, Math.max(0, u)) * n, j = Math.min(n - 1, Math.floor(x)); return (y[j] + (y[j + 1] - y[j]) * (x - j)) / y[n]; };
+    }
     /* ── Leaf spring: from the side, loaded, and from above ── */
     function leaf(o, S, F) {
         var P = new Pen(), L = S.L, sc = 240 / L, beam = S.support === 2, t = S.t, tv = Math.max(4, Math.min(16, t * sc * 2)), s8 = o.cycle[1].s, dv = Math.min(40, s8 * sc * 1.5 + 4), k, top = [], bot = [], N = 30;
@@ -869,7 +871,11 @@ b: side(st.t), t: side(st.b) };
         for (k = 0; k <= N; k++) { var x = L * k / N, X = x * sc, h = th(x); top.push([X, -h / 2]); bot.push([X, h / 2]); }
         P.poly(top.concat(bot.reverse()), 'wd-part', true, 'Leaf');
         /* deflected line */
-        var defl = []; for (k = 0; k <= N; k++) { var u2 = k / N, yy = beam ? Math.sin(PI * u2) * dv : u2 * u2 * (3 - u2) / 2 * dv; defl.push([u2 * L * sc, yy]); }
+        var line = bent(function (u) {                                            /* moment over stiffness at the share u of the length from the clamp or the middle to the end */
+            var l1 = S.thick === 1 ? 1 - Math.min(1, S.Lc / L) : 1, v = 1 - u, h = S.profile !== 'para' ? 1 : v >= l1 ? 1 : Math.sqrt(v / l1); if (S.profile === 'para' && S.thick === 1) { h = Math.min(1, Math.max(S.te / S.t, h)); }
+            var w = S.profile === 'para' || (S.shape || 1) === 1 ? 1 : S.shape === 3 ? v : 1 + (S.be / S.b - 1) * u; return v / (w * h * h * h);
+        });
+        var defl = []; for (k = 0; k <= N; k++) { var u2 = k / N; defl.push([u2 * L * sc, dv * (beam ? 1 - line(Math.abs(2 * u2 - 1)) : line(u2))]); }
         P.poly(defl, 'sg-defl', false);
         if (beam) { P.poly([[0, tv / 2], [-8, tv / 2 + 12], [8, tv / 2 + 12]], 'sg-support', true); P.poly([[L * sc, tv / 2], [L * sc - 8, tv / 2 + 12], [L * sc + 8, tv / 2 + 12]], 'sg-support', true); P.arrow(L * sc / 2, -tv / 2 - 34, L * sc / 2, -tv / 2 - 2, 'wd-load'); }
         else { P.rect(-14, -tv / 2 - 16, 14, tv + 32, 'sg-wall'); P.arrow(L * sc, -tv / 2 - 34, L * sc, -tv / 2 - 2, 'wd-load'); }
@@ -923,13 +929,13 @@ b: side(st.t), t: side(st.b) };
         var sx = nice(xm / 4) || 1, sy = nice(ym / 4) || 1, X = Math.ceil(xm / sx) * sx || 1, Y = Math.ceil(ym * 1.05 / sy) * sy || 1;
         function px(v) { return cx(v) / X * W; } function py(v) { return -cy(v) / Y * H; }
         var k;
-        for (k = 0; k <= Math.round(X / sx); k++) { var gx = k * sx / X * W; P.line(gx, 0, gx, -H, 'sg-grid'); P.text(gx, 14, String(+(k * sx).toPrecision(4)), 'sg-tick', 'middle'); }
-        for (k = 0; k <= Math.round(Y / sy); k++) { var gy = -k * sy / Y * H; P.line(0, gy, W, gy, 'sg-grid'); P.text(-5, gy + 4, String(+(k * sy).toPrecision(4)), 'sg-tick', 'end'); }
+        for (k = 0; k <= Math.round(X / sx); k++) { var gx = k * sx / X * W; P.line(gx, 0, gx, -H, 'sg-grid'); P.text(gx, 14, C.num(+(k * sx).toPrecision(4), 4), 'sg-tick', 'middle'); }
+        for (k = 0; k <= Math.round(Y / sy); k++) { var gy = -k * sy / Y * H; P.line(0, gy, W, gy, 'sg-grid'); P.text(-5, gy + 4, C.num(+(k * sy).toPrecision(4), 4), 'sg-tick', 'end'); }
         P.line(0, 0, W, 0, 'sg-axis'); P.line(0, 0, 0, -H, 'sg-axis');
         P.text(W, 30, (force ? 'Deflection, ' + C.unit('len') : 'Angle, °'), 'sg-atxt', 'end');
         P.text(0, -H - 10, (force ? 'Load, ' + C.unit('force') : 'Torque, ' + C.unit('moment')), 'sg-atxt', 'start');
-        if (F.kind === 'spiral-spring' && o.aS > 0 && o.aS <= X) { P.line(px(o.aS), 0, px(o.aS), -H, 'sg-max'); P.text(px(o.aS) - 5, -6, 'fully wound', 'sg-maxtxt', 'end'); }
-        if (lim > 0) { P.line(0, py(lim), W, py(lim), 'sg-max'); var hit = line.filter(function (q) { return cy(q[1]) >= cy(lim) * 0.93; })[0], left = !hit || px(hit[0]) > 118; P.text(left ? 4 : W - 4, py(lim) - 4, 'maximum allowed', 'sg-maxtxt', left ? 'start' : 'end'); }
+        if (F.kind === 'spiral-spring' && o.aS > 0 && o.aS <= X) { P.line(px(o.aS), 0, px(o.aS), -H, 'sg-max'); P.text(px(o.aS) - 5, -6, 'Fully wound', 'sg-maxtxt', 'end'); }
+        if (lim > 0) { P.line(0, py(lim), W, py(lim), 'sg-max'); var hit = line.filter(function (q) { return cy(q[1]) >= cy(lim) * 0.93; })[0], left = !hit || px(hit[0]) > 118; P.text(left ? 4 : W - 4, py(lim) - 4, 'Maximum allowable', 'sg-maxtxt', left ? 'start' : 'end'); }
         P.poly(line.map(function (q) { return [px(q[0]), py(q[1])]; }), 'sg-curve', false);
         pts.forEach(function (p) {
             P.circle(px(p.x), py(p.y), 3.6, 'sg-pt', (p.i === 9 ? 'Limit' : 'Point ' + p.i) + ': ' + F.q(ky, p.y) + ', ' + (force ? F.q('len', p.x) : F.deg(p.x)));

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steel Base Plate Design Calculator: Column and Anchors</title>
+    <meta name="description" content="Calculate column base plate thickness, concrete bearing pressure and anchor tension under axial load, uplift and bending, for I, H and hollow sections.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/steel-base-plate-design.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Steel Base Plate Design Calculator: Column and Anchors">
+    <meta property="og:description" content="Calculate column base plate thickness, concrete bearing pressure and anchor tension under axial load, uplift and bending, for I, H and hollow sections.">
+    <meta property="og:url" content="https://www.calculatetwice.com/steel-base-plate-design.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Steel Base Plate Design Calculator: Column and Anchors">
+    <meta name="twitter:description" content="Calculate column base plate thickness, concrete bearing pressure and anchor tension under axial load, uplift and bending, for I, H and hollow sections.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/steel-base-plate-design.html#app", "name": "Steel Base Plate Design Calculator", "alternateName": "Steel Base Plate Design", "url": "https://www.calculatetwice.com/steel-base-plate-design.html", "description": "Calculate column base plate thickness, concrete bearing pressure and anchor tension under axial load, uplift and bending, for I, H and hollow sections.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Base Plates and Anchors", "keywords": ["base plate calculator", "column base plate", "base plate thickness", "concrete bearing pressure", "anchor bolt tension", "moment base plate"], "about": [{"@type": "Thing", "name": "Steel Base Plate Design"}, {"@type": "Thing", "name": "Base Plates and Anchors"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Method: AISC Steel Design Guide 1, second edition, with an even pressure under the plate. Spread of an anchor load at 45°: Steel Tube Institute, base plates of hollow sections. Concrete in bearing: ACI 318-19, section 22.8.", "Effective area method: EN 1993-1-8, clauses 6.2.5 and 6.2.8, and BS 5950-1, clause 4.13.2.2. Hollow sections: SCI P358, Joints in Steel Construction: Simple Joints to Eurocode 3.", "Anchors in tension: ANSI/AISC 360, section J3. Holes, spacing and edge distance of the anchors: AS 4100 and ACI 318-19, section 17.9. Sections: AISC, ASTM A500, ASME B36.10M, EN 10365, EN 10210, EN 10219, AS/NZS 3679, AS/NZS 1163 and GB/T 11263."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/steel-base-plate-design.html#webpage", "url": "https://www.calculatetwice.com/steel-base-plate-design.html", "name": "Steel Base Plate Design Calculator: Column and Anchors", "description": "Calculate column base plate thickness, concrete bearing pressure and anchor tension under axial load, uplift and bending, for I, H and hollow sections.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/steel-base-plate-design.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/steel-base-plate-design.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/steel-base-plate-design.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Strength", "item": "https://www.calculatetwice.com/#sec-structures-and-strength"}, {"@type": "ListItem", "position": 3, "name": "Base Plates and Anchors", "item": "https://www.calculatetwice.com/#grp-base-plates-and-anchors"}, {"@type": "ListItem", "position": 4, "name": "Steel Base Plate Design", "item": "https://www.calculatetwice.com/steel-base-plate-design.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#steel-base-plate-design">Steel Base Plate Design</a>
+        <a href="#column">Column</a>
+        <a href="#loads">Loads</a>
+        <a href="#plate">Plate</a>
+        <a href="#foundation">Foundation</a>
+        <a href="#anchors">Anchors</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#regions">Regions of the Plate</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="steel-base-plate-design">
+        <h1 class="mb-3">Steel Base Plate Design</h1>
+        <p>Design a steel base plate under a column with an axial load and a bending moment. The column can be an I or H section, a channel, a square, rectangular or circular hollow section, a pipe, an angle, a T section or a solid bar. The page gives the pressure on the concrete and the loaded length, the tension in the anchors, the bending stress and the required thickness of the plate, and the region that governs.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Steel Base Plate Design</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#column" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="column">
+        <h2 class="border-top pt-4 mt-5">Column</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_ct">
+            <label for="in_ct">Type of member</label>
+            <select class="form-select" id="in_ct" data-k="ct"><option value="ib">I or H section</option><option value="ch">Channel</option><option value="cc">Two channels, back to back</option><option value="cb">Two channels, toe to toe</option><option value="shs">Square hollow section, SHS</option><option value="rhs">Rectangular hollow section, RHS, or welded box</option><option value="chs">Circular hollow section, CHS, or pipe</option><option value="ang">Angle</option><option value="tee">T section</option><option value="crs">Crossed plates</option><option value="sq">Solid square or rectangular bar</option><option value="rd">Solid round bar</option></select>
+        </div>
+        <div class="calc-row" id="r_fam">
+            <label for="in_fam">Series</label>
+            <select class="form-select" id="in_fam" data-k="fam"></select>
+        </div>
+        <div class="calc-row" id="r_si">
+            <label for="in_si">Size</label>
+            <select class="form-select" id="in_si" data-k="si"></select>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d"><span id="dName">Depth</span><span class="calc-hint"><span id="dHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="len" data-min="5" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_bf">
+            <label for="in_bf"><span id="bName">Width</span><span class="calc-hint">Across the bending</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_bf" data-k="bf" data-kind="len" data-min="5" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_tf">
+            <label for="in_tf"><span id="tName">Flange thickness</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tf" data-k="tf" data-kind="len" data-min="0.5" data-max="300" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_tw">
+            <label for="in_tw"><span id="wName">Web thickness</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tw" data-k="tw" data-kind="len" data-min="0.5" data-max="300" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_g">
+            <label for="in_g">Gap between the channels</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_g" data-k="g" data-kind="len" data-min="0" data-max="500" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="loads">
+        <h2 class="border-top pt-4 mt-5">Loads</h2>
+        <div class="calc-row" id="r_P">
+            <label for="in_P">Axial load, P<span class="calc-hint">Factored load at the base. Positive presses on the foundation, negative lifts the plate</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_P" data-k="P" data-kind="kn" data-min="-1e8" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="kn"></span></div>
+        </div>
+        <div class="calc-row" id="r_mb">
+            <label for="in_mb">Bending</label>
+            <select class="form-select" id="in_mb" data-k="mb"><option value="M">Entered moment</option><option value="e">Entered eccentricity</option></select>
+        </div>
+        <div class="calc-row" id="r_M">
+            <label for="in_M">Bending moment, M<span class="calc-hint">Factored, about the strong axis of the column</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_M" data-k="M" data-kind="moment" data-min="0" data-max="1e10" step="any" inputmode="decimal"><span class="input-group-text" data-unit="moment"></span></div>
+        </div>
+        <div class="calc-row" id="r_e">
+            <label for="in_e">Eccentricity, e</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_e" data-k="e" data-kind="len" data-min="0" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="plate">
+        <h2 class="border-top pt-4 mt-5">Plate</h2>
+        <div class="calc-row" id="r_N">
+            <label for="in_N">Length and width of the plate, N and B<span class="calc-hint">The length lies along the bending</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_N" data-k="N" data-kind="len" data-min="20" data-max="5000" data-d="3" step="any" inputmode="decimal" aria-label="Length of the plate"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_B" data-k="B" data-kind="len" data-min="20" data-max="5000" data-d="3" step="any" inputmode="decimal" aria-label="Width of the plate"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_tp">
+            <label for="in_tp">Thickness of the plate, t<sub>p</sub></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_tp" data-k="tp" data-kind="len" data-min="1" data-max="500" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Fy">
+            <label for="in_Fy">Yield strength of the plate</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Fy" data-k="Fy" data-kind="stress" data-min="50" data-max="1500" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+
+    <section id="foundation">
+        <h2 class="border-top pt-4 mt-5">Foundation</h2>
+        <div class="calc-row" id="r_fc">
+            <label for="in_fc">Compressive strength of the concrete, f<sub>c</sub>′<span class="calc-hint">Cylinder strength at 28 days</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_fc" data-k="fc" data-kind="stress" data-min="5" data-max="150" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Nf">
+            <label for="in_Nf">Length of the foundation<span class="calc-hint">Along the bending. Leave blank for a large foundation</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Nf" data-k="Nf" data-null placeholder="Large" data-kind="len" data-min="20" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Bf">
+            <label for="in_Bf">Width of the foundation</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Bf" data-k="Bf" data-null placeholder="Large" data-kind="len" data-min="20" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="anchors">
+        <h2 class="border-top pt-4 mt-5">Anchors</h2>
+        <div class="calc-row" id="r_na">
+            <label for="in_na">Anchors on each side<span class="calc-hint">In a row across the plate</span></label>
+            <input type="number" class="form-control" id="in_na" data-k="na" data-min="1" data-max="12" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_ed">
+            <label for="in_ed">Edge of the plate to the anchors</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ed" data-k="ed" data-kind="len" data-min="5" data-max="2000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Size of the anchors</label>
+            <select class="form-select" id="in_th" data-k="th"></select>
+        </div>
+        <div class="calc-row" id="r_Fu">
+            <label for="in_Fu">Tensile strength of the anchors</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Fu" data-k="Fu" data-kind="stress" data-min="100" data-max="2000" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="regions">
+        <h2 class="border-top pt-4 mt-5">Regions of the Plate</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The plate spreads the load of the column over the concrete. The concrete under a small loaded area is stronger, because the concrete around it holds it together.</li>
+            <li>With a small eccentricity the whole load presses on the part of the plate that is centred on it. The pressure counts as even over the length Y.</li>
+            <li>With a large eccentricity the pressure reaches the design strength of the concrete, and the anchors on the other side pull to balance the moment.</li>
+            <li>The plate bends as a cantilever outside the lines at 95 % of the depth and 80 % of the width of an I section or a channel, 95 % of both sides of a rectangular hollow section or a solid bar, and 80 % of the diameter of a round section.</li>
+            <li>Inside an open section the plate also bends between the flanges and the web. A closed section holds the plate all round, so this check does not apply to it.</li>
+            <li>Hollow sections get a second check by the effective area method. The concrete carries its full design strength on strips of the width c outside and inside the walls, and the plate bends elastically as a cantilever of this width. With a moment, only the strips on the pressed side count, and the anchors balance the rest. The plate needs the larger thickness of the two methods, and the anchors the larger tension.</li>
+            <li>Angles, T sections and crossed plates use the effective area method, for a centred compression only. The concrete carries its full design strength on a strip around the section, and the plate bends as a cantilever of the width of this strip. The bending stress is elastic. The plate is not thinner than the section.</li>
+            <li>The centroid of the member stands at the centre of the plate. A channel, an angle or a T section is therefore not in the middle by its outline.</li>
+            <li>The anchors in tension bend the plate as well. The page checks the whole row over the full width of the plate, and each anchor over the width of a spread at 45° to the nearest flange or wall. Anchors between the flanges bend the plate about the web.</li>
+            <li>The holes for the anchors are 6 mm larger than the anchors, the most that AS 4100 allows in a base plate. The page rejects holes that overlap, that cut the edge of the plate or that lie under the column. It also compares the spacing with 4 diameters of the anchor, from ACI 318, and the distance to the edge with 1.5 diameters, from AS 4100 for a machine cut edge.</li>
+            <li>The loads are factored loads, and the page reduces the strengths by the resistance factors 0.65 for the concrete, 0.9 for bending of the plate and 0.75 for the anchors.</li>
+            <li>The page covers the plate and the steel of the anchors. Check the anchors in the concrete, the shear at the base and the welds of the column on their own.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Method: AISC Steel Design Guide 1, second edition, with an even pressure under the plate. Spread of an anchor load at 45°: Steel Tube Institute, base plates of hollow sections. Concrete in bearing: ACI 318-19, section 22.8.</li>
+            <li>Effective area method: EN 1993-1-8, clauses 6.2.5 and 6.2.8, and BS 5950-1, clause 4.13.2.2. Hollow sections: SCI P358, Joints in Steel Construction: Simple Joints to Eurocode 3.</li>
+            <li>Anchors in tension: ANSI/AISC 360, section J3. Holes, spacing and edge distance of the anchors: AS 4100 and ACI 318-19, section 17.9. Sections: AISC, ASTM A500, ASME B36.10M, EN 10365, EN 10210, EN 10219, AS/NZS 3679, AS/NZS 1163 and GB/T 11263.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Bearing</h3>
+<dl class="eq-list">
+<dt>Design strength of the concrete</dt><dd><span class="eq"><var>f</var><sub>p,max</sub> = 0.65 · 0.85 <var>f</var><sub>c</sub>′ <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>A</var><sub>2</sub> ÷ <var>A</var><sub>1</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>p,max</sub></span></th><td>Design bearing strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>c</sub>′</span></th><td>Compressive strength of the concrete</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>2</sub> ÷ <var>A</var><sub>1</sub></span></th><td>Area of the foundation with the shape of the plate ÷ area of the plate. The root is limited to 2</td><td>–</td></tr></tbody></table></dd>
+<dt>Limit of a small eccentricity</dt><dd><span class="eq"><var>e</var> = <span class="eq-fr"><span><var>M</var></span><span><var>P</var></span></span>, <var>e</var><sub>c</sub> = <span class="eq-fr"><span><var>N</var></span><span>2</span></span> − <span class="eq-fr"><span><var>P</var></span><span>2 <var>B</var> <var>f</var><sub>p,max</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>e</var>, <var>e</var><sub>c</sub></span></th><td>Eccentricity and its limit</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Bending moment</td><td>N·mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>N</var>, <var>B</var></span></th><td>Length and width of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>p,max</sub></span></th><td>Design bearing strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Small eccentricity</dt><dd><span class="eq"><var>Y</var> = <var>N</var> − 2 <var>e</var>, <var>f</var><sub>p</sub> = <span class="eq-fr"><span><var>P</var></span><span><var>B</var> <var>Y</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var></span></th><td>Loaded length under the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>p</sub></span></th><td>Pressure on the concrete</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>N</var>, <var>B</var></span></th><td>Length and width of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Eccentricity</td><td>mm</td></tr></tbody></table></dd>
+<dt>Large eccentricity</dt><dd><span class="eq"><var>Y</var> = <var>s</var> − <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>s</var><sup>2</sup> − <span class="eq-fr"><span>2 <var>P</var> (<var>e</var> + <var>f</var>)</span><span><var>f</var><sub>p,max</sub> <var>B</var></span></span></span></span>, <var>T</var> = <var>f</var><sub>p,max</sub> <var>B</var> <var>Y</var> − <var>P</var>, <var>s</var> = <var>f</var> + <span class="eq-fr"><span><var>N</var></span><span>2</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var></span></th><td>Loaded length under the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tension in the anchors of one side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Distance of the anchors from the centre of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Eccentricity</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>p,max</sub></span></th><td>Design bearing strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>N</var>, <var>B</var></span></th><td>Length and width of the plate</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Plate</h3>
+<dl class="eq-list">
+<dt>Cantilevers</dt><dd><span class="eq"><var>m</var> = <span class="eq-fr"><span><var>N</var> − 0.95 <var>d</var></span><span>2</span></span>, <var>n</var> = <span class="eq-fr"><span><var>B</var> − 0.8 <var>b</var><sub>f</sub></span><span>2</span></span></span><span class="eq-note">A rectangular hollow section and a solid bar use 0.95 in both directions, a round section 0.8 in both. A channel is measured from the centroid</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>m</var>, <var>n</var></span></th><td>Length of the plate outside the bending lines</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>N</var>, <var>B</var></span></th><td>Length and width of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var>, <var>b</var><sub>f</sub></span></th><td>Depth and width of the column</td><td>mm</td></tr></tbody></table></dd>
+<dt>Inside an I section</dt><dd><span class="eq"><var>λ</var> <var>n</var>′ = <var>λ</var> <span class="eq-fr"><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>d</var> <var>b</var><sub>f</sub></span></span></span><span>4</span></span>, <var>λ</var> = <span class="eq-fr"><span>2 <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>X</var></span></span></span><span>1 + <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">1 − <var>X</var></span></span></span></span>, <var>X</var> = <span class="eq-fr"><span>4 <var>d</var> <var>b</var><sub>f</sub></span><span>(<var>d</var> + <var>b</var><sub>f</sub>)<sup>2</sup></span></span> <span class="eq-fr"><span><var>f</var><sub>p</sub></span><span><var>f</var><sub>p,max</sub></span></span></span><span class="eq-note">λ is at most 1. A single channel uses 2 b<sub>f</sub> in place of b<sub>f</sub> and λ = 1</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var> <var>n</var>′</span></th><td>Length between the flanges</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var>, <var>b</var><sub>f</sub></span></th><td>Depth and width of the column</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>X</var></span></th><td>Share of the bearing strength in use</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>p</sub>, <var>f</var><sub>p,max</sub></span></th><td>Pressure and design bearing strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Hollow sections, effective area</dt><dd><span class="eq"><var>c</var> = <var>t</var><sub>p</sub> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>0.9 <var>F</var><sub>y</sub></span><span>3 <var>f</var><sub>p,max</sub></span></span></span></span>, <var>f</var><sub>p,max</sub> <var>A</var><sub>eff</sub> = <var>P</var> + <var>T</var>, <var>f</var><sub>p,max</sub> <var>A</var><sub>eff</sub> (<var>x</var><sub>c</sub> + <var>f</var>) = <var>P</var> <var>f</var> + <var>M</var></span><span class="eq-note">Without tension the area carries P alone, as long as M ÷ P is not more than x<sub>c</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Width of the strips on each side of the walls</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>p</sub></span></th><td>Thickness of the plate. The required thickness is the smallest that satisfies both balances</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>y</sub></span></th><td>Yield strength of the plate</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>p,max</sub></span></th><td>Design bearing strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>A</var><sub>eff</sub>, <var>x</var><sub>c</sub></span></th><td>Area of the strips on the pressed side and distance of its centroid from the centre of the plate</td><td>mm², mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var>, <var>M</var></span></th><td>Axial load and bending moment</td><td>N, N·mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tension in the anchors of one side</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Distance of the anchors from the centre of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Angles, T sections and crossed plates</dt><dd><span class="eq"><var>A</var><sub>eff</sub>(<var>c</var>) = <span class="eq-fr"><span><var>P</var></span><span><var>f</var><sub>p,max</sub></span></span>, <var>t</var><sub>req</sub> = <var>c</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>3 <var>f</var><sub>p,max</sub></span><span>0.9 <var>F</var><sub>y</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>A</var><sub>eff</sub>(<var>c</var>)</span></th><td>Area of the plate within the distance c of the section</td><td>mm²</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Width of the strip around the section</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Axial load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>p,max</sub></span></th><td>Design bearing strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>req</sub></span></th><td>Required thickness, at least the thickness of the section</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>y</sub></span></th><td>Yield strength of the plate</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Thickness from the pressure</dt><dd><span class="eq"><var>t</var><sub>req</sub> = <var>l</var> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2 <var>f</var><sub>p</sub></span><span>0.9 <var>F</var><sub>y</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>req</sub></span></th><td>Required thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Largest of the cantilevers. When Y is shorter than m, the moment is f<sub>p</sub> Y (m − Y ÷ 2)</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>p</sub></span></th><td>Pressure on the concrete</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>y</sub></span></th><td>Yield strength of the plate</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Thickness from the anchors</dt><dd><span class="eq"><var>t</var><sub>req</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>4 <var>T</var> <var>x</var></span><span>0.9 <var>w</var> <var>F</var><sub>y</sub></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>req</sub></span></th><td>Required thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Tension of the row of anchors, or of one anchor</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the anchors to the middle of the flange, to the wall or to the web</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Width of the plate for the row. For one anchor 2 x, up to the edges and halfway to the next anchor</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>y</sub></span></th><td>Yield strength of the plate</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Anchors</h3>
+<dl class="eq-list">
+<dt>Design strength of an anchor</dt><dd><span class="eq"><var>R</var> = 0.75 · 0.75 <var>F</var><sub>u</sub> <span class="eq-fr"><span>π <var>d</var><sub>a</sub><sup>2</sup></span><span>4</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Design strength in tension</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>u</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>a</sub></span></th><td>Nominal diameter</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="anchor-bolt-capacity.html">Anchor Bolt Capacity</a><span class="text-body-secondary">Anchors in concrete under tension and shear.</span></li>
+            <li><a href="bolt-group-load-distribution.html">Bolt Group Load Distribution</a><span class="text-body-secondary">Tension and shear of each bolt of a group.</span></li>
+            <li><a href="column-buckling.html">Column Buckling</a><span class="text-body-secondary">Buckling load of columns with common end conditions.</span></li>
+            <li><a href="fillet-weld.html">Fillet Weld</a><span class="text-body-secondary">Weld groups with eccentric loads.</span></li>
+            <li><a href="rectangular-plate.html">Rectangular Plate</a><span class="text-body-secondary">Stress and deflection of a plate under pressure.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#steel-base-plate-design" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="beam-engine.js?v=323e5bc8a6"></script>
+<script src="hollow-sections.js?v=323e5bc8a6"></script>
+<script src="thread.js?v=323e5bc8a6"></script>
+<script src="fastening.js?v=323e5bc8a6"></script>
+<script src="anchorage.js?v=323e5bc8a6"></script>
+<script src="joint-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Steel Base Plate Design. The method is in anchorage.js, the sections in beam-engine.js, the sizes of the anchors in fastening.js, the drawings in joint-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.JOINTDRAW, M = window.ANCHORAGE, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(id) { $(id || 'in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + '<option value="own">Entered allowable stress</option>'; }
+    function P_(v, n) { return show('press', v, n || 4); }
+    function st(v, n) { return show('stress', v, n || 4); }
+    function dn(v) { var a = Math.abs(v); return C.num(C.fromSI('len', v), C.units === 'imp' ? a < 254 ? 4 : 3 : a < 1 ? 3 : a < 100 ? 2 : 1); }
+    function dl(v) { return isFinite(v) ? dn(v) + NB + C.unit('len') : '–'; }
+    function ar(v) { return C.num(C.fromSI('area', v), C.units === 'imp' ? 4 : 1) + NB + C.unit('area'); }
+    /* a share in per cent, with more figures when it would read 100 % although the limit is not met or not reached */
+    function pct(v) { var n = 3, t = sig(100 * v, n); while (t === '100' && Math.abs(v - 1) > 1e-7 && n < 8) { n++; t = sig(100 * v, n); } return t + ' %'; }
+    /* a value beside its limit: more figures when both would read the same although the check fails */
+    function vs(f, v, lim, ok) { return C.tell(f, v, lim, 4, ok); }
+    /* a thickness rounded up, so that the figure shown passes when it is entered. ok(t): the check that it has to pass */
+    function need(v, ok) { return U.least('len', v, 4, ok); }
+    /* a pressure rounded down, so that the figure shown is always on the safe side */
+    function low(v) { return v > 0 ? C.safe('press', v, 4, -1).t : '0' + NB + C.unit('press'); }
+    /* the thickness of plate reads as a fraction in inches */
+    function plt(v) { var x = v / 25.4, n = Math.round(x * 32); if (C.units !== 'imp' || Math.abs(n / 32 - x) > 1e-6) { return dl(v); } var w = Math.floor(n / 32), r = n - 32 * w, d = 32; while (r && r % 2 === 0) { r /= 2; d /= 2; } return (w || !r ? w + (r ? ' ' : '') : '') + (r ? r + '/' + d : '') + NB + 'in'; }
+    /* the material at the design temperature, or the entered stresses */
+    function mval(S, id, T) {
+        var k = id || S.mat; if (k === 'own') { return { S: S.S, S0: S.S0, name: 'Entered material', fam: 'own' }; }
+        var q = M.at(k, T === undefined ? S.T : T); if (!q.ok) { return { err: 'The allowable stresses of ' + q.name + ' on this page end at ' + show('temp', q.top, 3) + '. Choose the entered allowable stress for a higher temperature.', badge: 'Too hot' }; } return q;
+    }
+    function tolOf(S) { return { pc: S.tol === 'pipe' ? 12.5 : S.tol === 'form' ? S.pc : 0, mm: S.tol === 'mm' ? S.mm : 0 }; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 440; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    function Y(v) { return C.fromSI('press', v); }
+    function X(v) { return C.fromSI('len', v); }
+    function kn(v, n) { return show('kn', v, n || 4); }
+    function nm(v) { return show('moment', v / 1000, 4); }
+    function opts(a) { return a.map(function (q) { return '<option value="' + q[0] + '">' + q[1] + '</option>'; }).join(''); }
+    function threads(id) { var g = [], F = window.FASTENING; F.LIST.forEach(function (t) { if (g.indexOf(t.g) < 0) { g.push(t.g); } }); $(id).innerHTML = g.map(function (x) { return '<optgroup label="' + x + '">' + F.LIST.filter(function (t) { return t.g === x; }).map(function (t) { return '<option value="' + t.id + '">' + t.n + '</option>'; }).join('') + '</optgroup>'; }).join(''); }
+    var Bm = window.BEAM, HS = window.HOLLOW, was = '', shown = '', NM = { UC: 'Universal column (UC)', UB: 'Universal beam (UB)', WC: 'Welded column (WC)', WB: 'Welded beam (WB)', UBP: 'Universal bearing pile (UBP)', TFB: 'Taper flange beam (TFB)', PFC: 'Parallel flange channel (PFC)', EA: 'Equal angle (EA)', UA: 'Unequal angle (UA)' };
+    /* the series of each type of member. own: entered dimensions */
+    var FAM = { ib: ['UC', 'UB', 'WC', 'WB', 'UBP', 'TFB', 'HEA', 'HEB', 'IPE', 'I', 'W', 'S', 'HW', 'HM', 'HN', 'GI'], ch: ['PFC', 'U', 'C', 'GC'], cc: ['PFC', 'U', 'C', 'GC'], cb: ['PFC', 'U', 'C', 'GC'], shs: ['ASS', 'ENS', 'USS'], rhs: ['ASR', 'ENR', 'USR'], chs: ['ASC', 'ENC', 'USC', 'NPS'], ang: ['EA', 'UA', 'LE', 'LN', 'L', 'LU', 'GLE', 'GLU'], tee: ['T'], crs: [], sq: [], rd: [] };
+    function sname(id) { if (HS.SETS[id]) { return HS.SETS[id].n; } var f = Bm.FAMILIES.filter(function (q) { return q.id === id; })[0]; return f.std + ', ' + (NM[id] || f.name); }
+    function sizes(id) { return HS.SETS[id] ? HS.list(id).map(function (q) { return q[0]; }) : Bm.sizes(id); }
+    function lists(S) {
+        var F = FAM[S.ct], a; if (F.indexOf(S.fam) < 0 && !(S.fam === 'own')) { S.fam = F[0] || 'own'; } if (!F.length) { S.fam = 'own'; }
+        if (was !== S.ct) { was = S.ct; shown = ''; $('in_fam').innerHTML = opts(F.map(function (f) { return [f, C.esc(sname(f))]; }).concat([['own', 'Entered dimensions']])); } $('in_fam').value = S.fam; if (S.fam === 'own') { return; }
+        a = sizes(S.fam); if (shown !== S.fam) { shown = S.fam; $('in_si').innerHTML = a.map(function (q) { return '<option>' + C.esc(q) + '</option>'; }).join(''); } if (a.indexOf(S.si) < 0) { S.si = a[Math.floor(a.length * (HS.SETS[S.fam] ? 0.6 : 1 / 3))]; } $('in_si').value = S.si;
+    }
+    function T_(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 2 : v % 1 ? 1 : 0); }
+    /* the member with its dimensions: from its table, or as entered */
+    function col(S) {
+        var q = { ty: S.ct, g: S.g }, r, g, k, ty = S.ct;
+        if (S.fam === 'own') { q.d = S.d; q.b = S.bf; q.t = S.tf; q.tw = S.tw; if (ty === 'rd' || ty === 'sq') { q.t = 0; } q.name = { ib: 'Section ', ch: 'Channel ', cc: 'Two channels ', cb: 'Two channels ', shs: 'SHS ', rhs: 'RHS ', chs: 'CHS ', ang: 'Angle ', tee: 'T section ', crs: 'Crossed plates ', sq: 'Bar ', rd: 'Bar ' }[ty] + (ty === 'chs' || ty === 'rd' ? 'Ø' + dl(S.d) : ty === 'shs' ? T_(S.d) + ' × ' + dl(S.d) : T_(S.d) + ' × ' + dl(S.bf)); return q; }
+        if (HS.SETS[S.fam]) { r = HS.list(S.fam).filter(function (x) { return x[0] === S.si; })[0]; q.d = r[1]; q.b = r[2]; q.t = r[3]; q.name = r[0] + (HS.SETS[S.fam].u ? '' : ' ' + ty.toUpperCase()); return q; }
+        r = Bm.drawOf(S.fam, Math.max(0, Bm.sizes(S.fam).indexOf(S.si))); g = r.dims; k = /^(W|S|C)$/.test(S.fam) ? 2.54 : 1; q.name = (ty === 'cc' || ty === 'cb' ? '2 × ' : '') + S.si;
+        if (r.id === 'leq') { q.d = q.b = g[0]; q.t = q.tw = g[1]; return q; } if (r.id === 'lun') { q.d = Math.max(g[0], g[1]); q.b = Math.min(g[0], g[1]); q.t = q.tw = g[2]; return q; }
+        q.d = Math.round(g[1] / k) * k; q.b = Math.round(g[0] / k) * k; q.t = r.approx ? Math.round(g[2] * 2) / 2 : g[2]; q.tw = r.approx ? Math.round(g[3] * 2) / 2 : g[3]; return q;
+    }
+    /* sections for a centred compression only */
+    function alone(ty) { return ty === 'ang' || ty === 'tee' || ty === 'crs'; }
+    U.page({
+        key: 'ct.baseplate.v1', anchor: 'steel-base-plate-design', name: 'Base plate',
+        def: { u: 'si', ct: 'ib', fam: 'UC', si: '250UC72.9', d: 250, bf: 250, tf: 14, tw: 9, g: 12, P: 600000, mb: 'M', M: 80000, e: 130, N: 450, B: 400, tp: 32, Fy: 250, fc: 25, Nf: 900, Bf: 900, na: 2, ed: 50, th: 'M24x3', Fu: 800 },
+        init: function () { $('in_fam').innerHTML = ''; $('in_si').innerHTML = ''; threads('in_th'); },
+        old: function (S) { if (S.ct === 'std') { S.ct = 'ib'; } else if (S.ct === 'own') { S.ct = 'ib'; S.fam = 'own'; } else if (S.ct === 'hss') { S.ct = 'rhs'; S.fam = 'own'; } },
+        after: function (S, k) { if (k === 'ct' || k === 'fam') { lists(S); if (k === 'ct' && alone(S.ct)) { S.P = Math.abs(S.P); } return true; } return false; },
+        rows: function (S) {
+            lists(S); var y = S.ct, o = S.fam === 'own', rd = y === 'chs' || y === 'rd', two = y === 'cc' || y === 'cb'; row('fam', FAM[y].length > 0); row('si', !o); row('d', o); row('bf', o && !rd && y !== 'shs'); row('tf', o && y !== 'sq' && y !== 'rd'); row('tw', o && (y === 'ib' || y === 'ch' || two || y === 'tee')); row('g', y === 'cc'); row('mb', !alone(y)); row('M', S.mb === 'M' && !alone(y)); row('e', S.mb === 'e' && !alone(y));
+            $('dName').textContent = rd ? 'Outside diameter' : y === 'shs' ? 'Side of the section' : y === 'ang' ? 'Leg along the plate length' : y === 'crs' ? 'Plate along the length' : 'Depth of the section'; $('dHint').textContent = rd || y === 'shs' ? '' : 'Along the length N of the base plate'; $('bName').textContent = y === 'ang' ? 'Leg along the plate width' : y === 'crs' ? 'Plate along the width' : two ? 'Width of one channel' : 'Width of the section'; $('tName').textContent = y === 'ib' || y === 'ch' || two || y === 'tee' ? 'Flange thickness' : y === 'crs' ? 'Thickness of the plates' : y === 'ang' ? 'Leg thickness' : 'Wall thickness';
+        },
+        calc: function (S) {
+            var q = col(S), c = M.member(q), t = window.FASTENING.thread(S.th), Mo = c.only ? 0 : S.mb === 'M' ? S.M * 1000 : Math.abs(S.P) * S.e, ra = Math.min(S.Nf === null ? 9 : S.Nf / S.N, S.Bf === null ? 9 : S.Bf / S.B), r;
+            if (q.t && S.fam === 'own') { if ((c.closed && 2 * q.t >= Math.min(q.d, S.ct === 'chs' || S.ct === 'shs' ? q.d : S.ct === 'cb' ? 2 * q.b : q.b)) || (!c.closed && ((S.ct === 'ib' || S.ct === 'ch' || S.ct === 'cc') && 2 * q.t >= q.d)) || (S.ct !== 'crs' && !c.closed && (q.tw >= q.b || (S.ct === 'ang' && q.t >= Math.min(q.d, q.b)) || (S.ct === 'tee' && q.t >= q.d))) || (S.ct === 'crs' && q.t >= Math.min(q.d, q.b))) { return { err: 'The thickness is too large for the size of the section.', badge: 'Check the section' }; } }
+            if (ra < 1 - 1e-9) { return { err: 'The foundation must be at least as large as the plate.', badge: 'Check the foundation' }; } if (S.ed * 2 >= S.B && S.na > 1) { return { err: 'The anchors must lie inside the width of the plate.', badge: 'Check the anchors' }; } if (S.P === 0 && Mo === 0) { return { err: 'Enter a load.', badge: 'No load' }; }
+            var o = { P: S.P, M: Mo, N: S.N, B: S.B, s: c, na: S.na, da: t.d, fc: S.fc, ratio: ra * ra, ed: S.ed, Fy: S.Fy, phiC: 0.65, phiB: 0.9, tp: S.tp }; r = M.plate(o); if (r.err) { return r; }
+            r.inp = o; r.sec = c; c.name = q.name; r.t0 = t; r.Ra = 0.75 * 0.75 * S.Fu * Math.PI / 4 * t.d * t.d; r.Ta = (r.Tm || 0) / S.na; r.ub = r.Ta / r.Ra; r.up = Math.pow(r.tr / S.tp, 2); r.pok = r.bear && r.fp <= r.fmax * (1 + 1e-9); r.good = r.bear && r.ub <= 1 + 1e-9 && r.up <= 1 + 1e-9; r.ok = r.good; return r;
+        },
+        out: function (S, r, H) {
+            var o = r.inp, c = r.sec, flat = !c.closed && !c.only, G = { m: flat ? 'Plate beyond the flanges' : 'Plate beyond the column, along the length', n: flat ? 'Plate beside the column' : 'Plate beyond the column, along the width', l: 'Plate between the flanges', e: r.two ? 'Effective area along the walls' : 'Effective area around the section', k: 'Thickness of the section', t: r.how === 'in' ? 'Plate between the anchors and the web' : 'Plate between the anchors and the column' }, by = G[r.by], big = r.kind === 'large', no = r.eff && r.over, tmin = no ? 'None' : U.least('len', r.tr, 4), sb = r.eff ? 3 * r.fmax * Math.pow(r.c / S.tp, 2) : 0.9 * S.Fy * Math.pow(r.tg / S.tp, 2);
+            H.place(r.over ? 'Plate too small' : tmin + ' plate required', c.name + ', plate ' + dn(S.N) + ' × ' + dn(S.B) + ' × ' + dl(S.tp)); var tight = r.gap < 4 * o.da - 1e-6, near = S.ed < 1.5 * o.da - 1e-6, few = tight || near; H.status(r.good ? few ? 'Passes, with notes' : 'Passes' : !r.bear ? 'Plate too small' : r.up > 1 + 1e-9 ? 'Plate too thin' : 'Anchors too weak', r.good ? few ? 'warning' : 'success' : 'danger', no ? '' : r.by === 'k' ? 'At least as thick as the section' : by + ' governs the thickness');
+            H.facts([['Required plate thickness', tmin, 'Entered ' + dl(S.tp), r.up <= 1 + 1e-9], [r.eff ? 'Pressure on the effective area' : 'Pressure on the concrete', r.over ? 'Above the limit' : st(r.fp), 'Up to ' + st(r.fmax), r.pok], r.eff ? ['Effective width, c', dl(r.ce), 'Around the section, for the entered plate'] : ['Loaded length, Y', r.Y > 0 ? dl(Math.min(r.Y, S.N)) : 'None', r.Y >= S.N - 1e-6 ? 'The whole plate' : r.Y > 0 ? 'At the pressed edge' : 'The plate lifts'], ['Tension of each anchor', kn(r.Ta), r.Ta > 0 ? S.na + ' on the side in tension' : 'The plate stays in contact', r.ub <= 1 + 1e-9]]);
+            H.note((r.over ? 'The load is larger than the whole plate can pass to the concrete. Enlarge the plate or the foundation. ' : r.fail ? 'The pressure under the plate cannot balance the moment. Enlarge the plate, or use a stronger concrete. ' : r.up > 1 + 1e-9 ? 'Use a plate of at least ' + tmin + ', a smaller overhang or stiffeners. ' : '') + (near ? 'The anchors stand close to the edge of the plate. ' : '') + (tight ? 'The anchors stand close together. Check the room for the nuts and washers, and the breakout of the concrete at this spacing. ' : ''));
+            H.checks([[r.eff ? 'Pressure on the effective area' : 'Pressure on the concrete', r.bear ? vs(st, r.fp, r.fmax, r.pok) : 'Above the limit', 'Up to ' + st(r.fmax), r.pok ? 1 : -1], ['Thickness of the plate', vs(dl, S.tp, r.tr, r.up <= 1 + 1e-9), no ? 'Plate too small' : 'At least ' + tmin, r.up <= 1 + 1e-9 ? 1 : -1], ['Bending stress of the plate', no ? '–' : vs(st, sb, 0.9 * S.Fy, sb <= 0.9 * S.Fy * (1 + 1e-9)), 'Up to ' + st(0.9 * S.Fy), sb <= 0.9 * S.Fy * (1 + 1e-9) ? 1 : -1]].concat(r.two ? [['Thickness by the effective area method', r.te > 0 ? U.least('len', r.te, 4) : '–', 'Up to ' + dl(S.tp), r.te <= S.tp * (1 + 1e-9) ? 1 : -1]] : [], [['Tension of each anchor', vs(kn, r.Ta, r.Ra, r.ub <= 1 + 1e-9), 'Up to ' + kn(r.Ra), r.ub <= 1 + 1e-9 ? 1 : -1], ['Distance between the anchors', dl(r.gap), 'At least ' + dl(4 * o.da) + ', 4 diameters', tight ? 0 : 1], ['Distance to the edge of the plate', dl(S.ed), 'At least ' + dl(1.5 * o.da) + ', 1.5 diameters', near ? 0 : 1]]));
+            H.table((r.eff ? [['Effective area of the entered plate', show('area', r.Ae, 4), 'Area needed ' + show('area', r.An, 4)], ['Compression resistance of the entered plate', kn(r.cap), 'At the design strength of the concrete']] : [['Eccentricity, e', isFinite(r.e) ? dl(r.e) : 'No pressure', S.P > 0 ? 'Limit for pressure alone ' + dl(r.ec) : '']]).concat([['Load case', { axial: 'Centred load', small: 'Small eccentricity', large: 'Large eccentricity', up: 'Uplift', none: 'No load' }[r.kind], big ? 'Pressure on one side, tension on the other' : ''], ['Column', c.round ? 'Ø' + dl(c.d) : dn(c.d) + ' × ' + dl(c.b), c.t ? (c.closed && c.ty !== 'cb' ? 'Wall ' : c.ty === 'ang' ? 'Leg ' : c.ty === 'crs' ? 'Plates ' : 'Flange ') + dl(c.t) + (c.ty === 'ib' || c.ty === 'ch' || c.ty === 'tee' ? ', web ' + dl(c.tw) : '') : 'Solid'], ['Confinement of the concrete, √(A2 ÷ A1)', sig(Math.min(2, Math.sqrt(o.ratio)), 3), 'Up to 2'], [r.two ? 'Anchor tension by the design guide' : 'Total tension on one side', kn(r.T), r.T > 0 ? 'Arm to the ' + (r.how === 'in' ? 'web ' : c.closed ? 'column ' : 'flange ') + dl(r.arm) + ' over ' + dl(r.wide) + ' of width' : r.two ? 'Total on one side' : ''], ['Bending stress of the plate', no ? '–' : st(sb), r.eff ? 'With the elastic section modulus' : 'With the plastic section modulus']], r.two ? [['Effective width of the entered plate, c', dl(r.z.c), 'Outside and inside the walls'], ['Anchor tension by the effective area method', r.z.ok ? kn(r.z.T) : '–', r.z.ok ? r.z.T > 0 ? 'Total on one side' : 'The strips carry the load without the anchors' : 'The strips are too narrow for the load']] : []));
+            H.grid(['Region of the plate', 'Length (' + C.unit('len') + ')', 'Required thickness (' + C.unit('len') + ')'], (r.eff ? [['e', r.over ? NaN : r.c], ['k', NaN]] : [['m', r.m], ['n', r.n]].concat(r.li > 0 ? [['l', r.lam * r.li]] : [], r.T > 0 ? [['t', r.arm]] : [], r.two ? [['e', r.te / r.kt]] : [])).map(function (q) { var v = r.t[(r.eff ? 'ek' : 'mnlte').indexOf(q[0])]; return [G[q[0]], q[1] >= 0 || q[1] < 0 ? dn(Math.max(0, q[1])) : '–', v > 0 && !(r.over && q[0] === 'e') ? U.leastN('len', v) : '–']; }), (r.eff ? ['e', 'k'] : ['m', 'n'].concat(r.li > 0 ? ['l'] : [], r.T > 0 ? ['t'] : [], r.two ? ['e'] : [])).indexOf(r.by), 'clsTable');
+            H.bar(r.over ? 'Plate too small' : tmin + ' required', by);
+        },
+        figs: function (S, r, H, w) {
+            var o = r.inp, two = H.two(), full = two ? Math.min(2 * w + 24, 640) : w, b = { W: w, N: o.N, B: o.B, s: r.sec, d: r.sec.d, tf: r.sec.t, ed: S.ed, na: S.na, tp: S.tp, Y: Math.min(r.Y, S.N), eff: r.eff ? r.rects : null, fp: r.over ? 0 : r.fp, T: r.Tm || 0, up: S.P < 0, t: { N: dl(S.N), B: dl(S.B), tp: dl(S.tp), ed: dl(S.ed), P: S.P ? kn(Math.abs(S.P)) : '', M: o.M > 0 ? nm(o.M) : '', T: kn(r.Tm || 0), fp: st(r.fp) } };
+            ['figA', 'figB'].forEach(function (k) { $(k).classList.toggle('bm-span', !two); }); $('figA').innerHTML = D.base(b) + U.legend([['ax-driven', 'Base plate', 1], ['jd-lconc', 'Concrete', 1], ['wd-ln-load', 'Loads and pressure']]); $('figB').innerHTML = D.basePlan(b) + U.legend([['ax-driven', 'Base plate', 1], ['jd-lpress', 'Under pressure', 1], ['wd-sw-part', 'Column', 1]]);
+            $('figC').innerHTML = D.bars({ W: full, name: 'Required thickness of the plate', lim: S.tp, rows: r.eff ? [['Effective area', r.over ? 0 : r.t[0], r.over ? '' : U.least('len', r.t[0], 4), r.by === 'e'], ['Section', r.t[1], U.least('len', r.t[1], 4), r.by === 'k']] : [[r.sec.closed ? 'Beyond, along the length' : 'Beyond the flanges', r.t[0], U.least('len', r.t[0], 4), r.by === 'm'], [r.sec.closed ? 'Beyond, along the width' : 'Beside the column', r.t[1], U.least('len', r.t[1], 4), r.by === 'n']].concat(r.t[2] > 0 ? [['Between the flanges', r.t[2], U.least('len', r.t[2], 4), r.by === 'l']] : [], r.t[3] > 0 ? [['From the anchors', r.t[3], U.least('len', r.t[3], 4), r.by === 't']] : [], r.two && r.te > 0 ? [['Effective area', r.te, U.least('len', r.te, 4), r.by === 'e']] : []) }) + U.legend([['ax-driven', 'Governs', 1], ['fr-ln-max', 'Entered thickness']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

@@ -110,7 +110,7 @@
             P.poly(T((o.shaped && o.rod ? [[0.04, h * 0.1], [0.55, h * 0.1], [0.6, 0], [0.96, h * 0.07], [0.96, f], [0.04, f]] : o.shaped ? [[0.13, 0], [0.87, 0], [0.96, f], [0.04, f]] : [[0.04, 0], [0.96, 0], [0.96, f], [0.04, f]]).map(function (q) { return [bw + q[0] * wi, q[1]]; })), 'sd-hub', false, 'PTFE face ring');
             P.box(w / 2 - hw, u * f, w / 2 + hw, u * h, 'kj-bore', null, or); P.box(w / 2 - hw, u * f, w / 2 + hw, u * h, 'kj-key', 'O-ring that energises the face ring', or);
         }
-        P.label(w / 2, -u * hh / 2 + 4, V.lab.d, 'wd-dtxt', 'middle'); P.label(w / 2, u * (h + hh / 2) + 4, V.lab.dg, 'wd-dtxt', 'middle');
+        P.label(w / 2, -u * hh / 2 + 4, window.CORE.mm(V.lab.d), 'wd-dtxt', 'middle'); P.label(w / 2, u * (h + hh / 2) + 4, window.CORE.mm(V.lab.dg), 'wd-dtxt', 'middle');
         P.arrow(xa - 34, u * g / 2, xa - 2, u * g / 2); P.label(xa - 20, u * g / 2 - 8, V.lab.p, 'wd-ltxt', 'middle');
         P.dimH(0, w, [null, null], b + u * (u > 0 ? 26 : 16), V.lab.L); [0, w].forEach(function (x) { P.line(x, b + u * 2, x, b + u * (u > 0 ? 30 : 20), 'wd-ext'); });
         P.dimV(xb + 16, 0, u * g, xb, V.lab.g); P.dimV(xb + 44 + D.width(V.lab.g), 0, u * h, [null, w], V.lab.S); P.line(xb + 34 + D.width(V.lab.g), 0, xb + 48 + D.width(V.lab.g), 0, 'wd-ext');

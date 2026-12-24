@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scissor Lift Calculator: Actuator Force and Stroke</title>
+    <meta name="description" content="Calculate scissor lift cylinder force and stroke, platform height, pin forces and mechanical advantage through the travel, for one to six stages.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/scissor-lift-mechanism.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Scissor Lift Calculator: Actuator Force and Stroke">
+    <meta property="og:description" content="Calculate scissor lift cylinder force and stroke, platform height, pin forces and mechanical advantage through the travel, for one to six stages.">
+    <meta property="og:url" content="https://www.calculatetwice.com/scissor-lift-mechanism.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Scissor Lift Calculator: Actuator Force and Stroke">
+    <meta name="twitter:description" content="Calculate scissor lift cylinder force and stroke, platform height, pin forces and mechanical advantage through the travel, for one to six stages.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/scissor-lift-mechanism.html#app", "name": "Scissor Lift Calculator", "alternateName": "Scissor Lift Mechanism", "url": "https://www.calculatetwice.com/scissor-lift-mechanism.html", "description": "Calculate scissor lift cylinder force and stroke, platform height, pin forces and mechanical advantage through the travel, for one to six stages.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Mechanisms", "keywords": ["scissor lift calculator", "scissor lift cylinder force", "scissor lift design", "scissor lift height", "pin reaction forces", "multi-stage scissor lift"], "about": [{"@type": "Thing", "name": "Scissor Lift Mechanism"}, {"@type": "Thing", "name": "Mechanisms"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Reaction forces of scissor lifts with any number of stages: H. M. Spackman, Mathematical Analysis of Scissor Lifts, Naval Ocean Systems Center, 1989."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/scissor-lift-mechanism.html#webpage", "url": "https://www.calculatetwice.com/scissor-lift-mechanism.html", "name": "Scissor Lift Calculator: Actuator Force and Stroke", "description": "Calculate scissor lift cylinder force and stroke, platform height, pin forces and mechanical advantage through the travel, for one to six stages.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/scissor-lift-mechanism.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/scissor-lift-mechanism.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/scissor-lift-mechanism.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Drives and Gears", "item": "https://www.calculatetwice.com/#sec-drives-and-gears"}, {"@type": "ListItem", "position": 3, "name": "Mechanisms", "item": "https://www.calculatetwice.com/#grp-mechanisms"}, {"@type": "ListItem", "position": 4, "name": "Scissor Lift Mechanism", "item": "https://www.calculatetwice.com/scissor-lift-mechanism.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#scissor-lift-mechanism">Scissor Lift Mechanism</a>
+        <a href="#lift">Lift</a>
+        <a href="#actuator">Actuator</a>
+        <a href="#load">Load</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#pins">Pin Forces</a>
+        <a href="#table">Travel Table</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="scissor-lift-mechanism">
+        <h1 class="mb-3">Scissor Lift Mechanism</h1>
+        <p>Analyse a scissor lift of one to six stages. Enter the arm length, the attachment points of the actuator, the load and the masses to get the platform height, actuator length, stroke and force, mechanical advantage and the force at every pin over the whole travel.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Scissor Lift Mechanism</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#lift" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <div class="bm-span"><div class="text-center mt-2 d-print-none"><button type="button" class="btn btn-sm btn-outline-primary" id="btnPlay">Show the motion</button><div class="small text-body-secondary mt-1">Click a graph to move the lift to that position.</div></div></div>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+                <figure class="mb-0" id="figD"></figure>
+                <figure class="mb-0" id="figE"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="lift">
+        <h2 class="border-top pt-4 mt-5">Lift</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Number of stages<span class="calc-hint">Scissor pairs on top of each other</span></label>
+            <select class="form-select" id="in_n" data-k="n" data-num><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Arm length, L<span class="calc-hint">Between the pins at its two ends. The arms cross at their middle</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="10" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_y0">
+            <label for="in_y0">Height of the lower pins<span class="calc-hint">Above the floor</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_y0" data-k="y0" data-kind="len" data-min="0" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_yp">
+            <label for="in_yp">Platform above the upper pins<span class="calc-hint">From the pins to the top of the platform</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_yp" data-k="yp" data-kind="len" data-min="0" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_t0">
+            <label for="in_t0">Angle of the arms, minimum and maximum<span class="calc-hint">From the horizontal, at the bottom and at the top of the travel</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_t0" data-k="t0" data-min="1" data-max="88" data-d="3" step="any" inputmode="decimal" aria-label="Minimum angle of the arms"><span class="input-group-text">°</span></div><div class="input-group"><input type="number" class="form-control" id="in_t1" data-k="t1" data-min="2" data-max="89" data-d="3" step="any" inputmode="decimal" aria-label="Maximum angle of the arms"><span class="input-group-text">°</span></div></div>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Angle to show<span class="calc-hint">A position between the two</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-min="1" data-max="89" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+    </section>
+
+    <section id="actuator">
+        <h2 class="border-top pt-4 mt-5">Actuator</h2>
+        <div class="calc-row" id="r_aon">
+            <label for="in_aon">Lower end<span class="calc-hint">Part to which this end is pinned</span></label>
+            <select class="form-select" id="in_aon" data-k="aon"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_au">
+            <label for="in_au">Position<span class="calc-hint"><span id="aHint"></span></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_au" data-k="au" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="Lower end, first coordinate"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_av" data-k="av" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="Lower end, second coordinate"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_bon">
+            <label for="in_bon">Upper end<span class="calc-hint">Part to which this end is pinned</span></label>
+            <select class="form-select" id="in_bon" data-k="bon"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_bu">
+            <label for="in_bu">Position<span class="calc-hint"><span id="bHint"></span></span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_bu" data-k="bu" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="Upper end, first coordinate"><span class="input-group-text" data-unit="len"></span></div><div class="input-group"><input type="number" class="form-control" id="in_bv" data-k="bv" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal" aria-label="Upper end, second coordinate"><span class="input-group-text" data-unit="len"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_na">
+            <label for="in_na">Number of actuators<span class="calc-hint">Side by side, sharing the force equally</span></label>
+            <input type="number" class="form-control" id="in_na" data-k="na" data-min="1" data-max="8" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_eta">
+            <label for="in_eta">Mechanical efficiency<span class="calc-hint">Friction in the pins, rollers and actuator. 80 % to 95 % is typical</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_eta" data-k="eta" data-min="10" data-max="100" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_dead">
+            <label for="in_dead">Dead length of the actuator<span class="calc-hint">Closed length less stroke, from the data sheet</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dead" data-k="dead" data-kind="len" data-min="0" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row" id="r_W">
+            <label for="in_W">Load on the platform</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_W" data-k="W" data-kind="mass" data-min="0" data-max="1e7" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_xw">
+            <label for="in_xw">Position of the load<span class="calc-hint">From the fixed pin at the left. Centre of the platform for an even load</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_xw" data-k="xw" data-kind="len" data-min="-1e5" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_mp">
+            <label for="in_mp">Mass of the platform<span class="calc-hint">Taken at half the arm length</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_mp" data-k="mp" data-kind="mass" data-min="0" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_ma">
+            <label for="in_ma">Mass of the arms of one stage<span class="calc-hint">All arms of the stage together</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ma" data-k="ma" data-kind="mass" data-min="0" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+        <div class="calc-row" id="r_fr">
+            <label for="in_fr">Number of scissor frames<span class="calc-hint">Two for a lift with a scissor pair on each side</span></label>
+            <input type="number" class="form-control" id="in_fr" data-k="fr" data-min="1" data-max="4" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="pins">
+        <h2 class="border-top pt-4 mt-5">Pin Forces</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <section id="table">
+        <h2 class="border-top pt-4 mt-5">Travel Table</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="fitTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Each stage has two arms that cross at a pin. The pins on the left stay on one upright line. The pins on the right roll along the base and under the platform. All stages open together, so the platform rises by the number of stages times the rise of one.</li>
+            <li>The actuator force follows from the work. For a small turn of the arms, the work of the actuator equals the gain in height of the load, the platform and the arms times their weight. The result does not depend on where the load stands on the platform, but the pin forces do.</li>
+            <li>The force is highest at the bottom, where the arms are nearly flat and a small change of the actuator length lifts the platform by a large amount. Raise the minimum angle or attach the actuator at a steeper angle to reduce it.</li>
+            <li>A singularity is a position where a turn of the arms does not change the actuator length. The actuator then cannot hold the load at any force. It must lie outside the travel.</li>
+            <li>The pin forces come from the balance of every arm and of the platform, without friction. They are given for one frame, with the load shared equally between the frames and the actuator force divided between them.</li>
+            <li>Check the arms for bending, the actuator for buckling and the lift for tilting separately. A lifting table that carries people or loads must also meet the applicable safety standard, e.g. EN 1570-1.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Reaction forces of scissor lifts with any number of stages: H. M. Spackman, Mathematical Analysis of Scissor Lifts, Naval Ocean Systems Center, 1989.</li>
+            <li>Actuator force for any position of the actuator: principle of virtual work, as in engineering mechanics texts.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Geometry</h3>
+<dl class="eq-list">
+<dt>Platform height</dt><dd><span class="eq"><var>H</var> = <var>y</var><sub>0</sub> + <var>n</var> <var>L</var> sin <var>θ</var> + <var>y</var><sub>p</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Top of the platform above the floor</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>y</var><sub>0</sub></span></th><td>Height of the lower pins</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of stages</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Arm length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the arms</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>y</var><sub>p</sub></span></th><td>Platform above the upper pins</td><td>mm</td></tr></tbody></table></dd>
+<dt>Point on an arm that rises to the right</dt><dd><span class="eq"><var>x</var> = <var>u</var> cos <var>θ</var> − <var>w</var> sin <var>θ</var>, <var>y</var> = <var>y</var><sub>k</sub> + <var>u</var> sin <var>θ</var> + <var>w</var> cos <var>θ</var></span><span class="eq-note">For the other arm x is measured from the right and w has the opposite sign in x</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var>, <var>y</var></span></th><td>Position from the fixed lower pin and the floor</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Distance along the arm from its lower pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Distance square to the arm, upwards</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>y</var><sub>k</sub></span></th><td>Height of the lower pins of the stage</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the arms</td><td>rad</td></tr></tbody></table></dd>
+<dt>Actuator length</dt><dd><span class="eq"><var>l</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>x</var><sub>b</sub> − <var>x</var><sub>a</sub>)<sup>2</sup> + (<var>y</var><sub>b</sub> − <var>y</var><sub>a</sub>)<sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Distance between the two pins of the actuator</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>a</sub>, <var>y</var><sub>a</sub></span></th><td>Lower end</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var><sub>b</sub>, <var>y</var><sub>b</sub></span></th><td>Upper end</td><td>mm</td></tr></tbody></table></dd>
+<dt>Stroke</dt><dd><span class="eq"><var>s</var> = <var>l</var><sub>max</sub> − <var>l</var><sub>min</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Required stroke</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var><sub>max</sub>, <var>l</var><sub>min</sub></span></th><td>Maximum and minimum length in the travel</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Actuator Force</h3>
+<dl class="eq-list">
+<dt>Work of the weights</dt><dd><span class="eq"><span class="eq-fr"><span>d<var>E</var></span><span>d<var>θ</var></span></span> = <var>L</var> cos <var>θ</var> (<var>n</var> (<var>W</var> + <var>W</var><sub>p</sub>) + <span class="eq-fr"><span><var>n</var><sup>2</sup></span><span>2</span></span> <var>W</var><sub>a</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">d<var>E</var> ÷ d<var>θ</var></span></th><td>Work for a turn of the arms</td><td>N·mm/rad</td></tr><tr><th scope="row"><span class="eq"><var>W</var>, <var>W</var><sub>p</sub></span></th><td>Weight of the load and of the platform</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>W</var><sub>a</sub></span></th><td>Weight of the arms of one stage</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of stages</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Arm length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Angle of the arms</td><td>rad</td></tr></tbody></table></dd>
+<dt>Actuator force</dt><dd><span class="eq"><var>F</var> = <span class="eq-fr"><span>d<var>E</var> ÷ d<var>θ</var></span><span><var>η</var> <var>n</var><sub>a</sub> d<var>l</var> ÷ d<var>θ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force of each actuator, a push when positive</td><td>N</td></tr><tr><th scope="row"><span class="eq">d<var>l</var> ÷ d<var>θ</var></span></th><td>Change of the actuator length for a turn of the arms</td><td>mm/rad</td></tr><tr><th scope="row"><span class="eq"><var>η</var></span></th><td>Mechanical efficiency, 0 to 1</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>a</sub></span></th><td>Number of actuators</td><td>–</td></tr></tbody></table></dd>
+<dt>Mechanical advantage</dt><dd><span class="eq"><var>MA</var> = <span class="eq-fr"><span><var>W</var></span><span><var>F</var> <var>n</var><sub>a</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>MA</var></span></th><td>Load ÷ total actuator force</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Weight of the load</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Force of each actuator</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>a</sub></span></th><td>Number of actuators</td><td>–</td></tr></tbody></table></dd>
+<dt>Singularity</dt><dd><span class="eq"><span class="eq-fr"><span>d<var>l</var></span><span>d<var>θ</var></span></span> = 0</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">d<var>l</var> ÷ d<var>θ</var></span></th><td>Change of the actuator length for a turn of the arms</td><td>mm/rad</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Pin Forces</h3>
+<dl class="eq-list">
+<dt>Balance of each part</dt><dd><span class="eq">Σ<var>F</var><sub>x</sub> = 0, Σ<var>F</var><sub>y</sub> = 0, Σ<var>M</var> = 0</span><span class="eq-note">Three equations for each arm and for the platform, solved together for all pin and roller forces</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Σ<var>F</var><sub>x</sub>, Σ<var>F</var><sub>y</sub></span></th><td>Sum of the forces on an arm or the platform</td><td>N</td></tr><tr><th scope="row"><span class="eq">Σ<var>M</var></span></th><td>Sum of their moments</td><td>N·mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="hydraulic-cylinder-force.html">Hydraulic Cylinder Force</a><span class="text-body-secondary">Force and pressure of the lifting cylinder.</span></li>
+            <li><a href="hydraulic-cylinder-rod-buckling.html">Hydraulic Cylinder Rod Buckling</a><span class="text-body-secondary">Rod diameter for the pushing force and stroke.</span></li>
+            <li><a href="clevis-pin.html">Clevis Pin</a><span class="text-body-secondary">Bending, shear and bearing pressure of a pin.</span></li>
+            <li><a href="four-bar-linkage.html">Four Bar Linkage</a><span class="text-body-secondary">Position, speed, transmission angle and input torque.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#scissor-lift-mechanism" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="scissor-lift.js?v=323e5bc8a6"></script>
+<script src="mech-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Scissor Lift Mechanism. The geometry, the work and the balance of every part are in scissor-lift.js, the drawing and its motion in mech-draw.js, the charts in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MECHDRAW, M = window.SCISSOR, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    var last = null, play = null, G = M.G;
+    function parts(n) { var a = [['base', 'Base']]; for (var i = 1; i <= n; i++) { a.push(['A' + i, 'Stage ' + i + ', arm rising to the right'], ['B' + i, 'Stage ' + i + ', arm rising to the left']); } return a; }
+    /* the parts of this number of stages. The part that holds one end is not offered for the other end */
+    function fillParts(S) {
+        var P = parts(S.n), has = function (v) { return P.some(function (p) { return p[0] === v; }); };
+        if (!has(S.aon)) { S.aon = S.bon === 'base' ? 'A1' : 'base'; } if (!has(S.bon)) { S.bon = S.aon === 'A1' ? 'B1' : 'A1'; }
+        ['a', 'b'].forEach(function (k) { var el = $('in_' + k + 'on'), v = S[k + 'on'], x = S[(k === 'a' ? 'b' : 'a') + 'on']; el.innerHTML = P.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === x && x !== v ? ' disabled' : '') + '>' + p[1] + '</option>'; }).join(''); el.value = v; });
+    }
+    function hints(S) { ['a', 'b'].forEach(function (k) { $(k + 'Hint').textContent = S[k + 'on'] === 'base' ? 'To the right of and above the fixed lower pin' : 'Along the arm from its lower pin, and square to it upwards'; }); }
+    function f3(x) { return show('kn', x, 4); }
+    U.page({
+        keep: true,
+        key: 'ct.scissor.v1', anchor: 'scissor-lift-mechanism', name: 'Scissor lift',
+        def: { u: 'si', n: 1, L: 1500, y0: 100, yp: 80, t0: 10, t1: 50, t: 25, aon: 'base', au: 100, av: -40, bon: 'B1', bu: 900, bv: 60, na: 2, eta: 90, dead: 250, W: 1000, xw: 750, mp: 120, ma: 80, fr: 2 },
+        init: function () { ['a', 'b'].forEach(function (k) { $('in_' + k + 'on').innerHTML = parts(6).map(function (p) { return '<option value="' + p[0] + '">' + p[1] + '</option>'; }).join(''); }); },
+        after: function (S, k) { if (k === 'n') { fillParts(S); } },
+        rows: function (S) { fillParts(S); hints(S); },
+        calc: function (S) {
+            if (!(S.t1 > S.t0)) { return { err: 'The maximum angle of the arms must be larger than the minimum angle.', badge: 'Check the angles' }; }
+            if (S.aon === S.bon) { return { err: 'Both ends of the actuator are pinned to the same part, so its length cannot change. Choose another part for one end.', badge: 'Actuator does not move' }; }
+            var e = S.eta / 100, o = { n: S.n, L: S.L, y0: S.y0, yp: S.yp, a: { on: S.aon, u: S.au, v: S.av }, b: { on: S.bon, u: S.bu, v: S.bv }, W: S.W * G, wp: S.mp * G, wa: S.ma * G, xw: S.xw };
+            var t0 = S.t0 / DEG, t1 = S.t1 / DEG, tr = M.travel(o, t0, t1, 240), r = { o: o, t0: t0, t1: t1, ts: Math.max(t0, Math.min(t1, S.t / DEG)), tr: tr, e: e, s: tr.l[1] - tr.l[0] };
+            if (tr.l[0] < 1e-6 * S.L) { return { err: 'The two ends of the actuator meet within the travel. Move one of them.', badge: 'Actuator has no length' }; }
+            r.at = function (t) { var a = M.actuator(o, t), F = M.work(o, t) / a.k, no = Math.abs(a.k) < 1e-7 * S.L; return { th: t, H: M.pins(o, t).H, l: a.l, k: a.k, no: no, F: no ? Infinity : F / e / S.na, ma: no ? 0 : S.W ? S.W * G * e / F : 0 }; };
+            r.now = r.at(r.ts); r.lo = r.at(t0); r.hi = r.at(t1); r.top = r.at(tr.Ft); r.st = r.now.no ? null : M.forces(o, r.ts);
+            r.sing = tr.dead.length > 0; r.close = r.sing ? 0 : Math.min.apply(null, tr.pts.map(function (p) { return Math.abs(p.k); })) / S.L; r.fit = tr.l[0] >= S.dead + r.s - 1e-9;
+            /* a roller only pushes. Where its force on the frame points down, a captured track has to hold it */
+            r.pull = tr.roll ? tr.roll.reduce(function (p, q) { return q.y < p.y ? q : p; }) : null; r.held = !r.pull || r.pull.y >= -1e-6 * (o.W + o.wp + o.n * o.wa);
+            r.xin = S.xw >= 0 && S.xw <= S.L * Math.cos(t1) + 1e-9;
+            return r;
+        },
+        out: function (S, r, H) {
+            var o = r.now, bad = r.sing ? 'Singularity in the travel' : !r.fit ? 'Stroke does not fit' : !r.held ? 'Roller must be held down' : '', push = o.F > 0, rows = [], i, tr = r.tr, fr = S.fr;
+            H.place('Lifts ' + show('len', r.hi.H - r.lo.H, 5), (S.n === 1 ? 'One stage' : S.n + ' stages') + ', arms ' + show('len', S.L, 4) + ', load ' + show('mass', S.W, 4));
+            H.status(bad || 'Passes', !bad ? 'success' : r.sing ? 'danger' : 'warning');
+            H.facts([['Maximum force of each actuator', r.sing ? 'Infinite' : f3(Math.abs(r.top.F)), r.sing ? 'At the singularity' : (r.top.F > 0 ? 'Push' : 'Pull') + ' at ' + sig(r.top.th * DEG, 3) + '°, height ' + show('len', r.top.H, 4), r.sing ? false : undefined], ['Required stroke', show('len', r.s, 4), 'Length ' + show('len', tr.l[0], 4) + ' to ' + show('len', tr.l[1], 4), r.fit], ['Platform height', show('len', r.lo.H, 4) + ' to ' + show('len', r.hi.H, 4), 'Now ' + show('len', o.H, 4)], ['Force at this height', o.no ? 'Infinite' : f3(Math.abs(o.F)), o.no ? 'Singularity' : push ? 'Each actuator pushes' : 'Each actuator pulls'], ['Mechanical advantage', sig(Math.abs(o.ma), 4), 'Load ÷ total actuator force'], ['Maximum pin force', tr.j ? f3(maxPin(tr.j).R / fr) : 'Infinite', tr.j ? maxPin(tr.j).name + ', each frame' : 'At the singularity', tr.j ? undefined : false]]);
+            H.note((Math.abs(r.ts * DEG - S.t) > 1e-6 ? 'The angle to show of ' + sig(S.t, 4) + '° lies outside the travel, so the page shows ' + sig(r.ts * DEG, 4) + '°. ' : '') + (r.sing ? 'At ' + tr.dead.map(function (d) { return sig(d * DEG, 4) + '°, height ' + show('len', S.y0 + S.n * S.L * Math.sin(d) + S.yp, 4); }).join(' and ') + ', a turn of the arms does not change the actuator length. The actuator cannot hold the load there. Move an attachment point or limit the travel. ' : '') + (!r.fit ? 'An actuator with this stroke and a dead length of ' + show('len', S.dead, 4) + ' is ' + show('len', S.dead + r.s, 4) + ' long when closed, but only ' + show('len', tr.l[0], 4) + ' is available. ' : '') + (S.t0 < 5 && !r.sing ? 'Below 5° the force rises steeply, and small errors of the angle change it greatly. ' : '') + (!r.held ? 'The roller ' + (r.pull.name.charAt(0) === 'B' ? 'on the base' : 'under the platform') + ' must pull down with up to ' + f3(-r.pull.y / fr) + ' on each frame, at ' + sig(r.pull.th * DEG, 3) + '°. A roller on a flat track lifts off there. Use a captured track that holds the roller down, or move the actuator. ' : '') + (!r.xin ? 'The load stands outside the rollers at the top of the travel, so the platform tends to tip. ' : ''));
+            H.checks([['Singularity in the travel', r.sing ? tr.dead.map(function (d) { return sig(d * DEG, 4) + '°'; }).join(', ') : 'None', 'Outside ' + sig(S.t0, 3) + '° to ' + sig(S.t1, 3) + '°', r.sing ? -1 : 1], ['Closed length of the actuator', show('len', tr.l[0], 4), 'At least ' + show('len', S.dead + r.s, 4) + ', dead length + stroke', r.fit ? 1 : 0], r.pull ? ['Minimum force on a roller, one frame', f3(r.pull.y / fr), 'At least 0' + NB + C.unit('kn') + ' for a plain track', r.held ? 1 : 0] : ['Minimum force on a roller, one frame', '–', 'No balance at a singularity', null], ['Load between the pins and the rollers', show('len', S.xw, 4), '0 to ' + show('len', S.L * Math.cos(r.t1), 4), r.xin ? 1 : 0]]);
+            var a = M.actuator(r.o, o.th), pn = M.pins(r.o, o.th);
+            H.table([['Actuator length', show('len', o.l, 5), 'At ' + sig(r.ts * DEG, 4) + '°'], ['Lower end of the actuator', xy(a.p), 'From the fixed lower pin and the floor'], ['Upper end of the actuator', xy(a.q), ''], ['Angle of the actuator', sig(Math.atan2(a.q[1] - a.p[1], a.q[0] - a.p[0]) * DEG, 4) + '°', 'From the horizontal'], ['Rise of the platform for each ' + show('len', C.units === 'imp' ? 25.4 : 1, 3) + ' of stroke', r.sing && !a.k ? '–' : show('len', Math.abs(S.n * S.L * Math.cos(o.th) / a.k) * (C.units === 'imp' ? 25.4 : 1), 4), 'At this position'], ['Force at the bottom', r.lo.no ? 'Infinite' : f3(Math.abs(r.lo.F)), 'Each actuator, at ' + show('len', r.lo.H, 4)], ['Force at the top', r.hi.no ? 'Infinite' : f3(Math.abs(r.hi.F)), 'Each actuator, at ' + show('len', r.hi.H, 4)], ['Travel of the rollers', show('len', S.L * (Math.cos(r.t0) - Math.cos(r.t1)), 4), 'Along the base and the platform'], ['Base length at the bottom', show('len', S.L * Math.cos(r.t0), 4), 'Between the pins'], ['Crossing pins', pn.mid.map(xy).join(' · '), 'x and y at this position'], ['Pins on the roller side', pn.right.map(xy).join(' · '), 'x and y at this position']]);
+            if (r.st) { H.grid(['Pin, for one frame', 'Horizontal (' + C.unit('kn') + ')', 'Vertical (' + C.unit('kn') + ')', 'Force (' + C.unit('kn') + ')', 'Maximum in the travel (' + C.unit('kn') + ')', 'At'], r.st.j.map(function (p, k) { var m = tr.j ? tr.j[k] : null; return [p.name, kn(p.x / fr), kn(p.y / fr), kn(p.R / fr), m ? kn(m.R / fr) : 'Infinite', m ? sig(m.th * DEG, 3) + '°' : 'Singularity']; }), -1, 'clsTable'); } else { $('clsTable').innerHTML = '<tbody><tr><td>No pin forces at this angle, because it is a singularity. Choose another angle to show.</td></tr></tbody>'; }
+            for (i = 0; i <= 12; i++) { var q = r.at(r.t0 + (r.t1 - r.t0) * i / 12), big = q.no; rows.push([sig(q.th * DEG, 4) + '°', sig(C.fromSI('len', q.H), 5), sig(C.fromSI('len', q.l), 5), big ? 'Infinite' : kn(q.F), big ? '0' : sig(Math.abs(q.ma), 3)]); }
+            H.grid(['Arms', 'Height (' + C.unit('len') + ')', 'Actuator length (' + C.unit('len') + ')', 'Force of each actuator (' + C.unit('kn') + ')', 'Mechanical advantage'], rows, -1, 'fitTable');
+            H.bar('Scissor lift', r.sing ? 'Singularity in the travel' : f3(Math.abs(r.top.F)) + ' maximum · stroke ' + show('len', r.s, 4));
+        },
+        figs: function (S, r, H, w) { last = [S, r, H, w]; if (!play || !play.on()) { draw(S, r, H, w, r.ts); } }
+    });
+    function maxPin(a) { return a.reduce(function (p, q) { return q.R > p.R ? q : p; }); }
+    function xy(p) { return sig(C.fromSI('len', p[0]), 4) + ', ' + show('len', p[1], 4); }
+    function kn(x) { return sig(Math.abs(C.fromSI('kn', x)) < 5e-5 ? 0 : C.fromSI('kn', x), 4); }
+    function draw(S, r, H, w, th) {
+        var full = H.two() ? 2 * w + 24 : w, W2 = Math.min(w, 520), o = r.at(th), cap = r.sing ? 6 * Math.abs(r.at(r.t1).F || r.lo.F) + 6 * Math.abs(r.lo.F) : Infinity, x0 = C.fromSI('len', r.lo.H), x1 = C.fromSI('len', r.hi.H);
+        $('figA').innerHTML = D.lift({ W: Math.min(full, 700), s: r.o, th: th, t0: r.t0, t1: r.t1, lmin: r.tr.l[0], t: { H: 'H ' + show('len', o.H, 4), W: 'Load ' + show('mass', S.W, 4) } }) + U.legend([['ax-driven', 'Actuator', 1], ['ax-part', 'Arms and platform', 1], ['mk-lway', 'Platform at the bottom and at the top']]);
+        function ch(id, nm, un, f) { $(id).innerHTML = U.chart({ W: W2, H: 220, series: [{ pts: r.tr.pts.map(function (p) { var q = r.at(p.th); return [C.fromSI('len', q.H), Math.abs(q.F) > cap ? NaN : f(q)]; }), cls: 'tp-s1' }], name: nm, unit: un, xName: 'Platform height (' + C.unit('len') + ')', xmin: x0, xmax: x1, dots: Math.abs(o.F) > cap ? [] : [[C.fromSI('len', o.H), f(o), nm + ' ' + sig(f(o), 4) + ' ' + un, 'pl-dot']] }); }
+        ch('figB', 'Force of each actuator, push positive', C.unit('kn'), function (q) { return C.fromSI('kn', q.F); });
+        ch('figC', 'Actuator length', C.unit('len'), function (q) { return C.fromSI('len', q.l); });
+        ch('figD', 'Mechanical advantage', '', function (q) { return Math.abs(q.ma); });
+        ch('figE', 'Rise of the platform per unit of stroke', '', function (q) { return Math.abs(S.n * S.L * Math.cos(q.th) / q.k); });
+    }
+    /* a click on a chart takes the platform height there and sets the angle of the arms that gives it */
+    D.pick(['figB', 'figC', 'figD', 'figE'], function (x) {
+        if (!last) { return; } play.stop(true); var r = last[1], a = r.t0, b = r.t1, i, m; for (i = 0; i < 50; i++) { m = (a + b) / 2; if (C.fromSI('len', r.at(m).H) < x) { a = m; } else { b = m; } }
+        D.move('in_t', a * DEG, last[0].t0, last[0].t1);
+    });
+    if ($('btnPlay')) { play = D.player($('btnPlay'), 7, function (p) { if (last) { var r = last[1]; draw(last[0], r, last[2], last[3], r.t0 + (r.t1 - r.t0) * (1 - Math.cos(2 * Math.PI * p)) / 2); } }, function () { if (last) { draw(last[0], last[1], last[2], last[3], last[1].ts); } }); }
+})();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bend Allowance Calculator: K Factor and Flat Length</title>
+    <meta name="description" content="Calculate bend allowance, bend deduction and flat pattern length of sheet metal parts with up to eight bends, by K factor or DIN 6935.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/sheet-metal-bend-allowance.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Bend Allowance Calculator: K Factor and Flat Length">
+    <meta property="og:description" content="Calculate bend allowance, bend deduction and flat pattern length of sheet metal parts with up to eight bends, by K factor or DIN 6935.">
+    <meta property="og:url" content="https://www.calculatetwice.com/sheet-metal-bend-allowance.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bend Allowance Calculator: K Factor and Flat Length">
+    <meta name="twitter:description" content="Calculate bend allowance, bend deduction and flat pattern length of sheet metal parts with up to eight bends, by K factor or DIN 6935.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html#app", "name": "Bend Allowance Calculator", "alternateName": "Sheet Metal Bend Allowance", "url": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html", "description": "Calculate bend allowance, bend deduction and flat pattern length of sheet metal parts with up to eight bends, by K factor or DIN 6935.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Sheet Metal", "keywords": ["sheet metal bend allowance", "bend deduction calculator", "K factor", "flat pattern length", "outside setback", "unfolded length", "DIN 6935"], "about": [{"@type": "Thing", "name": "Sheet Metal Bend Allowance"}, {"@type": "Thing", "name": "Sheet Metal"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Developed length and correction factor for the neutral axis: DIN 6935."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html#webpage", "url": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html", "name": "Bend Allowance Calculator: K Factor and Flat Length", "description": "Calculate bend allowance, bend deduction and flat pattern length of sheet metal parts with up to eight bends, by K factor or DIN 6935.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://www.calculatetwice.com/#sec-manufacturing"}, {"@type": "ListItem", "position": 3, "name": "Sheet Metal", "item": "https://www.calculatetwice.com/#grp-sheet-metal"}, {"@type": "ListItem", "position": 4, "name": "Sheet Metal Bend Allowance", "item": "https://www.calculatetwice.com/sheet-metal-bend-allowance.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#sheet-metal-bend-allowance">Sheet Metal Bend Allowance</a>
+        <a href="#sheet">Sheet</a>
+        <a href="#profile">Profile</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#bends">Bends</a>
+        <a href="#lines">Bend Lines</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="sheet-metal-bend-allowance">
+        <h1 class="mb-3">Sheet Metal Bend Allowance</h1>
+        <p>Calculate the flat length of a bent sheet metal part with one to eight bends. Get the bend allowance, bend deduction, setbacks and neutral axis of each bend, and the position of every bend line on the flat pattern.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Sheet Metal Bend Allowance</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#sheet" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <figure class="mb-0 bm-span" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+                <figure class="mb-0" id="figD"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="sheet">
+        <h2 class="border-top pt-4 mt-5">Sheet</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Thickness, t</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-kind="len" data-min="0.05" data-max="100" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_b">
+            <label for="in_b">Width of the part<span class="calc-hint">Length of the bend lines</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_b" data-k="b" data-kind="len" data-min="1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_ks">
+            <label for="in_ks">K factor from<span class="calc-hint">Position of the neutral axis from the inside face, as a share of the thickness</span></label>
+            <select class="form-select" id="in_ks" data-k="ks"><option value="din">DIN 6935, from r ÷ t</option><option value="own">Entered value</option></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_K">
+            <label for="in_K">K factor, K<span class="calc-hint">0.33 to 0.45 is typical. Take it from a test bend in the same sheet and tooling</span></label>
+            <input type="number" class="form-control" id="in_K" data-k="K" data-min="0.05" data-max="0.5" data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="profile">
+        <h2 class="border-top pt-4 mt-5">Profile</h2>
+        <div class="calc-row" id="r_am">
+            <label for="in_am">Angles entered as</label>
+            <select class="form-select" id="in_am" data-k="am"><option value="b">Bend angle, 0° for flat sheet</option><option value="i">Included angle, 180° for flat sheet</option></select>
+        </div>
+        <div class="calc-row" id="r_mode">
+            <label for="in_mode">Leg lengths measured<span class="calc-hint">The outside apex is the point where the outside faces of two legs cross</span></label>
+            <select class="form-select" id="in_mode" data-k="mode"><option value="apex">To the outside apex of the bend</option><option value="din">To the apex up to 90°, to the tangent above 90°</option><option value="tan">Between the bends, straight part only</option></select>
+        </div>
+        <div class="calc-row">
+            <label for="nB">Number of bends</label>
+            <select class="form-select" id="nB"></select>
+        </div>
+        <div id="bRows" class="hy-list"></div>
+        <div class="calc-row" id="r_Ln">
+            <label for="in_Ln">Leg after the last bend</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Ln" data-k="Ln" data-kind="len" data-min="0.1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="bends">
+        <h2 class="border-top pt-4 mt-5">Bends</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <section id="lines">
+        <h2 class="border-top pt-4 mt-5">Bend Lines</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="fitTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>When sheet is bent, the outside face stretches and the inside face shortens. The neutral axis keeps its length. It lies nearer to the inside face than the middle of the sheet, at the K factor times the thickness.</li>
+            <li>The bend allowance is the length of the neutral axis in the bend. The flat length is the sum of the straight parts and the bend allowances.</li>
+            <li>The bend deduction is the amount by which the sum of the outside leg lengths exceeds the flat length. It is used when the legs are dimensioned to the outside apex.</li>
+            <li>The setbacks run from the start of the bend to the apex: the outside setback to the crossing of the outside faces, the inside setback to the crossing of the inside faces.</li>
+            <li>For a bend of more than 90° the outside apex lies far from the part, so drawings often dimension the leg to the tangent of the bend instead. DIN 6935 does this for an included angle below 90°.</li>
+            <li>DIN 6935 gives the K factor for cold bending of steel from the ratio of inside radius to thickness. At a ratio of 5 or more the neutral axis lies in the middle of the sheet.</li>
+            <li>The K factor of an actual bend also depends on the material, the tooling and the bending method. For close tolerances, bend a test strip and enter the value it gives.</li>
+            <li>The bend line on the flat pattern is the middle of the bend zone, where the tip of the punch meets the sheet.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Developed length and correction factor for the neutral axis: DIN 6935.</li>
+            <li>Bend allowance, bend deduction and setbacks: geometry of the bend.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">One Bend</h3>
+<dl class="eq-list">
+<dt>K factor by DIN 6935</dt><dd><span class="eq"><var>K</var> = <span class="eq-fr"><span>0.65 + 0.5 log<sub>10</sub>(<var>r</var> ÷ <var>t</var>)</span><span>2</span></span>, at most 0.5</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Distance of the neutral axis from the inside face ÷ thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Inside radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bend allowance</dt><dd><span class="eq"><var>BA</var> = <var>θ</var> (<var>r</var> + <var>K</var> <var>t</var>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>BA</var></span></th><td>Length of the neutral axis in the bend</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Bend angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Inside radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>K factor</td><td>–</td></tr></tbody></table></dd>
+<dt>Outside setback</dt><dd><span class="eq"><var>OSSB</var> = (<var>r</var> + <var>t</var>) tan<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>θ</var></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>OSSB</var></span></th><td>Start of the bend to the outside apex</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Bend angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Inside radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr></tbody></table></dd>
+<dt>Inside setback</dt><dd><span class="eq"><var>ISSB</var> = <var>r</var> tan<span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>θ</var></span><span>2</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ISSB</var></span></th><td>Start of the bend to the inside apex</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Bend angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Inside radius</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bend deduction</dt><dd><span class="eq"><var>BD</var> = 2 <var>OSSB</var> − <var>BA</var></span><span class="eq-note">For a leg dimensioned to the tangent of a bend above 90° the setback is r + t</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>BD</var></span></th><td>Outside leg lengths less the flat length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>OSSB</var></span></th><td>Outside setback</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>BA</var></span></th><td>Bend allowance</td><td>mm</td></tr></tbody></table></dd>
+<dt>Radius of the neutral axis</dt><dd><span class="eq"><var>r</var><sub>n</sub> = <var>r</var> + <var>K</var> <var>t</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>r</var><sub>n</sub></span></th><td>Radius of the neutral axis</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Inside radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>K factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Sheet thickness</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Flat Pattern</h3>
+<dl class="eq-list">
+<dt>Straight part of a leg</dt><dd><span class="eq"><var>s</var> = <var>L</var> − <var>SB</var><sub>1</sub> − <var>SB</var><sub>2</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Straight part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Entered leg length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>SB</var><sub>1</sub>, <var>SB</var><sub>2</sub></span></th><td>Setbacks of the bends at its ends, zero at a free edge</td><td>mm</td></tr></tbody></table></dd>
+<dt>Flat length</dt><dd><span class="eq"><var>L</var><sub>f</sub> = Σ <var>s</var> + Σ <var>BA</var> = Σ <var>L</var> − Σ <var>BD</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>L</var><sub>f</sub></span></th><td>Flat length</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Straight part of each leg</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>BA</var></span></th><td>Bend allowance of each bend</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Leg lengths</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>BD</var></span></th><td>Bend deduction of each bend</td><td>mm</td></tr></tbody></table></dd>
+<dt>Position of a bend line</dt><dd><span class="eq"><var>x</var><sub>i</sub> = Σ <var>s</var> + Σ <var>BA</var> + <span class="eq-fr"><span><var>BA</var><sub>i</sub></span><span>2</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var><sub>i</sub></span></th><td>From the edge of the first leg to the middle of bend i</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var>, <var>BA</var></span></th><td>Straight parts and bend allowances before the bend</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>BA</var><sub>i</sub></span></th><td>Bend allowance of bend i</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="press-brake-tonnage.html">Press Brake Tonnage</a><span class="text-body-secondary">Force of a bend against the capacity of the machine.</span></li>
+            <li><a href="press-brake-tooling-selection.html">Press Brake Tooling Selection</a><span class="text-body-secondary">Die opening, inside radius, flange length and punch.</span></li>
+            <li><a href="density-and-thermal-expansion.html">Material Density and Expansion</a><span class="text-body-secondary">Mass and growth of a part from its material.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#sheet-metal-bend-allowance" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="sheet-metal.js?v=323e5bc8a6"></script>
+<script src="fab-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Sheet Metal Bend Allowance. The bends, the flat pattern and the shape are in sheet-metal.js, the drawings in fab-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.FABDRAW, M = window.SHEET, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    var DEF = [[40, 90, 3, 'u'], [80, 90, 3, 'u'], [40, 90, 3, 'd']];
+    function len(v) { return show('len', v, C.units === 'imp' ? 4 : 4); }
+    /* a length on a drawing: two decimals in mm, three in inches */
+    function dl(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 3 : 2) + NB + C.unit('len'); }
+    U.page({
+        key: 'ct.bendallow.v1', anchor: 'sheet-metal-bend-allowance', name: 'Profile',
+        def: { u: 'si', t: 2, b: 100, ks: 'din', K: 0.4, am: 'b', mode: 'apex', B: DEF.slice(0, 2), Ln: 40 },
+        lists: [{ key: 'B', box: 'bRows', count: 'nB', max: 8, cls: 'hy-4', label: function (i) { return 'Bend ' + (i + 1); }, cols: [{ name: 'Leg before', kind: 'len', min: 0.1, max: 1e5 }, { name: 'Angle', unit: '°', min: 1, max: 179, d: 2 }, { name: 'Inside radius', kind: 'len', min: 0.01, max: 1e4 }, { name: 'Direction', opts: [['u', 'Up'], ['d', 'Down']] }] }],
+        rows: function (S) { $('r_K').hidden = S.ks !== 'own'; },
+        after: function (S, k) { if (k === 'am') { S.B.forEach(function (q) { q[1] = +(180 - q[1]).toFixed(4); }); return true; } },
+        calc: function (S) {
+            var o = { t: S.t, K: S.ks === 'din' ? 'din' : S.K, mode: S.mode, legs: S.B.map(function (q) { return q[0]; }).concat([S.Ln]), bends: S.B.map(function (q) { return { th: (S.am === 'i' ? 180 - q[1] : q[1]) / DEG, r: q[2], dir: q[3] === 'u' ? 1 : -1 }; }) }, r, i, P;
+            for (i = 0; i < o.bends.length; i++) {
+                if (S.mode === 'apex' && o.bends[i].th * DEG > 170.001) { return { err: 'The outside apex of bend ' + (i + 1) + ' lies too far from the part. Measure the legs to the tangent or the straight parts.', badge: 'Check the leg lengths' }; }
+                if (S.ks === 'din' && M.kDin(o.bends[i].r / S.t) < 0.05) { return { err: 'The inside radius of bend ' + (i + 1) + ' is too small for the K factor of DIN 6935. Enter a K factor from a test bend.', badge: 'Check the radius' }; }
+            }
+            P = M.profile(o);
+            for (i = 0; i < P.S.length; i++) { if (P.S[i] < -1e-9) { return { err: 'Leg ' + (i + 1) + ' is shorter than the setbacks of its bends, which need ' + dl(o.legs[i] - P.S[i]) + '. Enter a longer leg or a smaller radius.', badge: 'Leg too short' }; } }
+            r = { o: o, P: P, F: M.form(P) }; r.cross = M.crosses(r.F, S.t); r.sharp = S.ks === 'din' && o.bends.some(function (q) { return q.r / S.t < 0.65; }); r.bd = P.B.reduce(function (a, q) { return a + q.cut; }, 0); r.ba = P.B.reduce(function (a, q) { return a + q.ba; }, 0);
+            return r;
+        },
+        out: function (S, r, H) {
+            var P = r.P, n = P.B.length, b = P.B[0], same = P.B.every(function (q) { return Math.abs(q.th - b.th) + Math.abs(q.r - b.r) < 1e-9; }), d = function (th) { return sig(th * DEG, 4) + '°'; };
+            H.place('Flat length ' + dl(P.flat), n + (n > 1 ? ' bends' : ' bend') + ', thickness ' + len(S.t));
+            H.status(r.cross ? 'Legs overlap' : 'Flat pattern', r.cross ? 'danger' : 'primary');
+            H.facts([['Flat length', dl(P.flat), n > 1 ? 'With ' + n + ' bends' : 'With one bend', r.cross ? false : undefined], ['Bend allowance', dl(b.ba), same && n > 1 ? 'Each bend' : 'Bend 1'], ['Bend deduction', dl(b.bd), same && n > 1 ? 'Each bend' : 'Bend 1'], ['Outside setback', dl(b.os), 'Inside setback ' + dl(b.is)], ['K factor', sig(b.K, 3), S.ks === 'din' ? 'DIN 6935, r ÷ t ' + sig(b.r / S.t, 3) : 'Entered'], ['Neutral axis', dl(b.K * S.t), 'From the inside face']]);
+            H.note((r.cross ? 'Two parts of the profile overlap. Check the angles, directions and lengths. ' : '') + (r.sharp ? 'DIN 6935 applies from r ÷ t of about 0.65. Below that, take the K factor from a test bend. ' : ''));
+            H.checks([['Straight part of each leg', 'Minimum ' + dl(Math.min.apply(null, P.S)), 'At least zero', 1], ['Parts of the profile clear of each other', r.cross ? 'Overlap' : 'Clear', 'No overlap', r.cross ? -1 : 1]].concat(S.ks === 'din' ? [['Inside radius ÷ thickness', 'Minimum ' + sig(Math.min.apply(null, P.B.map(function (q) { return q.r / S.t; })), 3), 'At least 0.65 for DIN 6935', r.sharp ? 0 : 1]] : []));
+            H.table([['Flat length', dl(P.flat), 'Edge to edge'], ['Sum of the leg lengths', dl(P.sum), S.mode === 'tan' ? 'Straight parts' : 'As entered'], ['Sum of the bend allowances', dl(r.ba), ''], [r.bd < 0 ? 'Added for the bends' : 'Deducted for the bends', dl(Math.abs(r.bd)), S.mode === 'tan' ? 'The bend allowances' : 'Sum of the leg lengths less the flat length'], ['Area of the flat pattern', show('area', P.flat * S.b, 5), dl(P.flat) + ' × ' + dl(S.b)]]);
+            H.grid(['Bend', 'Angle', 'Radius', 'K factor', 'Bend allowance', 'Bend deduction', 'Inside setback', 'Outside setback', 'Neutral axis from the inside'].map(function (h, i) { return i < 2 || i === 3 ? h : h + ' (' + C.unit('len') + ')'; }), P.B.map(function (q, i) { return [(i + 1) + (q.dir > 0 ? ', up' : ', down'), d(q.th), num(q.r), sig(q.K, 3), num(q.ba), num(q.bd), num(q.is), num(q.os), num(q.K * S.t)]; }), -1, 'clsTable');
+            H.grid(['Bend line', 'Position from the first edge', 'From the last bend line', 'Start of the bend', 'End of the bend'].map(function (h, i) { return i ? h + ' (' + C.unit('len') + ')' : h; }), P.B.map(function (q, i) { return [i + 1 + (q.dir > 0 ? ', up ' : ', down ') + d(q.th), num(q.x), num(q.x - (i ? P.B[i - 1].x : 0)), num(q.x0), num(q.x1)]; }).concat([['Far edge', num(P.flat), num(P.flat - P.B[n - 1].x), '–', '–']]), -1, 'fitTable');
+            H.bar('Flat length', dl(P.flat) + ' · ' + n + (n > 1 ? ' bends' : ' bend'));
+        },
+        figs: function (S, r, H, w) {
+            var full = H.two() ? 2 * w + 24 : w, W2 = Math.min(w, 520), P = r.P, b = P.B[0], pts = [], i, ang = function (q) { return sig((S.am === 'i' ? Math.PI - q.th : q.th) * DEG, 4) + '°'; }, k0 = S.ks === 'own' ? S.K : b.K;
+            $('figA').innerHTML = D.profile({ W: Math.min(full, 700), F: r.F, P: P, t: dl, names: P.B.map(function (q, i) { return (i + 1) + ': ' + ang(q); }) }) + U.legend([['ax-driven', 'Bend', 1], ['wd-sw-part', 'Straight part', 1]]);
+            $('figB').innerHTML = D.flat({ W: Math.min(full, 700), P: P, b: S.b, t: dl, names: P.B.map(function (q, i) { return (i + 1) + (q.dir > 0 ? ' up ' : ' down ') + ang(q); }) }) + U.legend([['ax-driven', 'Bend zone', 1], ['fb-lneutral', 'Bend line']]);
+            $('figC').innerHTML = D.detail({ W: W2, th: b.th, r: b.r, t: S.t, K: b.K, t2: { r: C.mm('r ' + num(b.r)), t: C.mm('t ' + num(S.t)), is: 'Inside setback ' + dl(b.is), os: 'Outside setback ' + dl(b.os), a: sig(b.th * DEG, 4) + '°' } }) + U.legend([['ax-driven', 'Bend 1', 1], ['fb-lneutral', 'Neutral axis']]);
+            for (i = 0; i <= 40; i++) { var K = 0.25 + 0.25 * i / 40; pts.push([K, C.fromSI('len', M.profile(Object.assign({}, r.o, { K: K })).flat)]); }
+            $('figD').innerHTML = U.chart({ W: W2, H: 240, series: [{ pts: pts, cls: 'tp-s1' }], name: 'Flat length', unit: C.unit('len'), xName: 'K factor, the same for all bends', xmin: 0.25, xmax: 0.5, vmin0: false, dots: k0 >= 0.25 && k0 <= 0.5 && P.B.every(function (q) { return Math.abs(q.K - k0) < 1e-9; }) ? [[k0, C.fromSI('len', P.flat), dl(P.flat), 'pl-dot']] : [] });
+        }
+    });
+    function num(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 4 : 3); }
+})();
+});
+</script>
+</body>
+</html>

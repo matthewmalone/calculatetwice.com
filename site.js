@@ -536,6 +536,9 @@
         { sw: 'ax-liquid', t: 'Liquid', c: ['fl-water', 'fl-pipewater', 'fl-jet'] },
         { sw: 'ax-oil', t: 'Oil film', c: ['pb-oil'] },
         { sw: 'ax-press', t: 'Pressure', c: ['pb-press', 'fl-press'] },
+        { sw: 'ax-pump', t: 'Pump', c: ['pu-on'] },
+        { ln: 'ax-load', t: 'Flow', c: ['pu-flow'] },
+        { ln: 'ax-min', t: 'Minimum level', c: ['pu-min'] },
         { ln: 'ax-load', t: 'Loads', c: ['wd-load', 'wd-loadhead', 'wd-loadarc', 'sh-ringload', 'fl-force'] },
         { ln: 'ax-defl', t: 'Deflected shape', c: ['pl-defl', 'bk-mode'] },
         { ln: 'ax-hidden', t: 'Hidden edges', c: ['wd-hidden', 'cd-hidden'] }

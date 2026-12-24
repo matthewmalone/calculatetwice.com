@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tapping Feed Rate Calculator: Rigid Tapping rpm</title>
+    <meta name="description" content="Calculate spindle speed (rpm), synchronised feed rate, reversal time and cycle time for rigid tapping of metric and inch threads on CNC machines.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/tapping-feed-rate.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Tapping Feed Rate Calculator: Rigid Tapping rpm">
+    <meta property="og:description" content="Calculate spindle speed (rpm), synchronised feed rate, reversal time and cycle time for rigid tapping of metric and inch threads on CNC machines.">
+    <meta property="og:url" content="https://www.calculatetwice.com/tapping-feed-rate.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tapping Feed Rate Calculator: Rigid Tapping rpm">
+    <meta name="twitter:description" content="Calculate spindle speed (rpm), synchronised feed rate, reversal time and cycle time for rigid tapping of metric and inch threads on CNC machines.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/tapping-feed-rate.html#app", "name": "Tapping Feed Rate Calculator", "alternateName": "Tapping Feed Rate", "url": "https://www.calculatetwice.com/tapping-feed-rate.html", "description": "Calculate spindle speed (rpm), synchronised feed rate, reversal time and cycle time for rigid tapping of metric and inch threads on CNC machines.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Machining", "keywords": ["tapping speed and feed", "rigid tapping", "tap rpm calculator", "feed = pitch x rpm", "G84", "tapping cycle time", "threads per inch feed"], "about": [{"@type": "Thing", "name": "Tapping Feed Rate"}, {"@type": "Thing", "name": "Machining"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Feed of synchronised tapping: definition of the lead in ISO 5408. Threads: ISO 261 and ASME B1.1."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/tapping-feed-rate.html#webpage", "url": "https://www.calculatetwice.com/tapping-feed-rate.html", "name": "Tapping Feed Rate Calculator: Rigid Tapping rpm", "description": "Calculate spindle speed (rpm), synchronised feed rate, reversal time and cycle time for rigid tapping of metric and inch threads on CNC machines.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/tapping-feed-rate.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/tapping-feed-rate.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/tapping-feed-rate.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Manufacturing", "item": "https://www.calculatetwice.com/#sec-manufacturing"}, {"@type": "ListItem", "position": 3, "name": "Machining", "item": "https://www.calculatetwice.com/#grp-machining"}, {"@type": "ListItem", "position": 4, "name": "Tapping Feed Rate", "item": "https://www.calculatetwice.com/tapping-feed-rate.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#tapping-feed-rate">Tapping Feed Rate</a>
+        <a href="#thread">Thread</a>
+        <a href="#hole">Hole</a>
+        <a href="#cycle">Cycle</a>
+        <a href="#checks">Checks</a>
+        <a href="#results">Results</a>
+        <a href="#speeds">Speeds Compared</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="tapping-feed-rate">
+        <h1 class="mb-3">Tapping Feed Rate</h1>
+        <p>Calculate the spindle speed and the exact feed rate for synchronised tapping of metric and inch threads. The page gives the travel of the tap, the time lost by the reversals and the tapping cycle, with multi start threads and any number of holes.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Tapping Feed Rate</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#thread" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="thread">
+        <h2 class="border-top pt-4 mt-5">Thread</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_sys">
+            <label for="in_sys">Thread</label>
+            <select class="form-select" id="in_sys" data-k="sys"><option value="iso">ISO metric</option><option value="UNC">UNC, unified coarse</option><option value="UNF">UNF, unified fine</option><option value="own">Entered thread</option></select>
+        </div>
+        <div class="calc-row" id="r_dn">
+            <label for="in_dn">Size</label>
+            <select class="form-select" id="in_dn" data-k="dn"></select>
+        </div>
+        <div class="calc-row" id="r_pn">
+            <label for="in_pn">Pitch</label>
+            <select class="form-select" id="in_pn" data-k="pn"></select>
+        </div>
+        <div class="calc-row wd-sub" id="r_d">
+            <label for="in_d">Nominal diameter, d</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="len" data-min="0.5" data-max="500" data-d="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_P">
+            <label for="in_P">Pitch, P<span class="calc-hint">25.4 ÷ threads per inch</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_P" data-k="P" data-kind="len" data-min="0.05" data-max="50" data-d="5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_st">
+            <label for="in_st">Number of starts<span class="calc-hint">One for almost all taps</span></label>
+            <input type="number" class="form-control" id="in_st" data-k="st" data-min="1" data-max="12" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Work material<span class="calc-hint">Sets the typical cutting speed</span></label>
+            <select class="form-select" id="in_mat" data-k="mat"></select>
+        </div>
+        <div class="calc-row" id="r_vc">
+            <label for="in_vc">Cutting speed, v<sub>c</sub><span class="calc-hint"><span id="vcHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_vc" data-k="vc" data-kind="vc" data-min="0.1" data-max="300" step="any" inputmode="decimal"><span class="input-group-text" data-unit="vc"></span></div>
+        </div>
+        <div class="calc-row wd-sub" id="r_vt0">
+            <label for="in_vt0">Cutting speed of the tool data, minimum and maximum<span class="calc-hint">The list has no value for this tool and material</span></label>
+            <div class="cm-grid"><div class="input-group"><input type="number" class="form-control" id="in_vt0" data-k="vt0" data-null placeholder="Minimum" data-kind="vc" data-min="0.1" data-max="10000" step="any" inputmode="decimal" aria-label="Minimum cutting speed of the tool data"><span class="input-group-text" data-unit="vc"></span></div><div class="input-group"><input type="number" class="form-control" id="in_vt1" data-k="vt1" data-null placeholder="Maximum" data-kind="vc" data-min="0.1" data-max="10000" step="any" inputmode="decimal" aria-label="Maximum cutting speed of the tool data"><span class="input-group-text" data-unit="vc"></span></div></div>
+        </div>
+        <div class="calc-row" id="r_nx">
+            <label for="in_nx">Maximum spindle speed for tapping</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_nx" data-k="nx" data-kind="rpm" data-min="5" data-max="30000" data-d="0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="rpm"></span></div>
+        </div>
+    </section>
+
+    <section id="hole">
+        <h2 class="border-top pt-4 mt-5">Hole</h2>
+        <div class="calc-row" id="r_kind">
+            <label for="in_kind">Hole</label>
+            <select class="form-select" id="in_kind" data-k="kind"><option value="blind">Blind hole</option><option value="thru">Through hole</option></select>
+        </div>
+        <div class="calc-row" id="r_Hd">
+            <label for="in_Hd">Depth of the full thread, H<span class="calc-hint"><span id="HHint"></span></span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Hd" data-k="Hd" data-kind="len" data-min="0.05" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_ch">
+            <label for="in_ch">Chamfer of the tap<span class="calc-hint">Threads: 1.5 to 2 bottoming, 2 to 3 semi bottoming, 4 to 5 plug, 6 to 8 taper</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ch" data-k="ch" data-min="0.5" data-max="12" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">P</span></div>
+        </div>
+        <div class="calc-row" id="r_near">
+            <label for="in_near">Approach distance<span class="calc-hint">From the start of the feed to the surface. 3 to 5 pitches let the spindle reach its speed</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_near" data-k="near" data-kind="len" data-min="0" data-max="500" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_N">
+            <label for="in_N">Number of holes</label>
+            <input type="number" class="form-control" id="in_N" data-k="N" data-min="1" data-max="100000" data-d="0" data-int step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="cycle">
+        <h2 class="border-top pt-4 mt-5">Cycle</h2>
+        <div class="calc-row" id="r_rf">
+            <label for="in_rf">Withdrawal speed<span class="calc-hint">Of the tapping speed. 100 % is typical, and some controls allow more</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_rf" data-k="rf" data-min="10" data-max="500" data-d="0" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+        <div class="calc-row" id="r_ta">
+            <label for="in_ta">Time for the spindle to reach its maximum speed<span class="calc-hint">From rest to the maximum spindle speed for tapping. The machine data or a test gives it</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ta" data-k="ta" data-kind="time" data-min="0" data-max="30" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="time"></span></div>
+        </div>
+        <div class="calc-row" id="r_dw">
+            <label for="in_dw">Dwell before the reversal</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_dw" data-k="dw" data-kind="time" data-min="0" data-max="60" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="time"></span></div>
+        </div>
+        <div class="calc-row" id="r_pos">
+            <label for="in_pos">Rapid moves and positioning for each hole</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_pos" data-k="pos" data-kind="time" data-min="0" data-max="10000" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="time"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Checks</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table></div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="speeds">
+        <h2 class="border-top pt-4 mt-5">Speeds Compared</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>In synchronised tapping, also called rigid tapping, the control couples the feed to the turning of the spindle. The tap advances by one lead for each revolution. The feed rate must therefore be exactly the spindle speed times the lead.</li>
+            <li>The lead is the pitch times the number of starts. Almost every tap has one start, so its lead is the pitch.</li>
+            <li>The tap must travel past the full thread by the length of its chamfer, because the chamfer cuts an incomplete thread. In a blind hole, drill deeper by this length and a clearance for chips.</li>
+            <li>The spindle must stop at the bottom, reverse and stop again at the top. It speeds up and slows down at a steady rate, taken from the time to its maximum speed. In a short hole the spindle may never reach the programmed speed, and a higher cutting speed then saves no time. With a long approach it can reach the speed above the part and slow down again before the tap enters. The page gives the maximum speed inside the hole, and the speed that the withdrawal really reaches.</li>
+            <li>The feed of a floating tap holder is often set to 95 % to 98 % of this value. For rigid tapping use 100 %.</li>
+            <li>The typical cutting speeds are starting values for taps of high speed steel with cutting oil. Coated and carbide taps run faster. The data of the tool manufacturer take precedence.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Feed of synchronised tapping: definition of the lead in ISO 5408. Threads: ISO 261 and ASME B1.1.</li>
+            <li>Cutting speeds: common workshop tables for taps of high speed steel.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Speed and Feed</h3>
+<dl class="eq-list">
+<dt>Spindle speed</dt><dd><span class="eq"><var>n</var> = <span class="eq-fr"><span>1000 <var>v</var><sub>c</sub></span><span>π <var>d</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>c</sub></span></th><td>Cutting speed</td><td>m/min</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Nominal diameter of the thread</td><td>mm</td></tr></tbody></table></dd>
+<dt>Lead</dt><dd><span class="eq"><var>P</var><sub>h</sub> = <var>i</var> <var>P</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>i</var></span></th><td>Number of starts</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Pitch</td><td>mm</td></tr></tbody></table></dd>
+<dt>Feed rate</dt><dd><span class="eq"><var>v</var><sub>f</sub> = <var>n</var> <var>P</var><sub>h</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>f</sub></span></th><td>Feed rate of the tap</td><td>mm/min</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Spindle speed</td><td>rpm</td></tr><tr><th scope="row"><span class="eq"><var>P</var><sub>h</sub></span></th><td>Lead</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Travel and Time</h3>
+<dl class="eq-list">
+<dt>Travel of the tap</dt><dd><span class="eq"><var>s</var> = <var>a</var> + <var>H</var> + <var>c</var> <var>P</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Travel in one direction</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Approach distance</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Depth of the full thread</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Length of the chamfer in threads</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>P</var></span></th><td>Pitch</td><td>mm</td></tr></tbody></table></dd>
+<dt>Time to reach the tapping speed</dt><dd><span class="eq"><var>t</var><sub>a</sub> = <var>t</var><sub>max</sub> <span class="eq-fr"><span><var>n</var></span><span><var>n</var><sub>max</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>a</sub></span></th><td>Time to reach the tapping speed, and to stop</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>max</sub></span></th><td>Time to reach the maximum speed</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>n</var>, <var>n</var><sub>max</sub></span></th><td>Tapping speed and maximum speed</td><td>rpm</td></tr></tbody></table></dd>
+<dt>Time of one stroke</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span>60 <var>s</var></span><span><var>v</var><sub>f</sub></span></span> + <var>t</var><sub>a</sub></span><span class="eq-note">When the travel is shorter than v<sub>f</sub> t<sub>a</sub> ÷ 60, the spindle does not reach its speed and t = 2 √(60 s t<sub>a</sub> ÷ v<sub>f</sub>)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time in or out, from rest to rest</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Travel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>f</sub></span></th><td>Feed rate</td><td>mm/min</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>a</sub></span></th><td>Time to reach the speed</td><td>s</td></tr></tbody></table></dd>
+<dt>Speed at a depth</dt><dd><span class="eq"><var>v</var><sub>x</sub> = min <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><var>v</var><sub>f</sub>, 60 <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2 <var>a</var><sub>f</sub> <var>x</var></span></span>, 60 <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">2 <var>a</var><sub>f</sub> (<var>s</var> − <var>x</var>)</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span>, <var>a</var><sub>f</sub> = <span class="eq-fr"><span><var>v</var><sub>f</sub></span><span>60 <var>t</var><sub>a</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var><sub>x</sub></span></th><td>Feed at the distance x from the start of the travel</td><td>mm/min</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>f</sub></span></th><td>Programmed feed rate</td><td>mm/min</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>f</sub></span></th><td>Acceleration of the feed</td><td>mm/s²</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Distance from the start, a at the surface of the part</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Travel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>a</sub></span></th><td>Time to reach the tapping speed</td><td>s</td></tr></tbody></table></dd>
+<dt>Tapping cycle</dt><dd><span class="eq"><var>T</var> = <var>t</var><sub>1</sub> + <var>t</var><sub>w</sub> + <var>t</var><sub>2</sub> + <var>t</var><sub>p</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Time for one hole</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>1</sub>, <var>t</var><sub>2</sub></span></th><td>Time in and time out</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>w</sub></span></th><td>Dwell before the reversal</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>p</sub></span></th><td>Rapid moves and positioning</td><td>s</td></tr></tbody></table></dd>
+<dt>Time lost by the reversals</dt><dd><span class="eq"><var>t</var><sub>v</sub> = <var>t</var><sub>1</sub> + <var>t</var><sub>2</sub> − <span class="eq-fr"><span>60 <var>s</var></span><span><var>v</var><sub>f1</sub></span></span> − <span class="eq-fr"><span>60 <var>s</var></span><span><var>v</var><sub>f2</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var><sub>v</sub></span></th><td>Time to stop, reverse and stop again</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>t</var><sub>1</sub>, <var>t</var><sub>2</sub></span></th><td>Time in and time out</td><td>s</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Travel</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>v</var><sub>f1</sub>, <var>v</var><sub>f2</sub></span></th><td>Feed in and withdrawal feed</td><td>mm/min</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="tap-drill-size.html">Tap Drill Size</a><span class="text-body-secondary">Drill for a cutting or forming tap and its thread engagement.</span></li>
+            <li><a href="metric-thread-dimensions.html">Metric Thread Dimensions</a><span class="text-body-secondary">Limits of ISO metric threads for any tolerance class.</span></li>
+            <li><a href="drilling-speeds-and-feeds.html">Drilling Speeds and Feeds</a><span class="text-body-secondary">Speed, feed and time for holes and peck cycles.</span></li>
+            <li><a href="unified-inch-thread-dimensions.html">Unified Inch Thread Dimensions</a><span class="text-body-secondary">Limits of UNC, UNF and UNEF threads.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#tapping-feed-rate" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="thread.js?v=323e5bc8a6"></script>
+<script src="machining.js?v=323e5bc8a6"></script>
+<script src="tool-draw.js?v=323e5bc8a6"></script>
+<script src="machining-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Tapping Feed Rate. The threads are in thread.js, the materials and the times in machining.js, the drawing in machining-draw.js, the chart in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MACHDRAW, M = window.MACHINING, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, PI = Math.PI;
+    function row(k, on) { $('r_' + k).hidden = !on; }
+    function mats(own) { $('in_mat').innerHTML = M.MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('') + (own ? '<option value="own">Entered values</option>' : ''); }
+    function mname(S) { var m = M.mat(S.mat); return m ? m[1].split(',')[0] : 'Entered material'; }
+    /* the constants of the material: from the list or as entered */
+    function cons(S) { var m = M.mat(S.mat); return m ? [m[3], m[4]] : [S.k1, S.mc]; }
+    function typ(a) { return a ? (a.own ? 'Tool data ' : 'Typical ') + sig(C.fromSI('vc', a[0]), 3) + ' to ' + show('vc', a[1], 3) : 'No typical value for this tool and material'; }
+    /* the range of cutting speeds: from the list, or that of the tool maker where the list has none. Without either the speed cannot be judged */
+    function vrange(S, op) { var a = M.speeds(S.mat, op, S.tl), q; if (a) { return a; } if (S.vt0 === null || S.vt1 === null || S.vt1 < S.vt0) { return null; } q = [S.vt0, S.vt1]; q.own = true; return q; }
+    function vfits(v, a) { return a ? v >= a[0] * 0.98 && v <= a[1] * 1.02 : null; }
+    var NOV = 'The list has no cutting speed for this tool and material, so the speed is not verified. Enter the range from the data of the tool manufacturer. ';
+    function dn(v) { return C.num(C.fromSI('len', v), C.units === 'imp' ? 4 : 3); }
+    function dl(v) { return dn(v) + NB + C.unit('len'); }
+    function feed(v) { return C.num(C.fromSI('frev', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('frev'); }
+    function tooth(v) { return C.num(C.fromSI('ftooth', v), C.units === 'imp' ? 5 : 4) + NB + C.unit('ftooth'); }
+    function rp(n) { return C.num(n, n < 100 ? 1 : 0) + NB + 'rpm'; }
+    function tm(s) { return s < 100 ? sig(s, 3) + NB + 's' : s < 7200 ? sig(s / 60, 4) + NB + 'min' : sig(s / 3600, 4) + NB + 'h'; }
+    /* two figures stand side by side on a wide page and below each other on a narrow one */
+    function room(H, w, ids) { var side = H.two() && w >= 600; ids.forEach(function (i) { $(i).classList.toggle('bm-span', !side); }); return Math.min(side || !H.two() ? w : 2 * w + 24, 720); }
+    /* a new material or tool brings its typical cutting speed */
+    function speed(S, k, op) { if (k !== 'mat' && k !== 'tl') { return false; } if (S.mat === 'own') { return true; } var a = M.speeds(S.mat, op, S.tl); if (a) { S.vc = M.start(a); } var m = M.mat(S.mat); S.k1 = m[3]; S.mc = m[4]; return true; }
+    var T = window.THREAD; if (!T) { $('libAlert').hidden = false; return; }
+    function sizes(S) { return S.sys === 'iso' ? T.ISO_D.map(function (d) { return [String(d), 'M' + d]; }) : S.sys === 'own' ? [['own', '']] : T.SER[S.sys].map(function (r) { return [r[0], T.uname(S.sys, r)]; }); }
+    function fill(id, L, v) { var el = $(id); el.innerHTML = L.map(function (q) { return '<option value="' + q[0] + '">' + q[1] + '</option>'; }).join(''); if (!L.some(function (q) { return String(q[0]) === String(v); })) { v = L[0][0]; } el.value = String(v); return v; }
+    function lists(S) { S.dn = fill('in_dn', sizes(S), S.dn); if (S.sys === 'iso') { var a = T.ISO[S.dn]; S.pn = +fill('in_pn', a.filter(Boolean).map(function (p) { return [p, p + ' mm' + (p === a[0] ? ', coarse' : ', fine')]; }), S.pn); } }
+    U.page({
+        key: 'ct.tapping.v1', anchor: 'tapping-feed-rate', name: 'Tapping',
+        def: { u: 'si', sys: 'iso', dn: '10', pn: 1.5, d: 10, P: 1.5, st: 1, mat: 'med', vc: 9, nx: 3000, kind: 'blind', Hd: 20, ch: 2.5, near: 5, N: 20, rf: 100, ta: 0.6, dw: 0, pos: 1.5, vt0: null, vt1: null },
+        init: function () { mats(false); var all = {}, p = {}; ['iso', 'UNC', 'UNF', 'own'].forEach(function (s) { sizes({ sys: s }).forEach(function (q) { all[q[0]] = 1; }); }); $('in_dn').innerHTML = Object.keys(all).map(function (k) { return '<option value="' + k + '">' + k + '</option>'; }).join(''); T.ISO_D.forEach(function (d) { T.ISO[d].forEach(function (x) { if (x) { p[x] = 1; } }); }); $('in_pn').innerHTML = Object.keys(p).map(function (x) { return '<option value="' + x + '">' + x + '</option>'; }).join(''); },
+        after: function (S, k) { if (k === 'mat') { S.vc = M.start(M.speeds(S.mat, 'tap')) || S.vc; return true; } if (k === 'sys') { lists(S); return true; } if (k === 'dn' && S.sys === 'iso') { S.pn = T.ISO[S.dn].filter(Boolean)[0]; lists(S); return true; } return false; },
+        rows: function (S) { lists(S); row('dn', S.sys !== 'own'); row('pn', S.sys === 'iso'); row('d', S.sys === 'own'); row('P', S.sys === 'own'); row('vt0', !M.speeds(S.mat, 'tap')); $('vcHint').textContent = typ(vrange(S, 'tap')); $('HHint').textContent = S.kind === 'thru' ? 'Thickness of the part' : ''; },
+        calc: function (S) {
+            var r = {}, q; if (S.sys === 'iso') { r.d = +S.dn; r.P = +S.pn; r.name = 'M' + r.d + (r.P === T.ISO[S.dn][0] ? '' : ' × ' + r.P); } else if (S.sys === 'own') { r.d = S.d; r.P = S.P; r.name = 'Ø' + dn(r.d) + ' × ' + dl(r.P); if (r.P > 0.45 * r.d) { return { err: 'The pitch is too large for the diameter. Enter a pitch of up to ' + dl(0.45 * r.d) + '.', badge: 'Check the pitch' }; } } else { q = T.SER[S.sys].filter(function (z) { return z[0] === S.dn; })[0]; r.d = q[1] * 25.4; r.P = 25.4 / q[2]; r.name = T.uname(S.sys, q); }
+            r.lead = r.P * S.st; r.nc = M.rpm(S.vc, r.d); r.n = Math.min(r.nc, S.nx); r.lim = r.nc > S.nx * (1 + 1e-9); r.vc = M.vel(r.n, r.d); r.vf = r.n * r.lead; r.s = S.near + S.Hd + S.ch * r.P;
+            r.n2 = Math.min(S.nx, r.n * S.rf / 100); r.v2 = r.n2 * r.lead; r.ta = S.ta * r.n / S.nx; r.tb = S.ta * r.n2 / S.nx; r.a = M.stroke(r.s, r.vf, r.ta); r.b = M.stroke(r.s, r.v2, r.tb);
+            r.rev = r.a[0] + r.b[0] - r.s / (r.vf / 60) - r.s / (r.v2 / 60); r.cyc = r.a[0] + S.dw + r.b[0]; r.t1 = r.cyc + S.pos; r.T = S.N * r.t1; r.sp = vrange(S, 'tap'); r.vok = vfits(r.vc, r.sp);
+            /* depth of the thread start: the spindle should have its speed when the tap enters */
+            r.up = r.vf / 60 * r.ta / 2; r.pin = M.strokePeak(S.near, r.s, r.vf, r.ta); r.vin = M.strokeAt(S.near, r.s, r.vf, r.ta); r.full = r.pin >= 0.999; r.enter = r.vin >= 0.999; r.late = r.a[1] > r.pin + 1e-6; r.wd = r.b[1] >= 0.999; r.ld = S.Hd / r.d; return r;
+        },
+        out: function (S, r, H) {
+            var ok = r.vok && !r.lim && r.full && r.wd, vb = r.v2 * r.b[1];
+            H.place(show('mmin', r.vf, 5) + ' at ' + rp(r.n), r.name + (S.st > 1 ? ', ' + S.st + ' starts' : '') + ', ' + mname(S).toLowerCase());
+            H.status(r.lim ? 'At the spindle limit' : !r.full ? 'Speed not reached' : r.vok === null ? 'Cutting speed not verified' : r.vok && !r.wd ? 'Withdrawal speed not reached' : r.vok ? 'Passes' : 'Outside the typical range', ok ? 'success' : 'warning');
+            H.facts([['Feed rate', show('mmin', r.vf, 5), 'Lead ' + dl(r.lead)], ['Spindle speed', rp(r.n), 'Cutting speed ' + show('vc', r.vc, 3)], ['Withdrawal feed', show('mmin', vb, 4), rp(r.n2 * r.b[1]) + (r.wd ? '' : ', programmed ' + show('mmin', r.v2, 5))], ['Tapping cycle', tm(r.cyc), 'In, reversal and out'], ['Total time', tm(r.T), S.N + (S.N > 1 ? ' holes with positioning' : ' hole with positioning')]]);
+            H.note((r.lim ? 'The cutting speed of ' + show('vc', S.vc, 4) + ' needs ' + rp(r.nc) + '. At the maximum spindle speed it is ' + show('vc', r.vc, 4) + '. ' : r.vok === null ? NOV : !r.vok ? 'The cutting speed is ' + (r.vc > r.sp[1] ? 'above' : 'below') + ' the typical range for a high speed steel tap. ' : '') + (!r.full ? r.late ? 'The spindle already slows down when the tap enters. It reaches ' + sig(100 * r.a[1], 3) + ' % of the programmed speed above the part and only ' + sig(100 * r.pin, 3) + ' % in the hole. Use a shorter approach or a lower speed. ' : 'The travel is too short for the spindle. It reaches only ' + sig(100 * r.pin, 3) + ' % of the programmed speed in the hole. ' : !r.enter ? 'The spindle still speeds up when the tap enters. An approach of ' + U.least('len', r.up, 4) + ' avoids this. ' : '') + (!r.wd ? 'The travel is too short for the withdrawal speed. It reaches ' + sig(100 * r.b[1], 3) + ' % of the programmed value. ' : '') + (r.ld > 2.5 ? 'The thread is ' + sig(r.ld, 3) + ' diameters deep. Check the chip removal and the torque of the tap. ' : ''));
+            H.checks([['Cutting speed', show('vc', r.vc, 4), typ(r.sp), r.vok ? 1 : 0], ['Spindle speed', rp(r.nc), 'Up to ' + rp(S.nx), r.lim ? 0 : 1], ['Maximum speed in the hole', sig(100 * r.pin, 3) + ' %, ' + rp(r.n * r.pin), '100 % of the tapping speed', r.full ? 1 : 0], ['Speed when the tap enters', sig(100 * r.vin, 3) + ' %', '100 %, with an approach of at least ' + U.least('len', r.up, 4), r.enter ? 1 : 0], ['Withdrawal speed reached', sig(100 * r.b[1], 3) + ' %, ' + rp(r.n2 * r.b[1]), '100 % of ' + rp(r.n2), r.wd ? 1 : 0], ['Thread depth ÷ diameter', sig(r.ld, 3), 'Up to 2.5', r.ld <= 2.5 ? 1 : 0]]);
+            H.table([['Pitch', dl(r.P), sig(25.4 / r.P, 4) + ' threads per inch'], ['Lead', dl(r.lead), 'Travel for each revolution'], ['Travel in one direction', dl(r.s), 'Approach, thread and chamfer'], ['Length of the chamfer', dl(S.ch * r.P), 'Below the full thread'], ['Depth of the drilled hole', S.kind === 'thru' ? 'Through' : 'At least ' + dl(S.Hd + (S.ch + 1) * r.P), S.kind === 'thru' ? '' : 'Thread, chamfer and one pitch'], ['Revolutions in the hole', sig((S.Hd + S.ch * r.P) / r.lead, 4), 'In one direction, below the surface'], ['Revolutions of the whole travel', sig(r.s / r.lead, 4), 'With the approach'], ['Time in', tm(r.a[0]), ''], ['Time out', tm(r.b[0]), ''], ['Time lost by the reversals', tm(r.rev), 'Stopping and starting the spindle'], ['Time for one hole', tm(r.t1), 'With the rapid moves'], ['Holes in one hour', C.num(3600 / r.t1, 0), '']]);
+            var sp = r.sp || [S.vc * 0.7, S.vc * 1.3], L = [sp[0], (sp[0] + sp[1]) / 2, sp[1], sp[1] * 1.5, sp[1] * 2.5]; H.grid(['Cutting speed (' + C.unit('vc') + ')', 'Spindle speed (rpm)', 'Feed rate (' + C.unit('mmin') + ')', 'Speed reached in the hole', 'Tapping cycle (s)'], L.map(function (x) { var n = Math.min(S.nx, M.rpm(x, r.d)), m = Math.min(S.nx, n * S.rf / 100), a = M.stroke(r.s, n * r.lead, S.ta * n / S.nx), b = M.stroke(r.s, m * r.lead, S.ta * m / S.nx); return [sig(C.fromSI('vc', x), 3), C.num(n, 0), C.num(C.fromSI('mmin', n * r.lead), C.units === 'imp' ? 2 : 0), sig(100 * M.strokePeak(S.near, r.s, n * r.lead, S.ta * n / S.nx), 3) + ' %', sig(a[0] + S.dw + b[0], 3)]; }), -1, 'clsTable');
+            H.bar(r.name + ' · ' + rp(r.n), show('mmin', r.vf, 5) + ' · ' + tm(r.cyc));
+        },
+        figs: function (S, r, H, w) {
+            var W2 = Math.min(w, 520), p = [], t = 0, k, top;
+            $('figA').innerHTML = D.hole({ W: Math.min(w, 460), kind: S.kind === 'thru' ? 'thru' : 'blind', D: r.d, H: S.Hd, lp: S.ch * r.P, out: 0, near: S.near, np: 1, tap: r.P, t: { D: r.name, H: dl(S.Hd), near: dl(S.near), out: '', n: rp(r.n), vf: show('mmin', r.vf, 4), q: '' } }) + U.legend([['ax-driven', 'Tap', 1], ['wd-sw-part', 'Work and holder', 1], ['wd-ln-load', 'Feed']]);
+            function part(a, ta, n) { var top = n * a[1], u = Math.min(ta, a[0] / 2) || 0; p.push([t, 0], [t + u, top], [t + a[0] - u, top], [t + a[0], 0]); t += a[0]; }
+            part(r.a, r.ta, r.n); if (S.dw > 0) { t += S.dw; p.push([t, 0]); } part(r.b, r.tb, -r.n2);
+            $('figB').innerHTML = U.chart({ W: W2, H: 280, series: [{ pts: [[0, 0], [t, 0]], cls: 'ss-other' }, { pts: p, cls: 'tp-s1' }], name: 'Spindle speed in one cycle', unit: 'rpm', xName: 'Time (s)', xmin: 0, xmax: t }) + U.legend([['tp-k1', 'Spindle speed, negative when withdrawing']]);
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

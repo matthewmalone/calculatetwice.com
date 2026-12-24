@@ -32,7 +32,7 @@
         if (thick > W) { thick = W; }
         v = Dout * Dout / 4 * PI * W;
         if (d1 < d2) { v -= d2 * d2 / 4 * PI * (W - thick); v += d1 * d1 / 4 * PI * (W - thick); }
-        if (Dshaft < 0.5 * Dout) { v -= Dshaft * Dshaft / 4 * PI * W; }
+        v -= Math.pow(Math.min(Dshaft, Dout), 2) / 4 * PI * W;           /* the bore for the shaft. One that does not fit is a failed check */
         return v * 7250;
     }
     /* Power for the basic width at the small pulley, kW: Dp in mm, n in rpm */
@@ -97,6 +97,7 @@
         chk('teeth', 'Pulley teeth', Math.min(z1, z2) >= zmin && Math.max(z1, z2) <= zmax, Math.min(z1, z2), zmin);
         chk('wrap', 'Wrap on the small pulley', bs >= 100, bs, 100);
         chk('centres', 'Centre distance', R.Cvalid && C >= R.Cmin * 0.999 && C <= R.Cmax * 1.001, C, R.Cmin);
+        var fi = R.shaft[1] / R.Do[1] > R.shaft[0] / R.Do[0] ? 1 : 0; chk('bore', 'Estimated shaft inside the pulley', R.shaft[fi] < R.Do[fi], R.shaft[fi], R.Do[fi]);
         R.fails = R.checks.filter(function (c) { return !c.ok; });
         R.ok = R.fails.length === 0 && R.Cvalid;
         R.zmin = zmin; R.zmax = zmax;

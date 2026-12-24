@@ -609,7 +609,7 @@
         this.line(x1, y1, x2 - Math.cos(a) * 3, y2 - Math.sin(a) * 3, 'wd-load');
         this.poly([[x2, y2], [x2 - h * Math.cos(a - w), y2 - h * Math.sin(a - w)], [x2 - h * Math.cos(a + w), y2 - h * Math.sin(a + w)]], 'wd-loadhead', true, tip);
     };
-    Pen.prototype.dimH = function (xa, xb, yFrom, yAt, t) {
+    Pen.prototype.dimH = function (xa, xb, yFrom, yAt, t) { t = window.CORE.mm(t);
         var me = this, y = yAt;
         [xa, xb].forEach(function (x) { me.line(x, yFrom + (y > yFrom ? 2 : -2), x, y + (y > yFrom ? 4 : -4), 'wd-ext'); });
         this.line(xa, y, xb, y, 'wd-dim');
@@ -760,16 +760,16 @@
         pos.sort(function (p, q) { return p[0] - q[0]; });
         var chain = [];
         pos.forEach(function (q) { var last = chain[chain.length - 1]; if (last && Math.abs(X(q[0]) - X(last[0])) < 1) { last[1] = Math.min(last[1], q[1]); } else { chain.push([q[0], q[1]]); } });
-        var yc0 = yTop - 18, ctiers = [], cdeep = 0;
+        var yc0 = yTop - 18, ctiers = [], cdeep = 0, late = [];           /* late: figures drawn over the leaders of the loads */
         if (chain.length > 2) {
             chain.forEach(function (q) { P.line(X(q[0]), q[1] - 3, X(q[0]), yc0 - 4, 'wd-ext'); P.line(X(q[0]) - 3.5, yc0 + 3.5, X(q[0]) + 3.5, yc0 - 3.5, 'wd-dim'); });
             P.line(X(chain[0][0]), yc0, X(chain[chain.length - 1][0]), yc0, 'wd-dim');
             for (var ci = 1; ci < chain.length; ci++) {
-                var tc = nl(chain[ci][0] - chain[ci - 1][0]), wc = tc.length * 6.4 + 4, xa = X(chain[ci - 1][0]), xb = X(chain[ci][0]), xm = (xa + xb) / 2;
+                var tc = window.CORE.mm(nl(chain[ci][0] - chain[ci - 1][0])), wc = tc.length * 6.4 + 4, xa = X(chain[ci - 1][0]), xb = X(chain[ci][0]), xm = (xa + xb) / 2;
                 if (xb - xa >= wc + 4) { P.text(xm, yc0 - 4, tc, 'wd-dtxt', 'middle'); continue; }
                 var kk = 0; while (kk < ctiers.length && ctiers[kk] > xm - wc / 2) { kk++; }
                 ctiers[kk] = xm + wc / 2; cdeep = Math.max(cdeep, kk + 1);
-                P.text(xm, yc0 - 17 - kk * 13, tc, 'wd-dtxt', 'middle');
+                late.push([xm, yc0 - 17 - kk * 13, tc]);
             }
         } else { yc0 = yTop + 10; }
         /* the labels above it all, each joined to its load by a leader */
@@ -784,6 +784,7 @@
             lines.forEach(function (t, i) { P.text(lx, ly - (lines.length - 1 - i) * 13, t, 'sh-ltxt', 'middle'); });
             lastLab = lx + w / 2;
         });
+        late.forEach(function (q) { P.text(q[0], q[1], q[2], 'wd-dtxt cd-bg', 'middle'); });
         /* sizes: the length of every section in a chain, then the overall length below it */
         var yd = Math.max(ybot + 16, Y(-Dmax / 2) + 22, low + 14), bnd = [0], tiers = [];
         V.secs.forEach(function (s) { bnd.push(s.S + s.L); });
@@ -795,7 +796,7 @@
         bnd.forEach(function (xb) { P.line(X(xb) - 3.5, yd + 3.5, X(xb) + 3.5, yd - 3.5, 'wd-dim'); });
         var deep = 0;
         V.secs.forEach(function (s) {
-            var t = nl(s.L), w = t.length * 6.4 + 4, xa = X(s.S), xb = X(s.S + s.L), xm = (xa + xb) / 2;
+            var t = window.CORE.mm(nl(s.L)), w = t.length * 6.4 + 4, xa = X(s.S), xb = X(s.S + s.L), xm = (xa + xb) / 2;
             if (xb - xa >= w + 4) { P.text(xm, yd - 4, t, 'wd-dtxt', 'middle'); return; }
             /* too short to hold its figure: below the line, dropping a row while it would run into the one before */
             var k = 0;
@@ -808,7 +809,7 @@
         P.dimH(X(0), X(L), yd + 4, yo, nl(L));
         var lastX = -1e9;
         V.secs.forEach(function (s) {
-            var x = X(s.S + s.L / 2), dm = Math.min(s.Da, s.Db), t = 'Ø' + nl(Math.max(s.Da, s.Db)) + (s.Da !== s.Db ? '–' + nl(dm) : '');
+            var x = X(s.S + s.L / 2), dm = Math.min(s.Da, s.Db), t = window.CORE.mm('Ø' + nl(Math.max(s.Da, s.Db)) + (s.Da !== s.Db ? ' to ' + nl(dm) : ''));
             if (s.L * sc > t.length * 6.2 + 4 && dm * sc / 2 > 14) { P.text(x, Y(dm / 4) + 4, t, 'sh-dtxt', 'middle'); }
             else if (s.L * sc > t.length * 6.2 + 2 && x - lastX > t.length * 6.4) { P.text(x, Y(Math.max(s.Da, s.Db) / 2) - 4, t, 'wd-small', 'middle'); lastX = x; }
         });
@@ -848,7 +849,7 @@
         P.line(L, T, L, B, 'pl-axis'); P.line(L, B, R, B, 'pl-axis');
         (o.marks || []).forEach(function (m) { P.line(X(m[0]), T, X(m[0]), B, 'sh-mark'); P.text(X(m[0]) + 3, T + 9, m[1], 'pl-ctxt'); });
         if (o.sf) { P.line(L, Y(o.req), R, Y(o.req), 'pl-req'); P.text(R - 2, Y(o.req) - 4, 'Required ' + C.num(o.req, 2), 'pl-ctxt', 'end'); }
-        if (o.lim) { P.line(L, Y(o.lim), R, Y(o.lim), 'pl-req'); }
+        if (o.lim) { P.line(L, Y(o.lim), R, Y(o.lim), 'pl-lim'); }
         if (pts.length > 1) {
             var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + f(X(p[0])) + ' ' + f(Y(p[1])); }).join('');
             P.path(d, 'pl-curve');

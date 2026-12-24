@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Slider Crank Calculator: Stroke, Velocity and Torque</title>
+    <meta name="description" content="Calculate slider crank motion, in line or offset: slider displacement, velocity and acceleration, rod angle, stroke, time ratio and crank torque.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://www.calculatetwice.com/slider-crank-mechanism.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Slider Crank Calculator: Stroke, Velocity and Torque">
+    <meta property="og:description" content="Calculate slider crank motion, in line or offset: slider displacement, velocity and acceleration, rod angle, stroke, time ratio and crank torque.">
+    <meta property="og:url" content="https://www.calculatetwice.com/slider-crank-mechanism.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Slider Crank Calculator: Stroke, Velocity and Torque">
+    <meta name="twitter:description" content="Calculate slider crank motion, in line or offset: slider displacement, velocity and acceleration, rod angle, stroke, time ratio and crank torque.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta name="twitter:image:alt" content="Calculate Twice: machine design calculators">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/slider-crank-mechanism.html#app", "name": "Slider Crank Calculator", "alternateName": "Slider Crank Mechanism", "url": "https://www.calculatetwice.com/slider-crank-mechanism.html", "description": "Calculate slider crank motion, in line or offset: slider displacement, velocity and acceleration, rod angle, stroke, time ratio and crank torque.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Mechanisms", "keywords": ["slider crank mechanism", "piston velocity calculator", "piston acceleration", "connecting rod angle", "offset slider crank", "quick return ratio"], "about": [{"@type": "Thing", "name": "Slider Crank Mechanism"}, {"@type": "Thing", "name": "Mechanisms"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["Displacement, velocity and acceleration of the offset slider crank: R. L. Norton, Design of Machinery."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/slider-crank-mechanism.html#webpage", "url": "https://www.calculatetwice.com/slider-crank-mechanism.html", "name": "Slider Crank Calculator: Stroke, Velocity and Torque", "description": "Calculate slider crank motion, in line or offset: slider displacement, velocity and acceleration, rod angle, stroke, time ratio and crank torque.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-24", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/slider-crank-mechanism.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/slider-crank-mechanism.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/slider-crank-mechanism.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Drives and Gears", "item": "https://www.calculatetwice.com/#sec-drives-and-gears"}, {"@type": "ListItem", "position": 3, "name": "Mechanisms", "item": "https://www.calculatetwice.com/#grp-mechanisms"}, {"@type": "ListItem", "position": 4, "name": "Slider Crank Mechanism", "item": "https://www.calculatetwice.com/slider-crank-mechanism.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=323e5bc8a6">
+    <link rel="stylesheet" href="calc.css?v=323e5bc8a6">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#slider-crank-mechanism">Slider Crank Mechanism</a>
+        <a href="#mechanism">Mechanism</a>
+        <a href="#motion">Motion</a>
+        <a href="#load">Load</a>
+        <a href="#results">Results</a>
+        <a href="#table">Motion Table</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="slider-crank-mechanism">
+        <h1 class="mb-3">Slider Crank Mechanism</h1>
+        <p>Analyse a slider crank with or without an offset. Enter the crank radius, connecting rod, speed and crank angle to get the displacement, velocity and acceleration of the slider, the motion of the rod and the crank torque for a force on the slider.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Slider Crank Mechanism</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#mechanism" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs">
+                <figure class="mb-0 bm-span" id="figA"></figure>
+                <div class="bm-span"><div class="text-center mt-2 d-print-none"><button type="button" class="btn btn-sm btn-outline-primary" id="btnPlay">Show the motion</button><div class="small text-body-secondary mt-1">Click a graph to move the mechanism to that position.</div></div></div>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0" id="figC"></figure>
+                <figure class="mb-0" id="figD"></figure>
+                <figure class="mb-0" id="figE"></figure>
+                <figure class="mb-0" id="figF"></figure>
+                <figure class="mb-0" id="figG"></figure>
+            </div>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="mechanism">
+        <h2 class="border-top pt-4 mt-5">Mechanism</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_r">
+            <label for="in_r">Crank radius, r<span class="calc-hint">Half the stroke when the offset is zero</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_r" data-k="r" data-kind="len" data-min="0.1" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_l">
+            <label for="in_l">Connecting rod, l<span class="calc-hint">From the crank pin to the slider pin</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_l" data-k="l" data-kind="len" data-min="0.1" data-max="1e6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_e">
+            <label for="in_e">Offset of the slider, e<span class="calc-hint">Height of the line of the slider pin above the crank axis</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_e" data-k="e" data-kind="len" data-min="-1e5" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+    </section>
+
+    <section id="motion">
+        <h2 class="border-top pt-4 mt-5">Motion</h2>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Crank angle, θ<span class="calc-hint">From the direction of the slider, anticlockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_th" data-k="th" data-min="-360" data-max="360" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">°</span></div>
+        </div>
+        <div class="calc-row" id="r_n">
+            <label for="in_n">Crank speed, n<span class="calc-hint">Positive anticlockwise</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_n" data-k="n" data-min="-1e5" data-max="1e5" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">rpm</span></div>
+        </div>
+        <div class="calc-row" id="r_al">
+            <label for="in_al">Crank angular acceleration, α<span class="calc-hint">Zero for constant speed</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_al" data-k="al" data-min="-1e6" data-max="1e6" data-d="3" step="any" inputmode="decimal"><span class="input-group-text">rad/s²</span></div>
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row" id="r_F">
+            <label for="in_F">Force on the slider, F<span class="calc-hint">Positive away from the crank. A gas or process force that pushes the slider back is negative</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_F" data-k="F" data-kind="force" data-min="-1e8" data-max="1e8" step="any" inputmode="decimal"><span class="input-group-text" data-unit="force"></span></div>
+        </div>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Mass moving with the slider<span class="calc-hint">Slider and the upper part of the rod. Zero leaves out the inertia force</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_m" data-k="m" data-kind="mass" data-min="0" data-max="1e5" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mass"></span></div>
+        </div>
+    </section>
+    </form>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <section id="table">
+        <h2 class="border-top pt-4 mt-5">Motion Table</h2>
+        <div class="table-responsive"><table class="table table-sm align-middle mb-0 sm-table" id="clsTable" data-all></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>The slider pin moves on a straight line at the offset e from the crank axis. The displacement is measured from the outer dead centre, where crank and rod are stretched into one line.</li>
+            <li>With an offset, the outward and the return stroke take different crank angles at constant speed. The page gives the angles, the stroke and the ratio of the two times. A quick return needs an offset or a short rod.</li>
+            <li>The acceleration is higher at the outer dead centre than at the inner one, because the rod swings. The difference grows with the ratio of crank to rod. A rod of three to five times the crank radius is typical.</li>
+            <li>Mechanical advantage is the slider force divided by the tangential force at the crank pin. It is infinite at both dead centres, where the slider stands still.</li>
+            <li>The crank torque balances the force on the slider and, when a mass is entered, its inertia force. Friction and the weight and inertia of crank and rod are neglected. The side force on the guide is for a slider without friction.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>Displacement, velocity and acceleration of the offset slider crank: R. L. Norton, Design of Machinery.</li>
+            <li>Stroke, dead centres and transmission angle: E. Söylemez, Mechanisms, Middle East Technical University.</li>
+            <li>The crank torque follows from the balance of power at the crank and at the slider.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Motion</h3>
+<dl class="eq-list">
+<dt>Angle of the rod</dt><dd><span class="eq">sin <var>φ</var> = <span class="eq-fr"><span><var>r</var> sin <var>θ</var> − <var>e</var></span><span><var>l</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the rod from the line of the slider</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Crank angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Offset of the slider</td><td>mm</td></tr></tbody></table></dd>
+<dt>Position of the slider</dt><dd><span class="eq"><var>x</var> = <var>r</var> cos <var>θ</var> + <var>l</var> cos <var>φ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Slider pin from the crank axis, along its line</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Crank angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the rod from the line of the slider</td><td>rad</td></tr></tbody></table></dd>
+<dt>Displacement</dt><dd><span class="eq"><var>s</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>l</var> + <var>r</var>)<sup>2</sup> − <var>e</var><sup>2</sup></span></span> − <var>x</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Displacement from the outer dead centre</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Position of the slider pin</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Offset of the slider</td><td>mm</td></tr></tbody></table></dd>
+<dt>Rod speed</dt><dd><span class="eq"><var>ω</var><sub>r</sub> = <span class="eq-fr"><span><var>r</var> <var>ω</var> cos <var>θ</var></span><span><var>l</var> cos <var>φ</var></span></span></span><span class="eq-note">Positive when the rod rotates clockwise relative to the slide</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>ω</var><sub>r</sub></span></th><td>Angular velocity of the rod</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular velocity of the crank</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Crank angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the rod from the line of the slider</td><td>rad</td></tr></tbody></table></dd>
+<dt>Rod acceleration</dt><dd><span class="eq"><var>α</var><sub>r</sub> = <span class="eq-fr"><span><var>r</var> <var>α</var> cos <var>θ</var> − <var>r</var> <var>ω</var><sup>2</sup> sin <var>θ</var> + <var>l</var> <var>ω</var><sub>r</sub><sup>2</sup> sin <var>φ</var></span><span><var>l</var> cos <var>φ</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>α</var><sub>r</sub></span></th><td>Angular acceleration of the rod</td><td>rad/s²</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Angular acceleration of the crank</td><td>rad/s²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular velocity of the crank</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>r</sub></span></th><td>Angular velocity of the rod</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Crank angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the rod from the line of the slider</td><td>rad</td></tr></tbody></table></dd>
+<dt>Velocity of the slider</dt><dd><span class="eq"><var>v</var> = −<var>r</var> <var>ω</var> sin <var>θ</var> − <var>l</var> <var>ω</var><sub>r</sub> sin <var>φ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity, positive away from the crank</td><td>mm/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular velocity of the crank</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>r</sub></span></th><td>Angular velocity of the rod</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Crank angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the rod from the line of the slider</td><td>rad</td></tr></tbody></table></dd>
+<dt>Acceleration of the slider</dt><dd><span class="eq"><var>a</var> = −<var>r</var> <var>α</var> sin <var>θ</var> − <var>r</var> <var>ω</var><sup>2</sup> cos <var>θ</var> − <var>l</var> <var>α</var><sub>r</sub> sin <var>φ</var> − <var>l</var> <var>ω</var><sub>r</sub><sup>2</sup> cos <var>φ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Acceleration, positive away from the crank</td><td>mm/s²</td></tr><tr><th scope="row"><span class="eq"><var>α</var></span></th><td>Angular acceleration of the crank</td><td>rad/s²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular velocity of the crank</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>α</var><sub>r</sub></span></th><td>Angular acceleration of the rod</td><td>rad/s²</td></tr><tr><th scope="row"><span class="eq"><var>ω</var><sub>r</sub></span></th><td>Angular velocity of the rod</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>θ</var></span></th><td>Crank angle</td><td>rad</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the rod from the line of the slider</td><td>rad</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Stroke</h3>
+<dl class="eq-list">
+<dt>Stroke</dt><dd><span class="eq"><var>H</var> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>l</var> + <var>r</var>)<sup>2</sup> − <var>e</var><sup>2</sup></span></span> − <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro">(<var>l</var> − <var>r</var>)<sup>2</sup> − <var>e</var><sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Stroke of the slider</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Offset of the slider</td><td>mm</td></tr></tbody></table></dd>
+<dt>Dead centres</dt><dd><span class="eq"><var>θ</var><sub>o</sub> = arcsin <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>e</var></span><span><var>l</var> + <var>r</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span>, <var>θ</var><sub>i</sub> = 180° + arcsin <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>e</var></span><span><var>l</var> − <var>r</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>θ</var><sub>o</sub></span></th><td>Crank angle at the outer dead centre</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>θ</var><sub>i</sub></span></th><td>Crank angle at the inner dead centre</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>l</var></span></th><td>Length of the connecting rod</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>e</var></span></th><td>Offset of the slider</td><td>mm</td></tr></tbody></table></dd>
+<dt>Ratio of the stroke times</dt><dd><span class="eq"><var>Q</var> = <span class="eq-fr"><span>360° − <var>β</var></span><span><var>β</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Time of the slow stroke ÷ time of the quick stroke, at constant speed</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>β</var></span></th><td>The smaller crank angle between the dead centres</td><td>°</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Forces</h3>
+<dl class="eq-list">
+<dt>Force on the slider with inertia</dt><dd><span class="eq"><var>N</var> = <var>F</var> − <var>m</var> <var>a</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Force passed to the rod along the slide</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var></span></th><td>Outside force, positive away from the crank</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Mass moving with the slider</td><td>kg</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Acceleration of the slider</td><td>m/s²</td></tr></tbody></table></dd>
+<dt>Crank torque</dt><dd><span class="eq"><var>T</var> = −<var>N</var> <span class="eq-fr"><span><var>v</var></span><span><var>ω</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>T</var></span></th><td>Torque on the crank that balances the slider, positive anticlockwise</td><td>N·m</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Force passed to the rod along the slide</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity of the slider</td><td>m/s</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular velocity of the crank</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Mechanical advantage</dt><dd><span class="eq"><var>MA</var> = |<span class="eq-fr"><span><var>r</var> <var>ω</var></span><span><var>v</var></span></span>|</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>MA</var></span></th><td>Slider force ÷ tangential force at the crank pin</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Velocity of the slider</td><td>mm/s</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Crank radius</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Angular velocity of the crank</td><td>rad/s</td></tr></tbody></table></dd>
+<dt>Rod force and side force</dt><dd><span class="eq"><var>S</var> = <span class="eq-fr"><span><var>N</var></span><span>cos <var>φ</var></span></span>, <var>F</var><sub>s</sub> = <var>N</var> tan <var>φ</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Force in the connecting rod, positive in tension</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>F</var><sub>s</sub></span></th><td>Side force on the guide</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Force passed to the rod along the slide</td><td>N</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the rod from the line of the slider</td><td>rad</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="four-bar-linkage.html">Four Bar Linkage</a><span class="text-body-secondary">Position, speed, transmission angle and input torque.</span></li>
+            <li><a href="cam-and-follower-design.html">Cam and Follower Design</a><span class="text-body-secondary">Cam profile, pressure angle and base circle.</span></li>
+            <li><a href="flywheel.html">Flywheel</a><span class="text-body-secondary">Smooths the speed of a machine with a varying torque.</span></li>
+            <li><a href="torque-and-power.html">Torque and Power</a><span class="text-body-secondary">Torque, speed and power of a rotating shaft.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#slider-crank-mechanism" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-24">24 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=323e5bc8a6"></script>
+<script src="site.js?v=323e5bc8a6"></script>
+<script src="calc-core.js?v=323e5bc8a6"></script>
+<script src="form-ui.js?v=323e5bc8a6"></script>
+<script src="fluid-power-ui.js?v=323e5bc8a6"></script>
+<script src="mechanism.js?v=323e5bc8a6"></script>
+<script src="mech-draw.js?v=323e5bc8a6"></script>
+<script src="chart-draw.js?v=323e5bc8a6"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+/* Slider Crank Mechanism. The kinematics are in mechanism.js, the drawing and its motion in mech-draw.js, the charts in chart-draw.js. */
+(function () {
+    'use strict';
+    var U = window.HUI, D = window.MECHDRAW, M = window.MECH, C = window.CORE;
+    if (!U || !D || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var show = U.show, sig = U.sig, $ = C.$, NB = U.NB, DEG = 180 / Math.PI;
+    var last = null, play = null;
+    function tq(x) { return show('moment', x, 4); }
+    function dg(x, n) { return sig(x * DEG, n || 4) + '°'; }
+    U.page({
+        keep: true,
+        key: 'ct.slidercrank.v1', anchor: 'slider-crank-mechanism', name: 'Slider crank mechanism',
+        def: { u: 'si', r: 40, l: 140, e: 10, th: 60, n: 300, al: 0, F: -2000, m: 1.5 },
+        calc: function (S) {
+            var m = { r: S.r, l: S.l, e: S.e }, st = M.strokes(m), w = S.n * Math.PI / 30, r = { m: m, st: st, w: w }, i;
+            if (!st) { return { err: 'The crank cannot rotate fully. The connecting rod must be longer than the crank radius and the offset together, ' + show('len', S.r + Math.abs(S.e), 4) + '.', badge: 'Rod too short' }; }
+            function at(t) { var o = M.slider(m, t, w, S.al), q; o.a /= 1000; o.v /= 1000; q = M.crankTorque(o, S.F, S.m); q.T /= 1000; o.q = q; o.s = st.x1 - o.x; return o; }
+            r.at = at; r.now = at(S.th / DEG); r.sw = []; for (i = 0; i <= 360; i++) { r.sw.push(at(i / DEG)); }
+            /* each peak refined. With a rod close to its shortest length the values rise steeply near 90° and 270° */
+            function top(f) { var p = C.peak(function (t) { return Math.abs(f(at(t))); }, 0, 2 * Math.PI, 720, [Math.PI / 2, 1.5 * Math.PI, M.wrap(r.now.th)]), o = at(p[0]); return Math.abs(f(r.now)) > Math.abs(f(o)) ? r.now : o; }
+            r.vm = top(function (o) { return o.v; }); r.am = top(function (o) { return o.a; }); r.Tm = top(function (o) { return o.q.T; }); r.ph = top(function (o) { return o.ph; }); r.Sm = top(function (o) { return o.q.S; }); r.side = top(function (o) { return o.q.side; });
+            /* a force and a crank speed that stay the same do no work over a turn. What is left speeds up the mass: m α (ds/dθ)², averaged over the turn */
+            r.mean = S.al === 0 ? 0 : S.m * S.al * M.mean2(m) / 1e6;
+            return r;
+        },
+        out: function (S, r, H) {
+            var o = r.now, st = r.st, b = st.back * DEG, rows = [], i, dc = o.ma > 1e6, mu = Math.PI / 2 - Math.abs(o.ph), mum = Math.PI / 2 - Math.abs(r.ph.ph);
+            H.place('Stroke ' + show('len', st.s, 5), 'r ' + sig(C.fromSI('len', S.r), 4) + ', l ' + sig(C.fromSI('len', S.l), 4) + ', e ' + show('len', S.e, 4) + ', crank at ' + sig(S.th, 4) + '°');
+            H.status(dc ? 'At a dead centre' : 'Crank turns fully', 'primary');
+            H.facts([['Displacement, s', show('len', o.s, 5), 'From the outer dead centre'], ['Velocity, v', show('vms', o.v, 4), 'Positive away from the crank'], ['Acceleration, a', show('accel', o.a, 4), 'Positive away from the crank'], ['Rod angle, φ', dg(o.ph), 'Angular velocity ' + sig(o.w3, 4) + NB + 'rad/s'], ['Mechanical advantage', dc ? 'Infinite' : sig(o.ma, 4), 'Slider force ÷ crank pin force'], ['Input torque, T', tq(o.q.T), S.F === 0 && S.m === 0 ? 'No load entered' : 'Balances the slider']]);
+            H.note('The slider travels ' + show('len', st.s, 5) + ' for each half cycle. ' + (Math.abs(S.e) > 0 ? 'The two strokes take ' + sig(Math.max(b, 360 - b), 4) + '° and ' + sig(Math.min(b, 360 - b), 4) + '° of crank turn, a time ratio of ' + sig(st.q, 4) + '.' : 'Both strokes take half a turn.') + (S.l / S.r < 3 ? ' The rod is shorter than three times the crank radius, so the side force on the guide is high.' : ''));
+            H.table([['Stroke', show('len', st.s, 5), 'Between the dead centres'], ['Outer dead centre', 'θ ' + dg(M.wrap(st.t1)), 'Slider pin at ' + show('len', st.x1, 5) + ' from the crank axis'], ['Inner dead centre', 'θ ' + dg(M.wrap(st.t0)), 'Slider pin at ' + show('len', st.x0, 5)], ['Ratio of the stroke times', sig(st.q, 4), 'At constant crank speed'],
+                ['Maximum velocity', show('vms', Math.abs(r.vm.v), 4), 'At θ ' + dg(r.vm.th)], ['Maximum acceleration', show('accel', Math.abs(r.am.a), 4), 'At θ ' + dg(r.am.th)], ['Rod angular acceleration', sig(o.al3, 4) + NB + 'rad/s²', 'At this crank angle'], ['Transmission angle', dg(mu, 3), 'Minimum ' + dg(mum, 3) + ' at θ ' + dg(r.ph.th)],
+                ['Inertia force of the mass', show('force', -S.m * o.a, 4), 'Mass × acceleration, reversed'], ['Force in the connecting rod', show('force', o.q.S, 4), (o.q.S < 0 ? 'Compression. ' : 'Tension. ') + 'Maximum ' + show('force', Math.abs(r.Sm.q.S), 4) + ' at θ ' + dg(r.Sm.th)], ['Side force on the guide', show('force', Math.abs(o.q.side), 4), 'Maximum ' + show('force', Math.abs(r.side.q.side), 4)],
+                ['Maximum input torque', tq(r.Tm.q.T), 'At θ ' + dg(r.Tm.th)], ['Mean torque over the turn', tq(Math.abs(r.mean) < 1e-9 * Math.abs(r.Tm.q.T) ? 0 : r.mean), S.al === 0 ? 'Zero for a constant force and crank speed' : 'Speeds up the mass, with every angle taken at this crank speed'], ['Input power at this angle', show('watt', o.q.T * r.w, 4), 'Torque × angular velocity']]);
+            for (i = 0; i < 360; i += 15) { var q = r.sw[i]; rows.push([i + '°', sig(C.fromSI('len', q.s), 4), sig(C.fromSI('vms', q.v), 4), sig(C.fromSI('accel', q.a), 4), dg(q.ph, 3), sig(q.w3, 4), q.ma > 1e4 ? 'Infinite' : sig(q.ma, 3), sig(C.fromSI('moment', q.q.T), 4)]); }
+            H.grid(['θ', 's (' + C.unit('len') + ')', 'v (' + C.unit('vms') + ')', 'a (' + C.unit('accel') + ')', 'φ', 'ωr (rad/s)', 'Mechanical advantage', 'T (' + C.unit('moment') + ')'], rows, -1, 'clsTable');
+            H.bar('Slider crank', 's ' + show('len', o.s, 4) + ' · v ' + show('vms', o.v, 3) + ' · T ' + tq(o.q.T));
+        },
+        figs: function (S, r, H, w) { last = [S, r, H, w]; if (!play || !play.on()) { draw(S, r, H, w); } }
+    });
+    function draw(S, r, H, w) {
+        var full = H.two() ? 2 * w + 24 : w, o = r.now, xt = M.wrap(o.th) * DEG, W2 = Math.min(w, 520);
+        $('figA').innerHTML = D.crank({ W: Math.min(full, 760), r: S.r, l: S.l, e: S.e, now: o, st: r.st, dir: S.n < 0 ? -1 : 1, F: S.F, t: { s: 'Stroke ' + show('len', r.st.s, 5), e: 'e ' + show('len', S.e, 4), F: 'F ' + show('force', S.F, 4) } }) + U.legend([['ax-driven', 'Crank', 1], ['ax-part', 'Rod and slider', 1], ['mk-lway', 'Path of the crank pin']]);
+        function ch(id, nm, un, f) { $(id).innerHTML = U.chart({ W: W2, H: 220, series: [{ pts: r.sw.map(function (q, i) { return [i, f(q)]; }), cls: 'tp-s1' }], name: nm, unit: un, xName: 'Crank angle θ (°)', xmin: 0, xmax: 360, dots: [[xt, f(o), nm + ' ' + sig(f(o), 4) + ' ' + un, 'pl-dot']] }); }
+        ch('figB', 'Displacement', C.unit('len'), function (q) { return C.fromSI('len', q.s); });
+        ch('figC', 'Velocity', C.unit('vms'), function (q) { return C.fromSI('vms', q.v); });
+        ch('figD', 'Acceleration', C.unit('accel'), function (q) { return C.fromSI('accel', q.a); });
+        ch('figE', 'Rod angular velocity', 'rad/s', function (q) { return q.w3; });
+        ch('figF', 'Input torque', C.unit('moment'), function (q) { return C.fromSI('moment', q.q.T); });
+        ch('figG', 'Side force on the guide', C.unit('force'), function (q) { return C.fromSI('force', q.q.side); });
+    }
+    /* a click on a chart sets the crank angle */
+    D.pick(['figB', 'figC', 'figD', 'figE', 'figF', 'figG'], function (x, a, b) { if (last) { play.stop(true); D.move('in_th', x, a, b); } });
+    if ($('btnPlay')) {
+        play = D.player($('btnPlay'), 5, function (p) { if (last) { draw(last[0], Object.assign({}, last[1], { now: last[1].at(last[1].now.th + (last[0].n < 0 ? -1 : 1) * p * 2 * Math.PI) }), last[2], last[3]); } }, function () { if (last) { draw(last[0], last[1], last[2], last[3]); } });
+    }
+})();
+});
+</script>
+</body>
+</html>

@@ -12,13 +12,13 @@
     Pen.prototype.path = function (d, cls) { this.s += '<path d="' + d + '" class="' + cls + '"/>'; };
     Pen.prototype.circle = function (x, y, r, cls) { this.s += '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + f(Math.max(0, r)) + '" class="' + cls + '"/>'; };
     Pen.prototype.text = function (x, y, t, cls, anchor) { this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>'; };
-    Pen.prototype.head = function (x, y, ang, cls, s) { s = s || 6; var a1 = ang + 2.7, a2 = ang - 2.7; this.poly([[x, y], [x + s * Math.cos(a1), y + s * Math.sin(a1)], [x + s * Math.cos(a2), y + s * Math.sin(a2)]], cls); };
+    Pen.prototype.head = function (x, y, ang, cls, s) { if (cls === 'bs-dimhead') { window.CORE.slash(this, x, y, ang); return; } s = s || 6; var a1 = ang + 2.7, a2 = ang - 2.7; this.poly([[x, y], [x + s * Math.cos(a1), y + s * Math.sin(a1)], [x + s * Math.cos(a2), y + s * Math.sin(a2)]], cls); };
     /* an arrow from (x1, y1) to (x2, y2) */
     Pen.prototype.arrow = function (x1, y1, x2, y2, cls, s) {
         var a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1), h = s || 6;
         if (L < 2) { return; }
         this.line(x1, y1, x2 - (h - 1) * Math.cos(a), y2 - (h - 1) * Math.sin(a), cls === 'load' ? 'wd-load' : cls);
-        this.head(x2, y2, a, cls === 'load' ? 'wd-loadhead' : 'bs-dimhead', h);
+        this.head(x2, y2, a, cls === 'load' ? 'wd-loadhead' : 'wd-dimhead', h);
     };
     function svg(W, H, P, label) { return '<svg viewBox="0 0 ' + f(W) + ' ' + f(H) + '" width="' + f(W) + '" height="' + f(H) + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(label) + '">' + P.s + '</svg>'; }
 
@@ -201,7 +201,7 @@
                 }
             }
         });
-        var pad = 26, sc = Math.min((W - 2 * pad) / ((bx[1] - bx[0]) || 1), (H - 2 * pad - (o.dims && o.dims.D ? 18 : 0)) / ((bx[3] - bx[2]) || 1));
+        var pad = 26, sc = Math.min((W - 2 * pad) / ((bx[1] - bx[0]) || 1), (H - 2 * pad - (o.dims && o.dims.D ? 34 : 0)) / ((bx[3] - bx[2]) || 1));
         var ox = W / 2 - (bx[0] + bx[1]) / 2 * sc, oy = pad - bx[2] * sc;
         function SX(v) { return ox + v * sc; }
         function SY(v) { return oy + v * sc; }
@@ -233,7 +233,17 @@
         /* the outline: the sides of each part, and the edge of a flat one */
         o.parts.forEach(function (pt) {
             if (o.elev !== 90 && !pt.flat) {
-                [0, PI].forEach(function (th) { P.s += '<path d="M' + pt.mer.map(function (q) { var c = pr(q[0], th, q[1]); return f(SX(c[0])) + ' ' + f(SY(c[1])); }).join('L') + '" class="sh-edge"/>'; });
+                /* the outline of a surface of revolution: the places where the line of sight touches it, at sin θ = −nz sin e ÷ (nr cos e) */
+                var mm = resample(pt.mer, 160);
+                [1, -1].forEach(function (sd) {
+                    var dd = '', on = false;
+                    mm.forEach(function (q, i) {
+                        var a = mm[Math.max(0, i - 1)], b = mm[Math.min(mm.length - 1, i + 1)], s = -(-(b[0] - a[0])) * se / (((b[1] - a[1]) || 1e-12) * ce), ok = Math.abs(s) <= 1, th = Math.asin(Math.max(-1, Math.min(1, s)));
+                        if (ok || on) { var c = pr(q[0], sd > 0 ? th : PI - th, q[1]); dd += (on ? 'L' : 'M') + f(SX(c[0])) + ' ' + f(SY(c[1])); }
+                        on = ok;
+                    });
+                    P.s += '<path d="' + dd + '" class="sh-edge"/>';
+                });
             }
             if (pt.flat) {
                 var rr = Math.max(pt.mer[0][0], pt.mer[pt.mer.length - 1][0]), zz = pt.mer[0][1], ep = [];
@@ -259,7 +269,7 @@
         /* sizes: the diameter across the widest place, in the top view; the height beside the 3D view */
         if (o.dims && o.dims.D && o.elev === 90) {
             var rw = 0; o.parts.forEach(function (pt) { pt.mer.forEach(function (q) { rw = Math.max(rw, q[0] + (pt.t || 0) / 2); }); });
-            var yd = SY(rw) + 16;
+            var yd = SY(rw) + 32;
             P.line(SX(-rw), SY(0), SX(-rw), yd + 4, 'wd-ext'); P.line(SX(rw), SY(0), SX(rw), yd + 4, 'wd-ext');
             P.line(SX(-rw), yd, SX(rw), yd, 'wd-dim'); P.head(SX(-rw), yd, PI, 'bs-dimhead'); P.head(SX(rw), yd, 0, 'bs-dimhead');
             P.text(SX(0), yd - 6, o.dims.D, 'wd-dtxt cd-bg', 'middle');

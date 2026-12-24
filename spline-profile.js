@@ -324,7 +324,7 @@
         this.ext(anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, y - 11); this.ext(anchor === 'end' ? x : anchor === 'middle' ? x + w / 2 : x + w, y + 3);
         this.s += '<text x="' + f(x) + '" y="' + f(y) + '" class="' + cls + '"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + '>' + esc(t) + '</text>';
     };
-    Pen.prototype.dimH = function (xa, xb, ya, yb, y, t) {
+    Pen.prototype.dimH = function (xa, xb, ya, yb, y, t) { t = window.CORE.mm(t);
         var me = this;
         [[xa, ya], [xb, yb]].forEach(function (p) { var dn = y > p[1]; me.line(p[0], p[1] + (dn ? 3 : -3), p[0], y + (dn ? 4 : -4), 'wd-ext'); });
         this.line(xa, y, xb, y, 'wd-dim');
@@ -334,17 +334,17 @@
         else { this.label((xa + xb) / 2, y - (devs(t) ? 8 : 6), t, 'wd-dtxt', 'middle'); }
     };
     /* a size label: a string, or { t, up, lo } for a size with its deviations stacked small after it */
-    function lw(L) { if (!L) { return 0; } if (typeof L === 'string') { return L.length * 6.4; } var d = Math.max((L.up || '').length, (L.lo || '').length); return L.t.length * 6.4 + (d ? 4 + d * 5.3 : 0); }
+    function lw(L) { if (!L) { return 0; } if (typeof L === 'string') { return window.CORE.tl(L); } var d = Math.max((L.up || '').length, (L.lo || '').length); return window.CORE.tl(L.t) + (d ? 4 + d * 5.5 : 0); }
     function devs(L) { return L && typeof L === 'object' && (L.up || L.lo); }
     Pen.prototype.label = function (x, y, L, cls, anchor) {
         if (typeof L === 'string' || !L) { if (L) { this.text(x, y, L, cls, anchor); } return; }
-        var w = lw(L), x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, tw = L.t.length * 6.4;
+        var w = lw(L), x0 = anchor === 'end' ? x - w : anchor === 'middle' ? x - w / 2 : x, tw = window.CORE.tl(L.t);
         this.ext(x0, y - 11); this.ext(x0 + w, y + 4);
         this.s += '<text x="' + f(x0) + '" y="' + f(y) + '" class="' + cls + '">' + esc(L.t) + '</text>';
         if (devs(L)) { this.s += '<text x="' + f(x0 + tw + 4) + '" y="' + f(y - 5) + '" class="wd-dev">' + esc(L.up || '') + '</text><text x="' + f(x0 + tw + 4) + '" y="' + f(y + 4) + '" class="wd-dev">' + esc(L.lo || '') + '</text>'; }
     };
     /* a vertical size with its figure to the right, read across */
-    Pen.prototype.dimV = function (x, ya, yb, xFrom, L) {
+    Pen.prototype.dimV = function (x, ya, yb, xFrom, L) { L = window.CORE.mm(L);
         var me = this;
         [ya, yb].forEach(function (y) { me.line(xFrom + 2, y, x + 4, y, 'wd-ext'); });
         this.line(x, ya, x, yb, 'wd-dim');

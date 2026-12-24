@@ -159,7 +159,7 @@
         dh(xp, xr, [v * hp, f.sec === 'rd' ? Y(b / 2 - t) : Y(b - t)], yt, V.lab.s, 'r'); if (g > 0) { dh(xp - pg, xp, [v * hp, null], yt, V.lab.g, 'l'); }
         P.dimV(xe + 18, 0, Y(-t), [xe, f.half ? (xg + xw) / 2 : xe], V.lab.t);
         /* the diameter of the groove, its size line cut short towards the axis */
-        if (M && V.lab.d2) { var y2 = Y(-t), y3 = y2 + 40; P.line(xe + 18, y2, xe + 18, y3, 'wd-dim'); P.label(xe + 26, y2 + 26, V.lab.d2); }
+        if (M && V.lab.d2) { var y2 = Y(-t), y3 = y2 + 40; P.line(xe + 18, y2, xe + 18, y3, 'wd-dim'); P.label(xe + 26, y2 + 26, window.CORE.mm(V.lab.d2)); }
         return P.svg('The groove enlarged, with the ring and the part it holds', V.W);
     }
     /* the shaft end or housing in section, or the bearing in its housing. V: f, q, a, rec, W, lab { d1, d2, d4, F, a, rec } */
