@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatigue Safety Factor Calculator: Goodman and Gerber – Calculate Twice</title>
+    <meta name="description" content="Safety factor for steady and alternating stress after Goodman, modified Goodman, Gerber, Soderberg and ASME elliptic, with the corrected endurance limit.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/fatigue-safety-factor.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Fatigue Safety Factor Calculator: Goodman and Gerber – Calculate Twice">
+    <meta property="og:description" content="Safety factor for steady and alternating stress after Goodman, modified Goodman, Gerber, Soderberg and ASME elliptic, with the corrected endurance limit.">
+    <meta property="og:url" content="https://www.calculatetwice.com/fatigue-safety-factor.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fatigue Safety Factor Calculator: Goodman and Gerber – Calculate Twice">
+    <meta name="twitter:description" content="Safety factor for steady and alternating stress after Goodman, modified Goodman, Gerber, Soderberg and ASME elliptic, with the corrected endurance limit.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/fatigue-safety-factor.html#app", "name": "Fatigue Safety Factor Calculator", "alternateName": "Fatigue Safety Factor", "url": "https://www.calculatetwice.com/fatigue-safety-factor.html", "description": "Safety factor for steady and alternating stress after Goodman, modified Goodman, Gerber, Soderberg and ASME elliptic, with the corrected endurance limit.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Strength, Fatigue and Fracture", "about": [{"@type": "Thing", "name": "Fatigue Safety Factor"}, {"@type": "Thing", "name": "Strength, Fatigue and Fracture"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design: endurance limit, its factors, Neuber equation and the fatigue criteria.", "R. L. Norton, Machine Design: endurance limits of cast iron and aluminium.", "EN 10025-2, EN ISO 683-1, EN ISO 683-2, EN 10088-3, EN 1563 and EN 755-2: strengths of the materials."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/fatigue-safety-factor.html#webpage", "url": "https://www.calculatetwice.com/fatigue-safety-factor.html", "name": "Fatigue Safety Factor Calculator: Goodman and Gerber – Calculate Twice", "description": "Safety factor for steady and alternating stress after Goodman, modified Goodman, Gerber, Soderberg and ASME elliptic, with the corrected endurance limit.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "breadcrumb": {"@id": "https://www.calculatetwice.com/fatigue-safety-factor.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/fatigue-safety-factor.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/fatigue-safety-factor.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Vessels", "item": "https://www.calculatetwice.com/#sec-structures-and-vessels"}, {"@type": "ListItem", "position": 3, "name": "Strength, Fatigue and Fracture", "item": "https://www.calculatetwice.com/#grp-strength-fatigue-fracture"}, {"@type": "ListItem", "position": 4, "name": "Fatigue Safety Factor", "item": "https://www.calculatetwice.com/fatigue-safety-factor.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#fatigue-safety-factor">Fatigue Safety Factor</a>
+        <a href="#load">Load</a>
+        <a href="#material">Material</a>
+        <a href="#limit">Endurance Limit</a>
+        <a href="#notch">Notch</a>
+        <a href="#criterion">Criterion</a>
+        <a href="#checks">Criteria</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="fatigue-safety-factor">
+        <h1 class="mb-3">Fatigue Safety Factor</h1>
+        <p>Check a part under combined steady and alternating stress. The page corrects the endurance limit for surface, size, load, temperature and reliability, applies the notch factor, and gives the safety factor after Goodman, modified Goodman, Gerber, Soderberg and ASME elliptic.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Fatigue Safety Factor</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#load" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln fa-l1"></span>Goodman</li>
+                <li><span class="sm-ln fa-l2"></span>Gerber</li>
+                <li><span class="sm-ln fa-l3"></span>Soderberg</li>
+                <li><span class="sm-ln fa-l4"></span>ASME elliptic</li>
+                <li><span class="sm-ln fa-ly"></span>Yield</li>
+                <li><span class="sm-sw fa-ls"></span>Safe by the criterion</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_ld">
+            <label for="in_ld">Kind of stress</label>
+            <select class="form-select" id="in_ld" data-k="ld"><option value="b">Bending</option><option value="a">Axial</option><option value="t">Torsion</option></select>
+        </div>
+        <div class="calc-row" id="r_by">
+            <span class="calc-label" id="byLabel">Stress given as</span>
+            <div class="btn-group" role="group" aria-labelledby="byLabel">
+                <input type="radio" class="btn-check" name="by" id="by_am" value="am" data-k="by" autocomplete="off"><label class="btn btn-outline-secondary" for="by_am">Mean and alternating</label>
+                <input type="radio" class="btn-check" name="by" id="by_mm" value="mm" data-k="by" autocomplete="off"><label class="btn btn-outline-secondary" for="by_mm">Greatest and least</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_sm">
+            <label for="in_sm">Mean stress, σm<span class="calc-hint">Nominal stress without the notch</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sm" data-k="sm" data-kind="stress" data-min="-10000.0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sa">
+            <label for="in_sa">Alternating stress, σa<span class="calc-hint">Half the range</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sa" data-k="sa" data-kind="stress" data-min="0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sx">
+            <label for="in_sx">Greatest stress, σmax<span class="calc-hint">Nominal stress without the notch</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sx" data-k="sx" data-kind="stress" data-min="-10000.0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sn">
+            <label for="in_sn">Least stress, σmin</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sn" data-k="sn" data-kind="stress" data-min="-10000.0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Material</h2>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Material<span class="calc-hint">Strengths for sections up to 16 to 40 mm</span></label>
+            <select class="form-select" id="in_m" data-k="m"><option value="s235">Structural steel S235</option><option value="s355">Structural steel S355</option><option value="c45n">Carbon steel C45, normalised</option><option value="c45q">Carbon steel C45, quenched and tempered</option><option value="cr42">Alloy steel 42CrMo4, quenched and tempered</option><option value="cr34">Alloy steel 34CrNiMo6, quenched and tempered</option><option value="a304">Stainless steel 1.4301</option><option value="gjs">Ductile cast iron EN-GJS-400-15</option><option value="al60">Aluminium alloy EN AW-6082 T6</option><option value="own">User-defined values, steel</option></select>
+        </div>
+        <div class="calc-row" id="r_Su">
+            <label for="in_Su">Tensile strength, Sut</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Su" data-k="Su" data-kind="stress" data-min="50" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Sy">
+            <label for="in_Sy">Yield strength, Sy</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sy" data-k="Sy" data-kind="stress" data-min="20" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+
+    <section id="limit">
+        <h2 class="border-top pt-4 mt-5">Endurance Limit</h2>
+        <div class="calc-row" id="r_se">
+            <span class="calc-label" id="seLabel">Corrected endurance limit</span>
+            <div class="btn-group" role="group" aria-labelledby="seLabel">
+                <input type="radio" class="btn-check" name="se" id="se_est" value="est" data-k="se" autocomplete="off"><label class="btn btn-outline-secondary" for="se_est">Estimated</label>
+                <input type="radio" class="btn-check" name="se" id="se_own" value="own" data-k="se" autocomplete="off"><label class="btn btn-outline-secondary" for="se_own">Given</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_Se">
+            <label for="in_Se">Corrected endurance limit, Se<span class="calc-hint">Of the part, without the notch</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Se" data-k="Se" data-kind="stress" data-min="1" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_fin">
+            <label for="in_fin">Surface</label>
+            <select class="form-select" id="in_fin" data-k="fin"><option value="pol">Polished</option><option value="ground">Ground</option><option value="mach">Machined or cold-drawn</option><option value="hot">Hot-rolled</option><option value="forge">As forged</option></select>
+        </div>
+        <div class="calc-row" id="r_sh">
+            <label for="in_sh">Section</label>
+            <select class="form-select" id="in_sh" data-k="sh"><option value="rot">Round, turning</option><option value="fix">Round, not turning</option><option value="rect">Rectangular, not turning</option></select>
+        </div>
+        <div class="calc-row" id="r_d">
+            <label for="in_d">Diameter</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d" data-k="d" data-kind="len" data-min="0.5" data-max="1000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_h">
+            <label for="in_h">Height of the section</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_h" data-k="h" data-kind="len" data-min="0.5" data-max="2000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_b">
+            <label for="in_b">Width of the section</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_b" data-k="b" data-kind="len" data-min="0.5" data-max="2000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_T">
+            <label for="in_T">Temperature</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_T" data-k="T" data-kind="temp" data-min="-50" data-max="538" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="temp"></span></div>
+        </div>
+        <div class="calc-row" id="r_R">
+            <label for="in_R">Reliability</label>
+            <select class="form-select" id="in_R" data-k="R"><option value="50">50 %</option><option value="90">90 %</option><option value="95">95 %</option><option value="99">99 %</option><option value="99.9">99.9 %</option><option value="99.99">99.99 %</option><option value="99.999">99.999 %</option><option value="99.9999">99.9999 %</option></select>
+        </div>
+        <div class="calc-row" id="r_kx">
+            <label for="in_kx">Other factors<span class="calc-hint">Corrosion, plating or welding below 1, shot peening above 1</span></label>
+            <input type="number" class="form-control" id="in_kx" data-k="kx" data-min="0.01" data-max="2" data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="notch">
+        <h2 class="border-top pt-4 mt-5">Notch</h2>
+        <div class="calc-row" id="r_nt">
+            <span class="calc-label" id="ntLabel">Notch factor<span class="calc-hint">The estimate holds for steel</span></span>
+            <div class="btn-group" role="group" aria-labelledby="ntLabel">
+                <input type="radio" class="btn-check" name="nt" id="nt_kf" value="kf" data-k="nt" autocomplete="off"><label class="btn btn-outline-secondary" for="nt_kf">Given</label>
+                <input type="radio" class="btn-check" name="nt" id="nt_kt" value="kt" data-k="nt" autocomplete="off"><label class="btn btn-outline-secondary" for="nt_kt">From Kt and the radius</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_Kf">
+            <label for="in_Kf">Fatigue stress concentration factor, Kf<span class="calc-hint">1 without a notch</span></label>
+            <input type="number" class="form-control" id="in_Kf" data-k="Kf" data-min="1" data-max="20" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_Kt">
+            <label for="in_Kt">Stress concentration factor, Kt</label>
+            <input type="number" class="form-control" id="in_Kt" data-k="Kt" data-min="1" data-max="20" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_r">
+            <label for="in_r">Radius of the notch</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_r" data-k="r" data-kind="len" data-min="0.01" data-max="500" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_km">
+            <span class="calc-label" id="kmLabel">Notch factor on the mean stress<span class="calc-hint">Yes is conservative. No only for a ductile metal that yields locally at the notch</span></span>
+            <div class="btn-group" role="group" aria-labelledby="kmLabel">
+                <input type="radio" class="btn-check" name="km" id="km_y" value="y" data-k="km" autocomplete="off"><label class="btn btn-outline-secondary" for="km_y">Yes</label>
+                <input type="radio" class="btn-check" name="km" id="km_n" value="n" data-k="km" autocomplete="off"><label class="btn btn-outline-secondary" for="km_n">No</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="criterion">
+        <h2 class="border-top pt-4 mt-5">Criterion</h2>
+        <div class="calc-row" id="r_cr">
+            <label for="in_cr">Criterion</label>
+            <select class="form-select" id="in_cr" data-k="cr"><option value="mg">Modified Goodman</option><option value="go">Goodman</option><option value="ge">Gerber</option><option value="so">Soderberg</option><option value="el">ASME elliptic</option></select>
+        </div>
+        <div class="calc-row" id="r_pa">
+            <label for="in_pa">Stress that increases in an overload</label>
+            <select class="form-select" id="in_pa" data-k="pa"><option value="p">Mean and alternating stress together</option><option value="a">Alternating stress only</option><option value="m">Mean stress only</option></select>
+        </div>
+        <div class="calc-row" id="r_nr">
+            <label for="in_nr">Safety factor required</label>
+            <input type="number" class="form-control" id="in_nr" data-k="nr" data-min="1" data-max="20" data-d="2" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Criteria</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A part that carries a load once can still fail after many repetitions. Below the endurance limit the life of steel is unlimited, at least in dry air.</li>
+            <li>The endurance limit of a polished test bar falls with a rough surface, size, heat, the kind of load and the reliability required. The page multiplies one factor for each.</li>
+            <li>A steady tensile stress consumes part of the strength. The criteria draw a line between the endurance limit and a static strength. A load below the line has an unlimited life.</li>
+            <li>Goodman is conservative and simple. Gerber follows the middle of the test points for ductile metals. Soderberg is the most conservative, as it ends at the yield strength.</li>
+            <li>The modified Goodman line also checks the first cycle for yield.</li>
+            <li>The result depends on how the load increases. When the mean stress is constant, as in a preloaded bolt, the safety factor applies only to the alternating part.</li>
+            <li>Click the diagram to move the load point.</li>
+            <li>Aluminium has no true endurance limit. The value here is for 5 × 10⁸ cycles.</li>
+            <li>The factors are averages of many tests. Verify a critical part by test.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design: endurance limit, its factors, Neuber equation and the fatigue criteria.</li>
+            <li>R. L. Norton, Machine Design: endurance limits of cast iron and aluminium.</li>
+            <li>EN 10025-2, EN ISO 683-1, EN ISO 683-2, EN 10088-3, EN 1563 and EN 755-2: strengths of the materials.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Stress</h3>
+<dl class="eq-list">
+<dt>Mean and alternating part</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>m</sub> = <span class="eq-fr"><span><var>σ</var><sub>max</sub> + <var>σ</var><sub>min</sub></span><span>2</span></span></span><span class="eq-one"><var>σ</var><sub>a</sub> = <span class="eq-fr"><span><var>σ</var><sub>max</sub> − <var>σ</var><sub>min</sub></span><span>2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean nominal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating nominal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>max</sub></span></th><td>Greatest nominal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>min</sub></span></th><td>Least nominal stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>At the notch</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>am</sub> = <var>K</var><sub>f</sub> <var>σ</var><sub>a</sub></span><span class="eq-one"><var>σ</var><sub>mm</sub> = <var>K</var><sub>f</sub> <var>σ</var><sub>m</sub></span></span><span class="eq-note">The mean stress is unchanged when the notch factor is not applied to it</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Fatigue stress concentration factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating nominal stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean nominal stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Notch factor of steel after Neuber</dt><dd><span class="eq"><span class="eq-one"><var>K</var><sub>f</sub> = 1 + <span class="eq-fr"><span><var>K</var><sub>t</sub> − 1</span><span>1 + √<var>a</var> / <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>r</var></span></span></span></span></span><span class="eq-one">√<var>a</var> = 0.246 − 3.08×10<sup>−3</sup> <var>S</var> + 1.51×10<sup>−5</sup> <var>S</var><sup>2</sup> − 2.67×10<sup>−8</sup> <var>S</var><sup>3</sup></span><span class="eq-one">√<var>a</var> = 0.190 − 2.51×10<sup>−3</sup> <var>S</var> + 1.35×10<sup>−5</sup> <var>S</var><sup>2</sup> − 2.67×10<sup>−8</sup> <var>S</var><sup>3</sup></span></span><span class="eq-note">The second line is for bending and axial stress, the third for torsion</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Fatigue stress concentration factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>t</sub></span></th><td>Stress concentration factor</td><td>–</td></tr><tr><th scope="row"><span class="eq">√<var>a</var></span></th><td>Neuber constant</td><td>√in</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of the notch</td><td>in</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Tensile strength in ksi</td><td>ksi</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Endurance Limit</h3>
+<dl class="eq-list">
+<dt>Test bar, steel</dt><dd><span class="eq"><span class="eq-one"><var>S</var><sub>e</sub>′ = 0.5 <var>S</var><sub>ut</sub> up to 700 MPa</span></span><span class="eq-note">Cast iron: 0.4 S<sub>ut</sub> up to 160 MPa. Aluminium: 0.4 S<sub>ut</sub> up to 130 MPa at 5 × 10⁸ cycles</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub>′</span></th><td>Endurance limit of the polished test bar</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>ut</sub></span></th><td>Tensile strength. For torsion 0.67 times the tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Part</dt><dd><span class="eq"><var>S</var><sub>e</sub> = <var>k</var><sub>a</sub> <var>k</var><sub>b</sub> <var>k</var><sub>c</sub> <var>k</var><sub>d</sub> <var>k</var><sub>e</sub> <var>k</var><sub>f</sub> <var>S</var><sub>e</sub>′</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub></span></th><td>Endurance limit of the part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>a</sub></span></th><td>Surface factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>b</sub></span></th><td>Size factor, 1 for axial stress</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>c</sub></span></th><td>Load factor: 1 bending, 0.85 axial, 0.59 torsion</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>d</sub></span></th><td>Temperature factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>e</sub></span></th><td>Reliability factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>k</var><sub>f</sub></span></th><td>Other factors</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub>′</span></th><td>Endurance limit of the polished test bar</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Surface</dt><dd><span class="eq"><var>k</var><sub>a</sub> = <var>a</var> <var>S</var><sub>ut</sub><sup><var>b</var></sup></span><span class="eq-note">1 for a polished surface</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>a</sub></span></th><td>Surface factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Coefficient of the surface: 1.58 ground, 4.51 machined, 57.7 hot-rolled, 272 as forged</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Exponent of the surface: −0.085, −0.265, −0.718, −0.995 in the same order</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>ut</sub></span></th><td>Tensile strength. For torsion 0.67 times the tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Size</dt><dd><span class="eq"><span class="eq-one"><var>k</var><sub>b</sub> = 1.24 <var>d</var><sub>e</sub><sup>−0.107</sup> up to 51 mm</span><span class="eq-one"><var>k</var><sub>b</sub> = 1.51 <var>d</var><sub>e</sub><sup>−0.157</sup> above</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>b</sub></span></th><td>Size factor, 1 for axial stress</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>d</var><sub>e</sub></span></th><td>Effective diameter</td><td>mm</td></tr></tbody></table></dd>
+<dt>Effective diameter</dt><dd><span class="eq"><span class="eq-one"><var>d</var><sub>e</sub> = <var>d</var> for a rotating round bar</span><span class="eq-one"><var>d</var><sub>e</sub> = 0.37 <var>d</var> for a round bar that does not rotate</span><span class="eq-one"><var>d</var><sub>e</sub> = 0.808 <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>h</var> <var>w</var></span></span> for a rectangle</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>d</var><sub>e</sub></span></th><td>Effective diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>d</var></span></th><td>Diameter</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Height of a rectangular section</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>w</var></span></th><td>Width of a rectangular section</td><td>mm</td></tr></tbody></table></dd>
+<dt>Temperature</dt><dd><span class="eq"><var>k</var><sub>d</sub> = 0.975 + 0.432×10<sup>−3</sup> <var>T</var><sub>F</sub> − 0.115×10<sup>−5</sup> <var>T</var><span class="eq-ss"><sup>2</sup><sub>F</sub></span> + 0.104×10<sup>−8</sup> <var>T</var><span class="eq-ss"><sup>3</sup><sub>F</sub></span> − 0.595×10<sup>−12</sup> <var>T</var><span class="eq-ss"><sup>4</sup><sub>F</sub></span></span><span class="eq-note">For steel from 70 to 1000 °F. Below room temperature the value for 70 °F is used</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>d</sub></span></th><td>Temperature factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>T</var><sub>F</sub></span></th><td>Temperature in °F</td><td>°F</td></tr></tbody></table></dd>
+<dt>Reliability</dt><dd><span class="eq"><var>k</var><sub>e</sub> = 1 − 0.08 <var>z</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var><sub>e</sub></span></th><td>Reliability factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>z</var></span></th><td>Standard deviations for the reliability, 1.645 for 95 % and 2.326 for 99 %</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Safety Factor, Both Parts Increasing</h3>
+<dl class="eq-list">
+<dt>Goodman</dt><dd><span class="eq"><span class="eq-fr"><span>1</span><span><var>n</var><sub>f</sub></span></span> = <span class="eq-fr"><span><var>σ</var><sub>am</sub></span><span><var>S</var><sub>e</sub></span></span> + <span class="eq-fr"><span><var>σ</var><sub>mm</sub></span><span><var>S</var><sub>ut</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>f</sub></span></th><td>Safety factor against fatigue</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub></span></th><td>Endurance limit of the part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>ut</sub></span></th><td>Tensile strength. For torsion 0.67 times the tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Yield</dt><dd><span class="eq"><var>n</var><sub>y</sub> = <span class="eq-fr"><span><var>S</var><sub>y</sub></span><span><var>σ</var><sub>am</sub> + |<var>σ</var><sub>mm</sub>|</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>y</sub></span></th><td>Safety factor against yield</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength. For torsion 0.577 times the yield strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Modified Goodman</dt><dd><span class="eq"><var>n</var> = smaller of <var>n</var><sub>f</sub> and <var>n</var><sub>y</sub></span><span class="eq-note">The Goodman line, cut off by the yield line</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>f</sub></span></th><td>Safety factor against fatigue</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>y</sub></span></th><td>Safety factor against yield</td><td>–</td></tr></tbody></table></dd>
+<dt>Gerber</dt><dd><span class="eq"><var>n</var><sub>f</sub> = <span class="eq-fr"><span>2</span><span><span class="eq-fr"><span><var>σ</var><sub>am</sub></span><span><var>S</var><sub>e</sub></span></span> + <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>σ</var><sub>am</sub></span><span><var>S</var><sub>e</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup> + 4 <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>σ</var><sub>mm</sub></span><span><var>S</var><sub>ut</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>2</sup></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>f</sub></span></th><td>Safety factor against fatigue</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>ut</sub></span></th><td>Tensile strength. For torsion 0.67 times the tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub></span></th><td>Endurance limit of the part</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Soderberg</dt><dd><span class="eq"><span class="eq-fr"><span>1</span><span><var>n</var><sub>f</sub></span></span> = <span class="eq-fr"><span><var>σ</var><sub>am</sub></span><span><var>S</var><sub>e</sub></span></span> + <span class="eq-fr"><span><var>σ</var><sub>mm</sub></span><span><var>S</var><sub>y</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>f</sub></span></th><td>Safety factor against fatigue</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub></span></th><td>Endurance limit of the part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength. For torsion 0.577 times the yield strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>ASME elliptic</dt><dd><span class="eq"><var>n</var><sub>f</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>1</span><span>(<var>σ</var><sub>am</sub> / <var>S</var><sub>e</sub>)<sup>2</sup> + (<var>σ</var><sub>mm</sub> / <var>S</var><sub>y</sub>)<sup>2</sup></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>f</sub></span></th><td>Safety factor against fatigue</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub></span></th><td>Endurance limit of the part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength. For torsion 0.577 times the yield strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Mean stress in compression</dt><dd><span class="eq"><var>n</var><sub>f</sub> = <span class="eq-fr"><span><var>S</var><sub>e</sub></span><span><var>σ</var><sub>am</sub></span></span></span><span class="eq-note">The benefit of a negative mean stress is neglected</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>f</sub></span></th><td>Safety factor against fatigue</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub></span></th><td>Endurance limit of the part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">One Part Increasing</h3>
+<dl class="eq-list">
+<dt>Alternating stress only</dt><dd><span class="eq"><var>n</var> = amplitude on the line at <var>σ</var><sub>mm</sub>, divided by <var>σ</var><sub>am</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Mean stress only</dt><dd><span class="eq"><var>n</var> = mean stress on the line at <var>σ</var><sub>am</sub>, divided by <var>σ</var><sub>mm</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Safety factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>am</sub></span></th><td>Alternating stress at the notch</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>mm</sub></span></th><td>Mean stress at the notch</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="fatigue-life.html">Fatigue Life</a><span class="text-body-secondary">Cycles to failure under a repeated stress.</span></li>
+            <li><a href="cumulative-fatigue-damage.html">Cumulative Fatigue Damage</a><span class="text-body-secondary">Several loads added with Miner's rule.</span></li>
+            <li><a href="stepped-shaft.html">Stepped Shaft</a><span class="text-body-secondary">Bending, deflection and fatigue of a shaft with steps.</span></li>
+            <li><a href="mohrs-circle.html">Mohr's Circle</a><span class="text-body-secondary">Principal stresses of any state of stress.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#fatigue-safety-factor" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="state-chart.js?v=23ad102a53"></script>
+<script src="fatigue.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, F = window.FATIGUE, Q = window.STATECHART;
+    if (!U || !D || !F || !Q) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    var SET = null, LAST = null, LD = { b: 'Bending', a: 'Axial', t: 'Torsion' };
+    function mp(v, n) { return show('stress', Math.abs(v) < 1e-9 ? 0 : v, n || 4).replace('-', '−'); }
+    function bare(v) { return sig(C.fromSI('stress', Math.abs(v) < 1e-9 ? 0 : v), 3).replace('-', '−'); }
+    function sf(n) { return isFinite(n) ? n > 999 ? 'Over 999' : sig(n, 3) : 'No limit'; }
+    U.page({
+        key: 'ct.fatsf.v1', anchor: 'fatigue-safety-factor', name: 'Fatigue',
+        def: { u: 'si', ld: 'b', by: 'am', sm: 100, sa: 50, sx: 150, sn: 50, m: 'c45q', Su: 650, Sy: 430, se: 'est', Se: 200, fin: 'mach', sh: 'rot', d: 30, h: 40, b: 20, T: 20, R: '99', kx: 1, nt: 'kt', Kf: 1.4, Kt: 1.6, r: 2, km: 'y', cr: 'mg', pa: 'p', nr: 1.5 },
+        init: function () { $('figA').addEventListener('click', function (ev) { var v = SET && Q.pick($('figA'), ev); if (v) { SET(C.toSI('stress', v[0]), C.toSI('stress', v[1])); } }); },
+        rows: function (S) {
+            var am = S.by === 'am', e = S.se === 'est', fr = function (k, h) { $('r_' + k).hidden = h; }; fr('sm', !am); fr('sa', !am); fr('sx', am); fr('sn', am); fr('Su', S.m !== 'own'); fr('Sy', S.m !== 'own'); fr('Se', e); ['fin', 'T', 'R', 'kx'].forEach(function (k) { fr(k, !e); }); fr('sh', !e || S.ld === 'a'); fr('d', !e || S.ld === 'a' || S.sh === 'rect'); fr('h', !e || S.ld === 'a' || S.sh !== 'rect'); fr('b', !e || S.ld === 'a' || S.sh !== 'rect');
+            fr('Kf', S.nt !== 'kf'); fr('Kt', S.nt !== 'kt'); fr('r', S.nt !== 'kt'); fr('km', S.nt === 'kf' && S.Kf === 1);
+            SET = function (m, a) { var r = LAST, w; if (!r || r.err || a < 0) { return; } m = m / r.Km; a = a / r.Kf; w = am ? { sm: m, sa: a } : { sx: m + a, sn: m - a }; Object.keys(w).forEach(function (k) { S[k] = +w[k].toPrecision(3); }); window.FUI.fill(S); $('in_ld').dispatchEvent(new Event('change')); };
+        },
+        after: function (S, k) {
+            if (k === 'by') { if (S.by === 'mm') { S.sx = S.sm + S.sa; S.sn = S.sm - S.sa; } else { S.sm = (S.sx + S.sn) / 2; S.sa = Math.max(0, (S.sx - S.sn) / 2); } return true; } if (k === 'm' && S.m === 'own' && LAST && LAST.mt) { S.Su = LAST.mt[2]; S.Sy = LAST.mt[1]; return true; } if (k === 'se' && S.se === 'own' && LAST && LAST.Se) { S.Se = +LAST.Se.toPrecision(4); return true; }
+        },
+        calc: function (S) {
+            var t = S.ld === 't', mt = S.m === 'own' ? ['User-defined values', S.Sy, S.Su, 'st'] : F.MAT[S.m], sm = S.by === 'am' ? S.sm : (S.sx + S.sn) / 2, sa = S.by === 'am' ? S.sa : (S.sx - S.sn) / 2, r = { mt: mt, sm: sm, sa: sa }, k, nb;
+            if (sa < 0) { return LAST = { err: 'The greatest stress must not lie below the least stress.', badge: 'Check the stresses' }; } if (!(sa > 0) && sm === 0) { return LAST = { err: 'Enter a stress.', badge: 'No stress' }; } if (mt[1] > mt[2]) { return LAST = { err: 'The yield strength must not be above the tensile strength.', badge: 'Check the strengths' }; }
+            r.Su = mt[2] * (t ? 0.67 : 1); r.Sy = mt[1] * (t ? 0.577 : 1); nb = S.nt === 'kt' ? F.neuber(S.Kt, S.r, mt[2], t) : null; r.nb = nb; r.Kf = nb ? nb.Kf : S.Kf; r.Km = S.km === 'y' ? r.Kf : 1;
+            if (S.se === 'est') { r.bar = F.bar(mt[2], mt[3]); r.de = S.sh === 'rot' ? S.d : S.sh === 'fix' ? 0.37 * S.d : 0.808 * Math.sqrt(S.h * S.b); k = r.k = { a: S.fin === 'pol' ? 1 : F.surface(S.fin, mt[2]), b: S.ld === 'a' ? 1 : F.size(r.de), c: t ? 0.59 : S.ld === 'a' ? 0.85 : 1, d: F.temp(S.T), e: F.rel(S.R), f: S.kx }; r.Se = r.bar.S * k.a * k.b * k.c * k.d * k.e * k.f; } else { r.Se = S.Se; }
+            r.a = r.Kf * sa; r.m = r.Km * sm; r.all = {}; ['mg', 'go', 'ge', 'so', 'el', 'y'].forEach(function (c) { r.all[c] = F.factor(c, r.a, r.m, r.Se, r.Su, r.Sy, S.pa); }); r.n = r.all[S.cr]; r.ny = r.all.y; r.ok = r.n >= S.nr && r.ny >= S.nr; r.ne = F.CRIT; return LAST = r;
+        },
+        out: function (S, r, H) {
+            var t = [], C2 = F.CRIT, nm = C2[S.cr], y = r.ny < r.n * (1 - 1e-9), g = Math.min(r.n, r.ny);
+            H.place('Safety factor ' + sf(g), nm + ', ' + (S.m === 'own' ? 'user-defined material' : r.mt[0].charAt(0).toLowerCase() + r.mt[0].slice(1))); H.status(g < 1 ? (r.ny < 1 ? 'Yields' : 'Fails by fatigue') : r.ok ? 'Lasts' : 'Too little margin', g < 1 ? 'danger' : r.ok ? 'success' : 'warning');
+            H.facts([['Safety factor, fatigue', sf(r.n), nm + ', needs ' + sig(S.nr, 3), r.n >= S.nr], ['Safety factor, yield', sf(r.ny), 'Stress up to ' + mp(r.a + Math.abs(r.m)), r.ny >= S.nr], ['Endurance limit of the part, Se', mp(r.Se), r.k ? 'Test bar ' + mp(r.bar.S) : 'Given'], ['Alternating stress at the notch', mp(r.a), 'Kf ' + sig(r.Kf, 3)], ['Mean stress at the notch', mp(r.m), r.Km === 1 && r.Kf !== 1 ? 'Without the notch factor' : ''], ['Stress ratio', r.sm + r.sa !== 0 ? sig((r.sm - r.sa) / (r.sm + r.sa), 3).replace('-', '−') : '–', 'Least ÷ greatest stress']]);
+            if (y) { t.push('Yield in the first cycle governs, not fatigue.'); } var st0 = r.Sy / (r.a + Math.abs(r.m)); if (st0 < 1) { t.push('The greatest stress exceeds the yield strength. Its static safety factor is ' + sig(st0, 3) + '.'); } if (r.n < 1 && r.a > 0) { t.push('The part has a limited life. The Fatigue Life page gives the cycles.'); } if (r.m < 0) { t.push('The mean stress is compressive. Its benefit is neglected.'); } if (r.mt[3] === 'al') { t.push('Aluminium has no endurance limit. The limit is for 5 × 10⁸ cycles.'); } if (r.mt[3] !== 'st' && (S.nt === 'kt' || S.se === 'est')) { t.push('The factors come from tests of steel, so they are indicative only.'); } H.note(t.join(' '));
+            H.grid(['Criterion', 'Safety factor', 'Alternating stress allowed at this mean stress', 'Result'], ['mg', 'go', 'ge', 'so', 'el', 'y'].map(function (c) { return [c === 'y' ? 'Yield' : C2[c], sf(r.all[c]), mp(F.allow(c, r.m, r.Se, r.Su, r.Sy)), r.all[c] >= S.nr ? 'Pass' : r.all[c] >= 1 ? 'Below the factor required' : 'Fail']; }), ['mg', 'go', 'ge', 'so', 'el'].indexOf(S.cr));
+            var k = r.k; H.table([['Nominal mean stress, σm', mp(r.sm), ''], ['Nominal alternating stress, σa', mp(r.sa), ''], ['Greatest and least nominal stress', mp(r.sm + r.sa) + ' and ' + mp(r.sm - r.sa), ''], ['Tensile strength, Sut', mp(r.Su), S.ld === 't' ? 'In shear, 0.67 × ' + mp(r.mt[2]) : r.mt[0]], ['Yield strength, Sy', mp(r.Sy), S.ld === 't' ? 'In shear, 0.577 × ' + mp(r.mt[1]) : '']]
+                .concat(k ? [['Endurance limit of the test bar', mp(r.bar.S), r.bar.N > 1e7 ? 'At 5 × 10⁸ cycles' : ''], ['Surface factor, ka', sig(k.a, 4), ''], ['Size factor, kb', sig(k.b, 4), S.ld === 'a' ? 'Axial stress has no size effect' : 'Effective diameter ' + show('len', r.de, 4)], ['Load factor, kc', sig(k.c, 3), LD[S.ld]], ['Temperature factor, kd', sig(k.d, 4), ''], ['Reliability factor, ke', sig(k.e, 4), S.R + ' %'], ['Other factors, kf', sig(k.f, 4), '']] : []).concat([['Endurance limit of the part, Se', mp(r.Se), '']]).concat(r.nb ? [['Neuber constant, a', show('len', r.nb.a, 3), 'Notch sensitivity ' + sig(r.nb.q, 3)]] : []).concat([['Fatigue stress concentration factor, Kf', sig(r.Kf, 4), ''], ['Alternating stress at the notch', mp(r.a), ''], ['Mean stress at the notch', mp(r.m), ''], ['Safety factor, ' + nm, sf(r.n), ''], ['Safety factor, yield', sf(r.ny), ''], ['Static safety factor of the greatest stress', sf(r.Sy / (r.a + Math.abs(r.m))), 'Yield strength ÷ (alternating + mean stress)']]));
+            H.bar('Safety factor ' + sf(g), nm + ' ' + sf(r.n) + ' · yield ' + sf(r.ny) + ' · Se ' + mp(r.Se));
+        },
+        figs: function (S, r, H, w) {
+            var X = function (v) { return C.fromSI('stress', v); }, x0 = Math.min(0, r.m * 1.25, r.m < 0 ? -0.25 * r.Sy : 0), x1 = Math.max(r.Su, r.m * 1.1), top = Math.max(r.Se * 1.25, r.a * 1.15), A = function (k, all) { var p = [], i, m, v, o = 1; for (i = 0; i <= 240; i++) { m = x0 + (x1 - x0) * i / 240; v = F.allow(k, m, r.Se, r.Su, r.Sy); if (all || v > 0 || o > 0) { p.push([X(m), X(v)]); } else { p.push(null); } o = v; } return p; }, safe = A(S.cr, 1).concat([[X(x1), 0], [X(x0), 0]]), pth = [], e = r.n, lim = isFinite(e) && e < 1e4 ? S.pa === 'p' ? [r.m * e, r.a * e] : S.pa === 'a' ? [r.m, r.a * e] : [r.m * e, r.a] : null, from = S.pa === 'p' ? [0, 0] : S.pa === 'a' ? [r.m, 0] : [0, r.a], end = lim && e > 1 ? lim : [r.m, r.a]; pth = [[X(from[0]), X(from[1])], [X(end[0]), X(end[1])]];
+            $('figA').innerHTML = Q.plot({ W: Math.min(w, 560), H: 330, pick: 1, name: 'Alternating stress over mean stress', x: { min: X(x0), max: X(x1), name: 'Mean stress (' + C.unit('stress') + ')' }, y: { min: 0, max: X(top), name: 'Alternating stress (' + C.unit('stress') + ')' }, areas: [{ pts: safe, cls: 'fa-safe' }], curves: [{ pts: A('go'), cls: 'fa-c1' }, { pts: A('ge'), cls: 'fa-c2' }, { pts: A('so'), cls: 'fa-c3' }, { pts: A('el'), cls: 'fa-c4' }, { pts: A('y'), cls: 'fa-cy' }], paths: [{ pts: pth, cls: 'fa-path' }], dots: (lim && e > 1.02 ? [{ x: X(lim[0]), y: X(lim[1]), cls: 'mc-ptg', r: 3.5, tip: 'Limit' }] : []).concat([{ x: X(r.m), y: X(r.a), label: 'Load, factor ' + sf(Math.min(r.n, r.ny)), side: 'u' }]) });
+            $('figB').innerHTML = F.wave({ max: r.sm + r.sa, min: r.sm - r.sa, lab: bare, name: S.ld === 't' ? 'τ' : 'σ', nm: S.ld === 't' ? ['τmax', 'τm', 'τmin', 'τa'] : ['σmax', 'σm', 'σmin', 'σa'], W: Math.min(w, 380) });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

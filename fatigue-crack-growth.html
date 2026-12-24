@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatigue Crack Growth Calculator: Paris Law and BS 7910 – Calculate Twice</title>
+    <meta name="description" content="Cycles until a crack reaches its critical size, with the Paris, Walker, Forman and BS 7910 growth laws for plates, edges, surfaces and holes.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/fatigue-crack-growth.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Fatigue Crack Growth Calculator: Paris Law and BS 7910 – Calculate Twice">
+    <meta property="og:description" content="Cycles until a crack reaches its critical size, with the Paris, Walker, Forman and BS 7910 growth laws for plates, edges, surfaces and holes.">
+    <meta property="og:url" content="https://www.calculatetwice.com/fatigue-crack-growth.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fatigue Crack Growth Calculator: Paris Law and BS 7910 – Calculate Twice">
+    <meta name="twitter:description" content="Cycles until a crack reaches its critical size, with the Paris, Walker, Forman and BS 7910 growth laws for plates, edges, surfaces and holes.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/fatigue-crack-growth.html#app", "name": "Fatigue Crack Growth Calculator", "alternateName": "Fatigue Crack Growth", "url": "https://www.calculatetwice.com/fatigue-crack-growth.html", "description": "Cycles until a crack reaches its critical size, with the Paris, Walker, Forman and BS 7910 growth laws for plates, edges, surfaces and holes.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Strength, Fatigue and Fracture", "about": [{"@type": "Thing", "name": "Fatigue Crack Growth"}, {"@type": "Thing", "name": "Strength, Fatigue and Fracture"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["H. Tada, P. C. Paris and G. R. Irwin, The Stress Analysis of Cracks Handbook: centre and edge cracks and cracks at a hole.", "W. F. Brown and J. E. Srawley, ASTM STP 410: edge crack in bending.", "BS 7910: simplified and two-stage growth laws and thresholds of steel in air."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/fatigue-crack-growth.html#webpage", "url": "https://www.calculatetwice.com/fatigue-crack-growth.html", "name": "Fatigue Crack Growth Calculator: Paris Law and BS 7910 – Calculate Twice", "description": "Cycles until a crack reaches its critical size, with the Paris, Walker, Forman and BS 7910 growth laws for plates, edges, surfaces and holes.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/fatigue-crack-growth.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/fatigue-crack-growth.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/fatigue-crack-growth.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Vessels", "item": "https://www.calculatetwice.com/#sec-structures-and-vessels"}, {"@type": "ListItem", "position": 3, "name": "Strength, Fatigue and Fracture", "item": "https://www.calculatetwice.com/#grp-strength-fatigue-fracture"}, {"@type": "ListItem", "position": 4, "name": "Fatigue Crack Growth", "item": "https://www.calculatetwice.com/fatigue-crack-growth.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#fatigue-crack-growth">Fatigue Crack Growth</a>
+        <a href="#crack">Crack</a>
+        <a href="#load">Load</a>
+        <a href="#material">Material</a>
+        <a href="#life">Life</a>
+        <a href="#checks">Growth</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="fatigue-crack-growth">
+        <h1 class="mb-3">Fatigue Crack Growth</h1>
+        <p>Calculate the growth of a crack from its first size to fracture. Enter the crack, the stress range, the stress ratio and the growth law of the material. See the crack size over the cycles, the remaining life and the inspection interval.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Fatigue Crack Growth</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#crack" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln fr-lc"></span>Crack</li>
+                <li><span class="sm-ln fa-l1"></span>Crack size and growth law</li>
+                <li><span class="sm-ln fa-l2"></span>Half length of a part-through crack</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="crack">
+        <h2 class="border-top pt-4 mt-5">Crack</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_g">
+            <label for="in_g">Crack</label>
+            <select class="form-select" id="in_g" data-k="g"><option value="cc">Centre crack in a plate</option><option value="se">Edge crack in a plate</option><option value="de">Edge cracks on both sides of a plate</option><option value="sf">Surface crack, half an ellipse</option><option value="co">Corner crack, a quarter ellipse</option><option value="h1">Crack through the plate at one side of a hole</option><option value="h2">Cracks through the plate at both sides of a hole</option><option value="k1">Corner crack at one side of a hole</option><option value="k2">Corner cracks at both sides of a hole</option><option value="own">User-defined geometry factor</option></select>
+        </div>
+        <div class="calc-row" id="r_a">
+            <label for="in_a">First crack size, a0<span class="calc-hint">The largest crack that can be present at the start. It is kept when the geometry changes</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_a" data-k="a" data-kind="len" data-min="0.0001" data-max="100000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_q">
+            <label for="in_q">Depth ÷ half length of the crack, a ÷ c<span class="calc-hint">1 for a half circle, 0.2 to 0.4 for a long shallow crack</span></label>
+            <input type="number" class="form-control" id="in_q" data-k="q" data-min="0.2" data-max="2" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_W">
+            <label for="in_W">Width of the plate, W</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_W" data-k="W" data-kind="len" data-min="0.0001" data-max="100000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_t">
+            <label for="in_t">Thickness of the plate, t</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_t" data-k="t" data-kind="len" data-min="0.0001" data-max="100000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_D">
+            <label for="in_D">Diameter of the hole, D</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_D" data-k="D" data-kind="len" data-min="0.0001" data-max="100000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Y">
+            <label for="in_Y">Geometry factor, Y</label>
+            <input type="number" class="form-control" id="in_Y" data-k="Y" data-min="0.01" data-max="50" data-d="4" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row" id="r_Sm">
+            <label for="in_Sm">Tension range, ΔS<span class="calc-hint">Greatest less least stress, away from the crack</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sm" data-k="Sm" data-kind="stress" data-min="0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Sb">
+            <label for="in_Sb">Bending stress range at the cracked surface</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sb" data-k="Sb" data-kind="stress" data-min="0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_R">
+            <label for="in_R">Stress ratio, R<span class="calc-hint">Least ÷ greatest stress. 0 when the load falls to zero in each cycle</span></label>
+            <input type="number" class="form-control" id="in_R" data-k="R" data-min="-5" data-max="0.95" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_half">
+            <span class="calc-label" id="halfLabel">Part of the range in compression<span class="calc-hint">A crack closes in compression. Count it for welds with residual stresses</span></span>
+            <div class="btn-group" role="group" aria-labelledby="halfLabel">
+                <input type="radio" class="btn-check" name="half" id="half_y" value="y" data-k="half" autocomplete="off"><label class="btn btn-outline-secondary" for="half_y">Neglected</label>
+                <input type="radio" class="btn-check" name="half" id="half_n" value="n" data-k="half" autocomplete="off"><label class="btn btn-outline-secondary" for="half_n">Counted</label>
+            </div>
+        </div>
+    </section>
+
+    <section id="material">
+        <h2 class="border-top pt-4 mt-5">Material</h2>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Crack growth law</label>
+            <select class="form-select" id="in_L" data-k="L"><option value="fp">Ferritic and pearlitic steel, Paris law</option><option value="ma">Martensitic steel, Paris law</option><option value="au">Austenitic stainless steel, Paris law</option><option value="bs">Steel in air, BS 7910 simplified law</option><option value="b2">Steel in air, BS 7910 two-stage law</option><option value="ws">Structural steel, yield 363 MPa, Walker law</option><option value="wq">Weldable steel, quenched and tempered, yield 778 MPa, Walker law</option><option value="wa">Alloy steel AISI 4340, yield 1255 MPa, Walker law</option><option value="wp">Precipitation hardening steel 17-4 PH, Walker law</option><option value="w2">Aluminium alloy 2024-T3, Walker law</option><option value="w7">Aluminium alloy 7075-T6, Walker law</option><option value="fp4">Precipitation hardening steel 17-4 PH, Forman law</option><option value="fni">Nickel alloy 718, Forman law</option><option value="f2">Aluminium alloy 2024-T3, Forman law</option><option value="f7">Aluminium alloy 7075-T6, Forman law</option><option value="op">User-defined values, Paris law</option><option value="ow">User-defined values, Walker law</option><option value="of">User-defined values, Forman law</option></select>
+        </div>
+        <div class="calc-row" id="r_C">
+            <label for="in_C">Coefficient, C<span class="calc-hint">For a growth in mm per cycle and a range in MPa√m, in both unit systems</span></label>
+            <input type="number" class="form-control" id="in_C" data-k="C" data-min="1e-30" data-max="1000.0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_e">
+            <label for="in_e">Exponent, m</label>
+            <input type="number" class="form-control" id="in_e" data-k="e" data-min="0.5" data-max="15" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_ga">
+            <label for="in_ga">Walker exponent, γ</label>
+            <input type="number" class="form-control" id="in_ga" data-k="ga" data-min="0" data-max="1" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_Kc">
+            <label for="in_Kc">Toughness of the Forman law, Kc</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Kc" data-k="Kc" data-kind="sif" data-min="1" data-max="1000" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="sif"></span></div>
+        </div>
+        <div class="calc-row" id="r_th">
+            <label for="in_th">Threshold range, ΔKth<span class="calc-hint">Blank for none. BS 7910 gives 2 MPa√m for welded steel</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_th" data-k="th" data-kind="sif" data-min="0" data-max="100" data-null data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="sif"></span></div>
+        </div>
+        <div class="calc-row" id="r_KIC">
+            <label for="in_KIC">Fracture toughness</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_KIC" data-k="KIC" data-kind="sif" data-min="1" data-max="1000" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="sif"></span></div>
+        </div>
+        <div class="calc-row" id="r_Sy">
+            <label for="in_Sy">Yield strength</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sy" data-k="Sy" data-kind="stress" data-min="1" data-max="10000.0" data-d="1" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+    </section>
+
+    <section id="life">
+        <h2 class="border-top pt-4 mt-5">Life</h2>
+        <div class="calc-row" id="r_af">
+            <label for="in_af">Last crack size allowed<span class="calc-hint">Blank continues to fracture</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_af" data-k="af" data-kind="len" data-min="0.0001" data-max="100000.0" data-null data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_ad">
+            <label for="in_ad">Crack size detected by the inspection<span class="calc-hint">The smallest that the method detects reliably. Blank for no inspection interval</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_ad" data-k="ad" data-kind="len" data-min="0.0001" data-max="100000.0" data-null data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_Nw">
+            <label for="in_Nw">Cycles required<span class="calc-hint">Blank for no check</span></label>
+            <input type="number" class="form-control" id="in_Nw" data-k="Nw" data-min="1" data-max="10000000000000.0" data-null data-d="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_ns">
+            <label for="in_ns">Safety factor on life<span class="calc-hint">2 to 3 is common</span></label>
+            <input type="number" class="form-control" id="in_ns" data-k="ns" data-min="1" data-max="100" data-d="2" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_fr">
+            <label for="in_fr">Cycles per minute<span class="calc-hint">Blank to omit the time</span></label>
+            <input type="number" class="form-control" id="in_fr" data-k="fr" data-min="1e-06" data-max="10000000.0" data-null data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Growth</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A crack grows by a small amount in each load cycle. The growth depends on the range of the stress intensity, not on the stress alone.</li>
+            <li>The growth law is a straight line on logarithmic scales between the threshold and fracture. Its slope is about 3 for steel and 3 to 4 for aluminium.</li>
+            <li>Most of the life is spent while the crack is small. The first crack size has the largest effect, so use the largest crack that can be present or that the last inspection can miss.</li>
+            <li>A tensile mean stress increases the growth rate. The Walker and Forman laws include it. The Paris law of a steel is close to the upper edge of the tests, which covers most of it.</li>
+            <li>Inspection interval: half the cycles in which the crack grows from the size that the inspection detects reliably to the end, divided by the safety factor on life. This gives two opportunities to detect it. No interval is given without that size.</li>
+            <li>A single test can differ from the law by a factor of 2 on life. Keep a safety factor of 2 or more.</li>
+            <li>Large single loads retard crack growth and corrosion accelerates it. The page neglects both.</li>
+            <li>Very short cracks can grow faster than these laws predict.</li>
+            <li>The laws of BS 7910 are upper limits with two standard deviations above the mean of the tests.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>H. Tada, P. C. Paris and G. R. Irwin, The Stress Analysis of Cracks Handbook: centre and edge cracks and cracks at a hole.</li>
+            <li>W. F. Brown and J. E. Srawley, ASTM STP 410: edge crack in bending.</li>
+            <li>J. C. Newman and I. S. Raju, NASA TM 85793: surface cracks, corner cracks and corner cracks at a hole.</li>
+            <li>J. M. Barsom and S. T. Rolfe, Fracture and Fatigue Control in Structures: Paris law of steels.</li>
+            <li>BS 7910: simplified and two-stage growth laws and thresholds of steel in air.</li>
+            <li>N. E. Dowling, Mechanical Behavior of Materials: Walker and Forman laws of steel, nickel alloy and aluminium.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Stress Intensity</h3>
+<dl class="eq-list">
+<dt>Stress intensity factor</dt><dd><span class="eq"><var>K</var><sub>I</sub> = (<var>Y</var><sub>m</sub> <var>S</var><sub>m</sub> + <var>Y</var><sub>b</sub> <var>S</var><sub>b</sub>) <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>π</var> <var>a</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>I</sub></span></th><td>Stress intensity factor</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>m</sub></span></th><td>Tension in the plate away from the crack</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>Y</var><sub>b</sub></span></th><td>Geometry factor for bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>b</sub></span></th><td>Bending stress at the cracked surface</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr></tbody></table></dd>
+<dt>Centre crack</dt><dd><span class="eq"><span class="eq-one"><var>x</var> = 2<var>a</var> / <var>W</var></span><span class="eq-one"><var>Y</var><sub>m</sub> = (1 − 0.025 <var>x</var><sup>2</sup> + 0.06 <var>x</var><sup>4</sup>) <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fn">sec</span> (<var>π</var> <var>x</var> / 2)</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Share of the plate that is cracked</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Edge crack, tension</dt><dd><span class="eq"><span class="eq-one"><var>x</var> = <var>a</var> / <var>W</var></span><span class="eq-one"><var>Y</var><sub>m</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2</span><span><var>π</var> <var>x</var></span></span> <span class="eq-fn">tan</span> <span class="eq-fr"><span><var>π</var> <var>x</var></span><span>2</span></span></span></span> <span class="eq-fr"><span>0.752 + 2.02 <var>x</var> + 0.37 (1 − <span class="eq-fn">sin</span> <var>π</var> <var>x</var> / 2)<sup>3</sup></span><span><span class="eq-fn">cos</span> <var>π</var> <var>x</var> / 2</span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Share of the plate that is cracked</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Edge crack, bending</dt><dd><span class="eq"><span class="eq-one"><var>Y</var><sub>b</sub> = 1.122 − 1.40 <var>x</var> + 7.33 <var>x</var><sup>2</sup> − 13.08 <var>x</var><sup>3</sup> + 14.0 <var>x</var><sup>4</sup></span><span class="eq-one"><var>Y</var><sub>b</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2</span><span><var>π</var> <var>x</var></span></span> <span class="eq-fn">tan</span> <span class="eq-fr"><span><var>π</var> <var>x</var></span><span>2</span></span></span></span> <span class="eq-fr"><span>0.923 + 0.199 (1 − <span class="eq-fn">sin</span> <var>π</var> <var>x</var> / 2)<sup>4</sup></span><span><span class="eq-fn">cos</span> <var>π</var> <var>x</var> / 2</span></span></span></span><span class="eq-note">The larger value counts. The first line leads up to x = 0.63</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var><sub>b</sub></span></th><td>Geometry factor for bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Share of the plate that is cracked</td><td>–</td></tr></tbody></table></dd>
+<dt>Edge cracks on both sides</dt><dd><span class="eq"><span class="eq-one"><var>x</var> = 2<var>a</var> / <var>W</var></span><span class="eq-one"><var>Y</var><sub>m</sub> = (1 + 0.122 <span class="eq-fn">cos</span><sup>4</sup> <var>π</var> <var>x</var> / 2) <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span>2</span><span><var>π</var> <var>x</var></span></span> <span class="eq-fn">tan</span> <span class="eq-fr"><span><var>π</var> <var>x</var></span><span>2</span></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Share of the plate that is cracked</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Cracks Through the Plate at a Hole</h3>
+<dl class="eq-list">
+<dt>Crack against the hole</dt><dd><span class="eq"><var>s</var> = <span class="eq-fr"><span><var>a</var></span><span><var>r</var> + <var>a</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Crack against the crack with the hole radius</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of the hole</td><td>mm</td></tr></tbody></table></dd>
+<dt>Both sides</dt><dd><span class="eq"><var>Y</var><sub>m</sub> = 0.5 (3 − <var>s</var>) [1 + 1.243 (1 − <var>s</var>)<sup>3</sup>] <var>f</var><sub>w</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Crack against the crack with the hole radius</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>w</sub></span></th><td>Factor for the width</td><td>–</td></tr></tbody></table></dd>
+<dt>One side</dt><dd><span class="eq"><var>Y</var><sub>m</sub> = [1 + 0.2 (1 − <var>s</var>) + 0.3 (1 − <var>s</var>)<sup>6</sup>] (2.243 − 2.64 <var>s</var> + 1.352 <var>s</var><sup>2</sup> − 0.248 <var>s</var><sup>3</sup>) <var>f</var><sub>w</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>s</var></span></th><td>Crack against the crack with the hole radius</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>w</sub></span></th><td>Factor for the width</td><td>–</td></tr></tbody></table></dd>
+<dt>Width</dt><dd><span class="eq"><var>f</var><sub>w</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fn">sec</span> <span class="eq-fr"><span><var>π</var> <var>r</var></span><span><var>W</var></span></span> <span class="eq-fn">sec</span> <span class="eq-fr"><span><var>π</var> (2<var>r</var> + <var>n</var> <var>a</var>)</span><span>2 <var>W</var> − 4<var>a</var> + 2<var>n</var> <var>a</var></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>w</sub></span></th><td>Factor for the width</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of the hole</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of cracks at the hole</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Part-Through Cracks</h3>
+<dl class="eq-list">
+<dt>Geometry factors</dt><dd><span class="eq"><span class="eq-one"><var>Y</var><sub>m</sub> = <span class="eq-fr"><span>1</span><span><span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>Q</var></span></span></span></span> [<var>M</var><sub>1</sub> + <var>M</var><sub>2</sub> (<var>a</var>/<var>t</var>)<sup>2</sup> + <var>M</var><sub>3</sub> (<var>a</var>/<var>t</var>)<sup>4</sup>] <var>g</var> <var>f</var><sub>φ</sub> <var>f</var><sub>w</sub></span><span class="eq-one"><var>Y</var><sub>b</sub> = <var>H</var> <var>Y</var><sub>m</sub></span></span><span class="eq-note">Written here for a up to c. For deeper cracks the page uses the second set of the same source. The largest value along the front counts</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Y</var><sub>b</sub></span></th><td>Geometry factor for bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Shape factor of the ellipse</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Factor for the front face</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Factor for the thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>3</sub></span></th><td>Second factor for the thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Factor for the free surface, and for the hole</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>φ</sub></span></th><td>Factor for the place on the ellipse</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>w</sub></span></th><td>Factor for the width</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Factor for bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Thickness of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Ellipse</dt><dd><span class="eq"><span class="eq-one"><var>Q</var> = 1 + 1.464 (<var>a</var>/<var>c</var>)<sup>1.65</sup></span><span class="eq-one"><var>f</var><sub>φ</sub> = [(<var>a</var>/<var>c</var>)<sup>2</sup> <span class="eq-fn">cos</span><sup>2</sup> <var>φ</var> + <span class="eq-fn">sin</span><sup>2</sup> <var>φ</var>]<sup>1/4</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Q</var></span></th><td>Shape factor of the ellipse</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>φ</sub></span></th><td>Factor for the place on the ellipse</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Half the length of a surface crack, or the length of a corner crack</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the ellipse, 90° at the deepest point and 0 at the surface</td><td>°</td></tr></tbody></table></dd>
+<dt>Surface crack</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>1</sub> = 1.13 − 0.09 <var>a</var>/<var>c</var></span><span class="eq-one"><var>M</var><sub>2</sub> = −0.54 + <span class="eq-fr"><span>0.89</span><span>0.2 + <var>a</var>/<var>c</var></span></span></span><span class="eq-one"><var>M</var><sub>3</sub> = 0.5 − <span class="eq-fr"><span>1</span><span>0.65 + <var>a</var>/<var>c</var></span></span> + 14 (1 − <var>a</var>/<var>c</var>)<sup>24</sup></span><span class="eq-one"><var>g</var> = 1 + [0.1 + 0.35 (<var>a</var>/<var>t</var>)<sup>2</sup>] (1 − <span class="eq-fn">sin</span> <var>φ</var>)<sup>2</sup></span><span class="eq-one"><var>f</var><sub>w</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fn">sec</span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>π</var> <var>c</var></span><span><var>W</var></span></span> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>a</var>/<var>t</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Factor for the front face</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Factor for the thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>3</sub></span></th><td>Second factor for the thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Factor for the free surface, and for the hole</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>w</sub></span></th><td>Factor for the width</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Half the length of a surface crack, or the length of a corner crack</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Thickness of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the ellipse, 90° at the deepest point and 0 at the surface</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Bending of a surface crack</dt><dd><span class="eq"><span class="eq-one"><var>H</var> = <var>H</var><sub>1</sub> + (<var>H</var><sub>2</sub> − <var>H</var><sub>1</sub>) <span class="eq-fn">sin</span><sup><var>p</var></sup> <var>φ</var></span><span class="eq-one"><var>p</var> = 0.2 + <var>a</var>/<var>c</var> + 0.6 <var>a</var>/<var>t</var></span><span class="eq-one"><var>H</var><sub>1</sub> = 1 − 0.34 <var>a</var>/<var>t</var> − 0.11 (<var>a</var>/<var>c</var>) (<var>a</var>/<var>t</var>)</span><span class="eq-one"><var>H</var><sub>2</sub> = 1 − (1.22 + 0.12 <var>a</var>/<var>c</var>) <var>a</var>/<var>t</var> + [0.55 − 1.05 (<var>a</var>/<var>c</var>)<sup>0.75</sup> + 0.47 (<var>a</var>/<var>c</var>)<sup>1.5</sup>] (<var>a</var>/<var>t</var>)<sup>2</sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>H</var></span></th><td>Factor for bending</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>1</sub></span></th><td>Bending factor at the surface</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>H</var><sub>2</sub></span></th><td>Bending factor at the deepest point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>p</var></span></th><td>Exponent of the bending factor</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the ellipse, 90° at the deepest point and 0 at the surface</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Half the length of a surface crack, or the length of a corner crack</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Thickness of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Corner crack</dt><dd><span class="eq"><span class="eq-one"><var>M</var><sub>1</sub> = 1.08 − 0.03 <var>a</var>/<var>c</var></span><span class="eq-one"><var>M</var><sub>2</sub> = −0.44 + <span class="eq-fr"><span>1.06</span><span>0.3 + <var>a</var>/<var>c</var></span></span></span><span class="eq-one"><var>M</var><sub>3</sub> = −0.5 + 0.25 <var>a</var>/<var>c</var> + 14.8 (1 − <var>a</var>/<var>c</var>)<sup>15</sup></span><span class="eq-one"><var>g</var> = [1 + (0.08 + 0.4 (<var>a</var>/<var>t</var>)<sup>2</sup>) (1 − <span class="eq-fn">sin</span> <var>φ</var>)<sup>3</sup>] [1 + (0.08 + 0.15 (<var>a</var>/<var>t</var>)<sup>2</sup>) (1 − <span class="eq-fn">cos</span> <var>φ</var>)<sup>3</sup>]</span><span class="eq-one"><var>f</var><sub>w</sub> = 1 − 0.2 <var>x</var> + 9.4 <var>x</var><sup>2</sup> − 19.4 <var>x</var><sup>3</sup> + 27.1 <var>x</var><sup>4</sup>, <var>x</var> = <span class="eq-fr"><span><var>c</var></span><span><var>W</var></span></span> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>a</var>/<var>t</var></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>M</var><sub>1</sub></span></th><td>Factor for the front face</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>2</sub></span></th><td>Factor for the thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>M</var><sub>3</sub></span></th><td>Second factor for the thickness</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Factor for the free surface, and for the hole</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>w</sub></span></th><td>Factor for the width</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>x</var></span></th><td>Share of the plate that is cracked</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Half the length of a surface crack, or the length of a corner crack</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Thickness of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the ellipse, 90° at the deepest point and 0 at the surface</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Corner crack at a hole</dt><dd><span class="eq"><span class="eq-one">M as for the surface crack, <var>λ</var> = <span class="eq-fr"><span>1</span><span>1 + (<var>c</var>/<var>r</var>) <span class="eq-fn">cos</span> 0.85 <var>φ</var></span></span></span><span class="eq-one"><var>g</var> = [1 + (0.1 + 0.35 (<var>a</var>/<var>t</var>)<sup>2</sup>) (1 − <span class="eq-fn">sin</span> <var>φ</var>)<sup>2</sup>] <span class="eq-fr"><span>1 + 0.358 <var>λ</var> + 1.425 <var>λ</var><sup>2</sup> − 1.578 <var>λ</var><sup>3</sup> + 2.156 <var>λ</var><sup>4</sup></span><span>1 + 0.13 <var>λ</var><sup>2</sup></span></span> (1 + 0.04 <var>a</var>/<var>c</var>) [1 + 0.1 (1 − <span class="eq-fn">cos</span> <var>φ</var>)<sup>2</sup>] [0.85 + 0.15 (<var>a</var>/<var>t</var>)<sup>1/4</sup>] [1 − 0.7 (1 − <var>a</var>/<var>t</var>) (<var>a</var>/<var>c</var> − 0.2) (1 − <var>a</var>/<var>c</var>)]</span><span class="eq-one"><var>f</var><sub>w</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fn">sec</span> <span class="eq-fr"><span><var>π</var> <var>r</var></span><span><var>W</var></span></span> <span class="eq-fn">sec</span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>π</var> (2<var>r</var> + <var>n</var> <var>c</var>)</span><span>2 <var>W</var> − 4<var>c</var> + 2<var>n</var> <var>c</var></span></span> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>a</var>/<var>t</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span></span></span></span></span><span class="eq-note">One crack: times the square root of (4/π + a c / 2 t r) ÷ (4/π + a c / t r)</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>λ</var></span></th><td>Distance from the hole</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>g</var></span></th><td>Factor for the free surface, and for the hole</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>w</sub></span></th><td>Factor for the width</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Half the length of a surface crack, or the length of a corner crack</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Thickness of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of the hole</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>φ</var></span></th><td>Angle of the ellipse, 90° at the deepest point and 0 at the surface</td><td>°</td></tr><tr><th scope="row"><span class="eq"><var>n</var></span></th><td>Number of cracks at the hole</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr></tbody></table></dd>
+<dt>Range of the equations</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fr"><span><var>c</var></span><span><var>b</var></span></span> &lt; 0.5, &nbsp;surface crack, with <var>b</var> = <var>W</var> / 2</span><span class="eq-one"><span class="eq-fr"><span><var>c</var></span><span><var>W</var></span></span> &lt; 0.5, &nbsp;corner crack</span><span class="eq-one"><span class="eq-fr"><span><var>r</var> + <var>c</var></span><span><var>b</var></span></span> &lt; 0.5 and 0.5 ≤ <span class="eq-fr"><span><var>r</var></span><span><var>t</var></span></span> ≤ 2, &nbsp;corner crack at a hole</span></span><span class="eq-note"><span class="eq"><var>a</var> / <var>c</var></span> from 0.2 to 2 and <span class="eq"><var>a</var> / <var>t</var></span> below 1. No result is given outside these limits</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>c</var></span></th><td>Half length of a surface crack, or length of a corner crack, at the surface</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Half the width of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>W</var></span></th><td>Width of the plate</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>r</var></span></th><td>Radius of the hole</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Thickness of the plate</td><td>mm</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Load on the Crack</h3>
+<dl class="eq-list">
+<dt>Range of the stress intensity</dt><dd><span class="eq"><span class="eq-one">Δ<var>K</var> = (<var>Y</var><sub>m</sub> Δ<var>S</var><sub>m</sub> + <var>Y</var><sub>b</sub> Δ<var>S</var><sub>b</sub>) <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>π</var> <var>a</var></span></span></span><span class="eq-one"><var>K</var><sub>max</sub> = Δ<var>K</var> / (1 − <var>R</var>)</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>K</var></span></th><td>Range of the stress intensity</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>max</sub></span></th><td>Greatest stress intensity in the cycle</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>Y</var><sub>m</sub></span></th><td>Geometry factor for tension</td><td>–</td></tr><tr><th scope="row"><span class="eq">Δ<var>S</var><sub>m</sub></span></th><td>Tension range</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>Y</var><sub>b</sub></span></th><td>Geometry factor for bending</td><td>–</td></tr><tr><th scope="row"><span class="eq">Δ<var>S</var><sub>b</sub></span></th><td>Bending stress range</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Stress ratio, least ÷ greatest stress</td><td>–</td></tr></tbody></table></dd>
+<dt>Compression neglected</dt><dd><span class="eq">Δ<var>K</var> = <var>K</var><sub>max</sub> when <var>R</var> is below 0</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq">Δ<var>K</var></span></th><td>Range of the stress intensity</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>max</sub></span></th><td>Greatest stress intensity in the cycle</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Stress ratio, least ÷ greatest stress</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Growth Laws</h3>
+<dl class="eq-list">
+<dt>Paris</dt><dd><span class="eq"><var>v</var> = <var>C</var> Δ<var>K</var><sup><var>m</var></sup></span><span class="eq-note">0 below the threshold, for all laws</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Growth of the crack size in a cycle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Coefficient of the law</td><td>mm, MPa√m</td></tr><tr><th scope="row"><span class="eq">Δ<var>K</var></span></th><td>Range of the stress intensity</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Exponent of the law</td><td>–</td></tr></tbody></table></dd>
+<dt>Walker</dt><dd><span class="eq"><var>v</var> = <var>C</var> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>Δ<var>K</var></span><span>(1 − <var>R</var>)<sup>1 − <var>γ</var></sup></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup><var>m</var></sup></span><span class="eq-note">Below R = 0 the bracket is K<sub>max</sub> (1 − R)<sup>γ</sup> with γ = 0.22 for the structural steel and 0 for the others</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Growth of the crack size in a cycle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Coefficient of the law</td><td>mm, MPa√m</td></tr><tr><th scope="row"><span class="eq">Δ<var>K</var></span></th><td>Range of the stress intensity</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Stress ratio, least ÷ greatest stress</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Walker exponent</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Exponent of the law</td><td>–</td></tr></tbody></table></dd>
+<dt>Forman</dt><dd><span class="eq"><var>v</var> = <span class="eq-fr"><span><var>C</var> Δ<var>K</var><sup><var>m</var></sup></span><span>(1 − <var>R</var>) <var>K</var><sub>c</sub> − Δ<var>K</var></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Growth of the crack size in a cycle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>C</var></span></th><td>Coefficient of the law</td><td>mm, MPa√m</td></tr><tr><th scope="row"><span class="eq">Δ<var>K</var></span></th><td>Range of the stress intensity</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>m</var></span></th><td>Exponent of the law</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>R</var></span></th><td>Stress ratio, least ÷ greatest stress</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>c</sub></span></th><td>Toughness of the Forman law</td><td>MPa√m</td></tr></tbody></table></dd>
+<dt>BS 7910, two stages, R below 0.5</dt><dd><span class="eq"><span class="eq-one"><var>v</var> = 4.37×10<sup>−26</sup> Δ<var>K</var><sup>8.16</sup> up to 315</span><span class="eq-one"><var>v</var> = 6.77×10<sup>−13</sup> Δ<var>K</var><sup>2.88</sup> above</span></span><span class="eq-note">Here ΔK is in N/mm<sup>1.5</sup>. 1 MPa√m is 31.62 N/mm<sup>1.5</sup></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Growth of the crack size in a cycle</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>K</var></span></th><td>Range of the stress intensity</td><td>MPa√m</td></tr></tbody></table></dd>
+<dt>BS 7910, two stages, R from 0.5</dt><dd><span class="eq"><span class="eq-one"><var>v</var> = 2.10×10<sup>−17</sup> Δ<var>K</var><sup>5.10</sup> up to 144</span><span class="eq-one"><var>v</var> = 1.29×10<sup>−12</sup> Δ<var>K</var><sup>2.88</sup> above</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Growth of the crack size in a cycle</td><td>mm</td></tr><tr><th scope="row"><span class="eq">Δ<var>K</var></span></th><td>Range of the stress intensity</td><td>MPa√m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Life</h3>
+<dl class="eq-list">
+<dt>Cycles</dt><dd><span class="eq"><var>N</var> = <span class="eq-fn">∫</span> <span class="eq-fr"><span>d<var>a</var></span><span><var>v</var></span></span> from <var>a</var><sub>0</sub> to <var>a</var><sub>f</sub></span><span class="eq-note">Added up in small steps. A part-through crack grows at its deepest point and at the surface with the ΔK of each place, so its shape changes</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>a</var></span></th><td>Crack size as in the drawing, in m in the first equation and in mm elsewhere</td><td>m, mm</td></tr><tr><th scope="row"><span class="eq"><var>v</var></span></th><td>Growth of the crack size in a cycle</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>0</sub></span></th><td>First crack size</td><td>mm</td></tr><tr><th scope="row"><span class="eq"><var>a</var><sub>f</sub></span></th><td>Last crack size</td><td>mm</td></tr></tbody></table></dd>
+<dt>Fracture</dt><dd><span class="eq"><var>K</var><sub>max</sub> = <var>K</var><sub>Ic</sub></span><span class="eq-note">The page also stops when the remaining section yields</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var><sub>max</sub></span></th><td>Greatest stress intensity in the cycle</td><td>MPa√m</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>Ic</sub></span></th><td>Fracture toughness</td><td>MPa√m</td></tr></tbody></table></dd>
+<dt>Cycles allowed</dt><dd><span class="eq"><var>N</var><sub>all</sub> = <span class="eq-fr"><span><var>N</var></span><span><var>S</var><sub>N</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>all</sub></span></th><td>Cycles allowed</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>N</sub></span></th><td>Safety factor on life</td><td>–</td></tr></tbody></table></dd>
+<dt>Inspection interval</dt><dd><span class="eq"><var>N</var><sub>i</sub> = <span class="eq-fr"><span><var>N</var> − <var>N</var><sub>d</sub></span><span>2 <var>S</var><sub>N</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var><sub>i</sub></span></th><td>Cycles between two inspections</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles up to the end</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>d</sub></span></th><td>Cycles up to the size that the inspection detects, 0 when the first size is larger</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>N</sub></span></th><td>Safety factor on life</td><td>–</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="fracture-mechanics.html">Fracture Mechanics</a><span class="text-body-secondary">Stress intensity and critical crack size.</span></li>
+            <li><a href="fatigue-life.html">Fatigue Life</a><span class="text-body-secondary">Cycles to failure under a repeated stress.</span></li>
+            <li><a href="cumulative-fatigue-damage.html">Cumulative Fatigue Damage</a><span class="text-body-secondary">Several loads added with Miner's rule.</span></li>
+            <li><a href="butt-weld.html">Butt Weld</a><span class="text-body-secondary">Strength of butt welds.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#fatigue-crack-growth" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="state-chart.js?v=23ad102a53"></script>
+<script src="fracture.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, F = window.FRACTURE, Q = window.STATECHART;
+    if (!U || !D || !F || !Q) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    var USE = { cc: 'W', se: 'W', de: 'W', sf: 'q W t', co: 'q W t', h1: 'W D', h2: 'W D', k1: 'q W t D', k2: 'q W t D', own: 'Y' };
+    function mp(v, n) { return show('stress', Math.abs(v) < 1e-9 ? 0 : v, n || 4).replace('-', '−'); }
+    function mm(v, n) { return show('len', v, n || 4); }
+    function ki(v, n) { return show('sif', v, n || 4); }
+    function geoRows(S, tk) { var u = USE[S.g].split(' '), g = F.GEO[S.g]; ['q', 'W', 't', 'D', 'Y'].forEach(function (k) { $('r_' + k).hidden = u.indexOf(k) < 0 && !(k === 't' && tk); }); $('r_Sb').hidden = !g.bend; }
+    /* what is wrong with the sizes, or null */
+    function geoBad(S, a) {
+        var g = F.GEO[S.g], o = { W: S.W, t: S.t, D: S.D, q: S.q, Y: S.Y }, L; if (g.hole && !(S.D < 0.8 * S.W)) { return { err: 'The hole must be smaller than 0.8 of the width.', badge: 'Check the hole' }; }
+        if (g.ell === 'h' && !F.holeOk(o)) { return { err: 'The equations of a corner crack at a hole need a hole radius of 0.5 to 2 times the thickness and a plate more than twice as wide as the hole.', badge: 'Outside the equations' }; }
+        if (g.ell && a >= 0.99 * S.t) { return { err: 'The crack reaches through the thickness. Use a crack through the plate.', badge: 'Check the crack' }; } L = g.lim(o); if (!(a < L)) { return { err: 'The crack is too large for the equations of this plate. They end at a size of ' + mm(L, 3) + (g.ell && L < 0.99 * S.t ? ', where the crack becomes too long for the width' : '') + '.', badge: 'Outside the equations' }; } return null;
+    }
+    function geoFigs(S, a, c, w) { var e = F.GEO[S.g].ell, L = D.len, h = Math.min(w, 300), V = { id: S.g, a: a, c: c, W: S.W, t: S.t, D: S.D, bend: F.GEO[S.g].bend && S.Sb > 0 && !(S.Sm > 0) ? 'b' : 'm', Wd: e ? Math.min(h, w / 2 + 10) : h, lab: { a: (F.GEO[S.g].two || S.g === 'own' ? S.g === 'de' ? 'a ' + L(a) : '2a ' + L(2 * a) : 'a ' + L(a)), c: e === 's' ? '2c ' + L(2 * c) : 'c ' + L(c), W: 'W ' + L(S.W), t: 't ' + L(S.t), D: 'D ' + L(S.D), S: [S.Sm > 0 || !F.GEO[S.g].bend ? mp(S.Sm, 3) : '', F.GEO[S.g].bend && S.Sb > 0 ? 'bending ' + mp(S.Sb, 3) : ''].filter(Boolean).join(', ') } }; return '<div class="sd-pair">' + F.plate(V) + (e ? F.section(V) : '') + '</div>'; }
+    var SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹', LAST = null;
+    function pw(e) { return '10' + String(e).split('').map(function (c) { return c === '-' ? '⁻' : SUP.charAt(+c); }).join(''); }
+    function pow10(v) { var e = Math.round(Math.log10(v)); return Math.abs(v / Math.pow(10, e) - 1) < 1e-6 ? pw(e) : ''; }
+    function cyc(N) { var e; if (!isFinite(N)) { return 'Endless'; } if (N >= 1e7) { e = Math.floor(Math.log10(N)); return (N / Math.pow(10, e)).toFixed(2) + ' × ' + pw(e); } return C.num(+N.toPrecision(3), N < 10 ? 2 : 0); }
+    /* cycles allowed, rounded down to whole cycles, or to three figures from ten million */
+    function low(N) { var e, w; if (!isFinite(N)) { return cyc(N); } w = Math.floor(N * (1 + 1e-12)); if (w < 1e7) { return C.num(w, 0); } e = Math.floor(Math.log10(w)); return (Math.floor(w / Math.pow(10, e - 2)) / 100).toFixed(2) + ' × ' + pw(e); }
+    function sci(v) { if (!(v > 0)) { return '0'; } if (!isFinite(v)) { return '–'; } var e = Math.floor(Math.log10(v)); return v >= 0.01 ? sig(v, 3) : (v / Math.pow(10, e)).toFixed(2) + ' × ' + pw(e); }
+    function rate(v) { return sci(C.fromSI('len', v)) + NB + C.unit('len'); }
+    U.page({
+        key: 'ct.crackgrowth.v1', anchor: 'fatigue-crack-growth', name: 'Crack growth',
+        def: { u: 'si', g: 'se', a: 1, q: 0.6, W: 100, t: 20, D: 24, Y: 1.12, Sm: 120, Sb: 0, R: 0.1, half: 'y', L: 'fp', C: 6.89e-9, e: 3, ga: 0.6, Kc: 110, th: null, KIC: 80, Sy: 355, af: null, ad: null, Nw: 200000, ns: 2, fr: null },
+        rows: function (S) { var own = S.L.charAt(0) === 'o'; geoRows(S, false); $('r_C').hidden = $('r_e').hidden = !own; $('r_ga').hidden = S.L !== 'ow'; $('r_Kc').hidden = S.L !== 'of'; $('r_half').hidden = !(S.R < 0) || S.L === 'ow' || F.LAW[S.L] && F.LAW[S.L][1] === 'w'; },
+        after: function (S, k) { if (k === 'L' && S.L.charAt(0) === 'o' && LAST && LAST.law && LAST.law.C) { S.C = +LAST.law.C.toPrecision(4); S.e = LAST.law.m; if (LAST.law.g) { S.ga = LAST.law.g; } if (LAST.law.Kc) { S.Kc = LAST.law.Kc; } return true; } },
+        calc: function (S) {
+            var g = F.GEO[S.g], bad = geoBad(S, S.a), Sb = g.bend ? S.Sb : 0, l = F.LAW[S.L], law = l ? { ty: l[1], C: l[2], m: l[3], g: l[1] === 'w' ? l[4] : null, gn: l[1] === 'w' ? l[5] || 0 : null, Kc: l[1] === 'f' ? l[4] : null } : { ty: { op: 'p', ow: 'w', of: 'f' }[S.L], C: S.C, m: S.e, g: S.ga, Kc: S.Kc }, r = { law: law, g: g, c0: g.ell ? S.a / S.q : S.a }, o = { W: S.W, t: S.t, D: S.D, q: S.q, Y: S.Y }, k, i; LAST = r; if (bad) { return bad; }
+            if (!(S.Sm > 0) && !(Sb > 0)) { return { err: 'Enter a stress range above 0.', badge: 'No stress' }; } if (S.af !== null && !(S.af > S.a)) { return { err: 'The last crack size must be larger than the first one.', badge: 'Check the sizes' }; }
+            r.Kmax0 = F.K(S.g, S.a, o, S.Sm / (1 - S.R), Sb / (1 - S.R)).K; if (r.Kmax0 >= S.KIC) { return { err: 'The part breaks with the first crack size. The stress intensity of ' + ki(r.Kmax0) + ' reaches the toughness.', badge: 'Fails in the first cycle' }; } r.n0 = F.net(S.g, S.a, o, S.Sm / (1 - S.R), Sb / (1 - S.R)); if (r.n0 >= S.Sy) { return { err: S.g === 'own' ? 'The greatest stress of ' + mp(r.n0) + ' reaches the yield strength of ' + mp(S.Sy) + ' without a crack.' : 'The remaining section yields with the first crack size.', badge: 'Yields in the first cycle' }; }
+            r.G = F.grow({ id: S.g, g: o, a0: S.a, q: S.q, Sm: S.Sm / (1 - S.R), Sb: Sb / (1 - S.R), R: S.R, L: law, th: S.th || 0, half: S.half === 'y', KIC: S.KIC, Sy: S.Sy, af: S.af }); r.N = r.G.N; r.Nd = r.N / S.ns; r.ok = S.Nw === null ? null : r.Nd >= S.Nw * (1 - 1e-12); r.dK0 = r.Kmax0 * (1 - S.R); r.P = r.G.P; r.v0 = r.P[0][4];
+            /* the inspection interval: half the cycles from the size detected to the end, with the safety factor on life */
+            r.ni = null; r.nd = null; if (S.ad !== null && r.G.why !== 'h' && S.ad < r.G.a) { r.nd = 0; for (i = 1; i < r.P.length; i++) { if (r.P[i][1] >= S.ad) { r.nd = S.ad <= S.a ? 0 : r.P[i - 1][0] + (S.ad - r.P[i - 1][1]) / (r.P[i][1] - r.P[i - 1][1]) * (r.P[i][0] - r.P[i - 1][0]); break; } } r.ni = (r.N - r.nd) / S.ns / 2; }
+            /* the crack size after the cycles wanted */
+            r.aw = null; if (S.Nw !== null) { if (r.G.why === 'h') { r.aw = S.a; } else if (S.Nw < r.N) { for (i = 1; i < r.P.length; i++) { if (r.P[i][0] >= S.Nw) { k = (S.Nw - r.P[i - 1][0]) / (r.P[i][0] - r.P[i - 1][0]); r.aw = r.P[i - 1][1] + k * (r.P[i][1] - r.P[i - 1][1]); break; } } } } r.name = l ? l[0] : 'user-defined values'; return r;
+        },
+        out: function (S, r, H) {
+            var G = r.G, WHY = { K: 'fracture', Y: 'yield of the remaining section', a: 'the last crack size', t: 'the back of the plate', g: 'the end of the equations', h: '' }, t = [], stop = G.why === 'h', e = !!r.g.ell, tm = function (N) { var m = N / S.fr; return m < 90 ? sig(m, 3) + ' minutes' : m < 5400 ? sig(m / 60, 3) + ' hours' : m < 1051200 ? sig(m / 1440, 3) + ' days' : sig(m / 525960, 3) + ' years'; };
+            H.place(stop ? 'The crack does not grow' : low(r.N) + ' cycles', r.g.name + ', ' + (S.L.charAt(0) === 'o' ? 'user-defined values' : r.name.charAt(0).toLowerCase() + r.name.slice(1))); H.status(stop ? 'Below the threshold' : r.ok === null ? 'Limited life' : r.ok ? S.g === 'own' ? 'Life sufficient, section not checked' : 'Life sufficient' : r.N >= S.Nw ? 'Too little margin' : 'Fails too early', (stop || r.ok) && S.g === 'own' ? 'warning' : stop || r.ok ? 'success' : r.ok === null || r.N >= S.Nw ? 'warning' : 'danger');
+            H.facts([['Cycles up to the end', low(r.N), stop ? 'No growth' : 'Up to ' + WHY[G.why]], ['Cycles allowed', low(r.Nd), 'Safety factor ' + sig(S.ns, 3), r.ok === null ? undefined : r.ok], ['Crack size', mm(S.a, 3) + ' to ' + mm(G.a, 3), e ? 'Half length ' + mm(r.c0, 3) + ' to ' + mm(G.c, 3) : S.g === 'cc' ? 'Half the length' : S.g === 'de' ? 'On each side' : ''], ['Range of the stress intensity', ki(r.dK0, 3), 'Grows to ' + ki(r.P[r.P.length - 1][3], 3)], ['Growth in the first cycle', rate(r.v0), 'At the end ' + rate(r.P[r.P.length - 1][4])], S.fr === null ? ['Size after the cycles required', S.Nw === null ? '–' : r.aw === null ? 'Failed before' : mm(r.aw, 3), S.Nw === null ? 'Needs the cycles required' : 'After ' + cyc(S.Nw) + ' cycles'] : ['Time to the end', stop ? 'Endless' : tm(r.N), 'Allowed ' + (stop ? 'endless' : tm(r.Nd))]]);
+            if (S.g === 'own') { t.push('A geometry factor alone gives no remaining section. Only the gross stress is checked against yield, and the life applies while the section around the crack stays elastic.'); }
+            if (G.why === 't') { t.push('The crack comes through the plate. It may leak before it breaks. Continue with a crack through the plate, with the surface length.'); } if (G.why === 'g') { t.push('The equations reach their limit here before the part fractures. The actual life is slightly longer.'); } if (!stop && S.th === null && r.dK0 < 3) { t.push('The range is close to the threshold of many metals, so the crack may not grow at all.'); } if (r.law.ty === 'p' && S.R > 0.5) { t.push('The Paris law neglects the high stress ratio. The Walker law or BS 7910 is more suitable.'); } H.note(t.join(' '));
+            var rows = [], n = r.P.length, i, p; for (i = 0; i <= 8; i++) { var N = r.N * i / 8, j = 0; if (stop) { break; } while (j < n - 1 && r.P[j + 1][0] <= N) { j++; } var A = r.P[j], B = r.P[Math.min(n - 1, j + 1)], f = B[0] > A[0] ? (N - A[0]) / (B[0] - A[0]) : 0; p = A.map(function (x, m) { return x + f * (B[m] - x); }); rows.push([cyc(N), mm(p[1], 3)].concat(e ? [mm(p[2], 3)] : [], [ki(p[3], 3), rate(p[4]), sig(100 * (1 - i / 8), 3) + ' %'])); } H.grid(['Cycles', 'Crack size a'].concat(e ? ['Half length c'] : [], ['Range ΔK', 'Growth in a cycle', 'Remaining life']), rows, -1);
+            H.table([['Greatest stress', mp((S.Sm > 0 ? S.Sm : S.Sb) / (1 - S.R)), S.Sm > 0 ? 'Tension' : 'Bending'], ['Greatest stress intensity at the start', ki(r.Kmax0), ''], ['Range of the stress intensity at the start', ki(r.dK0), S.R < 0 && (S.half === 'y' || r.law.ty === 'w') ? 'Without the compression ' + ki(r.Kmax0) : '']].concat(r.law.ty === 'b' ? [['Growth law', 'BS 7910', 'Two stages, ' + (S.R >= 0.5 ? 'R from 0.5' : 'R below 0.5')]] : [['Coefficient, C', sci(r.law.C), 'For mm per cycle and MPa√m'], ['Exponent, m', sig(r.law.m, 4), '']], r.law.ty === 'w' ? [['Walker exponent, γ', sig(r.law.g, 3), '']] : [], r.law.ty === 'f' ? [['Toughness of the Forman law', ki(r.law.Kc), '']] : [], [['Crack size at the end', mm(G.a), stop ? '' : 'Stopped by ' + WHY[G.why]]], e ? [['Half length at the end', mm(G.c), '']] : [], [['Cycles up to the end', low(r.N), ''], ['Cycles allowed', low(r.Nd), 'Safety factor ' + sig(S.ns, 3)], ['Inspection interval', stop ? 'No growth' : r.ni !== null ? low(r.ni) + ' cycles' : '–', stop ? '' : S.ad === null ? 'Needs the crack size detected by the inspection' : r.ni === null ? 'The crack is not detected before the end' : 'Half the ' + cyc(r.N - r.nd) + ' cycles from ' + mm(Math.max(S.ad, S.a), 3) + ' to ' + mm(G.a, 3) + ', with the safety factor']], S.fr === null || stop ? [] : [['Time to the end', tm(r.N), '']]));
+            H.bar(stop ? 'The crack does not grow' : low(r.N) + ' cycles', 'Allowed ' + low(r.Nd) + ' · up to ' + mm(G.a, 3));
+        },
+        figs: function (S, r, H, w) {
+            var X = function (v) { return C.fromSI('len', v); }, Y = function (v) { return C.fromSI('sif', v); }, P = r.P, G = r.G, e = !!r.g.ell, full = $('figC').clientWidth || w, stop = G.why === 'h', Ne = stop ? 1e6 : r.N, big = Math.max(G.a, e ? G.c : 0);
+            $('figA').innerHTML = geoFigs(S, S.a, r.c0, w); var x1 = Math.max(Ne * 1.04, S.Nw !== null && S.Nw < 3 * Ne ? S.Nw * 1.04 : 0);
+            $('figB').innerHTML = Q.plot({ W: Math.min(w, 520), H: 290, name: 'Crack size over cycles', x: { min: 0, max: x1, name: 'Cycles', fmt: function (v) { return v >= 1e6 ? sig(v / 1e6, 3) + ' M' : C.num(v, 0); } }, y: { min: 0, max: X(big) * 1.08, name: 'Crack size (' + C.unit('len') + ')' }, curves: [{ pts: stop ? [[0, X(S.a)], [x1, X(S.a)]] : P.map(function (p) { return [p[0], X(p[1])]; }), cls: 'fa-c1', label: 'a', at: 0.6 }].concat(e ? [{ pts: P.map(function (p) { return [p[0], X(p[2])]; }), cls: 'fa-c2', label: 'c', at: 0.6 }] : [], S.Nw !== null && S.Nw < x1 ? [{ pts: [[S.Nw, 0], [S.Nw, X(big) * 1.08]], cls: 'fa-cy' }] : []), dots: stop ? [] : [{ x: r.N, y: X(G.a), label: cyc(r.N), side: 'ul' }] });
+            /* the law with the stretch that the crack runs through */
+            var k0 = Math.max(0.5, Math.min(r.dK0 / 3, S.th ? S.th / 1.5 : 1e9)), k1 = Math.max(S.KIC * (1 - S.R) * 1.3, r.dK0 * 3), q = [], u = [], i, k, v, lo = Infinity, hi = 0; for (i = 0; i <= 140; i++) { k = k0 * Math.pow(k1 / k0, i / 140); v = X(F.rate(r.law, k, S.R, S.th || 0, S.half === 'y')); if (v > 0 && isFinite(v) && v < 10) { q.push([Y(k), v]); lo = Math.min(lo, v); hi = Math.max(hi, v); if (!stop && k >= r.dK0 * 0.999 && k <= P[P.length - 1][3]) { u.push([Y(k), v]); } } else { q.push(null); } }
+            if (hi > 0) { $('figC').innerHTML = Q.plot({ W: Math.min(full, 640), H: 270, name: 'Growth over stress intensity range', x: { min: Y(k0), max: Y(k1), log: true, name: 'Range of the stress intensity (' + C.unit('sif') + ')' }, y: { min: Math.pow(10, Math.floor(Math.log10(lo))), max: Math.pow(10, Math.ceil(Math.log10(hi))), log: true, fmt: function (x) { return pow10(x) || ''; }, name: 'Growth in a cycle (' + C.unit('len') + ')' }, curves: [{ pts: q, cls: 'fa-path' }], paths: [{ pts: u, cls: 'fa-c1' }], dots: stop ? [] : [{ x: Y(r.dK0), y: X(r.v0), label: 'Start', side: 'ul' }] }); } else { $('figC').innerHTML = ''; }
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

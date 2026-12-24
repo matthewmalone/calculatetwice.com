@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beam Natural Frequencies Calculator: Mode Shapes – Calculate Twice</title>
+    <meta name="description" content="Bending frequencies and mode shapes of cantilevers, supported and fixed beams, with attached masses and a comparison with excitation frequencies.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/beam-natural-frequencies.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Beam Natural Frequencies Calculator: Mode Shapes – Calculate Twice">
+    <meta property="og:description" content="Bending frequencies and mode shapes of cantilevers, supported and fixed beams, with attached masses and a comparison with excitation frequencies.">
+    <meta property="og:url" content="https://www.calculatetwice.com/beam-natural-frequencies.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Beam Natural Frequencies Calculator: Mode Shapes – Calculate Twice">
+    <meta name="twitter:description" content="Bending frequencies and mode shapes of cantilevers, supported and fixed beams, with attached masses and a comparison with excitation frequencies.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/beam-natural-frequencies.html#app", "name": "Beam Natural Frequencies Calculator", "alternateName": "Beam Natural Frequencies", "url": "https://www.calculatetwice.com/beam-natural-frequencies.html", "description": "Bending frequencies and mode shapes of cantilevers, supported and fixed beams, with attached masses and a comparison with excitation frequencies.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Vibration and Rotordynamics", "about": [{"@type": "Thing", "name": "Beam Natural Frequencies"}, {"@type": "Thing", "name": "Vibration and Rotordynamics"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["W. T. Thomson, Theory of Vibration with Applications: bending vibration of beams, consistent mass matrix of the beam element.", "R. D. Blevins, Formulas for Natural Frequency and Mode Shape: roots for the five end conditions."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/beam-natural-frequencies.html#webpage", "url": "https://www.calculatetwice.com/beam-natural-frequencies.html", "name": "Beam Natural Frequencies Calculator: Mode Shapes – Calculate Twice", "description": "Bending frequencies and mode shapes of cantilevers, supported and fixed beams, with attached masses and a comparison with excitation frequencies.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "breadcrumb": {"@id": "https://www.calculatetwice.com/beam-natural-frequencies.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/beam-natural-frequencies.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/beam-natural-frequencies.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Motion and Friction", "item": "https://www.calculatetwice.com/#sec-motion-and-friction"}, {"@type": "ListItem", "position": 3, "name": "Vibration and Rotordynamics", "item": "https://www.calculatetwice.com/#grp-vibration"}, {"@type": "ListItem", "position": 4, "name": "Beam Natural Frequencies", "item": "https://www.calculatetwice.com/beam-natural-frequencies.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#beam-natural-frequencies">Beam Natural Frequencies</a>
+        <a href="#beam">Beam</a>
+        <a href="#section">Section and Material</a>
+        <a href="#masses">Attached Masses</a>
+        <a href="#drive">Excitation</a>
+        <a href="#checks">Modes</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="beam-natural-frequencies">
+        <h1 class="mb-3">Beam Natural Frequencies</h1>
+        <p>Find the bending frequencies and mode shapes of a beam that is cantilevered, supported, fixed or free. Choose a steel profile or a user-defined section, add distributed and attached masses, and compare the modes with the speeds that excite them.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Beam Natural Frequencies</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#beam" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+                <figure class="mb-0 bm-span" id="figC"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln sl-ln1"></span>Mode 1</li>
+                <li><span class="sm-ln sl-ln2"></span>Mode 2</li>
+                <li><span class="sm-ln sl-ln3"></span>Mode 3</li>
+                <li><span class="sm-ln vi-ln4"></span>Mode 4</li>
+                <li><span class="sm-ln vi-ln5"></span>Mode 5</li>
+                <li><span class="sm-ln vi-lnex"></span>Excitation</li>
+                <li><span class="sm-sw vi-sw-band"></span>Keep clear</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="beam">
+        <h2 class="border-top pt-4 mt-5">Beam</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_sup">
+            <label for="in_sup">Supports</label>
+            <select class="form-select" id="in_sup" data-k="sup"><option value="cant">Fixed and free (cantilever)</option><option value="pin">Supported at both ends</option><option value="fix">Fixed at both ends</option><option value="prop">Fixed and supported</option><option value="free">Free at both ends</option></select>
+        </div>
+        <div class="calc-row" id="r_L">
+            <label for="in_L">Length</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_L" data-k="L" data-kind="len" data-min="0.1" data-max="10000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_q">
+            <label for="in_q">Additional distributed mass<span class="calc-hint">Cladding, pipes or lining that moves with the beam and adds no stiffness</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_q" data-k="q" data-kind="qm" data-min="0" data-max="1000000.0" data-d="4" step="any" inputmode="decimal"><span class="input-group-text" data-unit="qm"></span></div>
+        </div>
+        <div class="calc-row" id="r_nm">
+            <label for="in_nm">Modes shown<span class="calc-hint">The excitations are compared with 20 modes, whatever is shown</span></label>
+            <select class="form-select" id="in_nm" data-k="nm" data-num><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+        </div>
+    </section>
+
+    <section id="section">
+        <h2 class="border-top pt-4 mt-5">Section and Material</h2>
+        <div class="calc-row" id="r_by">
+            <label for="in_by">Section</label>
+            <select class="form-select" id="in_by" data-k="by"><option value="prof">Standard steel profile</option><option value="shape">From its sizes</option><option value="own">User-defined values</option></select>
+        </div>
+        <div class="calc-row" id="r_fam">
+            <label for="in_fam">Profile series</label>
+            <select class="form-select" id="in_fam" data-k="fam"></select>
+        </div>
+        <div class="calc-row" id="r_sz">
+            <label for="in_sz">Size</label>
+            <select class="form-select" id="in_sz" data-k="sz" data-num></select>
+        </div>
+        <div class="calc-row" id="r_shp">
+            <label for="in_shp">Shape</label>
+            <select class="form-select" id="in_shp" data-k="shp"><option value="rect">Rectangle</option><option value="rhs">Hollow rectangle</option><option value="rd">Round bar</option><option value="tube">Tube</option><option value="ib">I section</option><option value="ub">Channel</option><option value="tb">T section</option><option value="leq">Angle, equal legs</option></select>
+        </div>
+        <div class="calc-row" id="r_d1">
+            <label for="in_d1">Size</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d1" data-k="d1" data-kind="len" data-min="0.001" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_d2">
+            <label for="in_d2">Size</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d2" data-k="d2" data-kind="len" data-min="0.001" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_d3">
+            <label for="in_d3">Size</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d3" data-k="d3" data-kind="len" data-min="0.001" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_d4">
+            <label for="in_d4">Size</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_d4" data-k="d4" data-kind="len" data-min="0.001" data-max="100000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="len"></span></div>
+        </div>
+        <div class="calc-row" id="r_weak">
+            <span class="calc-label" id="weakLabel">Bends about</span>
+            <div class="btn-group" role="group" aria-labelledby="weakLabel">
+                <input type="radio" class="btn-check" name="weak" id="weak_n" value="n" data-k="weak" autocomplete="off"><label class="btn btn-outline-secondary" for="weak_n">Strong axis</label>
+                <input type="radio" class="btn-check" name="weak" id="weak_y" value="y" data-k="weak" autocomplete="off"><label class="btn btn-outline-secondary" for="weak_y">Weak axis</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_A">
+            <label for="in_A">Area</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_A" data-k="A" data-kind="area" data-min="0.001" data-max="10000000000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="area"></span></div>
+        </div>
+        <div class="calc-row" id="r_I">
+            <label for="in_I">Second moment of area</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_I" data-k="I" data-kind="cm4" data-min="1e-09" data-max="1000000000000.0" data-d="6" step="any" inputmode="decimal"><span class="input-group-text" data-unit="cm4"></span></div>
+        </div>
+        <div class="calc-row" id="r_mat">
+            <label for="in_mat">Material</label>
+            <select class="form-select" id="in_mat" data-k="mat"></select>
+        </div>
+        <div class="calc-row" id="r_E">
+            <label for="in_E">Modulus of elasticity</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_E" data-k="E" data-kind="mpa" data-min="1000000.0" data-max="2000000000000.0" step="any" inputmode="decimal"><span class="input-group-text" data-unit="mpa"></span></div>
+        </div>
+        <div class="calc-row" id="r_rho">
+            <label for="in_rho">Density</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_rho" data-k="rho" data-kind="dens" data-min="1" data-max="50000" data-d="2" step="any" inputmode="decimal"><span class="input-group-text" data-unit="dens"></span></div>
+        </div>
+    </section>
+
+    <section id="masses">
+        <h2 class="border-top pt-4 mt-5">Attached Masses</h2>
+        <div class="calc-row" id="r_am">
+            <span class="calc-label" id="amLabel">Masses on the beam</span>
+            <div class="btn-group" role="group" aria-labelledby="amLabel">
+                <input type="radio" class="btn-check" name="am" id="am_n" value="n" data-k="am" autocomplete="off"><label class="btn btn-outline-secondary" for="am_n">None</label>
+                <input type="radio" class="btn-check" name="am" id="am_y" value="y" data-k="am" autocomplete="off"><label class="btn btn-outline-secondary" for="am_y">Yes</label>
+            </div>
+        </div>
+        <div class="hy-list" id="mWrap">
+            <div class="calc-row">
+                <label for="nM">Number of masses<span class="calc-hint">Each at one point, with its position from the left end</span></label>
+                <select class="form-select" id="nM"></select>
+            </div>
+            <div id="mRows"></div>
+        </div>
+    </section>
+
+    <section id="drive">
+        <h2 class="border-top pt-4 mt-5">Excitation</h2>
+        <div class="calc-row" id="r_ae">
+            <span class="calc-label" id="aeLabel">Compare with an excitation</span>
+            <div class="btn-group" role="group" aria-labelledby="aeLabel">
+                <input type="radio" class="btn-check" name="ae" id="ae_n" value="n" data-k="ae" autocomplete="off"><label class="btn btn-outline-secondary" for="ae_n">No</label>
+                <input type="radio" class="btn-check" name="ae" id="ae_y" value="y" data-k="ae" autocomplete="off"><label class="btn btn-outline-secondary" for="ae_y">Yes</label>
+            </div>
+        </div>
+        <div class="hy-list" id="eWrap">
+            <div class="calc-row">
+                <label for="nE">Number of excitations<span class="calc-hint">Up to multiple: 2 also includes twice the frequency</span></label>
+                <select class="form-select" id="nE"></select>
+            </div>
+            <div id="eRows"></div>
+        </div>
+        <div class="calc-row" id="r_mar">
+            <label for="in_mar">Least distance from a natural frequency<span class="calc-hint">20 % is typical</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_mar" data-k="mar" data-min="0" data-max="100" data-d="1" step="any" inputmode="decimal"><span class="input-group-text">%</span></div>
+        </div>
+    </section>
+
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Modes</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>A beam has one natural frequency for each bending mode. Mode 1 is the lowest. Each higher mode has one more node between the supports.</li>
+            <li>The frequencies rise with the square root of the stiffness over the mass, and fall with the square of the length. Half the length gives four times the frequency.</li>
+            <li>Additional distributed mass and attached masses lower the frequencies. A mass at a node of a mode has no effect on that mode.</li>
+            <li>Actual ends are never fully fixed. A bolted or welded end can lower the first frequency by 10 to 30 % against the fixed case, and supported ends are conservative.</li>
+            <li>The masses are points: their own moment of inertia is neglected, which is significant for a long or tall body.</li>
+            <li>For slender beams. Shear deformation and the rotary inertia of the section lower the frequencies of short beams and of high modes.</li>
+            <li>Bending is calculated in one plane only. Check the weak axis as well. Torsional modes are not covered, and are significant for channels and other open sections.</li>
+            <li>Damping and axial force are neglected. A compression force lowers the frequencies and reaches zero at the buckling load.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>W. T. Thomson, Theory of Vibration with Applications: bending vibration of beams, consistent mass matrix of the beam element.</li>
+            <li>R. D. Blevins, Formulas for Natural Frequency and Mode Shape: roots for the five end conditions.</li>
+            <li>Standard profiles: the standards named with each series.</li>
+            <li>Moduli and densities are typical values.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Bare Beam</h3>
+<dl class="eq-list">
+<dt>Mass per length</dt><dd><span class="eq"><var>μ</var> = <var>ρ</var> <var>A</var> + <var>q</var></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Mass per length</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>ρ</var></span></th><td>Density</td><td>kg/m³</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the section</td><td>m²</td></tr><tr><th scope="row"><span class="eq"><var>q</var></span></th><td>Additional distributed mass</td><td>kg/m</td></tr></tbody></table></dd>
+<dt>Natural frequencies</dt><dd><span class="eq"><var>f</var><sub>i</sub> = <span class="eq-fr"><span>(<var>β</var><sub>i</sub><var>L</var>)<sup>2</sup></span><span>2π <var>L</var><sup>2</sup></span></span> <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>E</var> <var>I</var></span><span><var>μ</var></span></span></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>f</var><sub>i</sub></span></th><td>Natural frequency of mode i</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>β</var><sub>i</sub></span></th><td>Root of the frequency equation for mode i</td><td>1/m</td></tr><tr><th scope="row"><span class="eq"><var>L</var></span></th><td>Length</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>m⁴</td></tr><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Mass per length</td><td>kg/m</td></tr></tbody></table></dd>
+<dt>Fixed and free</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">cos</span> <var>β</var><var>L</var> <span class="eq-fn">cosh</span> <var>β</var><var>L</var> = −1</span><span class="eq-one"><var>β</var><var>L</var> = 1.8751, 4.6941, 7.8548, 10.9955, 14.1372</span></span></dd>
+<dt>Supported at both ends</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">sin</span> <var>β</var><var>L</var> = 0</span><span class="eq-one"><var>β</var><var>L</var> = π, 2π, 3π, 4π, 5π</span></span></dd>
+<dt>Fixed at both ends, or free at both ends</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">cos</span> <var>β</var><var>L</var> <span class="eq-fn">cosh</span> <var>β</var><var>L</var> = 1</span><span class="eq-one"><var>β</var><var>L</var> = 4.7300, 7.8532, 10.9956, 14.1372, 17.2788</span></span></dd>
+<dt>Fixed and supported</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fn">tan</span> <var>β</var><var>L</var> = <span class="eq-fn">tanh</span> <var>β</var><var>L</var></span><span class="eq-one"><var>β</var><var>L</var> = 3.9266, 7.0686, 10.2102, 13.3518, 16.4934</span></span></dd>
+</dl>
+<h3 class="h6 mt-4">With Attached Masses</h3>
+<dl class="eq-list">
+<dt>Natural frequencies and mode shapes</dt><dd><span class="eq"><var>K</var> <var>u</var> = <var>ω</var><sup>2</sup> <var>M</var> <var>u</var>, <var>f</var><sub>i</sub> = <span class="eq-fr"><span><var>ω</var></span><span>2π</span></span></span><span class="eq-note">Solved for at least 44 beam elements with a node at each mass</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>K</var></span></th><td>Stiffness matrix of the beam elements</td><td>N/m, N, N·m</td></tr><tr><th scope="row"><span class="eq"><var>M</var></span></th><td>Mass matrix of the beam elements</td><td>kg, kg·m, kg·m²</td></tr><tr><th scope="row"><span class="eq"><var>u</var></span></th><td>Displacements and slopes at the nodes</td><td>m, rad</td></tr><tr><th scope="row"><span class="eq"><var>ω</var></span></th><td>Natural frequency</td><td>rad/s</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>i</sub></span></th><td>Natural frequency of mode i</td><td>Hz</td></tr></tbody></table></dd>
+<dt>Stiffness of one element</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fr"><span><var>E</var> <var>I</var></span><span><var>h</var><sup>3</sup></span></span> times the matrix with the rows</span><span class="eq-one">[12, 6<var>h</var>, −12, 6<var>h</var>]</span><span class="eq-one">[6<var>h</var>, 4<var>h</var><sup>2</sup>, −6<var>h</var>, 2<var>h</var><sup>2</sup>]</span><span class="eq-one">[−12, −6<var>h</var>, 12, −6<var>h</var>]</span><span class="eq-one">[6<var>h</var>, 2<var>h</var><sup>2</sup>, −6<var>h</var>, 4<var>h</var><sup>2</sup>]</span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>m⁴</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Length of one element</td><td>m</td></tr></tbody></table></dd>
+<dt>Mass of one element</dt><dd><span class="eq"><span class="eq-one"><span class="eq-fr"><span><var>μ</var> <var>h</var></span><span>420</span></span> times the matrix with the rows</span><span class="eq-one">[156, 22<var>h</var>, 54, −13<var>h</var>]</span><span class="eq-one">[22<var>h</var>, 4<var>h</var><sup>2</sup>, 13<var>h</var>, −3<var>h</var><sup>2</sup>]</span><span class="eq-one">[54, 13<var>h</var>, 156, −22<var>h</var>]</span><span class="eq-one">[−13<var>h</var>, −3<var>h</var><sup>2</sup>, −22<var>h</var>, 4<var>h</var><sup>2</sup>]</span></span><span class="eq-note">Each attached mass <span class="eq"><var>m</var><sub>j</sub></span> is added at the node at its position</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>μ</var></span></th><td>Mass per length</td><td>kg/m</td></tr><tr><th scope="row"><span class="eq"><var>h</var></span></th><td>Length of one element</td><td>m</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Excitation</h3>
+<dl class="eq-list">
+<dt>Distance from resonance</dt><dd><span class="eq"><var>Δ</var> = <span class="eq-fr"><span>|<var>f</var><sub>e</sub> − <var>f</var><sub>i</sub>|</span><span><var>f</var><sub>i</sub></span></span></span><span class="eq-note">For the nearest mode</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>Δ</var></span></th><td>Distance from the nearest natural frequency</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>e</sub></span></th><td>Excitation frequency</td><td>Hz</td></tr><tr><th scope="row"><span class="eq"><var>f</var><sub>i</sub></span></th><td>Natural frequency of mode i</td><td>Hz</td></tr></tbody></table></dd>
+<dt>Slender enough</dt><dd><span class="eq"><span class="eq-fr"><span>(<var>β</var><sub>i</sub> <var>i</var><sub>g</sub>)<sup>2</sup></span><span>2</span></span> (1 + <span class="eq-fr"><span>1.2 <var>E</var></span><span><var>G</var></span></span>) ≤ 0.05, <var>i</var><sub>g</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><span class="eq-fr"><span><var>I</var></span><span><var>A</var></span></span></span></span></span><span class="eq-note">Above it shear deformation and the rotary inertia of the section lower the frequency by more than 5 %</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>β</var><sub>i</sub></span></th><td>Root of the frequency equation for mode i</td><td>1/m</td></tr><tr><th scope="row"><span class="eq"><var>i</var><sub>g</sub></span></th><td>Radius of gyration</td><td>m</td></tr><tr><th scope="row"><span class="eq"><var>E</var></span></th><td>Modulus of elasticity</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>G</var></span></th><td>Shear modulus</td><td>Pa</td></tr><tr><th scope="row"><span class="eq"><var>I</var></span></th><td>Second moment of area</td><td>m⁴</td></tr><tr><th scope="row"><span class="eq"><var>A</var></span></th><td>Area of the section</td><td>m²</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="natural-frequency.html">Natural Frequency</a><span class="text-body-secondary">A mass on springs, linear or torsional.</span></li>
+            <li><a href="forced-vibration-response.html">Forced Vibration Response</a><span class="text-body-secondary">Amplitude and phase under a harmonic force, an unbalance or a moving base.</span></li>
+            <li><a href="vibration-isolation.html">Vibration Isolation</a><span class="text-body-secondary">Mounts for a machine: transmissibility and static deflection.</span></li>
+            <li><a href="beam-deflection.html">Beam</a><span class="text-body-secondary">Deflection, moments and stresses of a loaded beam.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#beam-natural-frequencies" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-23">23 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="beam-engine.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="chart-draw.js?v=23ad102a53"></script>
+<script src="vibration.js?v=23ad102a53"></script>
+<script src="beam-modes.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, B = window.BEAM, M = window.BEAMMODES;
+    if (!U || !D || !B || !M) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    var MAT = [['steel', 'Steel', 210e9, 7850, 2.6], ['ss', 'Stainless steel', 200e9, 7900, 2.6], ['alu', 'Aluminium', 70e9, 2700, 2.66], ['iron', 'Cast iron, grey', 110e9, 7200, 2.5], ['bronze', 'Bronze', 105e9, 8800, 2.7], ['cu', 'Copper', 120e9, 8940, 2.7], ['ti', 'Titanium', 110e9, 4500, 2.7], ['soft', 'Softwood, C24', 11e9, 420, 16], ['con', 'Concrete, C30/37', 33e9, 2400, 2.4], ['own', 'User-defined values', 0, 0, 2.6]];
+    var SH = {}, NM = { rect: ['Width', 'Height'], rhs: ['Width outside', 'Height outside', 'Width inside', 'Height inside'], rd: ['Diameter'], tube: ['Outside diameter', 'Inside diameter'], ib: ['Flange width', 'Height', 'Flange thickness', 'Web thickness'], ub: ['Flange width', 'Height', 'Flange thickness', 'Web thickness'], tb: ['Flange width', 'Height', 'Flange thickness', 'Web thickness'], leq: ['Leg', 'Thickness'] };
+    var CLS = ['sl-c1', 'sl-c2', 'sl-c3', 'vi-c4', 'vi-c5'];
+    B.SHAPES.forEach(function (s) { SH[s.id] = s; });
+    function mat(S) { return MAT.filter(function (m) { return m[0] === S.mat; })[0]; }
+    function axes(S) { return S.by === 'prof' ? B.family(S.fam).axes : S.by === 'shape' && (SH[S.shp].axes || S.shp === 'rect' || S.shp === 'rhs'); }
+    function dims(S) { return [S.d1, S.d2, S.d3, S.d4].slice(0, SH[S.shp].dims.length); }
+    function sect(S) {
+        var w = S.weak === 'y' && axes(S), d, e;
+        if (S.by === 'own') { return { A: S.A, I: S.I * 1e4, name: 'User-defined section' }; }
+        if (S.by === 'prof') { e = B.profile(S.fam, S.sz, w); return { A: e.A, I: e.I, name: e.name }; }
+        d = dims(S); e = B.shapeError(S.shp, d); if (e) { return { err: e[1] }; }
+        if (w && S.shp === 'rect') { d = [d[1], d[0]]; } if (w && S.shp === 'rhs') { d = [d[1], d[0], d[3], d[2]]; }
+        e = B.shape(S.shp, d, w); return { A: e.A, I: e.I, name: SH[S.shp].name };
+    }
+    function sizes(S) { var a = B.sizes(S.fam); if (S.sz >= a.length) { S.sz = 0; } $('in_sz').innerHTML = a.map(function (t, i) { return '<option value="' + i + '">' + C.esc(t) + '</option>'; }).join(''); $('in_sz').value = String(S.sz); }
+    U.page({
+        key: 'ct.beammodes.v1', anchor: 'beam-natural-frequencies', name: 'Beam modes',
+        def: { u: 'si', sup: 'cant', L: 2000, q: 0, nm: 5, by: 'prof', fam: 'IPE', sz: 4, shp: 'rect', d1: 40, d2: 80, d3: 50, d4: 90, weak: 'n', A: 2000, I: 500, mat: 'steel', E: 210e9, rho: 7850, am: 'y', m: [[2000, 50]], ae: 'y', ex: [[1450, 'rpm', 2]], mar: 20 },
+        init: function () {
+            $('in_fam').innerHTML = B.FAMILIES.map(function (f) { return '<option value="' + f.id + '">' + C.esc(f.name + ', ' + f.std) + '</option>'; }).join('');
+            $('in_sz').innerHTML = Array.apply(null, Array(400)).map(function (x, i) { return '<option value="' + i + '"></option>'; }).join('');
+            $('in_mat').innerHTML = MAT.map(function (m) { return '<option value="' + m[0] + '">' + m[1] + '</option>'; }).join('');
+        },
+        lists: [{ key: 'm', box: 'mRows', count: 'nM', max: 6, cls: 'cm-grid', label: function (i) { return 'Mass ' + (i + 1); }, cols: [{ name: 'From the left', kind: 'len', min: 0, max: 1e7 }, { name: 'Mass', kind: 'mass', min: 0, max: 1e9 }] },
+            { key: 'ex', box: 'eRows', count: 'nE', max: 5, cls: 'hy-3', label: function (i) { return 'Excitation ' + (i + 1); }, cols: [{ name: 'Speed or frequency', min: 1e-4, max: 1e7 }, { name: 'In', opts: [['rpm', 'rpm'], ['hz', 'Hz']] }, { name: 'Up to multiple', min: 1, max: 12, d: 0 }] }],
+        rows: function (S) {
+            var p = S.by === 'prof', s = S.by === 'shape', o = S.by === 'own', n = SH[S.shp].dims.length, i, om = S.mat === 'own', a;
+            $('r_fam').hidden = $('r_sz').hidden = !p; $('r_shp').hidden = !s; $('r_A').hidden = $('r_I').hidden = !o; $('r_weak').hidden = !axes(S); $('r_E').hidden = $('r_rho').hidden = !om;
+            for (i = 1; i <= 4; i++) { a = s && i <= n; $('r_d' + i).hidden = !a; if (a) { document.querySelector('label[for="in_d' + i + '"]').childNodes[0].textContent = NM[S.shp][i - 1]; } }
+            if (p) { sizes(S); } $('mWrap').hidden = S.am !== 'y'; $('eWrap').hidden = $('r_mar').hidden = S.ae !== 'y';
+        },
+        after: function (S, k) { if (k === 'shp') { SH[S.shp].def.forEach(function (d, i) { S['d' + (i + 1)] = d; }); return true; } if (k === 'fam') { S.sz = Math.floor(B.sizes(S.fam).length / 3); return true; } if (k === 'mat' && S.mat !== 'own') { var m = mat(S); S.E = m[2]; S.rho = m[3]; return true; } },
+        calc: function (S) {
+            var s = sect(S), m = mat(S), E = S.mat === 'own' ? S.E : m[2], rho = S.mat === 'own' ? S.rho : m[3], ms = S.am === 'y' ? S.m : [], bad;
+            if (s.err) { return { err: s.err, badge: 'Check the section' }; }
+            bad = ms.filter(function (q) { return q[0] > S.L * (1 + 1e-9); })[0]; if (bad) { return { err: 'A mass lies beyond the end of the beam.', badge: 'Check the masses' }; }
+            var r = M.solve({ sup: S.sup, L: S.L / 1000, EI: E * s.I * 1e-12, q: rho * s.A * 1e-6 + S.q, masses: ms.map(function (q) { return [q[0] / 1000, q[1]]; }), n: 20 });
+            r.all = r.modes; r.modes = r.all.slice(0, S.nm); if (!r.all.length) { return { err: 'These values give no natural frequency.' }; }
+            r.sec = s; r.E = E; r.rho = rho; r.mu = rho * s.A * 1e-6 + S.q; r.ig = Math.sqrt(s.I / s.A) / 1000; r.eg = m[4];
+            r.all.forEach(function (q) { var b = q.bl / (S.L / 1000); q.drop = 0.5 * b * b * r.ig * r.ig * (1 + 1.2 * r.eg); });
+            r.ex = S.ae === 'y' ? M.compare(r.all, S.ex.map(function (q) { return [q[1] === 'rpm' ? q[0] / 60 : q[0], q[2]]; }), S.mar / 100) : []; r.ms = ms;
+            /* the excitations beyond the highest mode calculated, less the margin, are not cleared */
+            r.top = r.all[r.all.length - 1].f; r.over = r.ex.filter(function (e) { return !e.bad && e.f > r.top * (1 - S.mar / 100); });
+            return r.modes.length ? r : { err: 'These values give no natural frequency.' };
+        },
+        out: function (S, r, H) {
+            var f1 = r.modes[0], bad = r.ex.filter(function (e) { return e.bad; }), near = r.ex.slice().sort(function (a, b) { return a.gap - b.gap; })[0], short = r.all.slice(0, Math.max(S.nm, near ? near.mode + 1 : 0)).filter(function (q) { return q.drop > 0.05; })[0];
+            function en(e) { var q = S.ex[e.i]; return (e.k > 1 ? e.k + ' × ' : '') + sig(q[0], 4) + (q[1] === 'rpm' ? ' rpm' : ' Hz'); }
+            H.place(sig(f1.f, 4) + ' Hz', r.sec.name + ', ' + show('len', S.L, 5) + ', ' + { cant: 'fixed and free', pin: 'supported', fix: 'fixed at both ends', prop: 'fixed and supported', free: 'free' }[S.sup]);
+            H.status(!r.ex.length ? 'Mode 1' : bad.length ? 'Near resonance' : r.over.length ? 'Not checked over the full range' : 'Clear of resonance', !r.ex.length ? 'success' : bad.length ? 'danger' : r.over.length ? 'warning' : 'success');
+            H.facts([['Mode 1', sig(f1.f, 4) + NB + 'Hz', sig(f1.f * 60, 4) + ' rpm']].concat(r.modes.length > 1 ? [['Mode 2', sig(r.modes[1].f, 4) + NB + 'Hz', sig(r.modes[1].f * 60, 4) + ' rpm']] : []).concat(near ? [['Nearest excitation', sig(100 * near.gap, 3) + NB + '%', en(near) + ' to mode ' + (near.mode + 1), !near.bad]] : [])
+                .concat([['Moving mass', show('mass', r.mt, 4), 'Beam ' + show('mass', r.mb, 3)], ['Second moment of area', show('cm4', r.sec.I / 1e4, 4), show('area', r.sec.A, 4) + ' area'], ['Mass per length', show('qm', r.mu, 4), S.q ? 'With the extra mass' : 'The beam alone']]));
+            var t = []; if (bad.length) { t.push(en(bad[0]) + ' is only ' + sig(100 * bad[0].gap, 2) + ' % from mode ' + (bad[0].mode + 1) + '. Change the length, the stiffness or the speed.'); } if (r.over.length) { t.push('The highest frequency checked is ' + sig(r.top, 4) + ' Hz, mode ' + r.all.length + '. Clearance is not established for ' + en(r.over[r.over.length - 1]) + '.'); } if (short) { t.push('From mode ' + (r.all.indexOf(short) + 1) + ' the beam is short for its depth. Shear deformation and the rotary inertia of the section lower the frequency by more than 5 %.'); } H.note(t.join(' '));
+            H.table([['Mass per length, μ', show('qm', r.mu, 5), ''], ['Second moment of area, I', show('cm4', r.sec.I / 1e4, 5), ''], ['Mass of the beam', show('mass', r.mb, 5), S.q ? 'With the additional distributed mass' : ''], ['Attached masses', show('mass', r.mt - r.mb, 5), '']]);
+            H.grid(['Mode', 'Frequency (Hz)', 'Cycles per minute', 'βL', 'Nodes, from the left', 'Nearest excitation', 'Distance'], r.modes.map(function (m, i) {
+                var e = r.ex.map(function (q) { return [Math.abs(q.f - m.f) / m.f, q]; }).sort(function (a, b) { return a[0] - b[0]; })[0];
+                return [String(i + 1), sig(m.f, 5), sig(m.f * 60, 5), sig(m.bl, 5), m.nodes.length ? m.nodes.map(function (x) { return sig(C.fromSI('len', x * S.L), 4); }).join(', ') + ' ' + C.unit('len') : 'None between the ends', e ? en(e[1]) : '–', e ? sig(100 * e[0], 3) + ' %' : '–'];
+            }), bad.length && bad[0].mode < r.modes.length ? bad[0].mode : -1);
+            H.bar(sig(f1.f, 4) + ' Hz', r.modes.slice(1, 4).map(function (m, i) { return 'mode ' + (i + 2) + ' ' + sig(m.f, 4) + ' Hz'; }).join(' · '));
+        },
+        figs: function (S, r, H, w) {
+            $('figA').innerHTML = M.beam({ sup: S.sup, W: Math.min(w, 460), pts: r.modes[0].pts, masses: r.ms.filter(function (q) { return q[1] > 0; }).map(function (q) { return [q[0] / S.L, show('mass', q[1], 4), q[1], D.len(q[0])]; }), lab: { L: 'L ' + D.len(S.L) } });
+            $('figB').innerHTML = M.map({ W: Math.min(w, 460), modes: r.all.slice(0, Math.max(S.nm, r.ex.reduce(function (a, e) { return e.bad ? Math.max(a, e.mode + 1) : a; }, 0))).map(function (m) { return m.f; }), mar: S.mar / 100, ex: r.ex.map(function (e) { return [e.f, e.bad, sig(e.f, 4) + ' Hz']; }), lab: function (v) { return sig(v, 3); }, name: 'Frequency (Hz)' });
+            var full = $('figC').clientWidth || w; $('figC').innerHTML = U.chart({ W: Math.min(full, 860), H: 240, series: r.modes.slice(0, 5).map(function (m, i) { return { pts: m.pts.map(function (p) { return [C.fromSI('len', p[0] * S.L), p[1]]; }), cls: CLS[i], tip: 'Mode ' + (i + 1) }; }), name: 'Mode shapes, relative to the maximum displacement', xName: 'Along the beam (' + C.unit('len') + ')', xmin: 0, xmax: C.fromSI('len', S.L) });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>

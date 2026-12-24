@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fatigue Life Calculator: S-N Curve and EN 1993-1-9 – Calculate Twice</title>
+    <meta name="description" content="Cycles to failure under a repeated stress from measured, estimated or EN 1993-1-9 S-N curves, with seven mean stress corrections.">
+    <meta name="author" content="Calculate Twice">
+    <meta name="application-name" content="Calculate Twice">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <link rel="canonical" href="https://www.calculatetwice.com/fatigue-life.html">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#212529" media="(prefers-color-scheme: dark)">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Calculate Twice">
+    <meta property="og:title" content="Fatigue Life Calculator: S-N Curve and EN 1993-1-9 – Calculate Twice">
+    <meta property="og:description" content="Cycles to failure under a repeated stress from measured, estimated or EN 1993-1-9 S-N curves, with seven mean stress corrections.">
+    <meta property="og:url" content="https://www.calculatetwice.com/fatigue-life.html">
+    <meta property="og:image" content="https://www.calculatetwice.com/img/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Calculate Twice: machine design calculators">
+    <meta property="og:locale" content="en_AU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Fatigue Life Calculator: S-N Curve and EN 1993-1-9 – Calculate Twice">
+    <meta name="twitter:description" content="Cycles to failure under a repeated stress from measured, estimated or EN 1993-1-9 S-N curves, with seven mean stress corrections.">
+    <meta name="twitter:image" content="https://www.calculatetwice.com/img/og-image.png">
+
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="home" href="index.html">
+
+    <script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://www.calculatetwice.com/fatigue-life.html#app", "name": "Fatigue Life Calculator", "alternateName": "Fatigue Life", "url": "https://www.calculatetwice.com/fatigue-life.html", "description": "Cycles to failure under a repeated stress from measured, estimated or EN 1993-1-9 S-N curves, with seven mean stress corrections.", "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Strength, Fatigue and Fracture", "about": [{"@type": "Thing", "name": "Fatigue Life"}, {"@type": "Thing", "name": "Strength, Fatigue and Fracture"}], "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "inLanguage": "en-AU", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "AUD"}, "audience": {"@type": "Audience", "audienceType": "Mechanical engineers and machine designers"}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "image": "https://www.calculatetwice.com/img/og-image.png", "author": {"@id": "https://www.calculatetwice.com/#organization"}, "publisher": {"@id": "https://www.calculatetwice.com/#organization"}, "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "citation": ["R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design: estimated S-N curve of steel.", "EN 1993-1-9: detail categories, fatigue limit and cut-off limit of steel structures."]}, {"@type": "WebPage", "@id": "https://www.calculatetwice.com/fatigue-life.html#webpage", "url": "https://www.calculatetwice.com/fatigue-life.html", "name": "Fatigue Life Calculator: S-N Curve and EN 1993-1-9 – Calculate Twice", "description": "Cycles to failure under a repeated stress from measured, estimated or EN 1993-1-9 S-N curves, with seven mean stress corrections.", "inLanguage": "en-AU", "isPartOf": {"@id": "https://www.calculatetwice.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/og-image.png", "width": 1200, "height": 630}, "datePublished": "2026-12-23", "dateModified": "2026-12-24", "breadcrumb": {"@id": "https://www.calculatetwice.com/fatigue-life.html#breadcrumb"}, "mainEntity": {"@id": "https://www.calculatetwice.com/fatigue-life.html#app"}}, {"@type": "BreadcrumbList", "@id": "https://www.calculatetwice.com/fatigue-life.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Calculate Twice", "item": "https://www.calculatetwice.com/"}, {"@type": "ListItem", "position": 2, "name": "Structures and Vessels", "item": "https://www.calculatetwice.com/#sec-structures-and-vessels"}, {"@type": "ListItem", "position": 3, "name": "Strength, Fatigue and Fracture", "item": "https://www.calculatetwice.com/#grp-strength-fatigue-fracture"}, {"@type": "ListItem", "position": 4, "name": "Fatigue Life", "item": "https://www.calculatetwice.com/fatigue-life.html"}]}, {"@type": "WebSite", "@id": "https://www.calculatetwice.com/#website", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "inLanguage": "en-AU", "publisher": {"@id": "https://www.calculatetwice.com/#organization"}}, {"@type": "Organization", "@id": "https://www.calculatetwice.com/#organization", "name": "Calculate Twice", "url": "https://www.calculatetwice.com/", "email": "hello@calculatetwice.com", "logo": {"@type": "ImageObject", "url": "https://www.calculatetwice.com/img/apple-touch-icon.png", "width": 180, "height": 180}}]}
+    </script>
+
+    <script>
+    /* Bootstrap colour mode: follows the page's data-theme when one is set, otherwise the system setting */
+    (function () {
+        var root = document.documentElement, mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+        function sync() {
+            var t = root.getAttribute('data-theme'), dark = t === 'dark' || (t !== 'light' && !!mq && mq.matches), want = dark ? 'dark' : 'light';
+            if (root.getAttribute('data-bs-theme') !== want) { root.setAttribute('data-bs-theme', want); }
+        }
+        sync();
+        if (mq) { if (mq.addEventListener) { mq.addEventListener('change', sync); } else if (mq.addListener) { mq.addListener(sync); } }
+        if (window.MutationObserver) { new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] }); }
+    })();
+    </script>
+    <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
+    <link rel="stylesheet" href="site.css?v=23ad102a53">
+    <link rel="stylesheet" href="calc.css?v=23ad102a53">
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+    </script>
+</head>
+<body>
+<div class="topbar sticky-top d-flex d-lg-none d-print-none align-items-center gap-3 bg-body border-bottom px-3 py-2">
+    <button type="button" class="btn btn-light border d-inline-flex align-items-center gap-2 fw-semibold" id="sidebarToggle" aria-controls="sidebar" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Contents
+    </button>
+</div>
+<nav class="sidebar" id="sidebar" aria-label="Table of contents" role="doc-toc" tabindex="-1">
+    <button type="button" class="btn-close position-absolute top-0 end-0 m-3 d-lg-none" id="sidebarClose" aria-label="Close contents"></button>
+    <a href="index.html" class="sidebar-title"><svg class="brand-mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="7.5" fill="#ffffff" stroke="#dee2e6"/><path d="M9.4 10.6L21.2 8.6A7.4 7.4 0 0 1 21.2 23.4L9.4 21.4A5.4 5.4 0 0 1 9.4 10.6Z" fill="none" stroke="#1c2f55" stroke-width="1.9" stroke-linejoin="round"/><circle cx="9.4" cy="16" r="3.1" fill="#ff8a1f"/><circle cx="21.2" cy="16" r="4.9" fill="#ff8a1f"/><circle cx="9.4" cy="16" r="1" fill="#ffffff"/><circle cx="21.2" cy="16" r="1.3" fill="#ffffff"/></svg>Calculate Twice</a>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">
+        <button type="button" class="chapter-toggle" id="calcMenuBtn" aria-expanded="true" aria-controls="calcMenu">Calculators</button>
+    </p>
+    <div class="chapter-menu open" id="calcMenu"></div>
+    <hr class="my-2">
+    <p class="sidebar-heading mb-2">Table of Contents</p>
+    <div class="toc">
+        <a href="#fatigue-life">Fatigue Life</a>
+        <a href="#load">Load</a>
+        <a href="#curve">S-N Curve</a>
+        <a href="#wanted">Life Required</a>
+        <a href="#checks">Mean Stress Corrections</a>
+        <a href="#results">Results</a>
+        <a href="#how">How It Works</a>
+        <a href="#sources">Data Sources</a>
+        <a href="#equations">Equations Used</a>
+        <a href="#share">Share</a>
+        <a href="#related">Related</a>
+    </div>
+</nav>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+<main class="main-content calc-page" id="main" tabindex="-1">
+
+    <section id="fatigue-life">
+        <h1 class="mb-3">Fatigue Life</h1>
+        <p>Calculate the fatigue life of a metal part under a repeated stress. Choose a measured curve, an estimate for steel, a user-defined curve or a detail category of EN 1993-1-9, and a mean stress correction. The life is shown on the S-N diagram.</p>
+        <noscript><div class="alert alert-warning">This page needs JavaScript.</div></noscript>
+        <div class="alert alert-warning" id="libAlert" hidden>The calculation did not load. Reload the page to try again.</div>
+
+        <div class="sm-plate" id="stage">
+            <div class="sm-place">
+                <span class="fs-4 fw-semibold" id="placeName">Fatigue Life</span>
+                <span class="badge" id="status"></span>
+                <span class="text-body-secondary" id="placeSub"></span>
+                <a href="#load" class="small d-print-none">Change</a>
+            </div>
+            <dl class="sm-facts" id="facts"></dl>
+            <div class="bm-figs sd-figs">
+                <figure class="mb-0" id="figA"></figure>
+                <figure class="mb-0" id="figB"></figure>
+            </div>
+            <ul class="sm-legend small text-body-secondary mt-2">
+                <li><span class="sm-ln fa-l1"></span>S-N curve</li>
+                <li><span class="sm-ln fa-ly"></span>Load at this life</li>
+            </ul>
+            <p class="mb-0 mt-2" id="note" aria-live="polite"></p>
+        </div>
+    </section>
+
+    <form id="calcForm" autocomplete="off" novalidate onsubmit="return false">
+    <section id="load">
+        <h2 class="border-top pt-4 mt-5">Load</h2>
+        <div class="calc-row">
+            <span class="calc-label" id="unitLabel">Units</span>
+            <div class="btn-group" role="group" aria-labelledby="unitLabel">
+                <input type="radio" class="btn-check" name="units" id="unitSI" value="si" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitSI">Metric</label>
+                <input type="radio" class="btn-check" name="units" id="unitImp" value="imp" data-k="u" autocomplete="off"><label class="btn btn-outline-secondary" for="unitImp">Imperial</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_by">
+            <span class="calc-label" id="byLabel">Stress given as</span>
+            <div class="btn-group" role="group" aria-labelledby="byLabel">
+                <input type="radio" class="btn-check" name="by" id="by_am" value="am" data-k="by" autocomplete="off"><label class="btn btn-outline-secondary" for="by_am">Mean and alternating</label>
+                <input type="radio" class="btn-check" name="by" id="by_mm" value="mm" data-k="by" autocomplete="off"><label class="btn btn-outline-secondary" for="by_mm">Greatest and least</label>
+            </div>
+        </div>
+        <div class="calc-row" id="r_sm">
+            <label for="in_sm">Mean stress, σm<span class="calc-hint">Nominal stress</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sm" data-k="sm" data-kind="stress" data-min="-10000.0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sa">
+            <label for="in_sa">Alternating stress, σa<span class="calc-hint">Half the range</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sa" data-k="sa" data-kind="stress" data-min="0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sx">
+            <label for="in_sx">Greatest stress, σmax<span class="calc-hint">Nominal stress</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sx" data-k="sx" data-kind="stress" data-min="-10000.0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sn">
+            <label for="in_sn">Least stress, σmin</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sn" data-k="sn" data-kind="stress" data-min="-10000.0" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Kf">
+            <label for="in_Kf">Fatigue stress concentration factor, Kf<span class="calc-hint">1 without a notch, and for a detail category</span></label>
+            <input type="number" class="form-control" id="in_Kf" data-k="Kf" data-min="1" data-max="20" data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="curve">
+        <h2 class="border-top pt-4 mt-5">S-N Curve</h2>
+        <div class="calc-row" id="r_ty">
+            <label for="in_ty">Curve</label>
+            <select class="form-select" id="in_ty" data-k="ty"><option value="mat">Measured, unnotched bar</option><option value="est">Estimated from the strength, steel</option><option value="bas">User-defined coefficient and exponent</option><option value="pts">Two points</option><option value="ec3">Detail category of EN 1993-1-9</option></select>
+        </div>
+        <div class="calc-row" id="r_m">
+            <label for="in_m">Material</label>
+            <select class="form-select" id="in_m" data-k="m"><option value="m1015">Carbon steel AISI 1015, normalised</option><option value="mstr">Structural steel, hot rolled, yield 322 MPa</option><option value="mqt">Weldable steel, quenched and tempered, yield 683 MPa</option><option value="m1045">Carbon steel AISI 1045, normalised</option><option value="m4340">Alloy steel AISI 4340, yield 1103 MPa</option><option value="h4340">Alloy steel AISI 4340, 409 HB</option><option value="m4142">Alloy steel AISI 4142, 450 HB</option><option value="m2024">Aluminium alloy 2024-T4</option><option value="n2024">Aluminium alloy 2024-T351</option><option value="m7075">Aluminium alloy 7075-T6</option><option value="mti">Titanium alloy Ti-6Al-4V, yield 1185 MPa</option></select>
+        </div>
+        <div class="calc-row" id="r_cat">
+            <label for="in_cat">Detail category, ΔσC<span class="calc-hint">Stress range for 2 × 10⁶ cycles</span></label>
+            <select class="form-select" id="in_cat" data-k="cat" data-num><option value="36">36 MPa</option><option value="40">40 MPa</option><option value="45">45 MPa</option><option value="50">50 MPa</option><option value="56">56 MPa</option><option value="63">63 MPa</option><option value="71">71 MPa</option><option value="80">80 MPa</option><option value="90">90 MPa</option><option value="100">100 MPa</option><option value="112">112 MPa</option><option value="125">125 MPa</option><option value="140">140 MPa</option><option value="160">160 MPa</option></select>
+        </div>
+        <div class="calc-row" id="r_gam">
+            <label for="in_gam">Partial factor for fatigue strength, γMf<span class="calc-hint">1.35 for safe life with high consequence of failure</span></label>
+            <input type="number" class="form-control" id="in_gam" data-k="gam" data-min="1" data-max="3" data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_Su">
+            <label for="in_Su">Tensile strength, Sut</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Su" data-k="Su" data-kind="stress" data-min="50" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Sy">
+            <label for="in_Sy">Yield strength, Sy</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sy" data-k="Sy" data-kind="stress" data-min="20" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_sf">
+            <label for="in_sf">Fatigue strength coefficient, σf′</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_sf" data-k="sf" data-kind="stress" data-min="50" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_b">
+            <label for="in_b">Fatigue strength exponent, b<span class="calc-hint">Below zero</span></label>
+            <input type="number" class="form-control" id="in_b" data-k="b" data-min="-0.5" data-max="-0.01" data-d="4" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_f">
+            <label for="in_f">Share of the tensile strength at 1000 cycles, f<span class="calc-hint">Blank for an estimate</span></label>
+            <input type="number" class="form-control" id="in_f" data-k="f" data-min="0.3" data-max="1" data-null data-d="3" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_N1">
+            <label for="in_N1">First point, cycles</label>
+            <input type="number" class="form-control" id="in_N1" data-k="N1" data-min="1" data-max="1000000000.0" data-d="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_S1">
+            <label for="in_S1">First point, amplitude</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_S1" data-k="S1" data-kind="stress" data-min="1" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_N2">
+            <label for="in_N2">Second point, cycles</label>
+            <input type="number" class="form-control" id="in_N2" data-k="N2" data-min="10" data-max="1000000000000.0" data-d="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_S2">
+            <label for="in_S2">Second point, amplitude</label>
+            <div class="input-group"><input type="number" class="form-control" id="in_S2" data-k="S2" data-kind="stress" data-min="1" data-max="10000.0" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Se">
+            <label for="in_Se">Corrected endurance limit, Se<span class="calc-hint">Of the part. The Fatigue Safety Factor page gives it</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Se" data-k="Se" data-kind="stress" data-min="1" data-max="3000" data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_Sen">
+            <label for="in_Sen">Endurance limit, Se<span class="calc-hint">Blank when the curve has no endurance limit</span></label>
+            <div class="input-group"><input type="number" class="form-control" id="in_Sen" data-k="Sen" data-kind="stress" data-min="1" data-max="3000" data-null data-d="3" step="any" inputmode="decimal"><span class="input-group-text" data-unit="stress"></span></div>
+        </div>
+        <div class="calc-row" id="r_aft">
+            <label for="in_aft">After the second point</label>
+            <select class="form-select" id="in_aft" data-k="aft"><option value="0">Endless life</option><option value="1">The curve continues</option></select>
+        </div>
+        <div class="calc-row" id="r_mc">
+            <label for="in_mc">Mean stress correction</label>
+            <select class="form-select" id="in_mc" data-k="mc"><option value="n">None</option><option value="go">Goodman</option><option value="ge">Gerber</option><option value="so">Soderberg</option><option value="mo">Morrow</option><option value="sw">Smith, Watson and Topper</option><option value="wa">Walker</option></select>
+        </div>
+        <div class="calc-row" id="r_ga">
+            <label for="in_ga">Walker exponent, γ<span class="calc-hint">Blank for an estimate</span></label>
+            <input type="number" class="form-control" id="in_ga" data-k="ga" data-min="0" data-max="1" data-null data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    <section id="wanted">
+        <h2 class="border-top pt-4 mt-5">Life Required</h2>
+        <div class="calc-row" id="r_Nw">
+            <label for="in_Nw">Cycles required<span class="calc-hint">Blank for no check</span></label>
+            <input type="number" class="form-control" id="in_Nw" data-k="Nw" data-min="1" data-max="1000000000000.0" data-null data-d="0" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_ns">
+            <label for="in_ns">Safety factor on life<span class="calc-hint">Fatigue life has a large scatter. 3 to 10 is common</span></label>
+            <input type="number" class="form-control" id="in_ns" data-k="ns" data-min="1" data-max="100" data-d="2" step="any" inputmode="decimal">
+        </div>
+        <div class="calc-row" id="r_fr">
+            <label for="in_fr">Cycles per minute<span class="calc-hint">Blank to omit the time</span></label>
+            <input type="number" class="form-control" id="in_fr" data-k="fr" data-min="1e-06" data-max="10000000.0" data-null data-d="3" step="any" inputmode="decimal">
+        </div>
+    </section>
+
+    </form>
+
+    <section id="checks">
+        <h2 class="border-top pt-4 mt-5">Mean Stress Corrections</h2>
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0 sm-table" id="partTable" data-all></table>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2 class="border-top pt-4 mt-5">Results</h2>
+        <div class="table-responsive"><table class="table table-sm calc-table mb-0" id="resTable"></table></div>
+    </section>
+
+    <div class="accordion accordion-flush sm-acc mt-5">
+        <section class="accordion-item" id="how">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#how-body" aria-expanded="false" aria-controls="how-body">How It Works</button></h2>
+            <div class="accordion-collapse collapse" id="how-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>An S-N curve gives the cycles to failure at each alternating stress. On logarithmic scales it is close to a straight line.</li>
+            <li>Test bars are loaded with equal tension and compression. A tensile mean stress shortens the life. The correction converts the load to a fully reversed stress that causes the same damage.</li>
+            <li>Many steels have an endurance limit. Below it the life in dry air is unlimited. Aluminium, and steel in a corrosive environment, have none.</li>
+            <li>A measured curve holds for a small, polished, unnotched bar. Enter the corrected endurance limit and the notch factor for an actual part.</li>
+            <li>A detail category already contains the notch, the weld and its residual stresses, so it uses the stress range alone.</li>
+            <li>The life changes with a high power of the stress. 10 % more stress can halve the life. Two equal parts can differ by a factor of ten.</li>
+            <li>Below about 1000 cycles the metal yields in each cycle. The strain then governs, not the stress.</li>
+            <li>Goodman is safe. Morrow and Smith, Watson and Topper agree better with tests of steel and aluminium.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="sources">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#sources-body" aria-expanded="false" aria-controls="sources-body">Data Sources</button></h2>
+            <div class="accordion-collapse collapse" id="sources-body">
+                <div class="accordion-body">
+        <ul class="mb-0">
+            <li>N. E. Dowling, Mechanical Behavior of Materials: measured S-N curves and mean stress corrections of Morrow, Smith, Watson and Topper, and Walker.</li>
+            <li>R. G. Budynas and J. K. Nisbett, Shigley's Mechanical Engineering Design: estimated S-N curve of steel.</li>
+            <li>MIL-HDBK-5: stress-life lines of 2024 aluminium, AISI 4340 and Ti-6Al-4V, with the effect of the stress ratio.</li>
+            <li>EN 1993-1-9: detail categories, fatigue limit and cut-off limit of steel structures.</li>
+            <li>N. E. Dowling, C. A. Calhoun and A. Arcari, Mean stress effects in stress-life fatigue and the Walker equation, 2009: Walker exponent.</li>
+        </ul>
+                </div>
+            </div>
+        </section>
+        <section class="accordion-item" id="equations">
+            <h2 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#equations-body" aria-expanded="false" aria-controls="equations-body">Equations Used</button></h2>
+            <div class="accordion-collapse collapse" id="equations-body">
+                <div class="accordion-body">
+<p>Each result on this page, the equation that gives it and every symbol in it with its unit. Imperial values are converted to these units first.</p>
+<h3 class="h6 mt-4">Load</h3>
+<dl class="eq-list">
+<dt>Mean and alternating stress at the notch</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>m</sub> = <var>K</var><sub>f</sub> <span class="eq-fr"><span><var>σ</var><sub>max</sub> + <var>σ</var><sub>min</sub></span><span>2</span></span></span><span class="eq-one"><var>σ</var><sub>a</sub> = <var>K</var><sub>f</sub> <span class="eq-fr"><span><var>σ</var><sub>max</sub> − <var>σ</var><sub>min</sub></span><span>2</span></span></span></span><span class="eq-note">In the equations below all stresses include K<sub>f</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>max</sub></span></th><td>Greatest stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>min</sub></span></th><td>Least stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>K</var><sub>f</sub></span></th><td>Fatigue stress concentration factor</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Mean Stress Correction</h3>
+<dl class="eq-list">
+<dt>Goodman</dt><dd><span class="eq"><var>σ</var><sub>ar</sub> = <span class="eq-fr"><span><var>σ</var><sub>a</sub></span><span>1 − <var>σ</var><sub>m</sub> / <var>S</var><sub>ut</sub></span></span></span><span class="eq-note">Goodman, Gerber and Soderberg neglect a compressive mean stress</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>ut</sub></span></th><td>Tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Gerber</dt><dd><span class="eq"><var>σ</var><sub>ar</sub> = <span class="eq-fr"><span><var>σ</var><sub>a</sub></span><span>1 − (<var>σ</var><sub>m</sub> / <var>S</var><sub>ut</sub>)<sup>2</sup></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>ut</sub></span></th><td>Tensile strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Soderberg</dt><dd><span class="eq"><var>σ</var><sub>ar</sub> = <span class="eq-fr"><span><var>σ</var><sub>a</sub></span><span>1 − <var>σ</var><sub>m</sub> / <var>S</var><sub>y</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>y</sub></span></th><td>Yield strength</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Morrow</dt><dd><span class="eq"><var>σ</var><sub>ar</sub> = <span class="eq-fr"><span><var>σ</var><sub>a</sub></span><span>1 − <var>σ</var><sub>m</sub> / <var>σ</var><sub>f</sub>′</span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>m</sub></span></th><td>Mean stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>f</sub>′</span></th><td>Fatigue strength coefficient</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Smith, Watson and Topper</dt><dd><span class="eq"><var>σ</var><sub>ar</sub> = <span class="eq-rt"><span class="visually-hidden">square root of </span><svg class="eq-svg" viewBox="0 0 20 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M1 62L5 55L10 98L19 1"/></svg><span class="eq-ro"><var>σ</var><sub>max</sub> <var>σ</var><sub>a</sub></span></span></span><span class="eq-note">No damage when the greatest stress is negative</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>max</sub></span></th><td>Greatest stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Walker</dt><dd><span class="eq"><var>σ</var><sub>ar</sub> = <var>σ</var><sub>max</sub><sup>1 − <var>γ</var></sup> <var>σ</var><sub>a</sub><sup><var>γ</var></sup></span><span class="eq-note">Estimate for steel: γ = 0.8818 − 0.0002 S<sub>ut</sub>, at least 0.3 and at most 0.8. 0.52 for aluminium alloy 2024-T4, 0.56 for 2024-T351, 0.45 for 7075-T6 and for Ti-6Al-4V</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>max</sub></span></th><td>Greatest stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>a</sub></span></th><td>Alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>γ</var></span></th><td>Walker exponent</td><td>–</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">S-N Curves</h3>
+<dl class="eq-list">
+<dt>Coefficient and exponent</dt><dd><span class="eq"><span class="eq-one"><var>σ</var><sub>ar</sub> = <var>σ</var><sub>f</sub>′ (2<var>N</var>)<sup><var>b</var></sup></span><span class="eq-one"><var>N</var> = <span class="eq-fr"><span>1</span><span>2</span></span> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>σ</var><sub>ar</sub></span><span><var>σ</var><sub>f</sub>′</span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>1/<var>b</var></sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>f</sub>′</span></th><td>Fatigue strength coefficient</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles to failure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>b</var></span></th><td>Fatigue strength exponent</td><td>–</td></tr></tbody></table></dd>
+<dt>Estimate for steel</dt><dd><span class="eq"><span class="eq-one"><var>S</var><sub>1</sub> = <var>f</var> <var>S</var><sub>ut</sub> at <var>N</var><sub>1</sub> = 1000</span><span class="eq-one"><var>S</var><sub>2</sub> = <var>S</var><sub>e</sub> at <var>N</var><sub>2</sub> = 10<sup>6</sup></span><span class="eq-one"><var>f</var> = 1.06 − 2.8×10<sup>−3</sup> <var>S</var> + 6.9×10<sup>−6</sup> <var>S</var><sup>2</sup></span></span><span class="eq-note">f is 0.9 below 70 ksi</span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Amplitude of the first point</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Amplitude of the second point</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>1</sub></span></th><td>Cycles of the first point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>2</sub></span></th><td>Cycles of the second point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>f</var></span></th><td>Share of the tensile strength at 1000 cycles</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>ut</sub></span></th><td>Tensile strength</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>e</sub></span></th><td>Endurance limit of the part</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var></span></th><td>Tensile strength in ksi, from 70 to 200</td><td>ksi</td></tr></tbody></table></dd>
+<dt>Line through two points</dt><dd><span class="eq"><span class="eq-one"><var>k</var> = <span class="eq-fr"><span><span class="eq-fn">ln</span> (<var>N</var><sub>2</sub> / <var>N</var><sub>1</sub>)</span><span><span class="eq-fn">ln</span> (<var>S</var><sub>1</sub> / <var>S</var><sub>2</sub>)</span></span></span><span class="eq-one"><var>N</var> = <var>N</var><sub>2</sub> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span><var>S</var><sub>2</sub></span><span><var>σ</var><sub>ar</sub></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup><var>k</var></sup></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>k</var></span></th><td>Slope of the curve</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles to failure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>1</sub></span></th><td>Cycles of the first point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>2</sub></span></th><td>Cycles of the second point</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>1</sub></span></th><td>Amplitude of the first point</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>2</sub></span></th><td>Amplitude of the second point</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr></tbody></table></dd>
+<dt>Detail category</dt><dd><span class="eq"><span class="eq-one"><var>N</var> = 2×10<sup>6</sup> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>Δ<var>σ</var><sub>C</sub></span><span><var>γ</var><sub>Mf</sub> Δ<var>σ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>3</sup> up to 5×10<sup>6</sup></span><span class="eq-one">Δ<var>σ</var><sub>D</sub> = 0.737 Δ<var>σ</var><sub>C</sub> / <var>γ</var><sub>Mf</sub></span><span class="eq-one"><var>N</var> = 5×10<sup>6</sup> <span class="eq-grp"><svg class="eq-svg eq-l" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M8 3Q0 50 8 97"/></svg><span class="visually-hidden">(</span><span class="eq-fr"><span>Δ<var>σ</var><sub>D</sub></span><span>Δ<var>σ</var></span></span><span class="visually-hidden">)</span><svg class="eq-svg eq-r" viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M2 3Q10 50 2 97"/></svg></span><sup>5</sup> up to 10<sup>8</sup></span><span class="eq-one">Δ<var>σ</var><sub>L</sub> = 0.549 Δ<var>σ</var><sub>D</sub></span></span><span class="eq-note">A range below Δσ<sub>D</sub> causes no damage when it is the only range. In mixed loads the second line holds down to Δσ<sub>L</sub></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles to failure</td><td>–</td></tr><tr><th scope="row"><span class="eq">Δ<var>σ</var></span></th><td>Stress range, twice the alternating stress</td><td>MPa</td></tr><tr><th scope="row"><span class="eq">Δ<var>σ</var><sub>C</sub></span></th><td>Detail category</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>γ</var><sub>Mf</sub></span></th><td>Partial factor for fatigue strength</td><td>–</td></tr><tr><th scope="row"><span class="eq">Δ<var>σ</var><sub>D</sub></span></th><td>Fatigue limit for a constant range, at 5 × 10⁶ cycles</td><td>MPa</td></tr><tr><th scope="row"><span class="eq">Δ<var>σ</var><sub>L</sub></span></th><td>Cut-off limit, at 10⁸ cycles</td><td>MPa</td></tr></tbody></table></dd>
+</dl>
+<h3 class="h6 mt-4">Life Required</h3>
+<dl class="eq-list">
+<dt>Life with the safety factor</dt><dd><span class="eq">allowed life = <span class="eq-fr"><span><var>N</var></span><span><var>S</var><sub>N</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles to failure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>N</sub></span></th><td>Safety factor on life</td><td>–</td></tr></tbody></table></dd>
+<dt>Safety factor on the stress</dt><dd><span class="eq"><var>n</var><sub>s</sub> = <span class="eq-fr"><span><var>σ</var><sub>N</sub></span><span><var>σ</var><sub>ar</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>n</var><sub>s</sub></span></th><td>Safety factor on the stress for the life required</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>N</sub></span></th><td>Fully reversed strength at the life required times the safety factor on life</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>σ</var><sub>ar</sub></span></th><td>Fully reversed stress that causes the same damage</td><td>MPa</td></tr><tr><th scope="row"><span class="eq"><var>N</var><sub>w</sub></span></th><td>Cycles required</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>S</var><sub>N</sub></span></th><td>Safety factor on life</td><td>–</td></tr></tbody></table></dd>
+<dt>Time</dt><dd><span class="eq"><var>t</var> = <span class="eq-fr"><span><var>N</var></span><span><var>n</var><sub>t</sub></span></span></span><table class="eq-where"><caption class="visually-hidden">Symbols</caption><tbody><tr><th scope="row"><span class="eq"><var>t</var></span></th><td>Time to failure</td><td>min</td></tr><tr><th scope="row"><span class="eq"><var>N</var></span></th><td>Cycles to failure</td><td>–</td></tr><tr><th scope="row"><span class="eq"><var>n</var><sub>t</sub></span></th><td>Cycles per minute</td><td>1/min</td></tr></tbody></table></dd>
+</dl>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="share" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Share</h2>
+        <div class="d-flex flex-wrap gap-2 my-3">
+            <button type="button" class="btn btn-primary" id="copyLink">Copy link</button>
+            <button type="button" class="btn btn-outline-primary" id="printBtn">Print</button>
+        </div>
+        <p class="small text-body-secondary mb-0" id="shareNote">The link opens this page with the same inputs. Your settings are kept in this browser.</p>
+    </section>
+
+    <section id="related" class="d-print-none">
+        <h2 class="border-top pt-4 mt-5">Related</h2>
+        <ul class="list-unstyled mb-0 sm-related">
+            <li><a href="cumulative-fatigue-damage.html">Cumulative Fatigue Damage</a><span class="text-body-secondary">Several loads added with Miner's rule.</span></li>
+            <li><a href="fatigue-safety-factor.html">Fatigue Safety Factor</a><span class="text-body-secondary">Steady and alternating stress against the endurance limit.</span></li>
+            <li><a href="fatigue-crack-growth.html">Fatigue Crack Growth</a><span class="text-body-secondary">Life of a part that has a crack.</span></li>
+            <li><a href="butt-weld.html">Butt Weld</a><span class="text-body-secondary">Strength of butt welds.</span></li>
+        </ul>
+    </section>
+
+    <div class="calc-bar d-print-none calc-bar-auto" id="calcBar" hidden>
+        <div class="d-flex flex-wrap align-items-baseline column-gap-3 row-gap-1">
+            <span class="fw-semibold" id="barPlace"></span>
+            <span class="calc-num text-wrap" id="barValue" role="status"></span>
+            <a href="#fatigue-life" class="small">Result</a>
+        </div>
+    </div>
+
+    <footer class="sm-foot mt-5 pt-3 pb-4 border-top text-body-secondary small">
+        <p>Published <time datetime="2026-12-23">23 December 2026</time></p>
+        <p>Updated <time datetime="2026-12-24">24 December 2026</time></p>
+        <p><a href="about-us.html">About Us</a></p>
+        <p><a href="privacy-policy.html">Privacy Policy</a></p>
+        <p>&copy; 2026 Calculate Twice. All rights reserved.</p>
+    </footer>
+
+</main>
+<div class="toast-container position-fixed end-0 p-3 sm-toasts">
+    <div class="toast align-items-center text-bg-dark border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+        <div class="d-flex">
+            <div class="toast-body" id="toastBody"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+    </div>
+</div>
+<script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
+<script src="calculators.js?v=23ad102a53"></script>
+<script src="site.js?v=23ad102a53"></script>
+<script src="calc-core.js?v=23ad102a53"></script>
+<script src="form-ui.js?v=23ad102a53"></script>
+<script src="fluid-power-ui.js?v=23ad102a53"></script>
+<script src="section-draw.js?v=23ad102a53"></script>
+<script src="state-chart.js?v=23ad102a53"></script>
+<script src="fatigue.js?v=23ad102a53"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+(function () {
+    'use strict';
+    var U = window.HUI, C = window.CORE, D = window.SECDRAW, F = window.FATIGUE, Q = window.STATECHART;
+    if (!U || !D || !F || !Q) { document.getElementById('libAlert').hidden = false; return; }
+    var $ = C.$, NB = U.NB, sig = U.sig, show = U.show, PI = Math.PI;
+    function mp(v, n) { return show('stress', Math.abs(v) < 1e-9 ? 0 : v, n || 4).replace('-', '−'); }
+    function bare(v) { return sig(C.fromSI('stress', Math.abs(v) < 1e-9 ? 0 : v), 3).replace('-', '−'); }
+    function cyc(N) { return !isFinite(N) ? 'Endless' : N > 1e15 ? 'Over 10¹⁵' : N >= 1e7 ? (N / Math.pow(10, Math.floor(Math.log10(N)))).toFixed(2) + ' × 10' + F.pow10(Math.pow(10, Math.floor(Math.log10(N)))).slice(2) : C.num(+N.toPrecision(3), N < 10 ? 2 : 0); }
+    /* a life allowed, rounded down to whole cycles, or to three figures from ten million */
+    function low(N) { var e, w; if (!isFinite(N) || N > 1e15) { return cyc(N); } w = Math.floor(N * (1 + 1e-12)); if (w < 1e7) { return C.num(w, 0); } e = Math.floor(Math.log10(w)); return (Math.floor(w / Math.pow(10, e - 2)) / 100).toFixed(2) + ' × 10' + F.pow10(Math.pow(10, e)).slice(2); }
+    /* a value beside its limit, with the digits that keep the two apart */
+    function near(x, lim, n) { var d = n; while (d < 9 && x !== lim && isFinite(x) && sig(x, d) === sig(lim, d)) { d += 1; } return sig(x, d); }
+    /* shows the boxes the curve needs */
+    function curveRows(S) { var t = S.ty, on = function (k, w) { var e = $('r_' + k); if (e) { e.hidden = !w; } }; on('m', t === 'mat'); on('cat', t === 'ec3'); on('gam', t === 'ec3'); on('Su', t === 'est' || t === 'bas' || t === 'pts'); on('Sy', t === 'est' || t === 'bas' || t === 'pts'); on('sf', t === 'bas' || (t === 'pts' || t === 'est') && S.mc === 'mo'); on('b', t === 'bas'); on('f', t === 'est'); ['N1', 'S1', 'N2', 'S2'].forEach(function (k) { on(k, t === 'pts'); }); on('Se', t === 'est'); on('Sen', t === 'mat' || t === 'bas'); on('vr', t === 'est' || t === 'pts' || (t === 'mat' || t === 'bas') && S.Sen !== null); on('aft', t === 'pts'); on('mc', t !== 'ec3'); on('ga', t !== 'ec3' && S.mc === 'wa'); [].forEach.call($('in_cat').options, function (o) { o.text = mp(+o.value); }); }
+    /* the curve and the strengths. vary: true for a mixed load */
+    function curveOf(S, vary) {
+        var t = S.ty, m = F.SN[S.m], v = vary ? S.vr : 0, q, c, f;
+        if (t === 'ec3') { return { c: F.curve({ ty: 'ec3', cat: +S.cat, gam: S.gam, vary: vary }), q: {}, name: 'EN 1993-1-9, category ' + S.cat, k: 1 }; }
+        q = t === 'mat' ? { Sy: m[1], Su: m[2], sf: m[3], b: m[4], gam: m[6] || F.walker(m[2], m[5]) } : { Sy: S.Sy, Su: S.Su, sf: S.sf, b: S.b, gam: F.walker(S.Su, 'st') }; if (S.ga !== null) { q.gam = S.ga; }
+        if (q.Sy > q.Su) { return { err: 'The yield strength must not be above the tensile strength.', badge: 'Check the strengths' }; }
+        if (t === 'mat' || t === 'bas') { if (S.Sen !== null && !(S.Sen < 0.9 * q.sf)) { return { err: 'The endurance limit is too high for this curve.', badge: 'Check the curve' }; } c = F.curve({ ty: 'bas', sf: q.sf, b: q.b, Se: S.Sen, vary: v }); return { c: c, q: q, name: t === 'mat' ? m[0] : 'User-defined curve' }; }
+        if (t === 'est') { f = S.f === null ? F.share(S.Su) : S.f; if (!(S.Se < 0.98 * f * S.Su)) { return { err: 'The endurance limit must lie below the strength at 1000 cycles, ' + mp(f * S.Su) + '.', badge: 'Check the curve' }; } return { c: F.curve({ ty: 'pts', p1: [1e3, f * S.Su], p2: [1e6, S.Se], vary: v }), q: q, f: f, name: 'Estimated curve' }; }
+        if (!(S.N2 > S.N1 * 1.01) || !(S.S1 > S.S2 * 1.001)) { return { err: 'The second point needs more cycles and a lower amplitude than the first one.', badge: 'Check the curve' }; } return { c: F.curve({ ty: 'pts', p1: [S.N1, S.S1], p2: [S.N2, S.S2], vary: v, open: !vary && S.aft === '1' }), q: q, name: 'User-defined curve' };
+    }
+    /* points of the curve for a chart from N0 to N1 */
+    function curvePts(c, N0, N1) { var p = [], i, n; for (i = 0; i <= 120; i++) { n = N0 * Math.pow(N1 / N0, i / 120); p.push([n, C.fromSI('stress', F.strength(c, n))]); } return p; }
+    var SET = null, LAST = null;
+    U.page({
+        key: 'ct.fatlife.v1', anchor: 'fatigue-life', name: 'Fatigue life',
+        def: { u: 'si', by: 'am', sm: 80, sa: 180, sx: 260, sn: -100, Kf: 1, ty: 'mat', m: 'mstr', cat: 80, gam: 1.35, Su: 650, Sy: 430, sf: 1000, b: -0.1, f: null, N1: 1000, S1: 500, N2: 1000000, S2: 200, Se: 200, Sen: null, aft: '0', mc: 'sw', ga: null, Nw: 100000, ns: 3, fr: null },
+        init: function () { $('figA').addEventListener('click', function (ev) { var v = SET && Q.pick($('figA'), ev); if (v) { SET(C.toSI('stress', v[1])); } }); },
+        rows: function (S) {
+            var am = S.by === 'am'; $('r_sm').hidden = $('r_sa').hidden = !am; $('r_sx').hidden = $('r_sn').hidden = am; $('r_Kf').hidden = S.ty === 'ec3'; curveRows(S);
+            /* a click in the chart: the alternating stress that gives this fully reversed stress with the mean stress kept */
+            SET = function (s) { var r = LAST, lo = 0, hi, i, a; if (!r || r.err) { return; } if (S.ty === 'ec3') { a = s / 2; } else { hi = s + Math.abs(r.m) + 1; for (i = 0; i < 60; i++) { a = (lo + hi) / 2; if (F.reversed(S.mc, a, r.m, r.v.q) < s) { lo = a; } else { hi = a; } } } a = +(a / r.Kf).toPrecision(3); var m = r.m / r.Kf; S.sa = a; S.sx = m + a; S.sn = m - a; window.FUI.fill(S); $('in_ty').dispatchEvent(new Event('change')); };
+        },
+        after: function (S, k) { if (k === 'by') { if (S.by === 'mm') { S.sx = S.sm + S.sa; S.sn = S.sm - S.sa; } else { S.sm = (S.sx + S.sn) / 2; S.sa = Math.max(0, (S.sx - S.sn) / 2); } return true; } },
+        calc: function (S) {
+            var sm = S.by === 'am' ? S.sm : (S.sx + S.sn) / 2, sa = S.by === 'am' ? S.sa : (S.sx - S.sn) / 2, v = curveOf(S, false), r = { sm: sm, sa: sa, v: v }, ec = S.ty === 'ec3';
+            if (v.err) { return LAST = v; } if (!(sa > 0)) { return LAST = { err: sa < 0 ? 'The greatest stress must not lie below the least stress.' : 'Fatigue needs an alternating stress above 0.', badge: 'Check the stresses' }; }
+            r.Kf = ec ? 1 : S.Kf; r.a = r.Kf * sa; r.m = r.Kf * sm; r.ec = ec;
+            if (!ec && r.a + r.m >= v.q.Su) { return LAST = { err: 'The greatest stress reaches the tensile strength of ' + mp(v.q.Su) + '. The part breaks in the first cycle.', badge: 'Fails in the first cycle' }; }
+            if (!ec && !F.suits(S.mc, r.a, r.m)) { return LAST = { err: 'The greatest stress of the cycle is not tensile, so the correction of ' + F.MEAN[S.mc] + ' cannot establish a life. Select another correction, or use test data for this mean stress.', badge: 'Correction not applicable' }; }
+            r.s = ec ? 2 * sa : F.reversed(S.mc, r.a, r.m, v.q); if (!isFinite(r.s)) { return LAST = { err: 'The mean stress alone uses up the strength in this correction.', badge: 'No life' }; }
+            r.N = F.life(v.c, r.s); r.Nd = r.N / S.ns; r.all = ec ? [] : Object.keys(F.MEAN).map(function (k) { var s = F.reversed(k, r.a, r.m, v.q); return F.suits(k, r.a, r.m) ? { k: k, s: s, N: isFinite(s) ? F.life(v.c, s) : 0 } : { k: k, s: Infinity, N: 0 }; });
+            r.ok = S.Nw === null ? null : r.Nd >= S.Nw * (1 - 1e-12); r.fs = S.Nw === null ? null : r.s > 0 ? F.strength(v.c, S.Nw * S.ns) / r.s : Infinity; r.yl = !ec && r.a + Math.abs(r.m) > v.q.Sy; r.un = r.yl && !isFinite(r.N); if (r.un) { r.ok = r.fs = null; } return LAST = r;      /* no endless life when a peak of the cycle yields the metal */
+        },
+        out: function (S, r, H) {
+            var t = [], end = !isFinite(r.N), tm = function (N) { var m = N / S.fr; return m < 90 ? sig(m, 3) + ' minutes' : m < 5400 ? sig(m / 60, 3) + ' hours' : m < 1051200 ? sig(m / 1440, 3) + ' days' : sig(m / 525960, 3) + ' years'; }, lim = r.v.c.limit;
+            H.place(r.un ? 'Life not established' : end ? 'Endless life' : cyc(r.N) + ' cycles', r.v.name); H.status(r.un ? 'Life not established' : r.ok === null ? (end ? 'Lasts' : 'Limited life') : r.ok ? r.yl ? 'Sufficient, indicative only' : 'Life sufficient' : r.N >= S.Nw ? 'Too little margin' : 'Fails too early', r.ok === false ? (r.N >= S.Nw ? 'warning' : 'danger') : r.un || r.yl || (r.ok === null && !end) ? 'warning' : 'success');
+            H.facts([['Cycles to failure', r.un ? 'Not established' : cyc(r.N), r.un ? 'The cycle exceeds the yield strength' : end ? (r.s > 0 ? 'Below the limit of ' + mp(lim) : 'No tension in the cycle') : 'Average of many parts'], ['Life with the safety factor', r.un ? '–' : low(r.Nd), 'Factor ' + sig(S.ns, 3), r.ok === null ? undefined : r.ok], r.ec ? ['Stress range', mp(r.s), 'Greatest less least stress'] : ['Fully reversed stress', mp(r.s), F.MEAN[S.mc] === 'None' ? 'No mean stress correction' : F.MEAN[S.mc]], ['Safety factor on the stress', r.fs === null ? '–' : isFinite(r.fs) ? near(r.fs, 1, 3) : 'No limit', r.un ? 'Not established' : r.fs === null ? 'Needs the cycles required' : 'For ' + cyc(S.Nw) + ' cycles', r.fs === null ? undefined : r.fs >= 1], ['Endurance limit', lim ? mp(lim) : 'None', lim ? (r.ec ? 'At 5 × 10⁶ cycles' : '') : 'The curve has no endurance limit'], S.fr === null ? ['Greatest stress at the notch', mp(r.a + r.m), r.ec ? '' : 'Yield strength ' + mp(r.v.q.Sy)] : ['Time to failure', r.un ? 'Not established' : end ? 'Endless' : tm(r.N), sig(S.fr, 4) + ' cycles per minute']]);
+            if (!end && r.N > 1e15) { t.push('The curve gives a life beyond any test. It has no endurance limit, so this is an extreme extrapolation and not an endless life.'); }
+            if (!end && r.N < 1e3) { t.push('Below 1000 cycles the strain governs. This life is only indicative.'); } if (r.un) { t.push('The stress lies below the endurance limit of the curve, but the ' + (r.m < 0 ? 'least' : 'greatest') + ' stress of the cycle exceeds the yield strength. The curve is elastic, so an endless life is not established. Use strain-life or cyclic stress data.'); } else if (r.yl) { t.push('The metal yields at the notch. The mean stress there then falls, so the life is indicative only.'); } if (r.m < 0 && /^(go|ge|so)$/.test(S.mc) && !r.ec) { t.push('This correction neglects the compression.'); } if (S.ty === 'mat' && S.Sen === null && !end) { t.push('The curve is for a polished bar. An actual surface has a shorter life.'); } H.note(t.join(' '));
+            if (r.ec) { H.grid(['Stress range', 'Cycles to failure'], [0.8, 0.9, 1, 1.1, 1.25].map(function (f) { return [mp(r.s * f), cyc(F.life(r.v.c, r.s * f))]; }), 2); } else { H.grid(['Correction', 'Fully reversed stress', 'Cycles to failure'], r.all.map(function (x) { return [F.MEAN[x.k], isFinite(x.s) ? mp(x.s) : '–', x.N ? r.yl && !isFinite(x.N) ? 'Not established, the cycle yields' : cyc(x.N) + (r.yl ? ', indicative' : '') : F.suits(x.k, r.a, r.m) ? 'None, the mean stress uses up the strength' : 'Not applicable, no tension in the cycle']; }), Object.keys(F.MEAN).indexOf(S.mc)); }
+            var c = r.v.c, q = r.v.q; H.table([['Nominal mean stress', mp(r.sm), ''], ['Nominal alternating stress', mp(r.sa), ''], ['Stress ratio', r.sm + r.sa !== 0 ? sig((r.sm - r.sa) / (r.sm + r.sa), 3).replace('-', '−') : '–', 'Least ÷ greatest stress']].concat(r.ec ? [['Stress range, Δσ', mp(r.s), ''], ['Detail category with the partial factor', mp(+S.cat / S.gam), 'At 2 × 10⁶ cycles'], ['Fatigue limit, ΔσD', mp(c.D), 'At 5 × 10⁶ cycles'], ['Cut-off limit, ΔσL', mp(c.L), 'At 10⁸ cycles, for mixed loads']]
+                : [['Alternating stress at the notch, σa', mp(r.a), 'Kf ' + sig(r.Kf, 3)], ['Mean stress at the notch, σm', mp(r.m), ''], ['Tensile strength', mp(q.Su), ''], ['Yield strength', mp(q.Sy), ''], S.ty === 'mat' || S.ty === 'bas' ? ['Fatigue strength coefficient and exponent', mp(q.sf), 'b ' + sig(q.b, 4).replace('-', '−')] : ['Points of the curve', mp(c.pts[0][1]) + ' and ' + mp(c.pts[1][1]), 'At ' + cyc(c.pts[0][0]) + ' and ' + cyc(c.pts[1][0]) + ' cycles'], ['Slope of the curve, k', sig(c.k, 4), '10 % more stress takes ' + sig(100 * (1 - Math.pow(1.1, -c.k)), 2) + ' % of the life']].concat(S.mc === 'wa' ? [['Walker exponent, γ', sig(q.gam, 3), S.ga === null ? 'Estimated' : 'Given']] : [], [['Fully reversed stress, σar', mp(r.s), F.MEAN[S.mc]]]))
+                .concat([['Cycles to failure, N', r.un ? 'Not established' : cyc(r.N), ''], ['Life with the safety factor', r.un ? '–' : low(r.Nd), '']]).concat(S.Nw === null || r.un ? [] : [['Strength at the life required', mp(F.strength(c, S.Nw * S.ns)), 'At ' + cyc(S.Nw * S.ns) + ' cycles'], ['Safety factor on the stress', isFinite(r.fs) ? near(r.fs, 1, 4) : 'No limit', '']]).concat(S.fr === null || end ? [] : [['Time to failure', tm(r.N), ''], ['Time with the safety factor', tm(r.Nd), '']]));
+            H.bar(r.un ? 'Life not established' : end ? 'Endless life' : cyc(r.N) + ' cycles', r.un ? 'The cycle exceeds the yield strength' : 'With the safety factor ' + low(r.Nd));
+        },
+        figs: function (S, r, H, w) {
+            var c = r.v.c, end = !(r.N < 1e14), N0 = Math.min(100, end ? 100 : Math.pow(10, Math.floor(Math.log10(Math.max(1, r.N))))), N1 = Math.max(r.ec ? 1e9 : 1e8, end ? 1 : Math.pow(10, Math.ceil(Math.log10(r.N)) + 1), S.Nw ? Math.pow(10, Math.ceil(Math.log10(S.Nw * S.ns))) : 1), X = function (v) { return C.fromSI('stress', v); }, p = curvePts(c, Math.max(N0, r.ec ? 1e4 : 1), N1), top = Math.max.apply(null, p.map(function (q) { return q[1]; })), sl = r.s > 0 ? Math.max(X(r.s), top / 1000) : null, all = p.map(function (q) { return q[1]; }).concat(sl === null ? [] : [sl]), hi = Math.max.apply(null, all), lo = Math.min.apply(null, all); if (r.ec) { N0 = Math.min(1e4, N0 * 100); p = curvePts(c, N0, N1); hi = Math.max(p[0][1], sl || 0); }
+            var n = end ? N1 : r.N;
+            $('figA').innerHTML = Q.plot({ W: Math.min(w, 560), H: 320, pick: 1, name: 'Stress over cycles', x: { min: N0, max: N1, log: true, fmt: F.pow10, name: 'Cycles to failure' }, y: { min: lo / 1.35, max: hi * 1.2, log: true, name: (r.ec ? 'Stress range (' : 'Fully reversed stress (') + C.unit('stress') + ')' }, curves: [{ pts: p, cls: 'fa-c1' }], paths: sl === null ? [] : [{ pts: end ? [[N0, sl], [N1, sl]] : [[N0, sl], [n, sl], [n, lo / 2]], cls: 'fa-cy' }], dots: (S.Nw ? [{ x: S.Nw, y: X(F.strength(c, S.Nw)), cls: 'mc-ptg', label: 'Wanted', side: 'u' }] : []).concat(end ? [] : [{ x: n, y: sl, label: cyc(r.N), side: 'u' }]) });
+            $('figB').innerHTML = F.wave({ max: r.sm + r.sa, min: r.sm - r.sa, lab: bare, name: 'σ', nm: ['σmax', 'σm', 'σmin', 'σa'], W: Math.min(w, 380) });
+        }
+    });
+})();
+});
+</script>
+</body>
+</html>
