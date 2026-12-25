@@ -313,12 +313,39 @@
         var x = Array(n).fill(0); for (i = 0; i < m; i++) { if (basis[i] < n) { x[basis[i]] = T[i][n + m]; } }
         return { x: x, val: z[n + m] };
     }
+    /* the same program for many combinations, each a column with one 1 in the rows it draws on: the revised simplex method keeps only the inverse of the
+       basis. cols[j] the rows of the combination j. null when the optimum is not reached */
+    function simplexCols(cols, b) {
+        var m = b.length, n = cols.length, B = [], basis = [], x = b.slice(), i, j, k, it, flat = 0;
+        for (i = 0; i < m; i++) { B.push(Array.from({ length: m }, function (_, k) { return k === i ? 1 : 0; })); basis.push(n + i); }
+        for (it = 0; it < 20000; it++) {
+            var y = Array(m).fill(0); for (i = 0; i < m; i++) { if (basis[i] < n) { for (k = 0; k < m; k++) { y[k] += B[i][k]; } } }
+            /* the column of the largest gain, or the first one with a gain once many steps in a row bring nothing */
+            var e = -1, g = 1e-9, c; for (j = 0; j < n + m; j++) { if (j < n) { c = 1; for (k = 0; k < cols[j].length; k++) { c -= y[cols[j][k]]; } } else { c = -y[j - n]; } if (c > g) { e = j; g = c; if (flat > 200) { break; } } }
+            if (e < 0) { var s = Array(n).fill(0), v = 0; for (i = 0; i < m; i++) { if (basis[i] < n) { s[basis[i]] = x[i]; v += x[i]; } } return { x: s, val: v }; }
+            var d = Array(m).fill(0), row = e < n ? cols[e] : [e - n], l = -1, best = Infinity; for (i = 0; i < m; i++) { for (k = 0; k < row.length; k++) { d[i] += B[i][row[k]]; } }
+            for (i = 0; i < m; i++) { if (d[i] > 1e-9) { var r = x[i] / d[i]; if (r < best - 1e-9 || (r <= best + 1e-9 && l >= 0 && basis[i] < basis[l])) { best = Math.min(best, r); l = i; } } }
+            if (l < 0) { return null; } flat = best > 1e-9 ? 0 : flat + 1;
+            var pv = d[l]; for (k = 0; k < m; k++) { B[l][k] /= pv; } x[l] /= pv; for (i = 0; i < m; i++) { if (i !== l && d[i] !== 0) { for (k = 0; k < m; k++) { B[i][k] -= d[i] * B[l][k]; } x[i] = Math.max(0, x[i] - d[i] * x[l]); } } basis[l] = e;
+        }
+        return null;
+    }
     function mount(parts, combos, stock) {
         var caps = parts.map(function (p, i) { return stock[i].map(function (v) { return Math.floor(Math.max(0, v) / (p.k || 1)); }); });
         var rows = [], idx = {}, nC = combos.length, ub = Infinity, x = Array(nC).fill(0), lp = null;
         parts.forEach(function (p, i) { var used = 0; caps[i].forEach(function (v, s) { if (combos.some(function (c) { return c.pick[i] === s; })) { used += v; } }); ub = Math.min(ub, used); });
         if (!nC) { return { n: 0, ub: 0, x: [], used: 0, left: caps }; }
-        if (nC <= 2500) {
+        if (nC === caps.reduce(function (t, r) { return t * r.length; }, 1)) {
+            /* every combination fits: the subsets are used up one after the other, and the part with the fewest pieces sets the number */
+            var at = {}, cur = parts.map(function () { return 0; }), rest = caps.map(function (r) { return r.slice(); }), todo = ub; combos.forEach(function (c, j) { at[c.pick.join()] = j; });
+            while (todo > 0) { cur.forEach(function (s, i) { while (rest[i][cur[i]] === 0) { cur[i]++; } }); var qn = cur.reduce(function (a, s, i) { return Math.min(a, rest[i][s]); }, todo); x[at[cur.join()]] += qn; cur.forEach(function (s, i) { rest[i][s] -= qn; }); todo -= qn; }
+            return { n: ub, ub: ub, x: x, used: x.filter(function (v) { return v > 0; }).length, left: rest, lp: true };
+        }
+        if (nC > 2500) {
+            var at0 = [], nr = 0; caps.forEach(function (r, i) { at0.push(nr); nr += r.length; });
+            lp = simplexCols(combos.map(function (c) { return c.pick.map(function (s, i) { return at0[i] + s; }); }), [].concat.apply([], caps));
+            if (lp) { ub = Math.min(ub, Math.floor(lp.val + 1e-6)); x = lp.x.map(function (v) { return Math.floor(v + 1e-6); }); }
+        } else {
             parts.forEach(function (p, i) { caps[i].forEach(function (v, s) { idx[i + ':' + s] = rows.length; rows.push([i, s]); }); });
             var A = rows.map(function () { return Array(nC).fill(0); }), b = rows.map(function (r) { return caps[r[0]][r[1]]; });
             combos.forEach(function (c, j) { c.pick.forEach(function (s, i) { A[idx[i + ':' + s]][j] = 1; }); });
@@ -332,12 +359,12 @@
             var bj = -1, bq = 0;
             combos.forEach(function (c, j) { var q = Infinity; c.pick.forEach(function (s, i) { q = Math.min(q, left[i][s]); }); if (q > bq) { bq = q; bj = j; } });
             if (bj < 0) { break; }
-            x[bj] += 1; combos[bj].pick.forEach(function (s, i) { left[i][s] -= 1; });
+            var add = lp ? 1 : Math.max(1, Math.floor(bq / 2)); x[bj] += add; combos[bj].pick.forEach(function (s, i) { left[i][s] -= add; });
         }
         var tot = x.reduce(function (a, v) { return a + v; }, 0);
         return { n: tot, ub: Math.max(tot, ub), x: x, used: x.filter(function (v) { return v > 0; }).length, left: left, lp: !!lp };
     }
     window.STACK = { IT_MAX: IT_MAX, erfc: erfc, ncdf: ncdf, yieldOf: yieldOf, YIELDS: YIELDS, part: part, analyse: analyse, shares: shares, itTol: itTol, design: design,
         atTemp: atTemp, alphaAt: alphaAt, DISTS: DISTS, sixSigma: sixSigma, capability: capability, spread: spread, rejects: rejects, zOf: zOf, subsets: subsets, comboRange: comboRange, search: search,
-        lotShares: lotShares, simplex: simplex, mount: mount };
+        lotShares: lotShares, simplex: simplex, simplexCols: simplexCols, mount: mount };
 })();

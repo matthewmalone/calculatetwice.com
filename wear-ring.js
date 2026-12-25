@@ -46,7 +46,8 @@
         var G = gapFor(o.d); r.gr = G; r.g = o.g === null ? Math.floor((G[1] + G[2]) * 10 + 1e-6) / 20 : o.g;
         r.left = r.g - r.play[1] / 2; r.ext = r.g + r.play[1] / 2;                                                             /* gap left on the loaded side, and the widest on the other side */
         r.cut = 3.11 * (o.rod ? o.d + W : o.d - W) - 0.8; r.end = PI * (o.rod ? o.d + W : o.d - W) - r.cut;
-        r.ck = { S: r.S >= o.f * (1 - 1e-9) ? 1 : -1, g: r.left > 0.02 ? 1 : r.left > 0 ? 0 : -1, d: r.inRange ? 1 : 0 };
+        r.h = W - r.g; r.hmin = r.h - tolG(r.dg, !!o.rod) / 2;                                                                  /* depth of the groove in the metal: the shoulders that hold the ring */
+        r.ck = { h: r.hmin <= 1e-9 ? -1 : r.h < W / 2 - 1e-9 ? 0 : 1, S: r.S >= o.f * (1 - 1e-9) ? 1 : -1, g: r.left > 0.02 ? 1 : r.left > 0 ? 0 : -1, d: r.inRange ? 1 : 0 };
         return r;
     }
     /* o: mode (cyl or one), rod (for one), D, d, F, a, c, pts, T, f, v, vm, ringP, nP, gP, bP, ringR, nR, gR, bR */
@@ -59,7 +60,7 @@
         if (o.mode === 'cyl' || o.rod) { r.R = guide({ rod: true, d: o.d, R: r.Rr, f: o.f, p: r.p, ring: o.ringR, n: o.nR, g: o.gR, b: o.bR }); r.guides.push(r.R); }
         var bad = r.guides.filter(function (q) { return q.err; })[0]; if (bad) { return bad; }
         r.ok = { T: r.hot ? -1 : 1, v: o.v <= o.vm + 1e-9 ? 1 : 0 };
-        r.level = Math.min.apply(null, [r.ok.T, r.ok.v].concat(r.guides.map(function (q) { return Math.min(q.ck.S, q.ck.g, q.ck.d); })));
+        r.level = Math.min.apply(null, [r.ok.T, r.ok.v].concat(r.guides.map(function (q) { return Math.min(q.ck.S, q.ck.g, q.ck.d, q.ck.h); })));
         return r;
     }
 

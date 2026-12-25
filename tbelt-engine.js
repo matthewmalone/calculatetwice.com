@@ -86,7 +86,7 @@
         R.Cmin = 0.55 * (d1 + d2); R.Cmax = 2 * (d1 + d2); R.Crec = 0.8 * (d1 + d2);
         /* a first estimate of each shaft (mm) from its torque alone, at 20 MPa shear, for the pulley masses */
         R.shaft = [Math.cbrt(16 * 9549e3 * inp.P / inp.n1 / (PI * 20)), Math.cbrt(16 * 9549e3 * R.P2 / n2 / (PI * 20))];
-        R.mp = [pulleyMass(d1 / 1000, R.shaft[0] / 1000, inp.w / 1000, inp.w / 4000), pulleyMass(d2 / 1000, R.shaft[1] / 1000, inp.w / 1000, inp.w / 4000)];
+        R.mp = [0, 1].map(function (k) { return pulleyMass(R.Do[k] / 1000, R.shaft[k] / 1000, R.face / 1000, R.face / 4000); });       /* over the teeth and the full face, the walls a quarter of the face */
         R.mb = T.q * inp.w * L / 1000; R.mass = R.mp[0] + R.mp[1] + R.mb; R.qw = T.q * inp.w;
         var zmin = Math.min.apply(null, T.teeth), zmax = Math.max.apply(null, T.teeth);
         function chk(id, label, ok, value, limit) { R.checks.push({ id: id, label: label, ok: ok, value: value, limit: limit }); }

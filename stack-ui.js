@@ -47,6 +47,7 @@
                 if (c.type === 'check') { e.checked = !!r[c.k]; e.addEventListener('change', function () { r[c.k] = this.checked; o.changed(c.k, i); }); return; }
                 var kind = c.kindOf ? c.kindOf(r) : c.type === 'len' || c.type === 'dev' ? 'len' : c.kind, dec = c.decOf ? c.decOf(r) : c.type === 'len' ? lenDec() + 1 : c.type === 'dev' ? devDec() : (c.dec === undefined ? 4 : c.dec);
                 e.value = r[c.k] === null || r[c.k] === undefined ? '' : trim(kind ? C.fromSI(kind, r[c.k]) : r[c.k], dec);
+                C.box(e, c.min, c.max, kind); if (typeof c.int === 'function' ? c.int(r) : c.int) { e.setAttribute('data-int', ''); }
                 e.addEventListener('input', function () {
                     var t = this.value.trim(), x = parseFloat(t), si = kind ? C.toSI(kind, x) : x;
                     if (t === '' && c.nul) { this.classList.remove('is-invalid'); r[c.k] = null; o.changed(c.k, i); return; }

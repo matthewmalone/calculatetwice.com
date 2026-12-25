@@ -125,7 +125,7 @@
         "slotWidth": {"label":"Slot width, d","hint":"","sym":"d","unit":"len","defSI":5,"defImp":0.25,"min":0.0001,"max":1000000},
         "slotLength": {"label":"Slot length, L","hint":"Overall","sym":"L","unit":"len","defSI":20,"defImp":1,"min":0.0001,"max":1000000},
         "spotCount": {"label":"Number of spot welds, i","hint":"","sym":"i","unit":"count","defSI":4,"defImp":4,"min":1,"max":200},
-        "spotS": {"label":"Sheet thickness, s","hint":"The thinner sheet","sym":"s","unit":"len","defSI":3,"defImp":0.125,"min":0.0001,"max":1000000},
+        "spotS": {"label":"Sheet thickness, s","hint":"The thinnest sheet","sym":"s","unit":"len","defSI":3,"defImp":0.125,"min":0.0001,"max":1000000},
         "spotD": {"label":"Spot weld diameter, d","hint":"Of the weld nugget, about 5√s","sym":"d","unit":"len","defSI":8,"defImp":0.375,"min":0.0001,"max":1000000},
         "heelL1": {"label":"Heel weld, L1","hint":"Along the edge of the angle nearer its centroid","sym":"L1","unit":"len","defSI":100,"defImp":5,"min":0.0001,"max":1000000},
         "toeL2": {"label":"Toe weld, L2","hint":"Along the outside edge of the leg","sym":"L2","unit":"len","defSI":50,"defImp":2.5,"min":0.0001,"max":1000000},
@@ -424,17 +424,29 @@
             g.Le = max(min(s, z.L), z.L / cos(d) - 2 * s * eff); g.Aw = s * g.Le;
             sN = L._F * cos(d) / g.Aw; tPar = L._F * sin(d) / g.Aw;       /* the one load is always on */
         } else {                                                       /* tubes: the full wall, d the bore */
-            g.Le = max(0, z.D - 2 * s); g.Aw = PI * (z.D * z.D - g.Le * g.Le) / 4;
+            g.Le = z.D - 2 * s; g.Aw = PI * (z.D * z.D - g.Le * g.Le) / 4;
             g.Zw1 = PI * pow(z.D, 3) * (1 - pow(g.Le / z.D, 4)) / 32; g.ZwT = 2 * g.Zw1;
             if (t.id === 4) { sN = L.Fz / g.Aw + L.M * NM / g.Zw1; }
-            else { sN = L.Fz / g.Aw + L.Fy * L.e / g.Zw1; tPar = L.Fy / g.Aw; }
             tPerp = L.T * NM / g.ZwT;
         }
         var a1 = m === 2 ? o.butTen : 1, a2 = m === 2 ? o.butShear : 1;
+        if (t.id === 5) {
+            /* round the tube the torque shears along the wall everywhere, and the side force by its elastic shear flow, nought at the top and
+               bottom and kV times the mean at the sides, where the two point the same way on one side. The bending is the other way round */
+            var Ro = z.D / 2, Ri = g.Le / 2, s0 = L.Fz / g.Aw, sM = L.Fy * L.e / g.Zw1, tm = L.Fy / g.Aw, k5 = m === 3 ? o.butK : 3, top = -1, q, lo, hi, i;
+            g.kV = 4 / 3 * (Ro * Ro + Ro * Ri + Ri * Ri) / (Ro * Ro + Ri * Ri); g.tMean = tm;
+            var at = function (x) { return pow((abs(s0) + abs(sM) * cos(x)) / a1, 2) + k5 * pow((abs(tPerp) + g.kV * abs(tm) * sin(x)) / a2, 2); };
+            for (i = 0; i <= 90; i++) { if (at(PI * i / 180) > top) { top = at(PI * i / 180); q = PI * i / 180; } }
+            lo = max(0, q - PI / 180); hi = min(PI / 2, q + PI / 180);
+            for (i = 0; i < 60; i++) { var u = lo + (hi - lo) / 3, w = hi - (hi - lo) / 3; if (at(u) < at(w)) { lo = u; } else { hi = w; } }
+            q = at((lo + hi) / 2) > at(q) ? (lo + hi) / 2 : q;
+            sN = abs(s0) + abs(sM) * cos(q); tPar = g.kV * abs(tm) * sin(q); g.at = q * 180 / PI;
+        }
         /* the same yield criterion whatever the mix of stresses, so shear on its own counts √3 times against the yield strength.
            Only the allowed stress method can count it once, for an allowed stress given in shear */
         var k = m === 3 ? o.butK : 3, shear = tPar > 0 || tPerp > 0;
-        var value = sqrt(pow(sN / a1, 2) + k * (pow(tPerp / a2, 2) + pow(tPar / a2, 2)));
+        /* the shear of the force and that of the torque run along the weld in the same line, so they add up on one side of it */
+        var value = sqrt(pow(sN / a1, 2) + k * pow((abs(tPerp) + abs(tPar)) / a2, 2));
         return { stresses: [out(stressKind(m, sN > 0 || shear, shear), value)], worst: value, geom: g, comp: { sN: sN, tPar: tPar, tPerp: tPerp } };
     }
 
@@ -452,7 +464,8 @@
     function spot(t, inp, o) {
         var z = byName(t, 'sizes', inp.sizes), L = loadsOn(t, inp), m = inp.method, n = z.i;
         var planes = t.id === 2 ? 2 : 1, c = m === 2 ? (t.id === 3 ? o.spotTen : o.spotShear) : 1, F = t.id === 3 ? L._Fn : L._Fs;
-        var Awa = planes * n * PI * z.d * z.d / 4, Awc = planes * n * z.s * PI * z.d, kv = m === 1 ? sqrt(3) : 1, sa = (t.id === 3 ? 1 : kv) * F / (c * Awa), sc = kv * F / (c * Awc);
+        /* the nuggets of three sheets share the force over two shear planes, but all of it passes through the edges of the nuggets in the sheet in the middle */
+        var Awa = planes * n * PI * z.d * z.d / 4, Awc = n * z.s * PI * z.d, kv = m === 1 ? sqrt(3) : 1, sa = (t.id === 3 ? 1 : kv) * F / (c * Awa), sc = kv * F / (c * Awc);
         var ka = m === 2 ? 'spotComparison' : t.id === 3 ? 'spotTension' : m === 1 ? 'spotEquivalent' : 'spotShear', kc = m === 1 ? 'spotEdgeEquivalent' : m === 2 ? 'spotEdgeComparison' : 'spotEdgeShear';
         return { stresses: [out(ka, sa), out(kc, sc)], worst: max(sa, sc), geom: { Awa: Awa, Awc: Awc }, comp: {} };
     }
@@ -783,10 +796,28 @@
        on, which loads apply; eff, cut a throat off each weld end; inner, welds inside a hollow outline; dbl, the joint is
        one of two alike that share the loads; pos, the parts bear on each other so a weld in compression is left out;
        opt, the settings of OPT. */
+    /* sizes that cannot belong to one part: the reason, or '' */
+    function misfit(ch, id, z) {
+        if (ch === 'butt') { return id >= 4 && !(z.D > 2 * z.s) ? 'The tube wall must be less than half the outside diameter.' : ''; }
+        if (ch === 'plug') { return id === 2 && z.L < z.d * (1 - 1e-9) ? 'The overall length of a slot must be at least its width. At the same length and width it is a circular plug.' : ''; }
+        if (ch !== 'lap' && ch !== 'beam') { return ''; }
+        var lap = ch === 'lap', H = z.H, B = z.B, e = 1 - 1e-9;
+        function one(list) { return list.indexOf(id) >= 0; }
+        if (one(lap ? [15] : [8])) { return H < B * e ? 'The height of an upright slot must be at least its width. At the same height and width it is a circle.' : ''; }
+        if (one(lap ? [16] : [9])) { return B < H * e ? 'The width of a lying slot must be at least its height. At the same height and width it is a circle.' : ''; }
+        if (one(lap ? [19, 20, 23, 24] : [10, 11, 12, 13])) { return z.t >= H ? 'The flange must be thinner than the height of the section.' : z.s > B ? 'The web must not be thicker than the width of the section.' : ''; }
+        if (one(lap ? [21, 22, 25, 26] : [23, 24])) { return z.t >= B ? 'The flange must be thinner than the width of the section.' : z.s > H ? 'The web must not be thicker than the height of the section.' : ''; }
+        if (one(lap ? [27, 29] : [14, 15])) { return 2 * z.t >= H ? 'The two flanges must be thinner than the height of the section.' : z.s > B ? 'The web must not be thicker than the width of the section.' : ''; }
+        if (one(lap ? [28, 30] : [16, 17])) { return 2 * z.t >= B ? 'The two flanges must be thinner than the width of the section.' : z.s > H ? 'The web must not be thicker than the height of the section.' : ''; }
+        if (one(lap ? [31, 32] : [18, 19])) { return z.t > H || z.s > B ? 'The arms must not be thicker than the section.' : ''; }
+        return '';
+    }
     var KIND = { butt: butt, lap: lap, beam: beam, plug: plug, spot: spot };
     function options(inp) { var o = {}, k; for (k in OPT) { o[k] = inp.opt && k in inp.opt ? inp.opt[k] : OPT[k]; } return o; }
     function calc(ch, inp) {
-        var t = DATA.types[ch][inp.type - 1], o = options(inp), r = KIND[ch](t, inp, o);
+        var t = DATA.types[ch][inp.type - 1], o = options(inp), no = misfit(ch, t.id, byName(t, 'sizes', inp.sizes));
+        if (no) { return { ch: ch, type: t, bad: no, safety: NaN, ok: false, stresses: [], geom: {}, comp: {}, required: inp.FS }; }
+        var r = KIND[ch](t, inp, o);
         var Sa = inp.method === 3 ? inp.Sa : Math.round(inp.Sy / inp.FS * 100) / 100;
         var R = { ch: ch, type: t, Sa: Sa, required: inp.FS, geom: r.geom, comp: r.comp, stresses: r.stresses };
         if (r.eff) { R.eff = r.eff; }

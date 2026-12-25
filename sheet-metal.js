@@ -97,5 +97,7 @@
     }
     function dieAngle(b) { var d = b * 180 / PI + 1e-9, a = ANGLES.filter(function (x) { return x <= d; }); return a.length ? a[a.length - 1] : null; }
 
-    window.SHEET = { kDin: kDin, bend: bend, profile: profile, form: form, crosses: crosses, coef: coef, air: air, wipe: wipe, MAT: MAT, mat: mat, ratio: ratio, DIES: DIES, flange: flange, radius: radius, depth: depth, half: half, nearest: nearest, dieAngle: dieAngle };
+    /* the narrowest die for air bending, as openings per thickness. In a narrower one the sheet does not enter the die */
+    var VMIN = 2.5;
+    window.SHEET = { VMIN: VMIN, kDin: kDin, bend: bend, profile: profile, form: form, crosses: crosses, coef: coef, air: air, wipe: wipe, MAT: MAT, mat: mat, ratio: ratio, DIES: DIES, flange: flange, radius: radius, depth: depth, half: half, nearest: nearest, dieAngle: dieAngle };
 })();

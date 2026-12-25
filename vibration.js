@@ -25,7 +25,7 @@
         var z = r.z, w = r.w;
         if (z < 1) { return Math.exp(-z * w * t) * (Math.cos(r.wd * t) + z / Math.sqrt(1 - z * z) * Math.sin(r.wd * t)); }
         if (z < 1 + 1e-9) { return Math.exp(-w * t) * (1 + w * t); }
-        var q = Math.sqrt(z * z - 1), a = -w * (z - q), b = -w * (z + q); return (b * Math.exp(a * t) - a * Math.exp(b * t)) / (b - a);
+        var q = Math.sqrt(z * z - 1), b = -w * (z + q), a = -w / (z + q); return (b * Math.exp(a * t) - a * Math.exp(b * t)) / (b - a);
     }
 
     /* the times of that motion at a tenth: first, when it first comes down to a tenth, and stay, from when it never leaves a tenth again. The
@@ -33,7 +33,7 @@
     function tenth(r) {
         if (!(r.z > 0)) { return null; }
         function cross(a, b) { for (var i = 0; i < 100; i++) { var m = (a + b) / 2; if (Math.abs(free(r, m)) > 0.1) { a = m; } else { b = m; } } return (a + b) / 2; }
-        if (!r.osc) { var hi = 1 / r.w; while (free(r, hi) > 0.1 && hi < 1e12 / r.w) { hi *= 2; } var x = cross(0, hi); return { first: x, stay: x }; }
+        if (!r.osc) { var hi = 1 / r.w; for (var n = 0; free(r, hi) > 0.1 && n < 900; n++) { hi *= 2; } if (!(free(r, hi) <= 0.1)) { return null; } var x = cross(0, hi); return { first: x, stay: x }; }
         var half = PI / r.wd, zero = (PI / 2 + Math.asin(r.z)) / r.wd, k = Math.max(0, Math.ceil(Math.log(10) / (r.z * r.w * half)) - 1);
         while (k > 0 && Math.exp(-r.z * r.w * half * k) <= 0.1) { k -= 1; }
         return { first: cross(0, zero), stay: cross(k * half, k * half + zero) };
@@ -49,13 +49,14 @@
     /* the angle by which the motion of the mass lags the base */
     function lagBase(x, z) { return Math.atan2(2 * z * x * x * x, 1 - x * x + Math.pow(2 * z * x, 2)); }
     /* amplitude of the mass for a drive of f Hz. o: ex (force, unb or base), k, m, z, F, U (kg·m), Y (m) */
-    function amp(o, f) { var fn = Math.sqrt(o.k / o.m) / (2 * PI), x = f / fn; return o.ex === 'base' ? o.Y * trans(x, o.z) : o.ex === 'unb' ? o.U / o.m * x * x * mag(x, o.z) : o.F / o.k * mag(x, o.z); }
+    function amp(o, f) { if (!((o.ex === 'base' ? o.Y : o.ex === 'unb' ? o.U : o.F) > 0)) { return 0; } var fn = Math.sqrt(o.k / o.m) / (2 * PI), x = f / fn; return o.ex === 'base' ? o.Y * trans(x, o.z) : o.ex === 'unb' ? o.U / o.m * x * x * mag(x, o.z) : o.F / o.k * mag(x, o.z); }
     function forced(o) {
         var r = { w: Math.sqrt(o.k / o.m) }, z, x, w = 2 * PI * o.f;
         r.f = r.w / (2 * PI); r.cc = 2 * Math.sqrt(o.k * o.m); r.z = z = o.dm === 'c' ? o.c / r.cc : o.z; r.c = z * r.cc; r.x = x = o.f / r.f; r.om = w;
         r.D = mag(x, z); r.TR = trans(x, z);
         var q = { ex: o.ex, k: o.k, m: o.m, z: z, F: o.F, U: o.U, Y: o.Y };
         r.X = amp(q, o.f); r.V = w * r.X; r.A = w * w * r.X; r.phi = o.ex === 'base' ? lagBase(x, z) : lag(x, z);
+        r.idle = !((o.ex === 'base' ? o.Y : o.ex === 'unb' ? o.U : o.F) > 0);          /* nothing drives the mass: no driven motion, and no phase */
         r.F0 = o.ex === 'unb' ? o.U * w * w : o.ex === 'force' ? o.F : null;
         r.Ft = o.ex === 'base' ? o.m * r.A : r.F0 * r.TR;                             /* what the springs and the damper pass on, or carry */
         r.Z = o.ex === 'base' ? o.Y * x * x * r.D : null;                           /* motion of the mass against the base */
@@ -64,7 +65,7 @@
         if (o.ex === 'force') { r.fp = z < Math.SQRT1_2 ? r.f * Math.sqrt(1 - 2 * z * z) : 0; } else if (o.ex === 'unb') { r.fp = z < Math.SQRT1_2 ? r.f / Math.sqrt(1 - 2 * z * z) : Infinity; }
         else { r.fp = r.f * peakRatio(z); }
         r.Xp = r.fp === 0 ? o.F / o.k : !isFinite(r.fp) ? null : z > 0 ? amp(q, r.fp) : Infinity;
-        r.Q = z > 0 ? 1 / (2 * z) : Infinity; r.q = q;
+        r.Q = z > 0 ? 1 / (2 * z) : Infinity; r.q = q; if (r.idle) { r.Ft = 0; r.Xp = null; r.phi = NaN; if (o.ex === 'base') { r.Z = 0; } }
         return r;
     }
 
@@ -78,6 +79,8 @@
         r.K = K; r.k = K / o.n; r.ks = r.k / o.ratio; r.d = o.m * G / (K / o.ratio); r.T = trans(r.x, o.z); r.eff = 1 - r.T; r.load = o.m * G / o.n;
         r.D = mag(r.x, o.z); r.X = o.F > 0 ? o.F / K * r.D : null; r.Ft = o.F > 0 ? o.F * r.T : null; r.Tp = o.z > 0 ? trans(peakRatio(o.z), o.z) : Infinity;
         r.zone = r.x < Math.SQRT2 ? -1 : r.x < 2 ? 0 : 1;
+        /* the least force on a mount, the weight less the force it passes on. Below 0, or with a motion beyond the static compression, a mount without a hold down loses contact */
+        r.low = r.Ft === null ? null : r.load - r.Ft / o.n; r.lift = r.Ft !== null && (r.low < 0 || r.X > r.d);
         return r;
     }
 

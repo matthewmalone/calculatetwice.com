@@ -29,7 +29,7 @@
         ['Paving stones, tyre', 0.012], ['Grass, as on a golf course, tyre', 0.02], ['Sand and gravel, tyre', 0.04], ['Rail, steel wheel', 0.0005]];
     /* air at a height above sea level h (m), temperature t (°C) and sea-level pressure p0 (Pa) */
     function air(h, t, p0) { var p = p0 * Math.pow(1 - 0.0065 * h / (t + 0.0065 * h + 273.15), 5.257); return { p: p, rho: p * 0.0289647 / (8.314462 * (t + 273.15)) }; }
-    /* o: { rho, cx, S, m, xi, D, slope (deg), etaE, etaG, P (W), amax, src, ekg (kWh/kg), dens (kg/L), cap (L or kWh) } */
+    /* o: { rho, cx, S, m, xi, D, slope (deg), etaE, etaG, P (W), amax (drive force the tyres pass on ÷ mass, on the level), src, ekg (kWh/kg), dens (kg/L), cap (L or kWh) } */
     function forces(o, v) {
         var a = o.slope * Math.PI / 180, Fa = 0.5 * o.rho * o.cx * o.S * v * v, Fr = o.m * G * Math.cos(a) * o.xi / (o.D / 2), Fu = o.m * G * Math.sin(a);
         return { Fa: Fa, Fr: Fr, Fu: Fu, F: Fa + Fr + Fu };
@@ -40,24 +40,27 @@
         var fuel = o.src === 'E' ? NaN : Ee / o.ekg / o.dens, range = Ee > 1e-9 ? (o.src === 'E' ? o.cap / Ee * 100 : o.cap / fuel * 100) : Infinity;
         return { Fa: f.Fa, Fr: f.Fr, Fu: f.Fu, F: f.F, M: f.F * o.D / 2, n: v / (Math.PI * o.D), Pw: Pw, Pe: Pe, Pb: Pb, Ew: Ew, Ee: Ee, fuel: fuel, range: range, massSrc: o.src === 'E' ? o.cap / o.ekg : o.cap * o.dens };
     }
-    /* top speed: where the power needed reaches the power available */
+    /* the drive force that the tyres can pass to the road: it falls with the force square to a slope */
+    function grip(o) { return o.m * o.amax * Math.cos(o.slope * Math.PI / 180); }
+    /* top speed: where the power needed reaches the power available, or the resistance reaches the grip of the tyres. 0 when the vehicle cannot start */
     function vmax(o) {
-        var need = function (v) { return state(o, v).Pe; }, lo = 0, hi = 1;
-        if (need(1e-6) >= o.P) { return 0; }
-        while (need(hi) < o.P && hi < 2000) { hi *= 2; }
-        if (need(hi) < o.P) { return Infinity; }
-        for (var k = 0; k < 80; k++) { var mid = (lo + hi) / 2; if (need(mid) < o.P) { lo = mid; } else { hi = mid; } }
+        var g = grip(o) * (1 - 1e-12), can = function (v) { return state(o, v).Pe < o.P && forces(o, v).F < g; }, lo = 0, hi = 1;
+        if (!can(1e-6)) { return 0; }
+        while (can(hi) && hi < 2000) { hi *= 2; }
+        if (can(hi)) { return Infinity; }
+        for (var k = 0; k < 80; k++) { var mid = (lo + hi) / 2; if (can(mid)) { lo = mid; } else { hi = mid; } }
         return (lo + hi) / 2;
     }
-    /* from rest at full power: the force at the wheels is the power ÷ speed, the grip caps the acceleration at amax. The time is the
+    /* from rest at full power: the force at the wheels is the power ÷ speed, up to the grip of the tyres, and the
+       resistance is taken from it. A slope down adds to the acceleration beyond the grip. The time is the
        integral of dv ÷ a, by Simpson's rule. Any speed below the top speed vm is reached, however slowly at the end: the steps run in
        u = −ln(1 − v ÷ vm), in which that end is as smooth as the start. t is NaN from the top speed on */
     function accel(o, vt) {
-        var vm = vmax(o), lim = isFinite(vm), hit = vm > 0 && vt < vm, pts = [[0, 0]], t = 0, tHit = NaN;
+        var vm = vmax(o), lim = isFinite(vm), hit = vm > 0 && vt < vm, pts = [[0, 0]], t = 0, tHit = NaN, Fg = grip(o);
         if (!(vm > 0) || !(o.amax > 0)) { return { t: NaN, pts: pts, vmax: vm }; }
         function V(u) { return lim ? vm * -Math.expm1(-u) : u; }
         function U(v) { return lim ? -Math.log1p(-v / vm) : v; }
-        function f(u) { var v = V(u), a = Math.min(v > 0 ? (o.P * o.etaG / v - forces(o, v).F) / o.m : Infinity, o.amax); return (lim ? vm * Math.exp(-u) : 1) / a; }
+        function f(u) { var v = V(u), a = (Math.min(v > 0 ? o.P * o.etaG / v : Infinity, Fg) - forces(o, v).F) / o.m; return (lim ? vm * Math.exp(-u) : 1) / a; }
         function run(u0, u1, n, stop) {
             var h = (u1 - u0) / n, a = f(u0);
             for (var k = 1; k <= n; k++) {
@@ -76,5 +79,5 @@
     }
     /* slope at which the vehicle rolls on at a steady speed with no drive: sin α + k cos α = c */
     function coastSlope(o, v, withAir) { var k = o.xi / (o.D / 2), c = withAir ? -0.5 * o.rho * o.cx * o.S * v * v / (o.m * G) : 0, r = c / Math.sqrt(1 + k * k); return Math.abs(r) <= 1 ? (Math.asin(r) - Math.atan(k)) * 180 / Math.PI : NaN; }
-    window.VEH = { G: G, VEHICLES: VEHICLES, SURFACES: SURFACES, air: air, forces: forces, state: state, vmax: vmax, accel: accel, coastSlope: coastSlope };
+    window.VEH = { G: G, VEHICLES: VEHICLES, SURFACES: SURFACES, air: air, forces: forces, state: state, grip: grip, vmax: vmax, accel: accel, coastSlope: coastSlope };
 })();

@@ -119,7 +119,7 @@
         r.gov = r.modes.reduce(function (a, b) { return b.F < a.F * (1 - 1e-9) ? b : a; });   /* equal loads are put down to the first */
         r.Fcap = r.gov.F; r.Fper = r.Fcap / o.sf; r.S = o.F > 0 ? r.Fcap / o.F : Infinity; r.okF = r.S >= o.sf * (1 - 1e-9);
         r.okn = r.n >= q.n * (1 - 1e-9); r.okm = r.m >= q.m * (1 - 1e-9);
-        var zs = tolD2(o.int, d1, q.d2, o.heavy); r.zs = [q.d2 + zs[1], q.d2 + zs[0]]; r.okd = r.d2 >= r.zs[0] - 0.005 && r.d2 <= r.zs[1] + 0.005; r.std = r.okn && r.okm && r.okd;      /* whether the groove is that of the standard */
+        var zs = tolD2(o.int, d1, q.d2, o.heavy); r.zs = [q.d2 + zs[1], q.d2 + zs[0]]; r.okd = r.d2 >= r.zs[0] - 1e-6 && r.d2 <= r.zs[1] + 1e-6; r.std = r.okn && r.okm && r.okd;      /* whether the groove is that of the standard */
         r.grip = o.int ? q.d3 > r.d2 : q.d3 < r.d2;
         r.play = [r.m - q.s, r.m + r.tm - q.s + r.ts];                              /* along the axis, least and most */
         r.nd = o.int ? null : q.nd * (r.own ? lift(q, r.d2) / lift(q, q.d2) : 1) * Math.sqrt(r.kE * 7850 / o.rho);

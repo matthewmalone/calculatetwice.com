@@ -329,7 +329,7 @@
         var M1 = st.M1, M8 = st.M8, Re = st.Re, Ri = st.Ri, b = st.b, t = st.t, n = st.n, kreq = Mu * (M8 - M1) / st.aH;
         o.kreqShown = kreq;
         o.a0 = (Re - Ri) / n - t;
-        o.ri = Ri / t; o.Kw = Math.min(2, (4 * o.ri * o.ri + o.ri - 0.5) / (4 * o.ri * o.ri - o.ri));
+        o.ri = Ri / t; o.Kw = Math.min(2, 1 + 0.5 / o.ri);       /* (4r² + r − 0.5) ÷ (4r² − r) with the common factor 4r − 1 taken out */
         o.Lw = PI * n * (Re + Ri);
         o.kexact = PI * S * E * b * Math.pow(t, 3) / (12 * 180 * o.Lw); o.k = o.kexact;
         o.calc = { M1: M8 - o.kexact * st.aH / Mu, M8: M1 + o.kexact * st.aH / Mu, aH: Mu * (M8 - M1) / o.kexact,
@@ -353,7 +353,7 @@
         o.a8gap = 2 * (o.Lw / (2 * PI * pts[1].nc) - Ri) / pts[1].nc - t;
         o.W8 = PI * M8 * o.a8 / 360;
         o.safetyS = C.sA / o.sig8;
-        o.dsg = { fromRatios: function (rb, rr) { var tt = Math.pow(6 * Mu * M8 * Math.min(2, (4 * rr * rr + rr - 0.5) / (4 * rr * rr - rr)) / (S * rb * C.sAmax), 1 / 3); return { t: tt, b: rb * tt, Ri: rr * tt }; } };
+        o.dsg = { fromRatios: function (rb, rr) { var tt = Math.pow(6 * Mu * M8 * Math.min(2, 1 + 0.5 / rr) / (S * rb * C.sAmax), 1 / 3); return { t: tt, b: rb * tt, Ri: rr * tt }; } };
         return cycle(o, pts);
     }
 
@@ -601,7 +601,7 @@ b: side(st.t), t: side(st.b) };
         var C = common(st), U = C.U, o = { C: C }, S = U.S, dl = U.dl, ds = U.ds;
         var F1 = st.F1, F8 = st.F8, H = st.H, n = st.n, ni = st.i, De = st.De, Di = st.Di, t = st.t, he = st.h, h0 = he - t;
         o.h0 = h0;
-        o.delta = Math.max(De / Di, 1.1); var ln = Math.log(o.delta), dlt = o.delta;
+        o.delta = Math.max(De / Di, 1 + 1e-9); var ln = Math.log(o.delta), dlt = o.delta;
         o.r = Math.max(0, h0 / t);
         o.cE = 4 * S * C.E / (1 - C.nu * C.nu);
         o.K1 = Math.pow((dlt - 1) / dlt, 2) / (PI * ((dlt + 1) / (dlt - 1) - 2 / ln));
