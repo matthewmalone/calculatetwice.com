@@ -172,10 +172,14 @@
     var api = { why: 'ok', roots: [], msg: '' };
     function pick(fm, x, i, roots) {
         var vr = fm.vars[i], y = x.slice(), msg = '';
-        roots = roots.filter(function (r) {
+        /* an exact answer on a limit may miss it by the last digits of the division */
+        roots = roots.map(function (r) { return Math.abs(r - vr.lo) <= 1e-12 * Math.abs(vr.lo) ? vr.lo : Math.abs(r - vr.hi) <= 1e-12 * Math.abs(vr.hi) ? vr.hi : r; }).filter(function (r) {
             if (!(r >= vr.lo && r <= vr.hi)) { return false; }
             y[i] = r; var m = fm.chk ? fm.chk(y) : ''; if (m) { msg = m; } return !m;
-        }).sort(function (a, b) { return a - b; }).filter(function (r, k, l) { return !k || r - l[k - 1] > 1e-9 * Math.max(Math.abs(r), Math.abs(l[k - 1])); });
+        }).sort(function (a, b) { return a - b; }).filter(function (r, k, l) {
+            if (!k) { return true; } if (r - l[k - 1] <= 1e-9 * Math.max(Math.abs(r), Math.abs(l[k - 1]))) { return false; }
+            y[i] = (r + l[k - 1]) / 2; return !(Math.abs(fm.f(y) - x[0]) <= 1e-13 * Math.abs(x[0]));                        /* two values with no difference between them in the result are one answer */
+        });
         if (!roots.length) { api.why = 'none'; api.msg = msg; return NaN; }
         api.roots = roots;
         return roots.reduce(function (a, r) { return Math.abs(r - x[i]) < Math.abs(a - x[i]) ? r : a; }, roots[0]);
@@ -202,6 +206,9 @@
             pts = neg.concat([0]).concat(hi > 0 ? logs(1e-12, Math.min(hi, 1e15)) : []);
         }
         if (vr.k === 'temp' || vr.k === 'deg') { pts = []; for (k = 0; k <= 2000; k++) { pts.push(lo + (hi - lo) * k / 2000); } }
+        /* the search begins and ends on the limits themselves, not on their logarithms turned back */
+        if (Math.abs(lo) <= 1e15 && (lo >= 0 ? lo >= 1e-15 : true)) { pts[0] = lo; }
+        if (Math.abs(hi) <= 1e15) { pts[pts.length - 1] = hi; }
         var roots = [], gs = pts.map(g), g0 = gs[0], fmax = 0;
         gs.forEach(function (q) { if (isFinite(q)) { fmax = Math.max(fmax, Math.abs(q + target)); } });
         /* a root must give the formula back: a change of sign across a pole (a division by zero) is not one, nor a closest approach
@@ -241,9 +248,15 @@
             }
         }
         if (g0 === 0) { roots.push(pts[0]); }
+        /* a limit that gives the value back to the last digits is an answer, although there is no change of sign beyond it */
+        [0, pts.length - 1].forEach(function (e) {
+            var q = gs[e], c, d; if (!isFinite(q) || q === 0) { return; }
+            c = gs[e ? e - 1 : 1]; d = isFinite(c) ? Math.abs(c - q) : 0;
+            if (Math.abs(q) <= 1e-11 * Math.max(Math.abs(target), 1e-300) || (Math.abs(q) <= 1e-11 * d && real(pts[e]))) { roots.push(pts[e]); }
+        });
         for (k = 1; k < pts.length; k++) {
             var g1 = g(pts[k]);
-            if (g1 === 0) { roots.push(pts[k]); }
+            if (g1 === 0) { if (g0 !== 0) { roots.push(pts[k]); } }                       /* a run of values too small to change the result counts once */
             else if (isFinite(g0) && isFinite(g1) && g0 * g1 < 0) {
                 var a = pts[k - 1], b = pts[k], ga = g0;
                 for (var it = 0; it < 200; it++) { var m = (a + b) / 2, gm = g(m); if (!isFinite(gm)) { break; } if (gm === 0) { a = b = m; break; } if (ga * gm < 0) { b = m; } else { a = m; ga = gm; } if (Math.abs(b - a) <= 1e-15 * Math.max(Math.abs(a), Math.abs(b), 1e-300)) { break; } }
@@ -251,19 +264,27 @@
             }
             g0 = g1;
         }
-        /* a root where the formula only touches the value without crossing it: a dip of |g| between three samples, narrowed by
-           golden-section search and kept if it reaches the value */
+        /* two roots between three samples, where the formula turns back just past the value, or one where it only touches it: the turning
+           point is found by golden-section search, and each side of it is halved on its own */
         for (k = 1; k < pts.length - 1; k++) {
-            var ga2 = Math.abs(gs[k - 1]), gb2 = Math.abs(gs[k]), gc2 = Math.abs(gs[k + 1]);
-            if (!(isFinite(ga2) && isFinite(gb2) && isFinite(gc2)) || gs[k] === 0 || gs[k - 1] * gs[k] < 0 || gs[k] * gs[k + 1] < 0) { continue; }
-            if (!(gb2 <= ga2 && gb2 <= gc2)) { continue; }
-            var lo2 = pts[k - 1], hi2 = pts[k + 1], R = 0.6180339887498949, c1 = hi2 - R * (hi2 - lo2), c2 = lo2 + R * (hi2 - lo2), f1 = Math.abs(g(c1)), f2 = Math.abs(g(c2));
+            var sa = gs[k - 1], sb = gs[k], sc = gs[k + 1];
+            if (!(isFinite(sa) && isFinite(sb) && isFinite(sc)) || sb === 0 || sa * sb < 0 || sb * sc < 0) { continue; }
+            var up = sb > 0 ? 1 : -1; if (!(up * sb <= up * sa && up * sb <= up * sc)) { continue; }
+            var lo2 = pts[k - 1], hi2 = pts[k + 1], R = 0.6180339887498949, c1 = hi2 - R * (hi2 - lo2), c2 = lo2 + R * (hi2 - lo2), f1 = up * g(c1), f2 = up * g(c2);
             for (var gi = 0; gi < 200 && hi2 - lo2 > 1e-15 * Math.max(Math.abs(lo2), Math.abs(hi2), 1e-300); gi++) {
-                if (f1 < f2) { hi2 = c2; c2 = c1; f2 = f1; c1 = hi2 - R * (hi2 - lo2); f1 = Math.abs(g(c1)); }
-                else { lo2 = c1; c1 = c2; f1 = f2; c2 = lo2 + R * (hi2 - lo2); f2 = Math.abs(g(c2)); }
+                if (f1 < f2) { hi2 = c2; c2 = c1; f2 = f1; c1 = hi2 - R * (hi2 - lo2); f1 = up * g(c1); }
+                else { lo2 = c1; c1 = c2; f1 = f2; c2 = lo2 + R * (hi2 - lo2); f2 = up * g(c2); }
             }
-            var tm = (lo2 + hi2) / 2;
-            if (real(tm) && !roots.some(function (r) { return Math.abs(r - tm) <= 1e-9 * Math.max(Math.abs(tm), 1e-300); })) { roots.push(tm); }
+            var tm = (lo2 + hi2) / 2, vt = up * g(tm), two = 0;
+            if (f1 < vt) { tm = c1; vt = f1; } if (f2 < vt) { tm = c2; vt = f2; }
+            if (vt < 0) {
+                [pts[k - 1], pts[k + 1]].forEach(function (from) {
+                    var pa = from, pb = tm, it2, md, vm;
+                    for (it2 = 0; it2 < 200; it2++) { md = (pa + pb) / 2; if (md === pa || md === pb) { break; } vm = up * g(md); if (vm > 0) { pa = md; } else { pb = md; } }
+                    md = (pa + pb) / 2; if (real(md)) { roots.push(md); two++; }
+                });
+            }
+            if (!two && real(tm) && !roots.some(function (r) { return Math.abs(r - tm) <= 1e-9 * Math.max(Math.abs(tm), 1e-300); })) { roots.push(tm); }
         }
         return pick(fm, x, i, roots);
     }

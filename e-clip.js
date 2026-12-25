@@ -24,6 +24,7 @@
     function groove(c, d1, d2, Re) { return c.FN * (d1 - d2) / (c.dr - c.d2) * Re / 200; }
     /* the clip load with a chamfer or radius g on the part, never over that against a sharp corner */
     function clip(c, g, kE) { return Math.min(c.FR, g > 0 ? c.FRg * c.g / g : c.FR) * kE; }
+    function fine(v, a) { var D = window.SECDRAW, d = window.CORE.units === 'imp' ? 4 : 3; while (d < 7 && a.some(function (x) { return D.len(x, d) === D.len(v, d); })) { d++; } return D.len(v, d) + ' ' + window.CORE.unit('len'); }
     function V(v) { return window.SECDRAW.len(v, window.CORE.units === 'imp' ? 4 : 3) + ' ' + window.CORE.unit('len'); }
     function fits(d1) { return CLIPS.filter(function (c) { return d1 >= c.lo - 1e-9 && d1 <= c.hi + 1e-9; }); }
 
@@ -39,7 +40,7 @@
         if (r.m < c.s) { return { err: 'The groove is narrower than the clip is thick.', badge: 'Clip does not fit' }; }
         /* the clip holds only while its opening is narrower than the groove. Its grip and loads apply to the groove of the standard */
         if (r.d2 <= c.a + c.ta) { return { err: 'The clip is not held in this groove. The opening of the clip can be as wide as ' + V(c.a + c.ta) + ', and the groove diameter is ' + V(r.d2) + '.', badge: 'Clip not held' }; }
-        if (r.d2 > c.d2 + 0.005 || r.d2 < c.d2 + c.td - 0.005) { return { err: 'The groove diameter is outside the ' + V(c.d2 + c.td) + ' to ' + V(c.d2) + ' of DIN 6799 for this clip, so its grip and load capacity are not verified.', badge: 'Groove not to DIN 6799' }; }
+        if (r.d2 > c.d2 + 1e-6 || r.d2 < c.d2 + c.td - 1e-6) { return { err: 'The groove diameter ' + fine(r.d2, [c.d2, c.d2 + c.td]) + ' is outside the ' + V(c.d2 + c.td) + ' to ' + V(c.d2) + ' of DIN 6799 for this clip, so its grip and load capacity are not verified.', badge: 'Groove not to DIN 6799' }; }
         r.t = (o.d1 - r.d2) / 2; r.play = [r.m - c.s - c.ts, r.m + c.tm - c.s + c.ts];                /* along the axis, least and most. Below 0 the thickest clip does not enter the groove */
         r.kE = o.E / 210000;
         r.FN = groove(c, o.d1, r.d2, o.Re); r.FC = clip(c, r.g, r.kE); r.FR = c.FR * r.kE;

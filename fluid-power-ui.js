@@ -94,6 +94,7 @@
                     var el = $(L.key + i + '_' + j);
                     if (c.opts) { el.value = row[j]; el.addEventListener('change', function () { S[L.key][i][j] = this.value; changed(); }); return; }
                     el.value = U.trim(c.kind ? C.fromSI(c.kind, row[j]) : row[j], c.kind ? C.dec(c.kind) + 1 : c.d === undefined ? 3 : c.d);
+                    C.box(el, c.min, c.max, c.kind); if (c.d === 0) { el.setAttribute('data-int', ''); }
                     el.addEventListener('input', function () {
                         if (!S[L.key][i]) { return; }                                             /* a box of a row that has gone */
                         var x = parseFloat(this.value), si = c.kind ? C.toSI(c.kind, x) : x;
@@ -111,13 +112,15 @@
         });
         /* a box in use with a value that cannot be used, and what it asks for */
         function badBox() { return Array.prototype.filter.call($('calcForm').querySelectorAll('.is-invalid'), function (el) { return !el.closest('[hidden]'); })[0] || null; }
+        /* a limit in four figures, rounded into the range */
+        function edge(k, v, side) { if (!v) { return sig(k ? C.fromSI(k, v) : v, 4); } var q = C.safe(k, v, 4, side); return C.num(q.x, q.d); }
         function asks(el) {
             var lab = document.querySelector('label[for="' + el.id + '"]'), nm = el.getAttribute('aria-label'), k = el.getAttribute('data-kind'), lo = +el.getAttribute('data-min'), hi = +el.getAttribute('data-max'), it = el.hasAttribute('data-int'), un = el.nextElementSibling, c = null;
             if (!nm && lab) { nm = lab.childNodes[0].textContent.trim(); }
             (o.lists || []).forEach(function (L) { S[L.key].forEach(function (row, i) { L.cols.forEach(function (q, j) { if (el.id === L.key + i + '_' + j) { c = q; } }); }); });
             if (c) { lo = c.min; hi = c.max; k = c.kind; it = c.d === 0; }
             var u = k ? C.unit(k) : c ? c.unit || '' : un && un.classList.contains('input-group-text') ? un.textContent : '';
-            return (nm || 'A box') + ' needs ' + (it ? 'a whole number' : 'a value') + ' from ' + sig(k ? C.fromSI(k, lo) : lo, 4) + ' to ' + sig(k ? C.fromSI(k, hi) : hi, 4) + (u && !c ? NB + u : '') + '.';
+            return (nm || 'A box') + ' needs ' + (it ? 'a whole number' : 'a value') + ' from ' + edge(k, lo, 1) + ' to ' + edge(k, hi, -1) + (u && !c ? NB + u : '') + '.';
         }
         C.shareButtons(function () { return C.link({ s: JSON.stringify(S) }) + '#' + o.anchor; });
         var H = {
@@ -165,5 +168,12 @@
         var last = '';
         if (window.ResizeObserver) { new ResizeObserver(function () { var w = $('stage').clientWidth + ''; if (w !== last) { last = w; if (X && !X.err) { figures(); } } }).observe($('stage')); }
     }
-    window.HUI = { page: page, Pen: Pen, svg: svg, sig: sig, show: show, least: least, leastN: leastN, most: most, mostN: mostN, chart: chart, legend: legend, NB: NB };
+    /* results that lie outside the range of the box that takes the same quantity, so they cannot be entered here again. list: [box, value as the box stores it, name] */
+    function beyond(list) {
+        return list.map(function (q) {
+            var e = C.$(q[0]), k = e && e.dataset.kind, lo = e ? +e.dataset.min : NaN, hi = e ? +e.dataset.max : NaN, t = function (v) { return k ? show(k, v, 7) : C.num(v, 6) + (q[3] ? NB + q[3] : ''); }, v = q[1];
+            return v > hi * (1 + 1e-9) ? q[2] + ' of ' + (k ? show(k, v, 4) : sig(v, 4) + (q[3] ? NB + q[3] : '')) + ' is above the maximum of ' + t(hi) + ' that this page takes as an entry.' : v < lo * (1 - 1e-9) ? q[2] + ' of ' + (k ? show(k, v, 4) : sig(v, 4) + (q[3] ? NB + q[3] : '')) + ' is below the minimum of ' + t(lo) + ' that this page takes as an entry.' : '';
+        }).filter(Boolean).map(function (x) { return x + ' '; }).join('');
+    }
+    window.HUI = { beyond: beyond, page: page, Pen: Pen, svg: svg, sig: sig, show: show, least: least, leastN: leastN, most: most, mostN: mostN, chart: chart, legend: legend, NB: NB };
 })();

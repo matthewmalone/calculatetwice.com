@@ -30,7 +30,7 @@
     /* the outside diameter for a bore D (m) and a pressure p (Pa): the smallest usual size that keeps the stress permissible, or the calculated size rounded up. null when the tube cannot carry the pressure */
     function tube(D, p, air) {
         var mm = D * 1000, inch = D / IN, isIn = Math.abs(inch * 8 - Math.round(inch * 8)) < 0.005, S = !air ? STEEL : mm > 25.5 ? ALU : INOX, unit = isIn ? IN : MM, b = isIn ? Math.round(inch * 8) / 8 : mm, L = [], Do, i;
-        if (!(p < 0.6 * S / Math.sqrt(3))) { return null; }
+        if (!(p < S / Math.sqrt(3) * (1 - 1e-9))) { return null; }                       /* the bore of an infinitely thick closed tube still sees √3 p */
         var need = D / Math.sqrt(1 - Math.sqrt(3) * p / S);
         if (!air) { L = (isIn ? TUBES_IN : TUBES)[String(+b.toFixed(3))] || []; }
         else if (isIn) { L = [b + (b <= 6 ? 0.25 : b <= 8 ? 0.375 : 0.5)]; }
@@ -41,7 +41,15 @@
             if (air) { for (i = 0; i < TUBES_AIR.length - 1 && TUBES_AIR[i][0] < mm; i++) { } w = Math.max(0.6, (TUBES_AIR[i][1] - TUBES_AIR[i][0]) / 2); if (mm < 25) { st = 0.1; } }
             Do = Math.ceil(Math.max(need, D + 2 * w * MM) / unit / st - 1e-6) * st * unit;
         }
-        return { Do: Do, t: (Do - D) / 2, k: Do / D, S: S, sig: tubeStress(p, Do / D), p: p };
+        return { Do: Do, t: (Do - D) / 2, k: Do / D, S: S, sig: tubeStress(p, Do / D), p: p, far: p >= 0.6 * S / Math.sqrt(3) };       /* far: a wall thicker than any typical tube */
+    }
+    function named(S) { return S === STEEL ? 'steel E355' : S === ALU ? 'aluminium EN AW-6063 T5' : 'stainless steel 1.4301'; }
+    /* whether a tube can be given for the pressure. none: no wall is enough for the material, far: only a calculated size beyond the typical tubes. note: the sentence for the page */
+    function tubeCheck(D, p, air) {
+        var a = tube(D, p, air), st = function (v) { return U.show('stress', v / 1e6, 4); }, S = !air ? STEEL : D * 1000 > 25.5 ? ALU : INOX;
+        if (!a) { return { none: true, far: false, note: ' The tube is not verified. At ' + U.show('pbar', p, 4) + ' the stress at the bore of a closed tube is at least √3 p, ' + st(Math.sqrt(3) * p) + ', however thick the wall, and the allowable stress of ' + named(S) + ' is ' + st(S) + '. Use a stronger tube material and check it separately.' }; }
+        if (a.far) { return { none: false, far: true, note: ' At ' + U.show('pbar', p, 4) + ' the tube is thicker than the typical sizes. The outside diameter shown is calculated from the stress alone. Check the tube with its supplier.' }; }
+        return { none: false, far: false, note: '' };
     }
     /* a chamber that reaches the pressure pk above the supply pressure p: the sentence for the note, or nothing when pk does not exceed p. who: the chamber, when: ' while extending' or nothing */
     function tubeNote(D, p, pk, air, who, when) {
@@ -51,7 +59,7 @@
     }
     /* the row of the results table for it */
     function tubeRow(tb) {
-        return ['Tube outside diameter, typical', tb ? U.show('mmd', tb.Do, 4) : 'None', tb ? 'Wall ' + U.show('mmd', tb.t, 3) + ', ' + (tb.S === STEEL ? 'steel E355' : tb.S === ALU ? 'aluminium' : 'stainless steel') + '. Stress ' + U.show('stress', tb.sig / 1e6, 3) + ' at ' + U.show('pbar', tb.p, 3) : 'The pressure exceeds the strength of the tube'];
+        return ['Tube outside diameter, ' + (tb && tb.far ? 'calculated' : 'typical'), tb ? U.show('mmd', tb.Do, 4) : 'None', tb ? 'Wall ' + U.show('mmd', tb.t, 3) + ', ' + (tb.S === STEEL ? 'steel E355' : tb.S === ALU ? 'aluminium' : 'stainless steel') + '. Stress ' + U.show('stress', tb.sig / 1e6, 3) + ' at ' + U.show('pbar', tb.p, 3) : 'No wall thickness keeps the stress within the allowable value of the material'];
     }
     /* ── Drawings ── the size of the drawing (px) for the space `room`. With a stroke, the bore, outside diameter, rod and stroke are to one scale; a long thin
        cylinder keeps a bore of at least lo. Without a stroke, the bore grows and shrinks with its size around ref (m), and the length fills the space */
@@ -71,7 +79,7 @@
        'r' return), spring, cushion (its length over the bore, or 0), back (the cushion is at the cap end), down (ports below), small (no ports).
        It returns the places that the sizes and lines join */
     function body(P, g) {
-        var yc = g.yc, hb = g.hb, R = hb / 2, r = Math.max(2, Math.min(R * 0.97, R * g.q)), m = parts(hb), wall = Math.max(1.6, hb * ((g.k || 1.2) - 1) / 2), cap = m.cap, pw = m.pw, up = g.down ? 1 : -1;
+        var yc = g.yc, hb = g.hb, R = hb / 2, r = Math.max(2, Math.min(R * 0.97, R * g.q)), m = parts(hb), wall = Math.max(1.6, hb * (Math.min(1.7, g.k || 1.2) - 1) / 2), cap = m.cap, pw = m.pw, up = g.down ? 1 : -1;
         var xi = g.x0 + cap, xe = g.xh - cap, run = xe - xi - pw, xp = xi + run * g.x, Rb = R + wall + (g.small ? 0 : 12), pc = xi + 11, ph = xe - 11, i;
         var FC = g.fc === 'p' ? 'hy-portp' : 'hy-portr', FR = g.fr === 'p' ? 'hy-portp' : 'hy-portr', cw = g.cushion ? clip(g.cushion * hb, 6, run * 0.4) : 0;
         P.rect(xi, yc - R, xp - xi, hb, FC); P.rect(xp + pw, yc - R, xe - xp - pw, hb, FR);
@@ -96,7 +104,7 @@
        out (which way the force or speed arrow points: 1 out, -1 in), cushion (m, at the end the piston moves to), ref (the bore drawn at middle size, m), spring, mass */
     function draw(o) {
         var W = Math.max(300, o.W || 460), t = o.t || {}, P = new U.Pen(), nar = W < 400, two = t.q1 || t.q2, x = Math.max(0, Math.min(1, o.x === undefined ? 0.6 : o.x)), capP = o.press !== 'rod';
-        var xl = t.Do ? 66 : t.D ? 46 : 14, tk = o.tube ? o.tube.k : 1.2, mw = o.mass ? 34 : 0, right = (t.d && !o.mass ? 26 : 8) + (t.F ? (nar ? 34 : 46) : 0) + 6, room = W - xl - right - mw;
+        var xl = t.Do ? 66 : t.D ? 46 : 14, tk = o.tube ? Math.min(o.tube.k, 1.7) : 1.2, mw = o.mass ? 34 : 0, right = (t.d && !o.mass ? 26 : 8) + (t.F ? (nar ? 34 : 46) : 0) + 6, room = W - xl - right - mw;
         var z = size(o.D, o.s, x, room, nar ? 50 : 56, nar ? 84 : 116, o.ref || 0.08), hb = z.hb, x0 = xl + (room - z.all) / 2, xh = x0 + z.len, re = xh + z.out;
         /* the force stands clear of the size of the rod and below the labels of the ports */
         var r = Math.max(2, hb / 2 * Math.min(0.97, o.d / o.D)), yF = Math.max(o.mass ? 38 : 8 + (t.d || '').length * 3.4, r + 10), Rt = hb / 2 * tk + 12, up = Math.max(0, (t.F ? yF + 16 : 0) - Rt - 11), top = (two ? 44 : 32) + up, yc = top + Rt;
@@ -123,5 +131,5 @@
         if (t.s) { var ys = y9 + 14 + (t.sc ? 24 : 0), s1 = b.xe - b.pw; P.ext(b.xi, y9 + 3, b.xi, ys + 4); P.ext(s1, y9 + 3, s1, ys + 4); P.dimH(b.xi, s1, ys, t.s, true); H = Math.max(H, ys + 22); }
         return U.svg(W, H, P, o.label || 'The cylinder cut along its axis');
     }
-    window.CYL = { BORES: BORES, RODS: RODS, PNEU: PNEU, circle: circle, areas: areas, next: next, nearest: nearest, tube: tube, tubeRow: tubeRow, tubeNote: tubeNote, size: size, body: body, draw: draw };
+    window.CYL = { BORES: BORES, RODS: RODS, PNEU: PNEU, circle: circle, areas: areas, next: next, nearest: nearest, tube: tube, tubeCheck: tubeCheck, tubeRow: tubeRow, tubeNote: tubeNote, size: size, body: body, draw: draw };
 })();

@@ -355,6 +355,9 @@
             dwIn = dhole;
         } else { dhole = st.D; dw = st.De; dwIn = st.Di; }
         R.hole = dhole; R.bearing = dw; R.bearingIn = dwIn;
+        /* the face rests on the parts only as far as they reach: a cylinder narrower than the head carries it on its own ring */
+        var narrow = (st.ptype === 2 || st.method === 'vdi2003') && st.DA > 0 && st.DA < dw - 1e-9, dc = narrow ? st.DA : dw;
+        R.contact = dc; R.narrow = narrow;
 
         /* the clamped parts */
         var mats = parts.map(partMaterial);
@@ -441,11 +444,11 @@
         R.F0min = F0min; R.F0 = F0;
 
         /* torque */
-        var mc = st.mc, Dm = (dw + dwIn) / 2, headArm;
+        var mc = st.mc, Dm = (dc + dwIn) / 2, headArm;
         if (st.seat === 2) { headArm = mc * Dm / Math.sin(st.phi * PI / 180); }
-        else if (st.seat === 3 && 2 * st.Rs > dw) {
-            var rise = sqrt(st.Rs * st.Rs - dwIn * dwIn / 4) - sqrt(st.Rs * st.Rs - dw * dw / 4);
-            headArm = mc * Dm / Math.sin(Math.atan((dw - dwIn) / (2 * rise)));
+        else if (st.seat === 3 && 2 * st.Rs > dc) {
+            var rise = sqrt(st.Rs * st.Rs - dwIn * dwIn / 4) - sqrt(st.Rs * st.Rs - dc * dc / 4);
+            headArm = mc * Dm / Math.sin(Math.atan((dc - dwIn) / (2 * rise)));
         } else { headArm = mc * Dm; }
         var Mhead = headArm * F0 / 2000, M = torqueOn(F0, th, st.mt) + Mhead;
         R.torque = M; R.torqueHead = Mhead;
@@ -473,7 +476,7 @@
             bendFlex += L[k] / I;
         }
         var bend = st.bend ? (tapped ? 1 : 2) * st.dev * PI / 180 * Eb / bendFlex / Wb : 0;
-        var tau = (M - Mhead) * 1000 / Wt, kt = st.kt, pFace = PI / 4 * (dw * dw - dwIn * dwIn);
+        var tau = (M - Mhead) * 1000 / Wt, kt = st.kt, pFace = max(0, PI / 4 * (dc * dc - dwIn * dwIn));
         R.sig = F1 / As; R.tau = tau; R.sigB = bend; R.sigEq = vonMises(R.sig, bend, kt * tau); R.safeY = bm.Sy / R.sigEq;
         R.sigT = F0 / As; R.sigEqT = vonMises(R.sigT, bend, tau); R.sigAllowT = 0.9 * bm.Sy;
         R.pHead = F1 / pFace;

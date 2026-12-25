@@ -34,8 +34,14 @@
     function match(L, peaks, tol) {
         return peaks.map(function (p) {
             var c = L.map(function (q) { return { q: q, d: (p - q[2]) / q[2] }; }).filter(function (x) { return Math.abs(x.d) <= tol; }).sort(function (a, b) { return (a.q[3].length - b.q[3].length) || Math.abs(a.d) + 0.002 * a.q[1] - Math.abs(b.d) - 0.002 * b.q[1]; });
-            return { f: p, hit: c[0] || null, also: c.slice(1).filter(function (x) { return x.q[3].length === 1 && x.q[3] !== c[0].q[3]; })[0] || null };
+            return { f: p, hit: c[0] || null, all: c, also: c.slice(1).filter(function (x) { return x.q[3].length === 1 && x.q[3] !== c[0].q[3]; })[0] || null };
         });
+    }
+
+    /* the parts whose lines fit every peak that points to the part k: the peaks alone cannot tell them apart. A main line is only matched by a main line */
+    function ties(hits, k) {
+        var own = hits.filter(function (h) { return h.hit && h.hit.q[3].charAt(0) === k; });
+        return ['o', 'i', 'b', 'c', 's'].filter(function (g) { return g !== k && own.length && own.every(function (h) { return h.all.some(function (x) { return x.q[3].charAt(0) === g && (h.hit.q[3].length > 1 || x.q[3].length === 1); }); }); });
     }
 
     /* ── Drawings ── */
@@ -61,5 +67,5 @@
         P.label((L + W) / 2, B + 31, 'Frequency (Hz)', 'pl-ctxt', 'middle');
         return P.svg('The defect frequencies with their harmonics', V.W);
     }
-    window.BRGFREQ = { SIZES: SIZES, calc: calc, lines: lines, match: match, face: face, spectrum: spectrum };
+    window.BRGFREQ = { SIZES: SIZES, calc: calc, lines: lines, match: match, ties: ties, face: face, spectrum: spectrum };
 })();

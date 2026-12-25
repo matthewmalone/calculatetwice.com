@@ -86,6 +86,9 @@
     /* the hole of a bolt in a flange in mm: EN 1092-1, and 1/8 in over the bolt for inch threads */
     var HOLE = { 10: 11, 12: 14, 14: 16, 16: 18, 18: 20, 20: 22, 22: 24, 24: 26, 27: 30, 30: 33, 33: 36, 36: 39, 39: 42, 42: 45, 45: 48, 48: 52, 52: 56, 56: 62, 64: 70 };
     function holeOf(t) { return t.inch ? t.d + 3.175 : HOLE[t.d] || 1.1 * t.d; }
+    /* the width across flats of the nut in mm: ISO 4032, and heavy hex of ASME B18.2.2 for inch threads. Nuts on centres closer than this overlap */
+    var NUT = { 10: 16, 12: 18, 14: 21, 16: 24, 18: 27, 20: 30, 22: 34, 24: 36, 27: 41, 30: 46, 33: 50, 36: 55, 39: 60, 42: 65, 45: 70, 48: 75, 52: 80, 56: 85, 64: 95 };
+    function nutOf(t) { return t.inch ? 1.5 * t.d + 3.175 : NUT[t.d] || 1.5 * t.d; }
     /* scatter of the load of one bolt by the way of tightening, prEN 1591-1:2021 Table B.1: name, share below, share above, factor of the friction added to both, whether the tool twists the bolt */
     var TIGHT = { feel: ['Spanner, by feel', 0.3, 0.3, 0.5, true], impact: ['Impact wrench', 0.2, 0.2, 0.5, true], torque: ['Torque wrench', 0.1, 0.1, 0.5, true], hyd: ['Hydraulic tensioner, by oil pressure', 0.2, 0.4, 0, false], length: ['Bolt elongation measured', 0.15, 0.15, 0, true], yield: ['By angle, close to yield', 0.1, 0.1, 0, true], both: ['By torque and angle, close to yield', 0.07, 0.07, 0, true] };
     /* scatter of one bolt and of all n bolts together, below and above */
@@ -119,9 +122,9 @@
         r.ds = t.d - t.a * t.P; r.kt = t.P / (2 * PI) + 0.57735 * r.d2 * o.mu; r.IB = PI / 12 * Math.pow(r.ds, 3); r.tw = r.e.twist ? r.kt / r.IB : 0;
         r.per = Math.sqrt(1 / (r.As * r.As) + 3 * r.tw * r.tw); r.sb = [r.Fb / r.As, r.F1hi / r.As]; r.tau = r.F1hi * r.tw; r.se = r.F1hi * r.per;
         r.Fy = o.n * o.Re / 1.05 / r.per * (1 + r.e.hi) / (1 + r.e.hi1);                      /* load of all bolts at which the tightest one reaches its limit */
-        r.T = r.Fb * (r.kt + 0.65 * t.d * o.mu); r.pitch = o.C * Math.sin(PI / o.n); r.dh = holeOf(t); r.web = r.pitch - r.dh;          /* distance of the bolt centres in a straight line, and the metal left between two holes */
+        r.T = r.Fb * (r.kt + 0.65 * t.d * o.mu); r.pitch = o.C * Math.sin(PI / o.n); r.dh = holeOf(t); r.web = r.pitch - r.dh; r.nut = nutOf(t);          /* distance of the bolt centres in a straight line, and the metal left between two holes */
         var e = 1 - 1e-9;
-        r.ck = { A: r.Ab >= r.Am * e ? 1 : -1, W: r.Flo >= r.Wa * e ? 1 : -1, s: r.se <= o.Re / 1.05 / e ? 1 : -1, h: o.tool === 'feel' ? 0 : 1, c: o.Go <= o.C - t.d + 1e-9 ? 1 : -1, o: r.web > 1e-9 ? 1 : -1, w: r.pitch >= 2.2 * t.d ? 1 : 0, m: o.covered === false ? 0 : 1 };
+        r.ck = { A: r.Ab >= r.Am * e ? 1 : -1, W: r.Flo >= r.Wa * e ? 1 : -1, s: r.se <= o.Re / 1.05 / e ? 1 : -1, h: o.tool === 'feel' ? 0 : 1, c: o.Go <= o.C - r.dh + 1e-9 ? 1 : -1, o: r.web > 1e-9 ? 1 : -1, w: r.pitch >= 2.2 * t.d ? 1 : r.pitch >= r.nut - 1e-9 ? 0 : -1, m: o.covered === false ? 0 : 1 };
         if (r.h1) { r.ck.q1 = r.Q[0] >= o.q1 * e ? 1 : -1; } r.Wk = r.k * r.Flo; r.ck.k = r.Wk >= r.Wt * e ? 1 : -1; r.ck.q2 = r.Qo <= 0 || (r.h2 && r.Qo < r.q2 * e) ? -1 : 1; r.ck.en = r.en ? 1 : 0;
         if (o.qs) { r.ck.qs = r.Q[2] <= o.qs / e ? 1 : -1; } if (o.qh) { r.ck.qh = r.Qh <= o.qh / e ? 1 : -1; }
         if (r.Nmin > 0 && !o.ring) { r.ck.n = r.N >= r.Nmin * e ? 1 : 0; }
@@ -177,5 +180,5 @@
         P.line(L, 0, L, H, 'or-axis');
         return P.svg(V.label, V.W);
     }
-    window.GASKET = { limits: limits, GASKETS: GASKETS, BOLTS: BOLTS, boltOf: boltOf, THREADS: THREADS, TIGHT: TIGHT, scatter: scatter, calc: calc, joint: joint, seat: seat, bars: bars };
+    window.GASKET = { nutOf: nutOf, holeOf: holeOf, limits: limits, GASKETS: GASKETS, BOLTS: BOLTS, boltOf: boltOf, THREADS: THREADS, TIGHT: TIGHT, scatter: scatter, calc: calc, joint: joint, seat: seat, bars: bars };
 })();

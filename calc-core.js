@@ -175,10 +175,21 @@
         if (kind === 'lha' && sys() === 'imp') { return v / 2326 + HA; }
         return v * KINDS[kind][sys()][1];
     };
+    /* the last digit of the division is rounded off, so that 0.1 L is 0.0001 m³ and stays inside a limit of 0.0001 */
     C.toSI = function (kind, v) {
-        if (kind === 'temp') { return sys() === 'imp' ? (v - 32) * 5 / 9 : v; }
+        if (kind === 'temp') { return sys() === 'imp' ? +((v - 32) * 5 / 9).toPrecision(15) : v; }
         if (kind === 'lha' && sys() === 'imp') { return (v - HA) * 2326; }
-        return v / KINDS[kind][sys()][1];
+        return +(v / KINDS[kind][sys()][1]).toPrecision(15);
+    };
+    /* a limit as a number for a box in the reader's units: seven figures or more, rounded into the range, up for a minimum (side 1)
+       and down for a maximum (side -1), so that the figure shown is accepted when it is typed again */
+    C.inward = function (kind, v, side, scale) {
+        var k = scale || 1, b = kind ? C.fromSI(kind, v / k) : v / k, n, p, y, q; if (!isFinite(b) || b === 0) { return b; }
+        for (n = 7; n < 16; n++) {
+            p = Math.pow(10, n - 1 - Math.floor(Math.log10(Math.abs(b)))); y = +((side > 0 ? Math.ceil : Math.floor)(+(b * p).toPrecision(14)) / p).toPrecision(n);
+            q = (kind ? C.toSI(kind, y) : y) * k; if (side > 0 ? q >= v : q <= v) { return y; }
+        }
+        return b;
     };
     C.dec = function (kind) { return KINDS[kind][sys()][2]; };
     /* The detail beside the status badge, e.g. 'Passes' and beside it 'Clear of resonance' */
@@ -477,10 +488,12 @@
         var st = $('stage'), n = $('staleNote');
         if (on && st && !n && !C.clears) {                                        /* a page that takes its results away itself needs no note */
             n = document.createElement('p'); n.id = 'staleNote'; n.className = 'calc-stale-note'; n.setAttribute('role', 'status');
-            n.textContent = 'The results below are for the last valid values. Correct the box marked in red to update them.';
             var pl = st.querySelector('.sm-place'); (pl || st.firstChild) ? (pl ? pl.insertAdjacentElement('afterend', n) : st.insertBefore(n, st.firstChild)) : st.appendChild(n);
         }
-        if (n) { n.hidden = !on; }
+        if (n) {
+            n.hidden = !on;
+            if (on) { var w = 'The results below are for the last valid values. Correct the box marked in red to update them.' + (badBoxes().some(fraction) ? ' It takes whole numbers only.' : ''); if (n.textContent !== w) { n.textContent = w; } }
+        }
     }
     function setStale(on) {
         var s = $('status'), b = $('barValue');
@@ -506,12 +519,35 @@
         });
     }
     C.stale = function () { return stale; };
+    /* ── The limits of a box: from its data-min, data-max and data-kind, or given here by the page. A value on a limit may read just
+       outside it once it is converted and rounded. The figure shown is then rounded into the range, so that it can be typed again ── */
+    C.box = function (el, lo, hi, kind, scale) { if (el) { el.ctBox = { lo: lo, hi: hi, k: kind || null, s: scale || 1 }; soonTidy(); } return el; };
+    function limits(el) {
+        if (el.ctBox) { return el.ctBox; }
+        if (!el.hasAttribute('data-min') && !el.hasAttribute('data-max')) { return null; }
+        var a = el.getAttribute('data-min'), b = el.getAttribute('data-max'), k = el.getAttribute('data-kind');
+        return { lo: a === null ? -Infinity : +a, hi: b === null ? Infinity : +b, k: k && KINDS[k] ? k : null, s: 1 };
+    }
+    C.tidy = function () {
+        Array.prototype.forEach.call(document.querySelectorAll('main input[type="number"]'), function (el) {
+            var t = el.value.trim(), L; if (t === '' || el === document.activeElement || el.classList.contains('is-invalid')) { return; }
+            L = limits(el); if (!L) { return; }
+            var x = parseFloat(t), si = (L.k ? C.toSI(L.k, x) : x) * L.s, side = si < L.lo ? 1 : si > L.hi ? -1 : 0; if (!side) { return; }
+            var v = side > 0 ? L.lo : L.hi, b = L.k ? C.fromSI(L.k, v / L.s) : v / L.s, m = /^-?\d*\.?(\d*)(?:e([+-]?\d+))?$/i.exec(t), d = m ? m[1].length - (m[2] ? +m[2] : 0) : 0;
+            if (Math.abs(x - b) <= 0.501 * Math.pow(10, -d)) { el.value = String(C.inward(L.k, v, side, L.s)); }
+        });
+    };
+    var tidyTimer = 0;
+    function soonTidy() { if (!tidyTimer) { tidyTimer = setTimeout(function () { tidyTimer = 0; C.tidy(); setTimeout(C.tidy, 60); }, 0); } }
+    document.addEventListener('change', soonTidy); document.addEventListener('input', soonTidy); window.addEventListener('load', soonTidy);
     /* ── An unfinished number, such as 120e: the browser hands the page an empty text and says so only in validity.badInput. The box is
        marked here, before the page's own code runs, so that it is never taken for a box left blank on purpose. A page that clears its
        results sets C.onBad to be told ── */
+    /* a box that counts things (data-int) takes whole numbers only: 21.5 teeth are refused here, never rounded by the page */
+    function fraction(t) { var x = parseFloat(t.value); return t.hasAttribute('data-int') && isFinite(x) && Math.abs(x - Math.round(x)) > 1e-9; }
     function unread(e) {
         var t = e.target;
-        if (!t || t.tagName !== 'INPUT' || t.type !== 'number' || !t.validity || !t.validity.badInput) { return; }
+        if (!t || t.tagName !== 'INPUT' || t.type !== 'number' || !t.validity || !(t.validity.badInput || fraction(t))) { return; }
         e.stopImmediatePropagation(); t.classList.add('is-invalid'); soonStale();
         if (C.onBad) { C.onBad(t); }
     }

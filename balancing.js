@@ -46,6 +46,19 @@
         return { cond: l / det, dU: [Math.hypot(abs(B[1][1]), abs(B[0][1])) / det, Math.hypot(abs(B[0][0]), abs(B[1][0])) / det] };
     }
 
+    /* the uncertainty of the unbalance in each plane from that of every reading behind it, carried through the coefficients and the solution together:
+       a first reading that is used twice counts with both its effects. f(Z): the unbalance vectors from the readings Z, d: the uncertainty of each. Independent readings, first order */
+    function spread(f, Z, d) {
+        var U0 = f(Z); if (!U0) { return null; }
+        var sum = U0.map(function () { return 0; });
+        Z.forEach(function (z, i) {
+            if (!(d[i] > 0)) { return; }
+            var h = 1e-6 * Math.max(abs(z), d[i]), Q = Z.slice(), U1; Q[i] = [z[0] + h, z[1]]; U1 = f(Q);
+            sum.forEach(function (s, p) { sum[p] = U1 ? s + Math.pow(abs(sub(U1[p], U0[p])) / h * d[i], 2) : Infinity; });
+        });
+        return sum.map(Math.sqrt);
+    }
+
     /* a correction of u g·mm at an angle shared by the two nearest of n places, the first at 0° */
     function split(u, d, n) { var s = 360 / n, i = Math.floor(d / s + 1e-9), a = i * s, k = Math.sin(s * RAD), u1 = u * Math.sin((a + s - d) * RAD) / k, u2 = u * Math.sin((d - a) * RAD) / k; return [[i % n + 1, a, u1], [(i + 1) % n + 1, (a + s) % 360, u2]].filter(function (q) { return q[2] > u * 1e-6; }); }
     function force(u, w) { return u * 1e-6 * w * w; }
@@ -83,5 +96,5 @@
         });
         return P.svg(V.label, V.W);
     }
-    window.BALANCE = { trust: trust, GRADES: GRADES, pol: pol, add: add, sub: sub, mul: mul, div: div, neg: neg, abs: abs, ang: ang, allowed: allowed, known: known, coefs: coefs, source: source, split: split, force: force, faces: faces, vectors: vectors };
+    window.BALANCE = { trust: trust, spread: spread, GRADES: GRADES, pol: pol, add: add, sub: sub, mul: mul, div: div, neg: neg, abs: abs, ang: ang, allowed: allowed, known: known, coefs: coefs, source: source, split: split, force: force, faces: faces, vectors: vectors };
 })();

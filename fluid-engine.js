@@ -138,9 +138,12 @@
         var S1 = Math.PI * o.d1 * o.d1 / 4, S2 = Math.PI * o.d2 * o.d2 / 4, hp = o.dp / (o.rho * o.g), H = o.h1 + hp, r = { S1: S1, S2: S2, hp: hp };
         r.empty = !(o.h1 > 0);                                           /* no liquid above the hole: gas alone would leave */
         r.ok = H > 0 && S2 < S1 && !r.empty;
-        r.vt = r.ok ? Math.sqrt(2 * o.g * H / (1 - Math.pow(S2 / S1, 2))) : 0;
-        r.Re = r.vt * o.d2 / o.nu; r.muRe = muRe(r.Re);
-        r.mu = o.muOf ? o.muOf(r.Re) : o.alpha * o.phi; r.v = o.phi * r.vt; r.Q = r.mu * S2 * r.vt;
+        /* energy from the level to the jet, the level falling at the actual flow ÷ S1: v = φ vt with vt² = 2 g H ÷ (1 − (μ S2 ÷ S1)²) */
+        var s2g = Math.sqrt(2 * o.g), ap = function (m) { return Math.sqrt(1 - Math.pow(m * S2 / S1, 2)); };
+        /* μ at the root q of the head. It depends on the Reynolds number, and that on μ through the speed of the level */
+        var muAt = function (q) { if (!o.muOf) { return o.alpha * o.phi; } if (!r.ok) { return o.muOf(0); } var m = o.muOf(s2g * q * o.d2 / o.nu), k, n; for (k = 0; k < 30; k++) { n = o.muOf(s2g * q / ap(m) * o.d2 / o.nu); if (Math.abs(n - m) < 1e-12) { break; } m = n; } return m; };
+        var q0H = r.ok ? Math.sqrt(H) : 0; r.mu = muAt(q0H); r.vt = r.ok ? s2g * q0H / ap(r.mu) : 0;
+        r.Re = r.vt * o.d2 / o.nu; r.muRe = muRe(r.Re); r.large = r.ok && o.d2 > 0.5 * o.d1; r.v = o.phi * r.vt; r.Q = r.mu * S2 * r.vt;
         /* the flow only runs outwards: with no head at the start (or no opening that works) the level stays where it is. Otherwise
            it falls until the head is spent, at the hole or where the level balances the pressure outside, hStop, never below it */
         if (o.quick) { return r; }
@@ -151,13 +154,13 @@
             r.level = function () { return o.h1; };
             return r;
         }
-        var c = Math.sqrt(2 * o.g / (1 - Math.pow(S2 / S1, 2)));         /* vt = c √(h + hp), the level's own speed counted */
+        var c = s2g / ap(r.mu);                                          /* vt = c √(h + hp), the level's own speed counted */
         if (o.muOf) {
-            /* with q = √(h + hp), S1 dh = −μ S2 c q dt gives dt = −2 S1 ÷ (S2 c) dq ÷ μ: summed by Simpson's rule from the start down to
+            /* with q = √(h + hp), S1 dh = −μ S2 c q dt gives dt = −2 S1 ÷ S2 dq ÷ (μ c): summed by Simpson's rule from the start down to
                the level where the flow stops, with μ taken afresh at every step */
-            var q1 = Math.sqrt(H), q0 = Math.sqrt(Math.max(0, r.hStop + hp)), N = 4000, dq = (q1 - q0) / N, f = 2 * S1 / (S2 * c), T = [0], im = function (q) { return 1 / o.muOf(c * q * o.d2 / o.nu); }, a = im(q1);
+            var q1 = Math.sqrt(H), q0 = Math.sqrt(Math.max(0, r.hStop + hp)), N = 4000, dq = (q1 - q0) / N, f = 2 * S1 / (S2 * s2g), T = [0], im = function (q) { var m = muAt(q); return ap(m) / m; }, a = im(q1);
             for (var i = 1; i <= N; i++) { var q = q1 - i * dq, e = im(q); T.push(T[i - 1] + f * dq / 6 * (a + 4 * im(q + dq / 2) + e)); a = e; }
-            r.muEnd = 1 / a; r.tFull = T[N];
+            r.muEnd = muAt(q0); r.tFull = T[N];
             var tAt = function (h) { var x = dq > 0 ? (q1 - Math.sqrt(Math.max(0, h + hp))) / dq : 0, j = Math.min(N - 1, Math.max(0, Math.floor(x))); return T[j] + (T[j + 1] - T[j]) * (x - j); };
             r.t12 = o.h2 < o.h1 ? (o.h2 < r.hStop ? Infinity : tAt(o.h2)) : 0;
             r.level = function (t) {

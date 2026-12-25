@@ -116,6 +116,9 @@
         b.V = b.Nd * PI / 4 * (b.Do * b.Do - b.Di * b.Di) * b.Th;
         b.m = o.rho * b.V * 1e-9; b.wall = b.Th;
         b.deep = o.N > 1 ? b.Th / 2 : b.Th;                             /* the metal behind each face: half the disc with a pad on both sides */
+        /* with an odd number of faces one disc has a pad on both sides and another on one side. The discs pass no heat to each other here, so the one with two faces is the
+           hottest: its share of the heat E, its mass and its cooling surface. With an even number all discs are alike */
+        b.hot = o.N > 1 && o.N % 2 ? { E: 2 / o.N, m: b.m / b.Nd, S1: PI / 2 * (b.Do * b.Do - b.Di * b.Di) + PI * b.Do * b.Th } : null;
         if (!(b.Di < b.Do)) { b.err = 'The bore of the disc must be smaller than its outside diameter.'; }
         else if (!(b.Th > 0) || !(b.m > 0)) { b.err = 'The disc needs a thickness.'; }
         else if (pOut > b.Do / 2 + 1e-6 || pIn < b.Di / 2 - 1e-6) { b.err = 'The disc does not reach over the whole pad. Its outside diameter must be at least twice the outside radius of the pad, and its bore at most twice the inside radius.'; }
@@ -303,8 +306,8 @@
     function heat(o) {
         /* o: Eh (J), t (s), M (N·m), slip0, slip1 (rad/s), S2t swept area of all the rubbing faces of the part (mm²), St lining
            area of all the pads or shoes (mm²), m (kg), S1 cooling surface (mm²), rho, c, lam, wall (mm), deep the metal behind each face (mm), TA, vA (m/s), t1 pause (s) */
-        var h = {};
-        h.dT1 = o.Eh / (o.c * o.m);
+        var h = {}, hot = o.hot || { E: 1, m: o.m, S1: o.S1 };          /* hot: the part of the metal that gets the hottest, with its share of the heat */
+        h.Ehot = o.Eh * hot.E; h.dT1 = h.Ehot / (o.c * hot.m);
         h.q1 = o.M * o.slip0 / (o.S2t * 1e-6); h.q2 = o.M * o.slip1 / (o.S2t * 1e-6);
         h.qm = o.Eh / (o.t * o.S2t);
         h.deep = (o.deep || o.wall) / 1000;
@@ -314,7 +317,7 @@
         h.qA0 = o.M * o.slip0 / o.St;
         h.tb = Math.pow(o.wall / 1000, 2) / (5 * o.lam / (o.rho * o.c));
         h.fv = ventFactor(o.vA);
-        function beta(dT) { return alphaAt(dT, h.fv) * o.S1 * 1e-6 / (o.m * o.c); }
+        function beta(dT) { return alphaAt(dT, h.fv) * hot.S1 * 1e-6 / (hot.m * o.c); }
         /* steady peak: T − TA = ΔT1 ÷ (1 − e^(−β t1)) with β at the peak; the right side falls as T rises, so bisect */
         var lo = h.dT1, hi = h.dT1 / (1 - Math.exp(-beta(h.dT1) * o.t1));
         if (!fin(hi) || hi < lo) { hi = lo * 1e3; }
