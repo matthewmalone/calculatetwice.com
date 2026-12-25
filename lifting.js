@@ -62,7 +62,9 @@
     function hull(p, c) {
         var a = p.map(function (q) { return [q[0], q[1]]; }).sort(function (x, y) { return x[0] - y[0] || x[1] - y[1]; }), s = [], b, i, z = function (o, x, y) { return (x[0] - o[0]) * (y[1] - o[1]) - (x[1] - o[1]) * (y[0] - o[0]); };
         a.forEach(function (q) { while (s.length > 1 && z(s[s.length - 2], s[s.length - 1], q) <= 0) { s.pop(); } s.push(q); }); b = s.length + 1; for (i = a.length - 2; i >= 0; i--) { while (s.length >= b && z(s[s.length - 2], s[s.length - 1], a[i]) <= 0) { s.pop(); } s.push(a[i]); } s.pop();
-        var d = Infinity; s.forEach(function (q, i) { var n = s[(i + 1) % s.length], L = Math.hypot(n[0] - q[0], n[1] - q[1]); if (L > 1e-9) { d = Math.min(d, z(q, n, c) / L); } }); return { s: s, in: d };
+        var d = Infinity; s.forEach(function (q, i) { var n = s[(i + 1) % s.length], L = Math.hypot(n[0] - q[0], n[1] - q[1]); if (L > 1e-9) { d = Math.min(d, z(q, n, c) / L); } });
+        /* points at one place or on one line in plan have no area between them, so nothing lies inside */
+        var A = 0; s.forEach(function (q, i) { var n = s[(i + 1) % s.length]; A += q[0] * n[1] - n[0] * q[1]; }); return { s: s, in: s.length > 2 && A > 2 ? d : -Infinity, flat: !(s.length > 2 && A > 2) };
     }
 
     /* ── Sling lengths ── the hook above the centre of gravity at the height that keeps every sling at the angle a (radians from the horizontal) or more, or at a given height H above the
@@ -85,6 +87,7 @@
     function lug(o) {
         var r = { m: [] }, a = o.shape === 'round' ? o.R - o.Dh / 2 : o.e - o.Dh / 2, be = o.shape === 'round' ? o.R - o.Dh / 2 : (o.w - o.Dh) / 2, k = 1.2 * o.Nd, two = o.tc > 0 ? 2 * o.tc : 0; if (o.shape === 'square' && Math.abs(o.th) > 0.05) { a = be = Math.min(a, be); }          /* an angled pull points to a corner or a side: the smaller edge distance holds for every direction */
         if (a <= 0 || be <= 0) { return { err: 'The hole leaves no material at the edge of the lug.' }; }
+        if (o.Dh / 2 + (o.base === 'fillet' ? o.wb : 0) >= o.h - 1e-9) { return { err: 'low' }; }                       /* the hole, and the pin in it, stay clear of the base and of its fillet weld */
         r.a = a; r.be = be; r.Cr = o.Dp / o.Dh > 0.9 ? 1 : 1 - 0.275 * Math.sqrt(Math.max(0, 1 - Math.pow(o.Dp / o.Dh, 2))); r.phi = 55 * o.Dp / o.Dh * PI / 180;
         function eff(b, t) { return Math.min(b, 4 * t, b * 0.6 * o.Fu / o.Fy * Math.sqrt(o.Dh / b)); }
         /* net section, splitting above the hole and shear on two planes, each for the plate and for the two cheeks. bz: loss of the round edge along a shear plane */
@@ -93,7 +96,9 @@
             /* the weld runs all around the cheek plate, so the plate behind it has to reach past the weld on every side and at the base */
             if (o.Rc <= o.Dh / 2) { return { err: 'The cheek plates must be larger than the hole.' }; } if (o.Rc + o.wc > Math.min(a, be) + o.Dh / 2 + 1e-9) { return { err: 'rim' }; } if (o.Rc + o.wc + (o.base === 'fillet' ? o.wb : 0) > o.h + 1e-9) { return { err: 'foot' }; }
         }
-        r.p = p; r.c = c; r.T = p.T + (c ? 2 * c.T : 0); r.B = p.B + (c ? 2 * c.B : 0); r.V = p.V + (c ? 2 * c.V : 0); r.tt = o.t + two; r.Fyb = Math.min(o.Fy, o.pin ? o.pin.Fy : Infinity); r.Fp = (o.turn ? 0.63 : 1.25) * r.Fyb / o.Nd;          /* the softer of plate and pin sets the bearing pressure */ r.Pp = r.Fp * o.Dp * r.tt;
+        r.p = p; r.c = c; r.tt = o.t + two; r.weak = {};
+        /* the pin loads the plate and each cheek plate by its thickness, so each has to carry its own share. The load that the first of them allows is the limit, not the sum */
+        [['T', 'net'], ['B', 'split'], ['V', 'shear']].forEach(function (k) { var a1 = p[k[0]] * r.tt / o.t, a2 = c ? c[k[0]] * r.tt / o.tc : Infinity; r[k[0]] = Math.min(a1, a2); r.weak[k[1]] = a2 < a1; }); r.Fyb = Math.min(o.Fy, o.pin ? o.pin.Fy : Infinity); r.Fp = (o.turn ? 0.63 : 1.25) * r.Fyb / o.Nd;          /* the softer of plate and pin sets the bearing pressure */ r.Pp = r.Fp * o.Dp * r.tt;
         r.m.push(['net', r.T], ['split', r.B], ['shear', r.V], ['bear', r.Pp]);
         if (two) { r.Fc = o.F * o.tc / r.tt; r.wc = 0.6 * o.Exx / k * 0.7071 * o.wc * PI * o.Rc; r.m.push(['cheek', r.wc * r.tt / o.tc]); }
         /* the base: pull, shear and bending in both directions, as the largest equivalent stress at a corner */

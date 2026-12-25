@@ -60,6 +60,12 @@
     }
     /* least depth of the inlet below the liquid that keeps out air-drawing vortices, for an inlet of diameter D */
     function submerge(Q, D) { var v = Q / (PI * D * D / 4); return D * (1 + 2.3 * v / Math.sqrt(G * D)); }
+    /* that depth is D + c D^−1.5, with a minimum at one diameter. For the depth y: the diameter of the minimum, the minimum, and the diameters from and to that need no more than y (null when none does) */
+    function bell(Q, y) {
+        var c = 2.3 * 4 * Q / (PI * Math.sqrt(G)), d = Math.pow(1.5 * c, 0.4), r = { d: d, min: submerge(Q, d), a: null, b: null }, a = d, k;
+        if (r.min > y) { return r; } while (submerge(Q, a) < y) { a /= 2; }
+        r.a = bis(function (x) { return submerge(Q, x) - y; }, a, d); r.b = bis(function (x) { return y - submerge(Q, x); }, d, y); return r;
+    }
 
     /* ── A smooth curve through points that never overshoots them (piecewise cubic of Fritsch and Carlson, with the slopes of Fritsch and Butland) ── */
     function smooth(x, y) {
@@ -85,6 +91,7 @@
         var i, n = pts.length, nm = name || 'The pump curve', q, h, e, c;
         if (n < 3) { return { err: nm + ' needs at least three points.', badge: 'Add pump curve points' }; }
         for (i = 1; i < n; i++) { if (!(pts[i][0] > pts[i - 1][0])) { return { err: nm + ' needs a higher flow at each point than at the one before. Point ' + (i + 1) + ' does not have it.', badge: 'Check the pump curve' }; } }
+        if (pts[0][0] === 0 && pts[0][2] > 0) { return { err: nm + ' needs an efficiency of 0 % at zero flow. No power reaches the liquid there, whatever the pump absorbs.', badge: 'Check the pump curve' }; }
         for (i = 1; i < n; i++) { if (pts[i][0] > 0 && !(pts[i][2] > 0)) { return { err: nm + ' needs an efficiency above zero at every point with flow. Point ' + (i + 1) + ' has none.', badge: 'Check the pump curve' }; } }
         if (pts[0][0] > 0 && !(pts[0][2] > 0)) { return { err: nm + ' needs an efficiency above zero at every point with flow. Point 1 has none.', badge: 'Check the pump curve' }; }
         if (zero && pts[0][0] > 0) { return { err: nm + ' needs its first point at zero flow, the shutoff head. It decides whether the pump delivers against the others.', badge: 'Add the shutoff head' }; }
@@ -97,7 +104,10 @@
         c.P = function (x, rho) { var ef = c.E(x); return ef > 0 && !(c.unb && x < c.qe * (1 - 1e-9)) ? rho * G * x * c.H(x) / ef : NaN; };
         c.at = function (k) { return c.q0 + (c.q1 - c.q0) * k; };
         /* the curve does not overshoot, so its highest head and best efficiency are entered points. Equal neighbours give a range */
-        c.hm = hm; c.qm = q[h.lastIndexOf(hm)]; c.em = em; c.qb = q[e.indexOf(em)]; c.qb2 = q[e.lastIndexOf(em)];
+        c.hm = hm; c.qm = q[h.lastIndexOf(hm)]; c.em = em; 
+        /* the separate peaks of the efficiency, each with a fall of over half a percent before the next. With one peak its equal points are one range of best efficiency. With more than one the best efficiency flow is not determined */
+        c.peaks = []; (function () { var up = true, m = 0, lo; for (i = 0; i < n; i++) { if (up) { if (e[i] > e[m]) { m = i; } else if (e[m] - e[i] > 0.005) { c.peaks.push(q[m]); up = false; lo = e[i]; } } else if (e[i] < lo) { lo = e[i]; } else if (e[i] - lo > 0.005) { up = true; m = i; } } if (up) { c.peaks.push(q[m]); } }());
+        c.twin = c.peaks.length > 1; i = e.indexOf(em); c.qb = q[i]; if (c.twin) { while (i < n - 1 && e[i + 1] === em) { i++; } c.qb2 = q[i]; } else { c.qb2 = q[e.lastIndexOf(em)]; }
         c.rise = h.indexOf(hm) > 0 && hm > h[0] * 1.0005; c.bepEnd = e.lastIndexOf(em) === n - 1;
         /* a flow against that of best efficiency */
         c.part = function (x) { return x < c.qb ? x / c.qb : x > c.qb2 ? x / c.qb2 : 1; };
@@ -231,5 +241,5 @@
     /* one pump alone on the same system */
     function alone(c, sys) { var m = meet(c.H, sys, c.q0, c.q1, c.q), s = m.x.filter(function (x) { return x[1]; }); return s.length ? { q: s[s.length - 1][0], h: c.H(s[s.length - 1][0]) } : { why: m.end > 0 ? 'far' : 'low' }; }
 
-    window.PUMP = { G: G, FIT: FIT, bores: bores, fT: fT, kFit: kFit, lambda: lambda, pipe: pipe, tdh: tdh, npsh: npsh, submerge: submerge, smooth: smooth, curve: curve, system: system, zeros: zeros, ranges: ranges, meet: meet, ratio: ratio, etaN: etaN, target: target, group: group, alone: alone, bis: bis };
+    window.PUMP = { G: G, FIT: FIT, bores: bores, fT: fT, kFit: kFit, lambda: lambda, pipe: pipe, tdh: tdh, npsh: npsh, submerge: submerge, bell: bell, smooth: smooth, curve: curve, system: system, zeros: zeros, ranges: ranges, meet: meet, ratio: ratio, etaN: etaN, target: target, group: group, alone: alone, bis: bis };
 })();

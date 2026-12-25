@@ -17,7 +17,7 @@
         for (i = 0; i < 100; i++) { m = (a + b) / 2; v = f(m); if ((v > 0) === (fa > 0)) { a = m; } else { b = m; } } return (a + b) / 2; }
     /* the humidity ratio at a dry bulb and a wet bulb temperature. c: what covers a wet bulb below 0 °C, 'ice' or 'water' */
     function Wwb(t, w, p, c) { var q = w > 0 || c === 'water', s = Ws(w, p, q); return q ? ((2501 - 2.326 * w) * s - 1.006 * (t - w)) / (2501 + 1.86 * t - 4.186 * w) : ((2830 - 0.24 * w) * s - 1.006 * (t - w)) / (2830 + 1.86 * t - 2.1 * w); }
-    function dew(pw) { return pw > pws(-100) && pw < pws(200) ? bis(function (t) { return pws(t) - pw; }, -100, 200) : pw > 0 ? NaN : -Infinity; }
+    function dew(pw) { var e = pws(-100); if (Math.abs(pw / e - 1) <= 1e-9) { return -100; } return pw > e && pw < pws(200) ? bis(function (t) { return pws(t) - pw; }, -100, 200) : pw > 0 ? NaN : -Infinity; }
     function wet(t, W, p, c) {
         var d = dew(Pw(W, p)), lo = isFinite(d) ? Math.max(-100, d - 10) : -100, hi = t,      /* it lies between the dew point and the dry bulb. Supercooled water can read a little less than the frost point */
              f = function (x) { return Wwb(t, x, p, c) - W; }; if (pws(hi) >= p) { hi = bis(function (x) { return pws(x) - p * 0.999999; }, -100, 200); }
@@ -27,10 +27,12 @@
     function enth(t, W) { return 1000 * (1.006 * t + W * (2501 + 1.86 * t)); }
     function vol(t, W, p) { return RA * (t + 273.15) * (1 + W / EPS) / p; }
     var WET = 'This water content exceeds saturation at this temperature.';
+    /* dry air found from two other values may land just below no water at all by rounding. It is then dry. A real negative content stays negative */
+    function dry(W) { return W < 0 && W > -1e-12 ? 0 : W; }
     /* everything from the dry bulb temperature and the humidity ratio */
     function full(t, W, p, c) {
         var s = pws(t), r = { t: t, W: W, p: p, pws: s, pw: Pw(W, p) };
-        if (!(W >= 0)) { return { err: 'These values give a negative humidity ratio.' }; }
+        W = dry(W); r.W = W; r.pw = Pw(W, p); if (!(W >= 0)) { return { err: 'These values give a negative humidity ratio.' }; }
         r.rh = r.pw / s; if (r.rh > 1 + 1e-7) { return { err: WET }; } r.rh = Math.min(1, r.rh);
         r.Ws = Ws(t, p); r.mu = isFinite(r.Ws) ? W / r.Ws : null; r.dp = r.rh > 1 - 1e-9 ? t : dew(r.pw); r.wb = r.rh > 1 - 1e-9 && (t >= 0 || c !== 'water') ? t : wet(t, W, p, c); r.wb2 = r.wb < 0.5 ? wet(t, W, p, c === 'water' ? 'ice' : 'water') : null; if (r.wb2 !== null && (!isFinite(r.wb2) || Math.abs(r.wb2 - r.wb) < 5e-5)) { r.wb2 = null; } r.cov = r.wb > 0 || c === 'water' ? 'water' : 'ice'; r.cov2 = r.cov === 'water' ? 'ice' : 'water'; r.h = enth(t, W); r.v = vol(t, W, p); r.rho = (1 + W) / r.v; r.ah = r.pw / (RV * (t + 273.15)); r.cp = 1006 + 1860 * W; r.vpd = s - r.pw;
         return r;
@@ -48,7 +50,7 @@
     function pair(by, q, p, c) {
         var t = q.t, W;
         if (by === 'trh') { W = q.rh * pws(t); if (!(W < p)) { return { err: 'At this temperature the water vapour alone would exceed the pressure.' }; } return full(t, Wp(W, p), p, c); }
-        if (by === 'twb') { if (q.wb > t + 1e-9) { return { err: 'The wet bulb temperature cannot exceed the dry bulb temperature.' }; } if (!(pws(q.wb) < p)) { return { err: 'At this temperature the water vapour alone would exceed the pressure.' }; } W = Wwb(t, q.wb, p, c); return W < 0 ? { err: 'Completely dry air already gives a higher wet bulb temperature.' } : full(t, W, p, c); }
+        if (by === 'twb') { if (q.wb > t + 1e-9) { return { err: 'The wet bulb temperature cannot exceed the dry bulb temperature.' }; } if (!(pws(q.wb) < p)) { return { err: 'At this temperature the water vapour alone would exceed the pressure.' }; } W = dry(Wwb(t, q.wb, p, c)); return W < 0 ? { err: 'Completely dry air already gives a higher wet bulb temperature.' } : full(t, W, p, c); }
         if (by === 'tdp' || by === 'dprh' || by === 'wbdp') {
             if (!(pws(q.dp) < p)) { return { err: 'At this temperature the water vapour alone would exceed the pressure.' }; } W = Ws(q.dp, p);
             if (by === 'dprh') { if (!(q.rh > 0)) { return { err: 'The relative humidity must be above zero here.' }; } t = top(bis(function (x) { return q.rh * pws(x) - pws(q.dp); }, q.dp - 1e-9, TOP + HAIR)); if (!isFinite(t)) { return { err: 'The dry bulb would lie above 200 °C.' }; } }

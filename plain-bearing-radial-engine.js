@@ -53,11 +53,13 @@
     function betaOf(rho) { var b = T.beta; if (rho <= b[0][0]) { return b[0][1]; } for (var i = 0; i < b.length - 1; i++) { if (rho <= b[i + 1][0]) { return b[i][1] + (b[i + 1][1] - b[i][1]) * (rho - b[i][0]) / (b[i + 1][0] - b[i][0]); } } return b[b.length - 1][1]; }
     function cp(Tc, rho20) { return 4.588 * Tc - 0.005024 * rho20 * rho20 + 7.115 * rho20 - 619.646; }
     function log10(x) { return Math.log(x) / Math.LN10; }
-    /* kinematic viscosity (mm²/s) at Tx from two points (Walther, ASTM D341) */
+    /* kinematic viscosity (mm²/s) at Tx from two points (Walther, ASTM D341). The exponential term counts only below about 2 mm²/s */
+    function thinZ(v) { return v + 0.7 + Math.exp(-1.47 - 1.84 * v - 0.51 * v * v); }
     function kin(Tx, T1, v1, T2, v2) {
-        var B = (log10(log10(v2 + 0.7)) - log10(log10(v1 + 0.7))) / (log10(T1 + 273.15) - log10(T2 + 273.15));
-        var A = log10(log10(v2 + 0.7)) + B * log10(T2 + 273.15);
-        return Math.max(1e-7, Math.pow(10, Math.pow(10, A - B * log10(Tx + 273.15))) - 0.7);
+        var w1 = log10(log10(thinZ(v1))), w2 = log10(log10(thinZ(v2))), B = (w2 - w1) / (log10(T1 + 273.15) - log10(T2 + 273.15)), A = w2 + B * log10(T2 + 273.15);
+        var Z = Math.pow(10, Math.pow(10, A - B * log10(Tx + 273.15))), v = Z - 0.7, i, d;
+        for (i = 0; i < 60; i++) { d = (thinZ(v) - Z) / (1 - (1.84 + 1.02 * v) * Math.exp(-1.47 - 1.84 * v - 0.51 * v * v)); v -= d; if (Math.abs(d) < 1e-14 * Math.max(1, v)) { break; } }
+        return Math.max(1e-7, v);
     }
     /* an ISO VG grade (its index) and viscosity index (0, 50, 95): kinematic viscosity at 20 and 50 °C, rate 0 to 1 in the range */
     function isoPoints(ig, vi, rate) {

@@ -71,7 +71,8 @@
         var w = 0; cars.forEach(function (c, i) { if (c.L < cars[w].L || (c.L === cars[w].L && c.top > cars[w].top)) { w = i; } });
         return { cases: cases, cars: cars, worst: w, L: cars[w].L, S0: Math.min.apply(null, cars.map(function (c) { return c.S0; })), v: ph.v, time: ph.time, p: p };
     }
-    /* a rating given for 50 km as the rating for 100 km: ISO 14728-1 */
-    function c100(C, km, ball) { return km === 50 ? C / (ball ? 1.26 : 1.23) : C; }
-    window.GUIDE = { G: G, share: share, places: places, gravity: gravity, equivalent: equivalent, phases: phases, run: run, c100: c100 };
+    /* a rating given for 50 km as the rating for 100 km. ISO 14728-1 rounds the factor 2^(1/p) to 1.26 for balls and 1.23 for rollers. The exact factor gives the same life on either basis */
+    function k50(ball) { return Math.pow(2, ball ? 1 / 3 : 0.3); }
+    function c100(C, km, ball) { return km === 50 ? C / k50(ball) : C; }
+    window.GUIDE = { G: G, share: share, places: places, gravity: gravity, equivalent: equivalent, phases: phases, run: run, c100: c100, k50: k50 };
 })();

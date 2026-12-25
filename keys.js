@@ -59,6 +59,13 @@
     }
     function check(pA, p, ok) { return { pA: pA, p: p, sf: ok ? pA / p : 0 }; }
 
+    /* The same torque by the normal pressure on the flanks alone, with no friction along them: T = F y, with y the height of the middle of the contact above the shaft centre.
+       T in N·m or lbf·ft times U.torque, A the contact area of one key. y of the shaft and of the hub, and the lower safety factor */
+    function normal(o, C, st, yS, yH, AS, AH, ok) {
+        var U = C.U, F = function (y) { return U.torque * C.T / y; }, q = o.KS / (U.milli * o.KL * st.nk), n = { yS: yS, yH: yH, FS: F(yS), FH: F(yH) };
+        n.shaft = check(Math.min(C.ms.pA, o.km.pA), n.FS * q / AS, ok); n.hub = check(Math.min(C.mh.pA, o.km.pA), n.FH * q / AH, ok); n.sf = Math.min(n.shaft.sf, n.hub.sf); n.ok = n.sf >= st.sf * (1 - 1e-9); return n;
+    }
+
     /* ── A. Parallel keys ── */
     function parallel(st) {
         var C = common(st), U = C.U, kt = T.parallelTypes[st.kt - 1], tab = T.parallel[kt.tab], ratio = toUnits(kt, U.si), lt = lenTab(U.si ? kt.lenSI : kt.lenImp), o = { C: C, type: kt };
@@ -87,7 +94,10 @@
         var LfS = FS * o.KS * st.sf / (hS * U.milli * Math.min(C.ms.pA, o.km.pA) * o.KL * nk), LfH = FH * o.KS * st.sf / (hH * U.milli * Math.min(C.mh.pA, o.km.pA) * o.KL * nk);
         o.Lfmin = roundTo(Math.max(LfS, LfH) + 5 / Math.pow(10, U.dDec), U.dDec - 1);
         o.Lmin = roundTo(o.Lfmin + 2 * o.R, U.dDec - 1);
-        o.Lauto = o.Lmin <= o.LtabMin ? o.LtabMin : nextLen(lt, o.Lmin, 'last');
+        /* the length chosen also carries the torque by normal pressure alone */
+        var y1 = d / 2 - o.t + o.s, y2 = d / 2 + o.h - o.t - o.s, yS = y1 + hS / 2, yH = y2 - hH / 2, qn = U.torque * C.T * o.KS * st.sf / (U.milli * o.KL * nk);
+        o.Lnor = roundTo(Math.max(o.Lfmin, Math.max(qn / (yS * hS * Math.min(C.ms.pA, o.km.pA)), qn / (yH * hH * Math.min(C.mh.pA, o.km.pA))) + 5 / Math.pow(10, U.dDec)) + 2 * o.R, U.dDec - 1);
+        o.Lauto = o.Lnor <= o.LtabMin ? o.LtabMin : nextLen(lt, o.Lnor, 'last');
         o.L = st.L > 0 ? st.L : o.Lauto;
         o.Lf = o.L - 2 * o.R;
         var ok = o.d1 > (st.d0 || 0);
@@ -95,6 +105,7 @@
         o.shaft = check(C.ms.pA, FS * o.KS / (hS * U.milli * o.Lf * o.KL * nk), ok);
         o.hub = check(C.mh.pA, FH * o.KS / (hH * U.milli * o.Lf * o.KL * nk), ok);
         o.key = check(o.km.pA, Math.max(o.shaft.p, o.hub.p), ok);
+        o.nor = normal(o, C, st, yS, yH, hS * o.Lf, hH * o.Lf, ok);
         o.lengths = lt;
         return o;
     }
@@ -115,6 +126,9 @@
         g.rS = Math.sqrt(Math.pow(d / 2 - g.t + g.s + g.e, 2) + g.b * g.b / 4) + d / 2;
         g.rH = Math.sqrt(Math.pow(d / 2 + g.h + g.e - g.t - g.s, 2) + g.b * g.b / 4) + d / 2;
         g.hS = hS; g.hH = hH; g.hmax = hmax; g.R = rS;
+        /* the height of the middle of each contact above the shaft centre: strips of the round key, as wide as its chord up to its length L */
+        var y0 = d / 2 - g.t + g.s, mid = function (a, b) { var m = 0, A = 0, i, z, w, n = 200; for (i = 0; i < n; i++) { z = a + (b - a) * (i + 0.5) / n; w = z >= hmax ? g.L : 2 * Math.sqrt(Math.max(0, z * (2 * rS - z))); m += w * z; A += w; } return y0 + m / A; };
+        g.yS = mid(g.e, hS); g.yH = mid(hS, hS + hH);
         return g;
     }
     function woodruffKeys(st) {
@@ -142,6 +156,7 @@
         o.shaft = check(C.ms.pA, FS * o.KS / (g.areaS * U.milli * o.KL * nk), ok);
         o.hub = check(C.mh.pA, FH * o.KS / (g.areaH * U.milli * o.KL * nk), ok);
         o.key = check(o.km.pA, Math.max(o.shaft.p, o.hub.p), ok);
+        o.nor = normal(o, C, st, g.yS, g.yH, g.areaS, g.areaH, ok);
         return o;
     }
     /* the design: for each key, the smallest standard shaft in its range that carries the load; up to 20, by d then L */
@@ -156,6 +171,8 @@
             var sP = g.rS * g.areaS / (XS * Math.cos(Math.asin(g.b / g.rS)));
             if (sP < saf) { return { sP: sP, g: g }; }
             var sH = g.rH * g.areaH / (XH * Math.cos(Math.asin(g.b / g.rH)));
+            /* a key is taken only when the flanks also carry the torque by normal pressure alone */
+            if (Math.min(2 * g.yS * g.areaS / XS, 2 * g.yH * g.areaH / XH) < saf) { return { sP: 0, g: g }; }
             return { sP: Math.min(sP, sH), g: g };
         }
         tab.forEach(function (k, i) {

@@ -31,9 +31,11 @@
         if (g.hi === PI) { return [g.th1 + g.lo, g.th1 + T - g.lo]; }
         return q >= 0 ? [g.th1 + g.lo, g.th1 + g.hi] : [g.th1 - g.hi, g.th1 - g.lo];
     }
+    /* whether the crank pin stands on the rocker pivot. The coupler and the rocker then turn about one point: with equal lengths they meet at every angle, otherwise at none */
+    function same(m, th2) { return Math.hypot(m.x4 - m.x2 - m.a * cos(th2), m.y4 - m.y2 - m.a * sin(th2)) <= 1e-9 * (m.a + m.b + m.c); }
     /* everything at one input angle, w and al: speed and acceleration of the input */
     function four(m, th2, w, al) {
-        var A = [m.x2 + m.a * cos(th2), m.y2 + m.a * sin(th2)], gx = m.x4 - A[0], gy = m.y4 - A[1], f = Math.hypot(gx, gy);
+        var A = [m.x2 + m.a * cos(th2), m.y2 + m.a * sin(th2)], gx = m.x4 - A[0], gy = m.y4 - A[1], f = Math.hypot(gx, gy); if (same(m, th2)) { return null; }
         var cb = (m.b * m.b + f * f - m.c * m.c) / (2 * m.b * f);
         if (!(Math.abs(cb) <= 1 + 1e-9)) { return null; }
         var th3 = Math.atan2(gy, gx) + (m.open ? 1 : -1) * ac(cb), B = [A[0] + m.b * cos(th3), A[1] + m.b * sin(th3)], th4 = Math.atan2(B[1] - m.y4, B[0] - m.x4);
@@ -107,5 +109,5 @@
     /* F on the slider, away from the crank, and the mass that moves with it */
     function crankTorque(o, F, mass) { var N = F - mass * o.a; return { S: N / cos(o.ph), side: N * Math.tan(o.ph), T: -N * o.k, N: N }; }
 
-    window.MECH = { wrap: wrap, near: near, link: link, range: range, four: four, torque: torque, dead: dead, sweep: sweep, slider: slider, strokes: strokes, mean2: mean2, crankTorque: crankTorque };
+    window.MECH = { wrap: wrap, near: near, link: link, range: range, same: same, four: four, torque: torque, dead: dead, sweep: sweep, slider: slider, strokes: strokes, mean2: mean2, crankTorque: crankTorque };
 })();

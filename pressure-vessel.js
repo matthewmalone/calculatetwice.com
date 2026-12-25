@@ -44,12 +44,14 @@
 
     /* ── Cylindrical shell ── way: 'd1' ASME VIII Division 1 UG-27 with Appendix 1-2 for thick walls, 'd2' Division 2, 'mean' EN 13445-3 and AS 1210.
        R(t): inside radius of the corroded shell for a wall t. SE for the hoop stress at the long seam, SEc for the longitudinal stress at a circumferential seam ── */
-    /* hi: the design pressure is above 0.385 S E, so Division 1 asks for Appendix 1-2. The thinner walls it gives count only where their own pressure is above that limit too */
-    function shellP(way, R, t, SE, hi) {
+    /* Division 1 changes from UG-27 to Appendix 1-2 at a wall of R ÷ 2 or at a design pressure of 0.385 S E. For a wall of 0.47 R to 0.5 R the two limits disagree, and the
+       same wall would get more pressure once more is asked of it. A wall is rated here by its own thickness, which gives the lower of the two values. The other is in alt() */
+    function shellP(way, R, t, SE) {
         if (way === 'mean') { return SE * t / (R + t / 2); }
         if (way === 'd2') { return SE * Math.log((R + t) / R); }
-        var pl = SE * Math.log((R + t) / R); return t > R / 2 || (hi && pl > 0.385 * SE) ? pl : SE * t / (R + 0.6 * t);
+        return t > R / 2 ? SE * Math.log((R + t) / R) : SE * t / (R + 0.6 * t);
     }
+    function alt(way, R, t, SE) { var p = SE * Math.log((R + t) / R); return way === 'd1' && t <= R / 2 && p > 0.385 * SE ? p : null; }
     function shellL(way, R, t, SE) {
         if (way === 'mean') { return t < 2 * R ? 2 * SE * t / (R - t / 2) : Infinity; }
         var q = (R + t) / R;
@@ -57,25 +59,28 @@
     }
     /* o: P, ps (pressure of the liquid), D, dia 'in' | 'out', S, S0, El, Ec, ca, pc, mm, tn (or null), way, least, u */
     function shell(o) {
-        var r = {}, Pd = o.P + (o.ps || 0), R = function (t) { return o.dia === 'out' ? o.D / 2 - t : o.D / 2 + o.ca; }, big = o.dia === 'out' ? o.D / 2 * 0.98 : Infinity, hi = Pd > 0.385 * o.S * o.El;
+        var k, r = {}, Pd = o.P + (o.ps || 0), R = function (t) { return o.dia === 'out' ? o.D / 2 - t : o.D / 2 + o.ca; }, big = o.dia === 'out' ? o.D / 2 * 0.98 : Infinity;
         function one(way) {
-            var h = solve(function (t) { return t >= big ? Infinity : shellP(way, R(t), t, o.S * o.El, hi); }, Pd), l = solve(function (t) { return t >= big ? Infinity : shellL(way, R(t), t, o.S * o.Ec); }, Pd);
+            var h = solve(function (t) { return t >= big ? Infinity : shellP(way, R(t), t, o.S * o.El); }, Pd), l = solve(function (t) { return t >= big ? Infinity : shellL(way, R(t), t, o.S * o.Ec); }, Pd);
             return { h: h, l: l, t: Math.max(h, l, LEAST[o.least]), by: Math.max(h, l) < LEAST[o.least] ? 'least' : h >= l ? 'h' : 'l' };
         }
         r.Pd = Pd; r.all = { d1: one('d1'), d2: one('d2'), mean: one('mean') }; r.q = r.all[o.way]; r.need = nominal(r.q.t, o); 
-        r.PT = function (tn) { var t = left(tn, o); return t <= 0 || t >= big || (o.dia === 'out' && tn >= o.D / 2) ? 0 : Math.min(shellP(o.way, R(t), t, o.S * o.El, hi), shellL(o.way, R(t), t, o.S * o.Ec)) - (o.ps || 0); };
+        r.PT = function (tn) { var t = left(tn, o); return t <= 0 || t >= big || (o.dia === 'out' && tn >= o.D / 2) ? 0 : Math.min(shellP(o.way, R(t), t, o.S * o.El), shellL(o.way, R(t), t, o.S * o.Ec)) - (o.ps || 0); };
         r.std = plate(r.need, o.u, function (x) { return r.PT(x) >= o.P * E1; }); r.tn = o.tn === null ? r.std : o.tn;
         if (o.dia === 'out' && r.tn >= o.D / 2) { return { err: 'Twice the nominal thickness is as large as the outside diameter, so the new shell has no bore.', bore: true, need: Infinity }; }
         r.t = left(r.tn, o);
         if (!(r.t > 0) || r.t >= big) { return { err: 'Nothing is left of the wall after the corrosion allowance and the tolerance.', need: r.need }; }
-        r.R = R(r.t); r.Ro = r.R + r.t; r.Ph = shellP(o.way, r.R, r.t, o.S * o.El, hi); r.Pl = shellL(o.way, r.R, r.t, o.S * o.Ec); r.top = Math.min(r.Ph, r.Pl); r.mawp = r.top - (o.ps || 0);
-        r.thick = r.t > r.R / 2 || Pd > 0.385 * o.S * o.El; r.long = r.Pl < r.Ph;
+        r.R = R(r.t); r.Ro = r.R + r.t; r.Ph = shellP(o.way, r.R, r.t, o.S * o.El); r.Pl = shellL(o.way, r.R, r.t, o.S * o.Ec); r.top = Math.min(r.Ph, r.Pl); r.mawp = r.top - (o.ps || 0);
+        r.thick = r.t > r.R / 2; r.long = r.Pl < r.Ph;
         /* new and cold: the full wall and the allowable stress of the cold material */
-        var tnew = r.tn * (1 - (o.pc || 0) / 100) - (o.mm || 0), Rn = o.dia === 'out' ? o.D / 2 - tnew : o.D / 2; r.map = Math.min(shellP(o.way, Rn, tnew, o.S0 * o.El, hi), shellL(o.way, Rn, tnew, o.S0 * o.Ec));
+        var tnew = r.tn * (1 - (o.pc || 0) / 100) - (o.mm || 0), Rn = o.dia === 'out' ? o.D / 2 - tnew : o.D / 2; r.map = Math.min(shellP(o.way, Rn, tnew, o.S0 * o.El), shellL(o.way, Rn, tnew, o.S0 * o.Ec));
         r.test = 1.3 * Math.max(0, r.mawp) * o.S0 / o.S;
         /* exact stresses in the corroded wall at the design pressure, closed ends */
         r.at = function (x) { var a = r.R, b = r.Ro, k = Pd * a * a / (b * b - a * a), h = k * (1 + b * b / (x * x)), rr = k * (1 - b * b / (x * x)); return { h: h, r: rr, l: k, v: Math.sqrt(3) / 2 * (h - rr) }; };
         r.i = r.at(r.R); r.o = r.at(r.Ro); r.mem = Pd * r.R / r.t; r.memm = Pd * (r.R + r.t / 2) / r.t; r.ok = r.t >= r.q.t * E1 && r.mawp >= o.P * E1; r.mass = PI * (r.tn) * ((o.dia === 'out' ? o.D - r.tn : o.D + r.tn)) * 7.85e-3;
+        
+        /* the pressure that Appendix 1-2 gives the same wall when the design pressure is above 0.385 S E, and whether only that value covers the design pressure */
+        k = alt(o.way, r.R, r.t, o.S * o.El); r.alt = k === null ? null : Math.min(k, r.Pl) - (o.ps || 0); r.two = r.alt !== null && r.alt > r.mawp * (1 + 1e-9); r.review = r.two && !r.ok && Pd > 0.385 * o.S * o.El && r.alt >= o.P * E1 && r.t >= Math.max(r.q.l, LEAST[o.least]) * E1;
         if (!isFinite(r.map) || !isFinite(r.mawp)) { return { err: 'The formulas give no pressure for this wall.', need: r.need }; }
         return r;
     }
@@ -96,7 +101,7 @@
     /* the geometry of the corroded head for a wall t: D inside, and h, L, r */
     function shape(o, t) {
         if (o.ty === 'flat' && o.fix) { return { D: o.D, D0: o.D }; }          /* the diameter of a gasket reaction or a bolt circle does not change with the wall */
-        var D0 = o.dia === 'out' ? o.D - 2 * (t + o.ca) : o.D, g = { D: D0 + 2 * o.ca, D0: D0 };
+        var D0 = o.dia === 'out' && o.ty !== 'flat' ? o.D - 2 * (t + o.ca) : o.D, g = { D: D0 + 2 * o.ca, D0: D0 };
         if (o.ty === 'ell') { g.h = D0 / (2 * o.a) + o.ca; g.K = (2 + Math.pow(g.D / (2 * g.h), 2)) / 6; } if (o.ty === 'tor') { g.L = o.L + o.ca; g.r = o.r + o.ca; g.M = (3 + Math.sqrt(g.L / g.r)) / 4; }
         if (o.ty === 'cone') { g.c = Math.cos(o.al * PI / 180); g.r = o.r > 0 ? o.r + o.ca : 0; if (g.r) { g.Di = g.D - 2 * g.r * (1 - g.c); g.L = g.Di / (2 * g.c); g.M = (3 + Math.sqrt(Math.max(1, g.L / g.r))) / 4; } } return g;
     }

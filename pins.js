@@ -107,6 +107,7 @@ window.PINS_DATA = {"materials":[{"k":"A","name":"Structural steel","hard":"","r
         R.dmin = Math.max.apply(null, dm);
         R.dRec = ty.rec ? [ty.rec[0] * a, ty.rec[1] * a] : null;
         R.dLim = t === 3 || t === 4 ? a : t === 5 ? Math.min(a, b - a) : null;
+        R.chord = t === 5 && n > 1 ? a * Math.sin(PI / n) : null;                       /* the straight distance between the centres of two pins side by side */
 
         /* the checks: allowed ÷ actual, none where the joint has no such stress */
         var checks = [];
@@ -129,8 +130,10 @@ window.PINS_DATA = {"materials":[{"k":"A","name":"Structural steel","hard":"","r
             else if (inp.d > 0.5 * a) { issues.push({ key: 'dHalf', err: false }); }
         }
         if (t === 5) {
-            if (inp.d >= R.dLim || inp.d * n >= PI * a) { issues.push({ key: inp.d * n >= PI * a ? 'dRoom' : 'dBig5', err: true }); }
-            else if (inp.d > 0.5 * a || inp.d * n >= PI * a / 2) { issues.push({ key: inp.d > 0.5 * a ? 'dHalf' : 'dCrowd', err: false }); }
+            /* the holes must keep a tenth of the pin diameter between them, for their tolerance and position */
+            if (inp.d >= R.dLim) { issues.push({ key: 'dBig5', err: true }); }
+            if (R.chord !== null && R.chord < 1.1 * inp.d - 1e-9) { issues.push({ key: 'dRoom', err: true }); }
+            if (!issues.length && (inp.d > 0.5 * a || inp.d * n >= PI * a / 2)) { issues.push({ key: inp.d > 0.5 * a ? 'dHalf' : 'dCrowd', err: false }); }
         }
         if (Lf > inp.L + 1e-9) { issues.push({ key: 'LfL', err: true }); }
         if (Lf < R.Lfmin - 1e-9) { issues.push({ key: 'Lf', err: true }); }
