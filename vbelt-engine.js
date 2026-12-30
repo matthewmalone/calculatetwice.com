@@ -52,16 +52,27 @@
     /* inp: type, P kW, n1 and n2 rpm, d1 mm, d2std (nearest standard driven pulley), C mm, lstd (nearest standard length),
        driving 1-2, driven 1-4, hours 1-3, slip and eff (% or null for auto), cs (or null), k (belts, or null for auto) */
     function calc(inp) {
-        var T = BY_ID[inp.type], R = { input: inp, type: T, checks: [] };
-        var iReq = inp.n1 / inp.n2, d1 = inp.d1, slip = inp.slip !== null && inp.slip !== undefined ? inp.slip : 1, eff = 96, pass, d2, n2, L, C, b1, b2;
+        var k, r, need;
+        if (inp.k > 0) { return drive(inp, Math.round(inp.k)); }
+        /* each number of belts has its own tension, slip and efficiency. The first number that carries its own load counts */
+        for (k = 1; k <= 400; k++) {
+            r = drive(inp, k); need = Math.max(r.kExact[0], r.kExact[1]);
+            if (!r.rated || k >= need - 1e-9) { return r; }
+        }
+        return drive(inp, Math.ceil(need));
+    }
+    /* the drive with k belts */
+    function drive(inp, k) {
+        var T = BY_ID[inp.type], R = { input: inp, type: T, checks: [] }, own = function (x) { return x !== null && x !== undefined; };
+        var iReq = inp.n1 / inp.n2, d1 = inp.d1, slip = own(inp.slip) ? inp.slip : 1, eff = own(inp.eff) ? inp.eff : 96, pass, d2, n2, L, C, b1, b2;
         var c2 = D.c2[(inp.driving - 1) * 4 + inp.driven - 1][inp.hours - 1], cs = inp.cs > 0 ? inp.cs : 1 + (inp.driving + inp.driven) / 20;
         var v = PI * d1 * inp.n1 / 60000, q = T.q;
-        for (pass = 0; pass < 4; pass++) {                             /* slip depends on the belt tension, which depends on the wrap: a few rounds settle it */
+        for (pass = 0; pass < 60; pass++) {                            /* slip and efficiency depend on the belt tension, which depends on the wrap. The rounds go on until both stay the same */
             if (inp.d2set > 0) { d2 = inp.d2set; R.d2exact = d2; R.d2std = null; }           /* the reader's own driven pulley: the speed follows */
             else {
                 d2 = d1 * iReq / (1 + slip / 100);
                 R.d2exact = d2;
-                if (inp.d2std) { R.d2std = nearest(T.diams, d2); d2 = R.d2std[1]; }
+                if (inp.d2std) { if (pass < 8 || !R.d2std) { R.d2std = nearest(T.diams, d2); } d2 = R.d2std[1]; }     /* halfway between two sizes the choice is held after 8 rounds */
             }
             n2 = inp.n1 * d1 / d2 / (1 + slip / 100);
             if (inp.lstd) {
@@ -75,14 +86,11 @@
             var P0 = basicPower(T, ds, nFast, ratio), c1a = 1.25 * (1 - Math.pow(0.2, b1 / 180)), c1b = 1.25 * (1 - Math.pow(0.2, b2 / 180));
             var c3 = T.lcoef ? lin(L, T.lcoef.x, T.lcoef.y) : 1;
             var PR1 = P0 * c1a * c3 / c2, PR2 = P0 * c1b * c3 / c2, rated = P0 > 0 && PR1 > 0 && PR2 > 0 && isFinite(PR1 + PR2);     /* outside its range the rating falls to nothing: no number of belts carries the load */
-            var P2 = inp.P * eff / 100, k1 = rated ? inp.P / PR1 : NaN, k2 = rated ? P2 / PR2 : NaN, k = inp.k > 0 ? Math.round(inp.k) : rated ? Math.max(1, Math.ceil(Math.max(k1, k2) - 1e-9)) : 1;
             var Fu = inp.P * 1000 / v, Fc = q * v * v * k, Fo = (m + 1) / 2 / (m - 1) * cs * Fu + Fc, Fi = Fu / 2 / Fo;
-            var slipAuto = lin(Fi, D.slip.x, D.slip.s), effAuto = lin(Fi, D.slip.x, D.slip.eff);
-            var slipNew = inp.slip !== null && inp.slip !== undefined ? inp.slip : slipAuto;
-            eff = inp.eff !== null && inp.eff !== undefined ? inp.eff : effAuto;
-            if (Math.abs(slipNew - slip) < 1e-4 && pass > 0) { slip = slipNew; break; }
-            slip = slipNew;
+            var slipAuto = lin(Fi, D.slip.x, D.slip.s), effAuto = lin(Fi, D.slip.x, D.slip.eff), slipNew = own(inp.slip) ? inp.slip : slipAuto, effNew = own(inp.eff) ? inp.eff : effAuto, same = Math.abs(slipNew - slip) < 1e-7 && Math.abs(effNew - eff) < 1e-7;
+            slip = slipNew; eff = effNew; if (same || !isFinite(slip + eff)) { break; }
         }
+        var P2 = inp.P * eff / 100, k1 = rated ? inp.P / PR1 : NaN, k2 = rated ? P2 / PR2 : NaN;
         var F1 = Fo + Fu / 2, F2 = Fo - Fu / 2, Kb = Math.sin(bs * PI / 360);
         R.slip = slip; R.slipAuto = slipAuto; R.eff = eff; R.effAuto = effAuto; R.Fi = Fi;
         if (inp.d2set > 0) { iReq = inp.n1 / n2; R.d2set = true; }
@@ -90,7 +98,9 @@
         R.v = v; R.fs = 2 * v * 1000 / L; R.f0 = f0; R.f = f; R.m = m; R.aS = aS;
         R.P0 = P0; R.rated = rated; R.beyond = T.power.kind === 'table' && (ds < T.power.d[0] - 1e-6 || ds > T.power.d[T.power.d.length - 1] + 1e-6 || nFast < T.power.n[0] || nFast > T.power.n[T.power.n.length - 1]); R.c1 = [c1a, c1b]; R.c2 = c2; R.c3 = c3; R.cs = cs; R.PR = [PR1, PR2]; R.P2 = P2; R.kExact = [k1, k2]; R.k = k;
         R.T1 = inp.P * 9550 / inp.n1; R.T2 = P2 * 9550 / n2;
-        R.Fu = Fu; R.Fc = Fc; R.Fo = Fo; R.Frs = 2 * Fo * Kb; R.F1 = F1; R.F2 = F2; R.Fr = Math.sqrt(F1 * F1 + F2 * F2 - 2 * F1 * F2 * Math.cos(bs * PI / 180));
+        R.Fu = Fu; R.Fc = Fc; R.Fo = Fo; R.Frs = 2 * Fo * Kb; R.F1 = F1; R.F2 = F2; 
+        /* running, part of both tensions only turns the mass of the belts round the pulley. The rest presses on the pulley and loads the shaft */
+        var E1 = F1 - Fc, E2 = F2 - Fc; R.Fr = Math.sqrt(Math.max(0, E1 * E1 + E2 * E2 - 2 * E1 * E2 * Math.cos(bs * PI / 180)));
         R.x = T.cx * L / Kb; R.y = (T.cy * L + PI * (T.belt.h || 0) * bs / 360) / Kb;
         R.Cmin = 0.6 * (d1 + d2); R.Copt = d1 + d2; R.Cmax = 2 * (d1 + d2); R.Lmin = lengthOf(R.Cmin, d1, d2);
         var g = T.groove;
