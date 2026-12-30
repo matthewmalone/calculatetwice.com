@@ -119,6 +119,9 @@
         ['guided', 'ss'], ['guided', 'fixed'], ['free', 'ss'], ['free', 'fixed']];
     function equivRadius(ro, t) { return sqrt(1.6 * ro * ro + t * t) - 0.675 * t; }  /* a force on a circle smaller than the thickness */
 
+    /* the equivalent stress of the maximum shear stress theory at a face, with no stress across it: the larger of the two stresses, or their difference when one pulls and the other presses */
+    function tresca(s1, s2) { return max(abs(s1), abs(s2), abs(s1 - s2)); }
+
     function round(st, mat) {
         var ring = st.sec === 3, n = st.n, kindI = ring ? min(3, Math.floor((n - 1) / 12)) : Math.floor((n - 1) / 2), kind = LOADKIND[kindI];
         var edges = ring ? RING_EDGES[(n - 1) % 12] : [SOLID_EDGES[(n - 1) % 2], null];
@@ -129,9 +132,16 @@
         var P = { solid: !ring, kind: kind, a: a, b: b, ro: ro, t: t, nu: nu, D: D,
             w: st.W / (2 * PI * ro), q: st.q / (st.qm === 2 ? area : 1), gdT: mat.g * 1e-6 * st.dT };
         var edge = solveEdges(P, edges[0], edges[1]);
+        /* the equivalent radius is that of a force spread evenly over the whole small circle, not of a ring. The difference of the two in the moments and the shear at r */
+        var disc = small && !ring;
+        function spread(s, r) {
+            var w = st.W / (16 * PI), e = ro * ro / (a * a) * (edges[0] === 'ss' ? 1 - nu : -1 - nu), x = r / ro;
+            if (r < ro) { s.M += w * (2 * (1 + nu) - (3 + nu) * x * x + e); s.Mt += w * (2 * (1 + nu) - (1 + 3 * nu) * x * x + e); s.Q -= st.W * r / (2 * PI * ro * ro); }
+            else { s.M += w * (e - (1 - nu) / (x * x)); s.Mt += w * (e + (1 - nu) / (x * x)); }
+        }
         function values(r) {
-            var s = stateAt(P, edge, max(r, 1e-4)), sr = 6 * s.M / (t * t), stt = 6 * s.Mt / (t * t);
-            return [s.y, s.th * 180 / PI, s.M, s.Mt, s.Q * 1000, sr, stt, mat.sy / max(abs(sr), abs(stt))];
+            var s = stateAt(P, edge, max(r, 1e-4)); if (disc) { spread(s, max(r, 1e-4)); } var sr = 6 * s.M / (t * t), stt = 6 * s.Mt / (t * t);
+            return [s.y, s.th * 180 / PI, s.M, s.Mt, s.Q * 1000, sr, stt, mat.sy / tresca(sr, stt)];
         }
         var r0 = ring ? st.b : 0, step = (a - r0) / 50, r = r0, rows = [];
         for (var i = 0; i <= 50; i++) { rows.push([r].concat(values(r))); r += step; }
@@ -172,8 +182,10 @@
             return best;
         }
         var eR = envelope(6), eT = envelope(7), eY = envelope(1), sMax = abs(eR.v) >= abs(eT.v) ? eR : eT;
-        var sfmin = mat.sy / max(abs(eR.v), abs(eT.v));
-        var res = { along: rows, curve: curve, at: values(st.r), kind: kind === 'force' ? 1 : kind === 'thermal' ? 3 : 2, sfmin: sfmin, smax: sMax.v, rS: sMax.r,
+        var eQ = 0, rQ = r0; curve.forEach(function (row) { var v = tresca(row[6], row[7]); if (v > eQ * (1 + 1e-9)) { eQ = v; rQ = row[0]; } });
+        if (eQ <= abs(sMax.v) * (1 + 1e-6)) { eQ = abs(sMax.v); rQ = sMax.r; }
+        var sfmin = mat.sy / eQ;
+        var res = { along: rows, curve: curve, at: values(st.r), kind: kind === 'force' ? 1 : kind === 'thermal' ? 3 : 2, sfmin: sfmin, smax: sMax.v, rS: sMax.r, seq: eQ, rQ: rQ,
             ymax: ring ? eY.v : edge.yc, rY: ring ? eY.r : 0, mass: PI * (a * a - (ring ? st.b * st.b : 0)) * t * mat.rho * 1e-9,
             roEq: equivRadius(st.ro, t), area: area };
         return res;
@@ -311,7 +323,7 @@
         function row(pos, v, along) {                                  /* v: w, ∂w/∂x, ∂w/∂y, Mx, My, Qx, Qy in plate axes */
             var sl = along === 'x' ? v[1] : v[2], Ma = along === 'x' ? v[3] : v[4], Mc = along === 'x' ? v[4] : v[3], Qa = along === 'x' ? v[5] : v[6];
             var sa = 6 * Ma / (t * t), sc = 6 * Mc / (t * t);
-            return [pos, -v[0], -Math.atan(sl) * 180 / PI, Ma, Mc, Qa * 1000, sa, sc, sy / max(abs(sa), abs(sc), 1e-300)];
+            return [pos, -v[0], -Math.atan(sl) * 180 / PI, Ma, Mc, Qa * 1000, sa, sc, sy / max(tresca(sa, sc), 1e-300)];
         }
         var N = 80, k;
         if (LEVY[c]) {
@@ -389,7 +401,7 @@
                 });
                 fine = out2;
             } else { rich(fine.a, coarse.a); rich(fine.b, coarse.b); }
-            ['a', 'b'].forEach(function (L) { fine[L].forEach(function (fr) { fr[8] = sy / max(abs(fr[6]), abs(fr[7]), 1e-300); }); });
+            ['a', 'b'].forEach(function (L) { fine[L].forEach(function (fr) { fr[8] = sy / max(tresca(fr[6], fr[7]), 1e-300); }); });
             lines = fine;
         }
         return lines;
@@ -405,13 +417,14 @@
         var key = [n, k, nu, re || 0].join(), o = COEF[key]; if (o) { return o; }
         var force = n === 2 || n === 9, st = { n: n, t: 1, a: k, b: 1, ro: 0, re: re || 1, W: 1, q: 1, qm: 1 }, at2 = n === 2 ? { a: [k / 2], b: [0.5] } : undefined;
         var L = rectLines(st, { E: 1, nu: nu, sy: 1 }, at2);
-        o = { alpha: 0, beta: 0, gamma: 0, where: '' };
+        /* the largest equivalent stress as well: on the centre lines, and at the corners, where the plate only twists, one stress pulls as much as the other presses */
+        o = { alpha: 0, beta: 0, gamma: 0, where: '', corner: L.corner || 0, eq: 0 };
         var top = { v: 0, L: 'a', x: 0 }, mid = 0, edge = 0;
         ['b', 'a'].forEach(function (ln) {
             var span = ln === 'a' ? k : 1;
             L[ln].forEach(function (r) {
                 var v = max(abs(r[6]), abs(r[7])), u = r[0] / span;
-                o.alpha = max(o.alpha, abs(r[1]));
+                o.alpha = max(o.alpha, abs(r[1])); o.eq = max(o.eq, tresca(r[6], r[7]));
                 if (v > top.v * (1 + 1e-9)) { top = { v: v, L: ln, x: u }; }
                 if (abs(u - 0.5) < 1e-9) { mid = max(mid, v); }
                 if (u < 1e-9 || u > 1 - 1e-9) { edge = max(edge, v); }
@@ -426,40 +439,76 @@
         COEF[key] = o; return o;
     }
     function rect(st, mat) {
-        var t = st.t, a = st.a, b = st.b, k = a / b, force = st.n === 2 || st.n === 9, y, s, where;
+        var t = st.t, a = st.a, b = st.b, k = a / b, force = st.n === 2 || st.n === 9, y, s, where, eq, tw;
         var roEq = st.ro < 0.5 * t ? equivRadius(st.ro, t) : st.ro, c = st.coef || rectCoef(st.n, k, mat.nu, force ? roEq / b : 0);
         if (force) {
             y = c.alpha * st.W * b * b / (mat.E * pow(t, 3));
             var under = 3 * st.W / (2 * PI * t * t) * ((1 + mat.nu) * log(2 * b / (PI * roEq)) + c.beta), edge = c.gamma * st.W / (t * t);
-            s = max(under, edge); where = under >= edge ? 'load' : 'long';
+            s = max(under, edge); where = under >= edge ? 'load' : 'long'; eq = s; tw = 2 * c.corner * st.W / (t * t);
         } else {
             var q = st.q / (st.qm === 2 ? a * b : 1);
-            y = c.alpha * q * pow(b, 4) / (mat.E * pow(t, 3)); s = c.beta * q * b * b / (t * t); where = c.where;
+            y = c.alpha * q * pow(b, 4) / (mat.E * pow(t, 3)); s = c.beta * q * b * b / (t * t); where = c.where; eq = max(s, c.eq * q * b * b / (t * t)); tw = 2 * c.corner * q * b * b / (t * t);
         }
-        return { mass: a * b * t * mat.rho * 1e-9, ymax: -y, smax: s, where: where, sfmin: mat.sy / abs(s), alpha: c.alpha, beta: c.beta, gamma: c.gamma, kind: force ? 1 : 2, roEq: roEq, area: a * b, coef: c };
+        return { mass: a * b * t * mat.rho * 1e-9, ymax: -y, smax: s, where: where, seq: max(eq, tw), wq: tw > eq ? 'corner' : eq > s * 1.001 ? 'line' : where, sfmin: mat.sy / max(eq, tw), alpha: c.alpha, beta: c.beta, gamma: c.gamma, kind: force ? 1 : 2, roEq: roEq, area: a * b, coef: c };
     }
 
-    /* ── Large deflection of a circular plate: q a⁴ ÷ (E t⁴) = K1 (y/t) + K2 (y/t)³, and the stresses from y/t ──
-       Per case: c1 and c2 give K1 = 1 ÷ c2 and K2 = c1 ÷ c2; then the stresses at the centre, the edge (radial) and the
-       edge (tangential), each as k y/t + k' (y/t)², times E t² ÷ a². */
-    var LARGE_ROUND = {
-        1: [0.528, 0.171, 2.86, 4.4, 1.32, 0.976, 0.476, 0.143], 2: [0.146, 0.171, 2.86, 4.4, 1.32, 0.5, 0, -0.333],
-        3: [1.852, 0.696, 1.778, 0, 0.755, 0.905, 0.61, 0.183], 4: [0.262, 0.696, 1.778, 0, 0.755, 0.295, 0, -0.427],
-        5: [0.443, 0.217, 0, 2.198, 0.659, 1.232, 0.357, 0.107], 6: [0.2, 0.217, 0, 2.198, 0.659, 0.875, 0, -0.25],
-        7: [1.43, 0.552, 0, 0, 0.606, 0.895, 0.488, 0.147], 8: [0.272, 0.552, 0, 0, 0.606, 0.407, 0, -0.341]
-    };
-    function cubicRoot(K1, K2, rhs) {                                  /* the one real root u of K1 u + K2 u³ = rhs */
-        var u = rhs >= 0 ? min(rhs / K1, pow(rhs / K2, 1 / 3)) : 0;
-        for (var i = 0; i < 100; i++) { var f = K1 * u + K2 * u * u * u - rhs, d = K1 + 3 * K2 * u * u, du = f / d; u -= du; if (abs(du) <= 1e-15 * max(1, abs(u))) { break; } }
-        return u;
-    }
+    /* ── Large deflection of a circular plate ── the plate bends and stretches. The slope p and n = r Nr (Nr: radial force of the middle plane for each mm) follow from
+         D (p″ + p′ ÷ r − p ÷ r²) = n p ÷ r + Q,   n″ + n′ ÷ r − n ÷ r² = −E t p² ÷ (2 r),   Q: shear of the load alone.
+       Differences on a grid that is fine at a force and at the edge, solved by Newton's method while the load rises in steps. */
+    /* per case: the edge is fixed, the edge is held in the plane of the plate */
+    var LARGE_ROUND = { 1: [1, 1], 2: [1, 0], 3: [0, 1], 4: [0, 0], 5: [1, 1], 6: [1, 0], 7: [0, 1], 8: [0, 0] };
     function largeRound(st, mat) {
-        var c = LARGE_ROUND[st.n], t = st.t, a = st.a, area = PI * a * a, force = st.n >= 5;
-        var q = st.q / (st.qm === 2 ? area : 1), load = (force ? st.W * a * a : q * pow(a, 4)) / (mat.E * pow(t, 4));
-        var u = cubicRoot(1 / c[1], c[0] / c[1], load), y = u * t, k = mat.E * t * t / (a * a);
-        var sc = force ? '---' : (c[2] * u + c[5] * u * u) * k, sr = (c[3] * u + c[6] * u * u) * k, sT = (c[4] * u + c[7] * u * u) * k;
-        var big = force ? max(sr, sT) : max(sc, sr, sT);
-        return { mass: area * t * mat.rho * 1e-9, ymax: -y, sc: sc, sr: sr, st: sT, sfmin: mat.sy / abs(big), area: area, load: load };
+        var c = LARGE_ROUND[st.n], t = st.t, a = st.a, E = mat.E, nu = mat.nu, area = PI * a * a, force = st.n >= 5, D = E * t * t * t / 12 / (1 - nu * nu), N = 160, i, k;
+        var q = st.q / (st.qm === 2 ? area : 1), load = (force ? st.W * a * a : q * pow(a, 4)) / (E * pow(t, 4)), ro = force ? min(a / 2, st.ro > 0 && st.ro < 0.5 * t ? equivRadius(st.ro, t) : 0.325 * t) : 0;
+        var r = [0], g = force ? 3 * a / ro : 0; for (i = 1; i <= N; i++) { r.push(i === N ? a : force ? a * (pow(1 + g, i / N) - 1) / g : a * (1 - pow(1 - i / N, 1.5))); }
+        function Q(x) { return force ? (x >= ro ? st.W / (2 * PI * x) : st.W * x / (2 * PI * ro * ro)) : q * x / 2; }
+        var p = r.map(function () { return 0; }), n = p.slice(), f = 0, step = 1 / max(1, Math.ceil(log(1 + load) / log(2))), last;
+        /* one Newton step on the two unknowns of every point, with 2 × 2 blocks. Returns the size of the change over the size of the slope */
+        function newton(f) {
+            var B = [], C = [], R = [], h = a - r[N - 1], rm, rp, H, cm, cp, c0, x, A, b, y, d, det, m, w0, w1, e = 0, big = 0;
+            for (i = 0; i <= N; i++) {
+                x = r[i];
+                if (i === 0) { B.push([1, 0, 0, 1]); C.push([0, 0]); R.push([-p[0], -n[0]]); continue; }
+                if (i < N) {
+                    rm = (x + r[i - 1]) / 2; rp = (x + r[i + 1]) / 2; H = rp - rm; cm = rm / (x - r[i - 1]) / H / x; cp = rp / (r[i + 1] - x) / H / x; c0 = -cm - cp - 1 / (x * x);
+                    A = [D * cm, cm]; b = [D * c0 - n[i] / x, -p[i] / x, E * t * p[i] / x, c0]; C.push([D * cp, cp]);
+                    y = [-(D * (cm * p[i - 1] + c0 * p[i] + cp * p[i + 1]) - n[i] * p[i] / x - f * Q(x)), -(cm * n[i - 1] + c0 * n[i] + cp * n[i + 1] + E * t * p[i] * p[i] / (2 * x))];
+                } else {                                                 /* the half cell at the edge, with the slope of p or n from the edge condition */
+                    k = 2 / (h * a); cm = k * (a - h / 2) / h; A = [0, 0]; b = [1, 0, 0, 1]; y = [-p[N], -n[N]]; C.push([0, 0]);
+                    if (!c[0]) { c0 = -cm - k * nu - 1 / (a * a); A[0] = D * cm; b[0] = D * c0 - n[N] / a; b[1] = -p[N] / a; y[0] = -(D * (cm * p[N - 1] + c0 * p[N]) - n[N] * p[N] / a - f * Q(a)); }
+                    if (c[1]) { c0 = -cm + k * nu - 1 / (a * a); A[1] = cm; b[2] = E * t * p[N] / a; b[3] = c0; y[1] = -(cm * n[N - 1] + c0 * n[N] + E * t * p[N] * p[N] / (2 * a)); }
+                }
+                m = B[i - 1]; det = m[0] * m[3] - m[1] * m[2]; d = C[i - 1];
+                b[0] -= A[0] * m[3] / det * d[0]; b[1] += A[0] * m[1] / det * d[1]; b[2] += A[1] * m[2] / det * d[0]; b[3] -= A[1] * m[0] / det * d[1];
+                w0 = R[i - 1][0]; w1 = R[i - 1][1]; y[0] -= A[0] * (m[3] * w0 - m[1] * w1) / det; y[1] -= A[1] * (m[0] * w1 - m[2] * w0) / det; B.push(b); R.push(y);
+            }
+            w0 = w1 = 0;
+            for (i = N; i >= 0; i--) {
+                m = B[i]; det = m[0] * m[3] - m[1] * m[2]; y = [R[i][0] - C[i][0] * w0, R[i][1] - C[i][1] * w1]; w0 = (m[3] * y[0] - m[1] * y[1]) / det; w1 = (m[0] * y[1] - m[2] * y[0]) / det;
+                p[i] += w0; n[i] += w1; e = max(e, abs(w0)); big = max(big, abs(p[i]));
+            }
+            return big > 0 ? e / big : 0;
+        }
+        for (k = 0; load > 0 && f < 1 && k < 400; k++) {
+            var keep = [p.slice(), n.slice()], to = min(1, f > 0 ? f + step : step * step), ok = false; for (i = 0; i < 25 && !ok; i++) { var it = i; last = newton(to); i = it; ok = last < 1e-10; if (!(last < 1e6)) { break; } }
+            if (ok) { f = to; step *= 1.6; } else { p = keep[0]; n = keep[1]; step /= 4; if (step < 1e-7) { break; } }
+        }
+        if (load > 0 && f < 1) { return { mass: area * t * mat.rho * 1e-9, ymax: NaN, sc: NaN, sr: NaN, st: NaN, smax: NaN, rS: 0, sfmin: 0, area: area, load: load }; }
+        /* the stresses at both faces of every point: bending E t ÷ (2 (1 − ν²)) times the curvatures, and the stretching */
+        var y = 0, F = E * t / (2 * (1 - nu * nu)), dp, dn, top = { v: 0, r: 0 }, eq = { v: 0, r: 0 }, S = [];
+        for (i = 0; i <= N; i++) {
+            if (i) { y += (p[i] + p[i - 1]) / 2 * (r[i] - r[i - 1]); }
+            if (i === 0) { dp = p[1] / r[1]; dn = n[1] / r[1]; S.push([F * (1 + nu) * dp, F * (1 + nu) * dp, dn / t, dn / t]); }
+            else {
+                if (i < N) { var h1 = r[i] - r[i - 1], h2 = r[i + 1] - r[i]; dp = (p[i + 1] * h1 / h2 + p[i] * (h2 / h1 - h1 / h2) - p[i - 1] * h2 / h1) / (h1 + h2); dn = (n[i + 1] * h1 / h2 + n[i] * (h2 / h1 - h1 / h2) - n[i - 1] * h2 / h1) / (h1 + h2); }
+                else { h1 = a - r[N - 1]; h2 = a - r[N - 2]; dp = c[0] ? (p[N] * (h2 * h2 - h1 * h1) - p[N - 1] * h2 * h2 + p[N - 2] * h1 * h1) / (h1 * h2 * (h2 - h1)) : -nu * p[N] / a; dn = c[1] ? nu * n[N] / a : (n[N] * (h2 * h2 - h1 * h1) - n[N - 1] * h2 * h2 + n[N - 2] * h1 * h1) / (h1 * h2 * (h2 - h1)); }
+                S.push([F * (dp + nu * p[i] / r[i]), F * (p[i] / r[i] + nu * dp), n[i] / r[i] / t, dn / t]);
+            }
+        }
+        function face(s, m) { var u = m + s, v = m - s; return abs(u) >= abs(v) ? u : v; }                  /* the face with the larger stress */
+        S.forEach(function (s, j) { [face(s[0], s[2]), face(s[1], s[3])].forEach(function (v) { if (abs(v) > abs(top.v) * (1 + 1e-9)) { top = { v: v, r: r[j] }; } }); [tresca(s[2] + s[0], s[3] + s[1]), tresca(s[2] - s[0], s[3] - s[1])].forEach(function (v) { if (v > eq.v * (1 + 1e-9)) { eq = { v: v, r: r[j] }; } }); });
+        S[0] = [abs(S[0][0]), abs(S[0][1]), S[0][2], S[0][3]];
+        return { mass: area * t * mat.rho * 1e-9, ymax: -abs(y), sc: face(S[0][0], S[0][2]), sr: face(S[N][0], S[N][2]), st: face(S[N][1], S[N][3]), smax: top.v, rS: top.r, seq: eq.v, rQ: eq.r, sfmin: mat.sy / eq.v, area: area, load: load, roEq: ro };
     }
 
     /* ── Large deflection of a rectangular plate: y/t and the stresses against q b⁴ ÷ (E t⁴), from the tables ──

@@ -140,17 +140,18 @@
         var r = {}, Pd = o.P + (o.ps || 0), f = function (t) { return headP(o, t); };
         r.Pd = Pd;
         /* a cover with its gasket inside the bolts: the pressure pushes on the area inside the gasket, and the gasket needs its own force. Without an entered bolt load the page takes just this sum */
-        if (o.bolt) { r.H = PI / 4 * o.D * o.D * Pd; r.w = (r.H + o.Hg) / Pd; o.w = o.W === null ? r.w : 0; r.W = o.W === null ? r.H + o.Hg : o.W; r.Pb = o.W === null ? Infinity : o.W / r.w; r.ts = Math.sqrt(1.9 * o.Ws * o.hG / (o.S0 * o.E * o.D)); }
+        if (o.bolt) { r.H = PI / 4 * o.D * o.D * Pd; r.w = (r.H + o.Hg) / Pd; o.w = o.W === null || o.W < (r.H + o.Hg) * E1 ? r.w : 0; /* bolts too small: the cover is sized for the load that they need */ r.W = o.W === null ? r.H + o.Hg : o.W; r.Pb = o.W === null ? Infinity : o.W / r.w; r.ts = Math.sqrt(1.9 * o.Ws * o.hG / (o.S0 * o.E * o.D)); }
         /* a hemisphere has two rules that do not meet: each gives its own thickness, and the first that lies within its own range counts */
         if (o.ty === 'hemi') { r.tc = solve(function (t) { var g = shape(o, t).D / 2; return g <= 0 ? Infinity : 2 * o.S * o.E * t / (g + 0.2 * t); }, Pd); r.t2 = solve(function (t) { var g = shape(o, t).D / 2; return g <= 0 ? Infinity : 2 * o.S * o.E * Math.log((g + t) / g); }, Pd); if (r.tc > HEM * shape(o, r.tc).D / 2) { r.tc = r.t2; } } else { r.tc = solve(f, Pd); }
         r.q = Math.max(r.tc, r.ts || 0, LEAST[o.least]); r.seat = r.ts > r.tc && r.ts >= LEAST[o.least]; r.least = Math.max(r.tc, r.ts || 0) < LEAST[o.least]; r.need = nominal(r.q, o); var round = o.dia === 'out' && o.ty !== 'flat'; r.std = plate(r.need, o.u, function (x) { var t = left(x, o); return t > 0 && f(t) >= Pd * E1 && (!round || open(x, o.D)); }); r.tn = o.tn === null ? r.std : o.tn; r.t = left(r.tn, o);
         if (round && !open(r.tn, o.D)) { return { err: 'Twice the nominal thickness is as large as the outside diameter, so the new head has no bore.', bore: true, need: r.need }; }
         if (!(r.t > 0)) { return { err: 'Nothing is left of the wall after the corrosion allowance and the forming.', need: r.need }; }
         r.g = shape(o, r.t); if (r.g.D <= 0) { return { err: 'The wall is thicker than the radius.' }; }
-        r.Do = o.dia === 'out' ? o.D : o.D + 2 * r.tn; r.top = f(r.t); r.mawp = Math.min(r.top, r.Pb || Infinity) - (o.ps || 0); if (!isFinite(r.mawp)) { return { err: 'The formulas give no pressure for this wall.', need: r.need }; } r.held = !o.bolt || r.W >= (r.H + o.Hg) * E1; r.gap = o.ty === 'hemi' && r.t >= r.q * E1 && r.top < Pd * E1; r.ok = r.t >= r.q * E1 && r.mawp >= o.P * E1; r.test = 1.3 * Math.max(0, r.mawp) * o.S0 / o.S;
+        r.Do = o.dia === 'out' ? o.D : o.D + 2 * r.tn; r.top = f(r.t); var Pb = r.Pb === undefined ? Infinity : r.Pb; r.mawp = Math.min(r.top, Pb) - (o.ps || 0);                 /* a bolt load of zero holds no pressure. Only a head without bolts has no such limit */
+         if (!isFinite(r.mawp)) { return { err: 'The formulas give no pressure for this wall.', need: r.need }; } r.held = !o.bolt || r.W >= (r.H + o.Hg) * E1; r.gap = o.ty === 'hemi' && r.t >= r.q * E1 && r.top < Pd * E1; r.ok = r.t >= r.q * E1 && r.mawp >= o.P * E1; r.test = r.held ? 1.3 * Math.max(0, r.mawp) * o.S0 / o.S : 0;
         r.kn = o.ty === 'ell' || o.ty === 'tor' ? thin(o, r.g, r.t) : Infinity; r.s = size(o, r.g.D0); r.mass = (r.s.A * r.tn + (o.ty === 'flat' ? 0 : 0)) * 7.85e-6;
         if (o.ty === 'cone') { r.del = delta(Pd / (o.S * o.E)); }
-        r.PT = function (tn) { var t = left(tn, o); return t <= 0 || shape(o, t).D <= 0 || (round && !open(tn, o.D)) ? 0 : Math.min(f(t), r.Pb || Infinity) - (o.ps || 0); }; return r;
+        r.PT = function (tn) { var t = left(tn, o); return t <= 0 || shape(o, t).D <= 0 || (round && !open(tn, o.D)) ? 0 : Math.min(f(t), Pb) - (o.ps || 0); }; return r;
     }
 
     /* ── External pressure on a cylinder ── D outside diameter, t wall, L unsupported length ── */

@@ -83,22 +83,23 @@
     }
 
     /* ── Lifting lug ── o: F, th (angle of the pull from the axis of the lug, in its plane), be (sideways angle), shape 'round' | 'square', R (radius at the hole), w (width at the hole), e (hole centre to the top),
-       t, Dh, Dp, h (base to hole centre), Lb (width at the base), Fy, Fu, cheeks: tc, Rc, Cweld; Nd, turn (pin rotates under load), pin: own { Fy, g (gap), tj (jaw) } or null, base: 'full' | 'fillet', wb, Exx ── */
+       t, Dh, Dp, h (base to hole centre), Lb (width at the base), Fy, Fu, cheeks: tc, Rc, Cweld, Fyc and Fuc (their strengths at their own thickness); Nd, turn (pin rotates under load), pin: own { Fy, g (gap), tj (jaw) } or null, base: 'full' | 'fillet', wb, Exx ── */
     function lug(o) {
         var r = { m: [] }, a = o.shape === 'round' ? o.R - o.Dh / 2 : o.e - o.Dh / 2, be = o.shape === 'round' ? o.R - o.Dh / 2 : (o.w - o.Dh) / 2, k = 1.2 * o.Nd, two = o.tc > 0 ? 2 * o.tc : 0; if (o.shape === 'square' && Math.abs(o.th) > 0.05) { a = be = Math.min(a, be); }          /* an angled pull points to a corner or a side: the smaller edge distance holds for every direction */
         if (a <= 0 || be <= 0) { return { err: 'The hole leaves no material at the edge of the lug.' }; }
         if (o.Dh / 2 + (o.base === 'fillet' ? o.wb : 0) >= o.h - 1e-9) { return { err: 'low' }; }                       /* the hole, and the pin in it, stay clear of the base and of its fillet weld */
         r.a = a; r.be = be; r.Cr = o.Dp / o.Dh > 0.9 ? 1 : 1 - 0.275 * Math.sqrt(Math.max(0, 1 - Math.pow(o.Dp / o.Dh, 2))); r.phi = 55 * o.Dp / o.Dh * PI / 180;
-        function eff(b, t) { return Math.min(b, 4 * t, b * 0.6 * o.Fu / o.Fy * Math.sqrt(o.Dh / b)); }
+        var Fyc = o.Fyc || o.Fy, Fuc = o.Fuc || o.Fu;                     /* the steel of the cheek plates has the strength of their thickness, not that of the lug plate */
+        function eff(b, t, Fy, Fu) { return Math.min(b, 4 * t, b * 0.6 * Fu / Fy * Math.sqrt(o.Dh / b)); }
         /* net section, splitting above the hole and shear on two planes, each for the plate and for the two cheeks. bz: loss of the round edge along a shear plane */
-        function part(b, aa, t, Ro) { var s = o.Dp / 2 * Math.sin(r.phi), z = Ro ? Ro - Math.sqrt(Math.max(0, Ro * Ro - s * s)) : 0, av = 2 * Math.max(0, aa + o.Dp / 2 * (1 - Math.cos(r.phi)) - z) * t; return { bf: eff(b, t), T: r.Cr * o.Fu / k * 2 * t * eff(b, t), B: r.Cr * o.Fu / k * (1.13 * aa + 0.92 * b / (1 + b / o.Dh)) * t, V: 0.7 * o.Fu / k * av, av: av }; }
-        var p = part(be, a, o.t, o.shape === 'round' ? o.R : 0), c = two ? part(o.Rc - o.Dh / 2, o.Rc - o.Dh / 2, two / 2, o.Rc) : null; if (two) {
+        function part(b, aa, t, Ro, Fy, Fu) { var s = o.Dp / 2 * Math.sin(r.phi), z = Ro ? Ro - Math.sqrt(Math.max(0, Ro * Ro - s * s)) : 0, av = 2 * Math.max(0, aa + o.Dp / 2 * (1 - Math.cos(r.phi)) - z) * t; return { bf: eff(b, t, Fy, Fu), T: r.Cr * Fu / k * 2 * t * eff(b, t, Fy, Fu), B: r.Cr * Fu / k * (1.13 * aa + 0.92 * b / (1 + b / o.Dh)) * t, V: 0.7 * Fu / k * av, av: av }; }
+        var p = part(be, a, o.t, o.shape === 'round' ? o.R : 0, o.Fy, o.Fu), c = two ? part(o.Rc - o.Dh / 2, o.Rc - o.Dh / 2, two / 2, o.Rc, Fyc, Fuc) : null; if (two) {
             /* the weld runs all around the cheek plate, so the plate behind it has to reach past the weld on every side and at the base */
             if (o.Rc <= o.Dh / 2) { return { err: 'The cheek plates must be larger than the hole.' }; } if (o.Rc + o.wc > Math.min(a, be) + o.Dh / 2 + 1e-9) { return { err: 'rim' }; } if (o.Rc + o.wc + (o.base === 'fillet' ? o.wb : 0) > o.h + 1e-9) { return { err: 'foot' }; }
         }
         r.p = p; r.c = c; r.tt = o.t + two; r.weak = {};
         /* the pin loads the plate and each cheek plate by its thickness, so each has to carry its own share. The load that the first of them allows is the limit, not the sum */
-        [['T', 'net'], ['B', 'split'], ['V', 'shear']].forEach(function (k) { var a1 = p[k[0]] * r.tt / o.t, a2 = c ? c[k[0]] * r.tt / o.tc : Infinity; r[k[0]] = Math.min(a1, a2); r.weak[k[1]] = a2 < a1; }); r.Fyb = Math.min(o.Fy, o.pin ? o.pin.Fy : Infinity); r.Fp = (o.turn ? 0.63 : 1.25) * r.Fyb / o.Nd;          /* the softer of plate and pin sets the bearing pressure */ r.Pp = r.Fp * o.Dp * r.tt;
+        [['T', 'net'], ['B', 'split'], ['V', 'shear']].forEach(function (k) { var a1 = p[k[0]] * r.tt / o.t, a2 = c ? c[k[0]] * r.tt / o.tc : Infinity; r[k[0]] = Math.min(a1, a2); r.weak[k[1]] = a2 < a1; }); r.Fyb = Math.min(o.Fy, two ? Fyc : Infinity, o.pin ? o.pin.Fy : Infinity); r.weak.bear = two > 0 && Fyc < o.Fy && r.Fyb === Fyc; r.Fp = (o.turn ? 0.63 : 1.25) * r.Fyb / o.Nd;          /* the pressure is the same on every plate, so the softest of the plates and the pin sets it */ r.Pp = r.Fp * o.Dp * r.tt;
         r.m.push(['net', r.T], ['split', r.B], ['shear', r.V], ['bear', r.Pp]);
         if (two) { r.Fc = o.F * o.tc / r.tt; r.wc = 0.6 * o.Exx / k * 0.7071 * o.wc * PI * o.Rc; r.m.push(['cheek', r.wc * r.tt / o.tc]); }
         /* the base: pull, shear and bending in both directions, as the largest equivalent stress at a corner */
