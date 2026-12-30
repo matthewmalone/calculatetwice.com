@@ -116,5 +116,7 @@
         P.dimV(xb + 16, 0, u * g, xb, V.lab.g); P.dimV(xb + 44 + D.width(V.lab.g), 0, u * h, [null, w], V.lab.S); P.line(xb + 34 + D.width(V.lab.g), 0, xb + 48 + D.width(V.lab.g), 0, 'wd-ext');
         return P.svg('The seal housing enlarged, with the gap on the side away from the pressure', V.W);
     }
-    window.SEALHOUSE = { LIP: LIP, FACED: FACED, DEEP: DEEP, curve: curve, gapAt: gapAt, calc: calc, assembly: assembly, detail: detail };
+    /* the growth of a bore D on its diameter under the pressure p, inside an outside diameter Do, with the ends closed (Lamé and Hooke). mm and MPa */
+    function growth(D, Do, p, E) { var k = D * D / (Do * Do - D * D); return p * D / E * ((Do * Do + D * D) / (Do * Do - D * D) + 0.3 - 0.3 * k); }
+    window.SEALHOUSE = { growth: growth, LIP: LIP, FACED: FACED, DEEP: DEEP, curve: curve, gapAt: gapAt, calc: calc, assembly: assembly, detail: detail };
 })();

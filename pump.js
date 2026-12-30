@@ -172,10 +172,12 @@
         for (i = 1; i < x.length; i++) { if (x[i] > x[i - 1] && f((x[i] + x[i - 1]) / 2) >= 0) { if (out.length && out[out.length - 1][1] === x[i - 1]) { out[out.length - 1][1] = x[i]; } else { out.push([x[i - 1], x[i]]); } } }
         return out;
     }
-    /* ── Where a pump curve H(q) from q0 to q1 with the entered flows cuts meets a system curve. Returns every crossing, with 1 for a stable one ── */
+    /* ── Where a pump curve H(q) from q0 to q1 with the entered flows cuts meets a system curve. Returns every meeting point, with 1 for a stable crossing.
+       Only there does a smaller flow leave the pump with head to spare, and a larger one with too little, so the flow returns. Where the curves only touch (2) or the
+       pump curve rises through the system curve (0) a small change of flow carries the flow away ── */
     function meet(H, sys, q0, q1, cuts) {
         var f = function (q) { return H(q) - sys.H(q); }, z = zeros(f, q0, q1, cuts);
-        return { x: z.slice(), step: z.steps > 0, same: z.same, start: f(q0), end: f(q1) };
+        return { x: z.slice(), st: z.filter(function (x) { return x[1] === 1; }), touch: z.filter(function (x) { return x[1] === 2; }), step: z.steps > 0, same: z.same, start: f(q0), end: f(q1) };
     }
 
     /* ── Speed and diameter. rule 1: Q ∝ D and H ∝ D², 2: Q ∝ D² and H ∝ D². Factors of flow, head and power ── */
@@ -205,7 +207,7 @@
             lo = Math.max.apply(null, cs.map(function (c) { return c.H(c.q1); })); hi = Math.max.apply(null, cs.map(function (c) { return c.hm; }));
             r.flow = function (y) { return cs.reduce(function (s, c) { return s + c.Q(y); }, 0); };
             r.lo = lo; r.hi = hi;
-            if (sys.H(0) >= hi) { return { err: 'low' }; }
+            if (sys.H(0) >= hi) { return { err: sys.H(0) <= hi * (1 + 1e-9) ? 'touch' : 'low' }; }
             if (sys.H(r.flow(lo)) < lo - 1e-9) { cs.forEach(function (c, k) { if (c.H(c.q1) >= lo - 1e-9) { r.weak = k; } }); return { err: 'far', weak: r.weak }; }
             /* the common head: the highest one at which the system still takes no more than the pumps deliver. Each pump then has one flow, or a range where its curve is flat */
             var y0 = lo, y1 = hi, y, from, to, j, wide, S0 = 0, S1 = 0;
@@ -227,10 +229,10 @@
         } else {
             var end = Math.min.apply(null, cs.map(function (c) { return c.q1; })), Hs = function (x) { return cs.reduce(function (s, c) { return s + c.H(x); }, 0); };
             r.head = Hs; r.end = end;
-            var m = meet(Hs, sys, 0, end, [].concat.apply([], cs.map(function (c) { return c.q; }))), st = m.x.filter(function (x) { return x[1]; });
+            var m = meet(Hs, sys, 0, end, [].concat.apply([], cs.map(function (c) { return c.q; }))), st = m.st;
             if (!st.length && m.step) { return { err: 'rise' }; }
-            if (!st.length) { return m.end > 0 ? { err: 'far', weak: cs.reduce(function (b, c, k) { return c.q1 < cs[b].q1 ? k : b; }, 0) } : { err: 'low' }; }
-            q = st[st.length - 1][0]; h = Hs(q); r.H = h; r.Q = q; r.n = m.x.length; r.more = r.n > 1 || m.same;
+            if (!st.length) { return m.end > 0 ? { err: 'far', weak: cs.reduce(function (b, c, k) { return c.q1 < cs[b].q1 ? k : b; }, 0) } : { err: m.touch.length ? 'touch' : 'low' }; }
+            q = st[st.length - 1][0]; h = Hs(q); r.H = h; r.Q = q; r.n = m.x.length; r.more = r.n > 1 || m.same; r.go = m.start > 0; r.H0 = Hs(0);
             cs.forEach(function (c) { r.each.push({ q: q, h: c.H(q), e: c.E(q), P: c.P(q, rho), shut: false, start: true }); });
         }
         /* the power of the pumps that deliver. NaN when one of them is not known */
@@ -239,7 +241,7 @@
         return r;
     }
     /* one pump alone on the same system */
-    function alone(c, sys) { var m = meet(c.H, sys, c.q0, c.q1, c.q), s = m.x.filter(function (x) { return x[1]; }); return s.length ? { q: s[s.length - 1][0], h: c.H(s[s.length - 1][0]) } : { why: m.end > 0 ? 'far' : 'low' }; }
+    function alone(c, sys) { var m = meet(c.H, sys, c.q0, c.q1, c.q), s = m.st; return s.length ? { q: s[s.length - 1][0], h: c.H(s[s.length - 1][0]) } : { why: m.end > 0 ? 'far' : m.touch.length ? 'touch' : 'low' }; }
 
     window.PUMP = { G: G, FIT: FIT, bores: bores, fT: fT, kFit: kFit, lambda: lambda, pipe: pipe, tdh: tdh, npsh: npsh, submerge: submerge, bell: bell, smooth: smooth, curve: curve, system: system, zeros: zeros, ranges: ranges, meet: meet, ratio: ratio, etaN: etaN, target: target, group: group, alone: alone, bis: bis };
 })();

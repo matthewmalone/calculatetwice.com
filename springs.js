@@ -563,8 +563,11 @@ b: side(st.t), t: side(st.b) };
         if (o.F8max <= o.FC) { R.F8m = [o.F8max, o.s8max, C.tAmax]; } else if (C.tAmax >= tauS) { R.F8m = [fs(C.tAmax), ssolid, C.tAmax]; } else { x = force(C.tAmax, o.F8max); R.F8m = [x, deform(x).s, C.tAmax]; }
         if (o.F9max <= o.FC) { R.F9 = [o.F9max, o.s9max, C.tA, o.kc]; } else if (C.tA >= tauS) { R.F9 = [fs(C.tA), ssolid, C.tA, 0]; } else { x = force(C.tA, o.F9max); var y = deform(x); R.F9 = [x, y.s, C.tA, y.k]; }
         var Hr = R.F8[1] - R.F1[1], cst = (rect ? KE * n * DA / (4 * Gm * b * b * h * h) : 2 * n * DA / (Gm * Math.pow(d, 4)));
-        if (Hr > H) { R.F1r = reload(R.F8[1] - H, F1, F8, o.FC, cst); R.F8r = reload(R.F1[1] + H, F1, F8, o.FC, cst); }
-        else { R.F1r = reload(R.F8[1] - H, 0, F1, o.FC, cst); R.F8r = reload(R.F1[1] + H, F8, Fsolid, o.FC, cst); }
+        /* the loads for the stroke: one load is kept and the other follows. A stroke past free or past the allowable load has none */
+        var top = Math.min(R.F8m[1], ssolid);
+        o.alt = { F1: R.F8[1] >= H ? reload(R.F8[1] - H, 0, F8, o.FC, cst) : null, F8: R.F1[1] + H <= top * (1 + 1e-9) ? reload(R.F1[1] + H, F1, Math.min(R.F8m[0], Fsolid), o.FC, cst) : null };
+        o.Hmax = top - R.F1[1]; o.travel = ssolid; o.Hr = Hr;
+        o.calc.F1 = o.alt.F1; o.calc.F8 = o.alt.F8; o.calc.H = Hr;
         R.H = Hr;
         o.R = R;
         o.curve = [];
@@ -646,15 +649,16 @@ b: side(st.t), t: side(st.b) };
             var x = exactX(Fs, 0, xmax); return { x: x, g: x };
         }
         var X1 = xOf(F1 / n), X8 = xOf(F8 / n);
-        var s1v = X1.x * h0 * ni, s8v = X8.x * h0 * ni, F1r, F8r, xr;
-        if (H >= s8v) { F1r = 0; } else { xr = (s8v - H) / (h0 * ni); F1r = n * Fx(xr); }
-        xr = (s1v + H) / (h0 * ni);
-        F8r = 1 <= xr ? n * dFmax : n * Fx(xr);
+        var s1v = X1.x * h0 * ni, s8v = X8.x * h0 * ni;
+        /* the loads for the stroke: one load is kept and the other follows. A stroke past free or past the allowable deflection has none */
+        var top = Math.min(o.xSafe, o.xp, xmax) * h0 * ni;
+        o.alt = { F1: s8v >= H ? n * Fx((s8v - H) / (h0 * ni)) : null, F8: s1v + H <= top * (1 + 1e-9) ? n * Fx((s1v + H) / (h0 * ni)) : null };
+        o.Hmax = Math.max(0, top - s1v);
         /* where the stress at the top inner edge reaches the allowed one: it rises with x to 1 + K3 ÷ (K2 r), past flat */
         var xs = r > 0 ? Math.min(2, 1 + K3 / (K2 * r)) : 2, x9 = xs, lo = 0, hi = xs, it, mid;
         if (o.sPA < sI(xs)) { for (it = 0; it < 100; it++) { mid = (lo + hi) / 2; if (sI(mid) < o.sPA) { lo = mid; } else { hi = mid; } } x9 = (lo + hi) / 2; }
         var F9 = n * Fx(x9);
-        o.R = { s1: s1v, s8: s8v, s9: x9 * h0 * ni, smax: xmax * h0 * ni, F1: F1r, F8: F8r, F9: F9, Fmax: n * dFmax, s1G: X1.g * h0 * ni, s8G: X8.g * h0 * ni };
+        o.R = { s1: s1v, s8: s8v, s9: x9 * h0 * ni, smax: xmax * h0 * ni, F9: F9, Fmax: n * dFmax, s1G: X1.g * h0 * ni, s8G: X8.g * h0 * ni };
         o.Hr = s8v - s1v;
         o.iSug = Math.min(1000, Math.max(1, roundTo(H / Math.max(1e-5, (exactX(F8 / n, 0, xmax) - exactX(F1 / n, 0, xmax)) * h0), 0)));
         var R = o.R, F9d = R.s9 < R.smax ? R.F9 : R.Fmax, s9d = Math.min(R.s9, R.smax);
