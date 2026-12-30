@@ -159,10 +159,15 @@
         var z = breakout(T, r.ec), cmin = z.cmin; r.hb = z.hb; r.ANo = z.ANo; r.AN = z.AN; r.Nb = z.Nb; r.psi = z.psi; r.Ncb = z.Ncb; add(r.t, 'break', phC, r.Ncb, r.Nt);
         var pc = o.crack ? 1 : 1.4; if (o.kind === 'head') { r.Np = 8 * o.Abrg * o.fc * pc; } else if (o.kind === 'hook') { r.eh = Math.min(o.eh, 4.5 * o.da); r.Np = 0.9 * o.fc * r.eh * o.da * pc; } else if (o.kind === 'exp') { r.Np = o.Np; }
         if (r.Np !== null && r.Np !== undefined && o.kind !== 'bond') { add(r.t, 'pull', phP, r.Np, r.each); }
-        if (o.kind === 'head' && h > 2.5 * cmin) {
-            /* the row of anchors in tension along the nearest edge */
-            var C = edges(T), at = C.indexOf(cmin), ax = at < 2, key = ax ? 'x' : 'y', val = (at % 2 ? Math.max : Math.min).apply(null, T.map(function (q) { return q[key]; })), row = T.filter(function (q) { return q[key] === val; }), k = row.length, L = k > 1 ? (k - 1) * (ax ? o.sy : o.sx) : 0, side = ax ? Math.min(C[2], C[3]) : Math.min(C[0], C[1]), one = 13 * cmin * Math.sqrt(o.Abrg) * rt;
-            if (side < 3 * cmin) { one *= (1 + Math.max(1, side / cmin)) / 4; } r.Nsb = k > 1 && L / (k - 1) < 6 * cmin ? one * (1 + L / (6 * cmin)) : one * k; add(r.t, 'side', phC, r.Nsb, o.N > 0 ? sum(row, function (q) { return q.N; }) : 0);
+        if (o.kind === 'head') {
+            /* side-face blowout: every edge that is close for the embedment, with the row of anchors in tension along it and the force of that row. The edge with the largest use counts */
+            var C = edges(T), side = null; C.forEach(function (c, at) {
+                if (!(h > 2.5 * c)) { return; }
+                var ax = at < 2, key = ax ? 'x' : 'y', val = (at % 2 ? Math.max : Math.min).apply(null, T.map(function (q) { return q[key]; })), row = T.filter(function (q) { return q[key] === val; }), k = row.length, L = k > 1 ? (k - 1) * (ax ? o.sy : o.sx) : 0, c2 = ax ? Math.min(C[2], C[3]) : Math.min(C[0], C[1]), one = 13 * c * Math.sqrt(o.Abrg) * rt;
+                if (c2 < 3 * c) { one *= (1 + Math.max(1, c2 / c)) / 4; } var R = k > 1 && L / (k - 1) < 6 * c ? one * (1 + L / (6 * c)) : one * k, F = o.N > 0 ? sum(row, function (q) { return q.N; }) : 0;
+                if (!side || (F > 0 ? F / R > side.F / side.R : R < side.R)) { side = { R: R, F: F }; }
+            });
+            if (side) { r.Nsb = side.R; add(r.t, 'side', phC, side.R, side.F); }
         }
         function bond(L, e) {
             var cna = 10 * o.da * Math.sqrt(o.tun / 7.6), tk = o.crack ? o.tcr : o.tun, b = {}, c = Math.min.apply(null, edges(L)); b.cna = cna; b.ANao = 4 * cna * cna; b.ANa = area(L, cna); b.Nba = (o.lam < 1 ? 0.6 * o.lam : 1) * tk * PI * o.da * h; b.pa = { ec: 1 / (1 + e[0] / cna) / (1 + e[1] / cna), ed: c >= cna ? 1 : 0.7 + 0.3 * c / cna, cp: !o.crack && !o.sup && c < 2 * h ? Math.max(c, cna) / (2 * h) : 1 };

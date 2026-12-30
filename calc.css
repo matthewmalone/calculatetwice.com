@@ -89,18 +89,41 @@ td.sm-fail-cell { color: var(--c-bad); }
 }
 
 /* ── Printing: one tidy page for the result. The title, the opening line and the result panel print ── */
+/* a button beside a result that sets a size */
+.ct-fix { font-size: 0.8rem; font-weight: 500; line-height: 1.25; padding: 0.2rem 0.5rem; white-space: normal; text-align: left; }
+.sm-facts .ct-fix { display: block; margin-top: 0.35rem; }
+.ct-same { font-size: 0.8rem; color: var(--bs-secondary-color); }
+.sm-facts .ct-same { display: block; font-size: 0.78rem; font-weight: 400; color: var(--bs-secondary-color); }
+/* the list of inputs is made for printing only */
+.ct-print { display: none; }
+.ct-past { display: inline-flex; gap: 0.35rem; margin-left: auto; }
+.ct-past .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 2.25rem; min-height: 2rem; }
 @media print {
     @page { size: A4 landscape; margin: 10mm; }
-    main.calc-page > :not(:first-child):not(script):not(.sm-acc) { display: none !important; }
+    main.calc-page > :not(:first-child):not(script):not(.sm-acc):not(section) { display: none !important; }
+    main.calc-page > #share, main.calc-page > #related { display: none !important; }
     main.calc-page > :first-child { break-inside: avoid; }
+    main.calc-page > section:not(:first-child) { margin-top: 5mm; }
+    main.calc-page > section:not(:first-child) > h2 { font-size: 13pt; margin: 0 0 2mm !important; padding-top: 2.5mm !important; border-top: 1px solid #ced4da; break-after: avoid; }
+    main.calc-page > section h3 { break-after: avoid; }
+    main.calc-page > section tr { break-inside: avoid; }
     main.calc-page { padding-bottom: 0 !important; margin-bottom: 0 !important; }
     html, body, .main-content { background: #ffffff !important; color: #212529 !important; }
     .btn, .btn-group, .alert { display: none !important; }
+    main.calc-page > section svg { max-width: 100% !important; }
     main.calc-page > :first-child svg { width: auto !important; height: auto !important; max-width: 100% !important; max-height: 95mm; }
+    .table-responsive, .sm-table-wrap { overflow: visible !important; }
     .sm-sw, .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     footer { display: none !important; }
     h1 { font-size: 20pt; }
     .sm-gtip { display: none !important; }
+    .ct-print { display: block; }
+    .ct-pcols { columns: 2; column-gap: 10mm; }
+    .ct-pset { break-inside: avoid-column; margin: 0 0 3mm; }
+    .ct-pset h3 { font-size: 10pt; margin: 0 0 1mm !important; padding: 0 !important; }
+    .ct-pset table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+    .ct-pset th, .ct-pset td { font-weight: 400; text-align: left; vertical-align: top; padding: 0.6mm 2mm 0.6mm 0; border-bottom: 1px solid #dee2e6; }
+    .ct-pset td { font-weight: 600; width: 48%; }
 }
 
 /* ── Correction factor table: the reasons wrap under each factor ── */
@@ -1220,3 +1243,8 @@ body.calc-stale #stage > :not(.sm-place):not(.calc-stale-note), body.calc-stale 
 .jd-conc { fill: color-mix(in srgb, var(--bs-secondary-color) 16%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 1; } .jd-wave { fill: none; stroke: var(--bs-body-bg); stroke-width: 3; } .jd-cut { stroke: var(--bs-body-bg); stroke-width: 3; } .jd-cone { fill: none; stroke: var(--c-bad); stroke-width: 1.4; stroke-dasharray: 6 4; } .jd-bond { fill: color-mix(in srgb, var(--brand) 38%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 0.6; } .sm-sw.jd-lbond { background: color-mix(in srgb, var(--brand) 38%, var(--bs-body-bg)); } .jd-press { fill: color-mix(in srgb, var(--c-load) 28%, transparent); stroke: none; }
 .jd-sling { stroke: var(--brand); stroke-width: 3; stroke-linecap: round; } .jd-slingtop { stroke-width: 5; } .jd-slack { stroke-width: 2; stroke-dasharray: 7 5; stroke-linecap: butt; opacity: 0.75; } .sm-ln.jd-lslack { border-top: 2px dashed var(--brand); } .jd-hook { fill: none; stroke: var(--c-steel-edge); stroke-width: 4; stroke-linecap: round; } .jd-hookdot { fill: var(--c-steel-2); stroke: var(--c-steel-edge); stroke-width: 1.5; } .jd-cg { fill: var(--bs-body-bg); stroke: var(--bs-body-color); stroke-width: 1.2; } .jd-cgfill { fill: var(--bs-body-color); }
 .sm-sw.jd-lconc { background: color-mix(in srgb, var(--bs-secondary-color) 16%, var(--bs-body-bg)); } .sm-sw.jd-ltop { background: var(--brand); border: 2px solid var(--c-bad); } .sm-ln.jd-lcone { border-top: 2px dashed var(--c-bad); } .sm-sw.jd-lbolt { background: var(--c-roller); } .sm-sw.jd-lpress { background: color-mix(in srgb, var(--c-load) 28%, var(--bs-body-bg)); } .jd-pressp { fill: color-mix(in srgb, var(--c-load) 28%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 0.8; } .jd-pressf { fill: color-mix(in srgb, var(--c-load) 28%, var(--bs-body-bg)); stroke: none; } .sm-sw.jd-ldot { background: var(--c-ok); border-radius: 50%; width: 0.65rem; height: 0.65rem; border: 0; } .sm-sw.jd-ldotbad { background: var(--c-bad); border-radius: 50%; width: 0.65rem; height: 0.65rem; border: 0; } .sm-ln.jd-lsling { border-top: 3px solid var(--brand); } .sm-ln.jd-lslingtop { border-top: 5px solid var(--brand); } .sm-sw.jd-lcheek { background: color-mix(in srgb, var(--brand) 68%, #3a2a1a); border-color: var(--c-steel-edge); }
+
+/* ── Hydraulic cylinder parts ── */
+.bb-bore { fill: color-mix(in srgb, var(--c-hot) 16%, var(--bs-body-bg)); stroke: var(--c-steel-edge); stroke-width: 1; }
+.hy-oilc { fill: color-mix(in srgb, var(--c-hot) 12%, var(--bs-body-bg)); stroke: none; }
+.ha-brk { fill: none; stroke: var(--c-steel-edge); stroke-width: 1; }

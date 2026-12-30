@@ -281,7 +281,7 @@
         C.fresh = C.fresh === null ? isFresh : C.fresh && isFresh;
         return s;
     };
-    C.save = function (key, s) { try { localStorage.setItem(key, JSON.stringify(s)); } catch (e) { /* storage unavailable */ } frameFold(); };
+    C.save = function (key, s) { var j = JSON.stringify(s); held[key] = j; try { localStorage.setItem(key, j); } catch (e) { /* storage unavailable */ } soonRecord(); frameFold(); };
     C.link = function (params) {
         var q = new URLSearchParams();
         Object.keys(params).forEach(function (k) { q.set(k, params[k]); });
@@ -315,14 +315,157 @@
     });
     window.addEventListener('scroll', hideTip, { passive: true });
 
+    /* ── Undo and redo ── every change is kept as the settings of the whole page, for this tab only. A page that can take settings while it is open
+       gives C.restore(settings), which returns true when it has done so. The others load again with the earlier settings, at the same place on the page ── */
+    var held = {}, past = null, recordTimer = 0, PAST = 'ct.undo:' + location.pathname.split('/').pop(), MOST = 60;
+    C.restore = null;
+    function snap() { var o = {}; C.keys.forEach(function (k) { var v = null; try { v = localStorage.getItem(k); } catch (e) { v = null; } if (v === null) { v = held[k] || null; } if (v !== null) { o[k] = v; } }); return JSON.stringify(o); }
+    function keepPast() { try { sessionStorage.setItem(PAST, JSON.stringify(past)); } catch (e) { /* storage unavailable, or full: undo works until the page is left */ } }
+    function soonRecord() { if (!past) { return; } clearTimeout(recordTimer); recordTimer = setTimeout(record, 350); }                 /* typing a number counts as one change */
+    function record() {
+        clearTimeout(recordTimer); recordTimer = 0; if (!past) { return; }
+        var s = snap(); if (s === past.list[past.at]) { showPast(); return; }
+        past.list = past.list.slice(0, past.at + 1); past.list.push(s); if (past.list.length > MOST) { past.list.shift(); } past.at = past.list.length - 1; keepPast(); showPast();
+    }
+    function startPast() {
+        if (past || !C.keys.length) { return; }
+        var p = null, s = snap(); try { p = JSON.parse(sessionStorage.getItem(PAST) || 'null'); } catch (e) { p = null; }
+        past = p && Array.isArray(p.list) && p.list.length && p.at >= 0 && p.at < p.list.length ? p : { list: [s], at: 0 };
+        if (past.moved) { past.moved = 0; past.list[past.at] = s; keepPast(); }              /* loaded again by a step back or forward: the page may write the same settings in another order */
+        record();
+    }
+    function putBack(s, back) {                                                 /* settings: { key: text }. back: true for undo and redo */
+        var o = {}, kept = true, whole = true;
+        /* a page keeps nothing until its first change. Settings that are not in s go back to the defaults, which the page only takes when it loads */
+        C.keys.forEach(function (k) { if (s[k] !== undefined) { return; } whole = false; delete held[k]; try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } });
+        Object.keys(s).forEach(function (k) { held[k] = s[k]; try { localStorage.setItem(k, s[k]); if (localStorage.getItem(k) !== s[k]) { kept = false; } } catch (e) { kept = false; } try { o[k] = JSON.parse(s[k]); } catch (e) { /* not settings */ } });
+        if (whole && C.restore && C.restore(o)) { return; }
+        if (!kept) { toast('This browser does not allow settings to be kept, so they cannot be put back.'); return; }
+        if (back) { past.moved = 1; keepPast(); } location.reload();
+    }
+    function step(d) {
+        if (!past) { return; } if (recordTimer) { record(); }
+        var n = past.at + d; if (n < 0 || n >= past.list.length) { return; }
+        past.at = n; keepPast(); showPast(); putBack(JSON.parse(past.list[n]), true);
+    }
+    C.undo = function () { step(-1); }; C.redo = function () { step(1); };
+    var pastBtns = [];
+    function showPast() { pastBtns.forEach(function (q) { var off = !past || (q[1] < 0 ? past.at < 1 : past.at >= past.list.length - 1); q[0].disabled = off; }); }
+    function button(text, cls, fn) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn ' + cls; b.textContent = text; b.addEventListener('click', fn); return b; }
+    document.addEventListener('keydown', function (e) {
+        var k = (e.key || '').toLowerCase(), t = e.target, box = t && t.tagName && (t.tagName === 'TEXTAREA' || t.isContentEditable || t.tagName === 'INPUT' && !/^(radio|checkbox|range|button)$/.test(t.type));
+        if (!(e.ctrlKey || e.metaKey) || e.altKey || box || !pastBtns.length || (k !== 'z' && k !== 'y')) { return; }      /* inside a box the browser undoes the typing itself */
+        e.preventDefault(); step(k === 'y' || e.shiftKey ? 1 : -1);
+    });
+
+    /* ── Files ── a file holds the settings of this page. It is made and read on the device ── */
+    var OPENED = 'ct.undo:opened';
+    function pageFile() { var n = location.pathname.split('/').pop() || 'index.html'; return /\.html$/.test(n) ? n : n + '.html'; }
+    function pageTitle() { var h = document.querySelector('main h1'); return h ? h.textContent.trim() : document.title; }
+    function saveFile() {
+        var o = {}, s; if (recordTimer) { record(); }
+        s = JSON.parse(snap()); Object.keys(s).forEach(function (q) { try { o[q] = JSON.parse(s[q]); } catch (e) { /* not settings */ } });
+        var d = { app: 'Calculate Twice', type: 'calculation', version: 1, page: pageFile(), title: pageTitle(), saved: new Date().toISOString(), settings: o };
+        var a = document.createElement('a'), url = URL.createObjectURL(new Blob([JSON.stringify(d, null, 1)], { type: 'application/json' }));
+        a.href = url; a.download = pageFile().replace(/\.html$/, '-') + d.saved.slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    }
+    function openFile(f) {
+        if (!f) { return; }
+        if (f.size > 4e6) { toast('This file is too large to be a saved calculation.'); return; }
+        var r = new FileReader();
+        r.onerror = function () { toast('The file could not be read.'); };
+        r.onload = function () {
+            var d = null, s = {};
+            try { d = JSON.parse(r.result); } catch (e) { d = null; }
+            if (!d || d.app !== 'Calculate Twice' || d.type !== 'calculation' || !d.settings || typeof d.settings !== 'object') { toast('This is not a calculation saved on this website.'); return; }
+            if (d.page !== pageFile()) { toast('This file belongs to another calculator' + (typeof d.title === 'string' && d.title ? ': ' + d.title.slice(0, 80) : '') + '. Open it on that page.'); return; }
+            C.keys.forEach(function (k) { var v = d.settings[k]; if (v !== null && v !== undefined) { s[k] = JSON.stringify(v); } });
+            if (recordTimer) { record(); }
+            if (C.restore && C.keys.every(function (k) { return s[k] !== undefined; })) { putBack(s); record(); toast('Calculation opened.'); return; }
+            try { sessionStorage.setItem(OPENED, 'Calculation opened.'); } catch (e) { /* no message then */ }
+            putBack(s);
+        };
+        r.readAsText(f);
+    }
+    function fileButtons(row) {
+        var pick = document.createElement('input'), note = $('shareNote'), bar = $('calcBar'), last = $('printBtn');
+        pick.type = 'file'; pick.accept = '.json,application/json'; pick.hidden = true; pick.id = 'openPick'; pick.setAttribute('aria-label', 'Open a saved file');
+        pick.addEventListener('change', function () { var f = pick.files && pick.files[0]; openFile(f); pick.value = ''; });
+        [button('Save file', 'btn-outline-primary', saveFile), button('Open file', 'btn-outline-primary', function () { pick.click(); })].forEach(function (b, i) { b.id = ['saveBtn', 'openBtn'][i]; row.insertBefore(b, last.nextSibling); last = b; });
+        row.appendChild(pick);
+        [['Undo', -1], ['Redo', 1]].forEach(function (q) { var b = button(q[0], 'btn-outline-secondary', function () { step(q[1]); }); b.id = q[0].toLowerCase() + 'Btn'; row.insertBefore(b, last.nextSibling); last = b; pastBtns.push([b, q[1]]); });
+        if (bar) {
+            var g = document.createElement('span'); g.className = 'ct-past';
+            [['Undo', -1, 'M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3'], ['Redo', 1, 'M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3']].forEach(function (q) {
+                var b = button('', 'btn-outline-secondary btn-sm', function () { step(q[1]); }); b.setAttribute('aria-label', q[0]); b.title = q[0]; b.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="' + q[2] + '"/></svg>';
+                g.appendChild(b); pastBtns.push([b, q[1]]);
+            });
+            (bar.firstElementChild || bar).appendChild(g);
+        }
+        if (!note) { note = document.createElement('p'); note.className = 'small text-body-secondary mb-0'; note.id = 'shareNote'; row.insertAdjacentElement('afterend', note); }
+        note.textContent = (note.textContent.trim() + ' A saved file holds the inputs of this page and opens on this page. Files are made on your device.').trim();
+        showPast();
+        window.addEventListener('load', function () {
+            setTimeout(startPast, 250);
+            var m = null; try { m = sessionStorage.getItem(OPENED); sessionStorage.removeItem(OPENED); } catch (e) { m = null; } if (m) { toast(m); }
+        });
+    }
+
+    /* ── Printing ── the form does not print. A list of its boxes and their values does, made when the page is about to print ── */
+    function shownIn(e) { return !e.closest('[hidden], .d-print-none, .calc-folded, .calc-search'); }
+    function boxText(e) {
+        var v, g, u;
+        if (e.type === 'radio' || e.type === 'checkbox') { if (!e.checked) { return null; } v = e.id ? document.querySelector('label[for="' + e.id + '"]') : null; v = v ? v.textContent.replace(/\s+/g, ' ').trim() : ''; return v || 'Yes'; }
+        if (e.type === 'range' || e.type === 'file' || e.type === 'button' || e.classList.contains('calc-find-box')) { return null; }
+        if (e.tagName === 'SELECT') { return e.selectedIndex >= 0 ? entryText(e.options[e.selectedIndex]) : ''; }
+        g = e.closest('.input-group'); u = g ? g.querySelector('.input-group-text') : null; v = e.value.trim();
+        if (v === '') { v = e.placeholder && /\d/.test(e.placeholder) ? e.placeholder : ''; if (!v) { return '–'; } }
+        else if (/^-?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(v)) { v = num(parseFloat(v), 6); }
+        return v + (u && u.textContent.trim() ? ' ' + u.textContent.trim() : '');
+    }
+    function printList() {
+        var main = document.querySelector('main.calc-page'), old = $('printInputs'), sets = [], used = [], html = '';
+        if (old) { old.parentNode.removeChild(old); }
+        if (!main || !main.firstElementChild) { return; }
+        function set(e) { var s = e.closest('section'), h = s ? s.querySelector('h2') : null, n = h ? h.textContent.trim() : 'Inputs', q = sets.filter(function (x) { return x.n === n; })[0]; if (!q) { q = { n: n, r: [] }; sets.push(q); } return q; }
+        Array.prototype.forEach.call(main.querySelectorAll('.calc-row'), function (row) {
+            if (!shownIn(row) || row.classList.contains('cm-head') || row.closest('.sm-acc')) { return; }
+            var v = [], heads = colHeads(row), cs = Array.prototype.filter.call(row.querySelectorAll('input, select, textarea'), shownIn);
+            cs.forEach(function (e) { used.push(e); });
+            cs.forEach(function (e, i) { var x = boxText(e), n = heads && heads[i] && cs.length === heads.length ? heads[i].toLowerCase() + ' ' : ''; if (x !== null && x !== '') { v.push(n + x); } });
+            if (v.length) { set(row).r.push([rowLabel(row) || (cs[0] && cs[0].getAttribute('aria-label')) || '', v.join(', ')]); }
+        });
+        Array.prototype.forEach.call($('calcForm') ? $('calcForm').querySelectorAll('input, select, textarea') : [], function (e) {           /* boxes that stand in tables, or on their own */
+            if (used.indexOf(e) >= 0 || !shownIn(e) || !shown(e)) { return; }
+            var tr = e.closest('tr'), x, l;
+            if (tr) { if (tr.ctUsed === used) { return; } tr.ctUsed = used; x = Array.prototype.map.call(tr.children, function (c) { var b = c.querySelectorAll('input, select, textarea'), t = b.length ? Array.prototype.map.call(b, boxText).filter(Boolean).join(' ') : c.textContent.replace(/\s+/g, ' ').trim(); return t; }).filter(Boolean); if (x.length) { set(e).r.push([x[0], x.slice(1).join(', ')]); } return; }
+            x = boxText(e); if (x === null || x === '') { return; }
+            l = e.type === 'radio' ? document.getElementById((e.closest('[aria-labelledby]') || e).getAttribute('aria-labelledby')) : document.querySelector('label[for="' + e.id + '"]'); l = l ? l.cloneNode(true) : null;
+            if (l) { Array.prototype.forEach.call(l.querySelectorAll('.calc-hint'), function (h) { h.parentNode.removeChild(h); }); }
+            set(e).r.push([l ? l.textContent.replace(/\s+/g, ' ').trim() : e.getAttribute('aria-label') || '', x]);
+        });
+        if (!sets.length) { return; }
+        sets.forEach(function (q) { html += '<div class="ct-pset"><h3 class="h6">' + esc(q.n) + '</h3><table><tbody>' + q.r.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>'; });
+        var d = document.createElement('section'); d.id = 'printInputs'; d.className = 'ct-print'; d.innerHTML = '<h2>Inputs</h2><div class="ct-pcols">' + html + '</div>';
+        main.insertBefore(d, main.firstElementChild.nextSibling);
+    }
+    C.printList = printList;
+    window.addEventListener('beforeprint', printList);
+    /* paper is white, so the dark theme gives way to the light one while the page prints */
+    var shade = null, rootEl = document.documentElement;
+    window.addEventListener('beforeprint', function () { if (shade === null && rootEl.getAttribute('data-bs-theme') === 'dark') { shade = 'dark'; rootEl.setAttribute('data-bs-theme', 'light'); } });
+    window.addEventListener('afterprint', function () { if (shade !== null) { rootEl.setAttribute('data-bs-theme', shade); shade = null; } });
+    window.addEventListener('afterprint', function () { var d = $('printInputs'); if (d) { d.parentNode.removeChild(d); } });
+
     /* ── Share and print buttons ── */
     C.shareButtons = function (linkFn) {
         if ($('copyLink')) { $('copyLink').addEventListener('click', function () { copy(linkFn(), 'Link copied.'); }); }
         if ($('printBtn')) { $('printBtn').addEventListener('click', function () { window.print(); }); }
+        if ($('printBtn')) { fileButtons($('printBtn').parentNode); }
         if ($('printBtn') && !$('resetBtn')) {                     /* Reset to defaults: a second click within a few seconds confirms it */
             var b = document.createElement('button'), armed = 0;
             b.type = 'button'; b.className = 'btn btn-outline-secondary'; b.id = 'resetBtn'; b.textContent = 'Reset to defaults';
-            $('printBtn').parentNode.insertBefore(b, $('printBtn').nextSibling);
+            $('printBtn').parentNode.appendChild(b);
             var disarm = function () { clearTimeout(armed); armed = 0; b.textContent = 'Reset to defaults'; b.classList.remove('btn-outline-danger'); b.classList.add('btn-outline-secondary'); };
             b.addEventListener('click', function () {
                 if (!armed) { b.textContent = 'Click again to reset'; b.classList.remove('btn-outline-secondary'); b.classList.add('btn-outline-danger'); armed = setTimeout(disarm, 4000); return; }

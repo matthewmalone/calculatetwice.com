@@ -258,11 +258,13 @@
         var tau = function (F) { return 8 * F * D / (PI * S * d * d * d); };
         o.tau = tau;
         o.F0 = PI * S * o.t0 * d * d * d / (8 * D);
-        o.s1 = (F1 - o.F0) / o.k; o.L1 = o.L0 + o.s1; o.t1 = tau(F1);
-        o.s8 = (F8 - o.F0) / o.k; o.L8 = o.L0 + o.s8; o.H = o.L8 - o.L1; o.t8 = tau(F8);
+        /* the coils stay closed up to the initial tension */
+        var open = function (F) { return Math.max(0, F - o.F0) / o.k; };
+        o.s1 = open(F1); o.L1 = o.L0 + o.s1; o.t1 = tau(F1);
+        o.s8 = open(F8); o.L8 = o.L0 + o.s8; o.H = o.L8 - o.L1; o.t8 = tau(F8);
         o.Ks = corrShear(st.corrS || 1, o.c); o.t8C = o.t8 * o.Ks; o.safeS = o.s.tA / o.t8C;
-        o.F9 = PI * S * o.s.tA * d * d * d / (8 * D * o.Ks); o.s9 = (o.F9 - o.F0) / o.k; o.L9 = o.L0 + o.s9;
-        o.W8 = (F8 + o.F0) * o.s8 / U.Wd;
+        o.F9 = PI * S * o.s.tA * d * d * d / (8 * D * o.Ks); o.s9 = open(o.F9); o.L9 = o.L0 + o.s9;
+        o.W8 = (F8 + o.F0) * o.s8 / U.Wd;                                     /* work done from the closed coils. The stress wound in is not part of it */
         o.f = U.si ? Math.sqrt(G / (2 * m.rho)) * d * 1e6 / (2 * PI * n * D * D) : Math.sqrt(1000 * G / (2 * m.rho)) * d * 816.70558 / (2 * PI * n * D * D);
         o.l = 3.2 * D * n + hookLen(hook, D, o.nC, LH);
         o.mass = PI * d * d * m.rho * o.l / U.mass;
@@ -277,12 +279,12 @@
             /* a hook of this inner radius needs at least this height, and its bend cannot be wider than the hook or the coil */
             o.LHrb = hookMin(hook, hook === 9 || hook === 10 ? o.Di : 2 * o.rb, d, o.nC); if (hook === 9 || hook === 10) { o.LHrb = 2 * o.rb; }
             o.radOK = o.rb > 0 && o.rs > 0 && LH >= o.LHrb * (1 - 1e-6) && o.rs <= Math.max(o.rb, o.Di / 2) * (1 + 1e-9);
-            o.F9 = Math.min(o.F9, F8 * o.safeH, F8 * o.safeB); o.s9 = (o.F9 - o.F0) / o.k; o.L9 = o.L0 + o.s9;
+            o.F9 = Math.min(o.F9, F8 * o.safeH, F8 * o.safeB); o.s9 = open(o.F9); o.L9 = o.L0 + o.s9;
         }
         /* fatigue */
         o.Kf = corrShearF(st.corrF || 1, o.c); o.t1c = o.t1 * o.Kf; o.t8c = o.t8 * o.Kf;
         o.tmaxF = fatigueMax(o.s.tA, o.s.tf, o.s.Sus, o.t1c / o.t8c, U); o.safeF = o.tmaxF / o.t8c;
-        if (fin(st.Fx)) { o.x = { F: st.Fx, s: (st.Fx - o.F0) / o.k, L: o.L0 + (st.Fx - o.F0) / o.k, t: tau(st.Fx) }; }
+        if (fin(st.Fx)) { o.x = { F: st.Fx, s: open(st.Fx), L: o.L0 + open(st.Fx), t: tau(st.Fx) }; }
         if (fin(st.Lx)) { var fx = (st.Lx - o.L0) * o.k + o.F0; o.y = { L: st.Lx, s: st.Lx - o.L0, F: fx, t: tau(fx) }; }
         o.cycle = [{ i: 0, F: o.F0, s: 0, L: o.L0, t: o.t0 }, { i: 1, F: F1, s: o.s1, L: o.L1, t: o.t1 }, { i: 8, F: F8, s: o.s8, L: o.L8, t: o.t8 }, { i: 9, F: o.F9, s: o.s9, L: o.L9, t: tau(o.F9) }];
         o.checks = [];
@@ -294,7 +296,7 @@
         check(o, o.L0 >= o.L0min - 1e-9 && o.L0 <= o.L0max + 1e-9, 'L0', 'Free length within the range');
         check(o, o.t0 >= 0, 't0', 'Initial stress not negative');
         check(o, o.t >= d && (type !== 3 || (o.t >= L.tDmin * D - 1e-9 && o.t <= L.tDmax * D + 1e-9)), 't', 'Pitch within the range');
-        check(o, o.L0 <= o.L1 && o.L8 > o.L1, 'L1', 'Minimum load above the initial tension and below the maximum');
+        check(o, F1 >= o.F0 * (1 - 1e-9) && F8 > F1, 'L1', 'Minimum load above the initial tension and below the maximum');
         check(o, o.t1 >= o.t0, 't1', 'Stress at the minimum load above the initial stress');
         check(o, o.H > 0, 'H', 'Working stroke above zero');
         check(o, o.safeS >= o.ss, 'static', 'Safety factor in strength');

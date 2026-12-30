@@ -98,7 +98,7 @@
 
     /* ── The duty cycle of the drive. C: {L (full screw length, mm), beta (° from horizontal), m (kg), Ia2, Ia1 (kg·m²,
        gears at the screw and at the motor), fs (slide friction), eta (auto), etaR (auto, driven back), Tbr (auto), rows [{ne (motor speed at the
-       end, min⁻¹), dt (s), F (outside axial force, N)}]}. P: {Ph, d1, Dpw, d2, Ls, rho, ratio, Fpr}.
+       end, min⁻¹), dt (s), F (outside axial force, N)}]}. P: {Ph, d1, db0 (bore), Dpw, d2, Ls, rho, ratio, Fpr}.
        A step that runs through standstill is split where the speed passes zero, so in every part the friction and the
        drags act against one direction of travel. The axial load of the nut (friction, weight, outside force and m a)
        times the speed says which way the power runs through the screw: divided by the efficiency when the screw drives
@@ -108,7 +108,7 @@
         var L = (pos(C.L) ? C.L : P.Ls + 10 * P.d1) / 1000;
         var phi = Math.atan(P.Ph / (PI * P.Dpw)), tp = Math.tan(phi);
         var Iw = C.m * Math.pow(Phm / (2 * PI), 2);
-        var d1m = P.d1 / 1000, Is = PI * Math.pow(d1m / 2, 2) * L * P.rho * (d1m * d1m / 8);
+        var d1m = P.d1 / 1000, dbm = (P.db0 || 0) / 1000, Is = PI * P.rho * L * (Math.pow(d1m, 4) - Math.pow(dbm, 4)) / 32;       /* a hollow screw lacks the inertia of its bore */
         var Iacc = (Iw + Is + (C.Ia2 || 0)) * ii * ii + (C.Ia1 || 0);
         var Tpr = 0.05 * Math.pow(tp, -0.5) * P.Fpr * Phm / (2 * PI);
         var etaAuto = (1 - 0.005 * tp) / (1 + 0.005 / tp), eta = pos(C.eta) ? C.eta : etaAuto;
@@ -215,7 +215,7 @@
         /* loads */
         var FprIn = pre ? (I.nut.Fpr || 0) : 0, L = I.load, cyc = null, eq;
         if (L.mode === 'cycle') {
-            cyc = cycle(L.cyc, { Ph: s.Ph, d1: s.d1, Dpw: Dpw, d2: d2, Ls: mt.Ls, rho: M.rho, ratio: sp.ratio, Fpr: FprIn }, g);
+            cyc = cycle(L.cyc, { Ph: s.Ph, d1: s.d1, db0: db0, Dpw: Dpw, d2: d2, Ls: mt.Ls, rho: M.rho, ratio: sp.ratio, Fpr: FprIn }, g);
             eq = equivalent(cyc.table, FprIn, L.fop);
         } else if (L.mode === 'table') {
             eq = equivalent(L.rows, FprIn, L.fop);
@@ -346,7 +346,7 @@
         /* the duty cycle torques, with the friction torque of the screw bearings */
         if (cyc) {
             var Lfull = cyc.L / 1000;
-            var Fbr = Math.max(eq.Fma1, eq.Fma2) + cyc.Fmg + PI * Math.pow(d2 / 1000, 2) / 4 * Lfull * M.rho * g;
+            var Fbr = Math.max(eq.Fma1, eq.Fma2) + cyc.Fmg + PI * (d2 * d2 - db0 * db0) / 4e6 * Lfull * M.rho * g;
             var TbrAuto = 2 * 0.5 * 0.002 * Fbr * s.d1 / 1000;
             cyc.TbrAuto = TbrAuto; cyc.Tbr = given(L.cyc.Tbr) && L.cyc.Tbr >= 0 ? L.cyc.Tbr : TbrAuto;
             cyc.finish(cyc.Tbr);

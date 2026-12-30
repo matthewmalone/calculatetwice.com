@@ -465,8 +465,8 @@
         if (R.separated) { F2 = 0; F1 = Fa; }
         R.Fsep = shares && dF2 > 0 ? F0s * Fa / dF2 : Infinity;     /* the working load that just opens the joint */
         R.Fheat = heat; R.F0s = F0s; R.F2 = F2; R.F1 = F1;
-        R.qaAct = Fa === 0 ? (dir === 2 ? 0 : Infinity) : F2 / Fa;
-        R.qrAct = Fr === 0 ? (dir === 1 ? 0 : Infinity) : F2 * mq / Fr;
+        R.qaAct = Fa === 0 ? (dir === 2 ? 0 : F2 > 1e-9 * F0 ? Infinity : NaN) : F2 / Fa;                  /* no load and no clamp force: there is no ratio */
+        R.qrAct = Fr === 0 ? (dir === 1 ? 0 : F2 > 1e-9 * F0 ? Infinity : NaN) : F2 * mq / Fr;
 
         /* stresses: tension, torsion from the thread torque, and bending if the bearing faces are out of square */
         var bendFlex = 0;
@@ -519,7 +519,8 @@
         var MhiLoHead = Mhead * (Fhi / F0) * (st.mcmin / mc);
         R.MhiLo = torqueOn(Fhi, th, st.mtmin) + MhiLoHead;
         R.MhiHi = torqueOn(Fhi, th, st.mtmax) + Mhead * (Fhi / F0) * (st.mcmax / mc);
-        var tauHi = (R.MhiLo - MhiLoHead) * 1000 / Wt;
+        /* the largest preload can meet any thread friction of the range, and the largest friction twists the bolt the most */
+        var tauHi = torqueOn(Fhi, th, max(st.mtmin, st.mtmax)) * 1000 / Wt;
         R.sigEqT2 = vonMises(Fhi / As, bend, tauHi); R.sigAllowT2 = R.sigAllowT;
         var hotRise2 = hot ? -max(0, Fhi + settle) * (1 - soften) : 0, heat2 = hot ? heatGrow + hotRise2 : 0;
         var F0sHi = heat2 <= 0 ? max(0, Fhi + settle) + heat2 : max(0, Fhi + heat2 + settle);
@@ -542,8 +543,8 @@
         R.F0cold = F0cold; R.dFexp = dExp; R.dFsoft = dSoft; R.F0hot = F0hot;
         R.F2hot = F0hot - dF2h; R.F1hot = F0hot + (Fa - dF2h);
         if (shares && R.F2hot < 0) { R.F2hot = 0; R.F1hot = Fa; }
-        R.qaHot = Fa === 0 ? (dir === 2 ? 0 : Infinity) : R.F2hot / Fa;
-        R.qrHot = Fr === 0 ? (dir === 1 ? 0 : Infinity) : R.F2hot * mq / Fr;
+        R.qaHot = Fa === 0 ? (dir === 2 ? 0 : R.F2hot > 1e-9 * F0 ? Infinity : NaN) : R.F2hot / Fa;
+        R.qrHot = Fr === 0 ? (dir === 1 ? 0 : R.F2hot > 1e-9 * F0 ? Infinity : NaN) : R.F2hot * mq / Fr;
         R.sigEqHot = vonMises(R.F1hot / As, bend, kt * tau);
         R.safeYHot = R.SyHot / R.sigEqHot;
         return R;
