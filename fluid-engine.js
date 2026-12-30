@@ -341,6 +341,10 @@
         r.wide = P.some(function (p) { return rough(p.k, p.d, o.method) === 'wide'; });
         if (!(E > 0)) { r.err = 'The level and the pressures give no head to drive the flow: raise the level or the pressure above it.'; return r; }
         for (var q = 0; q < n; q++) { if (Math.abs(P[q].rise) > P[q].L * (1 + 1e-9)) { r.badRise = q + 1; r.err = 'A pipe cannot rise or fall by more than its length.'; return r; } }
+        /* the inlet of the first pipe above the outlet of the last, with the half height of its opening. A tank feeds the line only while its level stands above the opening */
+        var zi = -P.reduce(function (s, p) { return s + p.rise; }, 0), hi = P[0].d / 2 * Math.sqrt(Math.max(0, 1 - Math.pow(P[0].rise / P[0].L, 2)));
+        r.inlet = { z: zi, low: zi - hi, high: zi + hi, cover: o.H - zi - hi }; r.dry = o.H <= r.inlet.low + 1e-9; r.part = !r.dry && o.H < r.inlet.high - 1e-9;
+        if (r.dry) { r.err = 'dry'; return r; }
         var zt = P.map(function (p, i) { return i === 0 ? o.zi : changeZeta(S[i - 1], S[i], p.th); });
         var lam = P.map(function () { return 0.02; });
         function sumAt(vo) {

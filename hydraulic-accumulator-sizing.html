@@ -54,8 +54,8 @@
     })();
     </script>
     <link rel="stylesheet" href="bootstrap.min.css?v=5.3.9">
-    <link rel="stylesheet" href="site.css?v=facd4b9125">
-    <link rel="stylesheet" href="calc.css?v=facd4b9125">
+    <link rel="stylesheet" href="site.css?v=add8dc42f7">
+    <link rel="stylesheet" href="calc.css?v=add8dc42f7">
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NZZK3LSM"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -310,13 +310,13 @@
     </div>
 </div>
 <script defer src="bootstrap.bundle.min.js?v=5.3.9"></script>
-<script src="calculators.js?v=facd4b9125"></script>
-<script src="site.js?v=facd4b9125"></script>
-<script src="calc-core.js?v=facd4b9125"></script>
-<script src="form-ui.js?v=facd4b9125"></script>
-<script src="fluid-power-ui.js?v=facd4b9125"></script>
-<script src="hyd-accumulator.js?v=facd4b9125"></script>
-<script src="chart-draw.js?v=facd4b9125"></script>
+<script src="calculators.js?v=add8dc42f7"></script>
+<script src="site.js?v=add8dc42f7"></script>
+<script src="calc-core.js?v=add8dc42f7"></script>
+<script src="form-ui.js?v=add8dc42f7"></script>
+<script src="fluid-power-ui.js?v=add8dc42f7"></script>
+<script src="hyd-accumulator.js?v=add8dc42f7"></script>
+<script src="chart-draw.js?v=add8dc42f7"></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
 /* Hydraulic Accumulator Sizing. The calculation and drawing are in hyd-accumulator.js, the page handling in fluid-power-ui.js. */
@@ -337,7 +337,9 @@ document.addEventListener('DOMContentLoaded', function () {
             if (S.p0 === null) { C.auto('in_p0', r.p0f); } else { C.auto('in_p0', null); }
             H.place(S.mode === 'V' ? 'V0 ' + show('vol', r.V0, 4) : 'ΔV ' + show('vol', r.dV, 4), show('vol', r.dV, 4) + ' of oil from ' + show('pbar', r.PE - HA.PA, 4) + ' to ' + show('pbar', S.p1, 4));
             H.status(r.rok === false ? 'Vessel rating exceeded' : r.rise ? 'Maximum pressure exceeded' : !tok ? 'Outside the allowable temperature' : !r.kok ? 'Pressure ratio too high' : !r.pok ? 'Precharge too high' : over ? 'Filling pressure above p2' : gas ? 'Gas beyond the allowable temperature' : 'Passes', r.rok === false || r.rise ? 'danger' : ok && !over && !gas ? 'success' : 'warning', ok && !over && !gas && r.rok !== false && !r.rise ? open.length ? 'Ratio and precharge within limits' : 'Within the limits entered' : '');
-            H.facts([['Gas volume, V0', show('vol', r.V0, 4), S.mode === 'V' && std && ok ? 'Next common size ' + std : 'With no oil inside'], ['Oil delivered, ΔV', show('vol', r.dV, 4), sig(r.share * 100, 3) + ' % of the gas volume'], ['Precharge at filling', show('pbar', r.p0f, 4), 'Gauge, at ' + show('temp', S.Tf, 3)], ['Precharge at work', show('pbar', r.p0w, 4), sig(r.P0 / (S.p1 + HA.PA), 3) + ' of the minimum absolute pressure', r.pok ? null : false],
+            /* the next bladder size of the series of the units shown, for the button beside the volume */
+            var gx = S.u === 'imp' ? r.gal : r.std, next1 = gx ? [gx.n * gx.gas, (gx.n > 1 ? gx.n + ' × ' : '') + gx.name + U.NB + (S.u === 'imp' ? 'US gal' : 'L')] : null;
+            H.facts([['Gas volume, V0', show('vol', r.V0, 4), S.mode === 'V' && std && ok ? 'Next common size ' + std : 'With no oil inside', null, S.mode === 'V' && ok && next1 ? { t: 'Use ' + next1[1], set: { mode: 'dV', V0: next1[0] } } : null], ['Oil delivered, ΔV', show('vol', r.dV, 4), sig(r.share * 100, 3) + ' % of the gas volume'], ['Precharge at filling', show('pbar', r.p0f, 4), 'Gauge, at ' + show('temp', S.Tf, 3)], ['Precharge at work', show('pbar', r.p0w, 4), sig(r.P0 / (S.p1 + HA.PA), 3) + ' of the minimum absolute pressure', r.pok ? null : false],
                 ['Maximum pressure', show('pbar', r.top, 4), S.pv === null ? 'All states and filling. Rating not entered' : 'All states and filling. Rating ' + show('pbar', S.pv, 4), r.rok === false || r.rise ? false : r.rok], ['Pressure ratio, maximum ÷ p0', sig(r.k, 3), r.kmax ? 'Absolute, up to ' + sig(r.kmax, 3) : 'Absolute, no limit checked', r.kok ? null : false], ['Energy delivered', show('energy', r.W, 4), 'Work done on the oil']]);
             H.note((S.mode === 'V' ? 'A gas volume of ' + show('vol', r.V0, 4) + ' delivers ' + show('vol', r.dV, 4) + ' of oil.' + (ok && std ? ' The next common bladder size is ' + std + '.' : '') : 'The accumulator delivers ' + show('vol', r.dV, 4) + ' of oil.') + ' The calculated precharge is ' + show('pbar', r.p0f, 4) + ' at ' + show('temp', S.Tf, 3) + '.'
                 + (r.rise ? ' The gas is at ' + show('temp', r.T2, 3) + ' after charging and warms to ' + show('temp', S.T, 3) + ' at constant volume. The pressure rises to ' + show('pbar', r.PM - HA.PA, 4) + ', above the maximum pressure entered.' : r.cool ? ' The gas cools after charging and the pressure falls to ' + show('pbar', r.PE - HA.PA, 4) + ' before oil is delivered.' : '')

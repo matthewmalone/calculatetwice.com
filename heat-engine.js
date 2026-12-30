@@ -238,7 +238,8 @@
     /* The composite wall. W: { shape 'plane' | 'cyl' | 'sph', D1 (inner diameter, m), layers [{b, k}], T1, T2, side1 {...conv, rad: {e, Tsur}}, side2 } .
        Works per square metre of a plane wall, per metre of a cylinder, or for the whole sphere; iterates the surface temperatures. */
     H.wall = function (W) {
-        var L = W.layers.filter(function (l) { return l.b > 0; }), sh = W.shape, i, r = W.D1 / 2, rs = [r];
+        /* a layer without thickness drops out. The others keep their place in the list entered (at), so that names stay with their layer */
+        var L = W.layers.map(function (l, n) { return { b: l.b, k: l.k, at: n }; }).filter(function (l) { return l.b > 0; }), sh = W.shape, i, r = W.D1 / 2, rs = [r];
         if (!L.length) { return { err: 'Enter at least one layer with a thickness.' }; }
         if (L.some(function (l) { return !(l.k > 0); })) { return { err: 'Every layer needs a conductivity above zero.' }; }
         L.forEach(function (l) { r += l.b; rs.push(r); });

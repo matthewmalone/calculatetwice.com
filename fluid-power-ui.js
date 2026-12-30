@@ -62,18 +62,43 @@
         if (o.old) { o.old(S); }                                                  /* settings of an earlier version of the page, from a link or the browser */
         C.units = S.u = S.u === 'imp' ? 'imp' : 'si';
         U.valid(S, DEF);
-        (o.lists || []).forEach(function (L) {
-            var d = DEF[L.key], a = Array.isArray(S[L.key]) && S[L.key].length && S[L.key].length <= L.max ? S[L.key] : d;
-            S[L.key] = a.map(function (row, i) {
-                var q = Array.isArray(row) ? row : [], e = d[Math.min(i, d.length - 1)];
-                return L.cols.map(function (c, j) { return c.opts ? (c.opts.some(function (p) { return p[0] === q[j]; }) ? q[j] : e[j]) : fin(q[j]) && q[j] >= c.min && q[j] <= c.max && (c.d !== 0 || q[j] === Math.round(q[j])) ? q[j] : e[j]; });
+        function checkLists() {
+            (o.lists || []).forEach(function (L) {
+                var d = DEF[L.key], a = Array.isArray(S[L.key]) && S[L.key].length && S[L.key].length <= L.max ? S[L.key] : d;
+                S[L.key] = a.map(function (row, i) {
+                    var q = Array.isArray(row) ? row : [], e = d[Math.min(i, d.length - 1)];
+                    return L.cols.map(function (c, j) { return c.opts ? (c.opts.some(function (p) { return p[0] === q[j]; }) ? q[j] : e[j]) : fin(q[j]) && q[j] >= c.min && q[j] <= c.max && (c.d !== 0 || q[j] === Math.round(q[j])) ? q[j] : e[j]; });
+                });
             });
-        });
+        }
+        checkLists();
         C.save(o.key, S);
         function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; render(); }); } }
         function changed() { C.save(o.key, S); queue(); }
         function after(k) { if (k === 'u') { C.units = S.u; U.fill(S); (o.lists || []).forEach(fillList); } if (o.after && o.after(S, k)) { U.fill(S); (o.lists || []).forEach(fillList); } if (o.rows) { o.rows(S); } }
         U.bind(S, changed, after, null, queue);
+        /* earlier settings, or those of a file, put back while the page is open */
+        C.restore = function (all) {
+            var s = all[o.key]; if (!s || typeof s !== 'object') { return false; }
+            Object.keys(DEF).forEach(function (k) { S[k] = k in s && (typeof s[k] === typeof DEF[k] || DEF[k] === null || s[k] === null) ? s[k] : JSON.parse(JSON.stringify(DEF[k])); });
+            if (o.old) { o.old(S); } C.units = S.u = S.u === 'imp' ? 'imp' : 'si'; U.valid(S, DEF); checkLists();
+            if (document.activeElement && document.activeElement.blur && document.activeElement.hasAttribute('data-k')) { document.activeElement.blur(); }
+            U.fill(S); (o.lists || []).forEach(fillList); if (o.rows) { o.rows(S); } C.save(o.key, S); queue(); return true;
+        };
+        /* the buttons beside a result that set a size: { t (text), set (settings to change, or a function that finds them when pressed) }, or { same: true } when the size is already the one that would be set */
+        var FIX = [];
+        function fixes(id, a) { FIX = FIX.filter(function (q) { return q[0] !== id; }).concat(a); }
+        function fixHtml(id, q, n) { return !q ? '' : q.same ? '<span class="ct-same">' + esc(q.t || 'Smallest that passes') + '</span>' : '<button type="button" class="btn btn-outline-primary btn-sm ct-fix d-print-none" data-fix="' + id + ':' + n + '">' + esc(q.t) + '</button>'; }
+        $('main').addEventListener('click', function (e) {
+            var b = e.target.closest ? e.target.closest('[data-fix]') : null, q; if (!b) { return; }
+            q = FIX.filter(function (x) { return x[0] + ':' + x[1] === b.getAttribute('data-fix'); })[0]; if (!q) { return; }
+            var set = typeof q[2].set === 'function' ? q[2].set() : q[2].set; if (set) { apply(set); }
+        });
+        function apply(set) {
+            Object.keys(set).forEach(function (k) { S[k] = set[k]; });
+            Object.keys(set).forEach(function (k) { if (o.after) { o.after(S, k); } });
+            U.fill(S); (o.lists || []).forEach(fillList); if (o.rows) { o.rows(S); } changed();
+        }
         C.onBad = queue;
         /* the rows of a list: a heading over the columns, then a line of boxes for each */
         function fillList(L) {
@@ -127,7 +152,7 @@
             sig: sig, show: show, imp: function () { return S.u === 'imp'; },
             status: function (t, c, n) { $('status').textContent = t; $('status').className = 'badge text-bg-' + (c || 'success'); C.aside(n); },   /* n: a detail shown beside the badge */
             place: function (a, b) { $('placeName').textContent = a; $('placeSub').textContent = b || ''; },
-            facts: function (a) { $('facts').innerHTML = a.map(function (q) { return '<div class="' + (q[3] === false ? 'sm-bad' : q[3] ? 'sm-ok' : '') + '"><dt>' + esc(q[0]) + '</dt><dd>' + esc(q[1]) + '<small>' + esc(q[2] || '') + '</small></dd></div>'; }).join(''); },
+            facts: function (a) { $('facts').innerHTML = a.map(function (q, i) { return '<div class="' + (q[3] === false ? 'sm-bad' : q[3] ? 'sm-ok' : '') + '"><dt>' + esc(q[0]) + '</dt><dd>' + esc(q[1]) + '<small>' + esc(q[2] || '') + '</small>' + fixHtml('f', q[4], i) + '</dd></div>'; }).join(''); fixes('f', a.map(function (q, i) { return ['f', i, q[4]]; }).filter(function (q) { return q[2]; })); },
             note: function (t) { $('note').textContent = t; },
             table: function (rows) { $('resTable').innerHTML = '<tbody>' + rows.map(function (q) { return '<tr><th scope="row">' + esc(q[0]) + '</th><td class="calc-num">' + esc(q[1]) + '</td><td class="text-body-secondary">' + esc(q[2] || '') + '</td></tr>'; }).join('') + '</tbody>'; },
             /* a second table. mark: the row to pick out, id: another table than the usual one */
@@ -135,13 +160,17 @@
                 $(id || 'partTable').innerHTML = '<thead><tr>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>'
                     + rows.map(function (r, i) { return '<tr' + (i === mark ? ' class="table-primary"' : '') + '>' + r.map(function (c, j) { return j ? '<td class="calc-num">' + esc(c) + '</td>' : '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody>';
             },
-            /* the table of checks. rows: [name, value, allowed, 1 pass, 0 note, −1 fail or null for a value only] */
+            /* the table of checks. rows: [name, value, allowed, 1 pass, 0 note, −1 fail or null for a value only, a button that sets a size or nothing] */
             checks: function (rows, heads, id) {
-                var R = { '1': '<span class="sm-pass">Pass</span>', '0': '<span class="text-warning-emphasis fw-semibold">Note</span>', '-1': '<span class="sm-fail">Fail</span>' };
-                $(id || 'partTable').innerHTML = '<thead><tr>' + (heads || ['Check', 'Value', 'Limit', 'Result']).map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (x) {
-                    return '<tr' + (x[3] === 0 ? ' class="table-warning"' : x[3] === -1 ? ' class="table-danger"' : '') + '><th scope="row" class="fw-medium">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td><td class="text-body-secondary">' + esc(x[2]) + '</td><td>' + (R[x[3]] || '–') + '</td></tr>';
+                var R = { '1': '<span class="sm-pass">Pass</span>', '0': '<span class="text-warning-emphasis fw-semibold">Note</span>', '-1': '<span class="sm-fail">Fail</span>' }, any = rows.some(function (x) { return x[4]; }), tag = id || 'partTable';
+                fixes(tag, rows.map(function (x, i) { return [tag, i, x[4]]; }).filter(function (x) { return x[2]; }));
+                $(tag).innerHTML = '<thead><tr>' + (heads || ['Check', 'Value', 'Limit', 'Result']).concat(any ? ['Size'] : []).map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (x, i) {
+                    return '<tr' + (x[3] === 0 ? ' class="table-warning"' : x[3] === -1 ? ' class="table-danger"' : '') + '><th scope="row" class="fw-medium">' + esc(x[0]) + '</th><td>' + esc(x[1]) + '</td><td class="text-body-secondary">' + esc(x[2]) + '</td><td>' + (R[x[3]] || '–') + '</td>' + (any ? '<td>' + fixHtml(tag, x[4], i) + '</td>' : '') + '</tr>';
                 }).join('') + '</tbody>';
             },
+            /* a button that sets the size k to v, or the note that it is the smallest already. none: no size passes */
+            size: function (k, v, name, kind, n) { var q = {}; if (!(v > 0)) { return null; } if (Math.abs(S[k] - v) <= 1e-9 * v) { return { same: true }; } q[k] = v; return { t: 'Set ' + name + ' to ' + (kind ? show(kind, v, n || 4) : sig(v, 4)), set: q }; },
+            apply: apply,
             bar: function (a, b) { $('barPlace').textContent = a; $('barValue').textContent = b; $('calcBar').hidden = false; },
             legend: legend, two: function () { return window.matchMedia('(min-width: 768px)').matches; }
         };
@@ -161,7 +190,7 @@
             X = r; Sx = o.keep ? JSON.parse(JSON.stringify(S)) : S; document.body.classList.remove('ct-old');
             o.out(S, r, H); figures();
         }
-        function figures() { var box = $('figA').parentNode, Wb = box.clientWidth || 800, w = H.two() ? Math.floor((Wb - 24) / 2) : Wb; try { o.figs(Sx || S, X, H, w); } catch (e) { $('figA').innerHTML = ''; $('figB').innerHTML = ''; } }
+        function figures() { var box = $('figA').parentNode, Wb = box.clientWidth || 800, w = H.two() ? Math.floor((Wb - 24) / 2) : Wb; try { o.figs(Sx || S, X, H, w); } catch (e) { $('figA').innerHTML = ''; $('figB').innerHTML = ''; if (window.console) { console.error(e.stack || e); } } }
         U.fill(S); (o.lists || []).forEach(fillList);
         if (o.rows) { o.rows(S); }
         render();

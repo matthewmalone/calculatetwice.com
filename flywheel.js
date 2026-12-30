@@ -67,9 +67,11 @@
         var ms = c.m * Ls / L, mr = c.m * (L - Ls) / L;          /* the share at each pin keeps the rod's centre of gravity */
         var rows = c.rows.map(function (q) {
             var al = q[0] * PI / 180, Fp = q[1], be = Math.asin(Math.sin(al) * lam);
-            var x = R * (1 - Math.cos(al) + lam / 2 * Math.pow(Math.sin(al), 2));
-            var v = R * w * (Math.sin(al) + lam * Math.sin(al) * Math.cos(al));
-            var a = R * w * w * (Math.cos(al) + lam * Math.cos(2 * al));
+            /* the exact travel of the piston and its two derivatives by the angle, for any ratio of crank to rod */
+            var sn = Math.sin(al), cs = Math.cos(al), u = Math.sqrt(L * L - R * R * sn * sn);
+            var x = R * (1 - cs) + L - u;
+            var v = w * (R * sn + R * R * sn * cs / u);
+            var a = w * w * (R * cs + R * R * (cs * cs - sn * sn) / u + Math.pow(R, 4) * sn * sn * cs * cs / (u * u * u));
             var Fa = -(c.mp + ms) * a, F = Fp + Fa;
             /* along the rod, across the cylinder, and on the crank pin along and across the crank */
             var kt = Math.sin(al + be) / Math.cos(be), kr = Math.cos(al + be) / Math.cos(be);
@@ -98,45 +100,56 @@
     function pullFor(P) { return interp(T.pullup, P); }
 
     /* ── A working cycle. a: rows [[α°, Tl]] (the load side, N·m), I (kg·m²), drive {type 'const', n (mean speed)} or
-       {type 'motor', curve, i (motor speed ÷ flywheel speed)}. Steps of energy between the rows by the trapezoid rule;
-       ω² grows by 2 ΔE ÷ I. With a constant torque it balances the load over the cycle and the start speed is found so
-       the mean of the highest and lowest speed is n; with a machine the cycle is run until it repeats itself ── */
+       {type 'motor', curve, i (motor speed ÷ flywheel speed), ns}. The load torque is straight between the rows. The square of the speed grows by 2 T dα ÷ I. It is followed from
+       degree to degree by the fourth order method of Runge and Kutta, with a step ending where the net torque changes sign, so the results do not depend on how many rows describe
+       the same lines. With a constant torque the start speed is found so that the mean of the highest and lowest speed is n. With a machine the cycle is run until it repeats itself ── */
+    function lobes(da, t0, t1) {                                       /* the work above and below zero of a torque that is straight over the step */
+        if (t0 * t1 >= 0) { var e = da * (t0 + t1) / 2; return e > 0 ? [e, 0] : [0, e]; }
+        var f = t0 / (t0 - t1), e0 = da * f * t0 / 2, e1 = da * (1 - f) * t1 / 2;
+        return [Math.max(e0, 0) + Math.max(e1, 0), Math.min(e0, 0) + Math.min(e1, 0)];
+    }
+    function meanLoad(rows) { var s = 0, k; for (k = 0; k < rows.length - 1; k++) { s += (rows[k + 1][0] - rows[k][0]) * (rows[k][1] + rows[k + 1][1]) / 2; } return s / (rows[rows.length - 1][0] - rows[0][0]); }
     function cycle(a) {
-        var rows = a.rows.slice().sort(function (p, q) { return p[0] - q[0]; }), N = rows.length, I = a.I;
-        var span = (rows[N - 1][0] - rows[0][0]) * PI / 180, E0 = 0, k;
-        for (k = 0; k < N - 1; k++) { E0 += (rows[k + 1][0] - rows[k][0]) * PI / 180 * (rows[k][1] + rows[k + 1][1]) / 2; }
-        var TlMean = E0 / span;
-        function Tr(w) {
-            if (a.drive.type === 'const') { return -TlMean; }
-            return a.drive.i * interp(a.drive.curve.pts, w / RPM * a.drive.i);
-        }
-        /* the speed is followed in steps of at most 2° between the rows, the load torque straight between them, with a step
-           ending where a constant drive just balances the load, so the highest and lowest speeds between the rows are caught */
+        var rows = a.rows.slice().sort(function (p, q) { return p[0] - q[0]; }), N = rows.length, I = a.I, k;
+        var span = (rows[N - 1][0] - rows[0][0]) * PI / 180, TlMean = meanLoad(rows), motor = a.drive.type !== 'const';
+        /* the curve of the machine on the flywheel: speeds in rad/s, torques in N·m, and its steepest part, which sets the steps for a small inertia */
+        var cv = motor ? a.drive.curve.pts.map(function (p) { return [p[0] * RPM / a.drive.i, p[1] * a.drive.i]; }) : null, steep = 0;
+        if (motor) { for (k = 1; k < cv.length; k++) { if (cv[k][0] > cv[k - 1][0]) { steep = Math.max(steep, Math.abs((cv[k][1] - cv[k - 1][1]) / (cv[k][0] - cv[k - 1][0]))); } } }
+        function Tr(w) { return motor ? interp(cv, w) : -TlMean; }
+        var sub = motor ? Math.max(1, Math.min(200, Math.ceil(steep / (I * a.drive.ns / a.drive.i * RPM) * PI / 180 / 0.5))) : 1;
+        /* the angles of the steps: every whole degree and every row */
+        var grid = []; for (k = 0; k < N - 1; k++) { var a0 = rows[k][0], a1 = rows[k + 1][0], st = [a0], g; if (a1 > a0) { for (g = Math.floor(a0 + 1 + 1e-9); g < a1 - 1e-9; g++) { st.push(g); } st.push(a1); } grid.push(st); }
         function run(w0) {
-            var ws = [w0], Ti = [rows[0][1] + Tr(w0)], dE = [], hi = w0, lo = w0, trace = [[rows[0][0], w0]], aHi = rows[0][0], aLo = rows[0][0];
-            for (var k = 0; k < N - 1; k++) {
-                var a0 = rows[k][0], a1 = rows[k + 1][0], t0 = rows[k][1], t1 = rows[k + 1][1], m = Math.max(1, Math.ceil(Math.abs(a1 - a0) / 2)), cuts = [], j;
-                for (j = 0; j <= m; j++) { cuts.push(j / m); }
-                if (a.drive.type === 'const' && (t0 - TlMean) * (t1 - TlMean) < 0) { cuts.push((t0 - TlMean) / (t0 - t1)); cuts.sort(function (x, y) { return x - y; }); }
-                var w = ws[k], e = 0;
-                for (j = 0; j < cuts.length - 1; j++) {
-                    var f0 = cuts[j], f1 = cuts[j + 1], tl0 = t0 + (t1 - t0) * f0, tl1 = t0 + (t1 - t0) * f1, da = (a1 - a0) * (f1 - f0) * PI / 180, ti0 = tl0 + Tr(w), wn = w, es = 0;
-                    if (!(da > 0)) { continue; }
-                    for (var it = 0; it < 6; it++) {
-                        es = da * (ti0 + tl1 + Tr(wn)) / 2;
-                        var q = w * w + 2 * es / I;
-                        wn = q > 0 ? Math.sqrt(q) : 0;
+            var w = w0, ws = [w0], hi = w0, lo = w0, trace = [[rows[0][0], w0]], aHi = rows[0][0], aLo = aHi, Ep = 0, En = 0, P = Tr(w0) * w0, pLo = P, pHi = P, k, j, m;
+            for (k = 0; k < N - 1; k++) {
+                var g = grid[k], x0 = rows[k][0], c0 = rows[k][1], sl = rows[k + 1][0] > x0 ? (rows[k + 1][1] - c0) / (rows[k + 1][0] - x0) : 0, tl = function (x) { return c0 + sl * (x - x0); };
+                /* the speed after a step of h degrees from the angle x, or 0 when the flywheel has stopped */
+                var rk = function (x, w, h) {
+                    var q = 2 * h * PI / 180 / I, y = w * w, f = function (x, y) { return tl(x) + Tr(Math.sqrt(Math.max(0, y))); }, k1 = f(x, y), k2 = f(x + h / 2, y + q * k1 / 2), k3 = f(x + h / 2, y + q * k2 / 2), k4 = f(x + h, y + q * k3);
+                    y += q * (k1 + 2 * k2 + 2 * k3 + k4) / 6; return y > 0 ? Math.sqrt(y) : 0;
+                };
+                for (j = 0; j < g.length - 1; j++) {
+                    var h = (g[j + 1] - g[j]) / sub;
+                    for (m = 0; m < sub; m++) {
+                        var x = g[j] + h * m, wn = rk(x, w, h), n0 = tl(x) + Tr(w), n1 = tl(x + h) + Tr(wn);
+                        if (n0 * n1 < 0) {                                     /* the net torque turns over: the highest or lowest speed lies within the step */
+                            var u = 0, v = h, z, t; for (t = 0; t < 30; t++) { z = (u + v) / 2; if ((tl(x + z) + Tr(rk(x, w, z))) * n0 > 0) { u = z; } else { v = z; } }
+                            z = rk(x, w, u); if (z > hi) { hi = z; aHi = x + u; } if (z < lo) { lo = z; aLo = x + u; } trace.push([x + u, z]); P = Tr(z) * z; if (P > pHi) { pHi = P; } if (P < pLo) { pLo = P; }
+                        }
+                        /* the work of the machine: what the flywheel gains less what the load brings, split where its torque changes sign */
+                        var da = h * PI / 180, er = I * (wn * wn - w * w) / 2 - da * (tl(x) + tl(x + h)) / 2, r0 = Tr(w), r1 = Tr(wn);
+                        if (r0 * r1 < 0) { var lb = lobes(da, r0, r1), sc = (er - lb[0] - lb[1]) / 2; Ep += Math.max(0, lb[0] + sc); En += Math.min(0, lb[1] + sc); } else if (er > 0) { Ep += er; } else { En += er; }
+                        w = wn; P = r1 * w; if (P > pHi) { pHi = P; } if (P < pLo) { pLo = P; }
+                        if (w > hi) { hi = w; aHi = x + h; } if (w < lo) { lo = w; aLo = x + h; }
                     }
-                    e += es; w = wn;
-                    var al = a0 + (a1 - a0) * f1; trace.push([al, w]);
-                    if (w > hi) { hi = w; aHi = al; } if (w < lo) { lo = w; aLo = al; }
+                    trace.push([g[j + 1], w]);
                 }
-                ws.push(w); Ti.push(t1 + Tr(w)); dE.push(e);
+                ws.push(w);
             }
-            return { ws: ws, Ti: Ti, dE: dE, hi: hi, lo: lo, trace: trace, aHi: aHi, aLo: aLo };
+            return { ws: ws, hi: hi, lo: lo, trace: trace, aHi: aHi, aLo: aLo, Ep: Ep, En: En, pLo: pLo, pHi: pHi };
         }
         var w0, r, i;
-        if (a.drive.type === 'const') {
+        if (!motor) {
             var wt = a.drive.n * RPM;
             w0 = wt;
             for (i = 0; i < 60; i++) {
@@ -147,7 +160,7 @@
             }
         } else {
             /* the speed that repeats after one cycle: start near the synchronous speed and shoot */
-            var ns = a.drive.ns / a.drive.i * RPM, gap = function (w) { var q = run(w); return q.ws[N - 1] - w; };
+            var ns = a.drive.ns / a.drive.i * RPM, gap = function (w) { return run(w).ws[N - 1] - w; };
             var x0 = ns * 0.98, x1 = ns * 1.02, f0 = gap(x0), f1 = gap(x1);
             for (i = 0; i < 80 && Math.abs(f1) > 1e-12 * ns; i++) {
                 var xn = f1 === f0 ? x1 : x1 - f1 * (x1 - x0) / (f1 - f0);
@@ -156,49 +169,32 @@
             }
             w0 = x1; r = run(w0);
         }
-        var wmax = r.hi, wmin = r.lo, wm = (wmax + wmin) / 2;
-        /* the work on each side of zero: a torque that changes sign between two rows is split where it crosses zero, so a positive and
-           a negative lobe in one step are both counted rather than cancelled */
-        var cum = [0], s = 0, Epos = 0, Eneg = 0, EposR = 0, EnegR = 0;
-        function lobes(da, t0, t1) {
-            if (t0 * t1 >= 0) { var e = da * (t0 + t1) / 2; return e > 0 ? [e, 0] : [0, e]; }
-            var f = t0 / (t0 - t1), e0 = da * f * t0 / 2, e1 = da * (1 - f) * t1 / 2;
-            return [Math.max(e0, 0) + Math.max(e1, 0), Math.min(e0, 0) + Math.min(e1, 0)];
-        }
+        var wmax = r.hi, wmin = r.lo, wm = (wmax + wmin) / 2, Epos = 0, Eneg = 0, s = 0, dE = [], cum = [0];
         for (k = 0; k < N - 1; k++) {
-            s += r.dE[k]; cum.push(s);
-            var da2 = (rows[k + 1][0] - rows[k][0]) * PI / 180, lb = lobes(da2, rows[k][1], rows[k + 1][1]);
-            Epos += lb[0]; Eneg += lb[1];
-            var el = lb[0] + lb[1], er = r.dE[k] - el, tr0 = r.Ti[k] - rows[k][1], tr1 = r.Ti[k + 1] - rows[k + 1][1];
-            /* the drive's work, split the same way where its torque turns over within the step */
-            if (tr0 * tr1 < 0) { var lr = lobes(da2, tr0, tr1), sc = lr[0] + lr[1]; if (Math.abs(sc) > 0) { lr = [lr[0] * er / sc, lr[1] * er / sc]; } EposR += lr[0]; EnegR += lr[1]; }
-            else if (er > 0) { EposR += er; } else { EnegR += er; }
+            var lb = lobes((rows[k + 1][0] - rows[k][0]) * PI / 180, rows[k][1], rows[k + 1][1]); Epos += lb[0]; Eneg += lb[1];
+            dE.push(I * (r.ws[k + 1] * r.ws[k + 1] - r.ws[k] * r.ws[k]) / 2); s += dE[k]; cum.push(s);
         }
         var dEmax = 0.5 * I * (wmax * wmax - wmin * wmin), delta = (wmax - wmin) / wm;
-        var TrMean = 0;
-        for (k = 0; k < N - 1; k++) { TrMean += (rows[k + 1][0] - rows[k][0]) * PI / 180 * ((r.Ti[k] - rows[k][1]) + (r.Ti[k + 1] - rows[k + 1][1])) / 2; }
-        TrMean /= span;
         return {
-            rows: rows.map(function (q, k) { var w = r.ws[k]; return { al: q[0], Tl: q[1], Tr: r.Ti[k] - q[1], Ti: r.Ti[k], w: w, n: w / RPM, dn: (w - wm) / RPM, E: 0.5 * I * w * w, dE: k < N - 1 ? r.dE[k] : null, cum: cum[k], P: r.Ti[k] * w / 1000 }; }),
-            TlMean: TlMean, TrMean: TrMean, Pin: TlMean * wm / 1000, wmin: wmin, wmax: wmax, wm: wm, nmin: wmin / RPM, nmax: wmax / RPM, nm: wm / RPM, delta: delta,
-            dE: dEmax, Em: 0.5 * I * wm * wm, Epos: Epos, Eneg: Eneg, EposR: EposR, EnegR: EnegR, Ireq: function (d) { return dEmax / (d * wm * wm); }, span: span,
-            trace: r.trace.map(function (q) { return [q[0], q[1] / RPM]; }), alHi: r.aHi, alLo: r.aLo
+            rows: rows.map(function (q, k) { var w = r.ws[k], t = Tr(w); return { al: q[0], Tl: q[1], Tr: t, Ti: q[1] + t, w: w, n: w / RPM, dn: (w - wm) / RPM, E: 0.5 * I * w * w, dE: k < N - 1 ? dE[k] : null, cum: cum[k], P: (q[1] + t) * w / 1000 }; }),
+            TlMean: TlMean, TrMean: (r.Ep + r.En) / span, Pin: TlMean * wm / 1000, wmin: wmin, wmax: wmax, wm: wm, nmin: wmin / RPM, nmax: wmax / RPM, nm: wm / RPM, delta: delta,
+            dE: dEmax, Em: 0.5 * I * wm * wm, Epos: Epos, Eneg: Eneg, EposR: r.Ep, EnegR: r.En, Pmin: r.pLo / 1000, Pmax: r.pHi / 1000, Ireq: function (d) { return dEmax / (d * wm * wm); }, span: span,
+            steady: Math.abs(r.ws[N - 1] - r.ws[0]) <= 1e-6 * wm, trace: r.trace.map(function (q) { return [q[0], q[1] / RPM]; }), alHi: r.aHi, alLo: r.aLo
         };
     }
-    /* the inertia that gives a fluctuation δ, run again until it settles (the machine's torque depends on the speed) */
-    function inertiaFor(a, d) {
-        var I = a.I, q;
-        for (var k = 0; k < 40; k++) {
-            q = cycle(Object.assign({}, a, { I: I }));
-            var In = q.dE / (d * q.wm * q.wm);
-            if (Math.abs(In - I) < 1e-10 * I) { break; }
-            I = In;
-        }
-        return I;
+    /* the inertia that has to join the fixed inertia If (the rotor of the machine, seen from the flywheel) for a fluctuation δ. 0 when the machine with its rotor alone already keeps it.
+       A constant torque leaves the swing of the energy the same whatever the inertia. The torque of a machine follows the speed, so the inertia is searched for */
+    function inertiaFor(a, d, If) {
+        If = If || 0; if (a.drive.type === 'const') { return Math.max(0, cycle(a).Ireq(d) - If); }
+        var f = function (I) { var q = cycle(Object.assign({}, a, { I: I })); return q.steady && q.wmin > 0 ? q.delta : Infinity; };
+        var lo = If > 0 ? If : 1e-3 * a.I, hi, k, m; if (f(lo) <= d) { return 0; }
+        hi = Math.max(a.I, 2 * lo); for (k = 0; k < 60 && !(f(hi) <= d); k++) { lo = hi; hi *= 2; }
+        for (k = 0; k < 45 && hi - lo > 1e-7 * hi; k++) { m = (lo + hi) / 2; if (f(m) <= d) { hi = m; } else { lo = m; } }
+        return hi - If;
     }
 
     window.FLYWHEEL = { T: T, MACH: T.mach, MOTORS: T.motors, LOAD: T.load, GAS: T.gas, interp: interp, required: required, ring: ring, disc: disc,
-        speedUp: speedUp, gyro: gyro, crank: crank, motorCurve: motorCurve, slipFor: slipFor, pullFor: pullFor, cycle: cycle, inertiaFor: inertiaFor };
+        speedUp: speedUp, gyro: gyro, crank: crank, motorCurve: motorCurve, slipFor: slipFor, pullFor: pullFor, cycle: cycle, inertiaFor: inertiaFor, meanLoad: meanLoad };
 })();
 
 /* ── Drawings ── the flywheel in section, its rings and discs side by side along the shaft, for the Flywheel page.
